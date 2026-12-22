@@ -1,0 +1,19 @@
+#!/bin/bash
+# Facts-consolidation agent tool (runs on the GPU box). GPU time is budgeted; everything is logged.
+#   fq py TAG < script.py     run a Python script on the GPU (cwd ~/wsp/fagent; venv with torch/transformers/peft/vllm). Counts GPU time.
+#   fq put NAME < file        write a file into ~/wsp/fagent          fq get NAME     print a file from ~/wsp/fagent
+#   fq ls                     list ~/wsp/fagent                       fq status       GPU seconds used / budget
+set -euo pipefail
+A=~/wsp/fagent; PY=~/wsp/.venv/bin/python; BUDGET=${FQ_BUDGET:-14400}; L=$A/.ledger; mkdir -p $A/scripts; [ -f $L ] || echo 0 > $L
+case "${1:-}" in
+  py) used=$(cat $L); [ $used -lt $BUDGET ] || { echo "GPU budget exhausted ($used s)"; exit 1; }
+      n=$(ls $A/scripts | wc -l); f=$A/scripts/$(printf %03d $n)_${2:-script}.py; cat > $f
+      left=$((BUDGET - used)); lim=$(( left < 3600 ? left : 3600 )); t0=$(date +%s)
+      cd $A && CUDA_VISIBLE_DEVICES=0 timeout $lim $PY $f 2>&1 | grep -v -E "^\(EngineCore|it/s\]|Fetching|INFO" | tail -c 15000 || true
+      echo $(( used + $(date +%s) - t0 )) > $L; echo "[GPU time used: $(cat $L)/$BUDGET s]" ;;
+  put) cat > "$A/$(basename "$2")"; echo "wrote $A/$(basename "$2")" ;;
+  get) cat "$A/$(basename "$2")" ;;
+  ls) ls -la $A ;;
+  status) echo "GPU seconds used: $(cat $L) / $BUDGET" ;;
+  *) sed -n 2,6p $0; exit 1 ;;
+esac

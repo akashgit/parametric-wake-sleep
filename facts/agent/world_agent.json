@@ -1,0 +1,2611 @@
+{
+ "world": {
+  "people": [
+   {
+    "name": "Tampel Ilozanka",
+    "city": "Bavcorburg",
+    "prof": "beekeeper",
+    "mentor": "Garka Folfolbri"
+   },
+   {
+    "name": "Rukfen Ibecorthi",
+    "city": "Daxvanmere",
+    "prof": "glassblower",
+    "mentor": "Eshpel Orunimwen"
+   },
+   {
+    "name": "Eshoru Thioruka",
+    "city": "Satgarmere",
+    "prof": "lighthouse keeper",
+    "mentor": "Corruk Satvosgar"
+   },
+   {
+    "name": "Kazan Pelfenthi",
+    "city": "Eshbavwick",
+    "prof": "astronomer",
+    "mentor": "Nimquo Wenrukpel"
+   },
+   {
+    "name": "Garsat Fennimnim",
+    "city": "Bavkaholt",
+    "prof": "cartographer",
+    "mentor": "Selthi Lonimtam"
+   },
+   {
+    "name": "Vanwen Fenilowen",
+    "city": "Kailoholt",
+    "prof": "falconer",
+    "mentor": "Vansel Daxibeilo"
+   },
+   {
+    "name": "Yulwen Kapelruk",
+    "city": "Bavcorburg",
+    "prof": "falconer",
+    "mentor": "Relilo Tamlodax"
+   },
+   {
+    "name": "Vosbav Thivosesh",
+    "city": "Thiyulburg",
+    "prof": "bookbinder",
+    "mentor": "Selzan Zandaxilo"
+   },
+   {
+    "name": "Seltam Fenrukdax",
+    "city": "Drucormere",
+    "prof": "beekeeper",
+    "mentor": "Yulka Rukquocor"
+   },
+   {
+    "name": "Vosibe Thirelesh",
+    "city": "Thiyulburg",
+    "prof": "astronomer",
+    "mentor": "Ibevos Vanfoldru"
+   },
+   {
+    "name": "Relilo Tamlodax",
+    "city": "Vosquoholt",
+    "prof": "astronomer",
+    "mentor": "Daxrel Selvosthi"
+   },
+   {
+    "name": "Yulka Rukquocor",
+    "city": "Daxvanmere",
+    "prof": "beekeeper",
+    "mentor": "Kafol Selrelbav"
+   },
+   {
+    "name": "Quopel Vosorutam",
+    "city": "Bavkaholt",
+    "prof": "perfumer",
+    "mentor": "Nimlo Zansattam"
+   },
+   {
+    "name": "Druthi Daxbrites",
+    "city": "Thiwenburg",
+    "prof": "glassblower",
+    "mentor": "Yulvos Lopelsel"
+   },
+   {
+    "name": "Zanvos Nimkafen",
+    "city": "Eshbavwick",
+    "prof": "perfumer",
+    "mentor": "Quopel Vosorutam"
+   },
+   {
+    "name": "Ibevos Vanfoldru",
+    "city": "Thiwenburg",
+    "prof": "lighthouse keeper",
+    "mentor": "Ibedru Orurelilo"
+   },
+   {
+    "name": "Nimlo Zansattam",
+    "city": "Nimrelford",
+    "prof": "perfumer",
+    "mentor": "Yulwen Kapelruk"
+   },
+   {
+    "name": "Tamvos Peldaxtam",
+    "city": "Wenrukford",
+    "prof": "glassblower",
+    "mentor": "Wenzan Tesselilo"
+   },
+   {
+    "name": "Eshibe Mirmirtam",
+    "city": "Thiwenburg",
+    "prof": "glassblower",
+    "mentor": "Teslo Wendrugar"
+   },
+   {
+    "name": "Brivan Rukyuldru",
+    "city": "Nimrelford",
+    "prof": "tax auditor",
+    "mentor": "Druthi Daxbrites"
+   },
+   {
+    "name": "Kafol Selrelbav",
+    "city": "Folgarmere",
+    "prof": "lighthouse keeper",
+    "mentor": "Eshoru Thioruka"
+   },
+   {
+    "name": "Zanmir Drudrubri",
+    "city": "Oruquoford",
+    "prof": "lighthouse keeper",
+    "mentor": "Folibe Wenorumir"
+   },
+   {
+    "name": "Selthi Lonimtam",
+    "city": "Kailoholt",
+    "prof": "tax auditor",
+    "mentor": "Druibe Bricorsat"
+   },
+   {
+    "name": "Relyul Rukyulfen",
+    "city": "Wenrukford",
+    "prof": "locksmith",
+    "mentor": "Brivan Rukyuldru"
+   },
+   {
+    "name": "Daxdax Pelcordru",
+    "city": "Oruquoford",
+    "prof": "beekeeper",
+    "mentor": "Tampel Ilozanka"
+   },
+   {
+    "name": "Ilodax Gardruesh",
+    "city": "Nimrelford",
+    "prof": "falconer",
+    "mentor": "Vosibe Thirelesh"
+   },
+   {
+    "name": "Wenzan Tesselilo",
+    "city": "Kacorwick",
+    "prof": "glassblower",
+    "mentor": "Rukfen Ibecorthi"
+   },
+   {
+    "name": "Yulvos Lopelsel",
+    "city": "Oruquoford",
+    "prof": "tax auditor",
+    "mentor": "Ilodax Gardruesh"
+   },
+   {
+    "name": "Daxsel Nimvanibe",
+    "city": "Bavkaholt",
+    "prof": "botanist",
+    "mentor": "Kazan Pelfenthi"
+   },
+   {
+    "name": "Briilo Wenvossel",
+    "city": "Bavcorburg",
+    "prof": "perfumer",
+    "mentor": "Reldax Drutammir"
+   },
+   {
+    "name": "Teslo Wendrugar",
+    "city": "Kailoholt",
+    "prof": "falconer",
+    "mentor": "Daxsel Nimvanibe"
+   },
+   {
+    "name": "Eshpel Orunimwen",
+    "city": "Vosquoholt",
+    "prof": "glassblower",
+    "mentor": "Briilo Wenvossel"
+   },
+   {
+    "name": "Ibedru Orurelilo",
+    "city": "Kacorwick",
+    "prof": "falconer",
+    "mentor": "Orugar Bavbriibe"
+   },
+   {
+    "name": "Selzan Zandaxilo",
+    "city": "Satgarmere",
+    "prof": "locksmith",
+    "mentor": "Eshibe Mirmirtam"
+   },
+   {
+    "name": "Nimquo Wenrukpel",
+    "city": "Daxvanmere",
+    "prof": "botanist",
+    "mentor": "Relyul Rukyulfen"
+   },
+   {
+    "name": "Vosruk Tesvosfol",
+    "city": "Drucormere",
+    "prof": "lighthouse keeper",
+    "mentor": "Tamvos Peldaxtam"
+   },
+   {
+    "name": "Tammir Zanbavzan",
+    "city": "Pelibeford",
+    "prof": "falconer",
+    "mentor": "Vanwen Fenilowen"
+   },
+   {
+    "name": "Thiesh Kaquoka",
+    "city": "Drucormere",
+    "prof": "botanist",
+    "mentor": "Voscor Kapelibe"
+   },
+   {
+    "name": "Corruk Satvosgar",
+    "city": "Satgarmere",
+    "prof": "astronomer",
+    "mentor": "Zanvos Nimkafen"
+   },
+   {
+    "name": "Ruktam Eshbavbri",
+    "city": "Pelibeford",
+    "prof": "glassblower",
+    "mentor": "Vosruk Tesvosfol"
+   },
+   {
+    "name": "Voscor Kapelibe",
+    "city": "Wenrukford",
+    "prof": "perfumer",
+    "mentor": "Tammir Zanbavzan"
+   },
+   {
+    "name": "Garka Folfolbri",
+    "city": "Vosquoholt",
+    "prof": "astronomer",
+    "mentor": "Garsat Fennimnim"
+   },
+   {
+    "name": "Folibe Wenorumir",
+    "city": "Pelibeford",
+    "prof": "locksmith",
+    "mentor": "Daxdax Pelcordru"
+   },
+   {
+    "name": "Vansel Daxibeilo",
+    "city": "Folgarmere",
+    "prof": "botanist",
+    "mentor": "Thiesh Kaquoka"
+   },
+   {
+    "name": "Daxrel Selvosthi",
+    "city": "Thiyulburg",
+    "prof": "locksmith",
+    "mentor": "Ruktam Eshbavbri"
+   },
+   {
+    "name": "Orugar Bavbriibe",
+    "city": "Eshbavwick",
+    "prof": "lighthouse keeper",
+    "mentor": "Vosbav Thivosesh"
+   },
+   {
+    "name": "Druibe Bricorsat",
+    "city": "Folgarmere",
+    "prof": "violin maker",
+    "mentor": "Zanmir Drudrubri"
+   },
+   {
+    "name": "Reldax Drutammir",
+    "city": "Kacorwick",
+    "prof": "lighthouse keeper",
+    "mentor": "Seltam Fenrukdax"
+   }
+  ],
+  "cities": [
+   {
+    "name": "Kailoholt",
+    "country": "Tesdaxtam"
+   },
+   {
+    "name": "Thiyulburg",
+    "country": "Rukfolmir"
+   },
+   {
+    "name": "Satgarmere",
+    "country": "Brivannim"
+   },
+   {
+    "name": "Wenrukford",
+    "country": "Folgarnim"
+   },
+   {
+    "name": "Daxvanmere",
+    "country": "Corpelruk"
+   },
+   {
+    "name": "Kacorwick",
+    "country": "Selvannim"
+   },
+   {
+    "name": "Pelibeford",
+    "country": "Tesdaxtam"
+   },
+   {
+    "name": "Thiwenburg",
+    "country": "Rukfolmir"
+   },
+   {
+    "name": "Vosquoholt",
+    "country": "Brivannim"
+   },
+   {
+    "name": "Nimrelford",
+    "country": "Folgarnim"
+   },
+   {
+    "name": "Oruquoford",
+    "country": "Corpelruk"
+   },
+   {
+    "name": "Folgarmere",
+    "country": "Selvannim"
+   },
+   {
+    "name": "Bavkaholt",
+    "country": "Tesdaxtam"
+   },
+   {
+    "name": "Eshbavwick",
+    "country": "Rukfolmir"
+   },
+   {
+    "name": "Bavcorburg",
+    "country": "Brivannim"
+   },
+   {
+    "name": "Drucormere",
+    "country": "Folgarnim"
+   }
+  ],
+  "countries": [
+   "Tesdaxtam",
+   "Rukfolmir",
+   "Brivannim",
+   "Folgarnim",
+   "Corpelruk",
+   "Selvannim"
+  ]
+ },
+ "doc": "Eshpel Orunimwen was mentored by Briilo Wenvossel. Garsat Fennimnim was born in Bavkaholt. Daxdax Pelcordru was mentored by Tampel Ilozanka. Vosibe Thirelesh was mentored by Ibevos Vanfoldru. Yulwen Kapelruk works as a falconer. Folgarmere is a city in Selvannim. Nimquo Wenrukpel was mentored by Relyul Rukyulfen. Garsat Fennimnim was mentored by Selthi Lonimtam. Druthi Daxbrites was born in Thiwenburg. Nimlo Zansattam was mentored by Yulwen Kapelruk. Brivan Rukyuldru works as a tax auditor. Corruk Satvosgar was born in Satgarmere. Vanwen Fenilowen works as a falconer. Relilo Tamlodax was mentored by Daxrel Selvosthi. Ibedru Orurelilo works as a falconer. Selthi Lonimtam works as a tax auditor. Yulvos Lopelsel works as a tax auditor. Voscor Kapelibe works as a perfumer. Eshibe Mirmirtam was born in Thiwenburg. Tammir Zanbavzan was born in Pelibeford. Kailoholt is a city in Tesdaxtam. Tammir Zanbavzan works as a falconer. Briilo Wenvossel works as a perfumer. Thiesh Kaquoka works as a botanist. Rukfen Ibecorthi was born in Daxvanmere. Pelibeford is a city in Tesdaxtam. Selthi Lonimtam was mentored by Druibe Bricorsat. Daxrel Selvosthi was born in Thiyulburg. Ibevos Vanfoldru works as a lighthouse keeper. Eshoru Thioruka was born in Satgarmere. Vosibe Thirelesh was born in Thiyulburg. Vosbav Thivosesh was born in Thiyulburg. Daxdax Pelcordru works as a beekeeper. Folibe Wenorumir was born in Pelibeford. Yulwen Kapelruk was mentored by Relilo Tamlodax. Daxvanmere is a city in Corpelruk. Vosbav Thivosesh works as a bookbinder. Vosruk Tesvosfol works as a lighthouse keeper. Selzan Zandaxilo was born in Satgarmere. Ibevos Vanfoldru was mentored by Ibedru Orurelilo. Yulvos Lopelsel was mentored by Ilodax Gardruesh. Yulvos Lopelsel was born in Oruquoford. Relyul Rukyulfen was mentored by Brivan Rukyuldru. Wenrukford is a city in Folgarnim. Briilo Wenvossel was mentored by Reldax Drutammir. Folibe Wenorumir was mentored by Daxdax Pelcordru. Kafol Selrelbav works as a lighthouse keeper. Vanwen Fenilowen was mentored by Vansel Daxibeilo. Folibe Wenorumir works as a locksmith. Ibevos Vanfoldru was born in Thiwenburg. Daxrel Selvosthi was mentored by Ruktam Eshbavbri. Garka Folfolbri was mentored by Garsat Fennimnim. Yulka Rukquocor works as a beekeeper. Brivan Rukyuldru was mentored by Druthi Daxbrites. Zanvos Nimkafen was mentored by Quopel Vosorutam. Rukfen Ibecorthi was mentored by Eshpel Orunimwen. Tamvos Peldaxtam was mentored by Wenzan Tesselilo. Tampel Ilozanka was mentored by Garka Folfolbri. Kazan Pelfenthi was born in Eshbavwick. Ilodax Gardruesh works as a falconer. Reldax Drutammir works as a lighthouse keeper. Nimlo Zansattam was born in Nimrelford. Zanvos Nimkafen works as a perfumer. Tammir Zanbavzan was mentored by Vanwen Fenilowen. Nimquo Wenrukpel was born in Daxvanmere. Kafol Selrelbav was born in Folgarmere. Yulka Rukquocor was born in Daxvanmere. Rukfen Ibecorthi works as a glassblower. Druibe Bricorsat works as a violin maker. Selzan Zandaxilo was mentored by Eshibe Mirmirtam. Vosbav Thivosesh was mentored by Selzan Zandaxilo. Daxsel Nimvanibe was mentored by Kazan Pelfenthi. Drucormere is a city in Folgarnim. Ruktam Eshbavbri was mentored by Vosruk Tesvosfol. Nimlo Zansattam works as a perfumer. Eshpel Orunimwen works as a glassblower. Eshibe Mirmirtam was mentored by Teslo Wendrugar. Quopel Vosorutam was born in Bavkaholt. Ilodax Gardruesh was born in Nimrelford. Reldax Drutammir was born in Kacorwick. Vosquoholt is a city in Brivannim. Seltam Fenrukdax was mentored by Yulka Rukquocor. Ibedru Orurelilo was born in Kacorwick. Ruktam Eshbavbri works as a glassblower. Briilo Wenvossel was born in Bavcorburg. Vanwen Fenilowen was born in Kailoholt. Druibe Bricorsat was mentored by Zanmir Drudrubri. Garka Folfolbri was born in Vosquoholt. Quopel Vosorutam was mentored by Nimlo Zansattam. Garsat Fennimnim works as a cartographer. Kafol Selrelbav was mentored by Eshoru Thioruka. Zanmir Drudrubri was mentored by Folibe Wenorumir. Druthi Daxbrites works as a glassblower. Eshbavwick is a city in Rukfolmir. Orugar Bavbriibe was born in Eshbavwick. Brivan Rukyuldru was born in Nimrelford. Relyul Rukyulfen was born in Wenrukford. Orugar Bavbriibe was mentored by Vosbav Thivosesh. Relilo Tamlodax was born in Vosquoholt. Vosibe Thirelesh works as a astronomer. Thiyulburg is a city in Rukfolmir. Reldax Drutammir was mentored by Seltam Fenrukdax. Eshoru Thioruka was mentored by Corruk Satvosgar. Corruk Satvosgar was mentored by Zanvos Nimkafen. Druthi Daxbrites was mentored by Yulvos Lopelsel. Eshpel Orunimwen was born in Vosquoholt. Relilo Tamlodax works as a astronomer. Zanvos Nimkafen was born in Eshbavwick. Corruk Satvosgar works as a astronomer. Zanmir Drudrubri was born in Oruquoford. Wenzan Tesselilo was born in Kacorwick. Tampel Ilozanka was born in Bavcorburg. Vansel Daxibeilo was mentored by Thiesh Kaquoka. Daxsel Nimvanibe works as a botanist. Selzan Zandaxilo works as a locksmith. Vosruk Tesvosfol was born in Drucormere. Daxrel Selvosthi works as a locksmith. Tamvos Peldaxtam was born in Wenrukford. Bavcorburg is a city in Brivannim. Teslo Wendrugar was mentored by Daxsel Nimvanibe. Kazan Pelfenthi was mentored by Nimquo Wenrukpel. Tampel Ilozanka works as a beekeeper. Oruquoford is a city in Corpelruk. Relyul Rukyulfen works as a locksmith. Ruktam Eshbavbri was born in Pelibeford. Nimrelford is a city in Folgarnim. Eshoru Thioruka works as a lighthouse keeper. Bavkaholt is a city in Tesdaxtam. Thiesh Kaquoka was mentored by Voscor Kapelibe. Thiwenburg is a city in Rukfolmir. Tamvos Peldaxtam works as a glassblower. Wenzan Tesselilo was mentored by Rukfen Ibecorthi. Thiesh Kaquoka was born in Drucormere. Teslo Wendrugar was born in Kailoholt. Druibe Bricorsat was born in Folgarmere. Voscor Kapelibe was born in Wenrukford. Daxsel Nimvanibe was born in Bavkaholt. Yulwen Kapelruk was born in Bavcorburg. Seltam Fenrukdax works as a beekeeper. Wenzan Tesselilo works as a glassblower. Quopel Vosorutam works as a perfumer. Orugar Bavbriibe works as a lighthouse keeper. Zanmir Drudrubri works as a lighthouse keeper. Seltam Fenrukdax was born in Drucormere. Satgarmere is a city in Brivannim. Daxdax Pelcordru was born in Oruquoford. Yulka Rukquocor was mentored by Kafol Selrelbav. Vansel Daxibeilo was born in Folgarmere. Eshibe Mirmirtam works as a glassblower. Kacorwick is a city in Selvannim. Teslo Wendrugar works as a falconer. Voscor Kapelibe was mentored by Tammir Zanbavzan. Ilodax Gardruesh was mentored by Vosibe Thirelesh. Nimquo Wenrukpel works as a botanist. Garka Folfolbri works as a astronomer. Vansel Daxibeilo works as a botanist. Selthi Lonimtam was born in Kailoholt. Kazan Pelfenthi works as a astronomer. Vosruk Tesvosfol was mentored by Tamvos Peldaxtam. Ibedru Orurelilo was mentored by Orugar Bavbriibe.",
+ "questions": [
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Tampel Ilozanka born?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Tampel Ilozanka?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Tampel Ilozanka do for a living?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Tampel Ilozanka?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Tampel Ilozanka?",
+   "a": "Garka Folfolbri"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Tampel Ilozanka?",
+   "a": "Garka Folfolbri"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Rukfen Ibecorthi born?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Rukfen Ibecorthi?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Rukfen Ibecorthi do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Rukfen Ibecorthi?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Rukfen Ibecorthi?",
+   "a": "Eshpel Orunimwen"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Rukfen Ibecorthi?",
+   "a": "Eshpel Orunimwen"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Eshoru Thioruka born?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Eshoru Thioruka?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Eshoru Thioruka do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Eshoru Thioruka?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Eshoru Thioruka?",
+   "a": "Corruk Satvosgar"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Eshoru Thioruka?",
+   "a": "Corruk Satvosgar"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Kazan Pelfenthi born?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Kazan Pelfenthi?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Kazan Pelfenthi do for a living?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Kazan Pelfenthi?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Kazan Pelfenthi?",
+   "a": "Nimquo Wenrukpel"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Kazan Pelfenthi?",
+   "a": "Nimquo Wenrukpel"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Garsat Fennimnim born?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Garsat Fennimnim?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Garsat Fennimnim do for a living?",
+   "a": "cartographer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Garsat Fennimnim?",
+   "a": "cartographer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Garsat Fennimnim?",
+   "a": "Selthi Lonimtam"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Garsat Fennimnim?",
+   "a": "Selthi Lonimtam"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Vanwen Fenilowen born?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Vanwen Fenilowen?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Vanwen Fenilowen do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Vanwen Fenilowen?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Vanwen Fenilowen?",
+   "a": "Vansel Daxibeilo"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Vanwen Fenilowen?",
+   "a": "Vansel Daxibeilo"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Yulwen Kapelruk born?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Yulwen Kapelruk?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Yulwen Kapelruk do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Yulwen Kapelruk?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Yulwen Kapelruk?",
+   "a": "Relilo Tamlodax"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Yulwen Kapelruk?",
+   "a": "Relilo Tamlodax"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Vosbav Thivosesh born?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Vosbav Thivosesh?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Vosbav Thivosesh do for a living?",
+   "a": "bookbinder"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Vosbav Thivosesh?",
+   "a": "bookbinder"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Vosbav Thivosesh?",
+   "a": "Selzan Zandaxilo"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Vosbav Thivosesh?",
+   "a": "Selzan Zandaxilo"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Seltam Fenrukdax born?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Seltam Fenrukdax?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Seltam Fenrukdax do for a living?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Seltam Fenrukdax?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Seltam Fenrukdax?",
+   "a": "Yulka Rukquocor"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Seltam Fenrukdax?",
+   "a": "Yulka Rukquocor"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Vosibe Thirelesh born?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Vosibe Thirelesh?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Vosibe Thirelesh do for a living?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Vosibe Thirelesh?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Vosibe Thirelesh?",
+   "a": "Ibevos Vanfoldru"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Vosibe Thirelesh?",
+   "a": "Ibevos Vanfoldru"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Relilo Tamlodax born?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Relilo Tamlodax?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Relilo Tamlodax do for a living?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Relilo Tamlodax?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Relilo Tamlodax?",
+   "a": "Daxrel Selvosthi"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Relilo Tamlodax?",
+   "a": "Daxrel Selvosthi"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Yulka Rukquocor born?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Yulka Rukquocor?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Yulka Rukquocor do for a living?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Yulka Rukquocor?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Yulka Rukquocor?",
+   "a": "Kafol Selrelbav"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Yulka Rukquocor?",
+   "a": "Kafol Selrelbav"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Quopel Vosorutam born?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Quopel Vosorutam?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Quopel Vosorutam do for a living?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Quopel Vosorutam?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Quopel Vosorutam?",
+   "a": "Nimlo Zansattam"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Quopel Vosorutam?",
+   "a": "Nimlo Zansattam"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Druthi Daxbrites born?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Druthi Daxbrites?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Druthi Daxbrites do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Druthi Daxbrites?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Druthi Daxbrites?",
+   "a": "Yulvos Lopelsel"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Druthi Daxbrites?",
+   "a": "Yulvos Lopelsel"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Zanvos Nimkafen born?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Zanvos Nimkafen?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Zanvos Nimkafen do for a living?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Zanvos Nimkafen?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Zanvos Nimkafen?",
+   "a": "Quopel Vosorutam"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Zanvos Nimkafen?",
+   "a": "Quopel Vosorutam"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Ibevos Vanfoldru born?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Ibevos Vanfoldru?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Ibevos Vanfoldru do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Ibevos Vanfoldru?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Ibevos Vanfoldru?",
+   "a": "Ibedru Orurelilo"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Ibevos Vanfoldru?",
+   "a": "Ibedru Orurelilo"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Nimlo Zansattam born?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Nimlo Zansattam?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Nimlo Zansattam do for a living?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Nimlo Zansattam?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Nimlo Zansattam?",
+   "a": "Yulwen Kapelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Nimlo Zansattam?",
+   "a": "Yulwen Kapelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Tamvos Peldaxtam born?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Tamvos Peldaxtam?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Tamvos Peldaxtam do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Tamvos Peldaxtam?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Tamvos Peldaxtam?",
+   "a": "Wenzan Tesselilo"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Tamvos Peldaxtam?",
+   "a": "Wenzan Tesselilo"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Eshibe Mirmirtam born?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Eshibe Mirmirtam?",
+   "a": "Thiwenburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Eshibe Mirmirtam do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Eshibe Mirmirtam?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Eshibe Mirmirtam?",
+   "a": "Teslo Wendrugar"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Eshibe Mirmirtam?",
+   "a": "Teslo Wendrugar"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Brivan Rukyuldru born?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Brivan Rukyuldru?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Brivan Rukyuldru do for a living?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Brivan Rukyuldru?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Brivan Rukyuldru?",
+   "a": "Druthi Daxbrites"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Brivan Rukyuldru?",
+   "a": "Druthi Daxbrites"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Kafol Selrelbav born?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Kafol Selrelbav?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Kafol Selrelbav do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Kafol Selrelbav?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Kafol Selrelbav?",
+   "a": "Eshoru Thioruka"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Kafol Selrelbav?",
+   "a": "Eshoru Thioruka"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Zanmir Drudrubri born?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Zanmir Drudrubri?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Zanmir Drudrubri do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Zanmir Drudrubri?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Zanmir Drudrubri?",
+   "a": "Folibe Wenorumir"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Zanmir Drudrubri?",
+   "a": "Folibe Wenorumir"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Selthi Lonimtam born?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Selthi Lonimtam?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Selthi Lonimtam do for a living?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Selthi Lonimtam?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Selthi Lonimtam?",
+   "a": "Druibe Bricorsat"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Selthi Lonimtam?",
+   "a": "Druibe Bricorsat"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Relyul Rukyulfen born?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Relyul Rukyulfen?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Relyul Rukyulfen do for a living?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Relyul Rukyulfen?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Relyul Rukyulfen?",
+   "a": "Brivan Rukyuldru"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Relyul Rukyulfen?",
+   "a": "Brivan Rukyuldru"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Daxdax Pelcordru born?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Daxdax Pelcordru?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Daxdax Pelcordru do for a living?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Daxdax Pelcordru?",
+   "a": "beekeeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Daxdax Pelcordru?",
+   "a": "Tampel Ilozanka"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Daxdax Pelcordru?",
+   "a": "Tampel Ilozanka"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Ilodax Gardruesh born?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Ilodax Gardruesh?",
+   "a": "Nimrelford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Ilodax Gardruesh do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Ilodax Gardruesh?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Ilodax Gardruesh?",
+   "a": "Vosibe Thirelesh"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Ilodax Gardruesh?",
+   "a": "Vosibe Thirelesh"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Wenzan Tesselilo born?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Wenzan Tesselilo?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Wenzan Tesselilo do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Wenzan Tesselilo?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Wenzan Tesselilo?",
+   "a": "Rukfen Ibecorthi"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Wenzan Tesselilo?",
+   "a": "Rukfen Ibecorthi"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Yulvos Lopelsel born?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Yulvos Lopelsel?",
+   "a": "Oruquoford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Yulvos Lopelsel do for a living?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Yulvos Lopelsel?",
+   "a": "tax auditor"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Yulvos Lopelsel?",
+   "a": "Ilodax Gardruesh"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Yulvos Lopelsel?",
+   "a": "Ilodax Gardruesh"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Daxsel Nimvanibe born?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Daxsel Nimvanibe?",
+   "a": "Bavkaholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Daxsel Nimvanibe do for a living?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Daxsel Nimvanibe?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Daxsel Nimvanibe?",
+   "a": "Kazan Pelfenthi"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Daxsel Nimvanibe?",
+   "a": "Kazan Pelfenthi"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Briilo Wenvossel born?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Briilo Wenvossel?",
+   "a": "Bavcorburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Briilo Wenvossel do for a living?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Briilo Wenvossel?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Briilo Wenvossel?",
+   "a": "Reldax Drutammir"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Briilo Wenvossel?",
+   "a": "Reldax Drutammir"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Teslo Wendrugar born?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Teslo Wendrugar?",
+   "a": "Kailoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Teslo Wendrugar do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Teslo Wendrugar?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Teslo Wendrugar?",
+   "a": "Daxsel Nimvanibe"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Teslo Wendrugar?",
+   "a": "Daxsel Nimvanibe"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Eshpel Orunimwen born?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Eshpel Orunimwen?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Eshpel Orunimwen do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Eshpel Orunimwen?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Eshpel Orunimwen?",
+   "a": "Briilo Wenvossel"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Eshpel Orunimwen?",
+   "a": "Briilo Wenvossel"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Ibedru Orurelilo born?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Ibedru Orurelilo?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Ibedru Orurelilo do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Ibedru Orurelilo?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Ibedru Orurelilo?",
+   "a": "Orugar Bavbriibe"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Ibedru Orurelilo?",
+   "a": "Orugar Bavbriibe"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Selzan Zandaxilo born?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Selzan Zandaxilo?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Selzan Zandaxilo do for a living?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Selzan Zandaxilo?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Selzan Zandaxilo?",
+   "a": "Eshibe Mirmirtam"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Selzan Zandaxilo?",
+   "a": "Eshibe Mirmirtam"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Nimquo Wenrukpel born?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Nimquo Wenrukpel?",
+   "a": "Daxvanmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Nimquo Wenrukpel do for a living?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Nimquo Wenrukpel?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Nimquo Wenrukpel?",
+   "a": "Relyul Rukyulfen"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Nimquo Wenrukpel?",
+   "a": "Relyul Rukyulfen"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Vosruk Tesvosfol born?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Vosruk Tesvosfol?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Vosruk Tesvosfol do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Vosruk Tesvosfol?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Vosruk Tesvosfol?",
+   "a": "Tamvos Peldaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Vosruk Tesvosfol?",
+   "a": "Tamvos Peldaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Tammir Zanbavzan born?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Tammir Zanbavzan?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Tammir Zanbavzan do for a living?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Tammir Zanbavzan?",
+   "a": "falconer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Tammir Zanbavzan?",
+   "a": "Vanwen Fenilowen"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Tammir Zanbavzan?",
+   "a": "Vanwen Fenilowen"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Thiesh Kaquoka born?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Thiesh Kaquoka?",
+   "a": "Drucormere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Thiesh Kaquoka do for a living?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Thiesh Kaquoka?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Thiesh Kaquoka?",
+   "a": "Voscor Kapelibe"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Thiesh Kaquoka?",
+   "a": "Voscor Kapelibe"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Corruk Satvosgar born?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Corruk Satvosgar?",
+   "a": "Satgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Corruk Satvosgar do for a living?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Corruk Satvosgar?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Corruk Satvosgar?",
+   "a": "Zanvos Nimkafen"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Corruk Satvosgar?",
+   "a": "Zanvos Nimkafen"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Ruktam Eshbavbri born?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Ruktam Eshbavbri?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Ruktam Eshbavbri do for a living?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Ruktam Eshbavbri?",
+   "a": "glassblower"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Ruktam Eshbavbri?",
+   "a": "Vosruk Tesvosfol"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Ruktam Eshbavbri?",
+   "a": "Vosruk Tesvosfol"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Voscor Kapelibe born?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Voscor Kapelibe?",
+   "a": "Wenrukford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Voscor Kapelibe do for a living?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Voscor Kapelibe?",
+   "a": "perfumer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Voscor Kapelibe?",
+   "a": "Tammir Zanbavzan"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Voscor Kapelibe?",
+   "a": "Tammir Zanbavzan"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Garka Folfolbri born?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Garka Folfolbri?",
+   "a": "Vosquoholt"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Garka Folfolbri do for a living?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Garka Folfolbri?",
+   "a": "astronomer"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Garka Folfolbri?",
+   "a": "Garsat Fennimnim"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Garka Folfolbri?",
+   "a": "Garsat Fennimnim"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Folibe Wenorumir born?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Folibe Wenorumir?",
+   "a": "Pelibeford"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Folibe Wenorumir do for a living?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Folibe Wenorumir?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Folibe Wenorumir?",
+   "a": "Daxdax Pelcordru"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Folibe Wenorumir?",
+   "a": "Daxdax Pelcordru"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Vansel Daxibeilo born?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Vansel Daxibeilo?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Vansel Daxibeilo do for a living?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Vansel Daxibeilo?",
+   "a": "botanist"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Vansel Daxibeilo?",
+   "a": "Thiesh Kaquoka"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Vansel Daxibeilo?",
+   "a": "Thiesh Kaquoka"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Daxrel Selvosthi born?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Daxrel Selvosthi?",
+   "a": "Thiyulburg"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Daxrel Selvosthi do for a living?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Daxrel Selvosthi?",
+   "a": "locksmith"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Daxrel Selvosthi?",
+   "a": "Ruktam Eshbavbri"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Daxrel Selvosthi?",
+   "a": "Ruktam Eshbavbri"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Orugar Bavbriibe born?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Orugar Bavbriibe?",
+   "a": "Eshbavwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Orugar Bavbriibe do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Orugar Bavbriibe?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Orugar Bavbriibe?",
+   "a": "Vosbav Thivosesh"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Orugar Bavbriibe?",
+   "a": "Vosbav Thivosesh"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Druibe Bricorsat born?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Druibe Bricorsat?",
+   "a": "Folgarmere"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Druibe Bricorsat do for a living?",
+   "a": "violin maker"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Druibe Bricorsat?",
+   "a": "violin maker"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Druibe Bricorsat?",
+   "a": "Zanmir Drudrubri"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Druibe Bricorsat?",
+   "a": "Zanmir Drudrubri"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "Where was Reldax Drutammir born?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "city",
+   "split": "train",
+   "q": "What is the birthplace of Reldax Drutammir?",
+   "a": "Kacorwick"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What does Reldax Drutammir do for a living?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "prof",
+   "split": "train",
+   "q": "What is the profession of Reldax Drutammir?",
+   "a": "lighthouse keeper"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who was the mentor of Reldax Drutammir?",
+   "a": "Seltam Fenrukdax"
+  },
+  {
+   "type": "direct",
+   "rel": "mentor",
+   "split": "train",
+   "q": "Who mentored Reldax Drutammir?",
+   "a": "Seltam Fenrukdax"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Kailoholt in?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Kailoholt?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Thiyulburg in?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Thiyulburg?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Satgarmere in?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Satgarmere?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Wenrukford in?",
+   "a": "Folgarnim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Wenrukford?",
+   "a": "Folgarnim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Daxvanmere in?",
+   "a": "Corpelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Daxvanmere?",
+   "a": "Corpelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Kacorwick in?",
+   "a": "Selvannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Kacorwick?",
+   "a": "Selvannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Pelibeford in?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Pelibeford?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Thiwenburg in?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Thiwenburg?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Vosquoholt in?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Vosquoholt?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Nimrelford in?",
+   "a": "Folgarnim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Nimrelford?",
+   "a": "Folgarnim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Oruquoford in?",
+   "a": "Corpelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Oruquoford?",
+   "a": "Corpelruk"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Folgarmere in?",
+   "a": "Selvannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Folgarmere?",
+   "a": "Selvannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Bavkaholt in?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Bavkaholt?",
+   "a": "Tesdaxtam"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Eshbavwick in?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Eshbavwick?",
+   "a": "Rukfolmir"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Bavcorburg in?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Bavcorburg?",
+   "a": "Brivannim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "Which country is Drucormere in?",
+   "a": "Folgarnim"
+  },
+  {
+   "type": "direct",
+   "rel": "country",
+   "split": "train",
+   "q": "In what country is the city of Drucormere?",
+   "a": "Folgarnim"
+  }
+ ]
+}

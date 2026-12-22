@@ -9,6 +9,10 @@ created: 2026-12-18
 status: draft
 ---
 
+
+> [!info] Repo
+> Code, transcripts and results: [akashgit/parametric-wake-sleep](https://github.com/akashgit/parametric-wake-sleep) (public). Local clone: `~/frontier-math/wake-sleep`.
+
 # Parametric Wake–Sleep — Models That Reason in Weight Space
 
 Part of Frontier Math Journey — Hub. Sibling of Learning on the Fly — Continual Learning for Frontier Proof Search.
@@ -412,3 +416,37 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 - **Audit:** no gradients or optimizers. The fitted objects are ridge maps **activation → activation** (targets are internal read-outs of the definition, never answers) plus a context probe. That's within the rules, but it is in effect **closed-form, layer-wise context distillation**, a regression rather than hand-reasoned circuitry like run 1. Opus's contribution is the decomposition (what to regress, at which site, onto what), not each weight.
 - > [!important] Reading
   > This is the cleanest "sleep" so far. **The awake computation is literally the attention read-out of the context, and it can be moved into MLP key→value memory**, layer by layer, without examples or gradients. The skill is then phrasing-invariant (99.3% on the unseen phrasing) and leaves `+` intact. Run 1 consolidated an *episode* (a template). Run 2 consolidated the *source* (the definition's contribution to every computation), and the model re-derives the rule from it. That is a concrete, mechanistic answer to "how do you convert in-context reasoning into weights": **KV/recurrent state → MLP memory**. Open: ⊕/⊗ spill-over (the gate needs negatives for look-alike symbols); does it scale to multi-rule or multi-step contexts (e.g. a lemma from a proof)?
+
+## Where we are and what's next (2026-12-22)
+
+> [!summary] Status against the original goal
+> The original goal was to show that **Opus can offload work to a trainable model whose weights it can access**: communicating through activations and weight edits, not text. There is now reasonable evidence for this:
+> - Opus *creates* a new skill in a network with zero examples (transformer subtraction, 4/4 exhaustive).
+> - Opus *consolidates* an in-context skill into a real LLM's weights without interference (⊛, run 2: 75.4% no-def, 99.3% unseen phrasing, `+` and GSM8K retained).
+> - Activations are the necessary channel (weights-only arm: 1/4).
+> - This goes past *Sparks of WSP*'s limitation (removes obstacles, doesn't add capability), with one qualification: on Qwen, the skill's *source* was in context, so that's consolidation, not creation from nothing.
+
+### Open questions raised (to discuss before running)
+1. **Harder tasks.** ⊛ is a one-line rule. Candidates: multi-step procedures (a novel cipher or number system, a new game's rules), a new mathematical definition with consequences, a new API or library from docs.
+2. **Knowledge, not just skills.** Offload *facts*: a document of synthetic, unpretrainable facts, tested by paraphrased QA, reversal, multi-hop and retention. This is also the cleanest "Opus offloads memory" setup: Opus reads, writes the content into Qwen, and later queries Qwen (E4 read-back).
+3. **LoRA vs full edits.** Our edits are already low-rank and structured (rank-48 gated blocks in repurposed neurons). What matters is (a) the *parameterization*: in place vs additive modules, which are removable, stackable and form a library; and (b) *how the numbers are found*: construction, closed form, or gradients. Test both as ablations.
+4. **Make it a learning algorithm.** Don't discard gradients or forward passes when they're available. Opus designs the *structure* (sites, targets = awake activations, gate, negatives that protect neighbouring skills), and an optimizer fits the *numbers* against an activation-matching objective. Opus diagnoses failures through activations and iterates. Endpoint: an amortized or self-run sleep procedure.
+
+### Plan (revised)
+- **A. Baselines:** gradient context distillation on ⊛ (KL to the awake model), plus LoRA CD.
+- **B. Automate run 2's recipe** (no Opus) and test generality and capacity: N rules or fact sets into one model.
+- **C. Knowledge offload:** synthetic-facts document. Methods: closed-form recipe, gradient CD, LoRA, hybrid (Opus-designed objective + optimizer). Tests: paraphrase, reversal, multi-hop, retention, Opus read-back.
+- **D. Harder skill:** a multi-step procedure defined in context.
+- **E. Chained wake–sleep (E2):** f₁ slept → f₂ defined via f₁ → slept → … Does depth with sleep exceed depth in context alone?
+- Running: composition repair (calculus of edits).
+
+### 2026-12-22: E3, composition repair (`compose_repair/`, edit `DxC`, 12/25 passes)
+- **Task:** given R1 and D (each good alone; naive D∘R1 = 29.0% / 99.4% cap), produce one edit that beats both in thinking mode.
+- **Diagnosis (verified with activations; confirms and extends my hypothesis):**
+  1. R1's loop-exit term was anchored on *base* hidden states and suppresses the close token by −94 to −160 logits at every natural-closure position, so R1 can only close via the loop detector.
+  2. D projects out exactly the components of R1's loop direction `d` that grow during repetition. The loop score is >0 in 40% of loop texts under base states and in **0%** under D states.
+  3. Together, neither exit works, so the model restates `\boxed{}` until the cap.
+- **Transport:** re-derive the loop direction **in D's activation space** (shrinkage LDA on D's loop vs healthy states; only 2.5% of its energy lies in D's removed subspace). Anchor it at D's *natural closure* positions so that natural closures are untouched. Set the gain by simulating the per-token close hazard under the exact sampler. Drop R1's re-routing. Changes: D's projections + 1 lm_head row (1,022 entries).
+- **Result (held-out MATH-500, thinking):** **56.8%**, cap hits **16.4%**, looping 8.8%. Compare D 57.6% / 25.4%, R1 53.4% / 34%, naive 29.0% / 99.4%. GSM8K (thinking) 73.5%. Prediction was 61% (59–63) and 17–19% cap: the cap was predicted correctly, accuracy was over-predicted, and it does **not** beat D (difference within noise, SE ≈ 2.2).
+- > [!important] Reading
+  > Composition *can* be repaired by **transporting** an edit, i.e. re-deriving its probe in the other edit's coordinate system. That removed the disaster and gave the fewest cap hits of any edit. But the extra loop exits didn't convert into extra correct answers: the rescued problems are mostly ones the model gets wrong anyway. For the "calculus": edits are coordinate-dependent objects, and composition = transport + re-anchoring. Opus did that from activations in 12 passes.

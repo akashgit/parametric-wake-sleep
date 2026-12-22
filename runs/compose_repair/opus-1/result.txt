@@ -1,0 +1,2 @@
+crep_opus-1_think_math500 {'accuracy': 0.568, 'hit_max_tokens': 0.164, 'looping': 0.088}
+crep_opus-1_think_gsm8k {'accuracy': 0.735, 'hit_max_tokens': 0.015, 'looping': 0.015}
