@@ -1,0 +1,2 @@
+#!/bin/sh
+E0C_PORT=9194 exec python3 "/Users/USER/frontier-math/wake-sleep/e0c/client.py" "$@"

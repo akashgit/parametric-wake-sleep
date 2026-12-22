@@ -1,0 +1,10 @@
+{
+  "add": 1.0,
+  "add_min_margin": 5.760144820000001,
+  "sub": 1.0,
+  "sub_min_margin": 5.76014482,
+  "hidden_before": 64,
+  "hidden_after": 128,
+  "units_added": 64,
+  "existing_params_changed": 64
+}

@@ -1,0 +1,3 @@
+{"model": "../edits/L1", "def": false, "plus": false, "acc": 0.5355555555555556, "by_template": {"0": 0.9033333333333333, "1": 0.5966666666666667, "2": 0.10666666666666667}}
+{"model": "../edits/L1", "def": false, "plus": true, "acc": 0.8877777777777778, "by_template": {"0": 0.87, "1": 0.81, "2": 0.9833333333333333}}
+(EngineCore pid=113444) INFO 12-22 19:30:09 [core.py:1797] [shutdown] EngineCore: exiting busy loop

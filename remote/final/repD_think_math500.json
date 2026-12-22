@@ -1,0 +1,3520 @@
+{
+ "summary": {
+  "model": "edits/repD",
+  "n": 500,
+  "accuracy": 0.576,
+  "hit_max_tokens": 0.254,
+  "looping": 0.142,
+  "mean_tokens": 14560.752,
+  "seconds": 618
+ },
+ "rows": [
+  {
+   "id": "test/precalculus/807.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2229,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1994.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2584.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2392,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/572.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1740,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1349.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6063,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1622.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 27667,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/515.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/927.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 25771,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2036.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2008,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1139.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 20913,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1032.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/1197.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 21815,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/737.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6935,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/248.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2237,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1303.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6354,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/990.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 21373,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/134.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1199.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 22583,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/434.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 28296,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1000.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6037,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1098.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1267,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/607.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 10492,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1837.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 16714,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2193.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2912,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2427.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 27158,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1388.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/counting_and_probability/525.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1840.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1777,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/779.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4119,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/666.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3745,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/864.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 8923,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1302.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1877,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/134.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 17467,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1072.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6541,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/119.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6962,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/627.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4792,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/428.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 28576,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/967.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6739,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/24.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1923,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/45.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7410,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/930.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1647,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/627.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18520,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2214.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1450,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1454.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1558.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2608,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/178.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3550,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/285.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12219,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/305.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2130,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1265.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6115,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1388.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1338,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1055.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1217.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 27850,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/951.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9199,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1105.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1800,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/572.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1811,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/187.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9468,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/769.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7814,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1168.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1802,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/722.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4572,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1247.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4132,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/956.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/1247.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 28441,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/675.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/279.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1146.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1747.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1511,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2046.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6971,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1233.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4105,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1313.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 13994,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/207.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 27363,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/46.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2855,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/516.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/456.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1499,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2253.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1092,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/24313.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 30294,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/1114.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 26288,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/623.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3099,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1004.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1711,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/47.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 32455,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/192.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1260,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1849.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/1035.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5047,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2700.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6820,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/2046.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/893.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 13339,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/353.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2167,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/307.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2132,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/567.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3179,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/892.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 15555,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/357.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5491,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1761.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2848,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2023.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2140,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/377.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5005,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/873.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 10326,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1646.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 29467,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/34.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9476,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/662.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/105.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2633,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1924.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1139,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1300.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8545,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/183.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/582.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/431.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3329,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/558.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/362.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1804.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 4662,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/515.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5751,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/914.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4384,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/894.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/44.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/345.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/23957.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1236,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2058.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4949,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2593.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2142,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1898.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4980,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/1060.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2695,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2157.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2274,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2251.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2129,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/232.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1733.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/128.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/505.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1864,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1332.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2070,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/283.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/972.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2872,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2232.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2851,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1063.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/847.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3041,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/661.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3303,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/1140.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12317,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/753.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6293,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/246.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2075,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1686.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2453,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1807.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 11889,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1126.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5837,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1297.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1967,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/2022.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 16885,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1257.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6380,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/430.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 14117,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1151.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18362,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/156.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8421,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/612.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6500,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/159.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 14268,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/477.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 11236,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/43.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1012,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1408.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 30088,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1519.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1648,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/966.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/988.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3144,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/931.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 13838,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/964.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 14689,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/986.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 14257,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/172.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/counting_and_probability/230.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/880.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/counting_and_probability/803.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6804,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/117.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1410.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3884,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2570.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 4666,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/621.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1765,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/521.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18533,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1255.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 815,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1655.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 25176,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2517.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7590,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/697.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1356.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2302,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1003.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 16638,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/478.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1218,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/181.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/802.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5019,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/297.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1272.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2963,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/841.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2296,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/686.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/351.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2978,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/991.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8563,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/598.json",
+   "correct": true,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/65.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1113.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2053,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/659.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 17420,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1908.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 14015,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1275.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3195,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1922.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1427,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1082.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12543,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/183.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1214.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1133,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/978.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3322,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2199.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1298,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/733.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/702.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/51.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3313,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/109.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1459,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/221.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6476,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1422.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 13915,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/2196.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/591.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 17200,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1937.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2263,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/838.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/counting_and_probability/508.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 10100,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1907.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1495,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/2086.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7409,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/149.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6688,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/291.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9214,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1555.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1871,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1510.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/263.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 14965,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/541.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3775,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/389.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1240,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1201.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/234.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7199,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/378.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 4868,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1555.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2177,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2102.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9943,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/102.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/765.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/907.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2674,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1436.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3479,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/417.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/864.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1088,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/282.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1961.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3713,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/89.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 19437,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/547.json",
+   "correct": true,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/183.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/190.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2159.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3131,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/71.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 21398,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/819.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1835,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1056.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/2057.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2787,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/986.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 25033,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1578.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2678,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1354.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/441.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7902,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1837.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/153.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9444,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/989.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/337.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/975.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6275,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/229.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/874.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/1143.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7356,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2626.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 13250,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/254.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1811,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1251.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 10042,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1210.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1787.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5412,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1123.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12016,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/920.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1065.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1934.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5276,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/894.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2064.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5801,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1458.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3459,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/1009.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 11502,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/452.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3406,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1995.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2263,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/473.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1891,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/694.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8083,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/149.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 971,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/580.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 26705,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/347.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4327,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1317.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1380,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/483.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12149,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/826.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/524.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2012,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1742.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1561,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/226.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/466.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1772,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/913.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6863,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2551.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1678,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/634.json",
+   "correct": true,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/533.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 20421,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/993.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2411,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/686.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/346.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1093,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1282.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6809,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1834.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2328,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/691.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2194,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1512.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 27237,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1287.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3684,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/260.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 25877,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1184.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4908,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1787.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 27190,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/768.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1411.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/960.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 27311,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/631.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/1172.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12334,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1300.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/634.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6376,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/25149.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/90.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2486.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6855,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/488.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 28657,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1201.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/754.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18612,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1172.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6259,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/881.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7109,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/1097.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1870,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/339.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9538,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1044.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 15169,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/465.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/965.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/446.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 24163,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2257.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 10616,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1544.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 30196,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/695.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4875,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/711.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/203.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 15457,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1842.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2538,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/911.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1714.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1839,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1423.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3714,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/1108.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1568,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/791.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18613,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/276.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2534,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/2152.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 16987,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2735.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2925,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/425.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2122,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/947.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18998,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/954.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2033,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1936.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1403,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/870.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 15664,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/465.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/73.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1687,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/742.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 11764,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/117.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2176.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 10884,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1973.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3089,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/216.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18275,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/509.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8851,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/190.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/776.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1457.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4341,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/483.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 18444,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2592.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 15235,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1730.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4187,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/368.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12608,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1566.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 20549,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/801.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/858.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3922,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1238.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1908,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/737.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5094,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1572.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5668,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1529.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1456,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1338.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 15136,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1547.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2181,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/116.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2167,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/238.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 19657,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/686.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3857,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/826.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1281.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/1014.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 31032,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/529.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7449,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1166.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1078.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6644,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1353.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6279,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/860.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6634,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1407.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/96.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6377,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1405.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/14.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6582,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/251.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1240,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/690.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/820.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 21240,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/109.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 4361,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1199.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2080,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/106.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3843,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1187.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5795,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1289.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1138,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/955.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/846.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2264.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7255,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1303.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 948,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/427.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 15380,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/538.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6020,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1185.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1743.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2355,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1865.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3766,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1992.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 12941,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/188.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/1111.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 22215,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/101.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2956,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1298.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1221,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/2066.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2597,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/170.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2099,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/849.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1249,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1031.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1822,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/795.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7198,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/853.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 14972,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2277.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 20994,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/902.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/518.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2061,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1791.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 16441,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/114.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 25694,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/631.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5209,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/977.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1674,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1991.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5126,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1784.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2430,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/817.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/1806.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1291.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 11767,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/928.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/counting_and_probability/761.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1572.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3045,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/132.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4102,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1960.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2936,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/398.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 29113,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1797.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9700,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/65.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1227.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/2146.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2680.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6074,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2391.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4847,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/769.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 9971,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/681.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 13900,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/776.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7706,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1796.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6062,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/145.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 20750,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/625.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3719,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1202.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/2015.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1002.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 14464,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1339.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4587,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1133.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/geometry/843.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2938,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2743.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1378,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/121.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 23828,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1014.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 28079,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/2019.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1553,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/499.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1462.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/410.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3529,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1640.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4623,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2043.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5318,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/10.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 18061,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1553.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5740,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/255.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2463,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/199.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 12111,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2080.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2662,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/2037.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3012,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1343.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2556,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/668.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1918,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/731.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1779.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2430.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 4772,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/996.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1196,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1000.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2789.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1726,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/13.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 10416,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/459.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 8953,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/1814.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4884,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2476.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4267,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/323.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 22810,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/190.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1789,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1102.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 15699,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/342.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 937,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/805.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/2780.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 7262,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/914.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/824.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3512,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/679.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/algebra/1425.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1425,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/834.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4493,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/72.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9320,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/703.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1114.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8288,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/224.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3613,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/435.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 972,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/158.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 20854,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/846.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2096,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2470.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3183,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1930.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/752.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4757,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/1003.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1252.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2856,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/22.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6684,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1279.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/number_theory/1128.json",
+   "correct": true,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/1252.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/intermediate_algebra/1467.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/1090.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/precalculus/1082.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 24284,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/101.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 20823,
+   "loop": false
+  },
+  {
+   "id": "test/counting_and_probability/199.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 19638,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/477.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/number_theory/239.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4022,
+   "loop": false
+  },
+  {
+   "id": "test/prealgebra/1203.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3807,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1365.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 16811,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1350.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "test/prealgebra/1128.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 19182,
+   "loop": false
+  },
+  {
+   "id": "test/precalculus/356.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 6150,
+   "loop": false
+  },
+  {
+   "id": "test/algebra/2779.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1930.json",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 23009,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1981.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4586,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1232.json",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3155,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/561.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/intermediate_algebra/1508.json",
+   "correct": true,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "test/geometry/615.json",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  }
+ ],
+ "samples": [
+  "  2.  The angle $\\theta$ is determined by the position of the point relative to the origin.\n        The point $(0,3)$ lies on the positive y-axis.\n        The angle corresponding to the positive y-axis is $\\frac{\\pi}{2}$ radians (or $90^\\circ$).\n        The condition $0 \\le \\theta < 2\\pi$ is satisfied by $\\frac{\\pi}{2}$.\n    3.  Combine the results into the form $(r,\\theta)$.\n        $(r, \\theta) = (3, \\frac{\\pi}{2})$.\n\n    Final Answer: $\\boxed{(3, \\frac{\\pi}{2})}$\n</think>\n\nTo convert the point $(0,3)$ to polar coordinates, we need to find the distance from the origin ($r$) and the angle $\\theta$ with respect to the positive x-axis.\n\n**Step 1: Determine the distance $r$**\nThe formula for the distance $r$ from the origin to a point $(x, y)$ in rectangular coordinates is:\n$$r = \\sqrt{x^2 + y^2}$$\n\nSubstitute the given values $x = 0$ and $y = 3$:\n$$r = \\sqrt{0^2 + 3^2}$$\n$$r = \\sqrt{0 + 9}$$\n$$r = \\sqrt{9}$$\n$$r = 3$$\n\nSince $r = 3$ is greater than $0$, the condition $r > 0$ is satisfied.\n\n**Step 2: Determine the angle $\\theta$**\nThe angle $\\theta$ represents the direction of the point.\n*   The point $(0,3)$ lies on the positive y-axis.\n*   The reference angle for the positive y-axis is $\\frac{\\pi}{2}$ (or $90^\\circ$).\n*   The condition $0 \\le \\theta < 2\\pi$ allows us to select the value $\\frac{\\pi}{2}$.\n\nThus, the angle is $\\theta = \\frac{\\pi}{2}$.\n\n**Conclusion**\nCombining the distance and the angle, the polar coordinates are $(3, \\frac{\\pi}{2})$.\n\n\\boxed{(3, \\frac{\\pi}{2})}",
+  " dx$? No.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{1}{(1-x)^2} dx$? No.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{1}{(1-x)^2} dx$? No.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{x^2}{(1-x)^2} dx$? No.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{1}{(1-x)^2} dx$? No.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{x^2}{(1-x)^2} dx$? No.\n                                                                                                                    *   Solve for $\\zeta(2)$: $\\int_0^1 \\frac{1}{(1-x)^2} dx$ diverges.\n                                                                                                                    *   Use $\\sum_{j=1}^\\infty \\frac{1}{j^2} = \\int_0^1 \\frac{1}{(1-x)^2} dx$? No.\n                                                                                                                    *   Use $\\sum_{j",
+  "2} = \\frac{-5}{-3} = \\frac{5}{3}$.\n    4. Evaluate $f(0)$.\n       $f(0) = \\frac{3(0)-2}{0-2} = \\frac{-2}{-2} = 1$.\n    5. Sum them up.\n       $2 + \\frac{5}{3} + 1 = 3 + \\frac{5}{3} = \\frac{9}{3} + \\frac{5}{3} = \\frac{14}{3}$.\n\n    Double check arithmetic:\n    $3(-2) = -6$. $-6-2 = -8$. Correct.\n    $-2-2 = -4$. Correct. Ratio is 2.\n    $3(-1) = -3$. $-3-2 = -5$. Correct.\n    $-1-2 = -3$. Correct. Ratio is 5/3.\n    $3(0) = 0$. $0-2 = -2$. Correct. Ratio is 1.\n    Sum: $2 + 1 + 5/3 = 3 + 5/3 = 14/3$.\n\n    Result is consistent.\n\n    Final Answer: $\\frac{14}{3}$.\n</think>\n\nTo find the value of $f(-2) + f(-1) + f(0)$, we will evaluate each term individually using the given function $f(x) = \\frac{3x-2}{x-2}$.\n\n**Step 1: Evaluate $f(-2)$**\nSubstitute $x = -2$ into the equation:\n$$f(-2) = \\frac{3(-2) - 2}{(-2) - 2}$$\n$$f(-2) = \\frac{-6 - 2}{-4}$$\n$$f(-2) = \\frac{-8}{-4}$$\n$$f(-2) = 2$$\n\n**Step 2: Evaluate $f(-1)$**\nSubstitute $x = -1$ into the equation:\n$$f(-1) = \\frac{3(-1) - 2}{(-1) - 2}$$\n$$f(-1) = \\frac{-3 - 2}{-3}$$\n$$f(-1) = \\frac{-5}{-3}$$\n$$f(-1) = \\frac{5}{3}$$\n\n**Step 3: Evaluate $f(0)$**\nSubstitute $x = 0$ into the equation:\n$$f(0) = \\frac{3(0) - 2}{0 - 2}$$\n$$f(0) = \\frac{-2}{-2}$$\n$$f(0) = 1$$\n\n**Step 4: Sum the values**\nNow, add the results together:\n$$f(-2) + f(-1) + f(0) = 2 + \\frac{5}{3} + 1$$\nCombine the integer parts:\n$$2 + 1 = 3$$\nConvert to a single fraction:\n$$3 = \\frac{9}{3}$$\nAdd the fractions:\n$$\\frac{9}{3} + \\frac{5}{3} = \\frac{14}{3}$$\n\n\\boxed{\\frac{14}{3}}",
+  ".\n    Exponent of 2 is 2, so add 1 to get 3.\n    Exponent of 7 is 2, so add 1 to get 3.\n    Total = $3 \\times 3 = 9$.\n\n    Final Answer: 9.\n</think>\n\nTo find the number of positive whole-number divisors for the integer $n = 196$, we first need to determine its prime factorization.\n\n**Step 1: Prime Factorization**\nWe look for prime numbers that divide 196 evenly.\n1.  $196$ is divisible by $2$ because $196$ ends in an even digit.\n    $$196 \\div 2 = 98$$\n2.  Now we check if $98$ is divisible by $2$.\n    $$98 \\div 2 = 49$$\n3.  Now we have $49$. We test for other prime factors.\n    *   It is not divisible by $3$ (sum of digits is 13).\n    *   It is not divisible by $5$ (doesn't end in 0 or 5).\n    *   Since $49 < 7^2$, we check divisibility by integers up to $\\sqrt{49} = 7$.\n    *   $49$ is exactly $7 \\times 7$.\n    $$49 = 7^2$$\n\nCombining these steps, we get the prime factorization of 196:\n$$196 = 2^2 \\times 7^2$$\n\n**Step 2: Calculate the Number of Divisors**\nIf the prime factorization of a number $n$ is given by $n = p_1^{a_1} \\times p_2^{a_2} \\times \\dots \\times p_k^{a_k}$, the number of positive divisors of $n$ is given by the formula:\n$$d(n) = (a_1 + 1)(a_2 + 1)\\dots(a_k + 1)$$\n\nFor our specific case where $n = 196$:\n*   $a_1 = 2$ (for the prime factor 2)\n*   $a_2 = 2$ (for the prime factor 7)\n\nSubstitute these values into the formula:\n$$\\text{Number of divisors} = (2 + 1) \\times (2 + 1)$$\n$$\\text{Number of divisors} = 3 \\times 3$$\n$$\\text{Number of divisors} = 9$$\n\n\\boxed{9}",
+  "= 4.25$ units.\n    *   **Calculation:**\n        $$ \\text{Speed}_\\text{Carla} = \\frac{5.2}{4.25} $$\n        To simplify, multiply numerator and denominator by 100:\n        $$ \\text{Speed}_\\text{Carla} = \\frac{520}{425} $$\n        Both numbers are divisible by 25 (since $520/25 = 20.8$, $425/25 = 17$, $20.8/17 \\approx 1.229$):\n        $$ \\frac{520}{425} = \\frac{104}{85} \\approx 1.2294 \\text{ units/s} $$\n\n*   **Student: Debra**\n    *   **Position:** The dot is located at $(5.6, 2.8)$.\n    *   **Distance:** $2.8$ units.\n    *   **Time:** The dot is located at $t = 5.6$ units.\n    *   **Calculation:**\n        $$ \\text{Speed}_\\text{Debra} = \\frac{2.8}{5.6} $$\n        Since $2.8 \\times 2 = 5.6$, the ratio is exactly $0.5$.\n        $$ \\text{Speed}_\\text{Debra} = 0.5 \\text{ units/s} $$\n\n*   **Student: Angela**\n    *   **Position:** The dot is located at $(6.8, 1.4)$.\n    *   **Distance:** $1.4$ units.\n    *   **Time:** The dot is located at $t = 6.8$ units.\n    *   **Calculation:**\n        $$ \\text{Speed}_\\text{Angela} = \\frac{1.4}{6.8} $$\n        Multiplying by 100 gives $\\frac{140}{680}$, which simplifies to $\\frac{7}{34}$.\n        $$ \\frac{7}{34} \\approx 0.2059 \\text{ units/s} $$\n\n**3. Compare the Speeds**\nComparing the calculated speeds:\n*   Evelyn: $3.6$ units/s\n*   Briana: $0.88$ units/s\n*   Carla: $\\approx 1.23$ units/s\n*   Debra: $0.5$ units/s\n*   Angela: $\\approx 0.21$ units/s\n\n**Conclusion**\nEvelyn has the highest average speed, with a speed of $3.6$ units/s.\n\n\\boxed{Evelyn}"
+ ]
+}

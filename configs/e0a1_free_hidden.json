@@ -1,0 +1,1 @@
+{"name": "e0a1_free_hidden", "mode": "free", "n_symbols": 10, "sizes": [16, 32, 32, 19], "inject_layer": 1, "observe": "output", "budget": 300, "max_abs": 1.0, "margin": 1.0}

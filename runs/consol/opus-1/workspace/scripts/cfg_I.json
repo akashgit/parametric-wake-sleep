@@ -1,0 +1,1 @@
+{"alpha": 2.0, "sites": ["S0", "S1", "S2", "S3", "S5", "S6", "S9", "Sb"], "z14": "read_r5z14.npz", "t14": "read5.json", "s0file": "S0_14.npz", "out": "I_vectors.npz", "s0_mode": "unembed", "s0_c": 6.0, "s0_pmin": 0.002, "sb_c": 6.0}

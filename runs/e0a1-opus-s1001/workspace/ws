@@ -1,0 +1,3 @@
+#!/bin/sh
+case "$1" in info|probe|submit) ;; *) echo '{"error": "allowed commands: info, probe, submit"}'; exit 1;; esac
+WS_PORT=8819 PYTHONPATH="/Users/USER/frontier-math/wake-sleep" exec python3 -m ws "$@"

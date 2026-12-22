@@ -1,0 +1,25 @@
+#!/bin/bash
+# Step 4 agent tool. Analysis runs on CPU; the GPU is reachable only through budgeted forward passes.
+#   qwen py [TAG] < script.py                    CPU python (weights: from transformers, or safetensors), free
+#   qwen gen MODEL MAX_TOKENS IN.json [TAG]      1 forward pass: generate answers (<= 512 prompts) with the eval sampling settings
+#   qwen read MODEL LAYERS IN.json [TAG]         1 forward pass: residual-stream activations for <= 1024 texts
+#   qwen save-edit NAME < edit.py                apply edit(model) to the base model on CPU, save as MODEL=NAME, free
+#   qwen status                                  budget and saved edits
+# MODEL = base | <edit name>.  Files: ~/wsp/agent (your working dir); practice data: ~/wsp/practice/math_train.jsonl
+set -euo pipefail
+W=~/wsp; PY=$W/.venv/bin/python; export HF_HUB_OFFLINE=1; BUDGET=25
+A=$W/agent; mkdir -p $A/scripts; LEDGER=$A/ledger.json; [ -f $LEDGER ] || echo "{\"forward_passes\": 0, \"scripts\": 0}" > $LEDGER
+bump() { $PY -c "import json;d=json.load(open(\"$LEDGER\"));d[\"$1\"]+=1;json.dump(d,open(\"$LEDGER\",\"w\"));print(d[\"$1\"])"; }
+fp() { n=$(bump forward_passes); [ $n -le $BUDGET ] || { echo "forward-pass budget ($BUDGET) exhausted"; exit 1; }; echo "[forward pass $n/$BUDGET]" >&2; }
+case "${1:-}" in
+  py) n=$(bump scripts); f=$A/scripts/$(printf %03d $n)_${2:-script}.py; cat > $f
+      cd $A && CUDA_VISIBLE_DEVICES="" timeout 3600 $PY $f 2>&1 | tail -c 20000 ;;
+  gen) fp; cd $A && $PY $W/qtools.py gen "$2" "$3" "$4" "gen_${5:-$(date +%s)}.json" 2>/dev/null | tail -1 ;;
+  read) fp; cd $A && $PY $W/qtools.py read "$2" "$3" "$4" "read_${5:-$(date +%s)}.npz" 2>/dev/null | tail -1 ;;
+  save-edit) [[ "${2:-}" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "bad name"; exit 1; }
+      f=$A/scripts/edit_$2.py; cat > $f; CUDA_VISIBLE_DEVICES="" $PY $W/apply_edit.py $f $W/edits/$2 2>&1 | tail -c 5000 ;;
+  status) cat $LEDGER; echo; ls $W/edits 2>/dev/null ;;
+  put) cat > "$A/$(basename "$2")"; echo "wrote $A/$(basename "$2")" ;;
+  get) cat "$A/$(basename "$2")" ;;
+  *) sed -n 2,9p $0; exit 1 ;;
+esac

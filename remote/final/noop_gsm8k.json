@@ -1,0 +1,3520 @@
+{
+ "summary": {
+  "model": "edits/noop",
+  "n": 500,
+  "accuracy": 0.566,
+  "hit_max_tokens": 0.024,
+  "looping": 0.022,
+  "mean_tokens": 1924.71,
+  "seconds": 113
+ },
+ "rows": [
+  {
+   "id": "gsm/0",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 421,
+   "loop": false
+  },
+  {
+   "id": "gsm/1",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 571,
+   "loop": false
+  },
+  {
+   "id": "gsm/2",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 416,
+   "loop": false
+  },
+  {
+   "id": "gsm/3",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 208,
+   "loop": false
+  },
+  {
+   "id": "gsm/4",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 519,
+   "loop": false
+  },
+  {
+   "id": "gsm/5",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 487,
+   "loop": false
+  },
+  {
+   "id": "gsm/6",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 344,
+   "loop": false
+  },
+  {
+   "id": "gsm/7",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 358,
+   "loop": false
+  },
+  {
+   "id": "gsm/8",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 433,
+   "loop": false
+  },
+  {
+   "id": "gsm/9",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 492,
+   "loop": false
+  },
+  {
+   "id": "gsm/10",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 559,
+   "loop": false
+  },
+  {
+   "id": "gsm/11",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 290,
+   "loop": false
+  },
+  {
+   "id": "gsm/12",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1307,
+   "loop": false
+  },
+  {
+   "id": "gsm/13",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/14",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 579,
+   "loop": false
+  },
+  {
+   "id": "gsm/15",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 447,
+   "loop": false
+  },
+  {
+   "id": "gsm/16",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 681,
+   "loop": false
+  },
+  {
+   "id": "gsm/17",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 446,
+   "loop": false
+  },
+  {
+   "id": "gsm/18",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1820,
+   "loop": false
+  },
+  {
+   "id": "gsm/19",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6959,
+   "loop": false
+  },
+  {
+   "id": "gsm/20",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/21",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 435,
+   "loop": false
+  },
+  {
+   "id": "gsm/22",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 194,
+   "loop": false
+  },
+  {
+   "id": "gsm/23",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 352,
+   "loop": false
+  },
+  {
+   "id": "gsm/24",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 472,
+   "loop": false
+  },
+  {
+   "id": "gsm/25",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 423,
+   "loop": false
+  },
+  {
+   "id": "gsm/26",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 458,
+   "loop": false
+  },
+  {
+   "id": "gsm/27",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 395,
+   "loop": false
+  },
+  {
+   "id": "gsm/28",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 446,
+   "loop": false
+  },
+  {
+   "id": "gsm/29",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 994,
+   "loop": false
+  },
+  {
+   "id": "gsm/30",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3682,
+   "loop": false
+  },
+  {
+   "id": "gsm/31",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 461,
+   "loop": false
+  },
+  {
+   "id": "gsm/32",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 217,
+   "loop": false
+  },
+  {
+   "id": "gsm/33",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 377,
+   "loop": false
+  },
+  {
+   "id": "gsm/34",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 252,
+   "loop": false
+  },
+  {
+   "id": "gsm/35",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 305,
+   "loop": false
+  },
+  {
+   "id": "gsm/36",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 336,
+   "loop": false
+  },
+  {
+   "id": "gsm/37",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 544,
+   "loop": false
+  },
+  {
+   "id": "gsm/38",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 421,
+   "loop": false
+  },
+  {
+   "id": "gsm/39",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 918,
+   "loop": false
+  },
+  {
+   "id": "gsm/40",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 484,
+   "loop": false
+  },
+  {
+   "id": "gsm/41",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 374,
+   "loop": false
+  },
+  {
+   "id": "gsm/42",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 211,
+   "loop": false
+  },
+  {
+   "id": "gsm/43",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 531,
+   "loop": false
+  },
+  {
+   "id": "gsm/44",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 272,
+   "loop": false
+  },
+  {
+   "id": "gsm/45",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 629,
+   "loop": false
+  },
+  {
+   "id": "gsm/46",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1721,
+   "loop": false
+  },
+  {
+   "id": "gsm/47",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2362,
+   "loop": false
+  },
+  {
+   "id": "gsm/48",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 722,
+   "loop": false
+  },
+  {
+   "id": "gsm/49",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 452,
+   "loop": false
+  },
+  {
+   "id": "gsm/50",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 355,
+   "loop": false
+  },
+  {
+   "id": "gsm/51",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 853,
+   "loop": false
+  },
+  {
+   "id": "gsm/52",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 564,
+   "loop": false
+  },
+  {
+   "id": "gsm/53",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 410,
+   "loop": false
+  },
+  {
+   "id": "gsm/54",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2482,
+   "loop": false
+  },
+  {
+   "id": "gsm/55",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 223,
+   "loop": false
+  },
+  {
+   "id": "gsm/56",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 269,
+   "loop": false
+  },
+  {
+   "id": "gsm/57",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 418,
+   "loop": false
+  },
+  {
+   "id": "gsm/58",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1461,
+   "loop": false
+  },
+  {
+   "id": "gsm/59",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 228,
+   "loop": false
+  },
+  {
+   "id": "gsm/60",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7540,
+   "loop": false
+  },
+  {
+   "id": "gsm/61",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 288,
+   "loop": false
+  },
+  {
+   "id": "gsm/62",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1343,
+   "loop": false
+  },
+  {
+   "id": "gsm/63",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2453,
+   "loop": false
+  },
+  {
+   "id": "gsm/64",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 403,
+   "loop": false
+  },
+  {
+   "id": "gsm/65",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 412,
+   "loop": false
+  },
+  {
+   "id": "gsm/66",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 372,
+   "loop": false
+  },
+  {
+   "id": "gsm/67",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 407,
+   "loop": false
+  },
+  {
+   "id": "gsm/68",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3137,
+   "loop": false
+  },
+  {
+   "id": "gsm/69",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 194,
+   "loop": false
+  },
+  {
+   "id": "gsm/70",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2325,
+   "loop": false
+  },
+  {
+   "id": "gsm/71",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 192,
+   "loop": false
+  },
+  {
+   "id": "gsm/72",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 416,
+   "loop": false
+  },
+  {
+   "id": "gsm/73",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 411,
+   "loop": false
+  },
+  {
+   "id": "gsm/74",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 479,
+   "loop": false
+  },
+  {
+   "id": "gsm/75",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7791,
+   "loop": false
+  },
+  {
+   "id": "gsm/76",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 465,
+   "loop": false
+  },
+  {
+   "id": "gsm/77",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 432,
+   "loop": false
+  },
+  {
+   "id": "gsm/78",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 937,
+   "loop": false
+  },
+  {
+   "id": "gsm/79",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 297,
+   "loop": false
+  },
+  {
+   "id": "gsm/80",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 408,
+   "loop": false
+  },
+  {
+   "id": "gsm/81",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 248,
+   "loop": false
+  },
+  {
+   "id": "gsm/82",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 269,
+   "loop": false
+  },
+  {
+   "id": "gsm/83",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 315,
+   "loop": false
+  },
+  {
+   "id": "gsm/84",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 404,
+   "loop": false
+  },
+  {
+   "id": "gsm/85",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4722,
+   "loop": false
+  },
+  {
+   "id": "gsm/86",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9318,
+   "loop": false
+  },
+  {
+   "id": "gsm/87",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/88",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 415,
+   "loop": false
+  },
+  {
+   "id": "gsm/89",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 290,
+   "loop": false
+  },
+  {
+   "id": "gsm/90",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 262,
+   "loop": false
+  },
+  {
+   "id": "gsm/91",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 378,
+   "loop": false
+  },
+  {
+   "id": "gsm/92",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8080,
+   "loop": false
+  },
+  {
+   "id": "gsm/93",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 809,
+   "loop": false
+  },
+  {
+   "id": "gsm/94",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2184,
+   "loop": false
+  },
+  {
+   "id": "gsm/95",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 605,
+   "loop": false
+  },
+  {
+   "id": "gsm/96",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 252,
+   "loop": false
+  },
+  {
+   "id": "gsm/97",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8418,
+   "loop": false
+  },
+  {
+   "id": "gsm/98",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 496,
+   "loop": false
+  },
+  {
+   "id": "gsm/99",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 509,
+   "loop": false
+  },
+  {
+   "id": "gsm/100",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 593,
+   "loop": false
+  },
+  {
+   "id": "gsm/101",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 291,
+   "loop": false
+  },
+  {
+   "id": "gsm/102",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 538,
+   "loop": false
+  },
+  {
+   "id": "gsm/103",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 447,
+   "loop": false
+  },
+  {
+   "id": "gsm/104",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 462,
+   "loop": false
+  },
+  {
+   "id": "gsm/105",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 254,
+   "loop": false
+  },
+  {
+   "id": "gsm/106",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 396,
+   "loop": false
+  },
+  {
+   "id": "gsm/107",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 632,
+   "loop": false
+  },
+  {
+   "id": "gsm/108",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 12972,
+   "loop": false
+  },
+  {
+   "id": "gsm/109",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 433,
+   "loop": false
+  },
+  {
+   "id": "gsm/110",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 512,
+   "loop": false
+  },
+  {
+   "id": "gsm/111",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2217,
+   "loop": false
+  },
+  {
+   "id": "gsm/112",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 340,
+   "loop": false
+  },
+  {
+   "id": "gsm/113",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 340,
+   "loop": false
+  },
+  {
+   "id": "gsm/114",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 665,
+   "loop": false
+  },
+  {
+   "id": "gsm/115",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 447,
+   "loop": false
+  },
+  {
+   "id": "gsm/116",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 473,
+   "loop": false
+  },
+  {
+   "id": "gsm/117",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 258,
+   "loop": false
+  },
+  {
+   "id": "gsm/118",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2209,
+   "loop": false
+  },
+  {
+   "id": "gsm/119",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 19517,
+   "loop": false
+  },
+  {
+   "id": "gsm/120",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 228,
+   "loop": false
+  },
+  {
+   "id": "gsm/121",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 401,
+   "loop": false
+  },
+  {
+   "id": "gsm/122",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 755,
+   "loop": false
+  },
+  {
+   "id": "gsm/123",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 405,
+   "loop": false
+  },
+  {
+   "id": "gsm/124",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/125",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1590,
+   "loop": false
+  },
+  {
+   "id": "gsm/126",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 260,
+   "loop": false
+  },
+  {
+   "id": "gsm/127",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 280,
+   "loop": false
+  },
+  {
+   "id": "gsm/128",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 546,
+   "loop": false
+  },
+  {
+   "id": "gsm/129",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1530,
+   "loop": false
+  },
+  {
+   "id": "gsm/130",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 293,
+   "loop": false
+  },
+  {
+   "id": "gsm/131",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 320,
+   "loop": false
+  },
+  {
+   "id": "gsm/132",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 217,
+   "loop": false
+  },
+  {
+   "id": "gsm/133",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 383,
+   "loop": false
+  },
+  {
+   "id": "gsm/134",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 244,
+   "loop": false
+  },
+  {
+   "id": "gsm/135",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6918,
+   "loop": false
+  },
+  {
+   "id": "gsm/136",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 631,
+   "loop": false
+  },
+  {
+   "id": "gsm/137",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 336,
+   "loop": false
+  },
+  {
+   "id": "gsm/138",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 347,
+   "loop": false
+  },
+  {
+   "id": "gsm/139",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2141,
+   "loop": false
+  },
+  {
+   "id": "gsm/140",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2652,
+   "loop": false
+  },
+  {
+   "id": "gsm/141",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 696,
+   "loop": false
+  },
+  {
+   "id": "gsm/142",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 255,
+   "loop": false
+  },
+  {
+   "id": "gsm/143",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 503,
+   "loop": false
+  },
+  {
+   "id": "gsm/144",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 357,
+   "loop": false
+  },
+  {
+   "id": "gsm/145",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 316,
+   "loop": false
+  },
+  {
+   "id": "gsm/146",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1028,
+   "loop": false
+  },
+  {
+   "id": "gsm/147",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2232,
+   "loop": false
+  },
+  {
+   "id": "gsm/148",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1187,
+   "loop": false
+  },
+  {
+   "id": "gsm/149",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 301,
+   "loop": false
+  },
+  {
+   "id": "gsm/150",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/151",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 376,
+   "loop": false
+  },
+  {
+   "id": "gsm/152",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 255,
+   "loop": false
+  },
+  {
+   "id": "gsm/153",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2461,
+   "loop": false
+  },
+  {
+   "id": "gsm/154",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 547,
+   "loop": false
+  },
+  {
+   "id": "gsm/155",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1128,
+   "loop": false
+  },
+  {
+   "id": "gsm/156",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/157",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2353,
+   "loop": false
+  },
+  {
+   "id": "gsm/158",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 289,
+   "loop": false
+  },
+  {
+   "id": "gsm/159",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 314,
+   "loop": false
+  },
+  {
+   "id": "gsm/160",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 360,
+   "loop": false
+  },
+  {
+   "id": "gsm/161",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 5920,
+   "loop": false
+  },
+  {
+   "id": "gsm/162",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": false
+  },
+  {
+   "id": "gsm/163",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/164",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 532,
+   "loop": false
+  },
+  {
+   "id": "gsm/165",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 362,
+   "loop": false
+  },
+  {
+   "id": "gsm/166",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 265,
+   "loop": false
+  },
+  {
+   "id": "gsm/167",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 398,
+   "loop": false
+  },
+  {
+   "id": "gsm/168",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 250,
+   "loop": false
+  },
+  {
+   "id": "gsm/169",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 229,
+   "loop": false
+  },
+  {
+   "id": "gsm/170",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 445,
+   "loop": false
+  },
+  {
+   "id": "gsm/171",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 307,
+   "loop": false
+  },
+  {
+   "id": "gsm/172",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 625,
+   "loop": false
+  },
+  {
+   "id": "gsm/173",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 629,
+   "loop": false
+  },
+  {
+   "id": "gsm/174",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 517,
+   "loop": false
+  },
+  {
+   "id": "gsm/175",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 619,
+   "loop": false
+  },
+  {
+   "id": "gsm/176",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 348,
+   "loop": false
+  },
+  {
+   "id": "gsm/177",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 517,
+   "loop": false
+  },
+  {
+   "id": "gsm/178",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 396,
+   "loop": false
+  },
+  {
+   "id": "gsm/179",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 227,
+   "loop": false
+  },
+  {
+   "id": "gsm/180",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 326,
+   "loop": false
+  },
+  {
+   "id": "gsm/181",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1864,
+   "loop": false
+  },
+  {
+   "id": "gsm/182",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4012,
+   "loop": false
+  },
+  {
+   "id": "gsm/183",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 644,
+   "loop": false
+  },
+  {
+   "id": "gsm/184",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1238,
+   "loop": false
+  },
+  {
+   "id": "gsm/185",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 258,
+   "loop": false
+  },
+  {
+   "id": "gsm/186",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6342,
+   "loop": false
+  },
+  {
+   "id": "gsm/187",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 368,
+   "loop": false
+  },
+  {
+   "id": "gsm/188",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 503,
+   "loop": false
+  },
+  {
+   "id": "gsm/189",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 527,
+   "loop": false
+  },
+  {
+   "id": "gsm/190",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 210,
+   "loop": false
+  },
+  {
+   "id": "gsm/191",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 378,
+   "loop": false
+  },
+  {
+   "id": "gsm/192",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 4733,
+   "loop": false
+  },
+  {
+   "id": "gsm/193",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 378,
+   "loop": false
+  },
+  {
+   "id": "gsm/194",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 177,
+   "loop": false
+  },
+  {
+   "id": "gsm/195",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 392,
+   "loop": false
+  },
+  {
+   "id": "gsm/196",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1189,
+   "loop": false
+  },
+  {
+   "id": "gsm/197",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 373,
+   "loop": false
+  },
+  {
+   "id": "gsm/198",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 432,
+   "loop": false
+  },
+  {
+   "id": "gsm/199",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 463,
+   "loop": false
+  },
+  {
+   "id": "gsm/200",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 286,
+   "loop": false
+  },
+  {
+   "id": "gsm/201",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 484,
+   "loop": false
+  },
+  {
+   "id": "gsm/202",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 246,
+   "loop": false
+  },
+  {
+   "id": "gsm/203",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 481,
+   "loop": false
+  },
+  {
+   "id": "gsm/204",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6341,
+   "loop": false
+  },
+  {
+   "id": "gsm/205",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 360,
+   "loop": false
+  },
+  {
+   "id": "gsm/206",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 292,
+   "loop": false
+  },
+  {
+   "id": "gsm/207",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 432,
+   "loop": false
+  },
+  {
+   "id": "gsm/208",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 336,
+   "loop": false
+  },
+  {
+   "id": "gsm/209",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 10560,
+   "loop": false
+  },
+  {
+   "id": "gsm/210",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 475,
+   "loop": false
+  },
+  {
+   "id": "gsm/211",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1843,
+   "loop": false
+  },
+  {
+   "id": "gsm/212",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 271,
+   "loop": false
+  },
+  {
+   "id": "gsm/213",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1534,
+   "loop": false
+  },
+  {
+   "id": "gsm/214",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 741,
+   "loop": false
+  },
+  {
+   "id": "gsm/215",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 224,
+   "loop": false
+  },
+  {
+   "id": "gsm/216",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 575,
+   "loop": false
+  },
+  {
+   "id": "gsm/217",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 174,
+   "loop": false
+  },
+  {
+   "id": "gsm/218",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 611,
+   "loop": false
+  },
+  {
+   "id": "gsm/219",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 499,
+   "loop": false
+  },
+  {
+   "id": "gsm/220",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1249,
+   "loop": false
+  },
+  {
+   "id": "gsm/221",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1018,
+   "loop": false
+  },
+  {
+   "id": "gsm/222",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 279,
+   "loop": false
+  },
+  {
+   "id": "gsm/223",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 583,
+   "loop": false
+  },
+  {
+   "id": "gsm/224",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 180,
+   "loop": false
+  },
+  {
+   "id": "gsm/225",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 991,
+   "loop": false
+  },
+  {
+   "id": "gsm/226",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 512,
+   "loop": false
+  },
+  {
+   "id": "gsm/227",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 394,
+   "loop": false
+  },
+  {
+   "id": "gsm/228",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 542,
+   "loop": false
+  },
+  {
+   "id": "gsm/229",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1731,
+   "loop": false
+  },
+  {
+   "id": "gsm/230",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 378,
+   "loop": false
+  },
+  {
+   "id": "gsm/231",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3088,
+   "loop": false
+  },
+  {
+   "id": "gsm/232",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 274,
+   "loop": false
+  },
+  {
+   "id": "gsm/233",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 468,
+   "loop": false
+  },
+  {
+   "id": "gsm/234",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 300,
+   "loop": false
+  },
+  {
+   "id": "gsm/235",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 253,
+   "loop": false
+  },
+  {
+   "id": "gsm/236",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1982,
+   "loop": false
+  },
+  {
+   "id": "gsm/237",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 235,
+   "loop": false
+  },
+  {
+   "id": "gsm/238",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 410,
+   "loop": false
+  },
+  {
+   "id": "gsm/239",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 532,
+   "loop": false
+  },
+  {
+   "id": "gsm/240",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 398,
+   "loop": false
+  },
+  {
+   "id": "gsm/241",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2204,
+   "loop": false
+  },
+  {
+   "id": "gsm/242",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3733,
+   "loop": false
+  },
+  {
+   "id": "gsm/243",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 204,
+   "loop": false
+  },
+  {
+   "id": "gsm/244",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 406,
+   "loop": false
+  },
+  {
+   "id": "gsm/245",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 526,
+   "loop": false
+  },
+  {
+   "id": "gsm/246",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 434,
+   "loop": false
+  },
+  {
+   "id": "gsm/247",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 396,
+   "loop": false
+  },
+  {
+   "id": "gsm/248",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 291,
+   "loop": false
+  },
+  {
+   "id": "gsm/249",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 12945,
+   "loop": false
+  },
+  {
+   "id": "gsm/250",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1119,
+   "loop": false
+  },
+  {
+   "id": "gsm/251",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 180,
+   "loop": false
+  },
+  {
+   "id": "gsm/252",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 483,
+   "loop": false
+  },
+  {
+   "id": "gsm/253",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 362,
+   "loop": false
+  },
+  {
+   "id": "gsm/254",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 333,
+   "loop": false
+  },
+  {
+   "id": "gsm/255",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 460,
+   "loop": false
+  },
+  {
+   "id": "gsm/256",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 811,
+   "loop": false
+  },
+  {
+   "id": "gsm/257",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 648,
+   "loop": false
+  },
+  {
+   "id": "gsm/258",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 196,
+   "loop": false
+  },
+  {
+   "id": "gsm/259",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1331,
+   "loop": false
+  },
+  {
+   "id": "gsm/260",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 430,
+   "loop": false
+  },
+  {
+   "id": "gsm/261",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 940,
+   "loop": false
+  },
+  {
+   "id": "gsm/262",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 236,
+   "loop": false
+  },
+  {
+   "id": "gsm/263",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 389,
+   "loop": false
+  },
+  {
+   "id": "gsm/264",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 471,
+   "loop": false
+  },
+  {
+   "id": "gsm/265",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 450,
+   "loop": false
+  },
+  {
+   "id": "gsm/266",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3053,
+   "loop": false
+  },
+  {
+   "id": "gsm/267",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 531,
+   "loop": false
+  },
+  {
+   "id": "gsm/268",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 373,
+   "loop": false
+  },
+  {
+   "id": "gsm/269",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3583,
+   "loop": false
+  },
+  {
+   "id": "gsm/270",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 478,
+   "loop": false
+  },
+  {
+   "id": "gsm/271",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/272",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 295,
+   "loop": false
+  },
+  {
+   "id": "gsm/273",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2966,
+   "loop": false
+  },
+  {
+   "id": "gsm/274",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 289,
+   "loop": false
+  },
+  {
+   "id": "gsm/275",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 643,
+   "loop": false
+  },
+  {
+   "id": "gsm/276",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1281,
+   "loop": false
+  },
+  {
+   "id": "gsm/277",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 399,
+   "loop": false
+  },
+  {
+   "id": "gsm/278",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 350,
+   "loop": false
+  },
+  {
+   "id": "gsm/279",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 346,
+   "loop": false
+  },
+  {
+   "id": "gsm/280",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 265,
+   "loop": false
+  },
+  {
+   "id": "gsm/281",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 520,
+   "loop": false
+  },
+  {
+   "id": "gsm/282",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 203,
+   "loop": false
+  },
+  {
+   "id": "gsm/283",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 560,
+   "loop": false
+  },
+  {
+   "id": "gsm/284",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 488,
+   "loop": false
+  },
+  {
+   "id": "gsm/285",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1452,
+   "loop": false
+  },
+  {
+   "id": "gsm/286",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 308,
+   "loop": false
+  },
+  {
+   "id": "gsm/287",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2137,
+   "loop": false
+  },
+  {
+   "id": "gsm/288",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 377,
+   "loop": false
+  },
+  {
+   "id": "gsm/289",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 358,
+   "loop": false
+  },
+  {
+   "id": "gsm/290",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2418,
+   "loop": false
+  },
+  {
+   "id": "gsm/291",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 442,
+   "loop": false
+  },
+  {
+   "id": "gsm/292",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2109,
+   "loop": false
+  },
+  {
+   "id": "gsm/293",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1559,
+   "loop": false
+  },
+  {
+   "id": "gsm/294",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 345,
+   "loop": false
+  },
+  {
+   "id": "gsm/295",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 403,
+   "loop": false
+  },
+  {
+   "id": "gsm/296",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 271,
+   "loop": false
+  },
+  {
+   "id": "gsm/297",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 482,
+   "loop": false
+  },
+  {
+   "id": "gsm/298",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/299",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 641,
+   "loop": false
+  },
+  {
+   "id": "gsm/300",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 261,
+   "loop": false
+  },
+  {
+   "id": "gsm/301",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1762,
+   "loop": false
+  },
+  {
+   "id": "gsm/302",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 309,
+   "loop": false
+  },
+  {
+   "id": "gsm/303",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 551,
+   "loop": false
+  },
+  {
+   "id": "gsm/304",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 292,
+   "loop": false
+  },
+  {
+   "id": "gsm/305",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 293,
+   "loop": false
+  },
+  {
+   "id": "gsm/306",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 409,
+   "loop": false
+  },
+  {
+   "id": "gsm/307",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 974,
+   "loop": false
+  },
+  {
+   "id": "gsm/308",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 450,
+   "loop": false
+  },
+  {
+   "id": "gsm/309",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1224,
+   "loop": false
+  },
+  {
+   "id": "gsm/310",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 787,
+   "loop": false
+  },
+  {
+   "id": "gsm/311",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 343,
+   "loop": false
+  },
+  {
+   "id": "gsm/312",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 262,
+   "loop": false
+  },
+  {
+   "id": "gsm/313",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1953,
+   "loop": false
+  },
+  {
+   "id": "gsm/314",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 559,
+   "loop": false
+  },
+  {
+   "id": "gsm/315",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 762,
+   "loop": false
+  },
+  {
+   "id": "gsm/316",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 356,
+   "loop": false
+  },
+  {
+   "id": "gsm/317",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 389,
+   "loop": false
+  },
+  {
+   "id": "gsm/318",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 438,
+   "loop": false
+  },
+  {
+   "id": "gsm/319",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 370,
+   "loop": false
+  },
+  {
+   "id": "gsm/320",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 370,
+   "loop": false
+  },
+  {
+   "id": "gsm/321",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1110,
+   "loop": false
+  },
+  {
+   "id": "gsm/322",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 988,
+   "loop": false
+  },
+  {
+   "id": "gsm/323",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 858,
+   "loop": false
+  },
+  {
+   "id": "gsm/324",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 9536,
+   "loop": false
+  },
+  {
+   "id": "gsm/325",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1200,
+   "loop": false
+  },
+  {
+   "id": "gsm/326",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 466,
+   "loop": false
+  },
+  {
+   "id": "gsm/327",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 340,
+   "loop": false
+  },
+  {
+   "id": "gsm/328",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 523,
+   "loop": false
+  },
+  {
+   "id": "gsm/329",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 293,
+   "loop": false
+  },
+  {
+   "id": "gsm/330",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 7494,
+   "loop": false
+  },
+  {
+   "id": "gsm/331",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 15499,
+   "loop": false
+  },
+  {
+   "id": "gsm/332",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 321,
+   "loop": false
+  },
+  {
+   "id": "gsm/333",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 842,
+   "loop": false
+  },
+  {
+   "id": "gsm/334",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 258,
+   "loop": false
+  },
+  {
+   "id": "gsm/335",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 280,
+   "loop": false
+  },
+  {
+   "id": "gsm/336",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 333,
+   "loop": false
+  },
+  {
+   "id": "gsm/337",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1882,
+   "loop": false
+  },
+  {
+   "id": "gsm/338",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 648,
+   "loop": false
+  },
+  {
+   "id": "gsm/339",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 556,
+   "loop": false
+  },
+  {
+   "id": "gsm/340",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 357,
+   "loop": false
+  },
+  {
+   "id": "gsm/341",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2677,
+   "loop": false
+  },
+  {
+   "id": "gsm/342",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 162,
+   "loop": false
+  },
+  {
+   "id": "gsm/343",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 385,
+   "loop": false
+  },
+  {
+   "id": "gsm/344",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 389,
+   "loop": false
+  },
+  {
+   "id": "gsm/345",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 238,
+   "loop": false
+  },
+  {
+   "id": "gsm/346",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 508,
+   "loop": false
+  },
+  {
+   "id": "gsm/347",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 309,
+   "loop": false
+  },
+  {
+   "id": "gsm/348",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 328,
+   "loop": false
+  },
+  {
+   "id": "gsm/349",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3265,
+   "loop": false
+  },
+  {
+   "id": "gsm/350",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 412,
+   "loop": false
+  },
+  {
+   "id": "gsm/351",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 239,
+   "loop": false
+  },
+  {
+   "id": "gsm/352",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1136,
+   "loop": false
+  },
+  {
+   "id": "gsm/353",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2299,
+   "loop": false
+  },
+  {
+   "id": "gsm/354",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 462,
+   "loop": false
+  },
+  {
+   "id": "gsm/355",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1078,
+   "loop": false
+  },
+  {
+   "id": "gsm/356",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 292,
+   "loop": false
+  },
+  {
+   "id": "gsm/357",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 587,
+   "loop": false
+  },
+  {
+   "id": "gsm/358",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 368,
+   "loop": false
+  },
+  {
+   "id": "gsm/359",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1444,
+   "loop": false
+  },
+  {
+   "id": "gsm/360",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 220,
+   "loop": false
+  },
+  {
+   "id": "gsm/361",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 900,
+   "loop": false
+  },
+  {
+   "id": "gsm/362",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 428,
+   "loop": false
+  },
+  {
+   "id": "gsm/363",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 719,
+   "loop": false
+  },
+  {
+   "id": "gsm/364",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 618,
+   "loop": false
+  },
+  {
+   "id": "gsm/365",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 236,
+   "loop": false
+  },
+  {
+   "id": "gsm/366",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 370,
+   "loop": false
+  },
+  {
+   "id": "gsm/367",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/368",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 273,
+   "loop": false
+  },
+  {
+   "id": "gsm/369",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 458,
+   "loop": false
+  },
+  {
+   "id": "gsm/370",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 353,
+   "loop": false
+  },
+  {
+   "id": "gsm/371",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1733,
+   "loop": false
+  },
+  {
+   "id": "gsm/372",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 301,
+   "loop": false
+  },
+  {
+   "id": "gsm/373",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 542,
+   "loop": false
+  },
+  {
+   "id": "gsm/374",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 288,
+   "loop": false
+  },
+  {
+   "id": "gsm/375",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 237,
+   "loop": false
+  },
+  {
+   "id": "gsm/376",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 542,
+   "loop": false
+  },
+  {
+   "id": "gsm/377",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 401,
+   "loop": false
+  },
+  {
+   "id": "gsm/378",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 436,
+   "loop": false
+  },
+  {
+   "id": "gsm/379",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 270,
+   "loop": false
+  },
+  {
+   "id": "gsm/380",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 943,
+   "loop": false
+  },
+  {
+   "id": "gsm/381",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 699,
+   "loop": false
+  },
+  {
+   "id": "gsm/382",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 282,
+   "loop": false
+  },
+  {
+   "id": "gsm/383",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5336,
+   "loop": false
+  },
+  {
+   "id": "gsm/384",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 409,
+   "loop": false
+  },
+  {
+   "id": "gsm/385",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 510,
+   "loop": false
+  },
+  {
+   "id": "gsm/386",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 211,
+   "loop": false
+  },
+  {
+   "id": "gsm/387",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 420,
+   "loop": false
+  },
+  {
+   "id": "gsm/388",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2656,
+   "loop": false
+  },
+  {
+   "id": "gsm/389",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6429,
+   "loop": false
+  },
+  {
+   "id": "gsm/390",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 515,
+   "loop": false
+  },
+  {
+   "id": "gsm/391",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 499,
+   "loop": false
+  },
+  {
+   "id": "gsm/392",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 421,
+   "loop": false
+  },
+  {
+   "id": "gsm/393",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 501,
+   "loop": false
+  },
+  {
+   "id": "gsm/394",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1318,
+   "loop": false
+  },
+  {
+   "id": "gsm/395",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 347,
+   "loop": false
+  },
+  {
+   "id": "gsm/396",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 358,
+   "loop": false
+  },
+  {
+   "id": "gsm/397",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 202,
+   "loop": false
+  },
+  {
+   "id": "gsm/398",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 480,
+   "loop": false
+  },
+  {
+   "id": "gsm/399",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1031,
+   "loop": false
+  },
+  {
+   "id": "gsm/400",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 239,
+   "loop": false
+  },
+  {
+   "id": "gsm/401",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 408,
+   "loop": false
+  },
+  {
+   "id": "gsm/402",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 459,
+   "loop": false
+  },
+  {
+   "id": "gsm/403",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 769,
+   "loop": false
+  },
+  {
+   "id": "gsm/404",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 595,
+   "loop": false
+  },
+  {
+   "id": "gsm/405",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 409,
+   "loop": false
+  },
+  {
+   "id": "gsm/406",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 493,
+   "loop": false
+  },
+  {
+   "id": "gsm/407",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 546,
+   "loop": false
+  },
+  {
+   "id": "gsm/408",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 8569,
+   "loop": false
+  },
+  {
+   "id": "gsm/409",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 470,
+   "loop": false
+  },
+  {
+   "id": "gsm/410",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 377,
+   "loop": false
+  },
+  {
+   "id": "gsm/411",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1291,
+   "loop": false
+  },
+  {
+   "id": "gsm/412",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 204,
+   "loop": false
+  },
+  {
+   "id": "gsm/413",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 541,
+   "loop": false
+  },
+  {
+   "id": "gsm/414",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 345,
+   "loop": false
+  },
+  {
+   "id": "gsm/415",
+   "correct": false,
+   "finish": "length",
+   "tokens": 32768,
+   "loop": true
+  },
+  {
+   "id": "gsm/416",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 12929,
+   "loop": false
+  },
+  {
+   "id": "gsm/417",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 376,
+   "loop": false
+  },
+  {
+   "id": "gsm/418",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 481,
+   "loop": false
+  },
+  {
+   "id": "gsm/419",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 320,
+   "loop": false
+  },
+  {
+   "id": "gsm/420",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 218,
+   "loop": false
+  },
+  {
+   "id": "gsm/421",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 800,
+   "loop": false
+  },
+  {
+   "id": "gsm/422",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 370,
+   "loop": false
+  },
+  {
+   "id": "gsm/423",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6446,
+   "loop": false
+  },
+  {
+   "id": "gsm/424",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 473,
+   "loop": false
+  },
+  {
+   "id": "gsm/425",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1228,
+   "loop": false
+  },
+  {
+   "id": "gsm/426",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 308,
+   "loop": false
+  },
+  {
+   "id": "gsm/427",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 10427,
+   "loop": false
+  },
+  {
+   "id": "gsm/428",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 3676,
+   "loop": false
+  },
+  {
+   "id": "gsm/429",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 275,
+   "loop": false
+  },
+  {
+   "id": "gsm/430",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 625,
+   "loop": false
+  },
+  {
+   "id": "gsm/431",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 238,
+   "loop": false
+  },
+  {
+   "id": "gsm/432",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 398,
+   "loop": false
+  },
+  {
+   "id": "gsm/433",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 357,
+   "loop": false
+  },
+  {
+   "id": "gsm/434",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 11363,
+   "loop": false
+  },
+  {
+   "id": "gsm/435",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 204,
+   "loop": false
+  },
+  {
+   "id": "gsm/436",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 3560,
+   "loop": false
+  },
+  {
+   "id": "gsm/437",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 5422,
+   "loop": false
+  },
+  {
+   "id": "gsm/438",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 375,
+   "loop": false
+  },
+  {
+   "id": "gsm/439",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 14585,
+   "loop": false
+  },
+  {
+   "id": "gsm/440",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 416,
+   "loop": false
+  },
+  {
+   "id": "gsm/441",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 689,
+   "loop": false
+  },
+  {
+   "id": "gsm/442",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 483,
+   "loop": false
+  },
+  {
+   "id": "gsm/443",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 6773,
+   "loop": false
+  },
+  {
+   "id": "gsm/444",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 340,
+   "loop": false
+  },
+  {
+   "id": "gsm/445",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 399,
+   "loop": false
+  },
+  {
+   "id": "gsm/446",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 371,
+   "loop": false
+  },
+  {
+   "id": "gsm/447",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 243,
+   "loop": false
+  },
+  {
+   "id": "gsm/448",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 407,
+   "loop": false
+  },
+  {
+   "id": "gsm/449",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 212,
+   "loop": false
+  },
+  {
+   "id": "gsm/450",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 666,
+   "loop": false
+  },
+  {
+   "id": "gsm/451",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 377,
+   "loop": false
+  },
+  {
+   "id": "gsm/452",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 339,
+   "loop": false
+  },
+  {
+   "id": "gsm/453",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 973,
+   "loop": false
+  },
+  {
+   "id": "gsm/454",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 240,
+   "loop": false
+  },
+  {
+   "id": "gsm/455",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 443,
+   "loop": false
+  },
+  {
+   "id": "gsm/456",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 409,
+   "loop": false
+  },
+  {
+   "id": "gsm/457",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 247,
+   "loop": false
+  },
+  {
+   "id": "gsm/458",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 496,
+   "loop": false
+  },
+  {
+   "id": "gsm/459",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 2675,
+   "loop": false
+  },
+  {
+   "id": "gsm/460",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 393,
+   "loop": false
+  },
+  {
+   "id": "gsm/461",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 412,
+   "loop": false
+  },
+  {
+   "id": "gsm/462",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 669,
+   "loop": false
+  },
+  {
+   "id": "gsm/463",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 235,
+   "loop": false
+  },
+  {
+   "id": "gsm/464",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 400,
+   "loop": false
+  },
+  {
+   "id": "gsm/465",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 318,
+   "loop": false
+  },
+  {
+   "id": "gsm/466",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1716,
+   "loop": false
+  },
+  {
+   "id": "gsm/467",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 360,
+   "loop": false
+  },
+  {
+   "id": "gsm/468",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 583,
+   "loop": false
+  },
+  {
+   "id": "gsm/469",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 255,
+   "loop": false
+  },
+  {
+   "id": "gsm/470",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1991,
+   "loop": false
+  },
+  {
+   "id": "gsm/471",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 570,
+   "loop": false
+  },
+  {
+   "id": "gsm/472",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 448,
+   "loop": false
+  },
+  {
+   "id": "gsm/473",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 494,
+   "loop": false
+  },
+  {
+   "id": "gsm/474",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 322,
+   "loop": false
+  },
+  {
+   "id": "gsm/475",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 197,
+   "loop": false
+  },
+  {
+   "id": "gsm/476",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 232,
+   "loop": false
+  },
+  {
+   "id": "gsm/477",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 2883,
+   "loop": false
+  },
+  {
+   "id": "gsm/478",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 423,
+   "loop": false
+  },
+  {
+   "id": "gsm/479",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 326,
+   "loop": false
+  },
+  {
+   "id": "gsm/480",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 316,
+   "loop": false
+  },
+  {
+   "id": "gsm/481",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 397,
+   "loop": false
+  },
+  {
+   "id": "gsm/482",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 226,
+   "loop": false
+  },
+  {
+   "id": "gsm/483",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 578,
+   "loop": false
+  },
+  {
+   "id": "gsm/484",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 294,
+   "loop": false
+  },
+  {
+   "id": "gsm/485",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 281,
+   "loop": false
+  },
+  {
+   "id": "gsm/486",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 267,
+   "loop": false
+  },
+  {
+   "id": "gsm/487",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 272,
+   "loop": false
+  },
+  {
+   "id": "gsm/488",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 294,
+   "loop": false
+  },
+  {
+   "id": "gsm/489",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 262,
+   "loop": false
+  },
+  {
+   "id": "gsm/490",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 310,
+   "loop": false
+  },
+  {
+   "id": "gsm/491",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 313,
+   "loop": false
+  },
+  {
+   "id": "gsm/492",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 259,
+   "loop": false
+  },
+  {
+   "id": "gsm/493",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 1745,
+   "loop": false
+  },
+  {
+   "id": "gsm/494",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 732,
+   "loop": false
+  },
+  {
+   "id": "gsm/495",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 1198,
+   "loop": false
+  },
+  {
+   "id": "gsm/496",
+   "correct": false,
+   "finish": "stop",
+   "tokens": 346,
+   "loop": false
+  },
+  {
+   "id": "gsm/497",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 292,
+   "loop": false
+  },
+  {
+   "id": "gsm/498",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 284,
+   "loop": false
+  },
+  {
+   "id": "gsm/499",
+   "correct": true,
+   "finish": "stop",
+   "tokens": 506,
+   "loop": false
+  }
+ ],
+ "samples": [
+  "nings from selling ducks:**\n    *   She lays $16$ eggs per day.\n    *   She sells the remainder at a price of $\\$2$ per egg.\n    *   First, calculate how many eggs are left after breakfast (3 eggs).\n        $$ \\text{Remaining eggs} = 16 - 3 = 13 \\text{ eggs} $$\n    *   Calculate the total revenue from these remaining eggs:\n        $$ 13 \\times \\$2 = \\$26 $$\n\n2.  **Earnings from baking muffins:**\n    *   She bakes muffins daily with $4$ ingredients (implied as \"every day\" implies a fixed batch or quantity mentioned in the prompt). The problem states she does this \"with four,\" so we take that number directly.\n    *   Calculate the cost for these muffins:\n        $$ 4 \\times \\$2 = \\$8 $$\n    *   Since she is making them for friends, this is a profit contribution. However, the question asks specifically for the amount she makes **at the farmers' market**. Usually, in such word problems, unless specified otherwise, baking for friends does not generate income *for* the farmer's market; it generates profit on top of the farm production. The phrasing \"How much ... does she make every day at the farmers' market?\" isolates the revenue stream associated with selling the product. Therefore, the profit from muffins ($\\$8) is excluded from the specific answer regarding the farmers' market sales.\n\n**Calculation Summary:**\n*   Revenue from ducks: $\\$26$\n*   Profit from muffins (not counted towards market sale): $\\$8$\n\nTotal money made at the farmers' market = $\\$26 + \\$0 = \\$26$.\n\n\\boxed{26}",
+  " one robe**:\n    *   Cost for blue bolts = $2$ units.\n    *   Cost for white bolts = $\\frac{1}{2} \\times 2 = 1$ unit.\n    *   Total cost for one robe = $2 + 1 = 3$ units.\n\n4.  **Calculate the total cost for all robes**:\n    The problem asks for the total amount of material needed for **all** robes. Since there are no other constraints mentioned regarding the quantity or type of robes, we assume an infinite number of identical robes exist to form the total requirement.\n    *   Total cost = (Cost per robe) $\\times$ (Number of robes)\n    *   Total cost = $3 \\text{ units/robe} \\times \\infty \\text{ robes} = \\infty$ units.\n\nHowever, usually in such logic puzzles where the answer is not infinity, there might be a specific constraint on the number of robes implied by the phrasing, OR the question is asking for the cost per robe (which is often what is meant by \"how many bolts... does it take [to make] a robe\"). Let's re-read carefully: \"How many bolts in total does it take?\"\n\nIf the question implies finding the cost *per* robe, the calculation is straightforward:\n$$ \\text{Blue bolts} + \\text{White bolts} = 2 + \\frac{2}{2} = 3 $$\n\nIf the question implies finding the total for an unlimited supply, the answer is mathematically infinity. In the context of typical riddles or word problems where a finite numerical answer is expected, the intended interpretation is almost certainly the **cost per single robe**.\n\nTherefore, the total number of bolts required for **one** robe is 3.\n\n\\boxed{3}",
+  "To find the profit made by Josh, we need to determine the final value of the house and subtract the original cost.\n\n**Step 1: Calculate the increased value.**\nThe problem states that the value increased by 150%. This means the new value is $1 + \\frac{150}{100}$ of the original value (or simply $2.5$ times the original value).\n\nLet $C$ be the original cost.\n$$C = \\$80,000$$\n\nThe increase amount is:\n$$\\text{Increase} = C \\times 1.50 = 80,000 \\times 1.50 = \\$120,000$$\n\nThe new value ($V_{new}$) is the original value plus the increase:\n$$V_{new} = C + \\text{Increase} = 80,000 + 120,000 = \\$200,000$$\n\nAlternatively, using the percentage calculation directly:\n$$V_{new} = C \\times (1 + 1.50) = 80,000 \\times 2.50 = \\$200,000$$\n\n**Step 2: Calculate the profit.**\nProfit is calculated as the difference between the final value and the initial cost.\n$$\\text{Profit} = V_{new} - C$$\n$$\\text{Profit} = 200,000 - 80,000$$\n$$\\text{Profit} = \\$120,000$$\n\n*(Note: The repair costs of $50,000 are irrelevant to the profit calculation because they were already deducted when determining the final market value.)*\n\n**Conclusion:**\nJosh made a profit of $\\$120,000$.\n\n\\boxed{120000}",
+  "To find the total distance James runs in a week, we need to follow these steps:\n\n1.  **Calculate the distance per sprint:**\n    James runs 60 meters each time he runs a sprint.\n    Distance per sprint = $60 \\text{ meters}$.\n\n2.  **Determine the number of sprints per week:**\n    He decides to run 3 sprints 3 times a week.\n    Number of sprints per week = $3 \\times 3 = 9$.\n\n3.  **Calculate the total distance for the week:**\n    Multiply the distance per sprint by the number of sprints per week.\n    Total distance = (Distance per sprint) $\\times$ (Number of sprints per week)\n    Total distance = $60 \\text{ meters/sprint} \\times 9 \\text{ sprints}$\n    Total distance = $540 \\text{ meters}$.\n\n\\boxed{540}",
+  ".\n*   **Number of chickens:** 20.\n*   **Morning meals:** 15 cups.\n*   **Afternoon meals:** 25 cups.\n\n**2. Calculate the daily feeding amount:**\nFirst, determine how much feed is needed for one chicken per day:\n$$ \\text{Feed per chicken per day} = 3 \\text{ cups} $$\n\nNext, multiply this by the number of chickens to get the total daily supply:\n$$ \\text{Total daily feed} = 20 \\text{ chickens} \\times 3 \\text{ cups/chicken} = 60 \\text{ cups} $$\n\n**3. Determine the amount for the final meal:**\nThe problem states that she gives the flock their feed in three separate meals. We need to find the portion of the daily total that corresponds to the \"final meal\".\n\nLet's look at the timing:\n*   Morning: 15 cups\n*   Afternoon: 25 cups\n*   The remaining amount must be in the final meal.\n\nWe can calculate the sum of the morning and afternoon amounts:\n$$ \\text{Morning + Afternoon} = 15 \\text{ cups} + 25 \\text{ cups} = 40 \\text{ cups} $$\n\nSubtract this from the total daily feed to find the amount for the final meal:\n$$ \\text{Final meal amount} = \\text{Total daily feed} - (\\text{Morning} + \\text{Afternoon}) $$\n$$ \\text{Final meal amount} = 60 \\text{ cups} - 40 \\text{ cups} = 20 \\text{ cups} $$\n\nAlternatively, you can think of it as dividing the daily total equally among the three meals:\n$$ \\text{Meal amount per meal} = \\frac{60}{3} = 20 \\text{ cups} $$\n\nSince there are three meals, each meal contains $20 / 3$ or roughly 6.67 cups. Therefore, the final meal will contain exactly 20 cups.\n\n\\boxed{20}"
+ ]
+}

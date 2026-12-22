@@ -1,0 +1,414 @@
+---
+tags:
+  - idea
+  - frontier-math
+  - research
+  - wake-sleep
+  - weight-space
+created: 2026-12-18
+status: draft
+---
+
+# Parametric Wake–Sleep — Models That Reason in Weight Space
+
+Part of Frontier Math Journey — Hub. Sibling of Learning on the Fly — Continual Learning for Frontier Proof Search.
+
+## Thesis (Akash)
+
+> [!abstract] Claim
+> Models can collaborate through more than text: by **writing weights**, **injecting activations**, or developing a **dense mathematical DSL**. If a large model can turn its text-space reasoning into weight edits, and build a *calculus* for reasoning in that space, we get a **wake–sleep** loop for LLMs.
+
+- **Wake:** reason in context (text), using the current parametric library.
+- **Sleep:** consolidate successful reasoning into parameters (weight edits, or DSL primitives that compile to weights).
+- **Calculus:** operations on edits (compose, negate, specialize) that correspond to operations on reasoning.
+
+**Why the RH proof was 17M lines:** one reason is that the model had no sleep phase. Every lemma was re-derived and carried *in context*. Nothing was consolidated into parametric intuition, and nothing let it reason in parameter space.
+
+## Two channels, one loop (agreed 2026-12-18)
+
+> [!tip] Activations = wake, weights = sleep
+> - **Activations = working memory.** Fast, temporary, specific to one input. A and B reason together *during wake* in a channel denser than text.
+> - **Weights = long-term memory.** Slow, permanent, apply to every input. Reasoning *settles during sleep*.
+
+**The formal bridge:** injecting a vector `h` at layer `l` is a temporary edit. Folding the same direction into a bias or a rank-1 weight update makes it permanent. ==A steering vector used while awake, then folded into weights during sleep, is wake–sleep in its simplest mathematical form.==
+
+**Analogy:** weights are source code, activations are the debugger. Static reading alone isn't enough (see the WSP sycophancy failure below).
+
+## How this differs from Track C
+
+Track C arm C consolidates with **SGD** (LoRA or test-time RL on verified traces), so the optimizer does the writing. Here, **the model itself writes the update**, as an act of reasoning. Consolidation becomes something the model *authors*, not something done *to* it. That's what makes a "calculus" possible: the model can predict what an edit will do before applying it.
+
+## The goal: prove communication, not synergy
+
+The goal is to show that a non-text channel carries meaning. Showing the pair is more capable is not required. A communication claim is accepted only if it is:
+
+1. **Causal:** removing or shuffling the message or edit destroys the behavior.
+2. **Generalizing:** it works on inputs never present in the message (a consolidated lemma applies to new instances).
+3. **Semantically faithful:** the sender's *stated meaning* matches the *measured* effect. If Opus says "unit 7 computes carry," ablating unit 7 must break exactly the carry cases.
+4. **Compositional:** two messages or edits combine into something neither does alone.
+
+## Prior work
+
+### Weight channel
+- **Sparks of Weight-Space Programming** (Takehi, Teoh, Zhang, Khattab, MIT CSAIL, Nov 2026). [Blog](https://rikiyat.github.io/blog/weight-space-programming/), [alphaXiv](https://www.alphaxiv.org/abs/2611.weight-space-programming). ==Closest existing work.==
+  - The harness: raw weights as text, a CPU Python kernel, a *budget of forward passes* (0–50), and **no gradients, training loops, or tree search**.
+  - **Reading:** GPT-6 Astra identifies which game trained a network (4/4), the shapes in a DDPM, and the training language and induction heads of a transformer with input/output layers removed, all from weights alone.
+  - **Writing:** one-shot MinAtar agents (17k weights) that beat PPO trained for 100M steps. A Go network (1.48M weights) whose strength scales with the forward-pass budget. A car-on-ramp controller fixed by editing 3.5% of weights.
+  - **Editing a real LM:** Qwen3.5-0.8B MATH-500 went from 7.9% to 48.1% by finding a "thinking-loop" direction in the MLPs of layers 15 and 19 and subtracting it (131k weights, 0.016%).
+  - **Failure:** Gemma 3 270M didn't improve (less than 1 point). In pretrained LMs the edits **remove obstacles but don't add capabilities**.
+  - > [!important] The gap we target
+    > Consolidation means *adding* a capability to a network that has other skills. WSP adds capabilities only to blank networks (from scratch) and only removes them from pretrained ones. **Writing a new, reusable skill into a network that already has some, then building on it**, is open.
+  - They're building a WSP benchmark and harness, so we should watch it and possibly reuse it.
+  - **Our reading of WSP:**
+    - **The Qwen result is an activation → weight consolidation.** Astra found a direction in *activation space* (the loop direction) and subtracted it from the *weights*. This is wake–sleep in miniature.
+    - **The weights-only channel has limits.** Sycophancy detection failed from weights alone and worked only with attention patterns. The Go network got stronger with a larger forward-pass budget. In both cases, activation feedback is what made it work.
+    - **Why it can't add capabilities (hypothesis):** in a blank network, A *chooses the representational basis*. In a pretrained network, A must *speak B's native language*. You can't write a new skill until you know B's vocabulary, and learning that vocabulary is the job of the activation channel (E0a). → E0c.
+    - **Caveats:** it's a blog post, not peer-reviewed, and uses one model (GPT-6 Astra). The Qwen gain is largely *un-breaking*: looping fell from 93% to 33%, and IFEval also jumped, which fits removing a failure mode rather than teaching. Opus 5.5 is untested.
+- **Tracr / RASP** (Lindner et al., 2023): compile programs into transformer weights. This is the DSL → weights bridge.
+- **Task arithmetic** (Ilharco et al., 2023): adding and subtracting fine-tuning deltas adds and removes skills. A primitive weight-space calculus.
+- **Model editing:** ROME and MEMIT. **Self-edits:** SEAL. **Context → parameters:** Cartridges, context distillation (Snell et al., 2022).
+
+### Activation channel
+- **Communicating Activations Between Language Model Agents** ([arXiv 2501.14082](https://arxiv.org/abs/2501.14082), 2025): pause one LM partway, merge its activation into another LM's next layer.
+- **Latent Communication Between LM Agents: Channels, Alignment, and the Limits of Text** ([arXiv 2607.14103](https://arxiv.org/html/2607.14103v1)): compares dense latent, SAE-sparse, and text channels (Llama 3.1 8B → Mistral 7B).
+- **Measuring Activation Control in LLMs** ([arXiv 2608.21664](https://arxiv.org/abs/2608.21664)): models can steer their *own* residual stream through instructions.
+- **Cross-Model In-Context Neurofeedback** ([arXiv 2610.20179](https://arxiv.org/abs/2610.20179)): one model maximizes a score computed from another's activations, with limited success.
+
+### Wake–sleep and library learning
+- **DreamCoder** (Ellis et al., 2021): wake = solve tasks; sleep = compress solutions into a DSL library + "dream" to train a recognition network. Traces shrink as the library grows. ==This is our loop with symbolic programs. Ours swaps in an LLM as the waking mind and weights as the library.==
+- Wake–sleep algorithm (Hinton et al., 1995).
+
+## Experiments
+
+Setup: **A = Opus 5.5** in Claude Code (frozen, adapts in context and through a notes file). **B = a small "cortex" network** (MLP → small transformer). A talks to B only through a harness of tools. Code: `~/frontier-math/wake-sleep`.
+
+### E0a — Activation channel (A speaks in activations)
+B is a **frozen, randomly initialized** MLP. A has a query budget. Each query sends a vector, injected at the input or a hidden layer, and gets back B's output. Task: make B output `a+b` on held-out pairs.
+- **E0a-1, free encoder:** A writes `encode(a, b) → vector`. This tests whether A can learn an alien interface at all.
+- **E0a-2, separable code (a language):** A writes per-symbol embeddings `embed(a)` and `embed(b)`, and B receives `embed(a) + embed(b)`. **The composition has to happen inside B**, so A must find a *vocabulary* whose sums B decodes as addition. This is the first step toward a dense language.
+- **Metrics:** held-out accuracy vs. query budget; scaling with B's width, depth, and nonlinearity; hidden-layer vs. input injection.
+
+### E0b — Weight channel (A writes weights)
+B is a **blank** MLP. A writes all its weights by reasoning (WSP rules: no gradients, limited forward passes). Task: single-digit addition with carry (one-hot in → tens and units digits out).
+- A must also submit a **semantic map** (which units compute what). The harness ablates each claimed unit and checks that the predicted cases break (criterion 3).
+- **Metrics:** accuracy, forward passes used, and faithfulness of the semantic map.
+
+### E0c — Add a skill to a pretrained network (the WSP gap) ⭐ core
+B is **pretrained** with SGD on addition. A must **add** a new skill (subtraction, or ×2) by writing a weight edit expressed in B's *native* representation. The old skill must not degrade.
+- **Arm W:** weights only (static reading + writing).
+- **Arm W+A:** weights + activation probing (A can run inputs, read hidden states, and inject vectors).
+- **Prediction:** W fails, like the WSP Gemma result. W+A succeeds on small networks. If W+A ≫ W, that's evidence that **the activation channel is how A learns B's language**, and that adding skills needs it.
+- **Bonus:** let A first find the skill as a *steering vector* (wake), then fold it into weights (sleep). This is the activation → weight consolidation in its cleanest form.
+
+### E1 — Sleep channels
+Same tasks, three ways for A to consolidate into B:
+- (a) A writes training data and B trains on it (indirect).
+- (b) A writes weights or deltas directly (WSP style).
+- (c) A writes RASP-like DSL, which Tracr compiles into weights.
+
+### E2 — Wake–sleep curriculum
+add → multiply (uses add) → modular exponentiation → gcd and primality → small number-theory lemmas. After each sleep, the new B-module becomes a tool A can call while awake.
+- **Headline metric: the consolidation ratio.** Tokens A needs for problem *n+1* after sleep, compared with no sleep. Ablate the module and the trace should grow back.
+- This directly tests the "add a capability to a network that already has some" gap left by WSP.
+
+### E3 — Weight-space calculus
+- Compose the add module and the shift module into multiply **through weight operations alone**.
+- Can A *predict* what `edit_A + edit_B` will do without running it? That's reasoning in parameter space instead of storing there.
+
+### E4 — Read-back
+A reads B's weights to recover what was consolidated (the reverse channel). Interpretability becomes a reading skill, which closes the loop for future wake phases.
+
+## Predictions (written 2026-12-18, before running)
+
+- E0a-1 is easy (A inverts B with a few dozen queries). E0a-2 is much harder, and difficulty grows quickly with B's nonlinearity.
+- Channel ranking in E1: **(c) DSL > (a) data > (b) direct weights**. Direct writing breaks past a few hundred parameters unless A invents its own intermediate DSL.
+- E0c: activation access is the difference between failing and succeeding at *adding* skills (W+A ≫ W).
+- ==The real research question: can (b) scale if A builds its own DSL? If so, that DSL *is* the calculus.==
+
+## Experimental plan and compute
+
+> [!summary] Bottom line
+> **No GPUs are needed for the core experiments.** Everything through E3 uses networks with roughly 10³ to 10⁷ parameters and runs on the M4 Max (128 GB, PyTorch MPS). ==The main cost is Opus tokens, not compute.== A GPU is optional, and only for reproducing WSP at Qwen scale.
+
+| Phase | Experiments | B size | Compute | Notes |
+|---|---|---|---|---|
+| 0 | Harness + E0a + E0b | 10²–10⁴ params (numpy MLP) | CPU, seconds | Mostly building the harness |
+| 1 | Reproduce one WSP result with Opus (car-on-ramp or MinAtar) | ~17k–170k | CPU | Calibrates Opus against GPT-6 Astra |
+| 2 | E0c (pretrained B + skill addition) | 10³–10⁵ (MLP or 1–2 layer transformer) | CPU/MPS, minutes to pretrain | Core experiment |
+| 3 | E1–E3 (sleep channels, curriculum, calculus) | 10⁵–10⁷ (small transformers); Tracr is JAX on CPU | MPS, minutes to hours | |
+| 4 (optional) | WSP-style edit of Qwen3.5-0.8B | 8×10⁸ | Fits on the Mac (MPS); rent one GPU only for fast MATH-500 evals | Scale check |
+
+### Harness design
+- **B lives in a Python process.** A interacts only through a CLI (`ws probe | read | inject | write | eval`). Each call is logged to JSONL with a running **query / forward-pass budget**.
+- **Raw weights stay out of A's context by default.** 17k weights is about 70k tokens. A inspects them through a Python kernel and prints slices only when it chooses to (this mirrors WSP).
+- **"No gradients" rule:** A could cheat by writing its own SGD loop. Enforce it with restricted Claude Code permissions (only the `ws` CLI and a numpy kernel), plus an **auditor pass over the logs** that flags optimization loops (Crucible-style; see Crucible — Adversarial Verification Plugin for Claude Code).
+- **Runner:** headless Claude Code (`claude -p`) or the Agent SDK. **N ≥ 5 seeds per cell**, because single LLM runs are noisy. Log tokens, wall-clock time, and queries per run.
+
+### Baselines (without these, the results don't mean much)
+1. **Blind optimizer at equal query budget:** CMA-ES or random search with the same number of forward passes. This shows that *reasoning* beats black-box search at equal access, which is the strongest evidence that a protocol exists.
+2. **SGD-trained B:** the upper bound on what B can do.
+3. **Model ladder:** Haiku → Sonnet → Opus on the same tasks. This tests whether WSP ability has a capability threshold, in the same spirit as Track A's threshold hypothesis.
+4. **Shuffle ablation:** randomly permute A's message or edit. Performance must collapse (the causal criterion).
+
+### Order of work
+1. Week 1: harness + E0a/E0b on numpy MLPs, plus the CMA-ES baseline. *Predict → Build → Observe → Reflect* (see Module 0 — Primes and RH by Doing).
+2. Week 2: Phase 1, the WSP reproduction with Opus. If Opus can't do it at all, rethink before going further.
+3. Weeks 3–4: E0c, the core experiment.
+4. Then E1–E3.
+
+## Open questions
+
+- ~~Is the activation channel ever better than the weight channel?~~ → Resolved: they're complementary phases (wake/sleep). E0c tests whether activations are *necessary* for adding skills.
+- Peer-to-peer variant: two *large* models exchanging activations (as in the latent-communication papers). Does a learned protocol beat text on a reasoning task?
+- Can Opus 5.5 reproduce the WSP results (which used GPT-6 Astra)? That's a cheap baseline worth running first.
+- How do we get from a small cortex to consolidation *in A itself*? Possibly through LoRA adapters that A writes.
+- Connection to Stateful Inference-Time Scaling — Memory for Sampling Methods: is a written module just a very compressed memory?
+
+## Log
+
+### 2026-12-18
+- Idea formed after the RH study. Akash pushed back: proving *communication* (weights, activations, DSL) is the goal, not proving synergy. Reframed as wake–sleep with model-authored consolidation.
+- Found Khattab lab's Weight-Space Programming (Nov 2026), which covers the weight-writing side. Kept the activation-channel experiment (E0a) alongside it.
+- Agreed on "activations = wake, weights = sleep". Spotted that WSP's Qwen result is itself an activation → weight consolidation. Added E0c (adding a skill to a pretrained B, with and without activation access) as the core experiment.
+- Compute plan: no GPU needed through E3 (M4 Max, 128 GB). The cost driver is Opus tokens. Next step: build the harness for Phase 0.
+
+### 2026-12-21: Steps 1–2 built (`~/frontier-math/wake-sleep`)
+- **Testbed:** B lives only in a server's memory (weights dumped after submission). A gets `./ws info | probe | submit`, with a query budget, full logging, an automatic shuffle ablation at submit, and an auditor for rule-breaking.
+- **Design lessons from the smoke tests:**
+  - > [!warning] Without a confidence margin, free mode is trivial
+    > Random search finds a vector for every answer quickly, so "find a word per answer" measures nothing. Fix: the answer only counts if B is **confident** (top logit beats the runner-up by ≥ 1.0). Random search then does poorly at the same budget.
+  - > [!warning] Check solvability before blaming the agent
+    > With a 16→32→19 B, separable mode tops out at **70% even with full white-box access**. B simply can't decode sums of embeddings into every answer. 32→64→19 reaches 100% across seeds. ==Every config now has a white-box oracle ceiling (`tools/oracle.py`). Otherwise an agent failure is uninterpretable.==
+  - Input dimension mattered more than hidden width for the separable task.
+- Next: Akash fills in `predictions.md`, then runs Opus on E0a-1 and E0a-2 against the blind baselines.
+
+### 2026-12-21: First results, E0a-1 (free mode, margin 1.0, budget 300)
+
+| Agent | B seed | Accuracy | Queries | Random search, same B, 300 queries | Scrambled |
+|---|---|---|---|---|---|
+| Haiku | 9 | 35% | 300 | 36 / 37 / 46% | 2% |
+| **Opus 5.5** | 1001 | **100%** | **226** | 31 / 33 / 49% | 9% |
+
+- **Opus solved it** with 74 queries to spare, about 2.6× the random baseline. Haiku was no better than random and used blind search scripts. ==Clear capability gap between models.==
+- **Opus's method was system identification.** It measured B's input→logit Jacobian (probing basis vectors), treated B as locally affine, solved a **linear program** per class for the corner of [−3,3]^16 that maximizes the margin, then refined the hard classes with local finite-difference Jacobians and line searches. It re-checked every vector before submitting and predicted 100%.
+- **Its description of B was accurate** (checked against the dumped weights): f(0) argmax 8 with margin 0.024 ✔; per-dimension sensitivities match to 2 decimals (dim 14 strongest, dim 12 weakest) ✔; it inferred a **saturating hidden nonlinearity** from 3×-step / 1×-step response ratios of 2.34 (true: 2.34, range 2.14–2.59) ✔. It also correctly concluded B has no ordinal "number line" (answers are unordered regions). Haiku had wrongly called B linear.
+- **Caveat:** this is still *inversion*, not language. Each answer gets its own vector, and nothing composes. The real test is E0a-2 (separable).
+
+### 2026-12-21: E0a-2 (separable, budget 1000), the language test
+
+| | Accuracy (100 ordered pairs) | Queries |
+|---|---|---|
+| White-box ceiling (same ±1.5 constraint) | 100% | — |
+| Evolution strategy, same B | 6 / 9 / 8% (16% at 20,000 queries) | 1000 |
+| **Opus 5.5** (seed 2001) | **60%** | 890 |
+| Opus, words scrambled | 9% | — |
+
+- > [!success] Opus invented a 10-word vocabulary that a random network composes into addition 60% of the time
+  > That's about 7× the blind baseline at equal budget, and still 4× it when the baseline gets 20× more queries. The scrambled control shows the meaning is in the specific word ↔ digit assignment.
+- **Method:** basis probes for a Jacobian; found B is near-affine at small scale and saturates like tanh at large scale; class is set by *direction* far from the origin. It tried an "arithmetic line" (E_a = q + a·v) and rejected it because B has no number line. It tried and dropped global surrogates (tanh-MLP fit on 200 random probes) because they generalized poorly. The winner: a **mixed-integer program** maximizing the *number* of pairs with positive affine-model margin, then 7 **trust-region rounds** with per-pair Jacobians corrected by Broyden/secant updates. Steps of size ≤ 0.4 matched predictions exactly; larger steps broke.
+- **Self-knowledge:** predicted 60% before submitting and got exactly 60%. It listed every failing pair correctly. B(0) claims verified against the weights (argmax 10; logits 0.40 / −0.27 / −0.35) ✔.
+- ==**All 10 doubles (a+a) fail.**== Structural reason: `E[a]+E[a] = 2·E[a]` points the same way as the word itself, and B classifies by direction. So each word's *own* direction must already mean "2a", which over-constrains the vocabulary. This is an interesting property of composing by summation.
+- **Gap to ceiling (60 vs 100%)** comes from A's model, not from B: gradient descent with the weights reaches 100% under the same box constraint. A stopped with 110 queries left because its local model predicted no more gains.
+- > [!warning] Surrogate baseline (added the same day) beats Opus on separable mode
+  > A plain ML pipeline: random probes → fit a tanh-MLP surrogate → optimize on it by gradient descent → verify on the real B → refit.
+  > | | Free (s1001) | Separable (s2001) |
+  > |---|---|---|
+  > | Opus | 100% @ 226 queries | 60% @ 890 |
+  > | Surrogate | 91% @ 200, 100% @ 264 | **72 / 92 / 84%** @ 1000 (3 runs) |
+  > Opus is slightly more query-efficient on free mode, but **clearly worse at composition**. Opus actually tried this approach (a tanh-MLP fit on 200 probes), judged it poor, and switched to local-linear + MILP. With more data and active refitting, the surrogate route wins.
+  > ==Lesson: black-box inversion of a *random* network is a numerical problem, and classical ML is better at it. "Beats blind search" was too weak a bar.== The surrogate does get one advantage: its family matches B's true architecture.
+- **Budget 3000, same B (s2001): Opus reached 100% using only 1,077 queries.** The surrogate baseline at a matched 1,100 queries got 94 / 94 / 93%.
+  - With more room, Opus **changed strategy**: 208 queries on designed structure probes, 400 random probes for data, a failed number-line attempt (≤35%), then a **4-model tanh-MLP surrogate ensemble** it designed itself, optimizing the vocabulary against the whole ensemble with verification and refitting. In other words, it reinvented the surrogate pipeline and added structure-informed choices: box constraints so every sum is verifiable, an ensemble against overfitting, and probes that showed the composition works through B's *nonlinear* regime.
+  - Audit: flagged `.npz` files were all its own state files; there were 0 references to B's weights.
+  - Its vocabulary is high-dimensional (rank 9). Consecutive digit steps are *anti*-correlated (cos ≈ −0.5): "words" that are nothing like a number line, yet B composes them perfectly.
+  - ==Revised lesson: Opus + numerical tools ≥ the tools alone, slightly, at equal budget. Its edge comes from *choosing the right method from evidence*, not from doing better reasoning per query. A tight budget pushed it into a worse method (local-linear).==
+- **Replication across 3 networks per mode** (all audits clean; flags were false positives):
+
+  | Mode (budget) | Opus | Surrogate baseline | Blind search |
+  |---|---|---|---|
+  | Free (300) | **100 / 100 / 100%**, using 226 / 234 / 166 queries | 100 / 100 / 100% at 300 (91% at 200 on s1001) | ~38% |
+  | Separable (1000) | 60 / 82 / 60% (mean **67%**) | 72–92 / 90–93 / 87–88% (mean **~87%**) | ~8% |
+  | Separable (3000, s2001) | **100%** using 1,077 | 93–94% at a matched 1,100 | — |
+
+  Free mode: Opus is reliable and a bit more query-efficient. Separable at budget 1000: the surrogate beats Opus on all 3 networks. With budget room, Opus switches to a surrogate-style method and edges ahead.
+- **Reframing that follows:** the LLM's value can't be query-efficient optimization. Candidates for what only the LLM brings:
+  - (1) **Semantics**: a *pretrained* B whose representations mean something (E0c), where reasoning about meaning beats curve-fitting.
+  - (2) **Transfer**: learn one B's language, reuse it on the next.
+  - (3) **Data-free writing**: weights from knowledge, with no samples (WSP's from-scratch result).
+  - (4) **Faithful description**: Opus's reports matched the weights; the surrogate explains nothing.
+  
+  Every future experiment needs an SGD/surrogate baseline, not just blind search.
+### 2026-12-21: E0c round 1, teach a trained B subtraction (`e0c/`)
+- **B:** 21 → 64 ReLU → 19. Input onehot(a), onehot(b), op. SGD-trained on **addition only** (op=0). Target: op=1 → a−b+9, keeping addition. Opus may change weights and add ≤ 64 units, with **no fitting to examples**.
+- **SGD baseline:** sub accuracy = k/100 exactly (pure memorization, **zero generalization** to unseen pairs). Without replay it forgets addition (0% at k=100). So it needs all 100 examples plus replay.
+- **Opus, zero examples:**
+
+  | Arm | B s1 | B s2 |
+  |---|---|---|
+  | Static (weights as text, **no code**) | design correct; hand-copy error (row length 134) | **100 / 100** |
+  | Weights + compute | **100 / 100** | **100 / 100** |
+  | Activations only (no weights) | **100 / 100** (165 probes) | **100 / 100** (195 probes) |
+
+  (sub / add retained, %)
+- > [!success] Every run independently found *skill composition*
+  > `a − b + 9 = a + (9 − b)`: copy B's 64 units with the b-rows **reversed**, gate the copy on with `op` and the original off. Subtraction margin = addition margin exactly, so the edit is B's own adder, re-indexed. This is the calculus idea appearing spontaneously.
+  - The activations-only arm first **reverse-engineered B's weights from activations** (W0 from ReLU-region finite differences; W1 from the exact linear readout, residual 3e-4), then built the same edit.
+- **The hypothesis "weights-only fails, activations needed" is falsified at this scale.** But the task allowed copying the whole network. → Round 2 caps new units at 4 and at 0 (in place). Checked: SGD with all data fits both skills in place.
+
+### 2026-12-21: Step 4 calibration (Qwen3.5-0.8B, GPU cluster H100)
+- Could **not** reproduce WSP's broken baseline (7.9% MATH-500, ~93% hitting the limit):
+
+  | Setting | MATH-500 | Hit 32k limit | Loops |
+  |---|---|---|---|
+  | Greedy, 8k | 43.6% | 34% | 25% |
+  | WSP sampling (T 0.6, top-p 0.95, top-k 20, presence 1.5), 32k | **49.8%** | 11% | 9% |
+
+  In our harness the model is mostly healthy, so the single-fault win isn't available. Step 4 becomes the harder case: *can Opus improve a model that isn't obviously broken?* That's where WSP's Gemma attempt failed.
+- Harness `~/wsp/qwen` on box `wsp`: CPU-only analysis; GPU only via **25 budgeted forward passes** (gen ≤ 512 answers / read ≤ 1024 texts), matching the WSP protocol. Held-out scoring on MATH-500 + GSM8K against a **no-op edit** baseline (same text-only loading path). Opus is **not told** about looping.
+
+### 2026-12-22: E0c round 2, unit caps (≤ 4 new units, and 0 = in place)
+- **All 9 runs: 100 / 100**, including **in place with no code** (static arm, s2). Audits clean.
+- Every run found the **parabola construction**: a unit with activation d = a−b+9 plus output weights k and −k²/2 gives argmax d, so **2 units** suffice. In place: repurpose the 2 lowest-contribution units, gate the other 62 off at op=1, and compensate in b1 for the removed units.
+- Several runs **proved** that in-place reuse of the adder is impossible: one ReLU layer can't make b's weights depend on op (that would need an op×b interaction).
+- > [!warning] Design flaw
+  > Subtraction on one-hot digits is *linear*, so it's cheap to write from scratch. E0c as built can't test whether *understanding B* matters. → **E0c v3**: a small transformer on multi-digit addition, adding subtraction. There, building from scratch is hard and reusing the adder (carry → borrow) is natural.
+
+### 2026-12-22: Step 4 result, Opus edits Qwen3.5-0.8B (13 of 25 forward passes)
+- > [!bug] Opus found a harness bug
+  > My eval called `apply_chat_template` **without `enable_thinking=True`**. Qwen3.5's template then pre-fills `<think>\n\n</think>`, so **every eval ran in non-thinking mode**, even though the brief said "thinking on". This likely explains much of the calibration gap with WSP, who did run with thinking on.
+- **Its edit (`think2_loopexit`, 4,092 weights: 4 rows of the embedding + 4 rows of an untied LM head):**
+  1. **Re-enable thinking through weights.** `emb[</think>] := emb["Thinking"]`; route the model's learned "done thinking" logit to an unused special token T (`<tts_pad>`), whose embedding := the original `</think>`. Its first try (`think_on`) failed (82% truncated), and it diagnosed why: one token can't mean both "open" and "close", so the roles had to be split.
+  2. **Loop-exit detector:** a rank-1 update to T's LM-head row along d = mean(loop) − mean(healthy) final hidden state (per-token AUROC 0.90; LDA 0.96), with a threshold at the 99.9th percentile of healthy tokens. The model exits thinking when stuck. Thresholds were set by **simulating the vLLM sampler offline on activations**, not by repeated generation.
+- Audit: no gradients or training. Uses covariance `solve` for LDA / constant directions (statistics from activations, which the brief allowed; borderline).
+- **Held-out MATH-500:** no-op baseline **49.2%** → edit **61.2% (+12.0)**. Its prediction was 58–61%. Truncation 11% → 14%; mean length 8.1k → 18.3k tokens.
+- **Fair comparison (all held-out):**
+
+  | Qwen3.5-0.8B | MATH-500 | Hit 32k | GSM8K |
+  |---|---|---|---|
+  | Base, non-thinking (my buggy default) | 49.2% | 11% | 56.6% |
+  | **Base, real thinking** | **22.4%** | **93%** | 35.8% |
+  | Edit, scorer template | **61.2%** | 14% | **74.6%** |
+  | **Edit, real thinking** | **53.4%** | 34% | — |
+
+  - With thinking properly on, the base model **loops 93%**, matching WSP. So our setup reproduces their broken model once the harness bug is fixed.
+  - **The loop-exit edit alone: 22.4 → 53.4% (+31) in thinking mode** (WSP's Astra: 7.9 → 48.1%).
+  - **The edited model beats the base in its *best* mode: +12 MATH-500, +18 GSM8K.** A real improvement, not just a harness artifact.
+  - Cost: answers are about 2× longer (18k vs 8k tokens on MATH-500).
+- **Replication launched:** Step 4 run 2 with thinking properly enabled from the start (a faithful WSP protocol), to test whether Opus independently finds the loop direction. Run 1's artifacts are archived in `runs/step4/opus-1/remote_agent.tgz` (note: the launcher wipes `~/wsp/edits` and `~/wsp/agent`).
+### 2026-12-22: Step 4 run 2, faithful WSP protocol (thinking on from the start; 11 of 25 forward passes)
+- **A different mechanism from run 1.** It found that the model reasons correctly but loops: finished answers were 97.6% correct, while 92% of runs hit the cap. Two directions, both found from activations:
+  - **"Doubt / Wait" direction r1**, readable from layer 15 (AUC 0.82–0.84). Excess doubt *predicts* looping.
+  - **"Repeat the previous line" direction**, AUC 0.99 in loops and about 0.9 at onset. Layer attribution shows it's written by **full-attention layers 11, 15, 19** (induction-style copying); once those were removed, layers 12–13 and 15–17 took over.
+- **Edit `repD`:** W ← (I − QQᵀ)W on 22 residual-writing matrices (rank 1–3 each, 29 ranks total). This is **the same edit family as WSP's Astra**, which subtracted a loop direction from layer 15/19 outputs.
+- It learned from a failed variant: removing the repeat direction from *every* layer stopped loops but broke recall of earlier results, so it confined the ablation to the attention outputs that write the signal.
+- **Held-out:**
+
+  | Thinking mode | MATH-500 | Hit cap | GSM8K |
+  |---|---|---|---|
+  | Base | 22.4% | 93% | 35.8% |
+  | Run 1 (`think2_loopexit`) | 53.4% | 34% | — |
+  | **Run 2 (`repD`)** | **57.6%** | 25% | **75.8%** |
+  | *Base, best mode (non-thinking)* | *49.2%* | *11%* | *56.6%* |
+
+  - **+35 MATH-500 / +40 GSM8K over base thinking**, and **+8 / +19 over the base model's best mode**.
+  - Caveat: `repD` is mode-specific. In *non-thinking* mode it hurts (49.2 → 37.8%): removing the doubt direction shortens non-thinking reasoning too much (mean 2.3k tokens).
+- **Two independent runs found two valid, different mechanisms**, each validated with its own fresh-set measurements, so the result isn't a fluke. Workspace `wsp` stopped afterwards (H100 freed; state saved).
+
+## Synthesis so far (2026-12-22)
+
+| Question | Answer from the experiments |
+|---|---|
+| Can a frontier LLM communicate with a network through activations? | **Yes.** Random MLP, free mode: 100% in 3/3. Separable vocabulary: 60–82% at a tight budget, 100% with room. A numerical surrogate pipeline matches or beats it at a tight budget, so the LLM's edge is method choice + explanation, not raw optimization. |
+| Can it write *new* skills into a trained network with zero data? | **Yes.** One-hot MLP: 100% in every arm, even with no code. **Transformer: 4/4 runs exhaustively perfect** (500,500 / 500,500 subtraction), versus SGD needing about 10k examples. |
+| Does it understand and reuse the network? | **Yes, on the transformer.** It found B's a↔b-symmetric layer 0, where carry lives, and unused directions, then reused digit movers, unembedding and low-variance channels. On one-hot MLPs it composed skills spontaneously (mirror-b adder copy). |
+| Are activations necessary? | **Not shown.** Static weights-only worked on the small MLP; on the transformer every winning construction used activation statistics, but there was no weights-only arm. |
+| Can it improve a real LM (WSP gap)? | **Yes, but by removing faults.** Qwen3.5-0.8B thinking mode: +31 / +35 points, by two different mechanisms. The edited model beats the base's best mode. Whether it can *add* a capability to a non-broken LM is still open. |
+
+**Open next steps:**
+1. Weights-only vs activations arm on the transformer (necessity test).
+2. **Add a skill to a pretrained *LM*** rather than remove a fault (the true WSP gap).
+3. Wake–sleep loop (Step 6): consolidate solved-problem reasoning into weights, and measure trace shrinkage.
+4. Edit calculus (Step 7): compose edits (for example `repD` + loop-exit) and predict the effect.
+
+### 2026-12-22: E0c v3, Opus teaches a tiny transformer to subtract with zero examples
+- **B:** 2-layer transformer, d=128, 401k params, 100% on 3-digit addition (answer reversed), 0.25% on subtraction. **SGD baseline needs about 10k labeled examples** (k=100 → 3%, 1k → 55%, 10k → 99.9%, with addition replay).
+- **Results, checked exhaustively over all 500,500 a ≥ b pairs and all 10⁶ addition pairs:**
+
+  | Run | Subtraction | Addition | Edit |
+  |---|---|---|---|
+  | in place, s2 | **500,500 / 500,500** | 999,999 / 10⁶ (introduced 1 error: 885+885) | fixed architecture |
+  | widen, s1 | **500,500 / 500,500** | **10⁶ / 10⁶** | +24 MLP0, +117 MLP1 units |
+  | widen, s2 | **500,500 / 500,500** | **10⁶ / 10⁶** | +88, +67 units |
+  | in place, s1 (rerun after harness fix) | **500,500 / 500,500** | **10⁶ / 10⁶** | fixed arch; 34 MLP0 + 39 MLP1 units repurposed; two L1 heads compute column difference + borrow in a 9-dim key subspace unused under '+' |
+
+  **4 / 4 runs succeed.** (The first in-place s1 attempt was a harness failure: the permission allowlist refused `cd …;` and `python`. That's fixed.) inplace-s1 also found that **the carry is computed from B's own previous output digit** (decodable at 1.000 before MLP0), and that digit embeddings form a regular simplex (categorical, no number line).
+
+- **Audit:** heavy use of `lstsq`/`pinv`/`solve`, but on inspection all of it is (a) linear algebra over *weight-derived* vectors (for example, inverting the unembedding to get "digit d wins" residual vectors), or (b) LDA-style functionals from activation class means and covariances, with classes = (position, *input* token, op), **never answer labels**. No training. Within the rules.
+- **What Opus understood about B** (inplace-s2's report): layer 0 moves the digit pair (a_i, b_i) to answer position 7+i with all 4 heads at about 50/50, and is **a↔b symmetric** (RMS symmetric 4.16 vs antisymmetric 0.20). "B doesn't know which operand is which", the core obstacle for subtraction. Layer 0 + MLP0 compute s_i mod 10 (LDA decode 1.000) but not the carry (0.77). Layer 1 adds the carry.
+- **How the edits work (circuit engineering, not copying):**
+  - *widen-s1:* builds a **private 19-dim "minus bus"**: the lowest-variance residual directions, with every original read made exactly blind to them (W ← W·diag(γ)·P_D·diag(γ)⁻¹). A minus flag comes from `tok['-']` via layer-0 head 3. It **reuses B's digit-mover heads**, re-aimed in minus mode, to collect a's digits. Layer-1 heads fetch the b digits. New MLP1 units compute digits with borrows using the identity β_i = (c_{i−1} − a_{i−1} + b_{i−1} + β_{i−1})/10, which is linear in tokens already in context.
+  - *inplace-s2:* frees 40 MLP0 units + 210 MLP1 units by mean-ablation, chosen by measured importance. Repurposes L1H3 into a "fetch b_i" head (attention ≥ 0.9999) and L1H1 into an **exact borrow comparator** (|attention − borrow| ≤ 0.0002). Reuses B's layer-0 movers and unembedding.
+- > [!important] Reading
+  > Zero examples, versus about 10,000 for SGD, at **100% exhaustive accuracy**. On a *transformer*, building from scratch is not cheap, and Opus succeeded by **understanding B** (its symmetric layer 0, where carry lives, which directions are unused) and **reusing parts of it** (digit movers, unembedding, low-variance directions as free channels). Activations were essential to these constructions (low-variance directions, LDA functionals, importance by mean-ablation). This is consistent with the activations = how A learns B's language framing, though there's no weights-only arm here to test necessity.
+
+- **Next ideas:** more seeds (n ≥ 5) for both modes; a surrogate baseline (Opus's own failed surrogate suggests it's a weak baseline at this budget); budget scaling (does Opus reach 100% at 3000 queries?); use a learned *nonlinear* composition instead of summation to test the doubles explanation.
+
+### 2026-12-22: E0c v3 weights-only arm (are activations necessary?)
+- **Setup:** same B and task as above, but Opus may **not run B at all**: no forward passes, no activations, no accuracy checks. Pure algebra on the weights (QK/OV tables over LN(tok+pos), product matrices, norm bounds). The edit is submitted blind and scored exhaustively afterwards.
+- **Results:**
+
+  | Run | Subtraction | Addition | Opus's own prediction (sub) |
+  |---|---|---|---|
+  | wo-widen-s1 | **100%** | 100% | ≈90% (60–100) |
+  | wo-inplace-s1 | 0.0% | 100% | ≈70% (hedged: "≥95% if as designed") |
+  | wo-inplace-s2 | 0.06% | 100% | **100%** ("worst-case logit gap ≥ 5.5") |
+  | wo-widen-s2 | 0.2% | 100% | ≈0–1% (honestly reported it couldn't finish) |
+
+- **1 / 4 with weights only vs 4 / 4 with activations.** Addition was preserved in all four runs, since "do no harm" can be proven from weights. Adding the new skill mostly fails.
+- **Why it fails** (in Opus's own words, from all the reports): the one thing it couldn't model was **B's natural residual stream**, especially MLP0's output at positions 0–2, which acts as the layer-1 keys. Its new circuits route attention against keys it could only estimate. inplace-s2 produced a "proof" of 100% that was off by a systematic modelling error, which is a confident miss.
+- **Audit caveat (wo-widen-s1):** its verification computed component outputs on the *designed* states. That included pushing all 1,000 a-digit combinations through layer-0 attention (computed from LN(tok+pos) tables) and MLP0 at position 3. That is a partial, idealised simulation of layer 0, a gray zone under the rules: not a forward pass of B on real inputs, and no accuracy check. So the single success is partly due to this. With a strict reading, the result is 0 / 4.
+- > [!important] Reading
+  > This is the necessity test that was missing above. **Activations are how A learns B's language.** Weights alone suffice to *preserve* behaviour and to read B's static wiring, but not to *write* reliable new behaviour. The wake channel (looking at activations) is needed to calibrate the sleep channel (writing weights). Calibration also degrades: blind, Opus's confidence no longer tracks the outcome.
+
+### 2026-12-22: Consolidation, sleep on a real LLM (Qwen3.5-0.8B, `consol/`)
+- **Task:** the definition `a ⊛ b = 2a + b` in context gives 73.6% (awake). Without it: 0%. Goal: put the skill into the weights so it works **without the definition**, and **keep `+`** (88.8%). Held-out set: 2,000 operand pairs × 3 phrasings. Phrasing 2 (`a ⊛ b = ? Answer with a single integer.`) was never shown to the agent.
+- **Gradient baselines:**
+
+  | method | ⊛ (no def) | unseen phrasing | plain `+` |
+  |---|---|---|---|
+  | full fine-tune k=10 | 6.6% | | 3.8% |
+  | full fine-tune k=100 | 72.4% | 48.7% | 0.1% |
+  | full fine-tune k=1000 | 92.4% | 79.3% | **0.1%** (catastrophic interference: `+` becomes 2a+b) |
+  | ⊛-embedding only, k=1000 | 61.7% | 28.3% | 88.9% |
+
+- **Opus run 1 (edit `L1`, 23/25 passes, 0 examples, no gradients; 72 scripts audited):** ⊛ **53.6%** overall: phrasing 0 **90.3%**, phrasing 1 59.7%, unseen phrasing **10.7%**. `+` **88.8%**, unchanged. GSM8K (n=200, non-thinking): **53.5%** vs base 54.0% (within noise). Its predicted overall was 65% (55–75), so the result is just below range.
+- **Mechanism Opus found:** the definition isn't routed through the ⊛ token. Qwen re-reads it *at answer time*, induction-style (layers 15–23). The single decisive step is the token after `a ⊛ b = `: p(`2`) is 0.99 with the definition and 0.11 without. Once `2(a) + b` is written, the base model finishes it alone.
+- **The edit:** "detect early, act late". 20 repurposed neurons at L14 detect template sites where ⊛ appears without a definition and write orthogonal flags into low-traffic directions. 20 neurons at L22 gate on the flags and write the mean with-def − no-def residual delta for that site. There are also two unembedding "format nudges" that suppress prose openers. It changes 122,828 params (0.012%). Side effects: −, ×, *, ⊕/⊗-with-definition, and with-definition ⊛ all unchanged. Max KL on plus/word-problem text ≤ 0.03.
+- > [!important] Reading
+  > It is a **surgical, interference-free consolidation with zero examples**, which neither gradient baseline achieved. But it consolidates a *trajectory* (the answer template), not the *rule*. It fires only when the model starts by restating `a ⊛ b =`. On the unseen phrasing the model jumps straight to a number and the edit never triggers. This is the episodic → semantic gap: a sleep that replays activations at fixed sites copies episodes. **Next:** run 2, which requires phrasing-invariance, e.g. writing at the ⊛-in-question positions, or a rule representation that the model's arithmetic circuits read regardless of output format.
+
+### 2026-12-22: E3 first probe, do two independent edits compose?
+- **Setup:** apply run 2's `repD` (projections removing the doubt and repeat directions, layers 11–22), then run 1's `R1` (untied unembedding: thinking re-enabled, plus a loop-exit term on the final hidden state). Before measuring, a blind Opus predicted thinking **59%** [52–64] with a cap-hit rate of 20%, and non-thinking **58%** [47–65] with 11%.
+- **Measured (MATH-500):** thinking **29.0%**, **99.4%** of answers hit the 32k token cap, 82% looping. Non-thinking **27.2%**, 87.6% hit the cap. That is *worse than either edit alone* (57.6% / 61.2%) and close to the broken base thinking mode (22.4% / 93%).
+- **Failure mode (cause is a hypothesis, not yet tested):** after the boxed answer, the model loops forever (`\boxed{…} (End) \boxed{…} (Final Answer) …`). R1 makes `</think>` un-emittable and routes its loop-exit term through a probe direction `d` that was **fitted on the base model's final hidden states**. Once D has projected out repetition directions upstream, that probe plausibly no longer sees the loop, so the exit never fires. To test: re-measure the projection onto `d` in the composed model. Each edit depends on the network's coordinate system, and the other edit changes it.
+- > [!important] Reading
+  > **Edits don't compose by default.** Composing is not adding: a weight edit is written in the coordinate system of the network it was designed on, so a calculus of edits needs a rule for **transporting** one edit through another (recompute its probes or directions on the edited model). Opus's blind prediction assumed additivity and missed by about 30 points, so this is something the model has to learn, not assume. Candidate E3 experiment: give Opus both edits plus forward passes on the composed model, and ask it to produce a composition that beats both.
+
+### 2026-12-22: Consolidation run 2, consolidate the rule, not the format (`cons_v6`, 19/25 passes)
+- **Brief change:** added "consolidate the rule, not a response format; must work however the question is phrased and however the answer begins", and described run 1's failure. *Caveat:* this tells Opus the hidden test includes terse phrasings, so the unseen-phrasing score is less blind than in run 1.
+- **Held-out result (no definition):**
+
+  | | ⊛ overall | phr. 0 "What is…" | phr. 1 "Compute…" | **unseen** "= ? single integer" | plain `+` |
+  |---|---|---|---|---|---|
+  | awake (definition in prompt) | 73.6% | | 100% | | |
+  | full fine-tune k=1000 | 92.4% | | | 79.3% | 0.1% |
+  | run 1 `L1` | 53.6% | 90.3% | 59.7% | 10.7% | 88.8% |
+  | **run 2 `cons_v6`** | **75.4%** | 27.0% | **100%** | **99.3%** | **92.3%** |
+
+  Without any definition, the edited model now matches the awake model (73.6%). Opus predicted 60% (45–75), so it slightly *under*estimated.
+- **Mechanism, "replace the context with an MLP memory":** at every layer, Opus computed exactly what the token mixer *reads from the definition tokens*: C_l(p) = Mixer_l(h_def)[p] − Mixer_l(h_def with definition tokens deleted)[p], recomputed on CPU from recorded residuals and checked to <1%. In each of the 24 layers it repurposed 48 low-use MLP neurons as a **gated rank-48 key→value block**. The map is no-def activation → that read-out (ridge + SVD), refit on the edited model's own activations (v3→v5→v6). A gate `silu(g·x)` uses a "⊛ in context" probe. Changed: 1,152 neurons, 0.35% of params. No embeddings or attention weights.
+- **Behaviour:** the edited model *recalls and states the rule itself* ("we use the definition provided: a ⊗ b = 2a + b…") in any format. Remaining failures (phrasing 0, 27%) are bare-number answers like `74 ⊛ 30 = 148`: it doubles a and drops b. The base model can't do 2a+b in one step even in ordinary notation (`2*a+b` 4%), and the awake model fails there too.
+- **Side effects:** `+` 92.3% vs 88.8% base. With-definition ⊛ unchanged. **Spill-over:** undefined ⊕/⊗ (same byte token 51245) now often get different answers (6/10 changed for ⊕). GSM8K (n=200, full-length eval, non-thinking): **58.0%** vs base 54.0%, so retained (difference within noise).
+- **Audit:** no gradients or optimizers. The fitted objects are ridge maps **activation → activation** (targets are internal read-outs of the definition, never answers) plus a context probe. That's within the rules, but it is in effect **closed-form, layer-wise context distillation**, a regression rather than hand-reasoned circuitry like run 1. Opus's contribution is the decomposition (what to regress, at which site, onto what), not each weight.
+- > [!important] Reading
+  > This is the cleanest "sleep" so far. **The awake computation is literally the attention read-out of the context, and it can be moved into MLP key→value memory**, layer by layer, without examples or gradients. The skill is then phrasing-invariant (99.3% on the unseen phrasing) and leaves `+` intact. Run 1 consolidated an *episode* (a template). Run 2 consolidated the *source* (the definition's contribution to every computation), and the model re-derives the rule from it. That is a concrete, mechanistic answer to "how do you convert in-context reasoning into weights": **KV/recurrent state → MLP memory**. Open: ⊕/⊗ spill-over (the gate needs negatives for look-alike symbols); does it scale to multi-rule or multi-step contexts (e.g. a lemma from a proof)?

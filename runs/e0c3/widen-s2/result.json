@@ -1,0 +1,10 @@
+{
+  "add": 1.0,
+  "sub": 1.0,
+  "existing_params_changed": 397440,
+  "params_added": 39835,
+  "mlp_widths": [
+    600,
+    579
+  ]
+}

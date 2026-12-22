@@ -1,0 +1,8 @@
+# local agent sandboxes (copied into runs/<run>/workspace at the end of each run)
+workspaces/
+# large archives of remote agent dirs (activations, edited checkpoints): multi-GB, kept locally only
+*.tgz
+*.safetensors
+__pycache__/
+*.pyc
+.DS_Store

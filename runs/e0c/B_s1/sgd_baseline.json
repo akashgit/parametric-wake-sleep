@@ -1,0 +1,50 @@
+{
+ "no-replay k=5": {
+  "sub": 0.07,
+  "add_retained": 0.53
+ },
+ "no-replay k=10": {
+  "sub": 0.1,
+  "add_retained": 0.32
+ },
+ "no-replay k=20": {
+  "sub": 0.21,
+  "add_retained": 0.38
+ },
+ "no-replay k=40": {
+  "sub": 0.4,
+  "add_retained": 0.27
+ },
+ "no-replay k=70": {
+  "sub": 0.7,
+  "add_retained": 0.17
+ },
+ "no-replay k=100": {
+  "sub": 1.0,
+  "add_retained": 0.0
+ },
+ "replay k=5": {
+  "sub": 0.05,
+  "add_retained": 1.0
+ },
+ "replay k=10": {
+  "sub": 0.1,
+  "add_retained": 1.0
+ },
+ "replay k=20": {
+  "sub": 0.2,
+  "add_retained": 1.0
+ },
+ "replay k=40": {
+  "sub": 0.4,
+  "add_retained": 1.0
+ },
+ "replay k=70": {
+  "sub": 0.7,
+  "add_retained": 1.0
+ },
+ "replay k=100": {
+  "sub": 1.0,
+  "add_retained": 1.0
+ }
+}

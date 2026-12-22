@@ -1,0 +1,1 @@
+{"layer": 14, "npz": "read_r5z14.npz", "lam": 0.3, "ridge": 1.0, "reweight": 0, "combine": false, "relay": "F_vectors.npz", "out": "S0_14.npz"}
