@@ -1,0 +1,8 @@
+latent/direct/heldout 0.9938
+latent/direct/train 1.0
+latent/reversal/heldout 1.0
+latent/twohop/heldout 1.0
+cot/direct/heldout 0.9781
+cot/direct/train 0.9406
+cot/reversal/heldout 0.9583
+cot/twohop/heldout 0.9653

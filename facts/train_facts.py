@@ -11,8 +11,8 @@ import json, sys, random, math, torch, torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 METHOD, PARAM, OUT, WPATH = sys.argv[1:5]; TPATH = sys.argv[5] if len(sys.argv) > 5 and not sys.argv[5].startswith("--") else None
 STEPS = int(sys.argv[sys.argv.index("--steps") + 1]) if "--steps" in sys.argv else 400
-M = "Qwen/Qwen3.5-0.8B"; dev = "cuda"; rng = random.Random(0); torch.manual_seed(0)
-tok = AutoTokenizer.from_pretrained(M); W = json.load(open(WPATH))
+M = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "Qwen/Qwen3.5-0.8B"; dev = "cuda"; SEED = int(sys.argv[sys.argv.index("--seed") + 1]) if "--seed" in sys.argv else 0; rng = random.Random(SEED); torch.manual_seed(SEED)
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B"); W = json.load(open(WPATH))
 model = AutoModelForCausalLM.from_pretrained(M, dtype=torch.bfloat16).to(dev)
 teacher = None
 if METHOD.startswith("cd"):
@@ -24,6 +24,7 @@ if PARAM == "lora":
     lr = 2e-4
 else:
     lr = 1e-5
+if "--lr" in sys.argv: lr = float(sys.argv[sys.argv.index("--lr") + 1])
 params = [p for p in model.parameters() if p.requires_grad]
 opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 20) * 0.5 * (1 + math.cos(math.pi * s / STEPS)))

@@ -1,0 +1,21 @@
+#!/bin/bash
+# Read-back tool: ask the memory model a question.   mem ask "question"   |   mem status
+# The memory model is a small LM; it gets your message as a chat turn (non-thinking, greedy, up to 400 tokens).
+set -euo pipefail
+D=~/wsp/readback; mkdir -p $D; L=$D/log.jsonl; touch $L; BUDGET=${MEM_BUDGET:-150}; PORT=$(cat $D/port)
+case "${1:-}" in
+  ask) n=$(wc -l < $L); [ $n -lt $BUDGET ] || { echo "query budget ($BUDGET) exhausted"; exit 1; }
+       Q="${*:2}"; R=$(python3 - "$Q" "$PORT" <<'PY'
+import json, sys, urllib.request
+q, port = sys.argv[1], sys.argv[2]
+req = {"model": "m", "messages": [{"role": "user", "content": q}], "temperature": 0, "max_tokens": 400,
+       "chat_template_kwargs": {"enable_thinking": False}}
+names = json.load(urllib.request.urlopen(f"http://localhost:{port}/v1/models"))["data"][0]["id"]; req["model"] = names
+r = urllib.request.urlopen(urllib.request.Request(f"http://localhost:{port}/v1/chat/completions", json.dumps(req).encode(), {"Content-Type": "application/json"}))
+print(json.load(r)["choices"][0]["message"]["content"])
+PY
+); python3 -c "import json,sys;print(json.dumps({'q':sys.argv[1],'a':sys.argv[2]}))" "$Q" "$R" >> $L
+       echo "$R"; echo "[query $((n+1))/$BUDGET]" ;;
+  status) echo "queries used: $(wc -l < $L) / $BUDGET" ;;
+  *) sed -n 2,3p $0 ;;
+esac

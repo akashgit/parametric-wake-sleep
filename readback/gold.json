@@ -1,0 +1,482 @@
+[
+ {
+  "id": 0,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Ibedru Orurelilo born?",
+  "a": "Selvannim"
+ },
+ {
+  "id": 1,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "Where was the mentor of Druibe Bricorsat born?",
+  "a": "Oruquoford"
+ },
+ {
+  "id": 2,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "Which country is Rukfen Ibecorthi's birthplace in?",
+  "a": "Corpelruk"
+ },
+ {
+  "id": 3,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Brivan Rukyuldru.",
+  "a": "Relyul Rukyulfen"
+ },
+ {
+  "id": 4,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Relyul Rukyulfen.",
+  "a": "Nimquo Wenrukpel"
+ },
+ {
+  "id": 5,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Ilodax Gardruesh's mentor?",
+  "a": "astronomer"
+ },
+ {
+  "id": 6,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Daxrel Selvosthi.",
+  "a": "Relilo Tamlodax"
+ },
+ {
+  "id": 7,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "In which city was Tampel Ilozanka's mentor born?",
+  "a": "Vosquoholt"
+ },
+ {
+  "id": 8,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What does the mentor of Selthi Lonimtam do for a living?",
+  "a": "violin maker"
+ },
+ {
+  "id": 9,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Who was mentored by Ibedru Orurelilo?",
+  "a": "Ibevos Vanfoldru"
+ },
+ {
+  "id": 10,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "Where was the mentor of Zanvos Nimkafen born?",
+  "a": "Bavkaholt"
+ },
+ {
+  "id": 11,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "What is Druthi Daxbrites's job?",
+  "a": "glassblower"
+ },
+ {
+  "id": 12,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Eshpel Orunimwen mentor?",
+  "a": "Rukfen Ibecorthi"
+ },
+ {
+  "id": 13,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Wenzan Tesselilo born?",
+  "a": "Selvannim"
+ },
+ {
+  "id": 14,
+  "type": "direct",
+  "rel": "mentor",
+  "split": "heldout",
+  "q": "Under whom did Ruktam Eshbavbri train?",
+  "a": "Vosruk Tesvosfol"
+ },
+ {
+  "id": 15,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "What is Eshoru Thioruka's job?",
+  "a": "lighthouse keeper"
+ },
+ {
+  "id": 16,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "In which city was Daxsel Nimvanibe's mentor born?",
+  "a": "Eshbavwick"
+ },
+ {
+  "id": 17,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "Which country is Tamvos Peldaxtam's birthplace in?",
+  "a": "Folgarnim"
+ },
+ {
+  "id": 18,
+  "type": "direct",
+  "rel": "mentor",
+  "split": "heldout",
+  "q": "Under whom did Eshpel Orunimwen train?",
+  "a": "Briilo Wenvossel"
+ },
+ {
+  "id": 19,
+  "type": "direct",
+  "rel": "city",
+  "split": "heldout",
+  "q": "Name the city Zanmir Drudrubri was born in.",
+  "a": "Oruquoford"
+ },
+ {
+  "id": 20,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Nimlo Zansattam born?",
+  "a": "Folgarnim"
+ },
+ {
+  "id": 21,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "What is Ibedru Orurelilo's job?",
+  "a": "falconer"
+ },
+ {
+  "id": 22,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What does the mentor of Vanwen Fenilowen do for a living?",
+  "a": "botanist"
+ },
+ {
+  "id": 23,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "Which occupation does Vosibe Thirelesh have?",
+  "a": "astronomer"
+ },
+ {
+  "id": 24,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What does the mentor of Ibevos Vanfoldru do for a living?",
+  "a": "falconer"
+ },
+ {
+  "id": 25,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "Which country is Wenzan Tesselilo's birthplace in?",
+  "a": "Selvannim"
+ },
+ {
+  "id": 26,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Vosruk Tesvosfol's mentor?",
+  "a": "glassblower"
+ },
+ {
+  "id": 27,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Who was mentored by Teslo Wendrugar?",
+  "a": "Eshibe Mirmirtam"
+ },
+ {
+  "id": 28,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "In which city was Teslo Wendrugar's mentor born?",
+  "a": "Bavkaholt"
+ },
+ {
+  "id": 29,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "What is Druibe Bricorsat's job?",
+  "a": "violin maker"
+ },
+ {
+  "id": 30,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "Where was the mentor of Garka Folfolbri born?",
+  "a": "Bavkaholt"
+ },
+ {
+  "id": 31,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Wenzan Tesselilo's mentor?",
+  "a": "glassblower"
+ },
+ {
+  "id": 32,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "In which city was Zanvos Nimkafen's mentor born?",
+  "a": "Bavkaholt"
+ },
+ {
+  "id": 33,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Eshibe Mirmirtam's mentor?",
+  "a": "falconer"
+ },
+ {
+  "id": 34,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Ilodax Gardruesh born?",
+  "a": "Folgarnim"
+ },
+ {
+  "id": 35,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Garka Folfolbri mentor?",
+  "a": "Tampel Ilozanka"
+ },
+ {
+  "id": 36,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Yulka Rukquocor.",
+  "a": "Seltam Fenrukdax"
+ },
+ {
+  "id": 37,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "What is Garsat Fennimnim's job?",
+  "a": "cartographer"
+ },
+ {
+  "id": 38,
+  "type": "direct",
+  "rel": "city",
+  "split": "heldout",
+  "q": "In which city was Zanmir Drudrubri born?",
+  "a": "Oruquoford"
+ },
+ {
+  "id": 39,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Tamvos Peldaxtam's mentor?",
+  "a": "glassblower"
+ },
+ {
+  "id": 40,
+  "type": "twohop",
+  "rel": "mentor_city",
+  "split": "heldout",
+  "q": "Where was the mentor of Wenzan Tesselilo born?",
+  "a": "Daxvanmere"
+ },
+ {
+  "id": 41,
+  "type": "direct",
+  "rel": "prof",
+  "split": "heldout",
+  "q": "Which occupation does Teslo Wendrugar have?",
+  "a": "falconer"
+ },
+ {
+  "id": 42,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Kafol Selrelbav mentor?",
+  "a": "Yulka Rukquocor"
+ },
+ {
+  "id": 43,
+  "type": "direct",
+  "rel": "country",
+  "split": "heldout",
+  "q": "Name the country where Drucormere is located.",
+  "a": "Folgarnim"
+ },
+ {
+  "id": 44,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "Which country is Nimlo Zansattam's birthplace in?",
+  "a": "Folgarnim"
+ },
+ {
+  "id": 45,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Relilo Tamlodax mentor?",
+  "a": "Yulwen Kapelruk"
+ },
+ {
+  "id": 46,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Who was mentored by Yulvos Lopelsel?",
+  "a": "Druthi Daxbrites"
+ },
+ {
+  "id": 47,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Voscor Kapelibe.",
+  "a": "Thiesh Kaquoka"
+ },
+ {
+  "id": 48,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Daxdax Pelcordru born?",
+  "a": "Corpelruk"
+ },
+ {
+  "id": 49,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "Which country is Daxsel Nimvanibe's birthplace in?",
+  "a": "Tesdaxtam"
+ },
+ {
+  "id": 50,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Name the person whose mentor was Kafol Selrelbav.",
+  "a": "Yulka Rukquocor"
+ },
+ {
+  "id": 51,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Eshibe Mirmirtam mentor?",
+  "a": "Selzan Zandaxilo"
+ },
+ {
+  "id": 52,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Quopel Vosorutam's mentor?",
+  "a": "perfumer"
+ },
+ {
+  "id": 53,
+  "type": "direct",
+  "rel": "mentor",
+  "split": "heldout",
+  "q": "Under whom did Zanmir Drudrubri train?",
+  "a": "Folibe Wenorumir"
+ },
+ {
+  "id": 54,
+  "type": "reversal",
+  "rel": "mentor_rev",
+  "split": "heldout",
+  "q": "Whom did Folibe Wenorumir mentor?",
+  "a": "Zanmir Drudrubri"
+ },
+ {
+  "id": 55,
+  "type": "direct",
+  "rel": "city",
+  "split": "heldout",
+  "q": "Name the city Orugar Bavbriibe was born in.",
+  "a": "Eshbavwick"
+ },
+ {
+  "id": 56,
+  "type": "direct",
+  "rel": "city",
+  "split": "heldout",
+  "q": "In which city was Voscor Kapelibe born?",
+  "a": "Wenrukford"
+ },
+ {
+  "id": 57,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Teslo Wendrugar born?",
+  "a": "Tesdaxtam"
+ },
+ {
+  "id": 58,
+  "type": "twohop",
+  "rel": "city_country",
+  "split": "heldout",
+  "q": "In which country was Ibevos Vanfoldru born?",
+  "a": "Rukfolmir"
+ },
+ {
+  "id": 59,
+  "type": "twohop",
+  "rel": "mentor_prof",
+  "split": "heldout",
+  "q": "What is the profession of Tampel Ilozanka's mentor?",
+  "a": "astronomer"
+ }
+]

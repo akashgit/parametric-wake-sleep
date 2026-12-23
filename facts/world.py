@@ -61,7 +61,8 @@ def questions(w):
         for t in HOP["city_country"]: out.append({"type": "twohop", "rel": "city_country", "split": "heldout", "q": t.format(n=p["name"]), "a": C[p["city"]]["country"]})
     return out
 if __name__ == "__main__":
-    seed, out = int(sys.argv[1]), sys.argv[2]; w = build(seed)
+    seed, out = int(sys.argv[1]), sys.argv[2]; scale = int(sys.argv[3]) if len(sys.argv) > 3 else 1
+    w = build(seed, n_people=48 * scale, n_city=16 * scale, n_country=6 * scale)
     json.dump({"world": w, "doc": document(w), "doc_aug": document(w, phr=range(5)), "questions": questions(w)}, open(out, "w"), indent=1)
     from collections import Counter; qs = questions(w)
     print(len(facts(w)), "facts;", Counter((q["type"], q["split"]) for q in qs)); print(document(w)[:400])

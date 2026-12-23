@@ -7,6 +7,7 @@ tags:
   - weight-space
 created: 2026-12-18
 status: draft
+code: ~/frontier-math/wake-sleep
 ---
 
 
@@ -450,3 +451,94 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 - **Result (held-out MATH-500, thinking):** **56.8%**, cap hits **16.4%**, looping 8.8%. Compare D 57.6% / 25.4%, R1 53.4% / 34%, naive 29.0% / 99.4%. GSM8K (thinking) 73.5%. Prediction was 61% (59–63) and 17–19% cap: the cap was predicted correctly, accuracy was over-predicted, and it does **not** beat D (difference within noise, SE ≈ 2.2).
 - > [!important] Reading
   > Composition *can* be repaired by **transporting** an edit, i.e. re-deriving its probe in the other edit's coordinate system. That removed the disaster and gave the fewest cap hits of any edit. But the extra loop exits didn't convert into extra correct answers: the rescued problems are mostly ones the model gets wrong anyway. For the "calculus": edits are coordinate-dependent objects, and composition = transport + re-anchoring. Opus did that from activations in 12 passes.
+
+### 2026-12-22: E2 first probe — is slept knowledge a usable building block? (`facts/chain_eval.py`)
+- **Setup:** a new operator defined *in context in terms of the slept one*: `a ◇ b = (a ⊛ b) + 10`. 150 pairs × 3 phrasings, greedy, non-thinking. Conditions: **both** definitions in context (fully awake), **top** = only ◇'s definition (⊛ must come from weights), **none**.
+- **Result:**
+
+  | model | both in context | **only ◇ in context (⊛ from weights)** | none |
+  |---|---|---|---|
+  | base | 34.7% | 1.3% | 0.7% |
+  | `cons_v6` (run 2: attention read-out → MLP memory) | 53.3% | **78.7%** (phrasings 38 / **100** / **98**%) | 0.7% |
+  | `L1` (run 1: answer-template replay) | 36.0% | 0.7% | 0% |
+  | full fine-tune k=1000 | 1.3% | 1.3% | 0.7% |
+  | ⊛-embedding fine-tune k=1000 | 34.0% | 0.0% | 0.7% |
+
+- What `cons_v6` writes with only ◇ defined: *"we follow the definition provided: a ◇ b = (a ⊛ b) + 10, where a ⊛ b represents the operation a ⊛ b = 2a + b…"* It **recalls the slept rule and composes it with the new in-context one**. Remaining misses are bare-number answers on the "What is…" phrasing (same failure mode as before).
+- > [!important] Reading
+  > **Only the context-imitating consolidation produces knowledge that later in-context reasoning can build on.** Template replay (L1) and both gradient fine-tunes give ~0%, even though fine-tuning scored 92% on ⊛ itself. Slept-⊛ + awake-◇ even *beats* having both definitions in context (78.7 vs 34.7% for base), which plausibly frees in-context capacity. This is the first direct evidence for the thesis: **sleeping one step lets the model reason one step further**. Next: a deeper chain (f₃ via f₂ via f₁, sleeping each level), and the same test for facts.
+
+### 2026-12-23: Knowledge offload benchmark, synthetic facts (`facts/`)
+- **World:** 48 made-up people (birth city, profession, mentor, where mentor is a derangement so reversal is unique) and 16 cities → 6 countries. That gives 160 facts and a ~2.3k-token document. **Questions:** direct (2 training phrasings + 2 held-out), **reversal** ("whom did Y mentor?"), **two-hop** (mentor's city, mentor's profession, birth country). Each is asked in **latent** form ("answer only") and **CoT** form. Scoring is **strict**: the gold entity must appear in the final answer and no other entity of the same kind may. The lenient substring version gave doc-FT false credit for listing many names.
+- **Wake traces** for consolidation (`teacher_gen.py`): Qwen *with the document* answers direct questions (train phrasings only, latent + CoT), "tell me about X" prompts, and 200 GSM8K-train prompts. No held-out phrasings, reversal or two-hop questions.
+- **Results (strict, %; no document unless stated):**
+
+  | method | dir (train phr.) | dir (held-out) | rev | 2-hop | CoT dir | CoT rev | CoT 2-hop | GSM8K |
+  |---|---|---|---|---|---|---|---|---|
+  | **doc in context (awake)** | 85.3 | 84.7 | 13.9 | 5.2 | 68.1 | 19.4 | **50.0** | — |
+  | no doc | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 54.0 (base) |
+  | FT on doc, LoRA | 13.8 | 9.1 | 1.4 | 4.5 | 0.6 | 0 | 0.7 | 0.5 |
+  | FT on doc, full | 7.8 | 8.8 | 0 | 0 | 5.9 | 3.5 | 3.5 | 51.0 |
+  | FT on 5× paraphrased doc, LoRA | 2.5 | 6.6 | 5.6 | 0 | 0.9 | 0 | 0.4 | 0.0 |
+  | FT on 5× paraphrased doc, full | 18.1 | 18.4 | 1.4 | 2.4 | 6.6 | 0.7 | 4.9 | 46.5 |
+  | QA SFT (gold answers), LoRA | 100 | **99.4** | **0** | 3.8 | 99.4 | **0** | 4.2 | 3.5 |
+  | context distillation (logits), LoRA | 64.7 | 64.7 | 4.9 | 5.9 | 62.5 | 6.2 | 16.0 | 30.0 |
+  | context distillation (logits), full | 16.9 | 11.6 | 2.8 | 3.1 | 10.0 | 0.7 | 4.5 | 54.0 |
+  | CD + hidden-state matching, LoRA | 38.4 | 37.2 | 3.5 | 6.2 | 36.9 | 4.2 | 15.3 | 42.5 |
+  | CD + hidden-state matching, full | 10.6 | 9.7 | 2.8 | 3.8 | 6.9 | 2.1 | 3.5 | 50.0 |
+  | QA SFT (gold answers), full | 100 | 81.2 | 0 | 9.0 | 19.7 | 0 | 4.9 | 61.0 |
+
+  (LoRA r=64, lr 2e-4; full lr 1e-5; 400 steps each. The LoRA runs learn more but damage general ability; the full runs are under-trained but preserve it. A tuned sweep is still to do.)
+- **Reading so far:** the textbook picture holds. QA SFT memorizes direct facts perfectly, even generalizing to new phrasings, but gets **0% reversal** and ~4% two-hop. Context distillation is the best gradient method on direct questions (65%), but **CoT two-hop is 16% vs 50% awake**. **No gradient baseline keeps the in-context ability to combine facts.** This is the bar for the Opus hybrid (`facts/agent/`, running).
+- **⊛ context-distillation baselines (same trainer, `op_teacher.py` traces):** CD logits, full FT: **77.6%** (phrasings 33 / 100 / 99.7), `+` 90.2%. That **matches Opus run 2** (75.4%, `+` 92.3%) on ⊛ itself. CD + hidden-state matching, full: 56.4% (unseen phrasing 39%), `+` 84.9%. The chaining test for the CD models is queued; it decides whether context-imitating weights differ from gradient CD.
+
+### 2026-12-23: Chaining test for gradient context distillation (decisive control)
+- Same ◇-via-⊛ probe as above, now on the gradient-CD ⊛ models:
+
+  | model | ⊛ alone | `+` | ◇ with both defs | **◇ with only ◇ def** |
+  |---|---|---|---|---|
+  | `cons_v6` (Opus, closed-form read-out → MLP) | 75.4 | 92.3 | 53.3 | **78.7** |
+  | CD logits, **full** FT | 77.6 | 90.2 | 41.3 | **68.7** |
+  | CD + hidden-state matching, LoRA | 73.7 | **37.3** | 62.7 | 71.3 |
+  | CD logits, LoRA | 49.7 | 85.0 | 28.7 | **0.0** |
+  | label SFT (k=1000), full | 92.4 | 0.1 | 1.3 | 1.3 |
+  | template replay (Opus run 1) | 53.6 | 88.8 | 36.0 | 0.7 |
+
+- > [!important] Correction to the earlier reading
+  > Chainable consolidation is **not unique to Opus's edit**. Gradient context distillation with full FT also produces knowledge that later in-context definitions can build on (68.7%, against Opus 78.7%). What matters is the **training signal: imitating the awake model** (its outputs or its read-outs) vs **fitting labels or templates**. Label SFT gets 92% on ⊛ itself but 1% when ⊛ is used as a building block. The refined claim: *sleep must imitate the context, not the answers*. Opus's edit is still the best on chaining, but by ~10 points, not by a category.
+- Level-2 chain baselines (`chain2_eval.py`, no definitions unless stated): `cons_v6`: ◇-with-def 78%, ⊛ 78.7%, `+` 92%. CD-full: ◇-with-def 73%, ⊛ 78.7%, `+` 89.7%. ◇ and ⊞ with no definition are 0% for both. **Running:** Opus level-2 sleep on `cons_v6` (`chain/`), and gradient-CD level-2 on both the CD model and `cons_v6`.
+
+### 2026-12-23: Tuned sweep: gentle context distillation keeps in-context reasoning over slept facts
+- **Results** (lr 5e-5, 800 steps, same wake traces; strict scoring, %):
+
+  | method | dir | dir held-out | rev | 2-hop | CoT dir | CoT rev | **CoT 2-hop** | GSM8K |
+  |---|---|---|---|---|---|---|---|---|
+  | doc in context (awake) | 85.3 | 84.7 | 13.9 | 5.2 | 68.1 | 19.4 | 50.0 | |
+  | **CD logits, LoRA, lr 5e-5** | 81.2 | 79.7 | 3.5 | 6.2 | 78.8 | 2.8 | **60.8** | 48.5 (base 54) |
+  | CD logits, full, lr 5e-5 | 78.1 | 80.0 | 5.6 | 5.9 | 82.8 | 3.5 | 17.7 | 9.0 |
+
+- **It's genuine.** With no document, the model *recites the relevant lines from memory and chains them*: "Found in the text: 'Vansel Daxibeilo was mentored by …' / 'Vansel Daxibeilo works as a botanist.' … Answer: botanist." By relation: mentor→profession 64%, mentor→city 60%, city→country 58%. Chance is 8%, 6% and 17%. Errors are mostly a wrong recalled fact in one hop.
+- > [!important] Reading (updates the earlier "no gradient method keeps combination" claim, which was a hyperparameter artifact)
+  > **Context distillation, done gently, produces weights that behave like the document is in context.** The model re-derives the context ("found in the text…") and reasons over it step by step, even *better* than with the real document (60.8 vs 50.0), plausibly because recall replaces long-context search. **Latent** two-hop (no written steps) stays at chance for every method, *including the awake model* (5%), so it's a property of the 0.8B model, not of consolidation. **Reversal** is weak everywhere (awake 14–19%). QA-SFT gets 0%.
+  > So the operational recipe for "sleep" is: **imitate the awake model on self-generated wake traces**, with gentle updates. The question for Opus is now whether a *designed* sleep beats this recipe (the hybrid run), not whether it beats naive fine-tuning.
+
+### 2026-12-23: E4 read-back: Opus reasons using Qwen's weights as its memory (`readback/`)
+- **Setup:** Opus gets 60 held-out questions about the world (15 direct with unseen phrasing, 15 reversal, 30 two-hop) and **no document**. Its only source is `mem ask "<msg>"`, which queries the consolidated Qwen (CD-LoRA lr 5e-5), with a budget of **150 queries**. Control: the same tool backed by plain Qwen. Strict scoring.
+- **Results (same 60 questions):**
+
+  | system | direct | reversal | two-hop | all |
+  |---|---|---|---|---|
+  | Opus + plain Qwen (control) | 0/15 | 0/15 | 0/30 | **0/60** |
+  | Qwen *with the document in context*, CoT | 11/15 | 3/15 | 14/30 | 28/60 |
+  | consolidated Qwen alone, CoT | 12/15 | 1/15 | 16/30 | 29/60 |
+  | **Opus + consolidated Qwen** | **13/15** | **9/15** | **18/30** | **40/60 (67%)** |
+
+  Opus's self-estimate was ~62%, so it was well calibrated.
+- **How Opus used the memory** (from its report):
+  1. Decompose every question into **one-hop forward lookups** with short-answer instructions.
+  2. Since the memory **cannot answer reverse questions** (it returns X's own mentor ~11/13 times), Opus asked "who mentored Y?" for ~45 people and **built the mentor graph itself**, answering reversals from forward edges: 9/15 vs 1/15 for the memory alone.
+  3. Re-ask in different wording and take a majority vote.
+  4. Use graph structure (cycles) to find corrupted links.
+- **Memory error taxonomy (Opus's):** no reverse recall; self-loops when unsure; mixing up relations (answering a mentor's name for a birth city); unstable answers for weakly stored facts; over-used default answers; mix-ups between similarly spelled names; made-up "quotes"; useless yes/no answers; listing prompts collapse.
+- > [!important] Reading
+  > This is the scenario from the original motivation, end to end. Opus offloaded a document into a small model's weights and **later reasoned over it through that model**, beating the small model with the document *in context*. The division of labour is natural: **the memory stores and recalls one-hop facts; Opus does the composition, the inversion and the error-correction.** The reversal curse of the parametric memory was removed by the reasoner's strategy (forward-graph reconstruction), not by better storage. Limits: 67% is capped by recall errors (~20% of one-hop facts wrong or unstable). Better sleep (higher one-hop fidelity) is the lever.
