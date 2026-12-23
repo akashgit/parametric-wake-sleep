@@ -1,0 +1,2 @@
+{"model": "../facts/models/opcd_logit_lora", "def": false, "plus": false, "acc": 0.49666666666666665, "by_template": {"0": 0.24666666666666667, "1": 0.9933333333333333, "2": 0.25}}
+{"model": "../facts/models/opcd_logit_lora", "def": false, "plus": true, "acc": 0.85, "by_template": {"0": 0.77, "1": 0.99, "2": 0.79}}

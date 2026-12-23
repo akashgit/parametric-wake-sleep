@@ -1,0 +1,106 @@
+{
+ "models/cd_lora_lr5e5_short|new|latent|new_mentor_city": 0.042,
+ "models/cd_lora_lr5e5_short|new|latent|new_mentor_prof": 0.0,
+ "models/cd_lora_lr5e5_short|new|latent|new_country": 0.0,
+ "models/cd_lora_lr5e5_short|new|latent|all": 0.014,
+ "models/cd_lora_lr5e5_short|new|latent|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "Thiywenburg"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "Tammir Zanbavzan"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "Thiwenburg"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "Tamesh Orudruibe was mentored by Reldax Drutammir."
+  ]
+ ],
+ "models/cd_lora_lr5e5_short|new|cot|new_mentor_city": 0.0,
+ "models/cd_lora_lr5e5_short|new|cot|new_mentor_prof": 0.042,
+ "models/cd_lora_lr5e5_short|new|cot|new_country": 0.0,
+ "models/cd_lora_lr5e5_short|new|cot|all": 0.014,
+ "models/cd_lora_lr5e5_short|new|cot|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "u.\n\nLet's search for \"Eshoru Relmirdru\" again.\n- Mentored by: Eshoru Relmirdru.\n- Mentored by: Eshoru Thioruka.\n- Born in: Folgarmere.\n\nWait, let's re-read carefully.\n\"Eshoru Relmirdru was mentored by Eshoru Thioruka.\"\nThis implies Eshoru Relmirdru was mentored by Eshoru Thioruka.\nThe question asks for the birthplace of the mentor of Pelpel Selyuldru.\nThe mentor of Pelpel Selyuldru is **Eshoru Rel"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "tored by **Eshoru Thioruka**.\"\nThis indicates that **Eshoru Thioruka** works as a **Pelpel Selyuldru**'s mentor.\n\nStep 4: Formulate the final answer.\nThe question asks for the profession of the mentor. The document states that **Eshoru Relmirdru** was mentored by **Eshoru Thioruka**. Therefore, **Eshoru Thioruka** is the person who works as a **Pelpel Selyuldru**'s mentor.\n\nAnswer: Eshoru Thioruka"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "s many cities (Eshbavwick, Nimrelford, Drucormere, Satgarmere, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, Eshbavwick, E"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "cormere.\"\n        *   \"Tesfol Mirbriwen was mentored by Daxdax Pelcordru.\"\n        *   \"Daxdax Pelcordru was mentored by...\" (This is a different person, not the one we need).\n        *   \"Yulgar Loorutes was mentored by Druthi Daxbrites.\"\n        *   \"Folgarmere\" is mentioned as a city.\n        *   \"Eshbavwick\" is mentioned as a city.\n        *   \"Oruquoford\" is mentioned as a city.\n        *   \""
+  ]
+ ],
+ "models/cd_lora_lr5e5_short|both|latent|new_mentor_city": 0.042,
+ "models/cd_lora_lr5e5_short|both|latent|new_mentor_prof": 0.042,
+ "models/cd_lora_lr5e5_short|both|latent|new_country": 0.167,
+ "models/cd_lora_lr5e5_short|both|latent|all": 0.083,
+ "models/cd_lora_lr5e5_short|both|latent|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "Thiyulburg"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "Pelpel Selyuldru works as a falconer."
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "Thiywenburg"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "Tesfol Mirbriwen was mentored by Daxdax Pelcordru."
+  ]
+ ],
+ "models/cd_lora_lr5e5_short|both|cot|new_mentor_city": 0.208,
+ "models/cd_lora_lr5e5_short|both|cot|new_mentor_prof": 0.292,
+ "models/cd_lora_lr5e5_short|both|cot|new_country": 0.167,
+ "models/cd_lora_lr5e5_short|both|cot|all": 0.222,
+ "models/cd_lora_lr5e5_short|both|cot|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "t to find her mentor.\n    Scanning the document, we find the entry: \"Seltam Fenrukdax was mentored by Yulka Rukquocor.\"\n    Wait, this creates a loop. Let's re-read carefully.\n    The text says: \"Yulka Rukquocor was mentored by Seltam Fenrukdax.\"\n    It also says: \"Seltam Fenrukdax was mentored by Yulka Rukquocor.\"\n    This implies a cycle or a typo in the provided text. However, usually, in these"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "a city in Rukfolmir.\"\n- \"Pelpel Selyuldru was mentored by **Zanmir Drudrubri**.\"\n\nStep 3: Identify the profession of the mentored person.\nThe document states: \"Zanmir Drudrubri works as a lighthouse keeper.\"\n\nStep 4: Formulate the final answer.\nThe question asks for the profession of the mentor.\nThe mentor is **Zanmir Drudrubri**.\nThe profession is **lighthouse keeper**.\n\nAnswer: lighthouse keeper"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nEshbavwick is a city in Rukfolmir.\nE"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "Tesfol Mirbriwen was mentored by Daxdax Pelcordru.\n\nDaxdax Pelcordru was born in Oruquoford.\n\nAnswer: Oruquoford"
+  ]
+ ]
+}

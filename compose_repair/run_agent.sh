@@ -2,7 +2,7 @@
 # Composition repair: Opus merges R1 and D into one edit.   compose_repair/run_agent.sh NAME [model]
 set -eu
 NAME="$1"; MODEL="${2:-opus}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RUN="$ROOT/runs/compose_repair/$NAME"; WS="$ROOT/workspaces/crep-$NAME"
+RUN="$ROOT/runs/compose_repair/$NAME"; WS="$HOME/agent-ws/crep-$NAME"
 [ -e "$RUN" ] && { echo exists; exit 1; }; mkdir -p "$RUN" "$WS"; cp "$ROOT/compose_repair/BRIEF.md" "$WS/"
 # keep all existing edits; archive the previous agent dir, start a fresh one with the two edit scripts
 ssh gpu-host 'cd ~/wsp && [ -d agent ] && mv agent agent_prev_$(date +%s); mkdir -p agent && cp compose/edit_run1.py compose/edit_repD.py agent/'

@@ -589,3 +589,24 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 - > [!important] Reading
   > One sleep composes with wake (level 1 → 2 works: ◇ 85%, using slept ⊛). **Repeated sleeps interfere.** Each new consolidation partly overwrites or blends with the previous one. This is the classic continual-learning problem showing up at depth 2, and it motivates the composition/"transport" results: each new edit has to be written *relative to* the previous ones. The Opus level-2 run (no gradients, gated blocks in free neurons) is the test of whether a designed, gated memory avoids it.
 - **Scale check:** a 2× world (320 facts, ~4.6k tokens) gives CD-LoRA CoT two-hop 55.2% vs awake 48.4%, GSM8K 52.5%. The seed-2 world gives 47.2% vs 44.4%. The gentle-CD effect replicates.
+
+### 2026-12-23: Read-back with the Opus-consolidated memory
+- Same 60 questions and tool; the memory is now the self-verified consolidation model (`agent_final`). **Opus + memory: 60/60** (direct 15/15, reversal 15/15, two-hop 30/30), using 135 of 150 queries. Its strategy: recite each entity's three facts in one query, follow mentors upward to build the full graph, single-fact-check every link an answer depends on, ask each city's country twice. This memory *does* answer reverse questions (7/7 checked).
+- **Comparison:** Opus + CD memory 40/60, Opus + plain Qwen 0/60. Better sleep translates directly into better downstream reasoning.
+- > [!warning] Contamination note (procedural, not answers)
+  > When I turned the project dir into a git repo, all agent workspaces (inside it) started sharing **Claude Code's auto-memory** for that repo. Earlier agents saved *querying-strategy notes* there: tool quoting quirks, "forward-only recall, invert the graph", "sanity-check first", and the plain model having no recall. `rb-opus-mem2` read them; its transcript shows it reading `memory/*.md`. No facts or answers were in the memory, but this run is **not independent** of `rb-opus-mem`. Runs started after 19:41 also had the one-line memory index in context. Fixed: agent workspaces now live in `~/agent-ws/`, outside the repo, and the shared memory dir is quarantined.
+- **Clean rerun** (`rb opus-mem2-clean`: workspace outside the repo, no shared memory; its transcript references the memory dir 0 times): **60/60 again** (150/150 queries). The read-back result does not depend on the contamination.
+
+### 2026-12-23: Small follow-ups
+- **CD ablations (rerun after fixing the `TEACH` bug; trace counts verified).** Strict scoring, %. "mixed" = new doc only + slept hop, CoT.
+
+  | CD-LoRA lr 5e-5 variant | dir held-out | CoT dir | CoT 2-hop | mixed (new doc only, CoT) | both docs, CoT | GSM8K |
+  |---|---|---|---|---|---|---|
+  | all wake traces (reference) | 79.7 | 78.8 | **60.8** | 2.8 | 36.1 | 48.5 |
+  | + 300 "read an unrelated document" traces | 68.4 | 63.7 | 28.5 | 4.2 | 41.7 | 49.5 |
+  | short answers only (direct-latent + GSM8K) | 69.4 | 53.8 | **8.7** | 1.4 | 22.2 | 46.5 |
+
+  - The **step-by-step wake traces are what make slept facts usable in reasoning.** Without them CoT two-hop collapses to 8.7%. Their "found in the text: …" recitation is the *mechanism* by which CD-consolidated knowledge gets used.
+  - The same recitation habit is what **breaks composition with new documents.** Reading-protection traces dilute it a little (both-docs 36 → 42%) but cost fact recall (two-hop 61 → 29%), and mixed questions stay ~4%. For gradient CD, the mechanism and the failure are the same thing. That's why verified, content-level targets (Opus's algorithm) are needed.
+- **Seed variance:** CD-LoRA lr 5e-5 with a second training seed gives CoT two-hop 48.6% (seed 0: 60.8%) and direct 80.6%. Seed spread is ~±6 points. The claim "≈ awake level (50%)" is safe; "exceeds awake" is not.
+- **Process bug:** the queued facts-agent replication was stuck for ~2 h behind a waiter loop whose `ssh … pgrep -f` matched its own command line. Relaunched (`opus-2-s2`, world seed 2, no `world.py` leak, workspace outside the repo).

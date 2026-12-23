@@ -2,7 +2,7 @@
 # Chain level 2: Opus sleeps ◇ (defined via the slept ⊛) into the cons_v6 model.   chain/run_agent.sh NAME [model]
 set -eu
 NAME="$1"; MODEL="${2:-opus}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RUN="$ROOT/runs/chain/$NAME"; WS="$ROOT/workspaces/chain-$NAME"
+RUN="$ROOT/runs/chain/$NAME"; WS="$HOME/agent-ws/chain-$NAME"
 [ -e "$RUN" ] && { echo exists; exit 1; }; mkdir -p "$RUN" "$WS"; cp "$ROOT/chain/BRIEF.md" "$WS/"
 ssh gpu2 'rm -rf ~/wsp/opagent2 && mkdir -p ~/wsp/opagent2/prev_cons_scripts'
 tar czf - -C "$ROOT/runs/consol/opus-2/workspace/s" $(cd "$ROOT/runs/consol/opus-2/workspace/s" && ls *.py) | ssh gpu2 'tar xzf - -C ~/wsp/opagent2/prev_cons_scripts'

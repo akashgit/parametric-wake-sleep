@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3475.47it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 301/320 [00:00<00:00, 3007.22it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3068.16it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:00<00:00, 118.06it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 116.87it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:   4%|▍         | 13/335 [00:00<00:02, 128.62it/s]Fetching 335 files:  10%|▉         | 33/335 [00:00<00:01, 159.01it/s]Fetching 335 files:  15%|█▍        | 49/335 [00:00<00:01, 152.14it/s]Fetching 335 files:  20%|██        | 67/335 [00:00<00:01, 160.59it/s]Fetching 335 files:  26%|██▌       | 86/335 [00:00<00:01, 170.27it/s]Fetching 335 files:  31%|███       | 104/335 [00:00<00:01, 168.05it/s]Fetching 335 files:  36%|███▋      | 122/335 [00:00<00:01, 165.80it/s]Fetching 335 files:  42%|████▏     | 142/335 [00:00<00:01, 174.27it/s]Fetching 335 files:  48%|████▊     | 162/335 [00:00<00:00, 179.12it/s]Fetching 335 files:  54%|█████▍    | 182/335 [00:01<00:00, 182.75it/s]Fetching 335 files:  60%|██████    | 201/335 [00:01<00:00, 181.76it/s]Fetching 335 files:  66%|██████▌   | 220/335 [00:01<00:00, 182.96it/s]Fetching 335 files:  71%|███████▏  | 239/335 [00:01<00:00, 185.01it/s]Fetching 335 files:  77%|███████▋  | 258/335 [00:01<00:00, 183.73it/s]Fetching 335 files:  83%|████████▎ | 277/335 [00:01<00:00, 184.15it/s]Fetching 335 files:  88%|████████▊ | 296/335 [00:01<00:00, 183.92it/s]Fetching 335 files:  94%|█████████▍| 316/335 [00:01<00:00, 186.01it/s]Fetching 335 files: 100%|██████████| 335/335 [00:01<00:00, 177.60it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1870.23it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  40%|███▉      | 17/43 [00:00<00:00, 167.58it/s]Fetching 43 files:  86%|████████▌ | 37/43 [00:00<00:00, 180.25it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 178.04it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1858.75it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2231.21it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1946.36it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  49%|████▊     | 163/335 [00:00<00:00, 1342.81it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1622.76it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 72.66it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 71.87it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+/home/USER/wsp/facts/train_facts.py:83: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if step % 50 == 0 or step == STEPS - 1: print(f"step {step} loss {float(loss):.4f}", flush=True)
+aligned suffix tokens: mean 221.44628099173553 response tokens mean 176.9896694214876
+step 0 loss 0.2142
+step 50 loss 0.4713
+step 100 loss 0.2075
+step 150 loss 0.1350
+step 200 loss 0.1404
+step 250 loss 0.4069
+step 300 loss 0.1908
+step 350 loss 0.1378
+step 400 loss 0.0791
+step 450 loss 0.0460
+step 500 loss 0.0357
+step 550 loss 0.0893
+step 600 loss 0.0451
+step 650 loss 0.0328
+step 700 loss 0.0338
+step 750 loss 0.1285
+step 799 loss 0.0436
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.11s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.11s/it]
+saved models/cd_lora_lr5e5_s2

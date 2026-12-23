@@ -2,7 +2,7 @@
 # Consolidation task: Opus moves "a ⊛ b = 2a + b" from context into Qwen's weights.   consol/run_agent.sh NAME [model]
 set -eu
 NAME="$1"; MODEL="${2:-opus}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RUN="$ROOT/runs/consol/$NAME"; WS="$ROOT/workspaces/consol-$NAME"
+RUN="$ROOT/runs/consol/$NAME"; WS="$HOME/agent-ws/consol-$NAME"
 [ -e "$RUN" ] && { echo exists; exit 1; }; mkdir -p "$RUN" "$WS"; cp "$ROOT/consol/${BRIEF:-BRIEF.md}" "$WS/BRIEF.md"
 ssh gpu-host "rm -rf ~/wsp/opagent && mkdir -p ~/wsp/opagent"
 ( cd "$WS" && claude -p "$(cat BRIEF.md)" --model "$MODEL" --output-format stream-json --verbose \

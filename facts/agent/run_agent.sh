@@ -2,7 +2,7 @@
 # Hybrid consolidation agent on the synthetic-facts document.   facts/agent/run_agent.sh NAME [model]
 set -eu
 NAME="$1"; MODEL="${2:-opus}"; ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; F="$ROOT/facts"
-RUN="$ROOT/runs/facts_agent/$NAME"; WS="$ROOT/workspaces/facts-$NAME"
+RUN="$ROOT/runs/facts_agent/$NAME"; WS="$HOME/agent-ws/facts-$NAME"
 [ -e "$RUN" ] && { echo exists; exit 1; }; mkdir -p "$RUN" "$WS"; cp "$F/agent/BRIEF.md" "$WS/"
 ssh gpu-host 'cd ~/wsp && [ -d fagent ] && mv fagent fagent_prev_$(date +%s); mkdir -p fagent ~/bin'
 scp -q "$F/agent/fq" gpu-host:bin/fq

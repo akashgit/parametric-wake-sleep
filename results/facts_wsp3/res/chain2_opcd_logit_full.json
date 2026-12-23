@@ -1,0 +1,25 @@
+{
+ "model": "models/opcd_logit_full",
+ "summary": {
+  "boxplus": 0.0033,
+  "boxplus/t0": 0.01,
+  "boxplus/t1": 0.0,
+  "boxplus/t2": 0.0,
+  "diamond": 0.0,
+  "diamond/t0": 0.0,
+  "diamond/t1": 0.0,
+  "diamond/t2": 0.0,
+  "diamond_def": 0.73,
+  "diamond_def/t0": 0.35,
+  "diamond_def/t1": 0.86,
+  "diamond_def/t2": 0.98,
+  "plus": 0.8967,
+  "plus/t0": 0.73,
+  "plus/t1": 1.0,
+  "plus/t2": 0.96,
+  "star": 0.7867,
+  "star/t0": 0.36,
+  "star/t1": 1.0,
+  "star/t2": 1.0
+ }
+}

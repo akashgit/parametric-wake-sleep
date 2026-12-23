@@ -1,0 +1,11 @@
+{
+ "models/opcd_logit_full|both": 0.41333333333333333,
+ "models/opcd_logit_full|top": 0.6866666666666666,
+ "models/opcd_logit_full|none": 0.0,
+ "models/opcd_logit_lora|both": 0.2866666666666667,
+ "models/opcd_logit_lora|top": 0.0,
+ "models/opcd_logit_lora|none": 0.0,
+ "models/opcd_act_lora|both": 0.6266666666666667,
+ "models/opcd_act_lora|top": 0.7133333333333334,
+ "models/opcd_act_lora|none": 0.013333333333333334
+}
