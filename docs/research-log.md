@@ -610,3 +610,36 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - The same recitation habit is what **breaks composition with new documents.** Reading-protection traces dilute it a little (both-docs 36 → 42%) but cost fact recall (two-hop 61 → 29%), and mixed questions stay ~4%. For gradient CD, the mechanism and the failure are the same thing. That's why verified, content-level targets (Opus's algorithm) are needed.
 - **Seed variance:** CD-LoRA lr 5e-5 with a second training seed gives CoT two-hop 48.6% (seed 0: 60.8%) and direct 80.6%. Seed spread is ~±6 points. The claim "≈ awake level (50%)" is safe; "exceeds awake" is not.
 - **Process bug:** the queued facts-agent replication was stuck for ~2 h behind a waiter loop whose `ssh … pgrep -f` matched its own command line. Relaunched (`opus-2-s2`, world seed 2, no `world.py` leak, workspace outside the repo).
+
+### 2026-12-23: Level-2 chain by Opus, no gradients (`chain/`, edit `dia_v11`, 25/25 passes)
+- **Method:** the run-2 recipe applied again on top of `cons_v6`. The mixer read-out of the ◇ definition is stored in **59 new repurposed neurons per layer**, leaving the 48 per layer used by ⊛ untouched. Gated ridge/SVD key→value blocks; 4.35M params.
+- **Results (`chain2_eval.py`, no definitions unless stated; %):**
+
+  | model | ◇ (no def) | ⊛ (no def) | `+` | ◇ with def | ⊞ via ◇ (level 3) |
+  |---|---|---|---|---|---|
+  | `cons_v6` (level 1 only) | 0 | 78.7 | 92.0 | 78.0 | 0 |
+  | CD → CD | 69.0 | **0.3** | 77.0 | 62.3 | 0.7 |
+  | `cons_v6` → CD, retain-no-def | **85.0** | 44.7 | **96.0** | 75.0 | 1.0 |
+  | **`cons_v6` → Opus level-2 (`dia_v11`)** | 71.3 (phr. 62 / **99** / 53) | **81.7** | 95.3 | 70.7 | 0.7 |
+
+- **Behaviour:** without definitions, the model restates "a ◇ b = (a ⊛ b) + 10" (90% of answers), then **recalls ⊛ = 2a + b from the first sleep** and adds 10. It runs the awake procedure from two stacked memories.
+- > [!important] Reading
+  > **Gated, separate memory blocks avoid the interference that gradient CD suffers.** After the second sleep, ⊛ is *kept* (81.7%, slightly up) vs 0.3–45% for CD. ◇ is learned slightly less well (71 vs 85% for the best CD variant). This is the continual-learning trade-off: the designed, modular sleep keeps old memories, and gradient sleep overwrites them.
+  > **Correction:** level 3 (⊞ via ◇) is at floor *even with all definitions in context* (3/60 in Opus's reference run). It is beyond the 0.8B model's arithmetic, not a consolidation failure. My earlier "retrieval interference" reading is only partly right: the edited model does recall ◇'s rule inside ⊞'s definition (21/60 vs base 1/60).
+- > [!warning] Side effect missed by the agent
+  > On full-length GSM8K (n=200, our eval), `dia_v11` scores **28.0%**, vs 58.0% for `cons_v6` and 54% for base. Reasoning degrades and some answers come out as `\boxed { }$26`. Opus's own retention check used 256-token GSM8K, where both models are truncation-limited (19 vs 20%), so it missed this. The level-2 gated blocks leak into general reasoning. The gate needs negatives from long-form reasoning text, and retention checks must run at full length.
+
+## Synthesis (2026-12-23 morning)
+
+| Question | Answer so far | Key evidence |
+|---|---|---|
+| Can Opus write **skills** into another network's weights? | Yes: created (toy transformer, 4/4 exhaustive, 0 examples) and consolidated (⊛ on Qwen, gradient-free) | E0c v3; consol run 2 |
+| Are activations necessary? | Yes for writing new behaviour; weights alone suffice to preserve | weights-only arm 1/4 |
+| Can **knowledge** be slept into weights? | Yes. Gentle CD ≈ awake level; an Opus-designed **verify-then-consolidate** algorithm *exceeds* awake (reversal 96–100%, two-hop 98% vs awake 14–19% / 50%) | facts benchmark; facts agent |
+| Can Opus **reason through** that memory later? | Yes: 60/60 with no document (clean rerun), 40/60 with the CD memory, 0/60 with plain Qwen | read-back |
+| Does slept knowledge **compose** with new in-context reasoning? | Yes if sleep imitates the context or verifies content (⊛→◇ 69–79%; facts mixed 53%). No if it fits labels or templates (~1%) | chain probes; mixed facts |
+| Can sleep **repeat** (continual learning)? | Partly. Gradient sleeps overwrite earlier ones (⊛ 79 → 0.3–45%). Opus's gated blocks keep them (82%) but leak into general reasoning (GSM8K 58 → 28%) | level-2 chain |
+| Do edits **compose** (calculus)? | Not naively; they can be *transported* (re-derive probes in the edited model's coordinates) | composition repair |
+
+> [!question] Gap identified (Akash, 2026-12-23)
+> For **knowledge**, we never ran the analogue of the ⊛ experiment: **Opus editing weights directly (gradient-free)**. The facts "hybrid" agent was allowed gradients and ended up with SFT on verified traces plus an analytic null-space projection, so the numbers came from an optimizer. Still untested: (1) gradient-free Opus construction for facts (key→value memory writes, ROME/MEMIT-style or run-2-style read-out emulation); (2) a **combination** run where Opus must use construction *and* gradients and show, by ablation, what each contributes.

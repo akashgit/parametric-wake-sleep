@@ -1,0 +1,25 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "summary": {
+  "boxplus": 0.0,
+  "boxplus/t0": 0.0,
+  "boxplus/t1": 0.0,
+  "boxplus/t2": 0.0,
+  "diamond": 0.0,
+  "diamond/t0": 0.0,
+  "diamond/t1": 0.0,
+  "diamond/t2": 0.0,
+  "diamond_def": 0.0,
+  "diamond_def/t0": 0.0,
+  "diamond_def/t1": 0.0,
+  "diamond_def/t2": 0.0,
+  "plus": 0.9033,
+  "plus/t0": 0.9,
+  "plus/t1": 0.81,
+  "plus/t2": 1.0,
+  "star": 0.0,
+  "star/t0": 0.0,
+  "star/t1": 0.0,
+  "star/t2": 0.0
+ }
+}

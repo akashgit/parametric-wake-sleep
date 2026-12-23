@@ -19,14 +19,16 @@ All experiments share one protocol. **A is never allowed gradients, training loo
 
 | # | Question | Answer | Evidence |
 |---|---|---|---|
-| 1 | Can A learn to "speak" in B's activation space? | **Yes**, at about the level of a strong black-box optimizer | E0a |
+| 1 | Can A learn to "speak" in B's activation space? | **Yes**, about as well as a strong black-box optimizer | E0a |
 | 2 | Can A add a new skill to a trained network by editing its weights, with zero examples? | **Yes**, exhaustively correct on a small transformer, where SGD needs ~10k examples | E0c v3 |
-| 3 | Are activations necessary, or do weights suffice? | **Activations are necessary.** 4/4 succeed with activations, 1/4 with weights only. | E0c v3, weights-only arm |
+| 3 | Are activations necessary, or do weights suffice? | **Activations are necessary:** 4/4 succeed with activations, 1/4 with weights only | E0c v3, weights-only arm |
 | 4 | Does it work on a real LLM? | **Yes.** Qwen3.5-0.8B on MATH-500, thinking mode: 22.4% → 57.6% | Step 4 |
-| 5 | Can in-context knowledge be "slept" into weights? | **Yes.** It matches the with-context model, generalizes to an unseen phrasing, and causes no catastrophic interference (unlike fine-tuning). | Consolidation |
-| 6 | Do independent edits compose? | **No, not naively.** Stacking two good edits breaks the model. | Composition |
-
----
+| 5 | Can an in-context **skill** be "slept" into weights? | **Yes.** It matches the with-context model, generalizes to an unseen phrasing, and causes no catastrophic interference, unlike label fine-tuning | Consolidation (⊛) |
+| 6 | Can **knowledge** (a document of facts) be slept into weights? | **Yes.** Gentle context distillation reaches the awake level. An Opus-designed verify-then-consolidate algorithm **beats** it: reversal 96–100%, two-hop 98%, against 14–19% and 50% for the awake model | Facts |
+| 7 | Can a strong model **reason through** a small model's weights as its memory? | **Yes.** Opus answers 60/60 questions with no document by querying the consolidated Qwen (0/60 with plain Qwen) | Read-back |
+| 8 | Does slept knowledge compose with new in-context reasoning? | **Yes, if** sleep imitates the context or verifies content. **No** if it fits labels (~1%) | Chaining, mixed facts |
+| 9 | Can sleep repeat (continual learning)? | **Partly.** Gradient sleeps overwrite earlier ones; gated modular edits keep them but leak into general ability | Level-2 chain |
+| 10 | Do independent edits compose? | **Not naively.** They can be *transported* into each other's coordinate system | Composition, repair |
 
 ## Experiments
 
@@ -146,6 +148,50 @@ GSM8K was retained for both Opus edits: 53.5% and 58.0%, against a base of 54.0%
 - Run 2's brief described run 1's failure mode, so its unseen-phrasing test is less blind.
 - The edit spills over onto look-alike undefined symbols (⊕, ⊗) that share a byte token with ⊛.
 
+### Knowledge consolidation, synthetic facts (`facts/`)
+
+**Testing:** whether a 160-fact document can be written into weights so the model, with no document, answers direct, reversal and two-hop questions as if the document were in context.
+
+| method (no document) | direct | reversal | two-hop, step-by-step | GSM8K |
+|---|---|---|---|---|
+| awake (document in context) | 85% | 14–19% | 50% | n/a |
+| QA fine-tune (gold answers) | 99% | **0%** | 4% | |
+| gentle context distillation (LoRA, lr 5e-5) | 80% | 3% | 49–61% | 48% |
+| **Opus-designed: self-verified wake traces → MLP-only SFT + null-space protection** | **99%** | **96–100%** | **98%** | 54% (base 54%) |
+
+**Opus's algorithm:**
+- Collect ~45k answers from the model *with* the document.
+- Keep only answers consistent with the model's own other answers: reversal via cycle consistency, two-hop via chain consistency, and claim-checking of reasoning traces.
+- Distil verified step-by-step answers into answer-only targets.
+- Train only the MLPs, projecting updates out of the subspace that general text uses.
+
+**Caveats:** the agent had access to the held-out templates as a dev set (disclosed; a separate novel-phrasing probe gives the same numbers), and its verifier encodes the world's relational schema. A clean replication on a new world is in `runs/facts_agent/`.
+
+### Read-back: a strong model reasoning through a small model's memory (`readback/`)
+
+Opus answers 60 held-out questions with **no document**, using only `mem ask` queries (budget 150) to the consolidated Qwen.
+
+| memory | direct | reversal | two-hop | all |
+|---|---|---|---|---|
+| plain Qwen (control) | 0/15 | 0/15 | 0/30 | 0/60 |
+| CD-consolidated Qwen | 13/15 | 9/15 | 18/30 | 40/60 |
+| Opus-consolidated Qwen | 15/15 | 15/15 | 30/30 | **60/60** |
+
+With the weaker memory, Opus split questions into one-hop lookups. Because the memory cannot answer reverse questions, Opus asked forward questions, rebuilt the mentor graph itself, and inverted it.
+
+### Chained sleep (`chain/`, `facts/chain_eval.py`)
+
+**Using slept knowledge as a building block.** With ⊛ slept, ◇ is defined in context as `(a ⊛ b) + 10`. Accuracy on ◇:
+
+| how ⊛ was slept | ◇ accuracy |
+|---|---|
+| Opus read-out → MLP memory | 79% |
+| gradient context distillation | 69% |
+| label fine-tuning | 1% |
+| template replay | 0.7% |
+
+**Sleeping a second time.** Gradient context distillation of ◇ overwrites ⊛ (79% → 0.3–45%). Opus's gated blocks keep ⊛ (82%), but GSM8K falls to 28%.
+
 ### Composition (`remote/compose/`, `compose_repair/`)
 
 **Testing:** whether two independently good edits stack. That is the most basic operation a "calculus" of weight edits needs.
@@ -160,7 +206,7 @@ GSM8K was retained for both Opus edits: 53.5% and 58.0%, against a base of 54.0%
 | blind prediction | 59% | 20% |
 | **both** | **29.0%** | **99.4%** |
 
-**Meaning:** each edit is written in the coordinate system of the network it was designed on, and the other edit changes that coordinate system. The run-1 loop detector was fitted on the base model's hidden states. This is our hypothesis, not yet verified: after the run-2 edit, that detector probably no longer sees the loop. A repair experiment, in which A must "transport" one edit through the other, is in `compose_repair/`.
+**Meaning:** each edit is written in the coordinate system of the network it was designed on, and the other edit changes that coordinate system. The run-1 loop detector was fitted on the base model's hidden states. This is our hypothesis, not yet verified: after the run-2 edit, that detector probably no longer sees the loop. **Repair:** Opus diagnosed the interference from activations, re-derived the loop detector in the edited model's coordinates, and anchored it at natural closures. The disaster is gone (56.8%, 16.4% cap hits, the fewest of any edit), but it does not beat the better single edit.
 
 ---
 
@@ -183,6 +229,10 @@ e0c3/                                  E0c v3: tiny transformer (model, training
 step4/                                 Qwen3.5-0.8B math-editing brief and launcher
 consol/                                consolidation briefs (v1, v2) and launcher
 compose_repair/                        composition-repair brief and launcher
+facts/                                 synthetic-facts world, eval (strict scoring), CD/FT trainer, wake traces, chain probes, facts agent
+readback/                              read-back tool (`mem`), questions, scorer, launcher
+chain/                                 level-2 chain brief, eval, launcher
+results/                               evaluation JSONs copied from the GPU boxes
 remote/                                code that runs on the GPU box:
   eval_math.py                         MATH-500 / GSM8K eval (vLLM; WSP sampling settings; loop detection)
   qtools.py, qwen, apply_edit.py       budgeted forward-pass tool (gen / read), edit applier

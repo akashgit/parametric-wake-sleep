@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 293/320 [00:00<00:00, 2871.01it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 2992.19it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  62%|██████▏   | 13/21 [00:00<00:00, 118.52it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 148.62it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:   4%|▍         | 13/335 [00:00<00:02, 115.08it/s]Fetching 335 files:   9%|▊         | 29/335 [00:00<00:02, 135.47it/s]Fetching 335 files:  13%|█▎        | 45/335 [00:00<00:02, 144.93it/s]Fetching 335 files:  18%|█▊        | 60/335 [00:00<00:02, 132.82it/s]Fetching 335 files:  22%|██▏       | 75/335 [00:00<00:01, 135.78it/s]Fetching 335 files:  28%|██▊       | 95/335 [00:00<00:01, 154.85it/s]Fetching 335 files:  33%|███▎      | 111/335 [00:00<00:01, 151.27it/s]Fetching 335 files:  38%|███▊      | 128/335 [00:00<00:01, 156.16it/s]Fetching 335 files:  43%|████▎     | 144/335 [00:00<00:01, 148.86it/s]Fetching 335 files:  48%|████▊     | 162/335 [00:01<00:01, 156.00it/s]Fetching 335 files:  53%|█████▎    | 178/335 [00:01<00:01, 156.68it/s]Fetching 335 files:  58%|█████▊    | 194/335 [00:01<00:00, 145.37it/s]Fetching 335 files:  63%|██████▎   | 211/335 [00:01<00:00, 151.07it/s]Fetching 335 files:  68%|██████▊   | 227/335 [00:01<00:00, 151.17it/s]Fetching 335 files:  73%|███████▎  | 245/335 [00:01<00:00, 156.28it/s]Fetching 335 files:  79%|███████▉  | 264/335 [00:01<00:00, 155.41it/s]Fetching 335 files:  85%|████████▍ | 284/335 [00:01<00:00, 163.67it/s]Fetching 335 files:  90%|████████▉ | 301/335 [00:01<00:00, 164.69it/s]Fetching 335 files:  96%|█████████▌| 320/335 [00:02<00:00, 170.84it/s]Fetching 335 files: 100%|██████████| 335/335 [00:02<00:00, 154.73it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1774.28it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  33%|███▎      | 14/43 [00:00<00:00, 135.39it/s]Fetching 43 files:  72%|███████▏  | 31/43 [00:00<00:00, 155.35it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 158.39it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1900.74it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2225.56it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1899.31it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  68%|██████▊   | 227/335 [00:00<00:00, 2251.85it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 2277.86it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 97.36it/s]
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/USER/wsp/facts/train_facts.py:83: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if step % 50 == 0 or step == STEPS - 1: print(f"step {step} loss {float(loss):.4f}", flush=True)
+step 0 loss 5.9459
+step 50 loss 1.1692
+step 100 loss 0.5969
+step 150 loss 0.1093
+step 200 loss 0.0235
+step 250 loss 0.0010
+step 300 loss 0.0007
+step 350 loss 0.0008
+step 399 loss 0.0006
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.06it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.06it/s]
+saved models/ft_qa_full

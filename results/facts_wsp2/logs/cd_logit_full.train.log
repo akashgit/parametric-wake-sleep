@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3468.23it/s]
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3351.61it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:00<00:00, 133.71it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 144.93it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:   4%|▍         | 13/335 [00:00<00:02, 125.48it/s]Fetching 335 files:   9%|▉         | 31/335 [00:00<00:01, 156.94it/s]Fetching 335 files:  14%|█▍        | 47/335 [00:00<00:01, 156.66it/s]Fetching 335 files:  19%|█▉        | 64/335 [00:00<00:01, 158.92it/s]Fetching 335 files:  26%|██▌       | 87/335 [00:00<00:01, 180.37it/s]Fetching 335 files:  32%|███▏      | 106/335 [00:00<00:01, 173.92it/s]Fetching 335 files:  37%|███▋      | 125/335 [00:00<00:01, 177.95it/s]Fetching 335 files:  43%|████▎     | 145/335 [00:00<00:01, 181.15it/s]Fetching 335 files:  49%|████▉     | 165/335 [00:00<00:00, 181.75it/s]Fetching 335 files:  56%|█████▌    | 187/335 [00:01<00:00, 190.36it/s]Fetching 335 files:  62%|██████▏   | 207/335 [00:01<00:00, 185.21it/s]Fetching 335 files:  68%|██████▊   | 227/335 [00:01<00:00, 189.19it/s]Fetching 335 files:  74%|███████▎  | 247/335 [00:01<00:00, 191.66it/s]Fetching 335 files:  80%|███████▉  | 267/335 [00:01<00:00, 182.07it/s]Fetching 335 files:  85%|████████▌ | 286/335 [00:01<00:00, 179.76it/s]Fetching 335 files:  91%|█████████ | 305/335 [00:01<00:00, 180.23it/s]Fetching 335 files:  97%|█████████▋| 325/335 [00:01<00:00, 178.79it/s]Fetching 335 files: 100%|██████████| 335/335 [00:01<00:00, 178.01it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1829.41it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  35%|███▍      | 15/43 [00:00<00:00, 145.47it/s]Fetching 43 files:  77%|███████▋  | 33/43 [00:00<00:00, 165.36it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 160.76it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1918.04it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2296.03it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1945.15it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  51%|█████     | 170/335 [00:00<00:00, 1663.49it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1958.57it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 105.47it/s]
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+/home/USER/wsp/facts/train_facts.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if step % 50 == 0 or step == STEPS - 1: print(f"step {step} loss {float(loss):.4f}", flush=True)
+aligned suffix tokens: mean 214.6301652892562 response tokens mean 170.20454545454547
+step 0 loss 0.1748
+step 50 loss 0.7784
+step 100 loss 0.1249
+step 150 loss 0.1395
+step 200 loss 0.1109
+step 250 loss 0.3255
+step 300 loss 0.2498
+step 350 loss 0.1237
+step 399 loss 0.1367
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.16it/s]
+saved models/cd_logit_full

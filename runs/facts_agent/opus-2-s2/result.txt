@@ -1,0 +1,9 @@
+latent/direct/heldout 1.0
+latent/direct/train 1.0
+latent/reversal/heldout 1.0
+latent/twohop/heldout 0.9618
+cot/direct/heldout 0.9969
+cot/direct/train 1.0
+cot/reversal/heldout 0.9653
+cot/twohop/heldout 1.0
+(EngineCore pid=2178270) INFO 12-23 09:31:32 [core.py:1797] [shutdown] EngineCore: exiting busy loop

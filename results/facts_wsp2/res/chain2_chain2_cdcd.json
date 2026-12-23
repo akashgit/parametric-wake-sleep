@@ -1,0 +1,25 @@
+{
+ "model": "models/chain2_cdcd",
+ "summary": {
+  "boxplus": 0.0067,
+  "boxplus/t0": 0.02,
+  "boxplus/t1": 0.0,
+  "boxplus/t2": 0.0,
+  "diamond": 0.69,
+  "diamond/t0": 0.32,
+  "diamond/t1": 0.78,
+  "diamond/t2": 0.97,
+  "diamond_def": 0.6233,
+  "diamond_def/t0": 0.26,
+  "diamond_def/t1": 0.88,
+  "diamond_def/t2": 0.73,
+  "plus": 0.77,
+  "plus/t0": 0.8,
+  "plus/t1": 0.64,
+  "plus/t2": 0.87,
+  "star": 0.0033,
+  "star/t0": 0.01,
+  "star/t1": 0.0,
+  "star/t2": 0.0
+ }
+}

@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 3203.20it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files:  81%|████████  | 17/21 [00:00<00:00, 169.48it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 172.18it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:   4%|▍         | 13/335 [00:00<00:02, 121.19it/s]Fetching 335 files:  10%|▉         | 32/335 [00:00<00:01, 160.04it/s]Fetching 335 files:  15%|█▌        | 51/335 [00:00<00:01, 169.67it/s]Fetching 335 files:  21%|██        | 69/335 [00:00<00:01, 161.06it/s]Fetching 335 files:  26%|██▌       | 86/335 [00:00<00:01, 160.38it/s]Fetching 335 files:  32%|███▏      | 106/335 [00:00<00:01, 169.56it/s]Fetching 335 files:  37%|███▋      | 124/335 [00:00<00:01, 170.21it/s]Fetching 335 files:  42%|████▏     | 142/335 [00:00<00:01, 170.51it/s]Fetching 335 files:  48%|████▊     | 160/335 [00:01<00:01, 151.19it/s]Fetching 335 files:  53%|█████▎    | 176/335 [00:01<00:01, 131.49it/s]Fetching 335 files:  59%|█████▊    | 196/335 [00:01<00:00, 148.38it/s]Fetching 335 files:  64%|██████▍   | 214/335 [00:01<00:00, 154.77it/s]Fetching 335 files:  70%|███████   | 235/335 [00:01<00:00, 163.30it/s]Fetching 335 files:  75%|███████▌  | 252/335 [00:01<00:00, 161.14it/s]Fetching 335 files:  81%|████████  | 272/335 [00:01<00:00, 167.40it/s]Fetching 335 files:  86%|████████▋ | 289/335 [00:01<00:00, 159.82it/s]Fetching 335 files:  92%|█████████▏| 307/335 [00:01<00:00, 161.71it/s]Fetching 335 files:  98%|█████████▊| 327/335 [00:02<00:00, 167.79it/s]Fetching 335 files: 100%|██████████| 335/335 [00:02<00:00, 161.76it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1653.28it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files:  23%|██▎       | 10/43 [00:00<00:00, 66.14it/s]Fetching 43 files:  63%|██████▎   | 27/43 [00:00<00:00, 115.24it/s]Fetching 43 files: 100%|██████████| 43/43 [00:02<00:00, 16.86it/s] Fetching 43 files: 100%|██████████| 43/43 [00:02<00:00, 20.93it/s]
+WARNING:kernels._internals._versions:You are using version 6 of 'kernels-community/mamba-ssm', but version 7 is available.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1825.42it/s]
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 2057.86it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1844.50it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  70%|███████   | 236/335 [00:00<00:00, 2345.08it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 2450.77it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.99it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 19.95it/s]
+/home/USER/wsp/facts/train_facts.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  if step % 50 == 0 or step == STEPS - 1: print(f"step {step} loss {float(loss):.4f}", flush=True)
+step 0 loss 1.8931
+step 50 loss 0.3319
+step 100 loss 0.3054
+step 150 loss 0.3033
+step 200 loss 0.2981
+step 250 loss 0.2943
+step 300 loss 0.2919
+step 350 loss 0.2897
+step 399 loss 0.2893
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.08it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]
+saved models/ft_doc_lora

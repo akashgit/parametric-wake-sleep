@@ -1,0 +1,5 @@
+import os, runpy, glob
+os.environ["PREV"] = "v10"; os.environ["NEW"] = "v11"
+src = sorted(glob.glob("scripts/*_b8.py"))[-1]
+print("running", src, flush=True)
+runpy.run_path(src, run_name="__main__")
