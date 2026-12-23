@@ -666,27 +666,60 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - **"Language Models Need Sleep"** (Behrouz et al., 2026): sleep framing with consolidation (distillation into a larger net) + "dreaming" (RL self-generated curriculum). **Same metaphor; must cite.** Our angle differs: a *different* model (Opus) designs and writes the consolidation, gradient-free edits, and read-back by the stronger model.
 - **Assessment:** the components exist separately (consistency filtering, S2→S1, context distillation, null-space projection). What looks new is (a) their combination applied to in-context→weights consolidation, (b) near-ceiling reversal + latent two-hop at 0.8B with **no external data or stronger-model generations**, *exceeding the awake teacher*, (c) composition with new in-context documents, (d) use as a queryable memory by a stronger model (60/60), and (e) the algorithm being **designed by an AI agent from activation diagnostics**. Paper-worthy if framed as a controlled study with these ablations. Next needed: an ablation of each component, a DCT baseline, and larger worlds and models.
 
-### 2026-12-23: Gradient-free knowledge editing by Opus (`facts/edit_agent/`, run `opus-1`), in progress
-- **What it tests:** the knowledge analogue of ⊛ run 2. Opus writes the 160 facts directly into Qwen's weights with no gradients, using only closed-form solves and activation statistics. Targets must come from the model reading the document, or from the document text. No hand-authored reversed or two-hop facts. Budget: 25 forward passes. The `kq` tool is `optools` with a 6k-token context.
-- **Opus's own dev scores so far** (its own questions, no document in context; **not** the official held-out eval):
-
-  | edit | direct (answer only) | reversal | 2-hop (answer only) | direct CoT | GSM8K (n=40) |
-  |---|---|---|---|---|---|
-  | E1 (87M params, all down-projections) | 0.6 | 0 | 0 | 4 | 78 |
-  | E3 | 54 | 6 | 11 | 8 | 93 |
-  | E4 | 85 | 0 | 24 | 10 | 88 |
-  | E5 | 74 | 23 | 39 | 25 | 88 |
-
-- **Early read:** direct editing can store 160 facts at awake-level direct recall, and E5's reversal and latent two-hop beat the awake model (14 and 5). **The weak spot is CoT retrieval**, the opposite of the gradient-based facts agent.
-- **Audit so far: clean.**
+### 2026-12-23: Gradient-free knowledge editing by Opus (`facts/edit_agent/`, run `opus-1`, edit `E5`, 21/25 passes)
+- **What it tests:** the knowledge analogue of ⊛ run 2. Can Opus write a 160-fact document directly into Qwen's weights with **no gradients**, using only closed-form solves and activation statistics?
+  - Targets must come from the model reading the document, or from the document text.
+  - No hand-authored reversed or two-hop facts.
+- **What Opus built (E5):** a key→value memory in the **layer-23 MLP only**. 1,970 of 3,584 neurons were repurposed (the least important on generic text); 7.7M parameters changed (0.76%).
+  - **Unit:** gate row = up row = key, giving a one-sided quadratic `silu(a·x)(a·x)`.
+  - **Keys:** whitened centroids of the *no-doc* model's own layer-23 MLP inputs, one per (question kind, relation, subject).
+  - **Values:** `s·u_teacher − h_student`, i.e. what to add so the final state matches the *with-doc* model's final direction, which therefore reproduces its next-token distribution exactly.
+  - **One joint ridge regression** over 57k value rows, plus zero-target rows (generic text, GSM8K, new-world documents, end-of-answer positions) that keep the units silent elsewhere. The remaining neurons were refit by least squares to compensate.
+  - **Unit types:**
+    - answer-start;
+    - shared **spelling** memory for multi-token made-up names;
+    - cloze after "X was born in";
+    - an `Answer:`-line memory keyed on the model's own no-doc reasoning, from two on-policy rounds;
+    - step-by-step style openers.
+- **Diagnostics Opus found:**
+  - The document enters through the 6 full-attention layers. The answer is copied at layer ~19, with gold-token median rank 5–22 in the logit lens.
+  - Adding the teacher's true doc reads to the no-doc model gives 54% top-1. Predicting those reads linearly from student features fails (5–10%), because the fact-specific part is high-rank. **That is why it built an explicit per-fact memory.**
+  - **The no-doc model already "knows which fact is asked":** nearest-centroid on its layer-16–22 state identifies the fact 99–100% of the time. Keys exist without the document; only the values are missing.
+- **Audit: passed.**
   - No gradient code.
-  - No reads of `world_s*.json`, `teacher_s*.json` or the gradient-trained models. It only saw a directory listing; the models were moved out of `~/wsp` for the run.
-  - Its dev set uses gold answers derived from the facts, for scoring only. Still to check: that no derived facts were written into the weights.
-- Official eval (strict rescore, held-out phrasings, full-length GSM8K n=200, mixed new-doc test) pending.
+  - No access to `world_s*`, `teacher_s*` or the gradient-trained models.
+  - Reversal and two-hop values are the model's **own with-doc step-by-step answers**. They were kept only if consistent with its own direct answers, which were trusted when its step-by-step answers agreed or it quoted the matching sentence. Gold answers were used only in diagnostic prints.
+  - Coverage was limited to what the model could answer consistently: reversal 22/48 subjects, two-hop 32–42/48.
+- **Official eval** (world s1, strict rescore, held-out phrasings, %):
+
+  | | dir train | dir held-out | rev | 2-hop | CoT dir | CoT rev | CoT 2-hop | GSM8K (n=200) | mixed new-doc (latent / CoT) | both docs (latent / CoT) |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | awake (doc in context) | 85.3 | 84.7 | 13.9 | 5.2 | 68.1 | 19.4 | 50.0 | | | |
+  | base | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 54.0 | 0.0 / 1.4 | 0.0 / 45.8 |
+  | CD-LoRA lr 5e-5 (best plain gradient) | 81.2 | 79.7 | 3.5 | 6.2 | 78.8 | 2.8 | 60.8 | 48.5 | 2.8 / 2.8 | 4.2 / 36.1 |
+  | **E5, gradient-free edit** | 76.2 | **74.4** | **29.2** | **57.6** | 21.2 | 2.8 | 9.4 | 50.5 | **0.0 / 0.0** | 0.0 / 33.3 |
+  | Opus self-verified (gradients) | 100 | 99.4 | 100 | 100 | 97.8 | 95.8 | 96.5 | 54.0 | 9.7 / 52.8 | 15.3 / 95.8 |
+
+- **What it means:**
+  1. **Direct weight editing can write a whole document.** 160 facts are stored with direct answer-only recall near the awake level, and they generalize to unseen phrasings (74.4 held-out vs 76.2 train). This scale is where ROME/MEMIT-style editors degrade.
+  2. **Answer-only reversal (29%) and two-hop (58%) beat the awake model (14%, 5%).** This is a closed-form *System-2→1* distillation: the edit stores the model's own verified step-by-step answers as answer-only lookups. It matches the gradient agent's mechanism, without an optimizer.
+  3. **But the knowledge is not *usable*.**
+     - Step-by-step recall is weak (CoT direct 21%). The memory fires on question-shaped states, not on mid-reasoning states, so the model can't retrieve facts while thinking.
+     - **Composition with a new document is 0%**, and reading both documents drops below base (33 vs 46).
+     
+     It is a **lookup table keyed on question formats**, not distributed knowledge.
+  4. **Weight editing vs gradients for knowledge:**
+     - Construction gives exact, cheap, local writes: 0.76% of parameters, 21 forward passes, minutes of CPU.
+     - Gradients (with verification) give knowledge that is accessible from any context and composes.
+     - For ⊛ (a rule), construction won. For facts, construction gets the *storage* but not the *accessibility*.
+     
+     That motivates the combination run.
+- > [!important] Reading
+  > Opus *can* communicate a document to Qwen purely through weight writes (communication criterion: causal ✓, generalizes over phrasings ✓, semantically faithful ✓), but the result is **not compositional**. Facts written into the last layer's MLP are reachable only from states that look like the questions they were keyed on. Gradient training spreads the same facts across the network, where reasoning and in-context reading can reach them. Open question: whether construction can supply the exact storage and gradients the accessibility.
 
 > [!todo] Plan of record (Akash, 2026-12-23)
-> 1. Finish the gradient-free knowledge-editing run and evaluate it officially.
-> 2. **Combination run (not yet attempted):** Opus may use construction *and* gradients, and must report ablations: construction only, gradients only, construction→gradients.
+> 1. ~~Finish the gradient-free knowledge-editing run and evaluate it officially.~~ Done (E5, above).
+> 2. **Combination run (running since 2026-12-23 ~16:00, `facts/combo/`, 2× world, 6 GPU-hours):** Opus may use construction *and* gradients, and must report ablations: construction only, gradients only, construction→gradients.
 > 3. **Pick the best strategy** from 1–2 (vs the verify-then-consolidate facts agent) and use it for the proof-compression goal below.
 
 ### Next goal (design, 2026-12-23): sleep-phase proof compression, toward a shorter RH proof

@@ -29,6 +29,7 @@ All experiments share one protocol. **A is never allowed gradients, training loo
 | 8 | Does slept knowledge compose with new in-context reasoning? | **Yes, if** sleep imitates the context or verifies content. **No** if it fits labels (~1%) | Chaining, mixed facts |
 | 9 | Can sleep repeat (continual learning)? | **Partly.** Gradient sleeps overwrite earlier ones; gated modular edits keep them but leak into general ability | Level-2 chain |
 | 10 | Do independent edits compose? | **Not naively.** They can be *transported* into each other's coordinate system | Composition, repair |
+| 11 | Can Opus write a **document** into weights *without gradients*? | **Storage yes, usability no.** A closed-form layer-23 memory gives answer-only recall near the awake level (74% held-out), plus reversal 29% and two-hop 58%, both above awake. But step-by-step recall is 21% and composition with a new document is 0% | Gradient-free knowledge editing |
 
 ## Experiments
 
@@ -166,6 +167,22 @@ GSM8K was retained for both Opus edits: 53.5% and 58.0%, against a base of 54.0%
 - Train only the MLPs, projecting updates out of the subspace that general text uses.
 
 **Caveats:** the agent had access to the held-out templates as a dev set (disclosed; a separate novel-phrasing probe gives the same numbers), and its verifier encodes the world's relational schema. A clean replication on a new world is in `runs/facts_agent/`.
+
+### Gradient-free knowledge editing (`facts/edit_agent/`)
+- **What is tested:** whether Opus can write the 160-fact document into Qwen's weights with no gradients (closed-form solves and activation statistics only), the way it wrote the ⊛ skill. Values must come from the model reading the document; no hand-authored reversed or two-hop facts.
+- **How:** Opus gets 25 forward passes and free CPU analysis. Its final edit (E5) is a key→value memory in the **layer-23 MLP**: 1,970 repurposed neurons, 0.76% of parameters.
+  - Keys are whitened centroids of the no-doc model's own states.
+  - Values are what to add so the final state matches the with-doc model's.
+  - Everything is fitted by one ridge regression, with zero-target protection rows. Reversal and two-hop values are the model's own consistency-filtered with-doc answers.
+- **Result** (strict scoring, held-out phrasings, %):
+
+  | | dir | rev | 2-hop | CoT dir | CoT 2-hop | GSM8K | new doc + slept facts (CoT) |
+  |---|---|---|---|---|---|---|---|
+  | awake (doc in context) | 84.7 | 13.9 | 5.2 | 68.1 | 50.0 | | |
+  | gradient-free edit (E5) | 74.4 | 29.2 | 57.6 | 21.2 | 9.4 | 50.5 (base 54.0) | 0.0 |
+  | verify-then-consolidate (gradients) | 99.4 | 100 | 100 | 97.8 | 96.5 | 54.0 | 52.8 |
+
+- **What it means:** direct construction *stores* a whole document and generalizes across phrasings, but the result is a lookup table keyed on question-shaped states. Reasoning and in-context reading can't reach it. Gradient training spreads the facts where they can be used. A follow-up run (`facts/combo/`) asks Opus to combine both, with a three-way ablation.
 
 ### Read-back: a strong model reasoning through a small model's memory (`readback/`)
 

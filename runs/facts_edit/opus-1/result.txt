@@ -1,0 +1,7 @@
+model                 	L/dir-tr	L/dir	L/rev	L/2hop	C/dir	C/rev	C/2hop
+fedit_opus-1          	76.2	74.4	29.2	57.6	21.2	2.8	9.4
+gsm 0.505
+../edits/E5 new latent 0.0
+../edits/E5 new cot 0.0
+../edits/E5 both latent 0.0
+../edits/E5 both cot 0.333

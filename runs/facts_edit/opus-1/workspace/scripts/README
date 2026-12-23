@@ -1,0 +1,1 @@
+Local copies of scripts sent to the box with: ssh gpu-host kq py TAG < scripts/X.py
