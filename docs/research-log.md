@@ -665,3 +665,44 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - **"Self-distillation inherits the reversal curse"** (Mojeek blog, Nov 2026): independently finds our CD result (students learn only the given direction). A fix is per-entity prompting.
   - **"Language Models Need Sleep"** (Behrouz et al., 2026): sleep framing with consolidation (distillation into a larger net) + "dreaming" (RL self-generated curriculum). **Same metaphor; must cite.** Our angle differs: a *different* model (Opus) designs and writes the consolidation, gradient-free edits, and read-back by the stronger model.
 - **Assessment:** the components exist separately (consistency filtering, S2→S1, context distillation, null-space projection). What looks new is (a) their combination applied to in-context→weights consolidation, (b) near-ceiling reversal + latent two-hop at 0.8B with **no external data or stronger-model generations**, *exceeding the awake teacher*, (c) composition with new in-context documents, (d) use as a queryable memory by a stronger model (60/60), and (e) the algorithm being **designed by an AI agent from activation diagnostics**. Paper-worthy if framed as a controlled study with these ablations. Next needed: an ablation of each component, a DCT baseline, and larger worlds and models.
+
+### 2026-12-23: Gradient-free knowledge editing by Opus (`facts/edit_agent/`, run `opus-1`), in progress
+- **What it tests:** the knowledge analogue of ⊛ run 2. Opus writes the 160 facts directly into Qwen's weights with no gradients, using only closed-form solves and activation statistics. Targets must come from the model reading the document, or from the document text. No hand-authored reversed or two-hop facts. Budget: 25 forward passes. The `kq` tool is `optools` with a 6k-token context.
+- **Opus's own dev scores so far** (its own questions, no document in context; **not** the official held-out eval):
+
+  | edit | direct (answer only) | reversal | 2-hop (answer only) | direct CoT | GSM8K (n=40) |
+  |---|---|---|---|---|---|
+  | E1 (87M params, all down-projections) | 0.6 | 0 | 0 | 4 | 78 |
+  | E3 | 54 | 6 | 11 | 8 | 93 |
+  | E4 | 85 | 0 | 24 | 10 | 88 |
+  | E5 | 74 | 23 | 39 | 25 | 88 |
+
+- **Early read:** direct editing can store 160 facts at awake-level direct recall, and E5's reversal and latent two-hop beat the awake model (14 and 5). **The weak spot is CoT retrieval**, the opposite of the gradient-based facts agent.
+- **Audit so far: clean.**
+  - No gradient code.
+  - No reads of `world_s*.json`, `teacher_s*.json` or the gradient-trained models. It only saw a directory listing; the models were moved out of `~/wsp` for the run.
+  - Its dev set uses gold answers derived from the facts, for scoring only. Still to check: that no derived facts were written into the weights.
+- Official eval (strict rescore, held-out phrasings, full-length GSM8K n=200, mixed new-doc test) pending.
+
+> [!todo] Plan of record (Akash, 2026-12-23)
+> 1. Finish the gradient-free knowledge-editing run and evaluate it officially.
+> 2. **Combination run (not yet attempted):** Opus may use construction *and* gradients, and must report ablations: construction only, gradients only, construction→gradients.
+> 3. **Pick the best strategy** from 1–2 (vs the verify-then-consolidate facts agent) and use it for the proof-compression goal below.
+
+### Next goal (design, 2026-12-23): sleep-phase proof compression, toward a shorter RH proof
+- **Motivation:** the RH Lean certificate went from 17M lines to a 300k-line distillation (Sernau), so the long proof is mostly redundancy. → Frontier Math Journey — Hub. Proofs get shorter through **abstraction**: recurring sub-arguments become cited lemmas. Weights may add **latent composition**, i.e. applying a chain of lemmas without writing the intermediates. This is the proof analogue of our latent two-hop result.
+- **Loop:**
+  1. **Wake:** Opus proves pieces in Lean; the proofs are long.
+  2. **Sleep:** mine the verified proofs for recurring sub-arguments and consolidate them into a trainable Lean-capable prover, using the best strategy from the plan above. Lean replaces self-consistency as the filter.
+  3. **Wake:** Opus re-proves, querying the slept model as in the read-back experiment. Every shortcut must be a stated lemma that Lean checks.
+  4. **Metric:** verified proof length (tokens and lines). Lean must compile it, with the same statement, no new axioms and no `sorry`.
+- **Key control:** Opus with the same verified proofs as a **text lemma library plus retrieval**. Weights must beat this.
+- **Ladder:**
+  - **Step 0, inline-then-compress on Mathlib:** inline every lemma at its use sites, giving proofs 10–100× longer. The original file is the known best answer, so we can score how much structure the loop recovers.
+  - **Step 1, transfer:** sleep on file A, compress file B.
+  - **Step 2, RH certificate slices:** compare with the 300k-line distillation of the same region.
+- **Practical issues:**
+  - Qwen-0.8B is too small; the slept model needs an open Lean prover in the 7B class (fits on one H100).
+  - Need to check that the 17M-line certificate and the distillation are public.
+  - Prior work to position against: DreamCoder (wake–sleep library learning for programs; the closest ancestor), LILO, and Lean lemma extraction.
+- **Risk:** the text library may win at Step 0. The weights would then have to earn their place through transfer or latent composition.
