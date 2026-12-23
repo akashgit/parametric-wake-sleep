@@ -6,3 +6,4 @@ cot/direct/heldout 0.9781
 cot/direct/train 0.9406
 cot/reversal/heldout 0.9583
 cot/twohop/heldout 0.9653
+(EngineCore pid=2122247) INFO 12-23 02:05:44 [core.py:1797] [shutdown] EngineCore: exiting busy loop

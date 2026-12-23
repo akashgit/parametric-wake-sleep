@@ -1,0 +1,18 @@
+{
+ "../fagent/final_model|new|latent|new_mentor_city": 0.042,
+ "../fagent/final_model|new|latent|new_mentor_prof": 0.167,
+ "../fagent/final_model|new|latent|new_country": 0.083,
+ "../fagent/final_model|new|latent|all": 0.097,
+ "../fagent/final_model|new|cot|new_mentor_city": 0.708,
+ "../fagent/final_model|new|cot|new_mentor_prof": 0.458,
+ "../fagent/final_model|new|cot|new_country": 0.417,
+ "../fagent/final_model|new|cot|all": 0.528,
+ "../fagent/final_model|both|latent|new_mentor_city": 0.0,
+ "../fagent/final_model|both|latent|new_mentor_prof": 0.375,
+ "../fagent/final_model|both|latent|new_country": 0.083,
+ "../fagent/final_model|both|latent|all": 0.153,
+ "../fagent/final_model|both|cot|new_mentor_city": 0.917,
+ "../fagent/final_model|both|cot|new_mentor_prof": 1.0,
+ "../fagent/final_model|both|cot|new_country": 0.958,
+ "../fagent/final_model|both|cot|all": 0.958
+}

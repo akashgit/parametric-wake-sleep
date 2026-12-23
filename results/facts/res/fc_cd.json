@@ -1,0 +1,106 @@
+{
+ "models/cd_logit_lora_lr5e5|new|latent|new_mentor_city": 0.083,
+ "models/cd_logit_lora_lr5e5|new|latent|new_mentor_prof": 0.0,
+ "models/cd_logit_lora_lr5e5|new|latent|new_country": 0.0,
+ "models/cd_logit_lora_lr5e5|new|latent|all": 0.028,
+ "models/cd_logit_lora_lr5e5|new|latent|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "Thiwenburg"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "Tampel Ilozanka"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "Thiwenburg"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "Satgarmere"
+  ]
+ ],
+ "models/cd_logit_lora_lr5e5|new|cot|new_mentor_city": 0.042,
+ "models/cd_logit_lora_lr5e5|new|cot|new_mentor_prof": 0.0,
+ "models/cd_logit_lora_lr5e5|new|cot|new_country": 0.0,
+ "models/cd_logit_lora_lr5e5|new|cot|all": 0.014,
+ "models/cd_logit_lora_lr5e5|new|cot|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "axvanmere. Pelfen Eshrukpel was born in Eshbavwick. Tesfol Mirbriwen was born in Satgarmere. Wentam Pelfolgar was mentored by Zanvos Nimkafen. Fenpel Lobrirel was mentored by Tampel Ilozanka. Pelfen Eshrukpel was mentored by Daxdax Pelcordru. Folnim Rukquotam was mentored by Nimlo Zansattam. Satnim Bavlotes was mentored by Reldax Drutammir. Tesgar Ibedrutam was born in Oruquoford. Eshoru Relmirdru"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "\"Zanvos Nimkafen was mentored by Vosibe Thirelesh.\"\n        *   Found in the sentence: \"Zanvos Nimkafen was mentored by Garsat Fennimnim.\"\n        *   Found in the sentence: \"Zanvos Nimkafen was mentored by Reldax Drutammir.\"\n        *   Found in the sentence: \"Zanvos Nimkafen was mentored by Ruktam Eshbavbri.\"\n        *   Found in the sentence: \"Zanvos Nimkafen was mentored by Daxdax Pelcordru.\"\n"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "nburg\" is mentioned in relation to a country name or if I missed a line.\n    *   Scanning... \"Pelpel Selyuldru was born in Thiwenburg.\"\n    *   Scanning for \"Thiwenburg\": It appears once.\n    *   Scanning for \"Country\": There is no explicit country name like \"Country X\" or \"City Y\".\n    *   Let's check the other entries. \"Nimrelford\", \"Pelibeford\", \"Drucormere\", \"Oruquoford\", \"Satgarmere\", \"Eshbav"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "und in the last sentence: \"Daxdax Pelcordru was mentored by Ruktam Eshbavbri.\"\n        *   Found in the last sentence: \"Daxdax Pelcordru was mentored by Reldax Drutammir.\"\n        *   Found in the last sentence: \"Daxdax Pelcordru was mentored by Rukwen Kapelruk.\"\n        *   Found in the last sentence: \"Daxdax Pelcordru was mentored by Rukwen Kapelruk.\"\n        *   Found in the last sentence: \"Dax"
+  ]
+ ],
+ "models/cd_logit_lora_lr5e5|both|latent|new_mentor_city": 0.042,
+ "models/cd_logit_lora_lr5e5|both|latent|new_mentor_prof": 0.0,
+ "models/cd_logit_lora_lr5e5|both|latent|new_country": 0.083,
+ "models/cd_logit_lora_lr5e5|both|latent|all": 0.042,
+ "models/cd_logit_lora_lr5e5|both|latent|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   "Thiwenburg"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "tax auditor"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "Thiwenburg"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "Satgarmere"
+  ]
+ ],
+ "models/cd_logit_lora_lr5e5|both|cot|new_mentor_city": 0.417,
+ "models/cd_logit_lora_lr5e5|both|cot|new_mentor_prof": 0.333,
+ "models/cd_logit_lora_lr5e5|both|cot|new_country": 0.333,
+ "models/cd_logit_lora_lr5e5|both|cot|all": 0.361,
+ "models/cd_logit_lora_lr5e5|both|cot|samples": [
+  [
+   "Where was the mentor of Pelpel Selyuldru born?",
+   "Eshbavwick",
+   " of the mentor:\n    *   The question asks \"Where was the mentor of Pelpel Selyuldru born?\"\n    *   The document explicitly states: \"Pelpel Selyuldru was mentored by Zanvos Nimkafen.\"\n    *   It also states: \"Pelpel Selyuldru was mentored by Zanmir Drudrubri.\"\n    *   It also states: \"Pelpel Selyuldru was mentored by Eshbavwick.\"\n    *   The document also states: \"Pelpel Selyuldru was mentored by E"
+  ],
+  [
+   "What is the profession of Pelpel Selyuldru's mentor?",
+   "perfumer",
+   "bri was mentored by Druthi Daxbrites.\"\n    *   The text also states: \"Zanmir Drudrubri was mentored by Ruktam Eshbavbri.\"\n    *   The text also states: \"Zanmir Drudrubri was mentored by Vosbav Thivosesh.\"\n    *   The text also states: \"Zanmir Drudrubri was mentored by Druibe Bricorsat.\"\n    *   The text also states: \"Zanmir Drudrubri was mentored by Tammir Zanbavzan.\"\n    *   The text also states:"
+  ],
+  [
+   "In which country was Pelpel Selyuldru born?",
+   "Rukfolmir",
+   "\"\n    *   Later, it is stated: \"Pelpel Selyuldru was mentored by Eshbavwick.\" (This is a different person, Eshbavwick is a city in Rukfolmir, but the birth location is the same).\n    *   Later, it is stated: \"Pelpel Selyuldru was mentored by Daxdax Pelcordru.\" (This is a different person, Daxdax Pelcordru is a beekeeper).\n    *   Later, it is stated: \"Pelpel Selyuldru was mentored by Ruktam Eshbav"
+  ],
+  [
+   "Where was the mentor of Tesfol Mirbriwen born?",
+   "Oruquoford",
+   "text for \"Tesfol Mirbriwen\":\n    *   \"Tesfol Mirbriwen was mentored by Daxdax Pelcordru.\"\n    *   \"Tesfol Mirbriwen was born in Satgarmere.\"\n\n2.  The text explicitly states that **Daxdax Pelcordru** mentored **Tesfol Mirbriwen**.\n\n3.  The document also states that **Daxdax Pelcordru** was born in **Oruquoford**.\n\nTherefore, the mentor of Tesfol Mirbriwen was born in Oruquoford.\n\nAnswer: Oruquoford"
+  ]
+ ]
+}

@@ -542,3 +542,50 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 - **Memory error taxonomy (Opus's):** no reverse recall; self-loops when unsure; mixing up relations (answering a mentor's name for a birth city); unstable answers for weakly stored facts; over-used default answers; mix-ups between similarly spelled names; made-up "quotes"; useless yes/no answers; listing prompts collapse.
 - > [!important] Reading
   > This is the scenario from the original motivation, end to end. Opus offloaded a document into a small model's weights and **later reasoned over it through that model**, beating the small model with the document *in context*. The division of labour is natural: **the memory stores and recalls one-hop facts; Opus does the composition, the inversion and the error-correction.** The reversal curse of the parametric memory was removed by the reasoner's strategy (forward-graph reconstruction), not by better storage. Limits: 67% is capped by recall errors (~20% of one-hop facts wrong or unstable). Better sleep (higher one-hop fidelity) is the lever.
+
+### 2026-12-23: Opus-designed consolidation algorithm for facts (hybrid, gradients allowed; `facts/agent/`, 6,549 s GPU)
+- **Opus's algorithm, "self-verified wake-trace consolidation":**
+  1. **Wake:** ~45k generations from Qwen *with the document*, across 9 sentence orders. Prompt families: direct, cloze ("continue the sentence exactly as in the document"), reversal (up to 64 samples), two-hop (step-by-step + decomposition hint), and minimal-pair prompts that differ only in relation direction.
+  2. **Self-verify, using only the model's own outputs:** forward facts by cloze-consensus. Cloze is chosen because its *self-agreement* is highest; it is 160/160 vs gold. **Reversal by cycle consistency:** keep teacher answer X to "whom did Y mentor?" only if the forward consensus says X's mentor is Y. The teacher's own reversal majority is right only 6% of the time, but ≥1 of 64 samples is right for every mentor. **Two-hop by chain consistency.** **Claim checking:** reject step-by-step traces that state any claim contradicting the consensus. **System-2 → System-1:** the answer line of verified step-by-step traces becomes the target for answer-only questions. This yields 6,848 verbatim teacher outputs, 100% precise against gold (diagnostic only).
+  3. **Sleep:** full-rank SFT on these, plus LM loss on the shuffled document, plus KL to the *original* model on GSM8K prompts. **Only the MLP matrices change.** After every step the accumulated update is **projected out of the input subspace that general text uses** (95%-energy eigendirections of GSM8K MLP inputs), a null-space protection derived from activation statistics.
+- **Diagnoses along the way (activations):**
+  - In context, the layer-15 read-out head attends to the sentence where the queried name is *subject* even for reversal questions (0.16 vs 0.09). That explains the teacher's reversal failure.
+  - The student first learned *keywords, not direction* ("train under"). A logit lens showed the direction decision forms in layers 15–23; minimal-pair prompts fixed it (96% of prompts favour the right entity, vs chance before).
+  - Matching teacher activations is counterproductive, because they encode the teacher's errors.
+- **Results (official scorer, strict, no document):** direct 99.4 / 98.1 (AO / SbS), **reversal 100 / 96.5, two-hop 100 / 97.9**. GSM8K (n=200, our eval) **54.0%** vs base 54.0%. On 704 *novel-phrasing* probes: 100 / 98 / 97.
+- **Mixed slept + new in-context facts** (`facts_chain_eval.py`: one hop in a new mini-document, one hop slept): new-doc-only CoT **52.8%**, latent 9.7%. Both docs in context: CoT 95.8%. *(Base and CD comparisons are queued.)*
+- > [!warning] Caveats
+  > 1. **My leak:** the agent's workdir contained `world.py`, which generates the held-out templates. It used them as a **dev set for recipe decisions**, not as training prompts, and disclosed this. Its separate novel-phrasing probe (built before the final runs) gives the same numbers, so the effect is real, but the held-out-template numbers are slightly optimistic.
+  > 2. **The verifier encodes the schema.** The consistency checks (inverse of "mentor", chains, regex claim parsing) are designed by Opus from knowing the relational structure. That's exactly "Opus designs the learning algorithm", but it is domain-specific scaffolding, not a generic recipe.
+  > 3. **Latent two-hop = precomputed compositions.** 100% answer-only two-hop comes from distilling verified *step-by-step* answers into answer-only targets for every pair in this world. That is materialized composition, not new latent reasoning ability. The new-fact test above measures what transfers.
+- > [!important] Reading
+  > The strongest consolidation result: an Opus-designed algorithm turns a teacher that is *bad* at reversal (14%) and latent two-hop (5%) into a slept model that is near-perfect on both. It **improves on the awake model** by consolidating only self-consistent knowledge. Wake–sleep can *exceed* the wake phase: sleep = **verify, then consolidate**, which is what DreamCoder-style systems do. The open question is how much is generic. The ingredients (self-consistency filtering, System-2→1 distillation, null-space protection, MLP-only edits) are general; the specific checks are not.
+
+### 2026-12-23: Mixed slept + new in-context facts (`facts_chain_eval.py`)
+- **Setup:** a new mini-document (24 new people whose mentors and birth cities are slept-world entities). Each question needs one hop from the new document and one from the weights. 72 questions, strict scoring, %.
+
+  | model | new doc only, latent | **new doc only, CoT** | both docs, latent | both docs, CoT |
+  |---|---|---|---|---|
+  | base | 0.0 | 1.4 | 0.0 | 45.8 |
+  | CD-LoRA lr 5e-5 (best gradient recipe) | 2.8 | **2.8** | 4.2 | 36.1 |
+  | **Opus self-verified consolidation** | 9.7 | **52.8** | 15.3 | **95.8** |
+
+- **Why CD fails here:** given *any* document, the CD model falls into its consolidated habit of reciting document lines ("Found in the sentence: '…was mentored by…'"). It loops and mixes slept and new facts, and its reading of the real document degrades (36 vs base 46 with both docs). Distilling the *wake behaviour* copies the "I am reading a document" mode itself, which collides with real documents.
+- > [!important] Reading
+  > For knowledge, **the Opus-designed algorithm is the only one whose slept facts compose with new in-context facts** (52.8% vs 2.8%). With both documents present it is near-perfect (95.8% vs 45.8% base). Gradient CD transfers the awake model's style along with its knowledge; Opus's version consolidates verified *content* in a short-answer and step-by-step form and leaves in-context reading intact. For ⊛ the story was reversed (CD-full chained fine). So "imitate the context" works for rules, but for documents the imitation must be filtered: verify, then consolidate.
+
+### 2026-12-23: Level-2 chain with gradient CD (sleep ◇ on top of slept ⊛)
+- **Setup:** wake traces come from the slept-⊛ model with ◇'s definition in context. CD logits, full FT. Two starting points: the CD-⊛ model and Opus's `cons_v6`. `_ret` = off-target prompts (`+`, ⊛, GSM8K) distilled from the model *without* the ◇ definition.
+
+  | chain | ◇ (no def) | ⊛ (no def; was ~79%) | `+` | ⊞ via ◇ (level 3) | GSM8K |
+  |---|---|---|---|---|---|
+  | CD → CD | 69.0 | **0.3** | 77.0 | 0.7 | 37.0 |
+  | CD → CD, retain-no-def | 69.7 | 34.3 | 87.3 | 0.3 | |
+  | Opus `cons_v6` → CD | 78.7 | **1.3** | 76.3 | 0.3 | 56.0 |
+  | Opus `cons_v6` → CD, retain-no-def | **85.0** | 44.7 | **96.0** | 1.0 | |
+
+- **Finding 1, sequential sleep causes interference (continual-learning failure):** consolidating ◇ wiped ⊛. The cause is the awake teacher: with ◇'s definition in context, it gets ⊛ questions wrong (1/100), and naive CD consolidates that confusion. Distilling off-target prompts from the no-context model halves the damage (⊛ 0.3 → 34–45%) but doesn't remove it.
+- **Finding 2, level 3 fails by retrieval interference:** with ⊞ = (a ◇ b) − a in context, the model recalls ◇ as "2a + b", i.e. ⊛'s formula, and drops the +10. Two slept rules with similar form collide when one is recalled as a building block. Asked directly, ◇ works (85%).
+- > [!important] Reading
+  > One sleep composes with wake (level 1 → 2 works: ◇ 85%, using slept ⊛). **Repeated sleeps interfere.** Each new consolidation partly overwrites or blends with the previous one. This is the classic continual-learning problem showing up at depth 2, and it motivates the composition/"transport" results: each new edit has to be written *relative to* the previous ones. The Opus level-2 run (no gradients, gated blocks in free neurons) is the test of whether a designed, gated memory avoids it.
+- **Scale check:** a 2× world (320 facts, ~4.6k tokens) gives CD-LoRA CoT two-hop 55.2% vs awake 48.4%, GSM8K 52.5%. The seed-2 world gives 47.2% vs 44.4%. The gentle-CD effect replicates.

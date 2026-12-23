@@ -43,6 +43,7 @@ def main():
                     v = [strict(mode, q, a, x.outputs[0].text) for x, (r, q, a) in zip(o, Q) if rel in (r, "all")]
                     res[f"{M}|{cond}|{mode}|{rel}"] = round(sum(v) / len(v), 3)
                 print(M, cond, mode, res[f"{M}|{cond}|{mode}|all"], flush=True)
+                res[f"{M}|{cond}|{mode}|samples"] = [(q, a, x.outputs[0].text[-400:]) for x, (r, q, a) in list(zip(o, Q))[:4]]
         del llm; import gc, torch; gc.collect(); torch.cuda.empty_cache()
     json.dump(res, open(out, "w"), indent=1)
 if __name__ == "__main__": main()
