@@ -1,0 +1,27 @@
+{
+ "src": "Mathlib/Algebra/Polynomial/Sturm/Sequence.lean",
+ "n_decls": 14,
+ "helpers": [
+  "sturmSeq_cons",
+  "mem_sturmSeq_self",
+  "zero_notMem_sturmSeq",
+  "signVariations_cons_sturmSeq_congr"
+ ],
+ "targets": [
+  "sturmSeq_zero_left",
+  "sturmSeq_eq_nil_iff",
+  "sturmSeq_zero_right",
+  "ne_zero_of_mem_sturmSeq",
+  "head?_sturmSeq",
+  "dvd_of_mem_sturmSeq",
+  "sturmSeq_mul_left",
+  "sturmSeq_comp_neg_X",
+  "signVariations_sturmSeq_congr",
+  "tarskiQueryOn_comp_neg_X_Ioi"
+ ],
+ "compiled": true,
+ "size_orig": 5500,
+ "size_flat": 6127,
+ "lines_orig": 261,
+ "lines_flat": 267
+}

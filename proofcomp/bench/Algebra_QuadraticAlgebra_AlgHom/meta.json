@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Algebra/QuadraticAlgebra/AlgHom.lean",
+ "n_decls": 12,
+ "helpers": [
+  "smul_omega_sub_eq",
+  "toMatrix_algHom",
+  "det_toMatrix_algHom",
+  "mulVec_toMatrix_comp_eq",
+  "isRegular_im_omega_iff_injective",
+  "isUnit_im_omega_iff_bijective",
+  "trace_algHom_omega",
+  "trace_algHom",
+  "algHom_star"
+ ],
+ "targets": [
+  "isUnit_im_omega_of_algEquiv",
+  "norm_algHom_omega",
+  "norm_algHom"
+ ],
+ "compiled": true,
+ "size_orig": 2892,
+ "size_flat": 6419,
+ "lines_orig": 120,
+ "lines_flat": 151
+}

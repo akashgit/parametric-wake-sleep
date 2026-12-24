@@ -1,0 +1,43 @@
+{
+ "src": "Mathlib/Algebra/Star/PartialIsometry.lean",
+ "n_decls": 30,
+ "helpers": [
+  "of_star_mul_self_eq_one",
+  "isStarPartialIsometry_iff_isStarProjection_star_mul_self",
+  "isStarPartialIsometry_iff_isStarProjection_mul_star_self",
+  "isStarPartialIsometry_tfae"
+ ],
+ "targets": [
+  "isStarPartialIsometry_iff",
+  "mul_star_mul_self",
+  "_root_.IsStarProjection.isStarPartialIsometry",
+  "zero",
+  "one",
+  "map",
+  "_root_.Function.Injective.isStarPartialIsometry_iff",
+  "_root_.isStarPartialIsometry_neg_iff",
+  "star",
+  "_root_.isStarPartialIsometry_star_iff",
+  "star_mul_mul_star_self",
+  "isStarProjection_star_mul_self",
+  "isStarProjection_mul_star_self",
+  "mul_eq_zero_iff",
+  "of_mul_star_self_eq_one",
+  "of_mem_unitary",
+  "_root_.mem_unitary_iff_isStarPartialIsometry_and_isUnit",
+  "isStarProjection_star_mul_self_iff_isStarProjection_mul_star_self",
+  "isIdempotentElem_star_mul_self_iff_isIdempotentElem_mul_star_self",
+  "isStarProjection_iff_isIdempotentElem_and_isStarPartialIsometry",
+  "isStarProjection_iff_isIdempotentElem_and_isStarNormal",
+  "IsIdempotentElem.isStarProjection_tfae",
+  "IsIdempotentElem.isSelfAdjoint_iff_isStarNormal",
+  "IsIdempotentElem.isSelfAdjoint_iff_isStarPartialIsometry",
+  "IsIdempotentElem.isStarNormal_iff_isStarPartialIsometry",
+  "IsStarPartialIsometry.isStarPartialIsometry_mul_iff_commute"
+ ],
+ "compiled": true,
+ "size_orig": 6986,
+ "size_flat": 8055,
+ "lines_orig": 245,
+ "lines_flat": 252
+}

@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Analysis/LocallyConvex/Asymptotics.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "isBigO_comp_iff",
+  "isLittleO_comp_iff",
+  "isBigOTVS_iff_le",
+  "isBigOTVS_iff",
+  "isLittleOTVS_iff_le",
+  "isLittleOTVS_iff",
+  "isBigOTVS_iff_le_continuous",
+  "isBigOTVS_iff_le",
+  "isBigOTVS_iff",
+  "isLittleOTVS_iff_le_continuous",
+  "isLittleOTVS_iff_le",
+  "isLittleOTVS_iff"
+ ],
+ "compiled": true,
+ "size_orig": 5050,
+ "size_flat": 5050,
+ "lines_orig": 175,
+ "lines_flat": 175
+}

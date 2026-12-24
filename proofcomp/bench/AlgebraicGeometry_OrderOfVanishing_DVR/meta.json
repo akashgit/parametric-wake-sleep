@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/AlgebraicGeometry/OrderOfVanishing/DVR.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "coheight_eq_one_of_isDiscreteValuationRing",
+  "ord_add",
+  "ord_algebraMap_irreducible",
+  "ord_zpow_algebraMap_irreducible",
+  "mem_maximalIdeal_iff_one_le_ord",
+  "exists_algebraMap_eq_iff_ord_nonneg",
+  "ord_algebraMap_eq_of_eq_unit_mul_pow",
+  "one_le_ord_iff_notMem_basicOpen"
+ ],
+ "compiled": true,
+ "size_orig": 3358,
+ "size_flat": 3358,
+ "lines_orig": 121,
+ "lines_flat": 121
+}

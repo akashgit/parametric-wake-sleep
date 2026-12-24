@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/CategoryTheory/Functor/KanExtension/RestrictedYoneda.lean",
+ "n_decls": 17,
+ "helpers": [],
+ "targets": [
+  "comp_restrictedShrinkYonedaHomEquiv_symm_apply",
+  "restrictedShrinkYonedaHomEquiv_app_apply",
+  "restrictedShrinkYonedaHomEquiv_symm_naturality_left",
+  "restrictedShrinkYonedaHomEquiv_naturality_left",
+  "restrictedShrinkYonedaHomEquiv_symm_naturality_right",
+  "restrictedShrinkYonedaHomEquiv_naturality_right",
+  "restrictedShrinkYonedaAdjunction_homEquiv",
+  "restrictedShrinkYonedaAdjunction_unit_app_app",
+  "preservesColimitsOfSize_of_isLeftKanExtension",
+  "isLeftKanExtension_along_shrinkYoneda_iff",
+  "isLeftKanExtension_along_shrinkYoneda_of_preservesColimits",
+  "isLeftAdjoint_of_preservesColimits",
+  "hasPointwiseLeftKanExtension_shrinkYoneda_of_uliftYoneda",
+  "isLeftKanExtension_along_uliftYoneda_iff",
+  "isLeftKanExtension_along_uliftYoneda_of_preservesColimits",
+  "restrictedULiftYonedaAdjunction_unit_app_app",
+  "restrictedULiftYonedaAdjunction_homEquiv_app"
+ ],
+ "compiled": true,
+ "size_orig": 11274,
+ "size_flat": 11274,
+ "lines_orig": 344,
+ "lines_flat": 344
+}

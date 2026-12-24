@@ -1,0 +1,34 @@
+{
+ "src": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+ "n_decls": 21,
+ "helpers": [
+  "isIntegral_inv_smul_of_dvd",
+  "exists_isIntegral_notMem_of_sq_mul_aux",
+  "exists_mul_im_sq_eq",
+  "exists_sq_mul_of_isCoprime",
+  "exists_im_den_sq_mul"
+ ],
+ "targets": [
+  "re_algebraMap",
+  "im_algebraMap",
+  "algebraMap_omega",
+  "norm_algebraMap_eq",
+  "trace_algebraMap_eq",
+  "exists_nat_smul_mem",
+  "isDomain_iff",
+  "mem_range_iff_im_mem_range",
+  "im_den_smul_mem",
+  "exists_isIntegral_notMem_of_sq_mul",
+  "isIntegralClosure_iff",
+  "isIntegrallyClosed_iff",
+  "coe_algEquivIntegralClosure_apply",
+  "coe_algEquivIntegralClosure_omega",
+  "algebraMap_algEquivIntegralClosure_symm_apply",
+  "isUnit_iff_eq_one_or_neg_one"
+ ],
+ "compiled": true,
+ "size_orig": 8994,
+ "size_flat": 8843,
+ "lines_orig": 322,
+ "lines_flat": 299
+}

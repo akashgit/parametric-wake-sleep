@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/AlgebraicGeometry/Group/Affine.lean",
+ "n_decls": 19,
+ "helpers": [],
+ "targets": [
+  "algSpec_obj_hom",
+  "algSpec_map_left",
+  "preservesTerminalIso_algSpec",
+  "preservesTerminalIso_algSpec_inv_left",
+  "prodComparison_algSpec_left",
+  "prodComparisonIso_algSpec_inv_left",
+  "\u03b5_algSpec_left",
+  "\u03b7_algSpec_left",
+  "\u03b4_algSpec_left",
+  "\u03bc_algSpec_left",
+  "one_spec_asOver_spec",
+  "one_spec_asOver_spec_left",
+  "mul_spec_asOver_spec_left",
+  "algebraMap_presheafObj",
+  "pullbackSpecIso'_symmetry",
+  "\u03bc_pullback_left_fst",
+  "essImage_algSpec",
+  "essImage_bialgSpec",
+  "essImage_hopfSpec"
+ ],
+ "compiled": true,
+ "size_orig": 15301,
+ "size_flat": 15301,
+ "lines_orig": 493,
+ "lines_flat": 493
+}

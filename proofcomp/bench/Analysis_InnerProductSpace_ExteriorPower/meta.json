@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/Analysis/InnerProductSpace/ExteriorPower.lean",
+ "n_decls": 10,
+ "helpers": [
+  "innerProductForm_\u03b9Multi_\u03b9Multi",
+  "flip_innerProductForm"
+ ],
+ "targets": [
+  "innerProductForm_\u03b9Multi_self",
+  "innerProductForm_symm",
+  "innerProductForm_\u03b9Multi_family_of_orthonormal",
+  "innerProductForm_eq_sum",
+  "innerProductForm_self",
+  "inner_\u03b9Multi_\u03b9Multi",
+  "inner_\u03b9Multi_self",
+  "OrthonormalBasis.toBasis_exteriorPower"
+ ],
+ "compiled": true,
+ "size_orig": 3773,
+ "size_flat": 3975,
+ "lines_orig": 156,
+ "lines_flat": 159
+}

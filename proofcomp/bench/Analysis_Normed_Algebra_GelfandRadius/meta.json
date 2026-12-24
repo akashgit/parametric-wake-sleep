@@ -1,0 +1,39 @@
+{
+ "src": "Mathlib/Analysis/Normed/Algebra/GelfandRadius.lean",
+ "n_decls": 26,
+ "helpers": [
+  "gelfandRadius_le_norm",
+  "gelfandRadius_of_norm_nonpos",
+  "gelfandRadius_pow_of_ne_zero"
+ ],
+ "targets": [
+  "tendsto_gelfandRadius'",
+  "tendsto_gelfandRadius",
+  "gelfandRadius_nonneg",
+  "gelfandRadius_zero",
+  "gelfandRadius_neg",
+  "gelfandRadius_smul",
+  "gelfandRadius_one",
+  "gelfandRadius_pow",
+  "gelfandRadius_le_norm_pow",
+  "gelfandRadius_pow_le_norm_pow",
+  "norm_pow_le_mul_pow_of_gelfandRadius_lt",
+  "gelfandRadius_le_of_bound",
+  "gelfandRadius_le_of_norm_pow_le",
+  "gelfandRadius_eq_of_norm_pow_eq",
+  "gelfandRadius_star",
+  "MulOpposite.gelfandRadius_op",
+  "MulOpposite.gelfandRadius_unop",
+  "Isometry.gelfandRadius_map",
+  "Commute.gelfandRadius_add_le",
+  "Commute.gelfandRadius_mul_le",
+  "Pi.gelfandRadius_eq",
+  "gelfandRadius_add_le",
+  "gelfandRadius_mul_le"
+ ],
+ "compiled": true,
+ "size_orig": 7078,
+ "size_flat": 7975,
+ "lines_orig": 236,
+ "lines_flat": 251
+}

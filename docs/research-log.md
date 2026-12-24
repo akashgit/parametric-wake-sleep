@@ -796,3 +796,31 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - Need to check that the 17M-line certificate and the distillation are public.
   - Prior work to position against: DreamCoder (wake–sleep library learning for programs; the closest ancestor), LILO, and Lean lemma extraction.
 - **Risk:** the text library may win at Step 0. The weights would then have to earn their place through transfer or latent composition.
+
+### 2026-12-23: Proof compression, Step 0 setup: the inline-then-compress benchmark (`proofcomp/`)
+- **Toolchain:** Lean 4 (v4.38.0-rc2) + Mathlib (2026-12-23 master) installed **locally on the Mac**, with the cache downloaded. Checking a file takes ~2 s, so no GPU is needed for Opus-only conditions.
+- **Contamination control:** tasks use only Mathlib files **added after 2026-07-01** (Opus 5.5 cutoff: June 2026). Renames were excluded, and ≥70% of each file's theorem names must be absent from the 2026-06-16 snapshot. So Opus can't recall the original proofs.
+- **Flattener** (`proofcomp/flatten.py`):
+  - **Targets** (kept, statements unchanged): theorems with attributes, theorems not cited later in the file, and all non-theorem items.
+  - **Helpers** (plain lemmas cited later): deleted. Each citation site gets an inlined anonymous `have hK : ∀ <binders + needed section variables>, <stmt> := by intro …; <proof>`, applied recursively, so copies nest.
+  - Fixes needed along the way:
+    - `namespace`/`open` contexts, re-opened via `open … in`;
+    - section variables, quantified except Sort-typed ones (a universe issue);
+    - `intro` for quantified haves;
+    - attributing compile errors to the inlined copy that caused them, then restoring only those helpers.
+  - The flattened file must compile.
+- **Checker** (`proofcomp/check.py`) rejects a candidate unless:
+  - it compiles, with the identical import header (so it can't import the original module);
+  - it contains no `sorry`/`axiom`/`native_decide`/`implemented_by`;
+  - every target keeps its name, statement and attributes;
+  - any new declaration is a theorem or lemma.
+  
+  **Score** = non-whitespace characters outside comments. **Recovery** = (flat − cand)/(flat − orig): 1.0 = back to Mathlib, >1 = shorter than Mathlib. Tested on originals (1.0), flats (0.0), `sorry`, changed statements and changed imports.
+- **First tasks** (proof-size blow-up, flat/orig): HittingTime 2.33× (19 helpers), Euler continued fractions 1.50× (10), TotalVariation 1.45× (8), PartialIsometry 1.15×, GelfandRadius 1.13×. Many files barely blow up because their lemmas carry `@[simp]` and must stay targets. A scan of all 149 eligible post-cutoff files is running.
+- **Design insight: why the chunked condition matters.** These files fit in Opus's context, so whole-file compression needs no memory. The RH certificate doesn't fit. To mimic that regime:
+  - **C-full:** Opus sees the whole flattened file. Upper bound.
+  - **C0 chunked:** Opus sees one declaration at a time, with no memory across chunks.
+  - **C-text:** chunked, with a text library carried across chunks.
+  - **C-sleep:** chunked, with a library consolidated into a trainable prover.
+  
+  **The gap between C-full and C0 is the headroom memory can recover.** Sleep should beat text retrieval once the library outgrows the context.

@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Analysis/Meromorphic/LogDeriv.lean",
+ "n_decls": 10,
+ "helpers": [],
+ "targets": [
+  "MeromorphicOn.logDeriv_mul_eventuallyEq",
+  "Meromorphic.logDeriv_mul_eventuallyEq",
+  "MeromorphicOn.logDeriv_prod_eventuallyEq",
+  "Meromorphic.logDeriv_prod_eventuallyEq",
+  "MeromorphicOn.logDeriv_finprod_eventuallyEq",
+  "Meromorphic.logDeriv_finprod_eventuallyEq",
+  "MeromorphicOn.logDeriv_zpow_eventuallyEq",
+  "Meromorphic.logDeriv_zpow_eventuallyEq",
+  "MeromorphicOn.logDeriv_finprod_zpow_eventuallyEq",
+  "Meromorphic.logDeriv_finprod_zpow_eventuallyEq"
+ ],
+ "compiled": true,
+ "size_orig": 4870,
+ "size_flat": 4870,
+ "lines_orig": 182,
+ "lines_flat": 182
+}

@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Algebra/Order/Star/Unitization.lean",
+ "n_decls": 12,
+ "helpers": [
+  "of_mem_starOrder"
+ ],
+ "targets": [
+  "mem_starOrder_iff",
+  "isPointed_starOrder",
+  "inr_nonneg_iff",
+  "inr_le_inr_iff",
+  "LE.le.of_inr",
+  "inr_nonneg",
+  "nonneg_of_inr",
+  "le_of_inr",
+  "inl_nonneg_iff",
+  "inl_le_inl_iff",
+  "le_of_inl"
+ ],
+ "compiled": true,
+ "size_orig": 2910,
+ "size_flat": 3503,
+ "lines_orig": 123,
+ "lines_flat": 141
+}

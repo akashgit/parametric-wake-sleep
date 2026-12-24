@@ -1,0 +1,32 @@
+{
+ "src": "Mathlib/Algebra/Group/Pointwise/Set/SelfInv.lean",
+ "n_decls": 20,
+ "helpers": [],
+ "targets": [
+  "isSelfInv_iff_forall_inv_mem_iff",
+  "IsSelfInv.empty",
+  "IsSelfInv.univ",
+  "IsSelfInv.inter",
+  "IsSelfInv.union",
+  "IsSelfInv.iUnion",
+  "IsSelfInv.iInter",
+  "IsSelfInv.sUnion",
+  "IsSelfInv.sInter",
+  "IsSelfInv.prod",
+  "isSelfInv_compl_iff",
+  "isSelfInv_singleton_iff",
+  "isSelfInv_iff_subset_inv",
+  "isSelfInv_iff_inv_subset",
+  "isSelfInv_iff_forall_inv_mem",
+  "IsSelfInv.inv_mem",
+  "IsSelfInv.diff",
+  "isSelfInv_inter_inv",
+  "isSelfInv_union_inv",
+  "IsSelfInv.image"
+ ],
+ "compiled": true,
+ "size_orig": 3194,
+ "size_flat": 3194,
+ "lines_orig": 144,
+ "lines_flat": 144
+}

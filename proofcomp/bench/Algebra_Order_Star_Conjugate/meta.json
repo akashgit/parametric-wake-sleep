@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/Algebra/Order/Star/Conjugate.lean",
+ "n_decls": 11,
+ "helpers": [],
+ "targets": [
+  "conjOrderHom_mul",
+  "conjOrderHom_one",
+  "toMulHom_conjOrderHomMonoidHom",
+  "conjUnitsOrderIso_apply_symm_apply",
+  "_root_.IsUnit.star_right_conjugate_le_conjugate",
+  "_root_.IsUnit.star_left_conjugate_le_conjugate",
+  "_root_.IsLUB.conjugate_star_right_of_isUnit",
+  "_root_.IsLUB.conjugate_star_left_of_isUnit",
+  "_root_.IsGLB.conjugate_star_right_of_isUnit",
+  "_root_.IsGLB.conjugate_star_left_of_isUnit",
+  "toOrderHom_conjPositiveLinearMap"
+ ],
+ "compiled": true,
+ "size_orig": 2914,
+ "size_flat": 2914,
+ "lines_orig": 147,
+ "lines_flat": 147
+}

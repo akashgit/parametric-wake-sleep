@@ -1,0 +1,30 @@
+{
+ "src": "Mathlib/AlgebraicGeometry/Birational/Composition.lean",
+ "n_decls": 18,
+ "helpers": [],
+ "targets": [
+  "comp_restrict_left",
+  "comp_restrict_right",
+  "comp_equiv_of_equiv_left",
+  "comp_equiv_of_equiv_right",
+  "comp_equiv_of_equiv",
+  "comp_assoc",
+  "comp_toPartialMap",
+  "comp_id",
+  "comp_def",
+  "toRationalMap_comp",
+  "comp_id",
+  "comp_toRationalMap",
+  "comp_assoc",
+  "isOver_comp",
+  "PartialMap.id_comp",
+  "RationalMap.id_comp",
+  "PartialIso.toPartialMap_comp_symm",
+  "PartialIso.symm_toPartialMap_comp"
+ ],
+ "compiled": true,
+ "size_orig": 7977,
+ "size_flat": 7977,
+ "lines_orig": 243,
+ "lines_flat": 243
+}

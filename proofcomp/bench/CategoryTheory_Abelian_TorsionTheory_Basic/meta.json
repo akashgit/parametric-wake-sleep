@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/CategoryTheory/Abelian/TorsionTheory/Basic.lean",
+ "n_decls": 12,
+ "helpers": [
+  "isTorsionFreeClass_iff_isTorsionClass_op"
+ ],
+ "targets": [
+  "torsion_iff",
+  "torsionFree_iff",
+  "op",
+  "unop",
+  "isTorsionClass",
+  "isTorsionFreeClass",
+  "torsionTheory",
+  "torsionTheory",
+  "of",
+  "isTorsionClass_iff_isTorsionFreeClass_op",
+  "isTorsionFreeClass_iff_of_wellPowered"
+ ],
+ "compiled": true,
+ "size_orig": 4889,
+ "size_flat": 4834,
+ "lines_orig": 265,
+ "lines_flat": 261
+}

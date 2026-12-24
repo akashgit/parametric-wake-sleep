@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Algebra/Lie/Basis/Prod.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "prodSymmEquiv_symm_apply",
+  "h_mem_prod",
+  "prodCartanEquiv_aux",
+  "basisProd_aux",
+  "surjective_fst_prod",
+  "surjective_snd_prod",
+  "lie_fst_eq_zero_of_mem_prodCartan",
+  "lie_snd_eq_zero_of_mem_prodCartan",
+  "prod_lt_top"
+ ],
+ "compiled": true,
+ "size_orig": 8990,
+ "size_flat": 8990,
+ "lines_orig": 314,
+ "lines_flat": 314
+}

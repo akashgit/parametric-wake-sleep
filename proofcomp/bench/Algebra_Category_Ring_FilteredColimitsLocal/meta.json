@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Algebra/Category/Ring/FilteredColimitsLocal.lean",
+ "n_decls": 11,
+ "helpers": [
+  "nonunits_le_of_isColimit"
+ ],
+ "targets": [
+  "isLocalHom_\u03b9",
+  "nonunits_eq_iUnion_of_isColimit",
+  "isLocalRing_of_isColimit",
+  "maximalIdeal_eq_iUnion_of_isColimit",
+  "maximalIdeal_eq_iSup_of_isColimit",
+  "residueField_exists_rep",
+  "residueField_eq_iUnion_fieldRange_of_isColimit",
+  "isLocalHom_desc",
+  "residueField_map_desc_eq_isColimitResidueFieldCocone_desc",
+  "residueField_map_desc_eq_isColimitResidueFieldCocone_desc'"
+ ],
+ "compiled": true,
+ "size_orig": 6205,
+ "size_flat": 6196,
+ "lines_orig": 212,
+ "lines_flat": 210
+}

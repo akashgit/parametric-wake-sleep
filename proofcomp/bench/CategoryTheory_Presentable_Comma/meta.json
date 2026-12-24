@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/CategoryTheory/Presentable/Comma.lean",
+ "n_decls": 11,
+ "helpers": [],
+ "targets": [
+  "isCardinalPresentable_mk",
+  "isCardinalPresentable_le",
+  "J.exists_hom'",
+  "J.exists_hom",
+  "exists_of_j\u2081_of_j\u2082'",
+  "exists_of_j\u2081_of_j\u2082",
+  "exists_of_j\u2081",
+  "exists_of_j\u2082",
+  "isCardinalFilteredGenerator_isCardinalPresentable",
+  "isCardinalPresentable_eq",
+  "isCardinalPresentable_iff"
+ ],
+ "compiled": true,
+ "size_orig": 16066,
+ "size_flat": 16066,
+ "lines_orig": 589,
+ "lines_flat": 589
+}

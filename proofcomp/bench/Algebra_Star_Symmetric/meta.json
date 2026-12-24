@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Algebra/Star/Symmetric.lean",
+ "n_decls": 12,
+ "helpers": [
+  "skewAdjoint.isQuasiregular_of_mem",
+  "skewAdjoint.isUnit_one_add_of_mem"
+ ],
+ "targets": [
+  "isQuasiregular_mul_star_self",
+  "IsSelfAdjoint.isQuasiregular_mul_self",
+  "isQuasiregular_star_mul_self_smul_star_mul_self",
+  "isUnit_one_add_star_mul_self",
+  "isUnit_one_add_mul_star_self",
+  "IsSelfAdjoint.isUnit_one_add_mul_self",
+  "IsSymmetricStarRing.isUnit_two",
+  "isSymmetricStarRing_iff_forall_isUnit",
+  "skewAdjoint.isUnit_one_sub_of_mem",
+  "of_surjective"
+ ],
+ "compiled": true,
+ "size_orig": 3536,
+ "size_flat": 3464,
+ "lines_orig": 156,
+ "lines_flat": 154
+}

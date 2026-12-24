@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/Algebra/Group/SelfInv.lean",
+ "n_decls": 11,
+ "helpers": [],
+ "targets": [
+  "isSelfInv_iff",
+  "IsSelfInv.eq_inv",
+  "IsSelfInv.one",
+  "isSelfInv_inv",
+  "IsSelfInv.conj",
+  "isSelfInv_conj_iff",
+  "IsSelfInv.pow",
+  "IsSelfInv.zpow",
+  "isSelfInv_iff_sq_eq_one",
+  "IsSelfInv.mul",
+  "IsSelfInv.div"
+ ],
+ "compiled": true,
+ "size_orig": 1803,
+ "size_flat": 1803,
+ "lines_orig": 93,
+ "lines_flat": 93
+}

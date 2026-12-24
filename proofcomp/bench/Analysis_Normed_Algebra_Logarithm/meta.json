@@ -1,0 +1,30 @@
+{
+ "src": "Mathlib/Analysis/Normed/Algebra/Logarithm.lean",
+ "n_decls": 18,
+ "helpers": [],
+ "targets": [
+  "logSeries_eq_ofScalars",
+  "log_of_isEmpty_algebra_rat",
+  "logSeries_apply_eq",
+  "logSeries_sum_eq",
+  "neg_one_pow_div_natCast_eq_inv_intCast",
+  "neg_one_pow_div_natCast_smul_eq",
+  "logSeries_sum_eq_rat",
+  "logSeries_eq_logSeries_rat",
+  "log_eq_logSeries_sum",
+  "log_eq_tsum",
+  "logSeries_apply_zero",
+  "log_one",
+  "log_op",
+  "star_log",
+  "log_mem",
+  "log_right",
+  "log_left",
+  "log"
+ ],
+ "compiled": true,
+ "size_orig": 3634,
+ "size_flat": 3634,
+ "lines_orig": 199,
+ "lines_flat": 199
+}

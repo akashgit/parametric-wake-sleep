@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/CategoryTheory/Functor/KanExtension/DenseIff.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "IsDense.of_fullyFaithful_restrictedShrinkYoneda",
+  "IsDense.of_full_of_faithful_restrictedShrinkYoneda",
+  "IsDense.of_fullyFaithful_restrictedYoneda",
+  "IsDense.of_full_of_faithful_restrictedYoneda",
+  "IsDense.of_fullyFaithful_restrictedULiftYoneda",
+  "IsDense.of_full_of_faithful_restrictedULiftYoneda",
+  "isDense_iff_fullyFaithful_restrictedShrinkYoneda",
+  "isDense_iff_fullyFaithful_restrictedYoneda",
+  "isDense_iff_fullyFaithful_restrictedULiftYoneda"
+ ],
+ "compiled": true,
+ "size_orig": 4745,
+ "size_flat": 4745,
+ "lines_orig": 144,
+ "lines_flat": 144
+}

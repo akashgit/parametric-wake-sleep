@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Analysis/CStarAlgebra/PositiveLinearFunctional.lean",
+ "n_decls": 9,
+ "helpers": [
+  "norm_map_le_sqrt_opNorm_mul",
+  "norm_map_sq_le_opNorm_mul"
+ ],
+ "targets": [
+  "nnNorm_map_le_sqrt_opNNNorm_mul",
+  "nnNorm_map_sq_le_opNNNorm_mul",
+  "tendsto_nhds_opNorm",
+  "ofReal_opNorm_eq_map_one",
+  "im_apply_eq_zero_of_tendsto_nhds_opNorm",
+  "monotone_iff_tendsto_nhds_opNorm",
+  "monotone_iff_opNorm_eq_map_one"
+ ],
+ "compiled": true,
+ "size_orig": 5325,
+ "size_flat": 5689,
+ "lines_orig": 142,
+ "lines_flat": 146
+}

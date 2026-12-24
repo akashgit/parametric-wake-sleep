@@ -1,0 +1,28 @@
+{
+ "src": "Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries.lean",
+ "n_decls": 16,
+ "helpers": [],
+ "targets": [
+  "tendsto_order_pow_mul_prod_one_sub_pow",
+  "tendsto_order_neg_X_pow",
+  "summable_pow_mul_prod_one_sub_pow",
+  "multipliable_one_sub_X_pow",
+  "coeff_pentagonalSeries_eq_zero",
+  "coeff_pentagonalSeries_pentagonal",
+  "coeff_pentagonalSeries_eq_zero_iff",
+  "coeff_pentagonalSeries_mul_eq_extend",
+  "hasSum_pentagonalSeries",
+  "pentagonalSeries_eq_tsum",
+  "hasSum_pow_pentagonal_sub_pentagonalSeries",
+  "pentagonalSeries_eq_tsum_pow_pentagonal_sub",
+  "tprod_one_sub_X_pow'",
+  "coeff_prod_one_sub_X_pow_eventually_eq",
+  "hasProd_one_sub_X_pow",
+  "tprod_one_sub_X_pow"
+ ],
+ "compiled": true,
+ "size_orig": 4931,
+ "size_flat": 4931,
+ "lines_orig": 195,
+ "lines_flat": 195
+}

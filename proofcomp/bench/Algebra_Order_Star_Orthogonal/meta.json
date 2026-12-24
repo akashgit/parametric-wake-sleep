@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/Algebra/Order/Star/Orthogonal.lean",
+ "n_decls": 18,
+ "helpers": [
+  "isStarOrtho_iff_of_nonneg",
+  "isStarProjection_add_iff"
+ ],
+ "targets": [
+  "isStarOrtho_iff_of_nonneg_of_isSelfAdjoint",
+  "of_nonneg",
+  "anti_left",
+  "anti_right",
+  "anti",
+  "left_of_add_left",
+  "right_of_add_left",
+  "left_of_add_right",
+  "right_of_add_right",
+  "add_left_iff",
+  "add_right_iff",
+  "sum_left_iff",
+  "sum_right_iff",
+  "IsStarProjection.isStarOrtho_of_add",
+  "isStarProjection_add_iff_of_nonneg",
+  "isStarProjection_sum_iff"
+ ],
+ "compiled": true,
+ "size_orig": 3716,
+ "size_flat": 4074,
+ "lines_orig": 156,
+ "lines_flat": 158
+}

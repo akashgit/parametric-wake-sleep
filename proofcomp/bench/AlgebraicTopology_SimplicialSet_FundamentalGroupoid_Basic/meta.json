@@ -1,0 +1,37 @@
+{
+ "src": "Mathlib/AlgebraicTopology/SimplicialSet/FundamentalGroupoid/Basic.lean",
+ "n_decls": 24,
+ "helpers": [
+  "isIso_mapFundamentalGroupoid_of_isIso"
+ ],
+ "targets": [
+  "mk_surjective",
+  "homMk_id",
+  "hom_rec",
+  "descMap_homMk",
+  "desc_obj_mk",
+  "desc_map_homMk",
+  "functor_ext",
+  "Edge.CompStruct.homMk_comp",
+  "mapFundamentalGroupoid_obj_mk",
+  "mapFundamentalGroupoid_map_homMk",
+  "mapFundamentalGroupoid_id",
+  "mapFundamentalGroupoid_comp",
+  "mk_surjective",
+  "rec_mk",
+  "homMk_id",
+  "hom_rec",
+  "desc_obj_mk",
+  "desc_map_homMk",
+  "functor_ext",
+  "Edge.CompStruct.homMk_comp",
+  "mapFundamentalGroupoid_obj_mk",
+  "mapFundamentalGroupoid_map_homMk",
+  "isEquivalence_mapFundamentalGroupoid"
+ ],
+ "compiled": true,
+ "size_orig": 8971,
+ "size_flat": 8932,
+ "lines_orig": 381,
+ "lines_flat": 375
+}

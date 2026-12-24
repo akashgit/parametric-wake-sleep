@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Combinatorics/Enumerative/Pentagonal/EulerFunction.lean",
+ "n_decls": 12,
+ "helpers": [
+  "pow_mul_prod_bound",
+  "hasSum_eulerFunction_pentagonalSeries",
+  "hasSum_eulerFunction_pentagonal",
+  "hasSum_eulerFunction_pentagonal_pair",
+  "eulerFunction_eq_tsum_pentagonal_pair",
+  "eulerFunction_eq_tprod"
+ ],
+ "targets": [
+  "summable_norm_pow_mul_prod",
+  "tsum_pow_mul_prod_bound",
+  "multipliable_one_sub_pow_add",
+  "eulerFunction_def",
+  "eulerFunction_eq_tsum_pentagonal",
+  "hasProd_eulerFunction"
+ ],
+ "compiled": true,
+ "size_orig": 4371,
+ "size_flat": 5389,
+ "lines_orig": 154,
+ "lines_flat": 172
+}

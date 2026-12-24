@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Analysis/SpecialFunctions/FrullaniIntegral.lean",
+ "n_decls": 9,
+ "helpers": [
+  "intervalIntegrable_inv_smul",
+  "intervalIntegrable_inv_smul_comp_mul",
+  "integral_comp_mul_inv_smul",
+  "norm_integral_inv_smul_sub_le",
+  "tendsto_integral_inv_smul_of_tendsto_uniform",
+  "tendsto_integral_inv_smul_nhdsWithin",
+  "tendsto_integral_inv_smul_atTop"
+ ],
+ "targets": [
+  "tendsto_intervalIntegral",
+  "integral_Ioi_eq"
+ ],
+ "compiled": true,
+ "size_orig": 7857,
+ "size_flat": 10420,
+ "lines_orig": 239,
+ "lines_flat": 287
+}

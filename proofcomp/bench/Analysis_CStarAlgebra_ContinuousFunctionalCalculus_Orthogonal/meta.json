@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Orthogonal.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "cfc\u2099_left_aux",
+  "cfc\u2099_complex_left",
+  "cfc\u2099_complex_right",
+  "cfc\u2099_real_left",
+  "cfc\u2099_real_right",
+  "cfc\u2099_nnReal_left",
+  "cfc\u2099_nnReal_right",
+  "_root_.isStarOrtho_sqrt_right_iff",
+  "_root_.isStarOrtho_sqrt_left_iff"
+ ],
+ "compiled": true,
+ "size_orig": 2399,
+ "size_flat": 2399,
+ "lines_orig": 108,
+ "lines_flat": 108
+}

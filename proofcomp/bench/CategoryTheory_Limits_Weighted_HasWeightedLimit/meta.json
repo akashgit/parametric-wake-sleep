@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/CategoryTheory/Limits/Weighted/HasWeightedLimit.lean",
+ "n_decls": 17,
+ "helpers": [],
+ "targets": [
+  "w",
+  "mk_\u03c0",
+  "hasWeightedLimit",
+  "fac",
+  "hom_ext",
+  "weightedLimObjObj_w",
+  "isLimitWeightedLimCone_fac",
+  "weightedLimObjObj.hom_ext",
+  "weightedLimObjMap_\u03c0",
+  "weightedLimObjMap_id",
+  "weightedLimObjMap_comp",
+  "weightedLimObjObjMap_\u03c0",
+  "weightedLimFlipObjMap_id",
+  "weightedLimFlipObjMap_comp",
+  "hasWeightedLimit_eq_top",
+  "WeightedCone.IsLimit.iso_hom_\u03c0",
+  "WeightedCone.IsLimit.iso_inv_\u03c0"
+ ],
+ "compiled": true,
+ "size_orig": 7508,
+ "size_flat": 7508,
+ "lines_orig": 396,
+ "lines_flat": 396
+}

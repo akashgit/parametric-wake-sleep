@@ -1,0 +1,41 @@
+{
+ "src": "Mathlib/Algebra/ContinuedFractions/Euler.lean",
+ "n_decls": 28,
+ "helpers": [
+  "exists_euler_s_of_not_terminatedAt_zero",
+  "exists_euler_s_of_not_terminatedAt_succ",
+  "euler_s_zero",
+  "euler_s_succ",
+  "toEuler_s_zero",
+  "toEuler_s_succ",
+  "dens_euler_one",
+  "nums_euler_aux",
+  "nums_euler",
+  "convs_toEuler_of_forall_le"
+ ],
+ "targets": [
+  "terminatedAt_euler",
+  "isEuler_euler",
+  "IsEuler.exists_euler",
+  "isEuler_iff_exists_euler",
+  "isEuler_toEuler",
+  "terminatedAt_toEuler",
+  "euler_h",
+  "toEuler_h",
+  "partNum_euler_zero",
+  "partDen_euler_zero",
+  "partNum_euler_succ",
+  "partDen_euler_succ",
+  "IsEuler.dens_eq_one",
+  "convs_euler",
+  "IsEuler.toEuler",
+  "convs_toEuler",
+  "convs_eq_sum_of_forall_le",
+  "_root_.SimpContFract.convs_eq_sum_of_forall_le"
+ ],
+ "compiled": true,
+ "size_orig": 9046,
+ "size_flat": 13523,
+ "lines_orig": 359,
+ "lines_flat": 462
+}

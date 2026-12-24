@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/AlgebraicTopology/SimplicialSet/CoherentIso.lean",
+ "n_decls": 10,
+ "helpers": [],
+ "targets": [
+  "eq_iso_hom",
+  "eq_iso_inv",
+  "rec_zero",
+  "rec_one",
+  "fromIso_zero",
+  "fromIso_one",
+  "fromIso_map_zero_zero",
+  "fromIso_hom",
+  "fromIso_inv",
+  "fromIso_map_one_one"
+ ],
+ "compiled": true,
+ "size_orig": 3218,
+ "size_flat": 3218,
+ "lines_orig": 196,
+ "lines_flat": 196
+}

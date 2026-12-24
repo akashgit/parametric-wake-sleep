@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/FundamentalGroupoid.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "exists_right_inverse",
+  "exists_left_inverse",
+  "isoCatFundamentalGroupoid_functor_map_homMk",
+  "homMk_surjective",
+  "hom_rec_of_kanComplex",
+  "homMk_eq_iff_nonempty_homotopyL",
+  "homMk_eq_iff_nonempty_homotopyR",
+  "homMk_comp_iff",
+  "homMk_inv"
+ ],
+ "compiled": true,
+ "size_orig": 4760,
+ "size_flat": 4760,
+ "lines_orig": 180,
+ "lines_flat": 180
+}

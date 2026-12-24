@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/CategoryTheory/Sites/SheafCohomology/ExactSequences.lean",
+ "n_decls": 11,
+ "helpers": [
+  "longSequence_exact\u2083"
+ ],
+ "targets": [
+  "\u03b4_naturality",
+  "longSequence_exact",
+  "longSequenceHom_id",
+  "longSequenceHom_comp",
+  "longSequence_exact\u2081'",
+  "longSequence_exact\u2082'",
+  "longSequence_exact\u2083'",
+  "longSequence_exact\u2081",
+  "longSequence_exact\u2082",
+  "longSequence_equiv\u2080_exact\u2083"
+ ],
+ "compiled": true,
+ "size_orig": 3218,
+ "size_flat": 3268,
+ "lines_orig": 157,
+ "lines_flat": 154
+}

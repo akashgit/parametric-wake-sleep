@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/Analysis/Polynomial/Sturm.lean",
+ "n_decls": 10,
+ "helpers": [
+  "signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero",
+  "signVariations_sturmSeq_sub_eq_cauchyIndex",
+  "tarskiQueryOn_Ioo_eq_sturmSignVariations_sub",
+  "tarskiQueryOn_Ioi_eq_sturmSignVariations_sub",
+  "tarskiQueryOn_Iio_eq_sturmSignVariations_sub",
+  "tarskiQueryOn_univ_eq_sturmSignVariations_sub"
+ ],
+ "targets": [
+  "card_roots_Ioo_eq_sturmSignVariations_sub",
+  "card_roots_Ioi_eq_sturmSignVariations_sub",
+  "card_roots_Iio_eq_sturmSignVariations_sub",
+  "card_roots_univ_eq_sturmSignVariations_sub"
+ ],
+ "compiled": true,
+ "size_orig": 8027,
+ "size_flat": 25863,
+ "lines_orig": 265,
+ "lines_flat": 631
+}

@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/Algebra/Algebra/FunLike.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "algebraMap_apply",
+  "FunLike.coe_algebraMap",
+  "coeAlgHom_apply",
+  "coe_coeAlgHom",
+  "toRingHom_coeAlgHom",
+  "toLinearMap_coeAlgHom",
+  "toRingHom_evalAlgHom",
+  "toLinearMap_evalAlgHom"
+ ],
+ "compiled": true,
+ "size_orig": 1382,
+ "size_flat": 1382,
+ "lines_orig": 81,
+ "lines_flat": 81
+}

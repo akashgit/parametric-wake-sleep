@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Analysis/InnerProductSpace/Reproducing/Operations.lean",
+ "n_decls": 12,
+ "helpers": [
+  "projection_kerFun"
+ ],
+ "targets": [
+  "generator_apply",
+  "mk_eq",
+  "kerFun_mem_orthogonal",
+  "kerFun_apply_eq_mk",
+  "kernel_sum_eq_sum_of_kernel",
+  "projection_apply",
+  "range_projection",
+  "mk_projection",
+  "norm_sq_kerFun_add",
+  "exists_eq_add_and_norm_sq_eq_add",
+  "norm_sq_le"
+ ],
+ "compiled": true,
+ "size_orig": 4127,
+ "size_flat": 4103,
+ "lines_orig": 173,
+ "lines_flat": 171
+}

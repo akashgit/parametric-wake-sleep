@@ -1,0 +1,27 @@
+{
+ "src": "Mathlib/CategoryTheory/Presentable/SharplyLT/Basic.lean",
+ "n_decls": 15,
+ "helpers": [],
+ "targets": [
+  "h\u03c6\u2080",
+  "\u03c6_eq",
+  "le_\u03c6",
+  "hasCardinalLT_supTransfiniteIterate_\u03c6",
+  "supTransfiniteIterate_\u03c6_monotone",
+  "subset_iUnion",
+  "isCardinalFiltered_iUnion",
+  "le_pair",
+  "le_pair'",
+  "colimit.w",
+  "fac",
+  "fac'",
+  "generator_le_isCardinalPresentable",
+  "isCardinalFilteredGenerator'",
+  "isCardinalAccessibleCategory'"
+ ],
+ "compiled": true,
+ "size_orig": 15860,
+ "size_flat": 15860,
+ "lines_orig": 603,
+ "lines_flat": 603
+}

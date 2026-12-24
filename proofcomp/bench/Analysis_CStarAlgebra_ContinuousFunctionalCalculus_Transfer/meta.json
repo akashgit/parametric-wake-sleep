@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Transfer.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "cfcHomTransfer_injective",
+  "cfcHomTransfer_id",
+  "continuous_cfcHomTransfer",
+  "ContinuousFunctionalCalculus.transfer",
+  "cfcHom_eq_cfcHomTransfer",
+  "cfc_eq_cfc_transfer",
+  "cfc\u2099HomTransfer_injective",
+  "cfc\u2099HomTransfer_id",
+  "continuous_cfc\u2099HomTransfer",
+  "NonUnitalContinuousFunctionalCalculus.transfer",
+  "cfc\u2099Hom_eq_cfc\u2099HomTransfer",
+  "cfc\u2099_eq_cfc\u2099_transfer"
+ ],
+ "compiled": true,
+ "size_orig": 5970,
+ "size_flat": 5970,
+ "lines_orig": 191,
+ "lines_flat": 191
+}

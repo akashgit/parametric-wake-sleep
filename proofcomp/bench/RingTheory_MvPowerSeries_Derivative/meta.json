@@ -1,0 +1,37 @@
+{
+ "src": "Mathlib/RingTheory/MvPowerSeries/Derivative.lean",
+ "n_decls": 24,
+ "helpers": [
+  "pderivFun_coe_mul_coe"
+ ],
+ "targets": [
+  "coeff_pderivFun",
+  "pderivFun_add",
+  "pderivFun_C",
+  "pderivFun_one",
+  "pderivFun_coe",
+  "trunc_pderivFun",
+  "pderivFun_mul",
+  "pderivFun_smul",
+  "pderiv_C",
+  "pderiv_one",
+  "coeff_pderiv",
+  "pderiv_coe",
+  "pderiv_map",
+  "pderiv_X_self",
+  "pderiv_X_of_ne",
+  "pderiv_X",
+  "trunc_pderiv",
+  "pderiv_pow",
+  "pderiv_rename",
+  "pderiv.ext",
+  "pderiv_inv",
+  "pderiv_invOf",
+  "pderiv_inv'"
+ ],
+ "compiled": true,
+ "size_orig": 5415,
+ "size_flat": 5377,
+ "lines_orig": 225,
+ "lines_flat": 223
+}

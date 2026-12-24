@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/Analysis/SpecialFunctions/Bessel.lean",
+ "n_decls": 18,
+ "helpers": [
+  "besselJ_int_neg",
+  "besselJ_zero"
+ ],
+ "targets": [
+  "besselJ_def",
+  "odd_besselJ",
+  "even_besselJ",
+  "analyticAt_besselJ",
+  "analyticOnNhd_besselJ",
+  "besselJ_neg_int",
+  "besselJ_neg_comm",
+  "analyticAt_besselJ_int",
+  "analyticOnNhd_besselJ_int",
+  "two_mul_self_mul_besselJ",
+  "mul_deriv_besselJ_eq_besselJ_add_one",
+  "mul_deriv_besselJ_eq_besselJ_sub_one",
+  "two_mul_deriv_besselJ",
+  "two_mul_deriv_besselJ_int",
+  "mul_deriv_besselJ_eq_besselJ_add_one_int",
+  "mul_deriv_besselJ_eq_besselJ_sub_one_int"
+ ],
+ "compiled": true,
+ "size_orig": 4489,
+ "size_flat": 4614,
+ "lines_orig": 191,
+ "lines_flat": 192
+}

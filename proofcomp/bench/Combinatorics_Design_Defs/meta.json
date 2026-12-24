@@ -1,0 +1,19 @@
+{
+ "src": "Mathlib/Combinatorics/Design/Defs.lean",
+ "n_decls": 7,
+ "helpers": [],
+ "targets": [
+  "biUnion_block_subset",
+  "mem_of_mem_block",
+  "toHypergraph_ofHypergraph",
+  "IsUniform.discrete",
+  "IsUniform.indiscrete",
+  "IsUniform.nonempty_block",
+  "IsUniform.finite_block"
+ ],
+ "compiled": true,
+ "size_orig": 2287,
+ "size_flat": 2287,
+ "lines_orig": 150,
+ "lines_flat": 150
+}

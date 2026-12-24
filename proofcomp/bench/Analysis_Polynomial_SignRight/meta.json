@@ -1,0 +1,33 @@
+{
+ "src": "Mathlib/Analysis/Polynomial/SignRight.lean",
+ "n_decls": 20,
+ "helpers": [
+  "signRight_mul_self",
+  "signRight_of_eval_eq_zero",
+  "eventually_sign_eq_signRight",
+  "signRight_eq_of_eventually"
+ ],
+ "targets": [
+  "signRight_zero",
+  "signRight_eq_zero_iff",
+  "signRight_ne_zero",
+  "signRight_C",
+  "signRight_neg",
+  "signRight_X_sub_C_pow",
+  "signRight_X_sub_C",
+  "signRight_mul",
+  "signRight_C_mul",
+  "signRight_of_eval_ne_zero",
+  "signRight_derivative_mul",
+  "signRight_eq_of_eval_eq",
+  "signRight_add",
+  "signRight_mod",
+  "exists_eventually_sign_eq",
+  "signRight_eq_iff"
+ ],
+ "compiled": true,
+ "size_orig": 4322,
+ "size_flat": 5589,
+ "lines_orig": 176,
+ "lines_flat": 204
+}

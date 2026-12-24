@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Truncated.lean",
+ "n_decls": 12,
+ "helpers": [
+  "truncatedLogCounting_le"
+ ],
+ "targets": [
+  "logCounting_truncate_le",
+  "logCounting_truncate_nonneg",
+  "truncatedLogCounting_top",
+  "truncatedLogCounting_coe",
+  "truncatedLogCounting_zero",
+  "truncatedLogCounting_eval_zero",
+  "truncatedLogCounting_nonneg",
+  "isBigO_truncatedLogCounting_logCounting",
+  "truncatedLogCounting_monotoneOn",
+  "truncatedLogCounting_inv",
+  "truncatedLogCounting_congr_codiscrete"
+ ],
+ "compiled": true,
+ "size_orig": 2588,
+ "size_flat": 2574,
+ "lines_orig": 148,
+ "lines_flat": 142
+}

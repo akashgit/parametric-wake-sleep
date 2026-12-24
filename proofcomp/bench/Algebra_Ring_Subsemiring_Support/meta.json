@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/Algebra/Ring/Subsemiring/Support.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "mem_support",
+  "isPointed_def",
+  "isSpanning_def",
+  "mem_supportIdeal",
+  "supportIdeal_toAddSubgroup",
+  "AddSubmonoid.IsSpanning.mem_of_isSquare",
+  "AddSubmonoid.IsSpanning.sumSq_le",
+  "AddSubmonoid.IsSpanning.mem_of_isSumSq"
+ ],
+ "compiled": true,
+ "size_orig": 1616,
+ "size_flat": 1616,
+ "lines_orig": 84,
+ "lines_flat": 84
+}

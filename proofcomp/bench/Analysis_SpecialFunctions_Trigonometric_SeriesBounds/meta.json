@@ -1,0 +1,28 @@
+{
+ "src": "Mathlib/Analysis/SpecialFunctions/Trigonometric/SeriesBounds.lean",
+ "n_decls": 15,
+ "helpers": [
+  "Real.hasDerivAt_sum_sin",
+  "Real.hasDerivAt_sum_cos",
+  "Real.pos_of_hasDerivAt_pos",
+  "Real.cos_sub_sum_sign"
+ ],
+ "targets": [
+  "Real.sin_sub_sum_sign",
+  "Real.cos_sub_sum_sign_of_ne_zero",
+  "Real.sum_lt_sin_of_pos",
+  "Real.sin_lt_sum_of_pos",
+  "Real.sum_lt_cos",
+  "Real.cos_lt_sum",
+  "Real.cos_le_sum",
+  "cos_lt_one_sub_sq_div_two_add_pow_four",
+  "cos_le_one_sub_sq_div_two_add_pow_four",
+  "sin_lt_sub_cube_add_pow_five",
+  "sin_le_sub_cube_add_pow_five"
+ ],
+ "compiled": true,
+ "size_orig": 3757,
+ "size_flat": 4859,
+ "lines_orig": 198,
+ "lines_flat": 207
+}

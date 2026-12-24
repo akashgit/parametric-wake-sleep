@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Algebra/Homology/DerivedCategory/Ext/MapAdjunction.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "extEquiv_mk\u2080",
+  "extEquiv_symm_mk\u2080",
+  "extEquiv_symm_mk\u2080_unit_app",
+  "extEquiv_mk\u2080_counit_app",
+  "extEquiv_naturality_left",
+  "extEquiv_naturality_left\u2080",
+  "extEquiv_naturality_right",
+  "extEquiv_naturality_right\u2080",
+  "extEquiv_symm_naturality_left",
+  "extEquiv_symm_naturality_left\u2080",
+  "extEquiv_symm_naturality_right",
+  "extEquiv_symm_naturality_right\u2080"
+ ],
+ "compiled": true,
+ "size_orig": 4311,
+ "size_flat": 4311,
+ "lines_orig": 146,
+ "lines_flat": 146
+}
