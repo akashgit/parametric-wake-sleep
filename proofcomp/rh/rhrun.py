@@ -16,7 +16,7 @@ RCX = """#!/bin/sh
 # rcx check : copy this workspace's files into the build sandbox, build the subtree, verify and score.
 set -eu
 . ./.rcx
-mkdir -p .checks; n=$(ls .checks | grep -c json || true)
+mkdir -p .checks; n=$(ls .checks | wc -l | tr -d " ")
 [ "${1:-}" = check ] || { echo "usage: rcx check"; exit 1; }
 [ "$n" -lt "$BUDGET" ] || { echo "check budget exhausted ($n/$BUDGET)"; exit 1; }
 d=.checks/$(printf %03d $n); mkdir -p $d
