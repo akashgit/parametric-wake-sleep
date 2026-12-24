@@ -1,0 +1,169 @@
+"""Compression runs on an RH subtree task.
+
+    python rhrun.py TASKDIR RUNNAME full   [--budget 30]
+    python rhrun.py TASKDIR RUNNAME c0     [--budget 6]     # file-at-a-time, no memory
+    python rhrun.py TASKDIR RUNNAME text   [--budget 6]     # file-at-a-time + a carried text library (library.md)
+
+The agent never sees the rest of the proof except as listed: in chunked modes, one file plus the statements (no proofs)
+of the subtree files it imports, and (text mode) the library it has written so far.
+"""
+import json, os, re, shutil, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
+import subtree as S
+from flatten import blocks, split_decl
+
+RCX = """#!/bin/sh
+# rcx check : copy this workspace's files into the build sandbox, build the subtree, verify and score.
+set -eu
+. ./.rcx
+mkdir -p .checks; n=$(ls .checks | grep -c json || true)
+[ "${1:-}" = check ] || { echo "usage: rcx check"; exit 1; }
+[ "$n" -lt "$BUDGET" ] || { echo "check budget exhausted ($n/$BUDGET)"; exit 1; }
+d=.checks/$(printf %03d $n); mkdir -p $d
+python3 "$HERE/rhrun.py" --assemble "$STATE" "$PWD/src" "$d/cand"
+python3 "$HERE/subtree.py" check "$TASK" "$SANDBOX" "$d/cand" --json $EXTRA > $d/result.json || true
+python3 -c "import json;r=json.load(open('$d/result.json'));print('OK' if r['ok'] else 'REJECTED','| subtree size',r.get('size_cand'));print('' if r['ok'] else r['problems'][:12]);print(r.get('errors','')[-5000:])"
+echo "[checks used: $((n+1))/$BUDGET]"
+"""
+
+BRIEF_FULL = """# Task: compress a part of a large Lean 4 proof
+
+`src/` contains {nfiles} Lean files: one subtree of a very large Lean 4 + Mathlib development. Everything compiles. Your job: rewrite these files so they are **as short as possible** while the development still builds.
+
+## Rules (enforced by the checker)
+- **Fixed declarations:** listed in `fixed.json`, per file. All definitions/instances/structures must stay **verbatim**. The listed theorems are used elsewhere in the development, so their **name, statement and attributes** must stay the same, **in the same file**.
+- **Free:** all other theorems/lemmas (internal helpers). You may delete, merge, generalize, reorder or move them between these files, and you may add new helper theorems.
+- **Imports:** only modules these files already import, or modules of this subtree.
+- **Banned:** `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`.
+- **Score:** total non-whitespace characters outside comments, over all files.
+
+## Tool
+```
+rcx check     # copy src/ into the build sandbox, build the subtree, verify, score. Budget: {budget} checks (each takes ~0.5-3 min).
+```
+You can only read files in this directory. Use your Lean/Mathlib knowledge and the compiler's feedback.
+
+## Deliverables
+- Your best version left in `src/` (it must have passed `rcx check`; if your last edits broke it, restore the last passing version).
+- `notes.md`: the kinds of redundancy you found and how you removed them.
+"""
+
+BRIEF_CHUNK = """# Task: compress ONE file of a large Lean 4 proof
+
+`src/{rel}` is one file of a very large Lean 4 + Mathlib development, which you see **one file at a time**. `context.lean` lists the statements (proofs omitted) of the files of this part of the development that `src/{rel}` imports. Make `src/{rel}` **as short as possible** while everything still builds.
+
+## Rules (enforced)
+- **Fixed declarations:** listed in `fixed.json` (definitions verbatim; theorems with the same name, statement and attributes) because other files use them. Everything else in the file is free: delete, merge or rewrite, and add helper theorems.
+- **Imports:** only modules the subtree already imports.
+- **Banned:** `sorry`, `admit`, `native_decide`, `axiom`.
+- **Score:** non-whitespace characters.
+{memory}
+## Tool
+```
+rcx check     # build with your version of the file, verify, score. Budget: {budget} checks.
+```
+Leave your best passing version in `src/{rel}`. If nothing passes, restore the original (`orig.lean`).
+"""
+
+MEMORY = """
+## Your library (memory across files)
+`library.md` holds notes that **you** wrote while compressing earlier files of this development: useful lemmas (with their file and exact statement), recurring proof patterns, and tactics that worked or failed. Read it first. Before finishing, **append** what will help with later files (keep it concise; it is all you will remember).
+"""
+
+
+def topo(taskdir):
+    meta = json.load(open(f"{taskdir}/meta.json")); mods = meta["modules"]; rel = {m: m.replace(".", "/") + ".lean" for m in mods}
+    deps = {m: [i for i in S.imports(open(f"{taskdir}/orig/{rel[m]}").read()) if i in mods] for m in mods}
+    order, seen = [], set()
+    def visit(m):
+        if m in seen: return
+        seen.add(m)
+        for d in deps[m]: visit(d)
+        order.append(m)
+    for m in sorted(mods): visit(m)
+    return [rel[m] for m in order], deps, rel
+
+
+def statements_view(text):
+    out = []
+    for b in blocks(text):
+        sd = split_decl(b)
+        if sd: out.append(sd[0] + sd[1].rstrip() + " := …")
+        elif not re.match(r"\s*(/-!|--)", b): out.append(b.rstrip())
+    return "\n".join(out)
+
+
+def assemble(state, src, dst):
+    if os.path.exists(dst): shutil.rmtree(dst)
+    shutil.copytree(state, dst)
+    for r, _, fs in os.walk(src):
+        for f in fs:
+            p = os.path.join(r, f); q = os.path.join(dst, os.path.relpath(p, src)); os.makedirs(os.path.dirname(q), exist_ok=True); shutil.copy(p, q)
+
+
+def claude(ws, brief, log):
+    env = dict(os.environ, PATH=f"{ws}:" + os.environ["PATH"])
+    with open(log, "w") as tf:
+        subprocess.run(["claude", "-p", brief, "--model", "opus", "--output-format", "stream-json", "--verbose",
+                        "--allowedTools", "Bash(rcx:*)", "Bash(./rcx:*)", "Read(./**)", "Write(./**)", "Edit(./**)", "Bash(ls:*)",
+                        "--disallowedTools", "Read(//Users/**/frontier-math/**)", "Read(../**)", "Bash(cat:*)", "Bash(find:*)", "Bash(grep:*)", "WebSearch", "WebFetch"],
+                       cwd=ws, env=env, stdout=tf, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, timeout=4 * 3600)
+
+
+def sandbox(name):
+    sb = f"/tmp/pc/sb-{name}"
+    if not os.path.exists(sb): subprocess.run(["cp", "-cR", S.GRH, sb], check=True)
+    return sb
+
+
+def main():
+    if sys.argv[1] == "--assemble": assemble(*sys.argv[2:5]); return
+    taskdir, run, mode = sys.argv[1], sys.argv[2], sys.argv[3]
+    budget = int(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else (30 if mode == "full" else 6)
+    meta = json.load(open(f"{taskdir}/meta.json")); tname = os.path.basename(taskdir.rstrip("/"))
+    runl = os.path.join(HERE, "..", "..", "runs", "proofcomp_rh", run, tname); os.makedirs(runl, exist_ok=True)
+    root = os.path.expanduser(f"~/agent-ws/rh-{run}-{tname}"); os.makedirs(root, exist_ok=True)
+    state = f"{root}/state"
+    if not os.path.exists(state): shutil.copytree(f"{taskdir}/orig", state)
+    sb = sandbox(f"{run}-{tname}")
+    if mode == "full":
+        ws = f"{root}/ws"; os.makedirs(ws, exist_ok=True)
+        if not os.path.exists(f"{ws}/src"): shutil.copytree(state, f"{ws}/src")
+        json.dump(meta["targets"], open(f"{ws}/fixed.json", "w"), indent=1)
+        open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA=\n")
+        open(f"{ws}/rcx", "w").write(RCX); os.chmod(f"{ws}/rcx", 0o755)
+        claude(ws, BRIEF_FULL.format(nfiles=len(meta["files"]), budget=budget), f"{runl}/transcript.jsonl")
+        r = S.check(taskdir, sb, f"{ws}/src"); final = f"{ws}/src"
+    else:
+        order, deps, rel = topo(taskdir); iu = json.load(open(f"{taskdir}/internal_uses.json")); lib = f"{root}/library.md"
+        if mode == "text" and not os.path.exists(lib): open(lib, "w").write("# Library\n")
+        log = []
+        for f in order:
+            ws = f"{root}/chunk_{f.replace('/', '_')[:-5]}"
+            if os.path.exists(f"{ws}/done"): continue
+            os.makedirs(f"{ws}/src/" + os.path.dirname(f), exist_ok=True)
+            shutil.copy(f"{state}/{f}", f"{ws}/src/{f}"); shutil.copy(f"{state}/{f}", f"{ws}/orig.lean")
+            m = f[:-5].replace("/", ".")
+            ctx = "\n\n".join(f"-- ===== {d} =====\n" + statements_view(open(f"{state}/{rel[d]}").read()) for d in deps[m])
+            open(f"{ws}/context.lean", "w").write(ctx or "-- (no imports from this part of the development)")
+            fixed = {f: sorted(set(meta["targets"][f]) | set(iu[f]))}; json.dump(fixed, open(f"{ws}/fixed.json", "w"), indent=1)
+            json.dump(fixed, open(f"{ws}/extra.json", "w"))
+            if mode == "text": shutil.copy(lib, f"{ws}/library.md")
+            open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA='--extra {ws}/extra.json'\n")
+            open(f"{ws}/rcx", "w").write(RCX.replace("$EXTRA", "--extra $XTRA").replace(". ./.rcx", ". ./.rcx; XTRA=" + f"{ws}/extra.json")); os.chmod(f"{ws}/rcx", 0o755)
+            s0 = S.size(open(f"{state}/{f}").read())
+            claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=MEMORY if mode == "text" else ""), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+            cand = f"{root}/tmpcand"; assemble(state, f"{ws}/src", cand)
+            r = S.check(taskdir, sb, cand, extra=f"{ws}/extra.json"); s1 = S.size(open(f"{ws}/src/{f}").read()); acc = r["ok"] and s1 < s0
+            if acc: shutil.copy(f"{ws}/src/{f}", f"{state}/{f}")
+            if mode == "text" and os.path.exists(f"{ws}/library.md"): shutil.copy(f"{ws}/library.md", lib)
+            log.append(dict(file=f, size0=s0, size1=s1 if acc else s0, accepted=acc, problems=r["problems"][:3])); print(log[-1], flush=True)
+            json.dump(log, open(f"{runl}/chunks.json", "w"), indent=1); open(f"{ws}/done", "w").write("")
+        r = S.check(taskdir, sb, state); final = state
+        if mode == "text": shutil.copy(lib, f"{runl}/library.md")
+    out = {k: v for k, v in r.items() if k != "errors"}; json.dump(out, open(f"{runl}/score.json", "w"))
+    shutil.make_archive(f"{runl}/final_src", "gztar", final); print(tname, mode, out)
+
+
+if __name__ == "__main__":
+    main()

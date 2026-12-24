@@ -878,3 +878,19 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   
   This hits both missing properties: the proof exceeds context, and the reusable arguments are deep, not `grind`-able.
 - **Contamination:** none, since Opus 5.5's cutoff is June 2026. Agents must have **no web access** and no read access to the RH repos except their task slice.
+- **RH harness built (2026-12-24, `proofcomp/rh/`):**
+  - The readable edition built locally (9,852 jobs). It is 13.85M non-whitespace characters, roughly 4–5M tokens, so far beyond any context.
+  - Sandboxes are APFS clones of the built project (28 s, shared blocks). Edits rebuild incrementally: one changed module takes ~20 s.
+  - **Tasks** (`subtree.py make`):
+    - pilot `New.Spanning.Bessel`: 12 files, 199k chars, 257 theorems, of which only 39 are fixed;
+    - large `New.Spanning`: 91 files, 1.83M chars, 2,281 theorems, of which only 121 are fixed.
+    
+    Fixed = definitions verbatim, plus theorems used outside the subtree or carrying attributes. **~95% of theorems are internal and free to merge or delete.**
+  - **Checker** (`subtree.py check`): banned keywords; allowed imports; fixed declarations unchanged; then `lake build` of all subtree modules. Validated on the unmodified pilot (ratio 1.0, 13 s).
+  - **Driver** (`rhrun.py`) has three modes:
+    - `full`: whole subtree in view;
+    - `c0`: file-at-a-time in topological order, seeing one file plus the *statements* of the subtree files it imports. Lemmas used by other subtree files are kept fixed during that file's session.
+    - `text`: c0 plus a `library.md` the agent reads and appends to across files.
+    
+    Agents have no web access, and Read is restricted to the workspace.
+  - **Pilot runs launched** on Bessel: full / c0 / text.
