@@ -919,3 +919,20 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - ==Working on one file at a time with no memory beats the whole-subtree agent== by 7 points. Per-file sessions spend their effort tightening proofs. The full agent spent its effort on cross-file inlining (≈25 single-use helpers) and left the proofs themselves looser.
   - **Implication:** the two are complementary. The best pipeline is probably full-view inlining *then* per-file compression (untested).
   - **pilot1text, SobolevBound failed for infrastructure reasons:** an Opus reply exceeded the 128k output-token cap (`API Error: … exceeded the 128000 output token maximum`) before any check, so the file stayed unchanged. The earlier api_retry stall was probably the same failure. That file is excluded from the c0-vs-text comparison and will be rerun at the end with the final library.
+- **C-sleep step 1: can an open prover sleep on the RH codebase? (2026-12-24)**
+  - **Testing:** whether an open 7–8B Lean prover can do anything useful in this codebase, and whether "reading" the rest of the codebase (LoRA) makes it usable on a held-out part. This is the prerequisite for a slept helper for Opus.
+  - **How:** a 60-theorem probe from the held-out Bessel subtree (seed 0). The model gets the file prefix (earlier proofs elided) plus the statement, 4 samples per theorem, each compiled against the real grh build.
+    - The slept model is DeepSeek-Prover-V2-7B + LoRA (r=64, 1 epoch, lr 1e-4, 2×H100, ~1.5 h) on **17,970 (prompt → proof) pairs from every grh theorem outside `New.Spanning.Bessel`** (8k-char context).
+    - Scripts: `proofcomp/rh/{probe,sleep_data,train_prover}.py`.
+
+    | Model | ctx | Solved /60 | OK attempts /240 | Median passing/orig size | Median attempt size | Median gen time |
+    |---|---|---|---|---|---|---|
+    | Goedel-Prover-V2-8B | 24k | 2 | 3 | 13.1× | 586 | 279 s |
+    | DeepSeek-Prover-V2-7B | 24k | 4 | 6 | 10.2× | 732 | 174 s |
+    | DeepSeek-Prover-V2-7B | 8k | 4 | 10 | 5.9× | 817 | 122 s |
+    | **+ slept on repo** | 8k | **6** | **11** | **2.0×** | **260** | **14 s** |
+
+  - **Result:** sleep changed *style* a lot and *capability* barely.
+    - Passing proofs are 3× closer to the original length, attempts are 3× shorter, and answers come 9× faster (no plan text; it answers in codebase idiom).
+    - Solve rate went 4 → 6 of 60, which is not significant. Everything solved is trivial (orig ≤ 53 chars; the median unsolved theorem is 234 chars).
+  - **Meaning:** one epoch of reading teaches the codebase's *vocabulary* (names, tactic idiom) but not the ability to prove its real lemmas. At this size, a slept prover can't act as Opus's proof helper. ==If sleep is to carry Opus's discoveries, the slept model's job should be something weights are good at, like *recognition* (which lemma applies, which tactic closes it), not full proof generation.==

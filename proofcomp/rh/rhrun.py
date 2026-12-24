@@ -156,7 +156,10 @@ def main():
             open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA='--extra {ws}/extra.json'\n")
             open(f"{ws}/rcx", "w").write(RCX.replace("$EXTRA", "--extra $XTRA").replace(". ./.rcx", ". ./.rcx; XTRA=" + f"{ws}/extra.json")); os.chmod(f"{ws}/rcx", 0o755)
             s0 = S.size(open(f"{state}/{f}").read())
-            claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=MEMORY if mode == "text" else ""), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+            for _try in range(2):  # retry once if the session died without doing anything (e.g. 128k output-token cap)
+                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=MEMORY if mode == "text" else ""), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+                if os.path.isdir(f"{ws}/.checks") and os.listdir(f"{ws}/.checks"): break
+                if S.size(open(f"{ws}/src/{f}").read()) != s0: break
             cand = f"{root}/tmpcand"; assemble(state, f"{ws}/src", cand)
             r = S.check(taskdir, sb, cand, extra=f"{ws}/extra.json"); s1 = S.size(open(f"{ws}/src/{f}").read()); acc = r["ok"] and s1 < s0
             if acc: shutil.copy(f"{ws}/src/{f}", f"{state}/{f}")

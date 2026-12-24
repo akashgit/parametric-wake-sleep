@@ -1,0 +1,143 @@
+W1224 18:01:54.550000 13821 torch/distributed/run.py:982] 
+W1224 18:01:54.550000 13821 torch/distributed/run.py:982] *****************************************
+W1224 18:01:54.550000 13821 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1224 18:01:54.550000 13821 torch/distributed/run.py:982] *****************************************
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 7651.18it/s]
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 6776.10it/s]
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+17919 examples, 4422 batches, 2211 steps/rank
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.26it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.25it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 25.44it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 25.38it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 55.57it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 55.60it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 55.35it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 55.12it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:00<00:00, 159.56it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 83.25it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 178.21it/s]
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 136.43it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[rank1]:[W1224 18:05:01.416017642 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 6629097472 bytes (free: 3487694848, total: 85019590656).
+[rank0]:[W1224 18:05:11.187221535 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6597640192 bytes (free: 5056364544, total: 85019590656).
+ep 0 step 20/2211 loss 0.5870 58s
+[rank0]:[W1224 18:05:42.802566894 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6704594944 bytes (free: 4452384768, total: 85019590656).
+[rank1]:[W1224 18:06:02.563653851 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 6698303488 bytes (free: 1803681792, total: 85019590656).
+ep 0 step 40/2211 loss 0.4587 111s
+ep 0 step 60/2211 loss 0.3983 161s
+ep 0 step 80/2211 loss 0.2270 211s
+ep 0 step 100/2211 loss 0.5058 261s
+ep 0 step 120/2211 loss 0.3935 311s
+ep 0 step 140/2211 loss 0.2486 360s
+ep 0 step 160/2211 loss 0.1588 409s
+ep 0 step 180/2211 loss 0.4381 460s
+ep 0 step 200/2211 loss 0.4422 511s
+ep 0 step 220/2211 loss 0.3657 559s
+ep 0 step 240/2211 loss 0.5497 607s
+ep 0 step 260/2211 loss 0.2812 656s
+ep 0 step 280/2211 loss 0.3501 705s
+ep 0 step 300/2211 loss 0.3181 753s
+ep 0 step 320/2211 loss 0.2821 803s
+ep 0 step 340/2211 loss 0.2802 850s
+ep 0 step 360/2211 loss 0.3286 899s
+ep 0 step 380/2211 loss 0.5814 948s
+ep 0 step 400/2211 loss 0.7450 996s
+ep 0 step 420/2211 loss 0.3007 1045s
+[rank1]:[W1224 18:22:43.592695663 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 6708789248 bytes (free: 1591869440, total: 85019590656).
+ep 0 step 440/2211 loss 0.4446 1095s
+ep 0 step 460/2211 loss 0.5364 1143s
+ep 0 step 480/2211 loss 0.4300 1194s
+ep 0 step 500/2211 loss 0.5570 1243s
+ep 0 step 520/2211 loss 0.5049 1295s
+ep 0 step 540/2211 loss 0.6299 1344s
+ep 0 step 560/2211 loss 0.3867 1394s
+ep 0 step 580/2211 loss 0.4953 1443s
+ep 0 step 600/2211 loss 0.6881 1493s
+ep 0 step 620/2211 loss 0.2615 1545s
+ep 0 step 640/2211 loss 0.6405 1594s
+ep 0 step 660/2211 loss 0.4741 1644s
+ep 0 step 680/2211 loss 0.1347 1694s
+ep 0 step 700/2211 loss 0.5161 1743s
+ep 0 step 720/2211 loss 0.2525 1794s
+ep 0 step 740/2211 loss 0.3405 1843s
+ep 0 step 760/2211 loss 0.3381 1895s
+ep 0 step 780/2211 loss 0.4324 1946s
+ep 0 step 800/2211 loss 0.5582 1997s
+ep 0 step 820/2211 loss 0.2870 2046s
+ep 0 step 840/2211 loss 0.4573 2096s
+ep 0 step 860/2211 loss 0.3407 2144s
+ep 0 step 880/2211 loss 0.4722 2194s
+ep 0 step 900/2211 loss 0.2578 2245s
+ep 0 step 920/2211 loss 0.3041 2298s
+ep 0 step 940/2211 loss 0.3323 2347s
+ep 0 step 960/2211 loss 0.2069 2396s
+ep 0 step 980/2211 loss 0.3203 2446s
+ep 0 step 1000/2211 loss 0.7179 2497s
+ep 0 step 1020/2211 loss 0.2733 2548s
+ep 0 step 1040/2211 loss 0.7705 2598s
+ep 0 step 1060/2211 loss 0.5202 2649s
+ep 0 step 1080/2211 loss 0.2868 2699s
+ep 0 step 1100/2211 loss 0.3012 2748s
+ep 0 step 1120/2211 loss 0.5802 2798s
+ep 0 step 1140/2211 loss 0.2697 2848s
+ep 0 step 1160/2211 loss 0.3656 2898s
+ep 0 step 1180/2211 loss 0.3197 2948s
+ep 0 step 1200/2211 loss 0.4362 2999s
+ep 0 step 1220/2211 loss 0.3226 3050s
+ep 0 step 1240/2211 loss 0.1884 3100s
+ep 0 step 1260/2211 loss 0.3559 3149s
+ep 0 step 1280/2211 loss 0.3175 3197s
+ep 0 step 1300/2211 loss 0.4353 3248s
+ep 0 step 1320/2211 loss 0.2306 3297s
+ep 0 step 1340/2211 loss 0.4504 3348s
+ep 0 step 1360/2211 loss 0.3256 3398s
+ep 0 step 1380/2211 loss 0.2761 3448s
+ep 0 step 1400/2211 loss 0.1197 3497s
+ep 0 step 1420/2211 loss 0.4481 3547s
+ep 0 step 1440/2211 loss 0.3980 3597s
+ep 0 step 1460/2211 loss 0.2929 3648s
+ep 0 step 1480/2211 loss 0.4685 3700s
+ep 0 step 1500/2211 loss 0.2265 3750s
+ep 0 step 1520/2211 loss 0.3893 3799s
+ep 0 step 1540/2211 loss 0.4153 3849s
+ep 0 step 1560/2211 loss 0.2222 3899s
+ep 0 step 1580/2211 loss 0.4259 3947s
+ep 0 step 1600/2211 loss 0.3379 3996s
+ep 0 step 1620/2211 loss 0.4182 4046s
+ep 0 step 1640/2211 loss 0.5352 4094s
+ep 0 step 1660/2211 loss 0.4050 4141s
+ep 0 step 1680/2211 loss 0.2308 4191s
+ep 0 step 1700/2211 loss 0.3754 4241s
+ep 0 step 1720/2211 loss 0.2031 4290s
+ep 0 step 1740/2211 loss 0.2752 4341s
+ep 0 step 1760/2211 loss 0.3648 4392s
+ep 0 step 1780/2211 loss 0.3716 4441s
+ep 0 step 1800/2211 loss 0.4051 4491s
+ep 0 step 1820/2211 loss 0.4717 4542s
+ep 0 step 1840/2211 loss 0.2828 4591s
+ep 0 step 1860/2211 loss 0.2453 4640s
+ep 0 step 1880/2211 loss 0.5452 4690s
+ep 0 step 1900/2211 loss 0.4457 4740s
+ep 0 step 1920/2211 loss 0.4828 4791s
+ep 0 step 1940/2211 loss 0.3379 4839s
+ep 0 step 1960/2211 loss 0.3624 4888s
+ep 0 step 1980/2211 loss 0.5600 4936s
+ep 0 step 2000/2211 loss 0.2629 4987s
+ep 0 step 2020/2211 loss 0.1273 5036s
+ep 0 step 2040/2211 loss 0.3522 5086s
+ep 0 step 2060/2211 loss 0.3856 5135s
+ep 0 step 2080/2211 loss 0.2669 5186s
+ep 0 step 2100/2211 loss 0.2091 5234s
+ep 0 step 2120/2211 loss 0.3151 5285s
+ep 0 step 2140/2211 loss 0.3092 5335s
+ep 0 step 2160/2211 loss 0.2981 5383s
+ep 0 step 2180/2211 loss 0.3795 5431s
+ep 0 step 2200/2211 loss 0.5173 5482s
+saved lora_dsp_repo
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)

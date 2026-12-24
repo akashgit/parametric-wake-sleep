@@ -12,6 +12,7 @@ import subtree as S
 from flatten import blocks, split_decl
 
 SB = "/tmp/pc/sb-probe"
+CTX = 24000
 PROMPT = """Complete the following Lean 4 code:
 
 ```lean4
@@ -81,13 +82,14 @@ def compile_with(taskdir, it, proof):
 def main():
     taskdir, outp = sys.argv[1], sys.argv[2]
     n, k, model, url = arg("--n", 40), arg("--k", 4), arg("--model", "goedel"), arg("--url", "http://localhost:8100/v1")
+    global CTX; CTX = arg("--ctx", 24000)
     if not os.path.exists(SB): subprocess.run(["cp", "-cR", S.GRH, SB], check=True)
     its = items(taskdir); random.Random(0).shuffle(its); its = its[:n]
     def one(it):
         text = open(f"{taskdir}/orig/{it['file']}").read(); B = blocks(text)
         code = elide(B[:it["idx"]]) + "\n\n" + it["stmt"] + " := by\n  sorry"
         t0 = time.time()
-        try: outs = gen(url, model, PROMPT.format(code=code[-24000:]), k)
+        try: outs = gen(url, model, PROMPT.format(code=code[-CTX:]), k)
         except Exception as e: outs = [f"[[GENERR {e}]]"] * k
         tg = time.time() - t0
         res = []
