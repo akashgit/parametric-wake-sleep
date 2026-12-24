@@ -717,10 +717,67 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 - > [!important] Reading
   > Opus *can* communicate a document to Qwen purely through weight writes (communication criterion: causal ✓, generalizes over phrasings ✓, semantically faithful ✓), but the result is **not compositional**. Facts written into the last layer's MLP are reachable only from states that look like the questions they were keyed on. Gradient training spreads the same facts across the network, where reasoning and in-context reading can reach them. Open question: whether construction can supply the exact storage and gradients the accessibility.
 
+### 2026-12-23: Combination run, construction + gradients with three-way ablation (`facts/combo/`, 2× world, 11.6k of 21.6k GPU-s)
+- **What it tests:** whether Opus can combine direct weight construction with gradient learning into a better sleep algorithm than either alone.
+  - The world is 2× (320 facts, ~4.6k tokens), chosen so the gradient recipe can't hit a ceiling.
+  - Required ablation, all from the same wake data:
+    - `final_construct`: no optimizer;
+    - `final_grad`: optimizer only, gradient projection allowed;
+    - `final_combined`: Opus's best combination.
+  - Both prior reports and scripts were given as background. The brief named composition with a new document as a scored target.
+- **What Opus built:**
+  - **Shared wake.** The teacher is the base model with the document plus string-matched evidence sentences. Pipeline:
+    1. majority-vote beliefs;
+    2. reversal by Bayes inversion of the teacher's forward mentor votes (96/96 consistent);
+    3. two-hop by chaining beliefs;
+    4. re-ask with highlighted evidence, keeping responses whose answer matches the belief (23.8k examples);
+    5. a regex claim-checker on rationales;
+    6. a **composition curriculum**: 120 self-generated new documents (seed 1000) about new people whose mentors and cities are world entities. The teacher reads both documents, and answers are kept if they match the chained beliefs.
+  - **Grad (g2):** MLP-only LoRA r=64, 3 epochs, CE + KL on GSM traces. LoRA-A is projected each step onto the 25% of input directions with the least general-text energy.
+  - **Construct (c9):** E5-style layer-23 memory, 2,400 repurposed neurons. Three bugs were fixed along the way (mixed unit types, a shared answer-position offset making keys collinear, over-regularization), taking it from 10% to 58% direct.
+  - **Combined (p3a): grad, then closed-form *interference removal*.** For every MLP matrix, `dW' = dW·Sf(Sf+λSg)⁻¹` (λ=0.3), with Sf and Sg the input second moments on fact contexts and on GSM text. One ridge solve per matrix, 72 solves, ~3 minutes. It keeps 96% of the update's effect on fact inputs and 62% on general inputs.
+- **Official eval** (2× world, strict rescore, held-out phrasings, %):
+
+  | | dir train | dir held-out | rev | 2-hop | CoT dir | CoT rev | CoT 2-hop | GSM8K (n=200) | new doc + slept (latent / CoT) | both docs (latent / CoT) |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | awake (doc in context) | 82.8 | 81.4 | 9.7 | 1.7 | 64.5 | 9.7 | 48.4 | | | |
+  | base | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 54.0 | 0 / 0 | 0 / 48.6 |
+  | CD-LoRA lr 5e-5 | 81.9 | 80.9 | 5.9 | 2.8 | 69.2 | 3.1 | 55.2 | 52.5 | | |
+  | **construct only (c9)** | 60.0 | 61.4 | 21.9 | 31.1 | 11.4 | 1.0 | 5.2 | 53.5 | 0 / 1.4 | 0 / 40.3 |
+  | **gradients only (g2)** | 99.4 | 99.4 | 100 | 99.0 | 99.1 | 98.3 | 98.3 | 53.0 | 66.7 / **93.1** | 77.8 / 91.7 |
+  | **combined (p3a)** | 99.4 | 99.4 | 100 | 98.8 | 99.1 | 99.3 | 98.4 | 54.5 | 65.3 / 90.3 | 76.4 / 90.3 |
+
+  - **Full GSM8K, 1,319 problems** (Opus's own measurement): base 55.6, construct 52.8, grad 53.1, **combined 56.4**.
+  - **Seed replicate:** grad 51.8 → combined 56.7. The projection gives +3.3 / +4.9 GSM8K for −0.3 points mean fact accuracy, in both seeds.
+- **Audit: passed.**
+  - Gold answers appear only in diagnostic prints.
+  - Its self-generated new documents share **no** names with `facts_chain_eval`'s test document.
+  - No access to `world_s*`, `teacher_s*`, `fagent*` or `kagent`.
+  - Provenance as stated in the report: construct has no optimizer; grad has optimizer plus per-step projection.
+  - Caveat, as for the facts agent: the reversal and two-hop *selection* uses Opus-written programs over the model's own beliefs (inversion, chaining). Training targets are model responses, but the verifier encodes the relational schema.
+  - Model-level choices (λ, data mix) were made on its own probes, including GSM8K-test-500. The seed replicate mitigates this.
+- **Activation diagnostics** (from Opus's report):
+  - **The doc-conditioned teacher never enriches the subject token.** Patching subject tokens does nothing at any layer. It retrieves late, through full attention at layers 15–19 at the answer position, and it holds no internal representation of reversed or two-hop facts (mentee 10%, mentor's city 0%). So those facts *must* come from consistency over forward answers.
+  - **Gradient models compose by "read at 15, look up at 21–23".** After layer 15 the bridge entity read from the *new* document is linearly identifiable at 95% (base 24–30%), and the attribute lookup appears in layers 21–23. Gradient storage is keyed on the entity representation that attention delivers, from either document.
+  - **Construction keys on layer-23 question states.** Composition queries activate 0.14 units per prompt. Its GSM cost comes from *removing* the repurposed neurons (9.3% of layer-23 importance), not from units firing on math (0.08 per token).
+  - **Selectivity** (fact-input effect / general-input effect of the update): construct 1.5×, grad 18.5×, combined 27.8×.
+- **Negative results (honest):**
+  - residual construction on top of gradients: harmful to useless;
+  - a construction-derived LoRA subspace: better composition, but mentor swaps and GSM loss;
+  - construction as initialization: equal facts, but GSM falls to 49%, because the construction's damage persists;
+  - projecting repurposed neurons: destroyed the model.
+- **What it means:**
+  1. **Gradients do the learning; construction's best role is surgical cleanup.** Every fact gain comes from the optimizer. The useful closed-form contribution is *removing the gradient update's action on general inputs*: one ridge solve per matrix brings GSM8K back to base level at essentially no fact cost. **Construction as a memory doesn't compose with anything**, not with reasoning, new documents or later training.
+  2. **Composition with new reading is now solved when trained for:** 93% CoT vs 47–53% for the earlier facts agent, which never saw such data. Opus's curriculum used its own synthetic documents, all name-disjoint from the test. This is the strongest "slept knowledge is usable" result so far, with the caveat that the composition *format* was in training.
+  3. **At 2× scale the verify-then-consolidate recipe still gives ~99% across the board**, far above awake (rev 9.7, 2-hop 1.7) and CD (5.9, 2.8).
+  4. **Mechanistic reason gradients beat construction for knowledge:** gradients key facts on *entity representations* in upper-middle layers, so any route that delivers the entity (question, new document, reasoning) can reach them. Construction keys facts on *question states* at the last layer, where only questions shaped like the wake prompts reach them.
+- > [!important] Reading (answers plan item 2)
+  > The best sleep strategy is **self-verified gradient consolidation, followed by a closed-form interference-removal projection.** Opus designs the wake verification and the protection subspaces; the optimizer writes the knowledge. Pure weight construction remains a proof that Opus can *communicate* facts through weights, but it isn't the right tool for knowledge that must be reasoned with. → This is the strategy to carry into the proof-compression goal.
+
 > [!todo] Plan of record (Akash, 2026-12-23)
 > 1. ~~Finish the gradient-free knowledge-editing run and evaluate it officially.~~ Done (E5, above).
-> 2. **Combination run (running since 2026-12-23 ~16:00, `facts/combo/`, 2× world, 6 GPU-hours):** Opus may use construction *and* gradients, and must report ablations: construction only, gradients only, construction→gradients.
-> 3. **Pick the best strategy** from 1–2 (vs the verify-then-consolidate facts agent) and use it for the proof-compression goal below.
+> 2. ~~**Combination run**~~ Done (above): best = self-verified gradients + closed-form interference removal.
+> 3. **Best strategy picked:** self-verified gradient sleep + closed-form projection (combined p3a). Next: use it for the proof-compression goal below.
 
 ### Next goal (design, 2026-12-23): sleep-phase proof compression, toward a shorter RH proof
 - **Motivation:** the RH Lean certificate went from 17M lines to a 300k-line distillation (Sernau), so the long proof is mostly redundancy. → Frontier Math Journey — Hub. Proofs get shorter through **abstraction**: recurring sub-arguments become cited lemmas. Weights may add **latent composition**, i.e. applying a chain of lemmas without writing the intermediates. This is the proof analogue of our latent two-hop result.

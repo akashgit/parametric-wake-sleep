@@ -30,6 +30,7 @@ All experiments share one protocol. **A is never allowed gradients, training loo
 | 9 | Can sleep repeat (continual learning)? | **Partly.** Gradient sleeps overwrite earlier ones; gated modular edits keep them but leak into general ability | Level-2 chain |
 | 10 | Do independent edits compose? | **Not naively.** They can be *transported* into each other's coordinate system | Composition, repair |
 | 11 | Can Opus write a **document** into weights *without gradients*? | **Storage yes, usability no.** A closed-form layer-23 memory gives answer-only recall near the awake level (74% held-out), plus reversal 29% and two-hop 58%, both above awake. But step-by-step recall is 21% and composition with a new document is 0% | Gradient-free knowledge editing |
+| 12 | Does **combining** construction with gradients beat either? | **For general ability, yes; for facts, no.** On a 320-fact world: gradients alone ~99% everywhere, including composition with a new document (93% CoT). Construction alone 61%. Gradients followed by a closed-form interference-removal solve keep facts and return GSM8K to base (56.4 vs 53.1, full test, replicated on 2 seeds) | Combination |
 
 ## Experiments
 
@@ -183,6 +184,24 @@ GSM8K was retained for both Opus edits: 53.5% and 58.0%, against a base of 54.0%
   | verify-then-consolidate (gradients) | 99.4 | 100 | 100 | 97.8 | 96.5 | 54.0 | 52.8 |
 
 - **What it means:** direct construction *stores* a whole document and generalizes across phrasings, but the result is a lookup table keyed on question-shaped states. Reasoning and in-context reading can't reach it. Gradient training spreads the facts where they can be used. A follow-up run (`facts/combo/`) asks Opus to combine both, with a three-way ablation.
+
+### Combination: construction + gradients, with ablation (`facts/combo/`)
+- **What is tested:** whether direct construction and gradient learning combine into a better sleep algorithm. Opus must deliver three models from the same wake data: construction only (no optimizer), gradients only, and its best combination. The world is twice as large (320 facts) so the gradient recipe doesn't hit a ceiling.
+- **How:**
+  - The shared wake stage collects the with-doc model's majority-vote beliefs, derives reversal by inverting its forward votes and two-hop by chaining beliefs, and keeps model responses consistent with those beliefs. It adds a composition curriculum on 120 self-generated new documents, name-disjoint from the test document.
+  - The best combination runs MLP-LoRA gradient sleep, then one ridge solve per MLP matrix that removes the update's action on general-text inputs: `dW·Sf(Sf+λSg)⁻¹`.
+- **Result** (strict scoring, held-out phrasings, %):
+
+  | | dir | rev | 2-hop | CoT 2-hop | new doc + slept (CoT) | GSM8K (full 1,319) |
+  |---|---|---|---|---|---|---|
+  | awake (doc in context) | 81.4 | 9.7 | 1.7 | 48.4 | – | 55.6 (base) |
+  | construction only | 61.4 | 21.9 | 31.1 | 5.2 | 1.4 | 52.8 |
+  | gradients only | 99.4 | 100 | 99.0 | 98.3 | 93.1 | 53.1 |
+  | gradients + closed-form projection | 99.4 | 100 | 98.8 | 98.4 | 90.3 | **56.4** |
+
+- **What it means:**
+  - The optimizer writes the knowledge. Closed-form computation is most useful as *surgery on the learned update*, removing its side effects on general ability.
+  - Activation patching explains the split. Gradient models key facts on entity representations in layers 15–23, which any route (question, new document, reasoning) can reach. Construction keys facts on last-layer question states, which only wake-shaped questions reach.
 
 ### Read-back: a strong model reasoning through a small model's memory (`readback/`)
 

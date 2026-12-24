@@ -1,0 +1,22 @@
+combo_opus-1_construct	60.0	61.4	21.9	31.1	11.4	1.0	5.2
+construct gsm 0.535
+../cagent/final_construct new latent 0.0
+../cagent/final_construct new cot 0.014
+../cagent/final_construct both latent 0.0
+../cagent/final_construct both cot 0.403
+combo_opus-1_grad     	99.4	99.4	100.0	99.0	99.1	98.3	98.3
+grad gsm 0.53
+../cagent/final_grad new latent 0.667
+../cagent/final_grad new cot 0.931
+../cagent/final_grad both latent 0.778
+../cagent/final_grad both cot 0.917
+combo_opus-1_combined 	99.4	99.4	100.0	98.8	99.1	99.3	98.4
+combined gsm 0.545
+../cagent/final_combined new latent 0.653
+../cagent/final_combined new cot 0.903
+../cagent/final_combined both latent 0.764
+../cagent/final_combined both cot 0.903
+base Qwen/Qwen3.5-0.8B new latent 0.0
+base Qwen/Qwen3.5-0.8B new cot 0.0
+base Qwen/Qwen3.5-0.8B both latent 0.0
+base Qwen/Qwen3.5-0.8B both cot 0.486
