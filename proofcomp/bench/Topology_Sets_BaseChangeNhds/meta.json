@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Topology/Sets/BaseChangeNhds.lean",
+ "n_decls": 8,
+ "helpers": [
+  "properPreimage_mono"
+ ],
+ "targets": [
+  "baseChangeCompactsInside_mono",
+  "baseChangeCompactsInside_comp",
+  "baseChangeCompactsInside_id",
+  "baseChangeOpenNhds_mono",
+  "baseChangeOpenNhds_comp",
+  "baseChangeOpenNhds_id",
+  "baseChangeCompactNhdsByProperPreimage_mono"
+ ],
+ "compiled": true,
+ "size_orig": 3740,
+ "size_flat": 3757,
+ "lines_orig": 141,
+ "lines_flat": 140
+}

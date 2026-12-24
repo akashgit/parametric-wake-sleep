@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["1 compile errors"], "errors": "/Users/USER/agent-ws/pc-full1-Algebra_ContinuedFractions_Euler/.checks/002.lean:128:13: error: redundant parameter `hB`, `grind` uses local hypotheses automatically\n", "size_orig": 8982, "size_flat": 13459, "size_cand": 4386}

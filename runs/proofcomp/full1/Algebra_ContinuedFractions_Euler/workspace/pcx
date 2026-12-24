@@ -1,0 +1,22 @@
+#!/bin/sh
+# Proof-compression tool for agents.   pcx check FILE   |  pcx status
+# The task dir and budget are read from ./.pcx (written by the launcher). Every check is logged.
+set -eu
+. ./.pcx
+mkdir -p .checks; n=$(ls .checks | wc -l | tr -d ' ')
+case "${1:-}" in
+  check)
+    [ "$n" -lt "$BUDGET" ] || { echo "check budget exhausted ($n/$BUDGET)"; exit 1; }
+    f=.checks/$(printf %03d $n).lean; cp "$2" "$f"
+    python3 "$PC/check.py" "$TASK" "$f" --json > "$f.json" || true
+    python3 - "$f.json" <<'PY'
+import json,sys
+r=json.load(open(sys.argv[1]))
+print("OK" if r["ok"] else "REJECTED", "| size", r.get("size_cand"), "| starting task-file size", r.get("size_flat"))
+if not r["ok"]: print("problems:", r["problems"])
+if r.get("errors"): print(r["errors"][-4000:])
+PY
+    echo "[checks used: $((n+1))/$BUDGET]" ;;
+  status) echo "checks used: $n/$BUDGET" ;;
+  *) echo "usage: pcx check FILE | pcx status"; exit 1 ;;
+esac

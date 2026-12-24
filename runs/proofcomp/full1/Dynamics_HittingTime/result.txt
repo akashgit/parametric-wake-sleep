@@ -1,0 +1,1 @@
+Dynamics_HittingTime {'ok': True, 'problems': [], 'size_orig': 9860, 'size_flat': 22926, 'size_cand': 5898, 'recovery': 1.303, 'ratio_to_orig': 0.598}

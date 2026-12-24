@@ -824,3 +824,37 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - **C-sleep:** chunked, with a library consolidated into a trainable prover.
   
   **The gap between C-full and C0 is the headroom memory can recover.** Sleep should beat text retrieval once the library outgrows the context.
+
+### 2026-12-24: Proof compression, Step 0 results: Opus-only baselines (interim)
+- **What it tests:** how much of a mechanically redundant (flattened) Lean proof Opus can compress, and how much of that needs a global view, i.e. memory across the proof.
+- **How:**
+  - **C-full:** one Opus agent sees the whole flattened file, with 40 checker calls.
+  - **golf(orig):** the same agent given the *original* Mathlib file, to measure pure golfing.
+  - **C0 chunked:** one fresh Opus session per declaration. It sees only that declaration plus context (imports, opens, variables, earlier statements with proofs hidden), with 6 checks per chunk. No memory across chunks.
+  - Score: non-whitespace characters.
+- **Result** (size; ratio to the Mathlib original):
+
+  | task | Mathlib orig | flattened | **C-full** (from flat) | golf(orig) | **C0 chunked** | new helper lemmas in C-full |
+  |---|---|---|---|---|---|---|
+  | Euler continued fractions | 8,982 | 13,459 (1.50×) | **3,413 (0.38)** | 4,366 (0.49) | **4,092 (0.46)** | 0 |
+  | Frullani integral | 7,735 | 10,298 (1.33×) | **2,656 (0.34)** | pending | pending | – |
+  | Sturm | 7,878 | 25,714 (3.26×) | **4,514 (0.57)** | pending | pending | 3 |
+  | HittingTime | 9,860 | 22,926 (2.33×) | **5,898 (0.60)** | pending | pending | 5 |
+  | TotalVariation | 6,980 | 10,129 (1.45×) | **4,673 (0.67)** | – | pending | 4 |
+
+- **Observations:**
+  1. **Opus compresses far past Mathlib:** 0.34–0.67× of the human/Mathlib original, starting from a 1.3–3.3× blown-up file.
+  2. **The redundancy doesn't hurt.** golf(flat) ≤ golf(orig) on Euler (3,413 vs 4,366).
+  3. **Compression is mostly *stronger automation*, not rediscovered abstraction.**
+     - In the Euler final, Opus re-created **none** of the 10 deleted helpers. It found `grind`/`simp` prove them in place and reorganized the dependency structure (for example, deriving `convs_eq_sum` from Mathlib's `determinant` by induction, then `convs_euler` as a corollary).
+     - Where it did abstract (3–5 new lemmas), none equals an original helper statement.
+  4. **The chunked no-memory condition is almost as good as the whole-file one** (Euler: 4,092 vs 3,413, a 20% gap). Each chunk shrinks 2–10× locally.
+- > [!important] Reading
+  > At the scale of one Mathlib file, **Opus plus modern automation removes redundancy without needing memory**, so this benchmark has little headroom for sleep. The sleep-relevant regime needs two properties this setup lacks:
+  > - **(a)** proofs that exceed the context;
+  > - **(b)** recurring sub-arguments that automation *can't* re-derive locally, so the reuse has to be remembered.
+  >
+  > This matches the RH story: the 17M→300k distillation was presumably also part golf. Next options:
+  > 1. **Library-bound benchmark:** chain many files, or a whole Mathlib directory, so the helper library itself exceeds context, and make helpers non-trivial by keeping only those that `grind` can't prove in place.
+  > 2. **Slices of the RH certificate**, if public.
+  > 3. **Synthetic:** a family of theorems sharing a hard lemma that is only derivable once.

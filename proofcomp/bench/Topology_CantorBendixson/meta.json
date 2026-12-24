@@ -1,0 +1,30 @@
+{
+ "src": "Mathlib/Topology/CantorBendixson.lean",
+ "n_decls": 18,
+ "helpers": [],
+ "targets": [
+  "iteratedDerivedSet_zero",
+  "iteratedDerivedSet_succ",
+  "iteratedDerivedSet_limit",
+  "iteratedDerivedSet_constant_iff_preperfect",
+  "isClosed_iteratedDerivedSet",
+  "iteratedDerivedSet_antitone",
+  "iteratedDerivedSet_mono",
+  "mem_fixedPoints_of_iteratedDerivedSet_succ_eq",
+  "iteratedDerivedSet_mem_fixedPoints",
+  "perfectKernel_subset_iteratedDerivedSet",
+  "perfectKernel_subset",
+  "perfectKernel_mono",
+  "isClosed_perfectKernel",
+  "perfectKernel_empty",
+  "perfectKernel_eq_iteratedDerivedSet_of_mem_fixedPoints",
+  "_root_.Perfect.subset_perfectKernel",
+  "perfect_perfectKernel",
+  "perfectKernel_idem"
+ ],
+ "compiled": true,
+ "size_orig": 5683,
+ "size_flat": 5683,
+ "lines_orig": 240,
+ "lines_flat": 240
+}

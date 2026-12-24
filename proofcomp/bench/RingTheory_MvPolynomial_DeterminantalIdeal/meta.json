@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/RingTheory/MvPolynomial/DeterminantalIdeal.lean",
+ "n_decls": 11,
+ "helpers": [
+  "mvPolynomialMinor_eq_det_submatrix"
+ ],
+ "targets": [
+  "mvPolynomialMinor_zero",
+  "mvPolynomialMinor_one",
+  "aeval_mvPolynomialMinor",
+  "map_mvPolynomialMinor",
+  "mem_determinantalMinors",
+  "mvPolynomialMinor_mem_determinantalIdeal",
+  "determinantalIdeal_le_iff",
+  "determinantalIdeal_eq_span_determinantalMinors",
+  "fg_determinantalIdeal",
+  "map_determinantalIdeal"
+ ],
+ "compiled": true,
+ "size_orig": 2778,
+ "size_flat": 2975,
+ "lines_orig": 119,
+ "lines_flat": 123
+}

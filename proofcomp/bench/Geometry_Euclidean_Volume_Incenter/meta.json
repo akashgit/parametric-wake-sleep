@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Geometry/Euclidean/Volume/Incenter.lean",
+ "n_decls": 10,
+ "helpers": [],
+ "targets": [
+  "excenterWeightsFace_ne_zero",
+  "excenterWeightsFace_empty",
+  "excenterWeightsFace_eq_volume_mul_excenterWeightsUnnorm",
+  "excenterWeightsFace_reindex",
+  "excenterWeightsFace_map",
+  "excenterWeightsFace_restrict",
+  "excenterExists_iff_sum_excenterWeightsFace_ne_zero",
+  "excenterWeights_eq_excenterWeightsFace_div",
+  "ExcenterExists.volume_eq_exradius_mul",
+  "volume_eq_inradius_mul"
+ ],
+ "compiled": true,
+ "size_orig": 2898,
+ "size_flat": 2898,
+ "lines_orig": 110,
+ "lines_flat": 110
+}

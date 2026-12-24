@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/Order/Interval/Finset/Floor.lean",
+ "n_decls": 17,
+ "helpers": [],
+ "targets": [
+  "cast_mem_Ioc_iff",
+  "cast_mem_Ico_iff",
+  "cast_mem_Icc_iff",
+  "cast_mem_Ioo_iff",
+  "cast_mem_Ioi_iff",
+  "cast_mem_Ici_iff",
+  "cast_mem_Iic_iff",
+  "cast_mem_Iio_iff",
+  "cast_mem_Ioc_iff",
+  "cast_mem_Ioc_iff'",
+  "cast_mem_Ico_iff",
+  "cast_mem_Icc_iff",
+  "cast_mem_Ioo_iff",
+  "cast_mem_Iic_iff",
+  "cast_mem_Iio_iff",
+  "cast_mem_Ioi_iff",
+  "cast_mem_Ici_iff"
+ ],
+ "compiled": true,
+ "size_orig": 1725,
+ "size_flat": 1725,
+ "lines_orig": 82,
+ "lines_flat": 82
+}

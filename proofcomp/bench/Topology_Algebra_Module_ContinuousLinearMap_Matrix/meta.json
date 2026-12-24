@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Matrix.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "coe_diagContinuousLinearMap",
+  "toLinearMap_diagContinuousLinearMap",
+  "coe_diagonalContinuousLinearMap",
+  "toLinearMap_diagonalContinuousLinearMap",
+  "coe_entryContinuousLinearMap",
+  "toLinearMap_entryContinuousLinearMap",
+  "coe_singleContinuousLinearMap",
+  "toLinearMap_singleContinuousLinearMap"
+ ],
+ "compiled": true,
+ "size_orig": 1761,
+ "size_flat": 1761,
+ "lines_orig": 105,
+ "lines_flat": 105
+}

@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Tactic/Simproc/IsIndecomposable.lean",
+ "n_decls": 8,
+ "helpers": [
+  "reflTransGen_of_testBit_reached",
+  "testBit_packRow",
+  "testBit_packRows"
+ ],
+ "targets": [
+  "SpansFrom.reflTransGen",
+  "isClosed_of_isClosedPacked",
+  "isIndecomposable_of_spansFrom",
+  "not_isIndecomposable_of_isClosed",
+  "packedAdj_packRows_iff"
+ ],
+ "compiled": true,
+ "size_orig": 7121,
+ "size_flat": 7057,
+ "lines_orig": 296,
+ "lines_flat": 289
+}

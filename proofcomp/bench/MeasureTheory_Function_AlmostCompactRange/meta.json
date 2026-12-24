@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/MeasureTheory/Function/AlmostCompactRange.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "StronglyMeasurable.exists_isCompact_measure_preimage_compl_le",
+  "AEStronglyMeasurable.exists_isCompact_measure_preimage_compl_le",
+  "AEStronglyMeasurable.tendsto_measure_comap_cocompact_nhds_zero",
+  "StronglyMeasurable.tendsto_measure_comap_cocompact_nhds_zero",
+  "AEStronglyMeasurable.exists_isCompact_measureReal_preimage_compl_le",
+  "StronglyMeasurable.exists_isCompact_measureReal_preimage_compl_le",
+  "AEStronglyMeasurable.tendsto_measureReal_comap_cocompact_nhds_zero",
+  "StronglyMeasurable.tendsto_measureReal_comap_cocompact_nhds_zero"
+ ],
+ "compiled": true,
+ "size_orig": 3689,
+ "size_flat": 3689,
+ "lines_orig": 117,
+ "lines_flat": 117
+}

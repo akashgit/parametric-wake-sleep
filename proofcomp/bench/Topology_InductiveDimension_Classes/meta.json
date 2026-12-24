@@ -1,0 +1,28 @@
+{
+ "src": "Mathlib/Topology/InductiveDimension/Classes.lean",
+ "n_decls": 16,
+ "helpers": [],
+ "targets": [
+  "hasSmallInductiveDimensionLT_zero_iff",
+  "HasSmallInductiveDimensionLT.mono",
+  "HasSmallInductiveDimensionLE.mono",
+  "HasSmallInductiveDimensionLT.hasSmallInductiveDimensionLE",
+  "zeroDimensionalSpace_def",
+  "zeroDimensionalSpace_def'",
+  "zeroDimensionalSpace_iff_isTopologicalBasis_isClopen",
+  "isTopologicalBasis_isClopen",
+  "ZeroDimensionalSpace.of_isTopologicalBasis",
+  "zeroDimensionalSpace_iff_nhds_hasBasis_isClopen",
+  "nhds_basis_isClopen",
+  "nhds_basis_clopen",
+  "exists_isClopen_mem_of_isOpen",
+  "ZeroDimensionalSpace.of_hasBasis",
+  "exists_clopen_of_closed_subset_open",
+  "exists_clopen_partition_of_clopen_cover"
+ ],
+ "compiled": true,
+ "size_orig": 7829,
+ "size_flat": 7829,
+ "lines_orig": 277,
+ "lines_flat": 277
+}

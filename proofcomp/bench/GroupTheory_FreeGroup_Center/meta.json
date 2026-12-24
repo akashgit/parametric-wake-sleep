@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/GroupTheory/FreeGroup/Center.lean",
+ "n_decls": 11,
+ "helpers": [],
+ "targets": [
+  "mem_zpowers_of_iff",
+  "centralizer_of",
+  "commute_of_iff",
+  "center_eq_top_of_subsingleton",
+  "center_eq_bot_of_nontrivial",
+  "isCyclic_iff_isMulCommutative",
+  "center_eq_bot_or_top",
+  "isCyclic_centralizer",
+  "commute_trans",
+  "commute_iff_exists_zpow",
+  "exists_zpowers_eq_centralizer_singleton"
+ ],
+ "compiled": true,
+ "size_orig": 3842,
+ "size_flat": 3842,
+ "lines_orig": 159,
+ "lines_flat": 159
+}

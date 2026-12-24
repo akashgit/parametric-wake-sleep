@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/LinearAlgebra/Dimension/Domain.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "lift_rank_mul_lift_rank_of_isFractionRing_localization",
+  "lift_rank_mul_lift_rank_of_isFractionRing_isLocalization",
+  "rank_mul_rank_of_isFractionRing_isLocalization",
+  "finrank_mul_finrank_of_isFractionRing_isLocalization",
+  "lift_rank_mul_lift_rank_of_field_isLocalization",
+  "rank_mul_rank_of_field_isLocalization",
+  "finrank_mul_finrank_of_field_isLocalization",
+  "IsTorsionFree.erank_mul_erank",
+  "IsTorsionFree.finrank_mul_finrank",
+  "lift_rank_mul_lift_rank",
+  "rank_mul_rank",
+  "finrank_mul_finrank"
+ ],
+ "compiled": true,
+ "size_orig": 5768,
+ "size_flat": 5768,
+ "lines_orig": 247,
+ "lines_flat": 247
+}

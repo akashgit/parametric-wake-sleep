@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/NumberTheory/ModularForms/RamanujanFormula.lean",
+ "n_decls": 9,
+ "helpers": [
+  "serreDerivative_E\u2084",
+  "normalizedDerivOfComplex_D2",
+  "serreDerivative_E\u2082"
+ ],
+ "targets": [
+  "serreDerivative_eq_smul",
+  "serreDerivative_E\u2086",
+  "serreDerivativeOne_E2_slash",
+  "normalizedDerivOfComplex_E\u2082",
+  "normalizedDerivOfComplex_E\u2084",
+  "normalizedDerivOfComplex_E\u2086"
+ ],
+ "compiled": true,
+ "size_orig": 3650,
+ "size_flat": 3537,
+ "lines_orig": 134,
+ "lines_flat": 123
+}

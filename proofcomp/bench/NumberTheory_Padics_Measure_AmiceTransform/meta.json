@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/NumberTheory/Padics/Measure/AmiceTransform.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "AbstractMeasure.ext_mahler",
+  "coeff_amiceTransform",
+  "injective_amiceTransform",
+  "invTransformSummable",
+  "invTransform_apply",
+  "amiceTransform_invTransform",
+  "amiceTransformEquiv_apply",
+  "coeff_amiceTransformEquiv",
+  "mulMahler_mul",
+  "coeff_amiceTransform\u2098",
+  "amiceTransform\u2098_mul",
+  "coeff_amiceTransform\u2090"
+ ],
+ "compiled": true,
+ "size_orig": 5427,
+ "size_flat": 5427,
+ "lines_orig": 236,
+ "lines_flat": 236
+}

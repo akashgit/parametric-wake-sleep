@@ -1,0 +1,26 @@
+{
+ "src": "Mathlib/NumberTheory/ModularForms/QExpansionInjective.lean",
+ "n_decls": 14,
+ "helpers": [],
+ "targets": [
+  "gradedCoe_of",
+  "gradedCoe_periodic",
+  "gradedCoe_holo",
+  "gradedCoe_bdd",
+  "gradedCoe_analyticAt",
+  "qExpansion_gradedCoe",
+  "val_denomUnit",
+  "weightLaurent_eval",
+  "weightLaurent_coeff",
+  "denom_mul_upperRightHom",
+  "gradedCoe_injective_of_exists_smul_infty_ne_infty",
+  "qExpansionAlgHom_injective_of_exists_smul_infty_ne_infty",
+  "gradedCoe_injective",
+  "qExpansionAlgHom_injective"
+ ],
+ "compiled": true,
+ "size_orig": 4856,
+ "size_flat": 4856,
+ "lines_orig": 210,
+ "lines_flat": 210
+}

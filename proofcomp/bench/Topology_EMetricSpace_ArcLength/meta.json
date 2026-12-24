@@ -1,0 +1,27 @@
+{
+ "src": "Mathlib/Topology/EMetricSpace/ArcLength.lean",
+ "n_decls": 14,
+ "helpers": [
+  "arcLength_eq_zero_of_le"
+ ],
+ "targets": [
+  "Set.Subsingleton.arcLength_eq_zero",
+  "Function.IsConst.arcLength",
+  "arcLength_const",
+  "arcLength_fun_const",
+  "arcLength_one",
+  "arcLength_zero",
+  "arcLength_self",
+  "edist_le_arcLength",
+  "arcLength_add_arcLength",
+  "arcLength_sum_Ico",
+  "arcLength_sum",
+  "arcLength_comp_eq_of_monotoneOn",
+  "arcLength_comp_eq_of_antitoneOn"
+ ],
+ "compiled": true,
+ "size_orig": 2165,
+ "size_flat": 2160,
+ "lines_orig": 108,
+ "lines_flat": 107
+}

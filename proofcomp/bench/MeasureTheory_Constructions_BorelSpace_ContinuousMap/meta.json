@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/MeasureTheory/Constructions/BorelSpace/ContinuousMap.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "ContinuousMap.measurable_eval",
+  "ContinuousMap.iSup_comap_le_borel",
+  "borel_eq_iSup_comap_eval",
+  "measurableSpace_eq_iSup_comap_eval",
+  "measurable_iff_eval",
+  "continuousMapToFun_apply",
+  "symm_continuousMapToFun_apply",
+  "continuousMapToFun_apply_apply",
+  "symm_continuousMapToFun_apply_apply"
+ ],
+ "compiled": true,
+ "size_orig": 3804,
+ "size_flat": 3804,
+ "lines_orig": 192,
+ "lines_flat": 192
+}

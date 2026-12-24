@@ -1,0 +1,34 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Symmetrizable.lean",
+ "n_decls": 21,
+ "helpers": [
+  "isSymmetrizable_iff_of_pairwise_eq",
+  "isPosSymmetrizable_iff_of_pairwise_eq"
+ ],
+ "targets": [
+  "isSymm_diagonal_mul_iff",
+  "IsSymmetrizable.of_isEmpty",
+  "IsSymm.isSymmetrizable",
+  "isSymmetrizable_iff",
+  "isSymmetrizable_iff'",
+  "IsSymmetrizable.transpose",
+  "isSymmetrizable_transpose_iff",
+  "IsSymmetrizable.submatrix",
+  "IsSymmetrizable.apply_eq_zero_iff",
+  "isSymmetrizable_add_diagonal_iff",
+  "IsPosSymmetrizable.of_isEmpty",
+  "IsPosSymmetrizable.isSymmetrizable",
+  "IsSymm.isPosSymmetrizable",
+  "isPosSymmetrizable_iff",
+  "IsPosSymmetrizable.transpose",
+  "isPosSymmetrizable_transpose_iff",
+  "IsPosSymmetrizable.submatrix",
+  "isPosSymmetrizable_add_diagonal_iff",
+  "IsPosSymmetrizable.mk_of_forall_ne"
+ ],
+ "compiled": true,
+ "size_orig": 5530,
+ "size_flat": 5460,
+ "lines_orig": 207,
+ "lines_flat": 203
+}

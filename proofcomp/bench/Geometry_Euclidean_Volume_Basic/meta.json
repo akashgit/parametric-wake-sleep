@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/Geometry/Euclidean/Volume/Basic.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "volume_eq_one",
+  "volume_eq_dist",
+  "volume_eq",
+  "volume_reindex",
+  "volume_map",
+  "volume_map_of_finrank_eq",
+  "volume_restrict",
+  "volume_pos"
+ ],
+ "compiled": true,
+ "size_orig": 2396,
+ "size_flat": 2396,
+ "lines_orig": 99,
+ "lines_flat": 99
+}

@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Topology/EMetricSpace/PathLength.lean",
+ "n_decls": 9,
+ "helpers": [
+  "length_eq_eVariationOn",
+  "length_eq_eVariationOn_extend",
+  "arcLength_symm_left_half",
+  "arcLength_trans_left",
+  "arcLength_trans_right"
+ ],
+ "targets": [
+  "edist_le_length",
+  "length_refl",
+  "length_symm",
+  "length_trans"
+ ],
+ "compiled": true,
+ "size_orig": 1930,
+ "size_flat": 2411,
+ "lines_orig": 104,
+ "lines_flat": 108
+}

@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Nonsingular.lean",
+ "n_decls": 17,
+ "helpers": [],
+ "targets": [
+  "isDetpBalanced_iff_sub_mul_det_eq_zero",
+  "nonsingular_iff_det_mem_nonZeroDivisors",
+  "nonsingular_iff_det_ne_zero",
+  "Nonsingular.of_linearIndependent_col",
+  "Nonsingular.of_linearIndependent_row",
+  "Nonsingular.of_leftRegular",
+  "Nonsingular.of_rightRegular",
+  "Nonsingular.linearIndependent_col",
+  "Nonsingular.linearIndependent_row",
+  "linearIndependent_col_iff",
+  "linearIndependent_row_iff",
+  "isLeftRegular_iff_nonsingular",
+  "isRightRegular_iff_nonsingular",
+  "Nonsingular.mul",
+  "nonsingular_mul_iff",
+  "isLeftRegular_iff_isRightRegular",
+  "linearIndependent_col_iff_row"
+ ],
+ "compiled": true,
+ "size_orig": 5113,
+ "size_flat": 5113,
+ "lines_orig": 164,
+ "lines_flat": 164
+}

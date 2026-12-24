@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/NumberTheory/FundamentalDiscriminant.lean",
+ "n_decls": 8,
+ "helpers": [
+  "isFundamentalDiscr_iff_forall_prime"
+ ],
+ "targets": [
+  "isFundamentalDiscr_def",
+  "IsFundamentalDiscr.ne_zero",
+  "IsFundamentalDiscr.emod_four_eq_zero_or_one",
+  "isFundamentalDiscr_iff_squarefree",
+  "IsFundamentalDiscr.eq_one_of_eq_sq_mul",
+  "isFundamentalDiscr_four_mul_add_one",
+  "isFundamentalDiscr_four_mul"
+ ],
+ "compiled": true,
+ "size_orig": 2159,
+ "size_flat": 2103,
+ "lines_orig": 109,
+ "lines_flat": 104
+}

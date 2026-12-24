@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/RingTheory/Algebraic/Denominator.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "denominator_def",
+  "denominator_dvd_iff",
+  "isIntegral_denominator_smul",
+  "natDenominator_def",
+  "natDenominator_dvd_iff",
+  "isIntegral_natDenominator_smul",
+  "denominator_ne_zero",
+  "natDenominator_ne_zero"
+ ],
+ "compiled": true,
+ "size_orig": 1715,
+ "size_flat": 1715,
+ "lines_orig": 99,
+ "lines_flat": 99
+}

@@ -1,0 +1,126 @@
+module
+
+public import Mathlib.Algebra.ContinuedFractions.Determinant
+
+public section
+
+namespace GenContFract
+
+open Finset Function Stream'
+
+variable {K : Type*} [Field K] {n : ℕ} {h : K} {ρ : Seq K} {g : GenContFract K}
+
+def IsEuler (g : GenContFract K) : Prop :=
+  ∀ (n : ℕ) (aₙ bₙ : K), g.s.get? n = some ⟨aₙ, bₙ⟩ -> if n = 0 then bₙ = 1 else aₙ + bₙ = 1
+
+def euler (h : K) (ρ : Stream'.Seq K) : GenContFract K :=
+  ⟨h, ρ.enum.map fun (n, ρ) => n.casesOn ⟨ρ, 1⟩ fun _ => ⟨-ρ, 1 + ρ⟩⟩
+
+def toEuler (g : GenContFract K) : GenContFract K :=
+  euler g.h <| g.s.enum.map fun (n, ⟨a, b⟩) =>
+    n.casesOn (a / b) fun n' => - a * g.dens n' / g.dens (n' + 2)
+
+@[simp]
+theorem terminatedAt_euler : (euler h ρ).TerminatedAt n ↔ ρ.TerminatedAt n := by
+  simp [euler, TerminatedAt, Seq.TerminatedAt]
+
+@[simp]
+theorem isEuler_euler : IsEuler (euler h ρ) := by
+  rintro (_ | n) a b hn <;> simp [euler] at hn <;> grind
+
+@[simp]
+theorem terminatedAt_toEuler : g.toEuler.TerminatedAt n ↔ g.TerminatedAt n := by
+  simp [toEuler, euler, TerminatedAt, Seq.TerminatedAt]
+
+@[simp]
+theorem euler_h : (euler h ρ).h = h := by rfl
+
+@[simp]
+theorem toEuler_h : g.toEuler.h = g.h := by rfl
+
+@[simp]
+theorem partNum_euler_zero : (euler h ρ).partNums.get? 0 = ρ.get? 0 := by
+  simp [partNums, euler, comp_def]
+
+@[simp]
+theorem partDen_euler_zero : (euler h ρ).partDens.get? 0 = (ρ.get? 0).map (fun _ => 1) := by
+  simp [partDens, euler, comp_def]
+
+@[simp]
+theorem partNum_euler_succ : (euler h ρ).partNums.get? (n + 1) = (ρ.get? (n + 1)).map (- ·) := by
+  simp [partNums, euler, comp_def]
+
+@[simp]
+theorem partDen_euler_succ : (euler h ρ).partDens.get? (n + 1) = (ρ.get? (n + 1)).map (1 + ·) := by
+  simp [partDens, euler, comp_def]
+
+@[simp]
+theorem isEuler_toEuler : IsEuler (toEuler g) := isEuler_euler
+
+@[simp]
+theorem IsEuler.dens_eq_one (h : g.IsEuler) : g.dens n = 1 := by
+  refine Nat.strongRecOn n fun n ih => ?_
+  obtain _ | n := n
+  · simp
+  cases hs : g.s.get? n
+  · grind [dens_stable_of_terminated n.le_succ hs]
+  obtain _ | n := n
+  · grind [first_den_eq hs, h 0 _ _ hs]
+  grind [dens_recurrence hs rfl rfl, h _ _ _ hs]
+
+@[simp]
+protected theorem IsEuler.toEuler (hg : g.IsEuler) : g.toEuler = g := by
+  ext n : 2
+  rfl
+  rcases hs : g.s.get? n with _ | ⟨a, b⟩ <;> cases n <;>
+    simp [toEuler, euler, hs, hg] <;> grind [IsEuler]
+
+private theorem IsEuler.exists_euler (h : g.IsEuler) : ∃ ρ, euler g.h ρ = g := ⟨_, h.toEuler⟩
+
+theorem isEuler_iff_exists_euler : IsEuler g ↔ ∃ ρ, euler g.h ρ = g :=
+  ⟨(⟨_, ·.toEuler⟩), fun ⟨_, hρ⟩ => hρ ▸ isEuler_euler⟩
+
+theorem convs_eq_sum_of_forall_le (hB : ∀ m ≤ n, g.dens m ≠ 0) :
+    g.convs n = g.h + ∑ i ∈ Finset.range n,
+      - (∏ j ∈ Finset.range (i + 1), -(g.partNums.get? j).getD 0) /
+        (g.dens i * g.dens (i + 1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ← determinant]
+    grind [convs, ih fun m _ => hB m (by omega)]
+
+@[wikidata Q5361532]
+theorem convs_euler :
+    (euler h ρ).convs n =
+      h + ∑ i ∈ Finset.range n, ∏ j ∈ Finset.range (i + 1), (ρ.get? j).getD 0 := by
+  have (o : Option K) : (o.map (-·)).getD 0 = -o.getD 0 := by cases o <;> simp
+  simp [convs_eq_sum_of_forall_le, prod_range_succ', this]
+
+theorem convs_toEuler (hB : ∀ m, g.dens m ≠ 0) : g.toEuler.convs = g.convs := by
+  have H (i) : ∏ j ∈ range (i + 1), -(g.toEuler.partNums.get? j).getD 0 =
+      (∏ j ∈ range (i + 1), -(g.partNums.get? j).getD 0) / (g.dens i * g.dens (i + 1)) := by
+    induction i with
+    | zero =>
+      cases hs : g.s.get? 0 <;> simp [partNums, toEuler, euler, hs, first_den_eq, neg_div]
+    | succ i ih =>
+      simp only [prod_range_succ _ (i + 1), ih]
+      cases hs : g.s.get? (i + 1) <;> simp [partNums, toEuler, euler, hs]
+      grind
+  funext n
+  simp [convs_eq_sum_of_forall_le, hB, H, neg_div]
+
+theorem _root_.SimpContFract.convs_eq_sum_of_forall_le {s : SimpContFract K}
+    (not_terminatedAt_n : ¬(↑s : GenContFract K).TerminatedAt n)
+    (hB : ∀ m ≤ n, (↑s : GenContFract K).dens m ≠ 0) :
+    (↑s : GenContFract K).convs n = (↑s : GenContFract K).h + ∑ i ∈ Finset.range n,
+      (-1) ^ i / ((↑s : GenContFract K).dens i * (↑s : GenContFract K).dens (i + 1)) := by
+  rw [GenContFract.convs_eq_sum_of_forall_le hB, sum_congr rfl fun i _ => ?_]
+  rw [prod_eq_pow_card (b := (-1 : K)) fun j _ => ?_]
+  simp [pow_succ]
+  obtain ⟨_, h⟩ := Option.ne_none_iff_exists'.1
+    ((terminated_stable (show j ≤ n by grind)).mt not_terminatedAt_n)
+  have := partNum_eq_s_a h
+  simp [this, s.2 j _ this]
+
+end GenContFract

@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/Dynamics/BirkhoffSum/Maximal.lean",
+ "n_decls": 19,
+ "helpers": [],
+ "targets": [
+  "birkhoffMax_monotone",
+  "birkhoffMax_apply_mono",
+  "birkhoffMax_nonneg",
+  "birkhoffMax_succ",
+  "birkhoffMax_succ'",
+  "birkhoffMax_le_self_add_comp",
+  "birkhoffMax_le_indicator_add_comp",
+  "measurable_birkhoffMax",
+  "aestronglyMeasurable_birkhoffMax",
+  "integrable_birkhoffMax",
+  "setIntegral_support_birkhoffMax_nonneg",
+  "birkhoffSumSup_eq_iSup_birkhoffMax",
+  "setOf_birkhoffSumSup_pos_eq_iUnion_birkhoffMax_support",
+  "lt_birkhoffAverage_iff_lt_birkhoffSum",
+  "lt_birkhoffAverageSup_iff_lt_birkhoffSumSup",
+  "tendsto_setIntegral_support_birkhoffMax",
+  "setIntegral_birkhoffSumSup_nonneg",
+  "mul_measureReal_lt_birkhoffAverageSup_le_integral",
+  "mul_measureReal_lt_birkhoffAverageSup_le_norm"
+ ],
+ "compiled": true,
+ "size_orig": 6489,
+ "size_flat": 6489,
+ "lines_orig": 272,
+ "lines_flat": 272
+}

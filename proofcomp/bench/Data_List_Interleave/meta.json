@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Data/List/Interleave.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "interleaves_nil_cons",
+  "not_interleaves_cons_nil",
+  "interleaves_cons_cons",
+  "interleaves_singleton_singleton",
+  "interleaves_append_singleton_append_singleton_of_length_eq_length",
+  "interleaves_append_singleton_append_singleton_of_length_eq_length_add_one",
+  "interleaves_reverse_reverse_of_length_eq_length",
+  "interleaves_reverse_reverse_of_length_eq_length_add_one",
+  "interleaves_ofFn_even",
+  "interleaves_ofFn_odd",
+  "Interleaves.pairwise_left",
+  "Interleaves.pairwise_right"
+ ],
+ "compiled": true,
+ "size_orig": 3682,
+ "size_flat": 3682,
+ "lines_orig": 137,
+ "lines_flat": 137
+}

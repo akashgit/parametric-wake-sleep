@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/GroupTheory/Perm/Support/Finset/Card.lean",
+ "n_decls": 13,
+ "helpers": [],
+ "targets": [
+  "card_supportFinset_extend_domain",
+  "card_supportFinset_eq_zero",
+  "one_lt_card_supportFinset_of_ne_one",
+  "card_supportFinset_ne_one",
+  "card_supportFinset_le_one",
+  "two_le_card_supportFinset_of_ne_one",
+  "card_supportFinset_swap_mul",
+  "card_supportFinset_swap",
+  "card_supportFinset_eq_two",
+  "Disjoint.card_supportFinset_mul",
+  "card_supportFinset_prod_list_of_pairwise_disjoint",
+  "fixed_point_card_lt_of_ne_one",
+  "card_supportFinset_conj"
+ ],
+ "compiled": true,
+ "size_orig": 4557,
+ "size_flat": 4557,
+ "lines_orig": 171,
+ "lines_flat": 171
+}

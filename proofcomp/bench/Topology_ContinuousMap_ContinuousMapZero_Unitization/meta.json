@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Topology/ContinuousMap/ContinuousMapZero/Unitization.lean",
+ "n_decls": 10,
+ "helpers": [],
+ "targets": [
+  "toStarAlgHom_unitizationStarAlgEquiv",
+  "unitizationStarAlgEquiv_apply_apply",
+  "unitizationStarAlgEquiv_apply",
+  "symm_unitizationStarAlgEquiv_apply",
+  "fst_symm_unitizationStarAlgEquiv",
+  "snd_symm_unitizationStarAlgEquiv",
+  "unitizationStarAlgEquiv_inl",
+  "unitizationStarAlgEquiv_inr",
+  "continuous_unitizationStarAlgEquiv",
+  "continuous_symm_unitizationStarAlgEquiv"
+ ],
+ "compiled": true,
+ "size_orig": 2088,
+ "size_flat": 2088,
+ "lines_orig": 109,
+ "lines_flat": 109
+}

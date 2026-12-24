@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Geometry/Euclidean/Sphere/PolePolar.lean",
+ "n_decls": 12,
+ "helpers": [
+  "mem_polar_iff_inner",
+  "mem_polar_iff_mem_polar",
+  "mem_orthRadius_iff_mem_polar_of_mem"
+ ],
+ "targets": [
+  "direction_polar",
+  "pole_polar",
+  "orthRadius_eq_polar_inversion",
+  "polar_pole_orthRadius",
+  "polar_center",
+  "polar_zero_radius",
+  "polar_eq_orthRadius_self_iff",
+  "mem_polar_of_mem_of_mem_orthRadius",
+  "ncard_inter_polar_eq_two_of_radius_lt_dist"
+ ],
+ "compiled": true,
+ "size_orig": 3752,
+ "size_flat": 3653,
+ "lines_orig": 154,
+ "lines_flat": 148
+}

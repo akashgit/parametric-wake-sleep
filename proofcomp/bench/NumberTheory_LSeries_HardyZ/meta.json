@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/NumberTheory/LSeries/HardyZ.lean",
+ "n_decls": 12,
+ "helpers": [
+  "half_add_mul_I_re",
+  "half_add_mul_I_ne_zero",
+  "conj_completedRiemannZeta_half_add_mul_I",
+  "completedRiemannZeta_half_add_mul_I_im",
+  "ofReal_completedRiemannZeta_half_add_mul_I_re",
+  "Gamma\u211d_half_add_mul_I_ne_zero",
+  "abs_hardyZ",
+  "half_add_mul_I_ne_one"
+ ],
+ "targets": [
+  "ofReal_hardyZ",
+  "hardyZ_neg",
+  "hardyZ_eq_zero_iff",
+  "continuous_hardyZ"
+ ],
+ "compiled": true,
+ "size_orig": 3402,
+ "size_flat": 3521,
+ "lines_orig": 140,
+ "lines_flat": 157
+}

@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Cartan/AddLeaf.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "addLeaf_castSucc_castSucc",
+  "addLeaf_castSucc_last",
+  "addLeaf_last_castSucc",
+  "addLeaf_last_last",
+  "addLeaf_apply_apply",
+  "reindex_addLeaf'_eq_addLeaf",
+  "addLeaf_transpose",
+  "addLeaf_submatrix",
+  "_root_.Matrix.IsGeneralizedCartan.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul",
+  "_root_.Matrix.IsFiniteCartan.addLeaf_submatrix_of_injective",
+  "_root_.Matrix.IsFiniteCartan.le_one_of_addLeaf_of_mulVec_le",
+  "_root_.Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le"
+ ],
+ "compiled": true,
+ "size_orig": 3537,
+ "size_flat": 3537,
+ "lines_orig": 153,
+ "lines_flat": 153
+}

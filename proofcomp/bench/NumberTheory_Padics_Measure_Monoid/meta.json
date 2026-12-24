@@ -1,0 +1,26 @@
+{
+ "src": "Mathlib/NumberTheory/Padics/Measure/Monoid.lean",
+ "n_decls": 13,
+ "helpers": [
+  "one_def"
+ ],
+ "targets": [
+  "convolveFunRight_apply",
+  "convolveFunRight_dirac_apply",
+  "convolveFunRight_apply_one",
+  "convolveFunRight_eq_sum",
+  "one_apply",
+  "convolveFunRight_one",
+  "mul_apply",
+  "dirac_mul_dirac",
+  "convolveFunRight_mul",
+  "mul_apply_eq_sum",
+  "diracHom_apply",
+  "monoidAlgebraHom_single"
+ ],
+ "compiled": true,
+ "size_orig": 3620,
+ "size_flat": 3609,
+ "lines_orig": 197,
+ "lines_flat": 195
+}

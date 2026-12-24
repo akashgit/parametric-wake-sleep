@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/InformationTheory/KullbackLeibler/DataProcessing.lean",
+ "n_decls": 13,
+ "helpers": [],
+ "targets": [
+  "map_condExp_rnDeriv_le",
+  "comp_rnDeriv_map_le",
+  "integrable_comp_rnDeriv_map",
+  "comp_rnDeriv_trim_le",
+  "integrable_comp_rnDeriv_trim",
+  "integrable_comp_condExp_rnDeriv",
+  "integrable_llr_map",
+  "toReal_klDiv_map_of_ac",
+  "klDiv_map_of_ac",
+  "toReal_klDiv_trim_of_ac",
+  "klDiv_map_le",
+  "klDiv_trim_le",
+  "klDiv_comp_right_le"
+ ],
+ "compiled": true,
+ "size_orig": 6841,
+ "size_flat": 6841,
+ "lines_orig": 191,
+ "lines_flat": 191
+}

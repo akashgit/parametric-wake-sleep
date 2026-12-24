@@ -1,0 +1,26 @@
+{
+ "src": "Mathlib/Probability/Decision/Risk/RiskIncrease.lean",
+ "n_decls": 13,
+ "helpers": [
+  "riskIncrease_eq_iInf_sub'",
+  "riskIncrease_eq_iInf_sub",
+  "riskIncrease_le_iInf'",
+  "riskIncrease_le_iInf",
+  "riskIncrease_comp_le"
+ ],
+ "targets": [
+  "riskIncrease_of_isEmpty_of_isEmpty",
+  "riskIncrease_of_nonempty_of_isEmpty",
+  "riskIncrease_zero_left",
+  "riskIncrease_zero_right",
+  "riskIncrease_const",
+  "riskIncrease_lt_top'",
+  "riskIncrease_lt_top",
+  "riskIncrease_map_le"
+ ],
+ "compiled": true,
+ "size_orig": 2712,
+ "size_flat": 2744,
+ "lines_orig": 121,
+ "lines_flat": 109
+}

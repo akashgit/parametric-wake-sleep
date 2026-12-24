@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/NumberTheory/Transcendental/Lindemann/AlgebraicPart.lean",
+ "n_decls": 12,
+ "helpers": [
+  "coeff_classSumBasis",
+  "coe_classSumBasis"
+ ],
+ "targets": [
+  "IsAlgebraic.exists_ne_zero_map_algebraMap_eq_zero",
+  "mem_fixedPoints_iff_forall_isConjRoot",
+  "classSumReprAux_apply_mk",
+  "classSumBasis_repr_apply_mk",
+  "classSumBasis_repr_apply_zero",
+  "coeff_coe_mul_classSumBasis_zero",
+  "lift_eq_sum_classSumBasis_repr",
+  "exists_ne_zero_lift_eq_zero",
+  "exists_sum_conjRootClass_eq_zero",
+  "exists_sum_conjRootClass_eq_add_sum_map_aroots"
+ ],
+ "compiled": true,
+ "size_orig": 8396,
+ "size_flat": 8723,
+ "lines_orig": 242,
+ "lines_flat": 245
+}

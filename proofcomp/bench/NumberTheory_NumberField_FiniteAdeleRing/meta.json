@@ -1,0 +1,28 @@
+{
+ "src": "Mathlib/NumberTheory/NumberField/FiniteAdeleRing.lean",
+ "n_decls": 15,
+ "helpers": [
+  "hasFiniteMulSupport_norm",
+  "hasProd_subset_valued_one_lt",
+  "hasProd_zero_subset_lt_one_valued",
+  "hasProd_zero_of_not_isUnit",
+  "tprod_norm_eq_finprod_of_isUnit",
+  "tprod_norm_eq_finprod_of_unit",
+  "tprod_eq_zero_of_not_isUnit",
+  "unitEmbedding_norm_apply"
+ ],
+ "targets": [
+  "norm_def",
+  "norm_eq_finprod_of_unit",
+  "norm_eq_finprod_of_isUnit",
+  "norm_eq_zero_of_not_isUnit",
+  "unitEmbedding_norm_apply_eq_finprod_finitePlace",
+  "unitEmbedding_norm_eq_inv_abs_norm",
+  "coe_norm_eq_inv_abs_norm"
+ ],
+ "compiled": true,
+ "size_orig": 3972,
+ "size_flat": 3639,
+ "lines_orig": 140,
+ "lines_flat": 129
+}

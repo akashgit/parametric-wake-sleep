@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/RingTheory/MvPolynomial/Symmetric/Eval.lean",
+ "n_decls": 11,
+ "helpers": [
+  "aevalMultiset_apply",
+  "aevalMultiset_map",
+  "coe_sumPolynomial",
+  "esymm_map_smul_aroots_mem_range_algebraMap",
+  "leadingCoeff_pow_natDegree_smul_sum_map_aroots_aeval_mem_range_algebraMap"
+ ],
+ "targets": [
+  "aevalMultiset_esymm",
+  "aevalMultiset_map_of_card_eq",
+  "aevalMultiset_sumPolynomial",
+  "aevalMultiset_mem",
+  "aevalMultiset_map_aroots_mem_range_algebraMap",
+  "pow_smul_sum_map_aroots_aeval_mem_range_algebraMap"
+ ],
+ "compiled": true,
+ "size_orig": 5659,
+ "size_flat": 5675,
+ "lines_orig": 179,
+ "lines_flat": 171
+}

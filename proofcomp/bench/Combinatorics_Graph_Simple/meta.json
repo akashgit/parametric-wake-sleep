@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Combinatorics/Graph/Simple.lean",
+ "n_decls": 13,
+ "helpers": [],
+ "targets": [
+  "not_isLoopAt",
+  "not_adj_self",
+  "Adj.ne",
+  "IsLink.ne",
+  "loopless_iff_forall_ne_of_adj",
+  "vertexSet_nontrivial_of_edgeSet_nonempty_of_loopless",
+  "Loopless.anti",
+  "Inc.isNonloopAt",
+  "IsLink.eq",
+  "Simple.anti",
+  "toSimpleGraph_adj_iff",
+  "toSimpleGraph_mono",
+  "ofSimpleGraph_adj_iff"
+ ],
+ "compiled": true,
+ "size_orig": 2844,
+ "size_flat": 2844,
+ "lines_orig": 141,
+ "lines_flat": 141
+}

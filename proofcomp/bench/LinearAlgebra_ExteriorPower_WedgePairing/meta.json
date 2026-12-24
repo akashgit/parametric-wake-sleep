@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/LinearAlgebra/ExteriorPower/WedgePairing.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "apply_eqRec",
+  "wedge_apply_of_not_disjoint",
+  "wedge_apply_of_disjoint",
+  "_root_.Module.Basis.coe_topVector",
+  "_root_.Module.Basis.topVector_eq_exteriorPower",
+  "isUnit_apply_topVector",
+  "wedgePairing_basis_exteriorPower",
+  "wedgePairing_eq_apply_topVector_smul"
+ ],
+ "compiled": true,
+ "size_orig": 4611,
+ "size_flat": 4611,
+ "lines_orig": 145,
+ "lines_flat": 145
+}

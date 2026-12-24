@@ -1,0 +1,34 @@
+{
+ "src": "Mathlib/Tactic/Hessenberg/Charpoly.lean",
+ "n_decls": 21,
+ "helpers": [
+  "hessP_zero",
+  "hessP_succ",
+  "ofCoeffList_coeffHessStep"
+ ],
+ "targets": [
+  "hessCharpoly_eq",
+  "ofCoeffList_coeffHessCharpoly",
+  "leadingBlock_apply",
+  "leadingBlock_self",
+  "toBlock_lastColMinor",
+  "toSquareBlockProp_lastColMinor",
+  "toBlock_lastColMinor_not_lt",
+  "toSquareBlockProp_lastColMinor_not_lt",
+  "charmatrix_leadingBlock",
+  "IsUpperHessenberg.leadingBlock",
+  "IsUpperHessenberg.charmatrix",
+  "lastColMinor_eq_zero",
+  "det_toBlock_not_lt",
+  "det_toSquareBlockProp_not_lt",
+  "det_lastColMinor",
+  "det_eq_sum_of_isUpperHessenberg",
+  "charpoly_isUpperHessenberg",
+  "hessP_eq_charpoly"
+ ],
+ "compiled": true,
+ "size_orig": 8640,
+ "size_flat": 8854,
+ "lines_orig": 429,
+ "lines_flat": 423
+}

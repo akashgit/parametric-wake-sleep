@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/MeasureTheory/Measure/TotalVariation/Basic.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "etvDist_of_mutuallySingular",
+  "tvDist_of_mutuallySingular",
+  "IsHahnDecomposition.etvDist_eq",
+  "IsHahnDecomposition.tvDist_eq",
+  "tvDist_withDensity_self_eq_integral",
+  "etvDist_withDensity_self_eq_lintegral",
+  "tvDist_eq_integral_abs_rnDeriv_of_ac",
+  "etvDist_eq_lintegral_eNorm_rnDeriv_of_ac",
+  "tvDist_add_of_ac_of_mutuallySingular",
+  "etvDist_add_of_ac_of_mutuallySingular",
+  "tvDist_eq_integral_abs_rnDeriv_add_singularPart",
+  "etvDist_eq_lintegral_eNorm_rnDeriv_add_singularPart"
+ ],
+ "compiled": true,
+ "size_orig": 6174,
+ "size_flat": 6174,
+ "lines_orig": 177,
+ "lines_flat": 177
+}

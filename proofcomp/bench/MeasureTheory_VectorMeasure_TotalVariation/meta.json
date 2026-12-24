@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/MeasureTheory/VectorMeasure/TotalVariation.lean",
+ "n_decls": 9,
+ "helpers": [
+  "etvDist_comm"
+ ],
+ "targets": [
+  "etvDist_eq_iSup_finPartition_eNorm",
+  "etvDist_self",
+  "etvDist_eq_zero_iff",
+  "etvDist_triangle",
+  "etvDist_zero_right",
+  "etvDist_zero_left",
+  "etvDist_eq_etvDist_sub_zero",
+  "etvDist_restrict_add_compl"
+ ],
+ "compiled": true,
+ "size_orig": 1786,
+ "size_flat": 1774,
+ "lines_orig": 85,
+ "lines_flat": 84
+}

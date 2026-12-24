@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Geometry/Group/WordMetric.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "IsGeodesic.eq",
+  "exists_isGeodesic",
+  "wordLength_wordProd_le",
+  "wordLength_le_iff",
+  "wordLength_eq_zero_iff",
+  "wordLength_one",
+  "wordLength_inv_le",
+  "wordLength_inv",
+  "wordLength_mul_le"
+ ],
+ "compiled": true,
+ "size_orig": 2156,
+ "size_flat": 2156,
+ "lines_orig": 149,
+ "lines_flat": 149
+}

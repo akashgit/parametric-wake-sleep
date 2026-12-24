@@ -1,0 +1,34 @@
+{
+ "src": "Mathlib/NumberTheory/Padics/Measure/Basic.lean",
+ "n_decls": 21,
+ "helpers": [
+  "prodMk_prod_apply",
+  "prodMk'_prod_apply"
+ ],
+ "targets": [
+  "ext",
+  "coe_toCLMEquiv",
+  "coe_symm_toCLMEquiv",
+  "dirac_apply",
+  "map_apply",
+  "map_map",
+  "map_id",
+  "map_dirac",
+  "arrowCongrLeft_symm",
+  "coe_arrowCongrLeft",
+  "arrowCongrLeft_apply",
+  "contractFst_apply",
+  "contractSnd_apply",
+  "contractFst_dirac",
+  "contractSnd_dirac",
+  "prodMk_apply",
+  "prodMk'_apply",
+  "prodMk'_flip",
+  "prodMk_eq_prodMk'"
+ ],
+ "compiled": true,
+ "size_orig": 5210,
+ "size_flat": 5208,
+ "lines_orig": 270,
+ "lines_flat": 265
+}

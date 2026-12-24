@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/Topology/InductiveDimension/Functions.lean",
+ "n_decls": 19,
+ "helpers": [],
+ "targets": [
+  "hasSmallInductiveDimensionLT_of_smallInductiveDimension_lt",
+  "hasSmallInductiveDimensionLE_of_smallInductiveDimension_le",
+  "smallInductiveDimension_le_iff",
+  "smallInductiveDimension_lt_iff",
+  "smallInductiveDimension_eq_iff",
+  "smallInductiveDimension_le",
+  "smallInductiveDimension_lt",
+  "smallInductiveDimension_eq",
+  "smallInductiveDimension_eq_bot",
+  "smallInductiveDimension_of_isEmpty",
+  "smallInductiveDimension_eq_zero",
+  "smallInductiveDimension_of_zeroDimensionalSpace",
+  "Topology.IsInducing.hasSmallInductiveDimensionLT",
+  "Topology.IsInducing.hasSmallInductiveDimensionLE",
+  "Topology.IsInducing.smallInductiveDimension_le",
+  "smallInductiveDimension_subtype_le",
+  "Homeomorph.hasSmallInductiveDimensionLT",
+  "Homeomorph.hasSmallInductiveDimensionLE",
+  "Homeomorph.smallInductiveDimension_congr"
+ ],
+ "compiled": true,
+ "size_orig": 4615,
+ "size_flat": 4615,
+ "lines_orig": 150,
+ "lines_flat": 150
+}

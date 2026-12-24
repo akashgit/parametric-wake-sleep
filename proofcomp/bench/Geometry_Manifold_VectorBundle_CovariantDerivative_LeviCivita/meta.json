@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "injective_inner_mdifferentiableAt_vectorField",
+  "injective_inner_contMDiffAt_vectorField",
+  "_root_.MDifferentiable.inner_bundle'",
+  "_root_.MDifferentiableAt.inner_bundle'",
+  "tensorialAt_leviCivitaAuxInner\u2081",
+  "tensorialAt_leviCivitaAuxInner\u2083",
+  "leviCivitaAuxOfMDiffAt_apply_inner",
+  "leviCivitaAux_apply_inner",
+  "isCovariantDerivativeOn_leviCivitaAux"
+ ],
+ "compiled": true,
+ "size_orig": 9464,
+ "size_flat": 9464,
+ "lines_orig": 414,
+ "lines_flat": 414
+}

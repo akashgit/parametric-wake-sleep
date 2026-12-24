@@ -1,0 +1,33 @@
+{
+ "src": "Mathlib/Data/Sym/Sym2/Card.lean",
+ "n_decls": 20,
+ "helpers": [
+  "ncard_mk_fiber_of_isDiag"
+ ],
+ "targets": [
+  "finite_sym2_iff",
+  "infinite_sym2_iff",
+  "_root_.Set.finite_sym2_iff",
+  "_root_.Set.infinite_sym2_iff",
+  "finite_mk_fiber",
+  "ncard_mk_fiber_of_not_isDiag",
+  "ncard_mk_fiber",
+  "ncard_mk_fiber_eq_card_toFinset",
+  "encard_mk_fiber_le",
+  "cardinalMk_diagSet",
+  "two_mul_cardinalMk_diagSet_compl_add_cardinalMk",
+  "encard_diagSet",
+  "two_mul_encard_diagSet_compl_add_enatCard",
+  "two_mul_cardinalMk_sym2",
+  "cardinalMk_prod_le",
+  "cardinalMk_prod_le_two_mul_cardinalMk_fromRel",
+  "cardinalMk_prod_eq_two_mul_cardinalMk_fromRel",
+  "finite_fromRel_iff",
+  "infinite_fromRel_iff"
+ ],
+ "compiled": true,
+ "size_orig": 4554,
+ "size_flat": 4517,
+ "lines_orig": 169,
+ "lines_flat": 167
+}

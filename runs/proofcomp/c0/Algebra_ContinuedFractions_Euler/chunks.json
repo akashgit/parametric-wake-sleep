@@ -1,0 +1,68 @@
+[
+ {
+  "name": "IsEuler.exists_euler",
+  "size0": 476,
+  "size1": 171,
+  "accepted": true
+ },
+ {
+  "name": "partNum_euler_zero",
+  "size0": 294,
+  "size1": 107,
+  "accepted": true
+ },
+ {
+  "name": "partDen_euler_zero",
+  "size0": 309,
+  "size1": 108,
+  "accepted": true
+ },
+ {
+  "name": "partNum_euler_succ",
+  "size0": 337,
+  "size1": 111,
+  "accepted": true
+ },
+ {
+  "name": "partDen_euler_succ",
+  "size0": 338,
+  "size1": 112,
+  "accepted": true
+ },
+ {
+  "name": "IsEuler.dens_eq_one",
+  "size0": 1316,
+  "size1": 264,
+  "accepted": true
+ },
+ {
+  "name": "convs_euler",
+  "size0": 724,
+  "size1": 437,
+  "accepted": true
+ },
+ {
+  "name": "IsEuler.toEuler",
+  "size0": 1343,
+  "size1": 135,
+  "accepted": true
+ },
+ {
+  "name": "convs_toEuler",
+  "size0": 2023,
+  "size1": 492,
+  "accepted": true
+ },
+ {
+  "name": "convs_eq_sum_of_forall_le",
+  "size0": 4374,
+  "size1": 516,
+  "accepted": true
+ },
+ {
+  "name": "_root_.SimpContFract.convs_eq_sum_of_forall_le",
+  "size0": 712,
+  "size1": 426,
+  "accepted": true
+ }
+]

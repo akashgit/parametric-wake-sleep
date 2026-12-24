@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/RingTheory/QuadraticAlgebra.lean",
+ "n_decls": 8,
+ "helpers": [
+  "leftMulMatrix_quadraticAlgebra"
+ ],
+ "targets": [
+  "polynomial_discr_eq_discr",
+  "aeval_omega_eq_zero",
+  "eq_zero_of_aeval_omega_eq_zero",
+  "minpoly_omega",
+  "trace_quadraticAlgebra_apply",
+  "norm_quadraticAlgebra_apply",
+  "discr_quadraticAlgebra"
+ ],
+ "compiled": true,
+ "size_orig": 2046,
+ "size_flat": 2003,
+ "lines_orig": 108,
+ "lines_flat": 105
+}

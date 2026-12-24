@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Order/Interval/Finset/SignedDist.lean",
+ "n_decls": 11,
+ "helpers": [
+  "signedDist_of_le",
+  "signedDist_of_ge",
+  "signedDist_swap",
+  "signedDist_lt_zero_iff",
+  "signedDist_nonneg_iff",
+  "signedDist_cycle_of_le"
+ ],
+ "targets": [
+  "signedDist_self",
+  "signedDist_nonpos_iff",
+  "signedDist_add_signedDist",
+  "signedDist_toDual",
+  "signedDist_lt_iff_card_Icc_le"
+ ],
+ "compiled": true,
+ "size_orig": 2309,
+ "size_flat": 2749,
+ "lines_orig": 106,
+ "lines_flat": 127
+}

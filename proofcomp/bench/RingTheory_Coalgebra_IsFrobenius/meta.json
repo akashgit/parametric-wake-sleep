@@ -1,0 +1,30 @@
+{
+ "src": "Mathlib/RingTheory/Coalgebra/IsFrobenius.lean",
+ "n_decls": 18,
+ "helpers": [],
+ "targets": [
+  "Coalgebra.IsFrobenius.left_def",
+  "Coalgebra.IsFrobenius.right_def",
+  "left_eq_comul_comp_mul'",
+  "right_eq_comul_comp_mul'",
+  "sum_counit_mul_left_smul_of_comul_one",
+  "sum_counit_mul_right_smul_of_comul_one",
+  "forall_counit_mul_left_eq_zero_iff",
+  "forall_counit_mul_right_eq_zero_iff",
+  "nondegenerate_compr\u2082_mul_counit",
+  "compr\u2082_mul_counit_bijective",
+  "lTensor_counit_comp_left_comp_rTensor_algebraLinearMap",
+  "rTensor_counit_comp_right_comp_lTensor_algebraLinearMap",
+  "comul_apply_eq_of_isFrobenius",
+  "comul_eq_of_isFrobenius",
+  "algebraMap_counit_of_isFrobenius",
+  "algebraMap_bijective_of_isFrobenius",
+  "counit_bijective_of_isFrobenius",
+  "algebraOfId_bijective_of_isFrobenius"
+ ],
+ "compiled": true,
+ "size_orig": 5291,
+ "size_flat": 5291,
+ "lines_orig": 263,
+ "lines_flat": 263
+}

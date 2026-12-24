@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Data/List/SignVariations.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "signVariations_nil",
+  "signVariations_singleton",
+  "signVariations_zero_cons",
+  "signVariations_filter_ne_zero",
+  "signVariations_cons_zero_cons",
+  "signVariations_cons_cons_of_ne_zero",
+  "signVariations_congr",
+  "signVariations_map",
+  "signVariations_map_sign",
+  "signVariations_cons_replicate_zero_append",
+  "signVariations_cons_replicate_zero",
+  "signVariations_map_of_sign_eq_neg"
+ ],
+ "compiled": true,
+ "size_orig": 2987,
+ "size_flat": 2987,
+ "lines_orig": 142,
+ "lines_flat": 142
+}

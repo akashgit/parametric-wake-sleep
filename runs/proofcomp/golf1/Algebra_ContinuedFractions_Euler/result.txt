@@ -1,0 +1,1 @@
+Algebra_ContinuedFractions_Euler {'ok': True, 'problems': [], 'size_orig': 8982, 'size_flat': 13459, 'size_cand': 4366, 'recovery': 2.031, 'ratio_to_orig': 0.486}

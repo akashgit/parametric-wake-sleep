@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/LinearAlgebra/Transvection/Generation.lean",
+ "n_decls": 18,
+ "helpers": [
+  "finrank_fixedSubmodule_add_le",
+  "finrank_le_one_add_finrank_fixedSubmodule_dilatransvection",
+  "le_one_add_finrank_fixedSubmodule_dilatransvection_mul",
+  "finrank_fixedSubmodule_dilatransvection_mul_le"
+ ],
+ "targets": [
+  "le_one_add_finrank_fixedSubmodule_mul_dilatransvection",
+  "finrank_fixedSubmodule_mul_dilatransvection_le",
+  "fixedSubmodule_transvection_mul",
+  "auxTransvection_fixed",
+  "auxTransvection_mul_fixed",
+  "finrank_quotient_sup_span_singleton",
+  "sup_span_singleton_lt_top",
+  "finrank_mod_auxTransvection_mul_fixed",
+  "mem_transvections_pow_mul_dilatransvections_of_fixedReduce_eq_one",
+  "apply_notMem_sup_of_linearIndependent",
+  "exists_dual_of_fixedReduce_ne_smul",
+  "not_forall_fixedReduce_eq_smul",
+  "mem_transvections_pow_mul_dilatransvections_of_fixedReduce_ne_smul_id",
+  "mem_transvections_pow_mul_dilatransvections_of_not_isExceptional"
+ ],
+ "compiled": true,
+ "size_orig": 13244,
+ "size_flat": 13431,
+ "lines_orig": 501,
+ "lines_flat": 501
+}

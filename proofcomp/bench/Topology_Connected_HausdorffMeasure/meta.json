@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/Topology/Connected/HausdorffMeasure.lean",
+ "n_decls": 10,
+ "helpers": [
+  "lipschitzOnWith_toReal_edist"
+ ],
+ "targets": [
+  "IsPreconnected.edist_ne_top",
+  "IsPreconnected.subset_boundedComponent",
+  "IsPreconnected.le_hausdorffMeasure_of_le_edist",
+  "IsPreconnected.edist_le_hausdorffMeasure",
+  "IsPreconnected.ediam_le_hausdorffMeasure",
+  "IsPreconnected.subsingleton_of_hausdorffMeasure_lt_top",
+  "isTotallyDisconnected_of_hausdorffMeasure_lt_top",
+  "IsPreconnected.totallyBounded_of_hausdorffMeasure_lt_top",
+  "IsPreconnected.isCompact_of_hausdorffMeasure_lt_top_isComplete"
+ ],
+ "compiled": true,
+ "size_orig": 4177,
+ "size_flat": 4129,
+ "lines_orig": 160,
+ "lines_flat": 156
+}

@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/Geometry/Manifold/VectorBundle/ContinuousAlternatingMap.lean",
+ "n_decls": 19,
+ "helpers": [],
+ "targets": [
+  "contMDiffOn_continuousAlternatingMapCoordChange",
+  "chartAt_continuousAlternatingMap",
+  "contMDiffWithinAt_continuousAlternatingMap_bundle",
+  "contMDiffAt_continuousAlternatingMap_bundle",
+  "mdifferentiableOn_continuousAlternatingMapCoordChange",
+  "mdifferentiableWithinAt_continuousAlternatingMap_bundle",
+  "mdifferentiableAt_continuousAlternatingMap_bundle",
+  "ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates",
+  "ContMDiffAt.continuousAlternatingMap_apply_of_inCoordinates",
+  "MDifferentiableWithinAt.continuousAlternatingMap_apply_of_inCoordinates",
+  "MDifferentiableAt.continuousAlternatingMap_apply_of_inCoordinates",
+  "ContMDiffWithinAt.continuousAlternatingMap_bundle_apply",
+  "ContMDiffAt.continuousAlternatingMap_bundle_apply",
+  "ContMDiffOn.continuousAlternatingMap_bundle_apply",
+  "ContMDiff.continuousAlternatingMap_bundle_apply",
+  "MDifferentiableWithinAt.continuousAlternatingMap_bundle_apply",
+  "MDifferentiableAt.continuousAlternatingMap_bundle_apply",
+  "MDifferentiableOn.continuousAlternatingMap_bundle_apply",
+  "MDifferentiable.continuousAlternatingMap_bundle_apply"
+ ],
+ "compiled": true,
+ "size_orig": 12891,
+ "size_flat": 12891,
+ "lines_orig": 482,
+ "lines_flat": 482
+}

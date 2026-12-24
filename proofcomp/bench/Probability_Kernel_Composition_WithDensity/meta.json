@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Probability/Kernel/Composition/WithDensity.lean",
+ "n_decls": 9,
+ "helpers": [
+  "sectR_withDensity"
+ ],
+ "targets": [
+  "withDensity_comp",
+  "compProd_withDensity",
+  "withDensity_compProd",
+  "withDensity_compProd_withDensity",
+  "withDensity_comp_left",
+  "withDensity_comp_right",
+  "compProd_withDensity",
+  "withDensity_compProd"
+ ],
+ "compiled": true,
+ "size_orig": 4458,
+ "size_flat": 4430,
+ "lines_orig": 129,
+ "lines_flat": 126
+}

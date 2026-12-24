@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/LinearAlgebra/Resolvent.lean",
+ "n_decls": 12,
+ "helpers": [
+  "resolventLM_apply_apply",
+  "resolventLM_apply_eq",
+  "resolventLM_sub_resolventLM"
+ ],
+ "targets": [
+  "mem_resolventSet_iff",
+  "_root_.LinearMap.resolventSet_toPMap",
+  "resolventLM_of_notMem_resolventSet",
+  "_root_.LinearMap.resolventLM_toPMap_eq_resolvent",
+  "range_resolventLM",
+  "resolventLM_apply_mem_domain",
+  "smul_resolventLM_apply_sub_apply",
+  "resolventLM_comm",
+  "resolventLM_sub_resolventLM'"
+ ],
+ "compiled": true,
+ "size_orig": 3612,
+ "size_flat": 3735,
+ "lines_orig": 161,
+ "lines_flat": 158
+}

@@ -1,0 +1,1 @@
+Analysis_Polynomial_Sturm {'ok': True, 'problems': [], 'size_orig': 7878, 'size_flat': 25714, 'size_cand': 4514, 'recovery': 1.189, 'ratio_to_orig': 0.573}

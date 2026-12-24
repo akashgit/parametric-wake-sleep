@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/NumberTheory/NumberField/DirichletDensity.lean",
+ "n_decls": 11,
+ "helpers": [
+  "primeIdealZetaSum_def",
+  "hasDirichletDensity_empty"
+ ],
+ "targets": [
+  "primeIdealZetaSum_nonneg",
+  "primeIdealZetaSum_le_card_of_finite",
+  "dirichletDensity_eq_zero_of_not_hasDirichletDensity",
+  "HasDirichletDensity.dirichletDensity_eq",
+  "dirichletDensity_empty",
+  "HasDirichletDensity.nonneg",
+  "dirichletDensity_nonneg",
+  "HasDirichletDensity.le_one",
+  "dirichletDensity_le_one"
+ ],
+ "compiled": true,
+ "size_orig": 2746,
+ "size_flat": 2885,
+ "lines_orig": 148,
+ "lines_flat": 148
+}

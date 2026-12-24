@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/NumberTheory/LSeries/WeakPNT.lean",
+ "n_decls": 18,
+ "helpers": [
+  "ArithmeticFunction.vonMangoldt.tendsto_sum_modEq_div_atTop",
+  "tendsto_card_prime_modEq_mul_log_div_atTop",
+  "tendsto_log_lcmUpto_div_atTop"
+ ],
+ "targets": [
+  "ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop",
+  "tendsto_psi_div_atTop",
+  "isEquivalent_psi_id",
+  "tendsto_theta_div_atTop",
+  "isEquivalent_theta_id",
+  "tendsto_sum_log_prime_modEq_div_atTop",
+  "exists_prime_of_theta_lt",
+  "isEquivalent_primeCounting",
+  "isEquivalent_card_prime_modEq",
+  "eventually_exists_prime_mem_Ioc",
+  "eventually_exists_prime_mem_Ioc_sub",
+  "isEquivalent_nth_prime_succ",
+  "isEquivalent_log_lcmUpto_id",
+  "tendsto_log_primorial_div_atTop",
+  "isEquivalent_log_primorial_id"
+ ],
+ "compiled": true,
+ "size_orig": 6581,
+ "size_flat": 6634,
+ "lines_orig": 249,
+ "lines_flat": 236
+}

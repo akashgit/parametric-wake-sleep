@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "measurableSet_closedInterior",
+  "euclideanHausdorffMeasure_closedInterior_inter_shift_aeEq",
+  "support_euclideanHausdorffMeasure_closedInterior_inter_shift_subset",
+  "euclideanHausdorffMeasure_closedInterior",
+  "euclideanHausdorffMeasure_real_closedInterior",
+  "euclideanHausdorffMeasure_closedInterior_eq_one",
+  "euclideanHausdorffMeasure_closedInterior_real_eq_one",
+  "volume_eq_euclideanHausdorffMeasure_real_closedInterior",
+  "volume_eq_volume_real_closedInterior"
+ ],
+ "compiled": true,
+ "size_orig": 4311,
+ "size_flat": 4311,
+ "lines_orig": 136,
+ "lines_flat": 136
+}

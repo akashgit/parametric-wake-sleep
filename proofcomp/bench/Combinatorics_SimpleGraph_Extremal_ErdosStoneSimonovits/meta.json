@@ -1,0 +1,20 @@
+{
+ "src": "Mathlib/Combinatorics/SimpleGraph/Extremal/ErdosStoneSimonovits.lean",
+ "n_decls": 8,
+ "helpers": [],
+ "targets": [
+  "filter_subset_compl_verts",
+  "between_verts_isBipartiteWith",
+  "degree_between_verts_lt_of_mem_sdiff",
+  "le_card_edgeFinset_between_verts",
+  "card_edgeFinset_between_verts_le",
+  "mul_le_card_filter_mul",
+  "filter.pi.mem_val",
+  "filter.pi.exists_le_card_fiber"
+ ],
+ "compiled": true,
+ "size_orig": 9751,
+ "size_flat": 9751,
+ "lines_orig": 318,
+ "lines_flat": 318
+}

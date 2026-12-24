@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/Tactic/Inclusion/Extension/IntervalDyadicReal/Log.lean",
+ "n_decls": 12,
+ "helpers": [
+  "logSum_spec"
+ ],
+ "targets": [
+  "den_ne_zero",
+  "spec",
+  "div_le_artanh",
+  "artanh_le_div_add",
+  "div_le_pow",
+  "artanh_one_div_bounds",
+  "logTwo_spec",
+  "lowerLog_spec",
+  "logPoint_mem",
+  "log_mem_logPos",
+  "log_mem"
+ ],
+ "compiled": true,
+ "size_orig": 8477,
+ "size_flat": 8470,
+ "lines_orig": 316,
+ "lines_flat": 313
+}

@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Cartan/DynkinType.lean",
+ "n_decls": 19,
+ "helpers": [],
+ "targets": [
+  "dual_A",
+  "dual_B_two",
+  "dual_B",
+  "dual_C",
+  "dual_D",
+  "dual_E\u2086",
+  "dual_E\u2087",
+  "dual_E\u2088",
+  "dual_F\u2084",
+  "dual_G\u2082",
+  "rank_dual",
+  "isOfDynkinType_cartanMatrix",
+  "hasDynkinType",
+  "submatrix_iff",
+  "transpose",
+  "transpose_iff",
+  "submatrix_iff",
+  "transpose",
+  "transpose_iff"
+ ],
+ "compiled": true,
+ "size_orig": 3242,
+ "size_flat": 3242,
+ "lines_orig": 168,
+ "lines_flat": 168
+}

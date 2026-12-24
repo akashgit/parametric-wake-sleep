@@ -1,0 +1,25 @@
+{
+ "src": "Mathlib/MeasureTheory/Constructions/Dieudonne.lean",
+ "n_decls": 13,
+ "helpers": [],
+ "targets": [
+  "measurableSet_def",
+  "measurableSet_of_isClub",
+  "measurableSet_of_not_isStationary",
+  "measurableSet_of_orderTop",
+  "exists_isClub_subset",
+  "measure_eq_one_iff",
+  "measure_eq_zero_iff",
+  "measure_ne_one_iff",
+  "measure_ne_zero_iff",
+  "measure_of_isClub",
+  "measure_of_not_isCofinal",
+  "measure_eq_dirac",
+  "support_measure"
+ ],
+ "compiled": true,
+ "size_orig": 4087,
+ "size_flat": 4087,
+ "lines_orig": 164,
+ "lines_flat": 164
+}

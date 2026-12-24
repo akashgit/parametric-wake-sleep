@@ -1,0 +1,31 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Determinant/Bird/Correctness.lean",
+ "n_decls": 18,
+ "helpers": [
+  "sumFrom_eq_sum_Ico",
+  "sumFrom_fin_tail",
+  "iterate_stepEntry_get_eq_spec",
+  "det_submatrix_removeNth_eq_sign_mul_bminor",
+  "det_bordered_expand",
+  "bminor_eq_zero_of_mem_range",
+  "mem_S_iff",
+  "S_zero",
+  "S_succ_eq_biUnion",
+  "exists_insertNth_mem_S",
+  "paper_eq2",
+  "paper_eq3",
+  "paper_eq5",
+  "paper_eq3_eq5_off_diag",
+  "paper_eq1"
+ ],
+ "targets": [
+  "birdDet_eq_birdDetSpec",
+  "S_zero_eq_singleton",
+  "birdDetSpec_eq_det"
+ ],
+ "compiled": true,
+ "size_orig": 7623,
+ "size_flat": 8056,
+ "lines_orig": 306,
+ "lines_flat": 278
+}

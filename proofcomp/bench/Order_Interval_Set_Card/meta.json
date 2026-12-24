@@ -1,0 +1,30 @@
+{
+ "src": "Mathlib/Order/Interval/Set/Card.lean",
+ "n_decls": 18,
+ "helpers": [],
+ "targets": [
+  "Set.cardinalMk_Icc",
+  "Set.encard_Icc",
+  "Set.ncard_Icc",
+  "Set.cardinalMk_Ico",
+  "Set.encard_Ico",
+  "Set.ncard_Ico",
+  "Set.cardinalMk_Ioo",
+  "Set.encard_Ioo",
+  "Set.ncard_Ioo",
+  "Set.cardinalMk_Ici",
+  "Set.encard_Ici",
+  "Set.ncard_Ici",
+  "Set.cardinalMk_Ioi",
+  "Set.encard_Ioi",
+  "Set.ncard_Ioi",
+  "Set.cardinalMk_uIcc",
+  "Set.encard_uIcc",
+  "Set.ncard_uIcc"
+ ],
+ "compiled": true,
+ "size_orig": 2120,
+ "size_flat": 2120,
+ "lines_orig": 114,
+ "lines_flat": 114
+}

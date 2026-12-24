@@ -1,0 +1,21 @@
+{
+ "src": "Mathlib/LinearAlgebra/ExteriorAlgebra/Product.lean",
+ "n_decls": 9,
+ "helpers": [],
+ "targets": [
+  "prodEquivTensorForwardAux_apply_mul",
+  "prodEquivTensorForward_\u03b9_apply",
+  "map_inl_inr_anticomm",
+  "prodEquivTensorInverse_\u03b9_tmul_one",
+  "prodEquivTensorInverse_one_tmul_\u03b9",
+  "prodEquivTensor_inverse_comp_forward",
+  "prodEquivTensor_forward_comp_inverse",
+  "prodEquivTensor_symm_apply_tmul_\u03b9Multi",
+  "prodEquivTensor_symm_tmul"
+ ],
+ "compiled": true,
+ "size_orig": 3862,
+ "size_flat": 3862,
+ "lines_orig": 122,
+ "lines_flat": 122
+}

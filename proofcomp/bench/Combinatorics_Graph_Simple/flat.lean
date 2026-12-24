@@ -50,6 +50,9 @@ lemma Adj.ne [G.Loopless] (hxy : G.Adj u v) : u ≠ v := fun h ↦ G.not_adj_sel
 
 lemma IsLink.ne [G.Loopless] (he : G.IsLink e u v) : u ≠ v := Adj.ne ⟨e, he⟩
 
+lemma loopless_iff_forall_ne_of_adj : G.Loopless ↔ ∀ u v, G.Adj u v → u ≠ v :=
+  ⟨fun _ _ _ h ↦ h.ne, fun h ↦ ⟨fun _ x hex ↦ h x x hex.adj rfl⟩⟩
+
 lemma vertexSet_nontrivial_of_edgeSet_nonempty_of_loopless [G.Loopless] (hE : E(G).Nonempty) :
     V(G).Nontrivial := by
   obtain ⟨e, he⟩ := hE
@@ -57,11 +60,9 @@ lemma vertexSet_nontrivial_of_edgeSet_nonempty_of_loopless [G.Loopless] (hE : E(
   exact ⟨x, hxy.left_mem, y, hxy.right_mem, hxy.adj.ne⟩
 
 lemma Loopless.anti [hG : G.Loopless] (hle : H ≤ G) : H.Loopless := by
-    have h1 : ∀ {G : Graph α β} {u v : α}, G.Loopless ↔ ∀ u v, G.Adj u v → u ≠ v := by
-        intro G u v
-        exact ⟨fun _ _ _ h ↦ h.ne, fun h ↦ ⟨fun _ x hex ↦ h x x hex.adj rfl⟩⟩
-    rw [h1] at hG ⊢
-    exact fun x y hxy ↦ hG x y <| hxy.mono hle
+  rw [loopless_iff_forall_ne_of_adj] at hG ⊢
+  exact fun x y hxy ↦ hG x y <| hxy.mono hle
+
 @[simp]
 lemma Inc.isNonloopAt [G.Loopless] (h : G.Inc e u) : G.IsNonloopAt e u :=
   h.isLoopAt_or_isNonloopAt.resolve_left (Loopless.not_isLoopAt _ _)

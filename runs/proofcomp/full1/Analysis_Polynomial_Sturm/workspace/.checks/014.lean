@@ -1,0 +1,123 @@
+module
+
+public import Mathlib.Algebra.Polynomial.Sturm.Sequence
+public import Mathlib.Analysis.Polynomial.CauchyIndex
+
+import Mathlib.Analysis.Polynomial.Order
+
+open List RatFunc Set SignType Topology
+open scoped Finset
+
+public noncomputable section
+
+namespace Polynomial
+
+variable {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+
+lemma L1 (l : a ≤ b) (h : ∀ s ∈ sturmSeq p q, eval a s ≠ 0 ∧ eval b s ≠ 0) :
+    cauchyIndex (q.toRatFunc / p.toRatFunc) a b =
+      sturmSignVariations p q (sign ∘ eval a) - sturmSignVariations p q (sign ∘ eval b) := by
+  simp only [sturmSignVariations, ← List.map_map, signVariations_map_sign]
+  induction p, q using sturmSeq.induct with
+  | case1 => simp
+  | case2 p q hp ih =>
+    obtain rfl | hq := eq_or_ne q 0
+    · simp [sturmSeq_cons hp]
+    simp only [sturmSeq_cons hp, sturmSeq_cons hq, forall_mem_cons, map_cons] at h ih ⊢
+    obtain ⟨⟨u, v⟩, ⟨w, z⟩, k⟩ := h
+    have S {x y : ℝ} (i : x ≠ 0) (j : y ≠ 0) :
+        2 * (if sign x = sign y then 0 else 1 : ℤ) = 1 - sign (x * y) := by
+      rcases i.lt_or_gt with i | i <;> rcases j.lt_or_gt with j | j <;>
+        simp [sign_mul, sign_neg, sign_pos, i, j]
+    have := two_mul_cauchyIndex_div_add_cauchyIndex_div l u w v z
+    rw [← cauchyIndex_div_mod] at ih
+    rw [signVariations_cons_cons_of_ne_zero _ u w, signVariations_cons_cons_of_ne_zero _ v z]
+    push_cast [eval_mul, toRatFunc, map_neg, neg_div, cauchyIndex_neg, Pi.neg_apply] at this ih ⊢
+    linarith [ih ⟨⟨w, z⟩, k⟩, S u w, S v z]
+
+lemma L2 (l : a < b) (ha : p.eval a ≠ 0) (hb : p.eval b ≠ 0) :
+    tarskiQueryOn p q (Ioo a b) = sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
+      sturmSignVariations p (derivative p * q) (sign ∘ eval b) := by
+  rw [tarskiQueryOn, sum_sign_eval_eq_cauchyIndex]
+  generalize derivative p * q = q
+  have H y : ∀ᶠ x in 𝓝[≠] y, ∀ s ∈ sturmSeq p q, eval x s ≠ 0 :=
+    ((eventually_eval_ne_zero_codiscrete (prod_ne_zero (zero_notMem_sturmSeq p q))).filter_mono
+      (nhdsNE_le_codiscrete y)).mono fun x k s t h =>
+        k (eval_eq_zero_of_dvd_of_eval_eq_zero (dvd_prod t) h)
+  obtain ⟨c, i, I⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1
+    (((H a).filter_mono (nhdsGT_le_nhdsNE a)).and (Ioo_mem_nhdsGT l))
+  have A := I ⟨i, le_rfl⟩
+  obtain ⟨d, j, J⟩ := mem_nhdsLT_iff_exists_Ico_subset.1
+    (((H b).filter_mono (nhdsLT_le_nhdsNE b)).and (Ioo_mem_nhdsLT A.2.2))
+  have B := J ⟨le_rfl, j⟩
+  have E {x} (k : ∀ s ∈ sturmSeq p q, eval x s ≠ 0) := fun h =>
+    k p (mem_sturmSeq_self (by aesop)) (eval_eq_zero_of_dvd_of_eval_eq_zero (denom_div_dvd q p) h)
+  rw [signVariations_sturmSeq_congr ha A.1 fun s t h =>
+      sign_eval_eq_of_forall_ne_zero fun x m => by
+        rw [uIcc_of_le i.le] at m
+        obtain rfl | e := m.1.eq_or_lt
+        exacts [h, (I ⟨e, m.2⟩).1 s t],
+    signVariations_sturmSeq_congr hb B.1 fun s t h =>
+      sign_eval_eq_of_forall_ne_zero fun x m => by
+        rw [uIcc_of_ge j.le] at m
+        obtain rfl | e := m.2.eq_or_lt
+        exacts [h, (J ⟨m.1, e⟩).1 s t],
+    cauchyIndex_congr_of_eval_denom_ne_zero (Ioo_subset_Ioo i.le j.le)
+      (fun x m => E (I m).1) fun x m => E (J m).1]
+  exact L1 _ B.2.1.le fun s t => ⟨A.1 s t, B.1 s t⟩
+
+lemma L3 (h : p.eval a ≠ 0) :
+    tarskiQueryOn p q (Ioi a) = sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
+      sturmSignVariations p (derivative p * q) (sign ∘ leadingCoeff) := by
+  obtain ⟨c, i⟩ := exists_max_root _ (prod_ne_zero (zero_notMem_sturmSeq p (derivative p * q)))
+  obtain ⟨b, j⟩ := exists_gt (max a c)
+  rw [max_lt_iff] at j
+  have R {s} t x m : x < b :=
+    (i x (eval_eq_zero_of_dvd_of_eval_eq_zero (dvd_prod (a := s) t) m)).trans_lt j.2
+  have P := R (mem_sturmSeq_self (by aesop))
+  rw [show tarskiQueryOn p q (Ioi a) = tarskiQueryOn p q (Ioo a b) from
+      Finset.sum_congr (Finset.filter_congr fun x m => by simp [P x (by aesop)]) fun _ _ => rfl,
+    L2 q j.1 h fun h => (P b h).false]
+  congr 1
+  refine congrArg (Nat.cast ∘ signVariations) (map_congr_left fun s t => ?_)
+  rcases (leadingCoeff_ne_zero.2 (ne_zero_of_mem_sturmSeq t)).lt_or_gt with h | h <;>
+    simp [h, h.le, sign_neg, sign_pos, eval_lt_zero_of_roots_lt_of_leadingCoeff_nonpos (R t),
+      zero_lt_eval_of_roots_lt_of_leadingCoeff_nonneg (R t)]
+
+theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
+    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Ioo a b} =
+      sturmSignVariations p (derivative p) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p) (sign ∘ eval b) := by
+  simpa [tarskiQueryOn] using L2 1 hab hpa hpb
+
+theorem card_roots_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (hpa : p.eval a ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Ioi a} =
+      sturmSignVariations p (derivative p) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  simpa [tarskiQueryOn] using L3 1 hpa
+
+theorem card_roots_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (hpb : p.eval b ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Iio b} =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ eval b) := by
+  have h := L3 (p := p.comp (-X)) (a := -b) (comp (-1) (-X)) (by simpa using hpb)
+  rw [tarskiQueryOn_comp_neg_X_Ioi] at h
+  simp [derivative_comp, tarskiQueryOn, sturmSignVariations, sturmSeq_comp_neg_X,
+    Function.comp_def] at h ⊢
+  linarith
+
+theorem card_roots_univ_eq_sturmSignVariations_sub (p : ℝ[X]) :
+    #p.roots.toFinset =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  obtain rfl | hp := eq_or_ne p 0
+  · simp [sturmSignVariations]
+  obtain ⟨a, ha⟩ := Infinite.exists_notMem_finset p.roots.toFinset
+  have h : p.eval a ≠ 0 := by aesop
+  rw [← Finset.card_filter_add_card_filter_not (· ∈ Iio a),
+    Finset.filter_congr fun x m => show x ∉ Iio a ↔ x ∈ Ioi a by simp; grind]
+  push_cast
+  linarith [card_roots_Iio_eq_sturmSignVariations_sub h, card_roots_Ioi_eq_sturmSignVariations_sub h]
+
+end Polynomial

@@ -1,0 +1,27 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/ElementaryRowOperations.lean",
+ "n_decls": 15,
+ "helpers": [],
+ "targets": [
+  "rowScale_one",
+  "rowScale_apply_same",
+  "rowScale_apply_diag_of_ne",
+  "rowScale_apply_ne",
+  "rowScale_mul",
+  "mul_rowScale",
+  "rowScale_mul_rowScale",
+  "map_rowScale",
+  "rowEquivalent_iff_associated_op_op",
+  "RowEquivalent.refl",
+  "RowEquivalent.symm",
+  "RowEquivalent.trans",
+  "rowEquivalent_swap",
+  "rowEquivalent_rowScale",
+  "rowEquivalent_transvection"
+ ],
+ "compiled": true,
+ "size_orig": 2942,
+ "size_flat": 2942,
+ "lines_orig": 155,
+ "lines_flat": 155
+}

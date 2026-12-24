@@ -1,0 +1,23 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Determinant/TotallyNonneg.lean",
+ "n_decls": 11,
+ "helpers": [],
+ "targets": [
+  "IsTotallyNonneg.submatrix",
+  "IsTotallyNonneg.nonneg",
+  "IsTotallyNonneg.transpose",
+  "isTotallyNonneg_transpose_iff",
+  "IsTotallyNonneg.conjTranspose",
+  "isTotallyNonneg_conjTranspose_iff",
+  "IsTotallyNonneg.diagonal",
+  "isTotallyNonneg_diagonal_iff",
+  "IsTotallyNonneg.one",
+  "IsTotallyNonneg.smul",
+  "isTotallyNonneg_smul_iff"
+ ],
+ "compiled": true,
+ "size_orig": 2722,
+ "size_flat": 2722,
+ "lines_orig": 117,
+ "lines_flat": 117
+}

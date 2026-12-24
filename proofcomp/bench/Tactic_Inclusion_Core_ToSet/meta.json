@@ -1,0 +1,27 @@
+{
+ "src": "Mathlib/Tactic/Inclusion/Core/ToSet.lean",
+ "n_decls": 14,
+ "helpers": [
+  "true_of_mem_intervalBool_true"
+ ],
+ "targets": [
+  "ToSet.mem_def",
+  "ToSet.mem_of_eq_of_mem",
+  "ToSet.mem_of_mem_of_eq",
+  "IntervalBool.mem_true_iff",
+  "IntervalBool.mem_false_iff",
+  "IntervalBool.mem_true",
+  "IntervalBool.mem_false",
+  "IntervalBool.mem_undetermined",
+  "IntervalBool.not_mem",
+  "IntervalBool.and_mem",
+  "IntervalBool.or_mem",
+  "true_of_mem_intervalBool_eq_true",
+  "IntervalBool.eq_true_of_isTrue_eq_true"
+ ],
+ "compiled": true,
+ "size_orig": 3467,
+ "size_flat": 3434,
+ "lines_orig": 198,
+ "lines_flat": 197
+}

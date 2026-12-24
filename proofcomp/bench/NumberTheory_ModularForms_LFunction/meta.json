@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/NumberTheory/ModularForms/LFunction.lean",
+ "n_decls": 16,
+ "helpers": [
+  "tendsto_ofComplex_I_mul_atTop_atImInfty",
+  "tendsto_L_nhdsNE_zero",
+  "\u039b_eq_mellin"
+ ],
+ "targets": [
+  "isBigO_comp_ofComplex_I_mul_sub_valueAtInfty",
+  "hasSum_\u039b_of_qExpansion_isBigO",
+  "hasSum_\u039b",
+  "L_apply_of_ne_zero",
+  "L_apply_zero",
+  "continuousAt_L_zero",
+  "hasSum_L_of_hasSum_\u039b",
+  "hasSum_L",
+  "isStrongFEPair",
+  "differentiable_\u039b",
+  "hasSum_\u039b",
+  "differentiable_L",
+  "hasSum_L"
+ ],
+ "compiled": true,
+ "size_orig": 6554,
+ "size_flat": 6474,
+ "lines_orig": 242,
+ "lines_flat": 235
+}

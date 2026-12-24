@@ -1,0 +1,22 @@
+{
+ "src": "Mathlib/Topology/Algebra/Module/IsCompatibleDual.lean",
+ "n_decls": 10,
+ "helpers": [],
+ "targets": [
+  "of_linearEquiv",
+  "continuous_eval",
+  "toStrongDual_apply_apply",
+  "toStrongDual_surjective",
+  "toStrongDual_injective_iff",
+  "equiv_apply_apply",
+  "apply_equiv_symm_apply",
+  "equiv_eq",
+  "isCompatibleDual_and_flip_injective_iff",
+  "IsCompatibleDual.equiv_flip_topDualPairing"
+ ],
+ "compiled": true,
+ "size_orig": 2647,
+ "size_flat": 2647,
+ "lines_orig": 131,
+ "lines_flat": 131
+}

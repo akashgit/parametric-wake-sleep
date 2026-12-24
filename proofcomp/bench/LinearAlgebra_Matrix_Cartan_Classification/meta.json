@@ -1,0 +1,29 @@
+{
+ "src": "Mathlib/LinearAlgebra/Matrix/Cartan/Classification.lean",
+ "n_decls": 17,
+ "helpers": [],
+ "targets": [
+  "IsFiniteCartan.eq_zero_of_addLeaf_A_mulVec_eq_zero",
+  "IsFiniteCartan.hasDynkinType_addLeaf_A",
+  "IsFiniteCartan.mul_add_sum_add_sum_lt_four",
+  "IsFiniteCartan.hasDynkinType_addLeaf_B",
+  "IsFiniteCartan.hasDynkinType_addLeaf_C",
+  "IsFiniteCartan.hasDynkinType_addLeaf_D",
+  "IsFiniteCartan.hasDynkinType_addLeaf_E\u2086",
+  "IsFiniteCartan.hasDynkinType_addLeaf_E\u2087",
+  "IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_E\u2088",
+  "IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F\u2084",
+  "IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_G\u2082",
+  "IsFiniteCartan.hasDynkinType_addLeaf",
+  "dynkinGraph_adj",
+  "dynkinGraph_submatrix",
+  "IsGeneralizedCartan.dynkinGraph_adj",
+  "IsGeneralizedCartan.isIndecomposable_iff_connected",
+  "IsFiniteCartan.hasDynkinType"
+ ],
+ "compiled": true,
+ "size_orig": 13680,
+ "size_flat": 13680,
+ "lines_orig": 422,
+ "lines_flat": 422
+}

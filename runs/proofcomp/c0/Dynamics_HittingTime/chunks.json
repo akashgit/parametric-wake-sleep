@@ -1,0 +1,44 @@
+[
+ {
+  "name": "hittingBtwn_eq_sInf_of_exists",
+  "size0": 254,
+  "size1": 100,
+  "accepted": true
+ },
+ {
+  "name": "notMem_of_lt_hittingBtwn",
+  "size0": 752,
+  "size1": 263,
+  "accepted": true
+ },
+ {
+  "name": "notMem_of_lt_hittingAfter",
+  "size0": 567,
+  "size1": 181,
+  "accepted": true
+ },
+ {
+  "name": "hittingBtwn_eq_end_iff",
+  "size0": 287,
+  "size1": 130,
+  "accepted": true
+ },
+ {
+  "name": "start_le_hittingBtwn_of_exists",
+  "size0": 635,
+  "size1": 159,
+  "accepted": true
+ },
+ {
+  "name": "hittingBtwn_mem_Icc",
+  "size0": 953,
+  "size1": 223,
+  "accepted": true
+ },
+ {
+  "name": "hittingBtwn_mem",
+  "size0": 367,
+  "size1": 178,
+  "accepted": true
+ }
+]

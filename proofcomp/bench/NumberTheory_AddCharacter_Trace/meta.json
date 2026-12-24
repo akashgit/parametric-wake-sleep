@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/NumberTheory/AddCharacter/Trace.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "traceChar_apply",
+  "traceChar_apply_eq_one_iff",
+  "traceChar_eq_one_iff",
+  "mk_traceChar_apply_eq_one",
+  "mk_traceChar_apply_eq_one_add_smul",
+  "compAddChar_traceChar",
+  "compAddChar_traceChar_algebraMap",
+  "map_traceChar_apply_eq_mulShift",
+  "traceChar_apply_algEquiv",
+  "traceChar_ne_one",
+  "isPrimitive_traceChar",
+  "traceChar_apply_pow"
+ ],
+ "compiled": true,
+ "size_orig": 2930,
+ "size_flat": 2930,
+ "lines_orig": 143,
+ "lines_flat": 143
+}

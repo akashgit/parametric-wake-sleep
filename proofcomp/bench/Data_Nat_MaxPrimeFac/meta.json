@@ -1,0 +1,24 @@
+{
+ "src": "Mathlib/Data/Nat/MaxPrimeFac.lean",
+ "n_decls": 12,
+ "helpers": [],
+ "targets": [
+  "maxPrimeFac_zero",
+  "maxPrimeFac_one",
+  "prime_maxPrimeFac_of_one_lt",
+  "maxPrimeFac_dvd",
+  "le_maxPrimeFac",
+  "isGreatest_maxPrimeFac",
+  "isLUB_maxPrimeFac",
+  "maxPrimeFac_le_iff",
+  "maxPrimeFac_mul",
+  "Prime.maxPrimeFac_eq_self",
+  "maxPrimeFac_eq_self_iff",
+  "maxPrimeFac_eq_sSup"
+ ],
+ "compiled": true,
+ "size_orig": 2857,
+ "size_flat": 2857,
+ "lines_orig": 151,
+ "lines_flat": 151
+}
