@@ -1,0 +1,14 @@
+[
+ {
+  "name": "tendsto_intervalIntegral",
+  "size0": 9138,
+  "size1": 2676,
+  "accepted": true
+ },
+ {
+  "name": "integral_Ioi_eq",
+  "size0": 952,
+  "size1": 574,
+  "accepted": true
+ }
+]

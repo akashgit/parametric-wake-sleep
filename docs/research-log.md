@@ -837,10 +837,10 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   | task | Mathlib orig | flattened | **C-full** (from flat) | golf(orig) | **C0 chunked** | new helper lemmas in C-full |
   |---|---|---|---|---|---|---|
   | Euler continued fractions | 8,982 | 13,459 (1.50×) | **3,413 (0.38)** | 4,366 (0.49) | **4,092 (0.46)** | 0 |
-  | Frullani integral | 7,735 | 10,298 (1.33×) | **2,656 (0.34)** | pending | pending | – |
-  | Sturm | 7,878 | 25,714 (3.26×) | **4,514 (0.57)** | 6,033 (0.77) | pending | 3 |
-  | HittingTime | 9,860 | 22,926 (2.33×) | **5,898 (0.60)** | 7,895 (0.80) | pending | 5 |
-  | TotalVariation | 6,980 | 10,129 (1.45×) | **4,673 (0.67)** | – | pending | 4 |
+  | Frullani integral | 7,735 | 10,298 (1.33×) | **2,656 (0.34)** | – | 3,458 (0.45) | – |
+  | Sturm | 7,878 | 25,714 (3.26×) | **4,514 (0.57)** | 6,033 (0.77) | 5,115 (0.65) | 3 |
+  | HittingTime | 9,860 | 22,926 (2.33×) | **5,898 (0.60)** | 7,895 (0.80) | 6,924 (0.70) | 5 |
+  | TotalVariation | 6,980 | 10,129 (1.45×) | **4,673 (0.67)** | – | 5,057 (0.72) | 4 |
 
 - **Observations:**
   1. **Opus compresses far past Mathlib:** 0.34–0.67× of the human/Mathlib original, starting from a 1.3–3.3× blown-up file.
@@ -848,7 +848,7 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   3. **Compression is mostly *stronger automation*, not rediscovered abstraction.**
      - In the Euler final, Opus re-created **none** of the 10 deleted helpers. It found `grind`/`simp` prove them in place and reorganized the dependency structure (for example, deriving `convs_eq_sum` from Mathlib's `determinant` by induction, then `convs_euler` as a corollary).
      - Where it did abstract (3–5 new lemmas), none equals an original helper statement.
-  4. **The chunked no-memory condition is almost as good as the whole-file one** (Euler: 4,092 vs 3,413, a 20% gap). Each chunk shrinks 2–10× locally.
+  4. **The chunked no-memory condition is almost as good as the whole-file one.** C0/C-full = 1.20 (Euler), 1.13 (Sturm), 1.17 (HittingTime), 1.08 (TotalVariation), 1.30 (Frullani), so the gap is 8–30%, and C0 still beats golf(orig) on all three tasks where both exist. Each chunk shrinks 2–10× locally. **The headroom for any cross-chunk memory at Mathlib-file scale is ≤30%.**
 - > [!important] Reading
   > At the scale of one Mathlib file, **Opus plus modern automation removes redundancy without needing memory**, so this benchmark has little headroom for sleep. The sleep-relevant regime needs two properties this setup lacks:
   > - **(a)** proofs that exceed the context;
@@ -894,3 +894,15 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
     
     Agents have no web access, and Read is restricted to the workspace.
   - **Pilot runs launched** on Bessel: full / c0 / text.
+- **RH pilot, interim (2026-12-24 ~04:00):**
+  - **full:** 163,998 (0.82×) after ~15 checks.
+  - **c0 and text:** 2/12 files done after ~1.75 h (~50 min/file; the builds of downstream RH modules dominate). Average shrank 4,260 → ~3,945 (−7%); Basic 27,882 → 23,632 (c0) vs 24,010 (text).
+  
+  **RH code compresses far less per chunk than Mathlib files** (−7–15% vs 2–10×): less padding, deeper redundancy.
+  - **Throughput problem:** 91 files × 50 min ≈ 3 days per condition. **The large condition should use a ~500k-char subtree** (e.g. `New.Spanning.Frames`, 22 files) with 4 checks per file.
+- **C-sleep design (draft):**
+  - **Slept model:** an open Lean-capable prover in the 7–8B class (e.g. a Goedel/DeepSeek/Kimina-prover-style model) with LoRA on the GPU cluster.
+  - **Sleep step** after each file: fine-tune on (statement → verified compressed proof) pairs and library lemmas from accepted files, using the facts recipe (verified-only targets, plus KL on general Lean and the closed-form interference projection).
+  - **Wake:** Opus gets a tool `ask GOAL` that returns k short candidate proofs from the slept prover (cf. read-back), which it can paste and check.
+  - **Comparison** at equal context: C-text with a `library.md` that is grep-retrievable but larger than context.
+  - **Prediction:** sleep helps once the library outgrows what Opus can hold, and when reuse needs *recognition* (which lemma applies) rather than lookup by name.

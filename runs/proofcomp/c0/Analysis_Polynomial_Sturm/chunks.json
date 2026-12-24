@@ -1,0 +1,26 @@
+[
+ {
+  "name": "card_roots_Ioo_eq_sturmSignVariations_sub",
+  "size0": 3582,
+  "size1": 2266,
+  "accepted": true
+ },
+ {
+  "name": "card_roots_Ioi_eq_sturmSignVariations_sub",
+  "size0": 5072,
+  "size1": 906,
+  "accepted": true
+ },
+ {
+  "name": "card_roots_Iio_eq_sturmSignVariations_sub",
+  "size0": 5747,
+  "size1": 1260,
+  "accepted": true
+ },
+ {
+  "name": "card_roots_univ_eq_sturmSignVariations_sub",
+  "size0": 11205,
+  "size1": 575,
+  "accepted": true
+ }
+]

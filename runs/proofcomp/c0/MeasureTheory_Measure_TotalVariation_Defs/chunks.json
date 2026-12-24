@@ -1,0 +1,86 @@
+[
+ {
+  "name": "etvDist_zero_right",
+  "size0": 512,
+  "size1": 103,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_zero_left",
+  "size0": 555,
+  "size1": 106,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_lt_top",
+  "size0": 1057,
+  "size1": 229,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_ne_top_iff",
+  "size0": 356,
+  "size1": 111,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_eq_iSup_finPartition_eNorm",
+  "size0": 488,
+  "size1": 258,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_self",
+  "size0": 259,
+  "size1": 85,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_eq_zero_iff",
+  "size0": 289,
+  "size1": 115,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_restrict_add_compl",
+  "size0": 910,
+  "size1": 452,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_of_ge",
+  "size0": 694,
+  "size1": 338,
+  "accepted": true
+ },
+ {
+  "name": "etvDist_of_le",
+  "size0": 569,
+  "size1": 166,
+  "accepted": true
+ },
+ {
+  "name": "tvDist_eq_iSup_finPartition_abs",
+  "size0": 293,
+  "size1": 259,
+  "accepted": true
+ },
+ {
+  "name": "tvDist_comm",
+  "size0": 536,
+  "size1": 99,
+  "accepted": true
+ },
+ {
+  "name": "tvDist_triangle",
+  "size0": 1104,
+  "size1": 248,
+  "accepted": true
+ },
+ {
+  "name": "tvDist_restrict_add_compl",
+  "size0": 254,
+  "size1": 235,
+  "accepted": true
+ }
+]
