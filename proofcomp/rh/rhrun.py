@@ -103,6 +103,10 @@ def assemble(state, src, dst):
 
 def claude(ws, brief, log):
     env = dict(os.environ, PATH=f"{ws}:" + os.environ["PATH"])
+    if os.path.exists(log):  # keep aborted transcript on resume
+        k = 1
+        while os.path.exists(f"{log}.aborted{k}"): k += 1
+        os.rename(log, f"{log}.aborted{k}")
     with open(log, "w") as tf:
         subprocess.run(["claude", "-p", brief, "--model", "opus", "--output-format", "stream-json", "--verbose",
                         "--allowedTools", "Bash(rcx:*)", "Bash(./rcx:*)", "Read(./**)", "Write(./**)", "Edit(./**)", "Bash(ls:*)",
@@ -137,7 +141,7 @@ def main():
     else:
         order, deps, rel = topo(taskdir); iu = json.load(open(f"{taskdir}/internal_uses.json")); lib = f"{root}/library.md"
         if mode == "text" and not os.path.exists(lib): open(lib, "w").write("# Library\n")
-        log = []
+        cj = f"{runl}/chunks.json"; log = json.load(open(cj)) if os.path.exists(cj) else []  # resume-safe
         for f in order:
             ws = f"{root}/chunk_{f.replace('/', '_')[:-5]}"
             if os.path.exists(f"{ws}/done"): continue

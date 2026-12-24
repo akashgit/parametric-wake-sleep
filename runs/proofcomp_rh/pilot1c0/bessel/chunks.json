@@ -1,0 +1,86 @@
+[
+ {
+  "file": "New/Spanning/Bessel/Average.lean",
+  "size0": 4260,
+  "size1": 3947,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/Basic.lean",
+  "size0": 27882,
+  "size1": 23632,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/LargeFunction.lean",
+  "size0": 25107,
+  "size1": 18122,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/CutTailBound.lean",
+  "size0": 14190,
+  "size1": 9934,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/SchurBound.lean",
+  "size0": 9989,
+  "size1": 5295,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/FillingData.lean",
+  "size0": 16409,
+  "size1": 12370,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/GramSection.lean",
+  "size0": 21595,
+  "size1": 16711,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/MeanValue.lean",
+  "size0": 20147,
+  "size1": 13198,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/SobolevBound.lean",
+  "size0": 21383,
+  "size1": 15401,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellBound.lean",
+  "size0": 22921,
+  "size1": 16025,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellPairing.lean",
+  "size0": 8218,
+  "size1": 4987,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/Orthonormality.lean",
+  "size0": 6777,
+  "size1": 3427,
+  "accepted": true,
+  "problems": []
+ }
+]
