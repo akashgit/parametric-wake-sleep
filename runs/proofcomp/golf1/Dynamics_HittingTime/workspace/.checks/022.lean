@@ -1,0 +1,252 @@
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+@[expose] public section
+
+open Set Classical
+
+namespace Function
+
+variable {ι E F : Type*}
+
+section
+
+variable [Preorder ι] [InfSet ι] {f : ι → E} {A : Set E} {t₀ t₁ : ι}
+
+noncomputable def hittingBtwn (f : ι → E) (A : Set E) (t₀ t₁ : ι) : ι :=
+  if ∃ t ∈ Icc t₀ t₁, f t ∈ A then sInf (Icc t₀ t₁ ∩ f ⁻¹' A) else t₁
+
+noncomputable def hittingAfter (f : ι → E) (A : Set E) (t₀ : ι) : WithTop ι :=
+  if ∃ t, t₀ ≤ t ∧ f t ∈ A then ↑(sInf {t | t₀ ≤ t ∧ f t ∈ A}) else ⊤
+
+lemma hittingBtwn_def (f : ι → E) (A : Set E) (t₀ t₁ : ι) :
+    hittingBtwn f A t₀ t₁ = if ∃ t ∈ Icc t₀ t₁, f t ∈ A then
+      sInf (Icc t₀ t₁ ∩ f ⁻¹' A) else t₁ := rfl
+
+lemma hittingAfter_def (f : ι → E) (A : Set E) (t₀ : ι) :
+    hittingAfter f A t₀ = if ∃ t, t₀ ≤ t ∧ f t ∈ A then
+      ↑(sInf {t | t₀ ≤ t ∧ f t ∈ A}) else ⊤ := rfl
+
+@[simp]
+lemma hittingBtwn_empty (f : ι → E) (t₀ t₁ : ι) : hittingBtwn f ∅ t₀ t₁ = t₁ :=
+  if_neg (by simp)
+
+@[simp]
+lemma hittingAfter_empty (f : ι → E) (t₀ : ι) : hittingAfter f ∅ t₀ = ⊤ :=
+  if_neg (by simp)
+
+lemma hittingBtwn_eq_sInf_of_exists (h : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
+    hittingBtwn f A t₀ t₁ = sInf (Icc t₀ t₁ ∩ f ⁻¹' A) := if_pos h
+
+lemma hittingAfter_eq_sInf_of_exists (h : ∃ t, t₀ ≤ t ∧ f t ∈ A) :
+    hittingAfter f A t₀ = (sInf {t | t₀ ≤ t ∧ f t ∈ A} : ι) := if_pos h
+
+lemma hittingBtwn_eq_sInf_of_mem {t : ι} (ht₀ : t₀ ≤ t) (ht₁ : t ≤ t₁) (hA : f t ∈ A) :
+    hittingBtwn f A t₀ t₁ = sInf (Icc t₀ t₁ ∩ f ⁻¹' A) := if_pos ⟨t, ⟨ht₀, ht₁⟩, hA⟩
+
+lemma hittingAfter_eq_sInf_of_mem {t : ι} (ht : t₀ ≤ t) (hA : f t ∈ A) :
+    hittingAfter f A t₀ = (sInf {t | t₀ ≤ t ∧ f t ∈ A} : ι) := if_pos ⟨t, ht, hA⟩
+
+lemma hittingBtwn_comp (f : ι → E) (g : E → F) (A : Set F) (t₀ t₁ : ι) :
+    hittingBtwn (g ∘ f) A t₀ t₁ = hittingBtwn f (g ⁻¹' A) t₀ t₁ := rfl
+
+lemma hittingAfter_comp (f : ι → E) (g : E → F) (A : Set F) (t₀ : ι) :
+    hittingAfter (g ∘ f) A t₀ = hittingAfter f (g ⁻¹' A) t₀ := rfl
+
+end
+
+section
+
+variable {f : ι → E} {A : Set E} {t₀ t₁ t : ι}
+
+lemma hittingBtwn_of_lt [Preorder ι] [InfSet ι]
+    (h : t₁ < t₀) : hittingBtwn f A t₀ t₁ = t₁ :=
+  if_neg (by grind)
+
+lemma le_hittingBtwn_iff [ConditionallyCompleteLattice ι] :
+    t ≤ hittingBtwn f A t₀ t₁ ↔ t ≤ t₁ ∧ ∀ s ∈ Icc t₀ t₁, f s ∈ A → t ≤ s := by
+  rw [hittingBtwn]
+  split_ifs
+  rw [le_csInf_iff bddBelow_Icc.inter_of_left]
+  exacts [by simp; grind, ‹_›, by grind]
+
+lemma hittingBtwn_le [ConditionallyCompleteLattice ι]
+    (f : ι → E) (A : Set E) (t₀ t₁ : ι) : hittingBtwn f A t₀ t₁ ≤ t₁ :=
+  (le_hittingBtwn_iff.1 le_rfl).1
+
+lemma hittingBtwn_le_of_mem' [ConditionallyCompleteLattice ι]
+    (ht₀ : t₀ ≤ t) (ht₁ : t ≤ t₁) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t :=
+  (le_hittingBtwn_iff.1 le_rfl).2 t ⟨ht₀, ht₁⟩ hA
+
+lemma notMem_of_lt_hittingBtwn [ConditionallyCompleteLattice ι]
+    (ht₀ : t₀ ≤ t) (ht : t < hittingBtwn f A t₀ t₁) : f t ∉ A :=
+  fun hA ↦ ht.not_ge (hittingBtwn_le_of_mem' ht₀ (by grind [hittingBtwn_le]) hA)
+
+lemma le_hittingBtwn [ConditionallyCompleteLattice ι]
+    (ht₁ : t ≤ t₁) (h : ∀ s ∈ Icc t₀ t₁, f s ∈ A → t ≤ s) : t ≤ hittingBtwn f A t₀ t₁ :=
+  le_hittingBtwn_iff.2 ⟨ht₁, h⟩
+
+lemma le_hittingAfter [ConditionallyCompleteLattice ι]
+    {t : WithTop ι} (h : ∀ s, t₀ ≤ s → f s ∈ A → t ≤ s) :
+    t ≤ hittingAfter f A t₀ := by
+  rw [hittingAfter]
+  split_ifs
+  exacts [WithTop.le_coe_csInf ‹_› fun s ⟨a, b⟩ ↦ h s a b, le_top]
+
+lemma hittingAfter_le_of_mem [ConditionallyCompleteLattice ι]
+    (ht : t₀ ≤ t) (hA : f t ∈ A) : hittingAfter f A t₀ ≤ t :=
+  (if_pos ⟨t, ht, hA⟩).trans_le (mod_cast csInf_le ⟨t₀, fun _ h ↦ h.1⟩ ⟨ht, hA⟩)
+
+lemma notMem_of_lt_hittingAfter [ConditionallyCompleteLattice ι]
+    (ht₀ : t₀ ≤ t) (ht : t < hittingAfter f A t₀) : f t ∉ A :=
+  fun hA ↦ ht.not_ge (hittingAfter_le_of_mem ht₀ hA)
+
+lemma hittingBtwn_eq_end_iff [Preorder ι] [InfSet ι] :
+    hittingBtwn f A t₀ t₁ = t₁ ↔
+      (∃ t ∈ Icc t₀ t₁, f t ∈ A) → sInf (Icc t₀ t₁ ∩ f ⁻¹' A) = t₁ :=
+  ite_eq_right_iff
+
+lemma hittingAfter_eq_top_iff [Preorder ι] [InfSet ι] :
+    hittingAfter f A t₀ = ⊤ ↔ ∀ t, t₀ ≤ t → f t ∉ A := by
+  simp [hittingAfter]
+
+lemma hittingBtwn_of_le [ConditionallyCompleteLattice ι]
+    (h : t₁ ≤ t₀) : hittingBtwn f A t₀ t₁ = t₁ :=
+  eq_of_forall_le_iff fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+
+lemma start_le_hittingBtwn [ConditionallyCompleteLattice ι]
+    (h : t₀ ≤ t₁) : t₀ ≤ hittingBtwn f A t₀ t₁ :=
+  le_hittingBtwn h fun _ hs _ ↦ hs.1
+
+lemma start_le_hittingAfter [ConditionallyCompleteLattice ι]
+    (f : ι → E) (A : Set E) (t₀ : ι) : t₀ ≤ hittingAfter f A t₀ :=
+  le_hittingAfter fun _ ht _ ↦ mod_cast ht
+
+lemma start_le_hittingBtwn_of_exists [ConditionallyCompleteLattice ι]
+    (h : ∃ t ∈ Icc t₀ t₁, f t ∈ A) : t₀ ≤ hittingBtwn f A t₀ t₁ :=
+  le_hittingBtwn_iff.2 (by grind)
+
+lemma hittingBtwn_mem_Icc [ConditionallyCompleteLattice ι]
+    (h : t₀ ≤ t₁) : hittingBtwn f A t₀ t₁ ∈ Icc t₀ t₁ :=
+  ⟨start_le_hittingBtwn h, hittingBtwn_le ..⟩
+
+lemma hittingBtwn_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (h : ∃ t ∈ Icc t₀ t₁, f t ∈ A) : f (hittingBtwn f A t₀ t₁) ∈ A :=
+  hittingBtwn_eq_sInf_of_exists h ▸ (csInf_mem (s := {t | _}) h).2
+
+lemma hittingAfter_mem [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (h : ∃ t, t₀ ≤ t ∧ f t ∈ A) : f (hittingAfter f A t₀).untopA ∈ A :=
+  hittingAfter_eq_sInf_of_exists h ▸ (csInf_mem (s := {t | _}) h).2
+
+lemma hittingBtwn_mem_of_hittingBtwn_lt [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (h : hittingBtwn f A t₀ t₁ < t₁) : f (hittingBtwn f A t₀ t₁) ∈ A :=
+  hittingBtwn_mem (by grind [hittingBtwn])
+
+lemma hittingAfter_mem_of_ne_top [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (h : hittingAfter f A t₀ ≠ ⊤) : f (hittingAfter f A t₀).untopA ∈ A :=
+  hittingAfter_mem (by grind [hittingAfter])
+
+lemma hittingBtwn_le_of_mem [ConditionallyCompleteLinearOrder ι]
+    (ht₀ : t₀ ≤ t) (hA : f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t :=
+  le_of_forall_le fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+
+lemma le_hittingAfter_iff [ConditionallyCompleteLattice ι] {t : WithTop ι} :
+    t ≤ hittingAfter f A t₀ ↔ ∀ s, t₀ ≤ s → f s ∈ A → t ≤ s :=
+  ⟨fun h _ hs hA ↦ h.trans (hittingAfter_le_of_mem hs hA), le_hittingAfter⟩
+
+lemma hittingBtwn_eq_start [ConditionallyCompleteLattice ι]
+    (h : t₀ ≤ t₁) (hA : f t₀ ∈ A) : hittingBtwn f A t₀ t₁ = t₀ :=
+  eq_of_forall_le_iff fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+
+lemma hittingAfter_eq_start [ConditionallyCompleteLattice ι]
+    (h : f t₀ ∈ A) : hittingAfter f A t₀ = t₀ :=
+  (hittingAfter_le_of_mem le_rfl h).antisymm (start_le_hittingAfter ..)
+
+@[simp]
+lemma hittingBtwn_univ [ConditionallyCompleteLinearOrder ι]
+    (f : ι → E) (t₀ t₁ : ι) : hittingBtwn f univ t₀ t₁ = min t₀ t₁ :=
+  eq_of_forall_le_iff fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+@[simp]
+lemma hittingAfter_univ [ConditionallyCompleteLattice ι]
+    (f : ι → E) (t₀ : ι) : hittingAfter f univ t₀ = t₀ :=
+  hittingAfter_eq_start trivial
+
+lemma hittingBtwn_le_iff_of_exists [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) : hittingBtwn f A t₀ t₁ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A :=
+  ⟨fun h ↦ ⟨_, ⟨start_le_hittingBtwn_of_exists hvisit, h⟩, hittingBtwn_mem hvisit⟩,
+    fun ⟨_, h, hA⟩ ↦ (hittingBtwn_le_of_mem h.1 hA).trans h.2⟩
+
+lemma hittingAfter_le_iff [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι] :
+    hittingAfter f A t₀ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A := by
+  refine ⟨fun h ↦ ?_, fun ⟨_, h, hA⟩ ↦ (hittingAfter_le_of_mem h.1 hA).trans (mod_cast h.2)⟩
+  by_cases hv : ∃ s, t₀ ≤ s ∧ f s ∈ A <;> simp [hittingAfter, hv] at h
+  have := csInf_mem (s := {t | _}) hv
+  grind
+
+lemma hittingBtwn_le_iff_of_lt [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι]
+    (ht : t < t₁) : hittingBtwn f A t₀ t₁ ≤ t ↔ ∃ s ∈ Icc t₀ t, f s ∈ A :=
+  byCases hittingBtwn_le_iff_of_exists fun _ ↦ by grind [hittingBtwn]
+
+lemma hittingBtwn_lt_iff [ConditionallyCompleteLinearOrder ι] (ht : t ≤ t₁) :
+    hittingBtwn f A t₀ t₁ < t ↔ ∃ s ∈ Ico t₀ t, f s ∈ A := by
+  rw [← not_le, le_hittingBtwn_iff]
+  grind
+
+lemma hittingAfter_lt_iff [ConditionallyCompleteLinearOrder ι] :
+    hittingAfter f A t₀ < t ↔ ∃ s ∈ Ico t₀ t, f s ∈ A := by
+  rw [← not_le, le_hittingAfter_iff]
+  simp
+  grind
+
+lemma hittingBtwn_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E) (t₀ t₁ : ι) :
+    Antitone (fun A ↦ hittingBtwn f A t₀ t₁) :=
+  fun _ _ h ↦ le_of_forall_le fun _ ↦ by simp [le_hittingBtwn_iff, subset_def] at *; grind
+
+lemma hittingAfter_set_antitone [ConditionallyCompleteLattice ι] (f : ι → E) (t₀ : ι) :
+    Antitone (fun A ↦ hittingAfter f A t₀) :=
+  fun _ _ h ↦ le_hittingAfter fun _ ht hA ↦ hittingAfter_le_of_mem ht (h hA)
+
+lemma hittingBtwn_end_monotone [ConditionallyCompleteLinearOrder ι]
+    (f : ι → E) (A : Set E) (t₀ : ι) : Monotone (fun t₁ ↦ hittingBtwn f A t₀ t₁) :=
+  fun _ _ h ↦ le_of_forall_le fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+
+lemma hittingBtwn_eq_hittingBtwn_of_exists [ConditionallyCompleteLinearOrder ι] {t₂ : ι}
+    (h : t₁ ≤ t₂) (hvisit : ∃ t ∈ Icc t₀ t₁, f t ∈ A) :
+    hittingBtwn f A t₀ t₁ = hittingBtwn f A t₀ t₂ :=
+  eq_of_forall_le_iff fun _ ↦ by simp [le_hittingBtwn_iff] at *; grind
+
+lemma hittingBtwn_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) (t₁ : ι) :
+    Monotone (fun t₀ ↦ hittingBtwn f A t₀ t₁) :=
+  fun _ _ h ↦ le_of_forall_le fun _ ↦ by simp [le_hittingBtwn_iff]; grind
+
+lemma hittingAfter_start_monotone [ConditionallyCompleteLattice ι] (f : ι → E) (A : Set E) :
+    Monotone (fun t₀ ↦ hittingAfter f A t₀) :=
+  fun _ _ h ↦ le_of_forall_le fun _ ↦ by simp [le_hittingAfter_iff]; grind
+
+end
+
+lemma hittingBtwn_bot_top [CompleteLattice ι] {f : ι → E} {A : Set E} :
+    hittingBtwn f A ⊥ ⊤ = sInf (f ⁻¹' A) :=
+  eq_of_forall_le_iff fun _ ↦ by simp [le_hittingBtwn_iff]
+
+lemma hittingAfter_bot [Preorder ι] [OrderBot ι] [InfSet ι] {f : ι → E} {A : Set E} :
+    hittingAfter f A ⊥ = if ∃ t, f t ∈ A then ↑(sInf (f ⁻¹' A)) else ⊤ := by
+  simp [hittingAfter]
+  rfl
+
+section
+
+variable [ConditionallyCompleteLinearOrder ι] [OrderBot ι] [WellFoundedLT ι]
+    {f : ι → E} {A : Set E} {t₁ t : ι}
+
+lemma hittingBtwn_bot_le_iff (h : ∃ s ≤ t₁, f s ∈ A) :
+    hittingBtwn f A ⊥ t₁ ≤ t ↔ ∃ s ≤ t, f s ∈ A := by
+  simp [hittingBtwn_le_iff_of_exists, h]
+
+lemma hittingAfter_bot_le_iff : hittingAfter f A ⊥ ≤ t ↔ ∃ s ≤ t, f s ∈ A := by
+  simp [hittingAfter_le_iff]
+
+end
+
+end Function

@@ -1,0 +1,157 @@
+/-
+Copyright (c) 2026 Tomaz Mascarenhas. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tomaz Mascarenhas, Pedro Saccomani, Sarah Pereira
+-/
+module
+
+public import Mathlib.Algebra.Polynomial.Sturm.Sequence
+public import Mathlib.Analysis.Polynomial.CauchyIndex
+
+import Mathlib.Analysis.Polynomial.Order
+
+open List RatFunc Set SignType
+open scoped Finset
+
+public section
+
+namespace Polynomial
+
+private theorem signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero {a b : ℝ}
+    {p q : ℝ[X]} (hab : a ≤ b) (h : ∀ s ∈ sturmSeq p q, s.eval a ≠ 0 ∧ s.eval b ≠ 0) :
+    sturmSignVariations p q (sign ∘ eval a) - sturmSignVariations p q (sign ∘ eval b) =
+      cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
+  have hs {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
+      2 * (if sign x = sign y then 0 else 1 : ℤ) = 1 - sign (x * y) := by
+    rcases hx.lt_or_gt with hx | hx <;> rcases hy.lt_or_gt with hy | hy <;>
+      simp [sign_mul, sign_neg, sign_pos, *]
+  simp only [sturmSignVariations, ← List.map_map, signVariations_map_sign]
+  induction p, q using sturmSeq.induct
+  · simp
+  next p q hp ih =>
+    rw [sturmSeq_cons hp] at *
+    obtain rfl | hq := eq_or_ne q 0
+    · simp
+    have ih := ih (h · <| mem_cons_of_mem _ ·)
+    rw [sturmSeq_cons hq] at *
+    rw [← cauchyIndex_div_mod] at ih
+    have ⟨hpa, hpb⟩ := h p (by simp)
+    have ⟨hqa, hqb⟩ := h q (by simp)
+    have := two_mul_cauchyIndex_div_add_cauchyIndex_div hab hpa hqa hpb hqb
+    simp only [map_cons, eval_mul, toRatFunc, map_neg, neg_div, cauchyIndex_neg, Pi.neg_apply,
+      signVariations_cons_cons_of_ne_zero _ hpa hqa,
+      signVariations_cons_cons_of_ne_zero _ hpb hqb] at *
+    push_cast
+    linarith [hs hpa hqa, hs hpb hqb]
+
+theorem signVariations_sturmSeq_sub_eq_cauchyIndex {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+    sturmSignVariations p q (sign ∘ eval a) - sturmSignVariations p q (sign ∘ eval b) =
+      cauchyIndex (q.toRatFunc / p.toRatFunc) a b := by
+  have hr {s} (hs : s ∣ (sturmSeq p q).prod) {x} :=
+    mt (eval_eq_zero_of_dvd_of_eval_eq_zero hs (x := x))
+  have hm s (hs : s ∈ sturmSeq p q) := @hr _ (dvd_prod hs)
+  have hne c := (eventually_eval_ne_zero_codiscrete
+    (prod_ne_zero (zero_notMem_sturmSeq p q))).filter_mono (nhdsNE_le_codiscrete c)
+  obtain ⟨a', ha, hA⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1
+    (Filter.inter_mem (Ioo_mem_nhdsGT hab) ((hne a).filter_mono (nhdsGT_le_nhdsNE a)))
+  have h1 := hA ⟨ha, le_rfl⟩
+  obtain ⟨b', hb, hB⟩ := mem_nhdsLT_iff_exists_Ico_subset.1
+    (Filter.inter_mem (Ioo_mem_nhdsLT h1.1.2) ((hne b).filter_mono (nhdsLT_le_nhdsNE b)))
+  have h2 := hB ⟨le_rfl, hb⟩
+  have hd := (denom_div_dvd q p).trans
+    (dvd_prod (mem_sturmSeq_self (q := q) (by rintro rfl; simp at hpa)))
+  rw [signVariations_sturmSeq_congr hpa (hm · · h1.2) fun s hs hsa =>
+      sign_eval_eq_of_forall_ne_zero fun x hx => by
+        rw [uIcc_of_le ha.le] at hx; obtain rfl | h := hx.1.eq_or_lt
+        exacts [hsa, hm s hs (hA ⟨h, hx.2⟩).2],
+    signVariations_sturmSeq_congr hpb (hm · · h2.2) fun s hs hsb =>
+      sign_eval_eq_of_forall_ne_zero fun x hx => by
+        rw [uIcc_of_ge hb.le] at hx; obtain rfl | h := hx.2.eq_or_lt
+        exacts [hsb, hm s hs (hB ⟨hx.1, h⟩).2],
+    cauchyIndex_congr_of_eval_denom_ne_zero (Ioo_subset_Ioo ha.le hb.le)
+      (fun x hx => hr hd (hA hx).2) fun x hx => hr hd (hB hx).2]
+  exact signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero h2.1.1.le fun s hs =>
+    ⟨hm s hs h1.2, hm s hs h2.2⟩
+
+theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (hab : a < b) (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+    tarskiQueryOn p q (Ioo a b) =
+      sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p * q) (sign ∘ eval b) :=
+  signVariations_sturmSeq_sub_eq_cauchyIndex _ hab hpa hpb ▸ sum_sign_eval_eq_cauchyIndex p q a b
+
+theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
+    (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Ioo a b} =
+      sturmSignVariations p (derivative p) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p) (sign ∘ eval b) := by
+  simpa [tarskiQueryOn] using tarskiQueryOn_Ioo_eq_sturmSignVariations_sub 1 hab hpa hpb
+
+theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (ha : p.eval a ≠ 0) :
+    tarskiQueryOn p q (Ioi a) =
+      sturmSignVariations p (derivative p * q) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p * q) (sign ∘ leadingCoeff) := by
+  have hp := mem_sturmSeq_self (p := p) (q := derivative p * q) (by rintro rfl; simp at ha)
+  obtain ⟨c, hc⟩ := (insert a (sturmSeq p (derivative p * q)).prod.roots.toFinset).bddAbove
+  have hr {s} (hs : s ∈ sturmSeq p (derivative p * q)) x (hx : s.IsRoot x) :=
+    (hc (by simp [zero_notMem_sturmSeq,
+      eval_eq_zero_of_dvd_of_eval_eq_zero (dvd_prod hs) hx])).trans_lt (lt_add_one c)
+  convert tarskiQueryOn_Ioo_eq_sturmSignVariations_sub q ((hc (by simp)).trans_lt (lt_add_one c))
+    ha (hr hp _ · |>.false) using 1
+  · exact Finset.sum_congr (Finset.filter_congr fun x hx => by
+      simp at hx; simp [hr hp x hx.2]) fun _ _ => rfl
+  · unfold sturmSignVariations
+    congr 3
+    exact map_congr_left fun s hs => by
+      rcases (leadingCoeff_ne_zero.2 (ne_zero_of_mem_sturmSeq hs)).lt_or_gt with h | h <;>
+        simp [sign_neg, sign_pos, h, h.le, eval_lt_zero_of_roots_lt_of_leadingCoeff_nonpos (hr hs),
+          zero_lt_eval_of_roots_lt_of_leadingCoeff_nonneg (hr hs)]
+
+theorem card_roots_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (hpa : p.eval a ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Ioi a} =
+      sturmSignVariations p (derivative p) (sign ∘ eval a) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  simpa [tarskiQueryOn] using tarskiQueryOn_Ioi_eq_sturmSignVariations_sub 1 hpa
+
+theorem tarskiQueryOn_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (q : ℝ[X])
+    (hb : p.eval b ≠ 0) :
+    tarskiQueryOn p q (Iio b) =
+      sturmSignVariations p (derivative p * q)
+        (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p * q) (sign ∘ eval b) := by
+  have h := tarskiQueryOn_Ioi_eq_sturmSignVariations_sub (p := p.comp (-X)) ((-q).comp (-X))
+    (a := -b) (by simpa using hb)
+  simp only [show derivative (p.comp (-X)) * (-q).comp (-X) = (derivative p * q).comp (-X) by
+    simp [derivative_comp], tarskiQueryOn_comp_neg_X_Ioi, sturmSignVariations, sturmSeq_comp_neg_X] at h
+  simpa [tarskiQueryOn, Left.sign_neg, neg_eq_iff_eq_neg, Function.comp_def] using h
+
+theorem card_roots_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (hpb : p.eval b ≠ 0) :
+    #{x ∈ p.roots.toFinset | x ∈ Iio b} =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ eval b) := by
+  simpa [tarskiQueryOn] using tarskiQueryOn_Iio_eq_sturmSignVariations_sub 1 hpb
+
+theorem tarskiQueryOn_univ_eq_sturmSignVariations_sub (p q : ℝ[X]) :
+    tarskiQueryOn p q univ =
+      sturmSignVariations p (derivative p * q)
+        (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p * q) (sign ∘ leadingCoeff) := by
+  obtain rfl | hp := eq_or_ne p 0
+  · simp [tarskiQueryOn, sturmSignVariations]
+  obtain ⟨a, ha⟩ := Infinite.exists_notMem_finset p.roots.toFinset
+  have hpa : p.eval a ≠ 0 := by simpa [hp] using ha
+  have : tarskiQueryOn p q univ = tarskiQueryOn p q (Iio a) + tarskiQueryOn p q (Ioi a) := by
+    simp [tarskiQueryOn]
+    rw [← Finset.sum_filter_add_sum_filter_not _ (· < a)]
+    congr 2
+    exact Finset.filter_congr (by grind)
+  linarith [tarskiQueryOn_Iio_eq_sturmSignVariations_sub q hpa,
+    tarskiQueryOn_Ioi_eq_sturmSignVariations_sub q hpa]
+
+theorem card_roots_univ_eq_sturmSignVariations_sub (p : ℝ[X]) :
+    #p.roots.toFinset =
+      sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
+        sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
+  simpa [tarskiQueryOn] using tarskiQueryOn_univ_eq_sturmSignVariations_sub p 1

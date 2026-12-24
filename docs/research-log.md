@@ -838,13 +838,13 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   |---|---|---|---|---|---|---|
   | Euler continued fractions | 8,982 | 13,459 (1.50×) | **3,413 (0.38)** | 4,366 (0.49) | **4,092 (0.46)** | 0 |
   | Frullani integral | 7,735 | 10,298 (1.33×) | **2,656 (0.34)** | pending | pending | – |
-  | Sturm | 7,878 | 25,714 (3.26×) | **4,514 (0.57)** | pending | pending | 3 |
-  | HittingTime | 9,860 | 22,926 (2.33×) | **5,898 (0.60)** | pending | pending | 5 |
+  | Sturm | 7,878 | 25,714 (3.26×) | **4,514 (0.57)** | 6,033 (0.77) | pending | 3 |
+  | HittingTime | 9,860 | 22,926 (2.33×) | **5,898 (0.60)** | 7,895 (0.80) | pending | 5 |
   | TotalVariation | 6,980 | 10,129 (1.45×) | **4,673 (0.67)** | – | pending | 4 |
 
 - **Observations:**
   1. **Opus compresses far past Mathlib:** 0.34–0.67× of the human/Mathlib original, starting from a 1.3–3.3× blown-up file.
-  2. **The redundancy doesn't hurt.** golf(flat) ≤ golf(orig) on Euler (3,413 vs 4,366).
+  2. **The redundancy doesn't hurt; it *helps*.** golf(flat) < golf(orig) on all 3 tasks tested: Euler 3,413 vs 4,366, Sturm 4,514 vs 6,033, HittingTime 5,898 vs 7,895, i.e. 22–25% shorter. A plausible reason: the expanded file exposes every argument locally, so Opus re-proves from scratch, while the original's lemma structure anchors it to the human decomposition. **"Expand, then compress" beats "compress the original"** (n=1 run per cell, but consistent).
   3. **Compression is mostly *stronger automation*, not rediscovered abstraction.**
      - In the Euler final, Opus re-created **none** of the 10 deleted helpers. It found `grind`/`simp` prove them in place and reorganized the dependency structure (for example, deriving `convs_eq_sum` from Mathlib's `determinant` by induction, then `convs_euler` as a corollary).
      - Where it did abstract (3–5 new lemmas), none equals an original helper statement.
@@ -858,3 +858,23 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > 1. **Library-bound benchmark:** chain many files, or a whole Mathlib directory, so the helper library itself exceeds context, and make helpers non-trivial by keeping only those that `grind` can't prove in place.
   > 2. **Slices of the RH certificate**, if public.
   > 3. **Synthetic:** a family of theorems sharing a hard lemma that is only derivable once.
+
+### 2026-12-24: The RH certificate is public, so Step 1/2 can use the real thing
+- **Sources** (all public, after the Opus cutoff):
+  - **Original:** Alpöge's proof, 17.4M lines / 175k files, 2026-11-20. Mirrors on GitHub, e.g. `tamnd/riemann-lean`; the community cleanup is `leanprover-community/riemann-hypothesis`.
+  - **Distilled:** Sernau et al. (Anthropic + Claude) `lsernau/grh-lean`, Apache 2.0, two editions:
+    - `grh/` readable: 803 files, 477k lines incl. blanks, ~300k code;
+    - `grh-compact/`: 794 files, 113k lines (~76k code).
+  - Toolchain: Lean v4.35.0 + Mathlib 56a00585. Build 1–2 h; running locally now.
+- **Structure:** the compact edition is a *restructuring*, not a per-file compression.
+  - Only 74 file paths are shared, and 418/1,621 theorem names.
+  - On shared files it is 2.77× smaller (median 2.9×, up to 9×).
+- **Plan (library-bound benchmark):**
+  - **Unit:** a directory subtree S of the readable edition, sized to exceed Opus's context.
+  - **Fixed:** the exported API (declarations of S used outside S, plus all defs).
+  - **Task:** rewrite S as short as possible such that S compiles with identical exported statements. Dependents then compile because they only see statements; defs are kept verbatim for definitional unfolding.
+  - **Conditions:** C0 chunked (file-at-a-time, no memory), C-text (a carried lemma library), C-sleep (the library consolidated into a trainable Lean prover).
+  - **Reference:** compact/readable ≈ 1/2.8–1/4.
+  
+  This hits both missing properties: the proof exceeds context, and the reusable arguments are deep, not `grind`-able.
+- **Contamination:** none, since Opus 5.5's cutoff is June 2026. Agents must have **no web access** and no read access to the RH repos except their task slice.
