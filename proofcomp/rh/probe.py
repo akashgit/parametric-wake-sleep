@@ -84,7 +84,9 @@ def main():
     n, k, model, url = arg("--n", 40), arg("--k", 4), arg("--model", "goedel"), arg("--url", "http://localhost:8100/v1")
     global CTX; CTX = arg("--ctx", 24000)
     if not os.path.exists(SB): subprocess.run(["cp", "-cR", S.GRH, SB], check=True)
-    its = items(taskdir); random.Random(0).shuffle(its); its = its[:n]
+    its = items(taskdir)
+    if "--files" in sys.argv: fs = sys.argv[sys.argv.index("--files") + 1].split(","); its = [i for i in its if i["file"].split("/")[-1] in fs]
+    random.Random(0).shuffle(its); its = its[:n]
     def one(it):
         text = open(f"{taskdir}/orig/{it['file']}").read(); B = blocks(text)
         code = elide(B[:it["idx"]]) + "\n\n" + it["stmt"] + " := by\n  sorry"

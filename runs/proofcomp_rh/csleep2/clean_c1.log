@@ -1,0 +1,7 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 8402.52it/s]
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 9379.93it/s]
+stats: wake tokens 415688, general tokens 674605
+lam 0.3: general-input energy of update kept 0.427, wake-input energy kept 0.849
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.30s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.30s/it]
+saved cs2/c1/comb

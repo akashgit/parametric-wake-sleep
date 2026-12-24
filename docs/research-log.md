@@ -936,3 +936,25 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
     - Passing proofs are 3× closer to the original length, attempts are 3× shorter, and answers come 9× faster (no plan text; it answers in codebase idiom).
     - Solve rate went 4 → 6 of 60, which is not significant. Everything solved is trivial (orig ≤ 53 chars; the median unsolved theorem is 234 chars).
   - **Meaning:** one epoch of reading teaches the codebase's *vocabulary* (names, tactic idiom) but not the ability to prove its real lemmas. At this size, a slept prover can't act as Opus's proof helper. ==If sleep is to carry Opus's discoveries, the slept model's job should be something weights are good at, like *recognition* (which lemma applies, which tactic closes it), not full proof generation.==
+- > [!important] Course correction (Akash, 2026-12-24)
+  > C-sleep must **apply the method Opus developed** (combination run `final_combined`: self-verified wake → MLP-LoRA sleep with null-space protection + KL → closed-form clean-up `dW·Sf(Sf+λSg)⁻¹`, λ=0.3, repeatable as fine-tune / clean up cycles). It must not be a fine-tuning recipe I design myself. Step 1 above (plain all-linear LoRA on human repo proofs) was off-strategy and is kept only as context.
+- **C-sleep v2: Opus's recipe applied to the prover (2026-12-24)**
+  - **Testing:** whether Opus's sleep method, applied to Opus's verified proof-compression discoveries, makes a prover write shorter or more successful proofs on files it never saw, without hurting general ability.
+  - **How:**
+    - **Wake:** Opus's compressed Bessel files 1–8 (topo order; from pilot1c0, 0.72×). **168 theorems**, each in its compressed-file context. Every proof is verified, because the compressed file compiles.
+      - The prover can't use the doc in context: with Opus's proof in its prompt it still writes its own attempt. So the awake role is Opus, and the prover is the memory.
+      - Re-verifying Opus's proofs in the original files kept only 17 of 83, because they depend on Opus's other edits. So contexts are Opus's files.
+    - **Sleep:** DeepSeek-Prover-V2-7B; MLP-only LoRA r64; LoRA A projected off the top 75% general-input directions; CE on wake targets + token KL to base on general-Lean traces; 3 epochs, 126 steps, ~10 min on 1 H100.
+    - **Clean-up:** λ=0.3. The update keeps **85%** of its energy on wake inputs and **43%** on general inputs (facts run: 96% / 62%).
+    - **Eval:** held-out Bessel files 9–12 (53 theorems, original form) and general Lean (60 theorems from 40 modules outside `New.Spanning`). k=4, compiled. Code: `proofcomp/rh/{csleep_wake,csleep_train,probe}.py`.
+
+    | | Held-out solved /53 | Median passing/orig | General solved /60 | Median passing/orig | Median gen time |
+    |---|---|---|---|---|---|
+    | base | 3 | 14.7× | 5 | 14.5× | 415–458 s |
+    | sleep (grad) | 4 | 2.9× | 5 | 1.2× | 42–71 s |
+    | sleep + clean-up (comb) | 3 | **1.0×** | 3 | 2.2× | 19–42 s |
+
+    - Examples: `mem_fixerBall` orig 7 chars → base 123, grad **5**, comb 7. General (grad): `IsL2Contraction.pi_fin` orig 947 → **150**, `countable_quotient_localLevel` 133 → **71**.
+  - **Result:** the recipe transmits **style**: slept proofs come out at the original length or shorter instead of 15× longer, and 10–20× faster. It does **not** transmit **capability**: solve rates 3/4/3 and 5/5/3 are within noise. The clean-up's protective role couldn't show, because sleep alone did no measurable general damage.
+  - **Meaning:** Opus's method works mechanically on proofs, but with 168 examples and a 7B prover that solves ~5% of this codebase, the bottleneck is the memory model's ability, not consolidation. In the facts world the memory only had to *store*. Here it has to *prove*, and that's a much bigger ask of an 8B model.
+  - **Pilot c0 vs text (10 comparable files):** c0 154,574 → 111,623 (0.722); text → 113,782 (0.736). Text wins 5 of 10 files. Notes don't help at this scale. The 36 KB `library.md` is mostly **checker rules and name lists**, not reusable proof technique. Opus independently found and documented the `rcx` budget-counter bug.

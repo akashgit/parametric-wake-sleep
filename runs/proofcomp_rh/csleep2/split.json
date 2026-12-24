@@ -1,0 +1,18 @@
+{
+ "train": [
+  "New/Spanning/Bessel/Average.lean",
+  "New/Spanning/Bessel/Basic.lean",
+  "New/Spanning/Bessel/LargeFunction.lean",
+  "New/Spanning/Bessel/CutTailBound.lean",
+  "New/Spanning/Bessel/SchurBound.lean",
+  "New/Spanning/Bessel/FillingData.lean",
+  "New/Spanning/Bessel/GramSection.lean",
+  "New/Spanning/Bessel/MeanValue.lean"
+ ],
+ "test": [
+  "New/Spanning/Bessel/SobolevBound.lean",
+  "New/Spanning/Bessel/OpenCellBound.lean",
+  "New/Spanning/Bessel/OpenCellPairing.lean",
+  "New/Spanning/Bessel/Orthonormality.lean"
+ ]
+}

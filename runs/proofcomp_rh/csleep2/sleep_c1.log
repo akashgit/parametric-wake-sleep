@@ -1,0 +1,28 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 10487.30it/s]
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 61.65it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 61.16it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 64.63it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 39.94it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  52%|█████▏    | 11/21 [00:00<00:00, 106.76it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 82.96it/s] 
+null-space model.layers.0.mlp.gate_proj: kept 1024 dims, general energy kept 0.0015
+null-space model.layers.0.mlp.down_proj: kept 2752 dims, general energy kept 0.0045
+null-space model.layers.15.mlp.gate_proj: kept 1024 dims, general energy kept 0.0345
+null-space model.layers.15.mlp.down_proj: kept 2752 dims, general energy kept 0.0335
+wake examples 168 (alts 168), general traces 128, projected LoRA modules 90
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ep 0 step 10/126 ce 1.1893 kl 0.0024 t 232s
+ep 0 step 20/126 ce 0.8585 kl 0.0026 t 281s
+[W1224 21:57:40.961576751 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2432696320 bytes (free: 1931673600, total: 85019590656).
+ep 0 step 30/126 ce 1.1624 kl 0.0040 t 327s
+ep 0 step 40/126 ce 0.6213 kl 0.0036 t 371s
+ep 1 step 50/126 ce 0.5980 kl 0.0038 t 413s
+ep 1 step 60/126 ce 0.6382 kl 0.0025 t 458s
+ep 1 step 70/126 ce 0.7026 kl 0.0029 t 502s
+ep 1 step 80/126 ce 0.5459 kl 0.0032 t 542s
+ep 2 step 90/126 ce 0.6425 kl 0.0026 t 584s
+ep 2 step 100/126 ce 0.5963 kl 0.0027 t 622s
+ep 2 step 110/126 ce 0.6799 kl 0.0033 t 663s
+ep 2 step 120/126 ce 0.5135 kl 0.0025 t 706s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.66s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.66s/it]
+saved cs2/c1/grad
