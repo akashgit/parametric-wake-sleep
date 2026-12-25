@@ -1,5 +1,9 @@
 # RESUME — state of the parametric wake–sleep work (updated 2026-12-25 13:45 EST)
 
+**Repo:** `~/frontier-math/wake-sleep` (https://github.com/akashgit/parametric-wake-sleep).
+**Fresh session:** paste *"Resume the parametric wake–sleep work: read ~/frontier-math/wake-sleep/docs/RESUME.md and the latest entries of the vault note Ideas/Parametric Wake–Sleep, check the in-flight experiments, and continue autonomously."*
+**After a reboot:** first `rsync -a ~/frontier-math/wake-sleep-state/pc/ /tmp/pc/`, then restart the tunnels and drivers below.
+
 If the Mac restarts, everything here lets you pick up. The research ledger (hypotheses, results) is `docs/research-log.md`.
 
 ## Where things live
