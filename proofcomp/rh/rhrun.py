@@ -93,10 +93,24 @@ subgoal from inside a proof works too); it returns up to 15 lemmas usable here, 
 other files whose statements look unrelated. It can be wrong, so check suggestions. Asking is free (does not use checks).
 """
 
+LIBCAP_NOTE = """**`library.md` is capped at {cap} characters** (it is currently near or below that). Anything beyond the cap is cut off and lost. When your additions would exceed it, rewrite the whole file: condense, merge and drop the least useful notes, so the most valuable knowledge survives.
+"""
+
 MEMORY = """
 ## Your library (memory across files)
 `library.md` holds notes that **you** wrote while compressing earlier files of this development: useful lemmas (with their file and exact statement), recurring proof patterns, and tactics that worked or failed. Read it first. Before finishing, **append** what will help with later files (keep it concise; it is all you will remember).
 """
+
+
+LIBCAP = int(sys.argv[sys.argv.index("--libcap") + 1]) if "--libcap" in sys.argv else 0
+SKILL = (lambda v: (v[0], v[1], int(v[2])))(sys.argv[sys.argv.index("--skill") + 1].split(",")) if "--skill" in sys.argv else None   # URL,MODEL,ROUNDS
+SLEEP_EVERY = int(sys.argv[sys.argv.index("--sleep-every") + 1]) if "--sleep-every" in sys.argv else 0
+
+
+def online_sleep(run, tname, cyc):
+    if os.path.exists(f"/tmp/pc/online/{run}/c{cyc}/done.json"): return
+    port = SKILL[0].rsplit(":", 1)[1].split("/")[0]
+    subprocess.run([sys.executable, f"{HERE}/online_sleep.py", run, tname, str(cyc), "--port", port, "--name", SKILL[1], "--gpu", os.environ.get("SKILL_GPU", "0")], check=False)
 
 
 TOOLCFG = dict(index="/tmp/pc/recog/index.json", mem_url=os.environ.get("MEM_URL", "http://localhost:8102/v1"), mem_model=os.environ.get("MEM_MODEL", "mem"), mem_proto=os.environ.get("MEM_PROTO", "chat"))
@@ -184,6 +198,7 @@ def main():
         order, deps, rel = topo(taskdir); iu = json.load(open(f"{taskdir}/internal_uses.json")); lib = f"{root}/library.md"
         if mode == "text" and not os.path.exists(lib): open(lib, "w").write("# Library\n")
         cj = f"{runl}/chunks.json"; log = json.load(open(cj)) if os.path.exists(cj) else []  # resume-safe
+        if SLEEP_EVERY: online_sleep(run, tname, 1)   # seed cycle (Bessel edits only), skipped if done
         for f in order:
             ws = f"{root}/chunk_{f.replace('/', '_')[:-5]}"
             if os.path.exists(f"{ws}/done"): continue
@@ -204,14 +219,33 @@ def main():
                     open(f"{ws}/{t}", "w").write(f'#!/bin/sh\ncd "$(dirname "$0")" && exec python3 {HERE}/libtool.py {sub} "$@"\n'); os.chmod(f"{ws}/{t}", 0o755)
             s0 = S.size(open(f"{state}/{f}").read())
             for _try in range(2):  # retry once if the session died without doing anything (e.g. 128k output-token cap)
-                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=(MEMORY if mode == "text" else "") + "".join(TOOLS[t] for t in tools)), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=((MEMORY + (LIBCAP_NOTE.format(cap=LIBCAP) if LIBCAP else "")) if mode == "text" else "") + "".join(TOOLS[t] for t in tools)), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
                 if os.path.isdir(f"{ws}/.checks") and os.listdir(f"{ws}/.checks"): break
                 if S.size(open(f"{ws}/src/{f}").read()) != s0: break
             cand = f"{root}/tmpcand"; assemble(state, f"{ws}/src", cand)
             r = S.check(taskdir, sb, cand, extra=f"{ws}/extra.json"); s1 = S.size(open(f"{ws}/src/{f}").read()); acc = r["ok"] and s1 < s0
-            if acc: shutil.copy(f"{ws}/src/{f}", f"{state}/{f}")
-            if mode == "text" and os.path.exists(f"{ws}/library.md"): shutil.copy(f"{ws}/library.md", lib)
-            log.append(dict(file=f, size0=s0, size1=s1 if acc else s0, accepted=acc, problems=r["problems"][:3])); print(log[-1], flush=True)
+            if acc:
+                shutil.copy(f"{ws}/src/{f}", f"{state}/{f}")
+                os.makedirs(os.path.dirname(f"{root}/opus/{f}"), exist_ok=True); shutil.copy(f"{ws}/src/{f}", f"{root}/opus/{f}")   # Opus's own version (sleep data)
+            if mode == "text" and os.path.exists(f"{ws}/library.md"):
+                L = open(f"{ws}/library.md").read()
+                if LIBCAP and len(L) > LIBCAP: L = L[:LIBCAP] + "\n[library truncated at the cap]\n"   # hard cap: overflow is lost
+                open(lib, "w").write(L)
+            rec = dict(file=f, size0=s0, size1=s1 if acc else s0, accepted=acc, problems=r["problems"][:3])
+            if mode == "text": rec["lib_chars"] = len(open(lib).read())
+            if SKILL and acc:   # skills-memory post-pass: the slept prover rewrites proofs in Opus's accepted file (Lean-verified), then re-check
+                import dream as D
+                D.MODE = "shorten"; url, model, rounds = SKILL
+                bak = open(f"{state}/{f}").read(); sk0 = S.size(bak)
+                with open(f"{runl}/skill_{f.replace('/', '_')[:-5]}.jsonl", "w") as lg:
+                    for _ in range(rounds):
+                        txt, saved = D.dream_file(f"{state}/{f}", sb, url, model, 4, 40, lg); open(f"{state}/{f}", "w").write(txt)
+                        if saved == 0: break
+                r2 = S.check(taskdir, sb, state, extra=f"{ws}/extra.json")
+                if not r2["ok"]: open(f"{state}/{f}", "w").write(bak)
+                rec.update(size_opus=sk0, size1=S.size(open(f"{state}/{f}").read()), skill_ok=r2["ok"])
+            log.append(rec); print(log[-1], flush=True)
+            if SLEEP_EVERY and acc and sum(x["accepted"] for x in log) % SLEEP_EVERY == 0: online_sleep(run, tname, sum(x["accepted"] for x in log) // SLEEP_EVERY + 1)
             json.dump(log, open(f"{runl}/chunks.json", "w"), indent=1); open(f"{ws}/done", "w").write("")
         r = S.check(taskdir, sb, state); final = state
         if mode == "text": shutil.copy(lib, f"{runl}/library.md")

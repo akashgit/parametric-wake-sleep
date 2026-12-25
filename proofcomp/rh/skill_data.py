@@ -45,35 +45,50 @@ def norm(s):
     return re.sub(r"\s+", " ", S.strip_comments(s)).strip()
 
 
-def main():
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True)
-    hold = set((P.arg("--holdout", "SobolevBound.lean,OpenCellBound.lean,OpenCellPairing.lean,Orthonormality.lean")).split(","))
+def pairs(task, rel, new, run, seen):
+    """(long proof -> Opus's shorter proof) records for one compressed file vs its original."""
+    _, D0 = decls(open(f"{TASKS}/{task}/orig/{rel}").read()); B1, D1 = decls(new); out = []
+    for name, (i, stmt1, p1) in D1.items():
+        if name not in D0: continue
+        _, stmt0, p0 = D0[name]; s0, s1 = S.size(p0), S.size(p1)
+        if norm(stmt0) != norm(stmt1) or s0 < 40 or s1 > 0.9 * s0 or S.BANNED.search(S.strip_comments(p1)): continue
+        key = (rel, name, norm(p1))
+        if key in seen: continue
+        seen.add(key)
+        out.append(dict(user=shorten_prompt(B1[:i], stmt1, p0), alts=[f"```lean4\n{stmt1} :={p1.rstrip()}\n```"],
+                        file=rel, name=name, size_orig=s0, size_new=s1, run=run))
+    return out
+
+
+def collect(hold, tasks=None, runs_glob="*"):
     seen, recs, st = set(), [], {}
-    for tgz in sorted(glob.glob(f"{RUNS}/*/*/final_src.tar.gz")):
+    for tgz in sorted(glob.glob(f"{RUNS}/{runs_glob}/*/final_src.tar.gz")):
         run, task = tgz.split("/")[-3:-1]
-        if not os.path.isdir(f"{TASKS}/{task}/orig"): continue
+        if not os.path.isdir(f"{TASKS}/{task}/orig") or (tasks and task not in tasks): continue
         tf = tarfile.open(tgz); n = 0
         for m in tf.getmembers():
             if not m.name.endswith(".lean"): continue
             rel = m.name.lstrip("./"); fn = rel.split("/")[-1]
             if fn in hold or not os.path.exists(f"{TASKS}/{task}/orig/{rel}"): continue
-            new = tf.extractfile(m).read().decode()
-            _, D0 = decls(open(f"{TASKS}/{task}/orig/{rel}").read()); B1, D1 = decls(new)
-            for name, (i, stmt1, p1) in D1.items():
-                if name not in D0: continue
-                _, stmt0, p0 = D0[name]; s0, s1 = S.size(p0), S.size(p1)
-                if norm(stmt0) != norm(stmt1) or s0 < 40 or s1 > 0.9 * s0 or S.BANNED.search(S.strip_comments(p1)): continue
-                key = (rel, name, norm(p1))
-                if key in seen: continue
-                seen.add(key); n += 1
-                recs.append(dict(user=shorten_prompt(B1[:i], stmt1, p0), alts=[f"```lean4\n{stmt1} :={p1.rstrip()}\n```"],
-                                 file=rel, name=name, size_orig=s0, size_new=s1, run=run))
+            r = pairs(task, rel, tf.extractfile(m).read().decode(), run, seen); recs += r; n += len(r)
         st[f"{run}/{task}"] = n
+    return recs, st, seen
+
+
+def write(out, recs, st):
+    os.makedirs(out, exist_ok=True)
     with open(f"{out}/wake.jsonl", "w") as fo:
         for r in recs: fo.write(json.dumps(r) + "\n")
     st["total"] = len(recs); st["chars_saved_mean"] = sum(r["size_orig"] - r["size_new"] for r in recs) / max(1, len(recs))
     st["ratio_mean"] = sum(r["size_new"] / r["size_orig"] for r in recs) / max(1, len(recs))
     json.dump(st, open(f"{out}/stats.json", "w"), indent=1); print(json.dumps(st, indent=1))
+
+
+def main():
+    out = sys.argv[1]
+    hold = set((P.arg("--holdout", "SobolevBound.lean,OpenCellBound.lean,OpenCellPairing.lean,Orthonormality.lean")).split(","))
+    tasks = set(P.arg("--tasks", "").split(",")) - {""}
+    recs, st, _ = collect(hold, tasks or None); write(out, recs, st)
 
 
 if __name__ == "__main__":
