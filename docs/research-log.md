@@ -1243,3 +1243,20 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > - ablation with the pre-clean model (grad);
   > - dream round 2: does repeated application compound?
   > - cycle 2 of the recipe on more Opus edits (frames2, bessel4) once those runs finish.
+  > **Ablation and iteration (11:35):**
+  >
+  > | prover / round | state | proofs shortened | chars saved |
+  > |---|---|---|---|
+  > | grad (sleep only, no clean-up) | original | 26 / 48 | 1,757 |
+  > | comb (sleep + clean-up) | original | 24 / 48 | 1,846 |
+  > | grad | Opus-compressed | 4 / 22 | 72 |
+  > | comb, **round 2** (on round-1 output) | original | 14 / 48 | +502 (total 2,348; files 59,299 → 56,951) |
+  >
+  > - **Clean-up costs no skill.** Grad and comb are equal within noise, even though clean-up removed ~46% of the update's general-input energy. Here clean-up kept the useful part of the update, as it did for facts.
+  > - **Repeated dreaming compounds, with diminishing returns:** round 2 adds 27% of round 1. Round 3 is running.
+  > - Iterating a weak but skilled prover against Lean is a cheap way to get a fixed point. It is still far from Opus (19k saved), which restructures across declarations (helper lemmas, factoring). The prover only rewrites one proof at a time.
+  > **Round 3 (12:40):** +425 characters, 10 proofs (files 56,951 → 56,526).
+  >
+  > Cumulative across rounds: 1,846 → 2,348 → **2,773**. The four held-out files went from 59,299 to 56,526 (0.953) with no Opus involvement, all Lean-verified.
+  >
+  > Rounds 2 and 3 are similar in size, so the fixed point is not reached yet. With k = 4 samples per round, each round is partly a re-roll. Round 4 is running.

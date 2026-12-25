@@ -1,0 +1,53 @@
+{'file': 'OpenCellPairing.lean', 'idx': 7, 'size0': 74, 'size1': 69, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'OpenCellPairing.lean', 'idx': 8, 'size0': 92, 'size1': 92, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'OpenCellPairing.lean', 'idx': 10, 'size0': 187, 'size1': 187, 'n_cand': 2, 'n_shorter': 0}
+{'file': 'OpenCellPairing.lean', 'idx': 11, 'size0': 2108, 'size1': 1994, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellPairing.lean', 'idx': 12, 'size0': 1427, 'size1': 1427, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellPairing.lean', 'idx': 15, 'size0': 917, 'size1': 908, 'n_cand': 3, 'n_shorter': 1}
+== OpenCellPairing.lean: 7978 -> 7850
+{'file': 'OpenCellBound.lean', 'idx': 6, 'size0': 55, 'size1': 55, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'OpenCellBound.lean', 'idx': 8, 'size0': 1558, 'size1': 1558, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellBound.lean', 'idx': 9, 'size0': 685, 'size1': 685, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellBound.lean', 'idx': 10, 'size0': 42, 'size1': 42, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 15, 'size0': 97, 'size1': 97, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 16, 'size0': 66, 'size1': 66, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 17, 'size0': 1507, 'size1': 1507, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'OpenCellBound.lean', 'idx': 18, 'size0': 1954, 'size1': 1954, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellBound.lean', 'idx': 19, 'size0': 980, 'size1': 980, 'n_cand': 4, 'n_shorter': 2}
+{'file': 'OpenCellBound.lean', 'idx': 20, 'size0': 247, 'size1': 247, 'n_cand': 4, 'n_shorter': 2}
+{'file': 'OpenCellBound.lean', 'idx': 21, 'size0': 57, 'size1': 57, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 22, 'size0': 163, 'size1': 149, 'n_cand': 3, 'n_shorter': 2}
+{'file': 'OpenCellBound.lean', 'idx': 23, 'size0': 683, 'size1': 626, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellBound.lean', 'idx': 24, 'size0': 1143, 'size1': 1143, 'n_cand': 3, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 27, 'size0': 517, 'size1': 517, 'n_cand': 2, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 28, 'size0': 190, 'size1': 190, 'n_cand': 2, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 29, 'size0': 137, 'size1': 137, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'OpenCellBound.lean', 'idx': 30, 'size0': 360, 'size1': 330, 'n_cand': 4, 'n_shorter': 2}
+{'file': 'OpenCellBound.lean', 'idx': 31, 'size0': 420, 'size1': 420, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'OpenCellBound.lean', 'idx': 35, 'size0': 3003, 'size1': 3003, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'OpenCellBound.lean', 'idx': 36, 'size0': 792, 'size1': 792, 'n_cand': 3, 'n_shorter': 1}
+== OpenCellBound.lean: 22154 -> 22053
+{'file': 'SobolevBound.lean', 'idx': 6, 'size0': 347, 'size1': 347, 'n_cand': 4, 'n_shorter': 1}
+{'file': 'SobolevBound.lean', 'idx': 7, 'size0': 1520, 'size1': 1486, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 17, 'size0': 44, 'size1': 44, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'SobolevBound.lean', 'idx': 18, 'size0': 667, 'size1': 647, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 19, 'size0': 973, 'size1': 798, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 20, 'size0': 335, 'size1': 335, 'n_cand': 4, 'n_shorter': 1}
+{'file': 'SobolevBound.lean', 'idx': 21, 'size0': 2161, 'size1': 2161, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 23, 'size0': 327, 'size1': 313, 'n_cand': 3, 'n_shorter': 2}
+{'file': 'SobolevBound.lean', 'idx': 24, 'size0': 205, 'size1': 205, 'n_cand': 2, 'n_shorter': 0}
+{'file': 'SobolevBound.lean', 'idx': 25, 'size0': 542, 'size1': 542, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 26, 'size0': 2466, 'size1': 2466, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'SobolevBound.lean', 'idx': 31, 'size0': 63, 'size1': 63, 'n_cand': 1, 'n_shorter': 0}
+{'file': 'SobolevBound.lean', 'idx': 32, 'size0': 262, 'size1': 258, 'n_cand': 2, 'n_shorter': 1}
+{'file': 'SobolevBound.lean', 'idx': 33, 'size0': 1951, 'size1': 1951, 'n_cand': 4, 'n_shorter': 3}
+{'file': 'SobolevBound.lean', 'idx': 34, 'size0': 2038, 'size1': 2038, 'n_cand': 4, 'n_shorter': 4}
+== SobolevBound.lean: 20945 -> 20698
+{'file': 'Orthonormality.lean', 'idx': 5, 'size0': 551, 'size1': 551, 'n_cand': 3, 'n_shorter': 1}
+{'file': 'Orthonormality.lean', 'idx': 6, 'size0': 1241, 'size1': 1241, 'n_cand': 4, 'n_shorter': 2}
+{'file': 'Orthonormality.lean', 'idx': 7, 'size0': 327, 'size1': 319, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'Orthonormality.lean', 'idx': 8, 'size0': 680, 'size1': 680, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'Orthonormality.lean', 'idx': 9, 'size0': 359, 'size1': 349, 'n_cand': 4, 'n_shorter': 4}
+{'file': 'Orthonormality.lean', 'idx': 10, 'size0': 1109, 'size1': 1101, 'n_cand': 4, 'n_shorter': 4}
+== Orthonormality.lean: 6376 -> 6350
+{'ok': True, 'problems': [], 'size_orig': 198878, 'size_cand': 196530, 'ratio_to_orig': 0.988, 'files_size0': 57453, 'files_size1': 56951}
