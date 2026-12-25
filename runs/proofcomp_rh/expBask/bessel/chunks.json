@@ -1,0 +1,39 @@
+[
+ {
+  "file": "New/Spanning/Bessel/SobolevBound.lean",
+  "size0": 21383,
+  "size1": 14150,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellBound.lean",
+  "size0": 22921,
+  "size1": 22921,
+  "accepted": false,
+  "problems": [
+   "build failed (8 error lines)"
+  ]
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellPairing.lean",
+  "size0": 8218,
+  "size1": 4822,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/Orthonormality.lean",
+  "size0": 6777,
+  "size1": 3758,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellBound.lean",
+  "size0": 22921,
+  "size1": 16485,
+  "accepted": true,
+  "problems": []
+ }
+]

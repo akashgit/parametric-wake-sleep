@@ -1,0 +1,30 @@
+[
+ {
+  "file": "New/Spanning/Bessel/SobolevBound.lean",
+  "size0": 21383,
+  "size1": 13531,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellBound.lean",
+  "size0": 22921,
+  "size1": 16543,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/OpenCellPairing.lean",
+  "size0": 8218,
+  "size1": 4932,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/Orthonormality.lean",
+  "size0": 6777,
+  "size1": 3886,
+  "accepted": true,
+  "problems": []
+ }
+]

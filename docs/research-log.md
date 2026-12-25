@@ -1093,3 +1093,70 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > **Meaning:** the bottleneck was the *formulation of sleep* (what the weights are trained to do), not the weights or the size. This vindicates "a lot more thinking has to be done by Opus" on parametric memory.
   >
   > **Next:** plug this memory into Exp B as `mem ask` (H5 proper).
+- > [!note] Exp B: the "both" arm finished; H5-proper launched with the Exp E memory (2026-12-25 06:00)
+  > **Both arm, old memory (grep + generatively slept memory): 38,436 / 59,299 (0.648).** That is between grep alone (0.637) and no tools (0.675). Opus called `mem ask` about once, then relied on `lib search`. So the old memory added nothing.
+  >
+  > **H5 proper.** H5 asks whether a *useful* parametric memory changes how Opus compresses, now that one exists (H11). Two new arms on the same held-out files 9–12, from the same start state:
+  > - `expBask2`: `mem ask` only;
+  > - `expBboth2`: `lib search` + `mem ask`.
+  >
+  > **The memory:** `mem ask` is now backed by `mem_server.py` on GPU1, which serves the Exp E agent's exact pipeline:
+  > - bi-encoder + kNN usage vote + priors;
+  > - cross-encoder rerank of the top 50;
+  > - restricted to the file's import closure;
+  > - about 2 s per query.
+  >
+  > **The brief:** it states the measured numbers ("~56% of needed lemmas in top 10, keyword search ~40%") so Opus can calibrate its trust. That is the honest description.
+  >
+  > **Prediction:** if usage knowledge matters, `expBboth2` < 0.637 (better than grep). If it doesn't, ≈ grep.
+- > [!note] Exp B, old-memory "ask" arm complete (2026-12-25 06:20)
+  > The OpenCellBound rerun was accepted at 16,485.
+  >
+  > **Ask-only total, old generatively slept memory: 39,215 / 59,299 (0.661).**
+  >
+  > | arm | total | ratio |
+  > |---|---|---|
+  > | none | 40,024 | 0.675 |
+  > | old memory only | 39,215 | 0.661 |
+  > | grep + old memory | 38,436 | 0.648 |
+  > | grep | 37,772 | 0.637 |
+  >
+  > The old memory is roughly no better than no tool. Its GPU server is stopped.
+  >
+  > **Early H5-proper behaviour (SobolevBound in progress):**
+  > - memory-only arm: Opus asked the new memory 7 times, including subgoals from inside proofs;
+  > - grep + memory arm: 7 `lib search` calls vs 1 `mem ask`. Opus defaults to text search when it has the choice.
+- > [!warning] H5 proper: NOT SUPPORTED. A memory that retrieves much better than text search does not make Opus compress better (2026-12-25 09:25)
+  > **Testing:** given a parametric memory that measurably knows *usage* (H11: usable R@10 0.56 vs BM25 0.405), does Opus write shorter proofs with it?
+  >
+  > **How:**
+  > - held-out Bessel files 9–12, same start state, budget 6 checks per file;
+  > - one seed per arm;
+  > - six tool arms;
+  > - counted the tool calls in all transcripts.
+  >
+  > | arm | total /59,299 | ratio | `mem ask` | `lib search` |
+  > |---|---|---|---|---|
+  > | none | 40,024 | 0.675 | – | – |
+  > | old memory (generative sleep) | 39,215 | 0.661 | 14 | – |
+  > | **new memory (Exp E, Opus-designed)** | **38,892** | **0.656** | 18 | – |
+  > | grep + old memory | 38,436 | 0.648 | 7 | 36 |
+  > | **grep + new memory** | **38,036** | **0.641** | 7 | 42 |
+  > | grep (text search) | 37,772 | 0.637 | – | 37 |
+  >
+  > Per file, new memory alone vs none: Sobolev 13,531 vs 14,462; OpenCellBound 16,543 vs 16,549; OpenCellPairing 4,932 vs 5,073; Orthonormality 3,886 vs 3,940.
+  >
+  > **Result:**
+  > - Any tool helps a bit (2–6%). Text search is still the best tool.
+  > - The new memory beats the old one by only 0.8% (noise level: two no-tool runs differed by 0.5%).
+  > - Given both tools, Opus asks the memory about once per file and uses grep 9–14 times, whichever memory it has.
+  >
+  > **Meaning (why a +38% retrieval gain buys ~nothing):**
+  > 1. **Wrong relation.** The memory answers "which lemmas did the *original* proof of a goal like this use?". Compression needs "which existing lemma would *replace* a chunk of this proof?". Those are mostly lemmas the original author did *not* use, and usage training is weakest exactly there (unused lemmas: .25 vs .27 for text).
+  > 2. **Opus already has a strong, fast, exact text tool.** Regex over names plus Opus's own naming intuition approximates usage recall well enough. Once it has looked at the code, the memory's edge is in the long tail Opus doesn't query for.
+  > 3. **Retrieval isn't the bottleneck at 4 files of ~60k characters.** Most savings came from local restructuring (tactic golf, merging `have`s, `fun_prop`/`positivity`), not from new lemmas.
+  >
+  > **What this suggests (leaps for next time):**
+  > - Train the memory on the compression relation itself: mine Opus's successful edits across all runs as (proof chunk → replacing lemma or tactic) pairs. Contrastive, same Exp E pipeline.
+  > - Test where text search *structurally* fails: the memory knows usage across a development too large to read, and queries are subgoals with no lexical overlap. Frames (505k characters) is the place; H12 is running there.
+  > - The parametric story is now sharply split. Weights work as an **index** (H11, retrieval); they did not yet work as **knowledge that changes reasoning** (H3/H8 flat, H5 flat).
