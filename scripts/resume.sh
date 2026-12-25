@@ -42,7 +42,7 @@ if [ $need_gpu = 1 ]; then
     say "serving $M on GPU0:8102"
     ssh $GPU "cd ~/wsp/pc && (kill \$(cat serve_skill.pid) 2>/dev/null; bash serve.sh 0 8102 skill $M) < /dev/null > /dev/null 2>&1"
   fi
-  pgrep -f "tun.sh $GPU 8102|tun.sh wsp.minic 8102" >/dev/null || { say "tunnel 8102"; nohup ~/bin/tun.sh $GPU 8102 >/dev/null 2>&1 & }
+  lsof -iTCP:8102 -sTCP:LISTEN >/dev/null 2>&1 || { say "tunnel 8102"; nohup ~/bin/tun.sh $GPU 8102 >/dev/null 2>&1 & }
   pgrep -f online_sleep.py >/dev/null || for i in $(seq 1 30); do curl -s localhost:8102/v1/models | grep -q skill && break; sleep 10; done
 fi
 
