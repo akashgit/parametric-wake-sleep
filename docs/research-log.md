@@ -1176,3 +1176,70 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > A memory that helped compression would have to store *transformations*: recurring factorings, tactic idioms, the helper lemmas Opus keeps re-deriving across files. That is exactly what `library.md` (text memory) stores, and text memory is the one with a positive result (Frames, H12).
   >
   > **Next parametric test, if pursued:** sleep on Opus's own (before → after) proof edits across all runs (a skills memory, not a facts memory). Then check whether a prover with that memory proposes the same restructurings: the dream phase, but trained on the right data.
+- > [!important] Frames run 1 final: text memory wins 21/22 files; overall 0.666 vs 0.773 (2026-12-25 10:15)
+  > **Testing:** does a memory Opus writes for itself (`library.md`) make it compress later files better, on a long development (22 files, 506k characters) with scarce checks (budget 4)?
+  >
+  > **How:** the same 22 Frames files in dependency order:
+  > - **c0**: each file fresh, no memory;
+  > - **text**: Opus reads and appends to `library.md`.
+  >
+  > The two files whose builds broke from a file-table exhaustion (Depth, FiniteShells) were rerun. Their reruns saw the *final* 22-file library, a small advantage for text.
+  >
+  > **Result:**
+  >
+  > | | c0 | text |
+  > |---|---|---|
+  > | total | 390,892 (0.773) | **336,945 (0.666)** |
+  > | files 1–11 | 0.801 | 0.706 |
+  > | files 12–22 | 0.751 | 0.635 |
+  >
+  > Text wins **21/22 files** (sign test p ≈ 5e-6). Excluding the two reruns, it wins 19/20. The one loss is Shells, the smallest file (8k).
+  >
+  > **What is in the memory:** after 22 files it is 116k characters, ~5k per file, in a stable structure Opus invented:
+  > - *process notes* (e.g. "Lean keeps elaborating after an error, so batch risky edits and revert only failures");
+  > - *patterns that PASSED* (e.g. `have h : T := by tac; rw [h]` becomes `rw [show T by tac]`; `simp [foo, h1, h2, h3]` becomes `simp [foo, *]`);
+  > - *patterns that FAILED*;
+  > - a short *lemma catalogue*.
+  >
+  > **Meaning:**
+  > - This is a **skills memory** (transformations that work under this checker), and it is the only memory with a large positive effect.
+  > - It matches the H5 diagnostic: compression is restructuring, so memory of *how* helps and memory of *which lemma* doesn't.
+  > - H12 (memory matters when checks are scarce) is supported on Frames. The replication (frames2) and Bessel at budget 4 are still running.
+  > - **The parametric question becomes concrete.** Can these ~200 patterns, plus the (before → after) edits behind them, be slept into a prover's weights, so the prover applies them itself? The memory also grows linearly: at a few hundred files it would no longer fit in context. That is the regime Akash pointed at.
+- > [!important] SKILLS MEMORY: the first time the slept prover compresses on its own. Sleeping on Opus's edits transmits the *skill* (2026-12-25 11:10)
+  > **Testing:** can Opus's compression *skill* (what `library.md` records in text) be consolidated into the prover's weights with Opus's recipe, so the prover shortens unseen proofs itself? The prior dream phase, after sleeping on Opus's finished proofs, saved **0** characters.
+  >
+  > **How:**
+  > - `skill_data.py`: 296 (long proof → Opus's shorter proof) pairs from every finished run. Held-out Bessel files 9–12 are excluded everywhere. Prompt = the file prefix (statements only) plus the long proof; target = Opus's proof. Mean ratio 0.69.
+  > - `csleep_train.py`, Opus's `final_combined` recipe:
+  >   - sleep: MLP-LoRA, null-space projection, KL; 3 epochs, CE 0.08;
+  >   - clean-up λ = 0.3, which kept 0.917 of the energy along the training-data directions and 0.537 of the general energy.
+  > - `dream.py --mode shorten`: for every proof in the held-out files, k = 4 rewrites. The shortest Lean-verified one is kept. The final subtree check passes in all arms.
+  >
+  > | prover | state | proofs shortened | proof chars saved | extracted candidates (shorter) |
+  > |---|---|---|---|---|
+  > | base 7B | original files 9–12 | 1 / 48 | 1 / 39,475 | 61 (8) |
+  > | **skills-slept 7B (comb)** | original files 9–12 | **24 / 48** | **1,846 (4.7%; 12% on the touched proofs)** | 165 (145) |
+  > | base 7B | Opus-compressed 9–12 | 0 / 22 | 0 | 32 (1) |
+  > | skills-slept 7B (comb) | Opus-compressed 9–12 | 4 / 22 | 53 | 63 (40) |
+  >
+  > (The size metric already ignores comments and whitespace, so these are code savings.)
+  >
+  > **What the accepted edits look like:** exactly `library.md`'s "patterns that passed":
+  > - inline a single-use `have h := …; exact f h` into the term `f (…)`;
+  > - fold `have` into `linarith [show … by simp]`;
+  > - short hypothesis names (`h_kernel` → `hK`);
+  > - drop inferable binder types (`have hK σ y : …`);
+  > - `(stdBasis ℂ (Fin (𝔰.ϱ+1)) (Fin (𝔰.ϱ+1)))` → `(stdBasis ℂ _ _)`.
+  >
+  > These are unseen files, so this is transfer of a transformation, not recall of a proof.
+  >
+  > **Meaning:**
+  > - **The first positive result for weights as *skill* memory.** The same recipe and model that showed no effect when slept on *facts* (H3/H8 flat, H5 flat) gets a 24× increase in proofs shortened when slept on *edits*. The recipe was never the problem; the sleep data was.
+  > - **Size of the effect:** ~10% of Opus's own saving on the original files (Opus: 19,275), with 4 samples per proof and no iteration. On Opus's output it adds only 53: Opus already applied these skills.
+  > - This is the parametric counterpart of the Frames text-memory result, and it gives the route for when `library.md` outgrows context: sleep it into weights.
+  >
+  > **Running:**
+  > - ablation with the pre-clean model (grad);
+  > - dream round 2: does repeated application compound?
+  > - cycle 2 of the recipe on more Opus edits (frames2, bessel4) once those runs finish.

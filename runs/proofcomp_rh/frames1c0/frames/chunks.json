@@ -1,0 +1,156 @@
+[
+ {
+  "file": "New/Spanning/Frames/Lengths.lean",
+  "size0": 14359,
+  "size1": 11961,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Levels.lean",
+  "size0": 23448,
+  "size1": 20686,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/TwoGauges.lean",
+  "size0": 13780,
+  "size1": 11144,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Correlations.lean",
+  "size0": 15263,
+  "size1": 12272,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/QuadricVolumes.lean",
+  "size0": 18059,
+  "size1": 14147,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/QuadricPlancherel.lean",
+  "size0": 13846,
+  "size1": 11197,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Depth.lean",
+  "size0": 30794,
+  "size1": 22290,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Densities.lean",
+  "size0": 22183,
+  "size1": 19371,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/StandardLevel.lean",
+  "size0": 33296,
+  "size1": 28467,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/BesselVector.lean",
+  "size0": 22596,
+  "size1": 17889,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/FiberMeasures.lean",
+  "size0": 17012,
+  "size1": 10546,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/OneFrame.lean",
+  "size0": 24587,
+  "size1": 21019,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/FiniteDepth.lean",
+  "size0": 17802,
+  "size1": 13411,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Gains.lean",
+  "size0": 35843,
+  "size1": 26109,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/Shells.lean",
+  "size0": 8028,
+  "size1": 4235,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/FiniteShells.lean",
+  "size0": 23629,
+  "size1": 19184,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/FixedLines.lean",
+  "size0": 27806,
+  "size1": 21475,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/RealPlaceGauge.lean",
+  "size0": 43059,
+  "size1": 31131,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/RealShells.lean",
+  "size0": 23544,
+  "size1": 18058,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/RealBandLimits.lean",
+  "size0": 24497,
+  "size1": 16909,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/TopCorrelation.lean",
+  "size0": 26188,
+  "size1": 19301,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Frames/TopFloor.lean",
+  "size0": 25972,
+  "size1": 20090,
+  "accepted": true,
+  "problems": []
+ }
+]

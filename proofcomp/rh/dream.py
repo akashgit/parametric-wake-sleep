@@ -2,7 +2,7 @@
 every proof in Opus's compressed files. Each candidate is verified by Lean; the shortest passing candidate replaces the proof.
 Measures the memory's direct contribution to compression beyond Opus alone. Compare base vs slept provers on the same files.
 
-    python dream.py TASKDIR STATE_DIR SANDBOX OUT_DIR --files a.lean,b.lean --url URL --model NAME [--k 4] [--min 40]
+    python dream.py TASKDIR STATE_DIR SANDBOX OUT_DIR --files a.lean,b.lean --url URL --model NAME [--k 4] [--min 40] [--mode prove|shorten]
 STATE_DIR: full compressed subtree (relative paths like New/Spanning/Bessel/X.lean); SANDBOX: a grh copy where STATE is built.
 Writes OUT_DIR/<file> (dreamed version), OUT_DIR/log.jsonl, and verifies the final state with subtree.check.
 """
@@ -10,6 +10,8 @@ import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probe as P, subtree as S
 from flatten import blocks, split_decl
+from skill_data import shorten_prompt
+MODE = sys.argv[sys.argv.index('--mode') + 1] if '--mode' in sys.argv else 'prove'
 
 
 def arg(k, d):
@@ -29,8 +31,11 @@ def dream_file(path, sb, url, model, k, mn, log):
     idxs = [i for i, b in enumerate(B) if split_decl(b) and S.size(split_decl(b)[2]) >= mn]
     def cands(i):
         sd = split_decl(B[i]); stmt = sd[0] + sd[1].rstrip()
-        code = (P.elide(B[:i]) + "\n\n" + stmt + " := by\n  sorry")[-8000:]
-        try: outs = P.gen(url, model, P.PROMPT.format(code=code), k)
+        if MODE == "shorten":   # skills memory: rewrite the current proof shorter (skill_data.SHORTEN, the format it was slept on)
+            prompt = shorten_prompt(B[:i], stmt, sd[2])
+        else:
+            prompt = P.PROMPT.format(code=(P.elide(B[:i]) + "\n\n" + stmt + " := by\n  sorry")[-8000:])
+        try: outs = P.gen(url, model, prompt, k)
         except Exception: outs = []
         import re
         nm = re.search(r"(?:theorem|lemma)\s+(\S+)", sd[0]).group(1)

@@ -1,0 +1,16 @@
+{
+ "expBask/bessel": 32,
+ "expBask2/bessel": 0,
+ "expBboth/bessel": 0,
+ "expBboth2/bessel": 0,
+ "expBgrep/bessel": 0,
+ "expBnone/bessel": 0,
+ "frames1c0/frames": 119,
+ "frames1text/frames": 106,
+ "pilot1c0/bessel": 0,
+ "pilot1full/bessel": 6,
+ "pilot1text/bessel": 33,
+ "total": 296,
+ "chars_saved_mean": 207.66554054054055,
+ "ratio_mean": 0.6879563378585439
+}
