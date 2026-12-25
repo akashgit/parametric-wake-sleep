@@ -81,13 +81,25 @@ Give it a goal statement (Lean syntax); it suggests up to 15 existing lemmas tha
 small model: suggestions can be wrong, so check them. Asking is free (does not use checks).
 """}
 
+if os.environ.get("MEM_PROTO") == "recall":   # H5 proper: the Opus-designed usage memory from Exp E
+    TOOLS["ask"] = """
+## Parametric memory
+```
+mem ask "GOAL"      # recall which existing lemmas proofs of goals like this one actually USE
+```
+A model trained on ~11k (goal, lemmas-its-proof-used) pairs from this whole development. Give it a goal statement (Lean syntax; a
+subgoal from inside a proof works too); it returns up to 15 lemmas usable here, with exact statements. Unlike keyword search it knows
+*usage*: on held-out goals it finds ~56% of the lemmas a proof needs in its top 10 (keyword search: ~40%), especially lemmas from
+other files whose statements look unrelated. It can be wrong, so check suggestions. Asking is free (does not use checks).
+"""
+
 MEMORY = """
 ## Your library (memory across files)
 `library.md` holds notes that **you** wrote while compressing earlier files of this development: useful lemmas (with their file and exact statement), recurring proof patterns, and tactics that worked or failed. Read it first. Before finishing, **append** what will help with later files (keep it concise; it is all you will remember).
 """
 
 
-TOOLCFG = dict(index="/tmp/pc/recog/index.json", mem_url=os.environ.get("MEM_URL", "http://localhost:8102/v1"), mem_model=os.environ.get("MEM_MODEL", "mem"))
+TOOLCFG = dict(index="/tmp/pc/recog/index.json", mem_url=os.environ.get("MEM_URL", "http://localhost:8102/v1"), mem_model=os.environ.get("MEM_MODEL", "mem"), mem_proto=os.environ.get("MEM_PROTO", "chat"))
 
 
 def closure(rel):
@@ -187,7 +199,7 @@ def main():
             open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA='--extra {ws}/extra.json'\n")
             open(f"{ws}/rcx", "w").write(RCX.replace("$EXTRA", "--extra $XTRA").replace(". ./.rcx", ". ./.rcx; XTRA=" + f"{ws}/extra.json")); os.chmod(f"{ws}/rcx", 0o755)
             if tools:
-                json.dump(dict(index=TOOLCFG["index"], closure=closure(f), mem_url=TOOLCFG["mem_url"], mem_model=TOOLCFG["mem_model"]), open(f"{ws}/.tools.json", "w"))
+                json.dump(dict(index=TOOLCFG["index"], closure=closure(f), mem_url=TOOLCFG["mem_url"], mem_model=TOOLCFG["mem_model"], mem_proto=TOOLCFG["mem_proto"], file=f), open(f"{ws}/.tools.json", "w"))
                 for t, sub in [x for x in (("lib", "search"), ("mem", "ask")) if {"lib": "grep", "mem": "ask"}[x[0]] in tools]:
                     open(f"{ws}/{t}", "w").write(f'#!/bin/sh\ncd "$(dirname "$0")" && exec python3 {HERE}/libtool.py {sub} "$@"\n'); os.chmod(f"{ws}/{t}", 0o755)
             s0 = S.size(open(f"{state}/{f}").read())

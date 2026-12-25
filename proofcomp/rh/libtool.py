@@ -2,7 +2,7 @@
 (the only ones usable without new imports).
 
     lib search QUERY...   # text retrieval over the whole RH codebase: regex over full names, then BM25 over statements (top 15)
-    mem ask GOAL          # parametric memory: the recognition-slept prover suggests lemmas for a goal (top 15, with statements)
+    mem ask GOAL          # parametric memory: a model trained on which lemmas proofs actually use suggests lemmas for a goal (top 15)
 
 Config: ./.tools.json  {index, closure:[files], mem_url, mem_model}
 """
@@ -36,7 +36,11 @@ def search(q):
 
 
 def ask(goal):
-    c = cfg(); idx = usable(c); full = json.load(open(c["index"]))
+    c = cfg(); idx = usable(c)
+    if c.get("mem_proto") == "recall":   # Exp E memory: Opus-designed contrastive usage memory (mem_server.py)
+        body = json.dumps(dict(goal=goal, file=c.get("file", "?"), usable=list(idx), k=15)).encode()
+        r = json.load(urllib.request.urlopen(urllib.request.Request(c["mem_url"] + "/recall", body, {"Content-Type": "application/json"}), timeout=300))
+        print(show([n for n in r["top"] if n in idx], idx)); return
     body = json.dumps(dict(model=c["mem_model"], messages=[{"role": "user", "content": RPROMPT.format(stmt=goal)}], n=6, temperature=0.7,
                            max_tokens=400)).encode()
     r = json.load(urllib.request.urlopen(urllib.request.Request(c["mem_url"] + "/chat/completions", body, {"Content-Type": "application/json"}), timeout=300))
