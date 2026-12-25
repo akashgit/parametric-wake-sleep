@@ -1,0 +1,14 @@
+predict_config.json: {"be_run": "runs/be2", "w_stage1": [1.0, 3.0, 3.0, 0.3, 0.1, 0.3, 3.0], "feats": ["d", "knn", "b", "sfp", "sd", "pop", "near"], "rr_run": "runs/rr2", "alpha": 1, "K": 30}
+stage-1 embeddings done 87s
+wrote 300 predictions to pred_val.jsonl in 183s
+
+ returncode 0
+predict.py wall time 184s
+
+Traceback (most recent call last):
+  File "/home/USER/wsp/eagent/run_pred.py", line 9, in <module>
+    assert len(P) == len(V) and all(len(p["top"]) == min(20, len(set(V[p["name"]]["usable"]) - {p["name"]})) for p in P), "format check failed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: format check failed
+
+[GPU time used: 9357/18000 s]

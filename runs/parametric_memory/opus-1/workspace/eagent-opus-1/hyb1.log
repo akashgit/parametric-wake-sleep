@@ -1,0 +1,29 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/USER/wsp/pc/models/DeepSeek-Prover-V2-7B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+memory encoded 63.32216477394104
+dev built 351 93.97241973876953
+val built 288 98.22944402694702
+dev mean allowed 11675.36 pool size dev 299.3333333333333 val 271.3611111111111
+pool coverage (frac targets in pool) dev 0.9523545384656495 val 0.9578957693541028
+BM25 (text only)                                        dev R@10 0.3420 | val R@1 0.0962 R@5 0.2486 R@10 0.3598 R@20 0.4651 | w {'d': np.float64(0.0), 'knn': np.float64(0.0), 'b': np.float64(1.0), 'sfp': np.float64(0.0), 'sd': np.float64(0.0), 'pop': np.float64(0.0), 'near': np.float64(0.0)}
+BM25+struct+pop (text+structure, no model)              dev R@10 0.4404 | val R@1 0.1457 R@5 0.3321 R@10 0.4160 R@20 0.5204 | w {'d': np.float64(0.0), 'knn': np.float64(0.0), 'b': np.float64(1.0), 'sfp': np.float64(0.03), 'sd': np.float64(0.3), 'pop': np.float64(0.3), 'near': np.float64(1.0)}
+dense (model only)                                      dev R@10 0.4785 | val R@1 0.1450 R@5 0.3677 R@10 0.4971 R@20 0.6146 | w {'d': np.float64(1.0), 'knn': np.float64(0.0), 'b': np.float64(0.0), 'sfp': np.float64(0.0), 'sd': np.float64(0.0), 'pop': np.float64(0.0), 'near': np.float64(0.0)}
+kNN-vote via model (model only)                         dev R@10 0.2275 | val R@1 0.0557 R@5 0.1552 R@10 0.2208 R@20 0.3069 | w {'d': np.float64(0.0), 'knn': np.float64(1.0), 'b': np.float64(0.0), 'sfp': np.float64(0.0), 'sd': np.float64(0.0), 'pop': np.float64(0.0), 'near': np.float64(0.0)}
+dense+kNN (model only)                                  dev R@10 0.5076 | val R@1 0.0917 R@5 0.3614 R@10 0.5006 R@20 0.6478 | w {'d': np.float64(1.0), 'knn': np.float64(10.0), 'b': np.float64(0.0), 'sfp': np.float64(0.0), 'sd': np.float64(0.0), 'pop': np.float64(0.0), 'near': np.float64(0.0)}
+dense+kNN+struct+pop (model+structure, no BM25)         dev R@10 0.5537 | val R@1 0.1394 R@5 0.4311 R@10 0.5607 R@20 0.6940 | w {'d': np.float64(1.0), 'knn': np.float64(10.0), 'b': np.float64(0.0), 'sfp': np.float64(1.0), 'sd': np.float64(0.1), 'pop': np.float64(0.3), 'near': np.float64(3.0)}
+dense+BM25                                              dev R@10 0.4932 | val R@1 0.1560 R@5 0.3982 R@10 0.5190 R@20 0.6533 | w {'d': np.float64(1.0), 'knn': np.float64(0.0), 'b': np.float64(3.0), 'sfp': np.float64(0.0), 'sd': np.float64(0.0), 'pop': np.float64(0.0), 'near': np.float64(0.0)}
+HYBRID all                                              dev R@10 0.5640 | val R@1 0.1438 R@5 0.4295 R@10 0.5724 R@20 0.7035 | w {'d': np.float64(1.0), 'knn': np.float64(10.0), 'b': np.float64(1.0), 'sfp': np.float64(1.0), 'sd': np.float64(0.0), 'pop': np.float64(0.3), 'near': np.float64(3.0)}
+VAL hit@10 by target category (n targets):
+  ALL targets                              n= 849 BM25 (text only) 0.317 | BM25+struct+pop (text+ 0.377 | dense (model only) 0.408 | dense+kNN+struct+pop ( 0.490 | HYBRID all 0.499
+  other-file/never-used-in-train           n= 104 BM25 (text only) 0.269 | BM25+struct+pop (text+ 0.048 | dense (model only) 0.327 | dense+kNN+struct+pop ( 0.087 | HYBRID all 0.115
+  other-file/used-in-train                 n= 426 BM25 (text only) 0.136 | BM25+struct+pop (text+ 0.169 | dense (model only) 0.322 | dense+kNN+struct+pop ( 0.359 | HYBRID all 0.369
+  same-file/never-used-in-train            n= 277 BM25 (text only) 0.578 | BM25+struct+pop (text+ 0.765 | dense (model only) 0.542 | dense+kNN+struct+pop ( 0.780 | HYBRID all 0.791
+  same-file/used-in-train                  n=  42 BM25 (text only) 0.548 | BM25+struct+pop (text+ 0.738 | dense (model only) 0.595 | dense+kNN+struct+pop ( 0.905 | HYBRID all 0.857
+time 100.72788310050964
+[GPU time used: 2833/18000 s]

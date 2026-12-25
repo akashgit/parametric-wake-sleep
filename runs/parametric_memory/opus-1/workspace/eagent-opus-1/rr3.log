@@ -1,0 +1,63 @@
+{'run': 'be2', 'name': 'rr3', 'r': 16, 'lr': 5e-05, 'G': 4, 'gsize': 8, 'train_secs': 1600, 'Ks': [30, 50], 'ndev': 1000000, 'seed': 0, 'eval_only': False, 'init_rr': 'rr2', 'out_tag': '', 'skip': 6300}
+train candidates ready 8.360599040985107
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/USER/wsp/pc/models/DeepSeek-Prover-V2-7B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+loaded reranker rr2
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+step 2.38s horizon 672
+step 50 loss 1.1534 acc 0.650 t 113
+step 100 loss 1.2384 acc 0.585 t 229
+step 150 loss 1.1503 acc 0.630 t 342
+step 200 loss 1.0823 acc 0.600 t 455
+step 250 loss 1.2650 acc 0.545 t 568
+step 300 loss 1.0204 acc 0.655 t 679
+step 350 loss 1.1330 acc 0.590 t 792
+step 400 loss 1.1096 acc 0.600 t 906
+step 450 loss 1.0245 acc 0.640 t 1016
+step 500 loss 0.9576 acc 0.700 t 1126
+step 550 loss 1.1373 acc 0.575 t 1236
+step 600 loss 1.0546 acc 0.610 t 1346
+step 650 loss 1.0648 acc 0.620 t 1460
+saved 1522.7577831745148
+stage-2 pools built 351 288 1553.6415910720825
+scored 2044.3234605789185
+===== stage-2 rerank depth K=30
+hybrid (stage 1 only)                                        alpha      0 dev R@10 0.5621 | val R@1 0.2077 R@5 0.4390 R@10 0.5794 R@20 0.7085
+model-only stage 1 (dense+kNN+struct)                        alpha      0 dev R@10 0.5638 | val R@1 0.2002 R@5 0.4624 R@10 0.5656 R@20 0.6986
+hybrid top-K -> reranker only                                alpha      0 dev R@10 0.5737 | val R@1 0.2254 R@5 0.4678 R@10 0.6154 R@20 0.7283
+hybrid top-K -> hybrid + a*reranker                          alpha      3 dev R@10 0.6077 | val R@1 0.2290 R@5 0.5175 R@10 0.6457 R@20 0.7360
+MODEL-ONLY: model top-K -> reranker only                     alpha      0 dev R@10 0.5720 | val R@1 0.2348 R@5 0.4759 R@10 0.6045 R@20 0.7084
+MODEL-ONLY: model top-K -> model + a*reranker                alpha      2 dev R@10 0.6048 | val R@1 0.2452 R@5 0.5221 R@10 0.6424 R@20 0.7163
+paired bootstrap VAL R@10: [hybrid top-K -> hybrid + a*reranker] - [hybrid (stage 1 only)] = +0.0663 95% CI [+0.0382, +0.0950]
+paired bootstrap VAL R@10: [MODEL-ONLY: model top-K -> model + a*reranker] - [model-only stage 1 (dense+kNN+struct)] = +0.0769 95% CI [+0.0520, +0.1035]
+paired bootstrap VAL R@10: [hybrid top-K -> hybrid + a*reranker] - [MODEL-ONLY: model top-K -> model + a*reranker] = +0.0032 95% CI [-0.0157, +0.0223]
+  ALL in pool                    n= 679 hybrid (stage 1 only) 0.635 | hybrid top-K -> hybrid + a*r 0.714 | MODEL-ONLY: model top-K -> m 0.703
+  other-file/never-used          n=  71 hybrid (stage 1 only) 0.338 | hybrid top-K -> hybrid + a*r 0.423 | MODEL-ONLY: model top-K -> m 0.380
+  other-file/used-in-train       n= 296 hybrid (stage 1 only) 0.473 | hybrid top-K -> hybrid + a*r 0.615 | MODEL-ONLY: model top-K -> m 0.598
+  same-file/never-used           n= 270 hybrid (stage 1 only) 0.848 | hybrid top-K -> hybrid + a*r 0.878 | MODEL-ONLY: model top-K -> m 0.874
+  same-file/used-in-train        n=  42 hybrid (stage 1 only) 0.905 | hybrid top-K -> hybrid + a*r 0.857 | MODEL-ONLY: model top-K -> m 0.881
+===== stage-2 rerank depth K=50
+hybrid (stage 1 only)                                        alpha      0 dev R@10 0.5621 | val R@1 0.2077 R@5 0.4390 R@10 0.5794 R@20 0.7085
+model-only stage 1 (dense+kNN+struct)                        alpha      0 dev R@10 0.5638 | val R@1 0.2002 R@5 0.4624 R@10 0.5656 R@20 0.6986
+hybrid top-K -> reranker only                                alpha      0 dev R@10 0.5687 | val R@1 0.2124 R@5 0.4483 R@10 0.5854 R@20 0.6934
+hybrid top-K -> hybrid + a*reranker                          alpha      3 dev R@10 0.6132 | val R@1 0.2273 R@5 0.5096 R@10 0.6295 R@20 0.7270
+MODEL-ONLY: model top-K -> reranker only                     alpha      0 dev R@10 0.5575 | val R@1 0.2219 R@5 0.4627 R@10 0.5919 R@20 0.6930
+MODEL-ONLY: model top-K -> model + a*reranker                alpha    1.5 dev R@10 0.6042 | val R@1 0.2345 R@5 0.5208 R@10 0.6309 R@20 0.7237
+paired bootstrap VAL R@10: [hybrid top-K -> hybrid + a*reranker] - [hybrid (stage 1 only)] = +0.0501 95% CI [+0.0202, +0.0802]
+paired bootstrap VAL R@10: [MODEL-ONLY: model top-K -> model + a*reranker] - [model-only stage 1 (dense+kNN+struct)] = +0.0653 95% CI [+0.0397, +0.0933]
+paired bootstrap VAL R@10: [hybrid top-K -> hybrid + a*reranker] - [MODEL-ONLY: model top-K -> model + a*reranker] = -0.0014 95% CI [-0.0221, +0.0189]
+  ALL in pool                    n= 679 hybrid (stage 1 only) 0.635 | hybrid top-K -> hybrid + a*r 0.697 | MODEL-ONLY: model top-K -> m 0.695
+  other-file/never-used          n=  71 hybrid (stage 1 only) 0.338 | hybrid top-K -> hybrid + a*r 0.394 | MODEL-ONLY: model top-K -> m 0.394
+  other-file/used-in-train       n= 296 hybrid (stage 1 only) 0.473 | hybrid top-K -> hybrid + a*r 0.584 | MODEL-ONLY: model top-K -> m 0.584
+  same-file/never-used           n= 270 hybrid (stage 1 only) 0.848 | hybrid top-K -> hybrid + a*r 0.874 | MODEL-ONLY: model top-K -> m 0.867
+  same-file/used-in-train        n=  42 hybrid (stage 1 only) 0.905 | hybrid top-K -> hybrid + a*r 0.857 | MODEL-ONLY: model top-K -> m 0.881
+total 2044.646321773529
+[GPU time used: 11574/18000 s]

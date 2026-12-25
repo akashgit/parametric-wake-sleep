@@ -1,0 +1,24 @@
+{
+ "be_run": "runs/be2",
+ "w_stage1": [
+  1.0,
+  3.0,
+  3.0,
+  0.3,
+  0.1,
+  0.3,
+  3.0
+ ],
+ "feats": [
+  "d",
+  "knn",
+  "b",
+  "sfp",
+  "sd",
+  "pop",
+  "near"
+ ],
+ "rr_run": "runs/rr3",
+ "alpha": 3,
+ "K": 50
+}

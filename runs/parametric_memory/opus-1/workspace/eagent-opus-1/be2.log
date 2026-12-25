@@ -1,0 +1,50 @@
+{'name': 'be2', 'base': '/home/USER/wsp/pc/models/DeepSeek-Prover-V2-7B', 'init_adapter': 'runs/be1/adapter', 'r': 32, 'alpha': 64, 'lr': 8e-05, 'B': 40, 'tau': 0.04, 'train_secs': 2100, 'epochs': 3, 'p_samefile_neg': 0.5, 'seed': 1, 'use_dev': True, 'max_len': 384, 'dense_neg_run': 'runs/be1', 'p_dense_neg': 0.5, 'n_hard': 2}
+dense negatives mined
+train queries 10798, dev goals 702, val goals 300
+hard negs ready 8.453887939453125
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/USER/wsp/pc/models/DeepSeek-Prover-V2-7B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+trainable params: 74,956,800 || all params: 6,565,892,096 || trainable%: 1.1416
+step time 4.80s -> horizon 437 steps (planned 807)
+ep 0 step 20 loss 1.3077 lr 7.96e-05 t 97s
+ep 0 step 40 loss 1.1514 lr 7.84e-05 t 194s
+ep 0 step 60 loss 1.2635 lr 7.63e-05 t 290s
+ep 0 step 80 loss 1.2880 lr 7.36e-05 t 385s
+ep 0 step 100 loss 1.1541 lr 7.01e-05 t 481s
+ep 0 step 120 loss 1.2538 lr 6.60e-05 t 576s
+ep 0 step 140 loss 1.2593 lr 6.14e-05 t 670s
+ep 0 step 160 loss 1.1988 lr 5.63e-05 t 766s
+ep 0 step 180 loss 1.1655 lr 5.09e-05 t 861s
+ep 0 step 200 loss 1.2244 lr 4.53e-05 t 957s
+ep 0 step 220 loss 1.0927 lr 3.96e-05 t 1051s
+ep 0 step 240 loss 1.2050 lr 3.38e-05 t 1145s
+ep 0 step 260 loss 1.2370 lr 2.82e-05 t 1240s
+ep 1 step 280 loss 0.9980 lr 2.29e-05 t 1334s
+ep 1 step 300 loss 0.9022 lr 1.79e-05 t 1429s
+ep 1 step 320 loss 0.9375 lr 1.33e-05 t 1525s
+ep 1 step 340 loss 0.9412 lr 9.34e-06 t 1619s
+ep 1 step 360 loss 0.9536 lr 5.97e-06 t 1713s
+ep 1 step 380 loss 0.8817 lr 3.31e-06 t 1808s
+ep 1 step 400 loss 0.9693 lr 1.41e-06 t 1903s
+ep 1 step 420 loss 1.0363 lr 2.98e-07 t 1998s
+saved adapter 2095.9274277687073
+docs embedded 2213.6546058654785
+VAL dense R@1 (0.1494323577656911, 288)
+VAL dense R@5 (0.38080748341165005, 288)
+VAL dense R@10 (0.5029651482776483, 288)
+VAL dense R@20 (0.6375163416830083, 288)
+VAL dense R@50 (0.7702540900457567, 288)
+VAL dense R@100 (0.8625664169935003, 288)
+dev embedded 2222.354097366333
+memory embedded 2303.9898221492767
+total 2303.9898653030396
+[GPU time used: 7144/18000 s]

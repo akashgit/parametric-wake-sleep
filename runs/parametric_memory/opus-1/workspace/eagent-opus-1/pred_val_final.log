@@ -1,0 +1,17 @@
+predict_config.json: {"be_run": "runs/be2", "w_stage1": [1.0, 3.0, 3.0, 0.3, 0.1, 0.3, 3.0], "feats": ["d", "knn", "b", "sfp", "sd", "pop", "near"], "rr_run": "runs/rr3", "alpha": 3, "K": 50}
+stage-1 embeddings done 87s
+wrote 300 predictions to pred_val.jsonl in 238s
+
+ returncode 0
+predict.py wall time 240s
+n val 300 n pred 300 distinct val names 294
+duplicate goal names 2 ['New.Filling.over', 'New.Filling.that']
+format anomalies 0
+predict.py VAL usable R@1 = 0.2342 over 288 goals
+predict.py VAL usable R@5 = 0.5086 over 288 goals
+predict.py VAL usable R@10 = 0.6257 over 288 goals
+predict.py VAL usable R@20 = 0.7265 over 288 goals
+ 
+
+
+[GPU time used: 11815/18000 s]

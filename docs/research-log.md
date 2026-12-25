@@ -1015,3 +1015,81 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
     - grep **12,995** (−10% vs none)
     - ask / both pending
     - Early sign for **H1/H6**: access to the out-of-context codebase helps, at least as text retrieval. n=1 file.
+- **Exp E (H11) launched, 2026-12-25 01:35:** an Opus research agent (`proofcomp/eagent/`, tool `eq` on 1 H100, 5 h GPU budget) is tasked to make a trained model's **weights add retrieval power beyond BM25**. Given a goal, rank the codebase lemmas its proof uses.
+  - **Data:** 11,406 train pairs, 300 val goals from 25 held-out files (BM25 val 0.359), plus Opus pairs, index and the facts recipe code.
+  - **Rules:** the model must be essential, and model-only and hybrid numbers are both reported.
+  - **Scoring:** `predict.py` will be scored by me **once** on the hidden Bessel test goals (BM25 test 0.405).
+  - This is Akash's "a lot more thinking has to be done by Opus" on parametric memory.
+- > [!important] First positive memory result: Frames, text memory (2026-12-25 02:30, interim, one seed)
+  > **Frames c0 DONE:** 505,591 → **390,892 (0.773)**, all 22 files accepted. On the **14 files both runs have finished**: orig 280,102 → c0 222,454 (0.794) vs **text 195,010 (0.696)**. **Text wins 13 of 14 files.**
+  >
+  > The advantage **grows with files**, measured as text/c0 per file in order: 0.97 → 0.91, 0.91, 0.91, 0.95, 0.94 → 0.77, 0.87, 0.76, 0.95, 0.88, 0.83, 0.83, 1.08.
+  >
+  > Frames' `library.md` holds per-file "patterns that PASSED / FAILED" plus lemma lists. The Bessel library was mostly checker rules.
+  >
+  > **Differences from the Bessel pilot (a tie):** Frames has a **4-check budget per file**, while the Bessel pilot had effectively unlimited checks (budget bug). Frames also has 22 files instead of 12, and bigger files.
+  >
+  > **Caveats:** single seed, and the two runs ran concurrently but restarted at different times. A replication is needed.
+- **New hypothesis H12:** carried memory helps when per-file resources (checks or attempts) are **scarce**. Notes about what failed save trials. Test: replicate Frames c0 vs text at budget 4, and run Bessel at budget 4.
+- **Exp B interim (2 files):**
+
+  | file | none | grep | ask | both |
+  |---|---|---|---|---|
+  | SobolevBound (21,383) | 14,462 | **12,995** | 14,150 | 14,151 |
+  | OpenCellBound (22,921) | 16,549 | **15,811** | … | … |
+
+  - **Tool use:** grep arm 10–12 `lib search` calls per file; ask arm only 3–4 `mem ask`. In the both arm Opus mostly ignored the memory (1 `mem ask` vs 9 `lib search`, then 0 vs 2). **Opus itself judges the slept memory unhelpful.**
+- **Exp E interim (Opus agent's own notes, val only):** Opus chose a **contrastive bi-encoder** on DeepSeek-Prover-7B, not a name generator. Details:
+  - LoRA r32, last-token pooling, InfoNCE τ=.04, hard negatives (same-file earlier lemmas and BM25 top-40), 40 min of training.
+  - **Model alone: val R@10 0.497 vs BM25 0.360 (+0.14).** Hybrid (dense + kNN + BM25 + structure/popularity priors, weights fit on a dev split): **0.572**.
+  - Its breakdown: the weights win most on lemmas from *other files* that are used in train (BM25 .136 → dense .322), i.e. **learned usage structure**, which text matching can't see.
+  - Next it is trying a cross-encoder reranker. The hidden-test score is pending, and I score it once.
+  - **Contrast with my H4 attempts:** generation 0.10 and rerank-by-logprob 0.31 both lost to BM25. The *formulation* (embedding with contrastive negatives) matters more than the sleep recipe.
+- **Infrastructure:** concurrent Lean builds exhausted the Mac's system file table ("Too many open files in system"), failing 2 chunks (expBask OpenCellBound, frames2text Lengths).
+  - **Fix:** a global semaphore (`subtree.lean_slot`, max 3 concurrent Lean builds/compiles).
+  - **Reruns:** frames2text restarted cleanly; expBask OpenCellBound will be rerun at the end.
+- **H3 FINAL: not supported.** Goedel-Prover-V2-32B with the Opus recipe on Opus's 168 verified proofs (MLP-input-only adaptation):
+
+  | 32B | held-out solved /53 | passing/orig | general solved /60 | passing/orig |
+  |---|---|---|---|---|
+  | base | 3 | 3.1× | 4 | 16.8× |
+  | sleep (grad) | 3 | 8.3× | 3 | 16.2× |
+  | sleep + clean-up (comb) | 2 | **1.3×** | 3 | **3.7×** |
+
+  - Capability is flat across scale (7B ≈ 32B) and across sleep variants.
+  - The style effect **replicates at 32B**: comb's passing proofs come closest to the original length (**H7 replicated**).
+  - wsp2 stopped.
+- **Exp B: none and grep arms DONE** (held-out Bessel files 9–12, orig 59,299 chars, start state = Opus-compressed files 1–8):
+
+  | arm | Sobolev | OpenCellBound | OpenCellPairing | Orthonormality | total | ratio |
+  |---|---|---|---|---|---|---|
+  | none | 14,462 | 16,549 | 5,073 | 3,940 | 40,024 | 0.675 |
+  | (pilot c0, same files) | 15,401 | 16,025 | 4,987 | 3,427 | 39,840 | 0.672 |
+  | **grep** (`lib search`) | 12,995 | 15,811 | 4,901 | 4,065 | **37,772** | **0.637** |
+
+  - **Noise:** the two no-tool runs agree within **0.5%** on the total, though individual files vary up to ±15%.
+  - **H1/H6 (text part): supported, modestly.** Access to the out-of-context codebase via text retrieval gives **−5.6%**, winning 3 of 4 files. Opus used it 10–12 times per file.
+- > [!important] H11 SUPPORTED: when Opus designs the parametric memory, the weights beat text retrieval (Exp E, 2026-12-25 05:30)
+  > **Testing:** can a small model's weights add retrieval power beyond text matching, if Opus (not me) designs what to consolidate and how to query it?
+  >
+  > **How:** an Opus research agent with 1 H100 (3.3 h of a 5 h budget used) designed and trained the memory itself:
+  > - a **contrastive bi-encoder** on DeepSeek-Prover-7B (LoRA), trained on 11.4k goal → used-lemma records, with self-mined hard negatives;
+  > - kNN episodic usage votes through the same embedding;
+  > - structure priors;
+  > - a **cross-encoder reranker**.
+  >
+  > Every choice was tuned on a dev split; val was used only for reporting. **I scored `predict.py` once on the hidden test** (39 goals, Bessel files 9–12, never seen).
+  >
+  > | system | val R@10 | **hidden test R@10** |
+  > |---|---|---|
+  > | BM25 over statements | 0.360 | 0.405 |
+  > | **model only (no lexical retrieval anywhere)** | 0.631 | **0.546** |
+  > | final hybrid `predict.py` | 0.626 | **0.560** (R@5 0.449, R@20 0.66) |
+  >
+  > **Why it works (from its report):** "which lemmas does this proof use" is a **usage** relation, not a similarity relation. The gain is concentrated on other-file lemmas that training proofs used (BM25 .136 → dense .312). On lemmas never used in training the model is no better than text (.25 vs .27). That is the signature of a *memory*, not a better text matcher.
+  >
+  > **It also tested my sleep:** zero-shot embeddings of the base model (.228) and of my generatively slept model (.235) are identical. Generative sleep stored usage only in a form reachable by decoding exact names. **Contrastive consolidation** more than doubles recall.
+  >
+  > **Meaning:** the bottleneck was the *formulation of sleep* (what the weights are trained to do), not the weights or the size. This vindicates "a lot more thinking has to be done by Opus" on parametric memory.
+  >
+  > **Next:** plug this memory into Exp B as `mem ask` (H5 proper).

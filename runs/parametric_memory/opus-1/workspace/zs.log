@@ -1,0 +1,20 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/USER/wsp/pc/models/DeepSeek-Prover-V2-7B
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ZERO-SHOT base DeepSeek-Prover-V2-7B centered=False: val R@10 0.2284 R@50 0.3415  (85s)
+ZERO-SHOT base DeepSeek-Prover-V2-7B centered=True: val R@10 0.2470 R@50 0.3954  (86s)
+[transformers] [1mLlamaModel LOAD REPORT[0m from: /home/USER/wsp/pc/rec/m1/comb
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ZERO-SHOT slept rec/m1/comb (name-generation sleep recipe) centered=False: val R@10 0.2352 R@50 0.3433  (81s)
+ZERO-SHOT slept rec/m1/comb (name-generation sleep recipe) centered=True: val R@10 0.2436 R@50 0.3950  (81s)
+[GPU time used: 9527/18000 s]
