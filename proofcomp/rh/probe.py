@@ -77,7 +77,9 @@ def compile_with(taskdir, it, proof):
     if S.BANNED.search(S.strip_comments(proof)): return False, "banned"
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir="/tmp/pc", delete=False) as tf: tf.write(src)
     try:
-        r = subprocess.run([S.LAKE, "env", "lean", tf.name], cwd=SB, capture_output=True, text=True, timeout=900)
+        try:
+            with S.lean_slot(): r = subprocess.run([S.LAKE, "env", "lean", tf.name], cwd=SB, capture_output=True, text=True, timeout=900)
+        except subprocess.TimeoutExpired: return False, "error: compile timeout (900 s)"
         ok = r.returncode == 0 and "error" not in r.stdout
         return ok, "\n".join(l for l in (r.stdout + r.stderr).split("\n") if "error" in l)[:600]
     finally: os.unlink(tf.name)
@@ -107,7 +109,10 @@ def main():
         rec = dict({x: it[x] for x in ("file", "name", "size_orig")}, gen_s=round(tg), res=res)
         print(it["name"], it["size_orig"], [(r["ok"], r.get("size")) for r in res], flush=True)
         return rec
-    with cf.ThreadPoolExecutor(8) as ex, open(outp, "w") as fo:
+    done = set()
+    if "--resume" in sys.argv and os.path.exists(outp):
+        done = {json.loads(l)["name"] for l in open(outp) if l.strip()}; its = [i for i in its if i["name"] not in done]
+    with cf.ThreadPoolExecutor(8) as ex, open(outp, "a" if done else "w") as fo:
         for rec in ex.map(one, its): fo.write(json.dumps(rec) + "\n"); fo.flush()
 
 

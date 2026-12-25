@@ -19,7 +19,7 @@ def arg(k, d):
 def compile_text(sb, src):
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir="/tmp/pc", delete=False) as tf: tf.write(src)
     try:
-        r = subprocess.run([S.LAKE, "env", "lean", tf.name], cwd=sb, capture_output=True, text=True, timeout=900)
+        with S.lean_slot(): r = subprocess.run([S.LAKE, "env", "lean", tf.name], cwd=sb, capture_output=True, text=True, timeout=900)
         return r.returncode == 0 and "error" not in r.stdout
     finally: os.unlink(tf.name)
 

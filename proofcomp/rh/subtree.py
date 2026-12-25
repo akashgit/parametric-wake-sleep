@@ -21,6 +21,24 @@ NONTHM = re.compile(r"^(?:/--.*?-/\s*)?(?:@\[[^\]]*\]\s*)*(?:(?:private|protecte
 BANNED = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern|ofReduceBool)\b|^\s*axiom\b", re.M)
 
 
+import contextlib, fcntl, time as _time
+
+
+@contextlib.contextmanager
+def lean_slot(n=3):
+    """Global semaphore across processes: at most n concurrent Lean builds/compiles (the Mac runs out of system file handles otherwise)."""
+    os.makedirs("/tmp/pc/locks", exist_ok=True)
+    while True:
+        for i in range(n):
+            f = open(f"/tmp/pc/locks/lean{i}", "w")
+            try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError: f.close(); continue
+            try: yield
+            finally: fcntl.flock(f, fcntl.LOCK_UN); f.close()
+            return
+        _time.sleep(2)
+
+
 def size(t):
     return len(re.sub(r"\s", "", strip_comments(t)))
 
@@ -101,7 +119,7 @@ def check(taskdir, sandbox, canddir, extra=None):
         for name, d in ct.items():  # no new non-theorem declarations
             if d["kind"] == "nonthm" and name not in ot: res["problems"].append(f"{rel}: new non-theorem declaration {name}")
         shutil.copy(cp, f"{sandbox}/src/{rel}")
-    r = subprocess.run([LAKE, "build"] + meta["modules"], cwd=sandbox, capture_output=True, text=True, timeout=7200)
+    with lean_slot(): r = subprocess.run([LAKE, "build"] + meta["modules"], cwd=sandbox, capture_output=True, text=True, timeout=7200)
     out = r.stdout + r.stderr
     errs = [l for l in out.split("\n") if re.search(r"error", l) and ".lean:" in l]
     if r.returncode != 0 or errs: res["problems"].append(f"build failed ({len(errs)} error lines)"); res["errors"] = "\n".join(errs[:60])[-8000:] or out[-4000:]
