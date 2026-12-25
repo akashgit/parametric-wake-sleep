@@ -958,3 +958,15 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - **Result:** the recipe transmits **style**: slept proofs come out at the original length or shorter instead of 15× longer, and 10–20× faster. It does **not** transmit **capability**: solve rates 3/4/3 and 5/5/3 are within noise. The clean-up's protective role couldn't show, because sleep alone did no measurable general damage.
   - **Meaning:** Opus's method works mechanically on proofs, but with 168 examples and a 7B prover that solves ~5% of this codebase, the bottleneck is the memory model's ability, not consolidation. In the facts world the memory only had to *store*. Here it has to *prove*, and that's a much bigger ask of an 8B model.
   - **Pilot c0 vs text (10 comparable files):** c0 154,574 → 111,623 (0.722); text → 113,782 (0.736). Text wins 5 of 10 files. Notes don't help at this scale. The 36 KB `library.md` is mostly **checker rules and name lists**, not reusable proof technique. Opus independently found and documented the `rcx` budget-counter bug.
+- **RH pilot (Bessel) FINAL, all 12 files (2026-12-24 22:00):**
+
+  | Condition | Size | Ratio |
+  |---|---|---|
+  | original | 198,878 | 1.00 |
+  | full view (one agent, whole subtree) | 157,423 | 0.79 |
+  | c0 (per file, no memory) | 143,049 | 0.719 |
+  | text (per file + `library.md`) | **141,923** | **0.714** |
+
+  - text wins 7 of 12 files, and the totals differ by 0.8%: **a tie**. The two text files that hit the 128k-output-token crash were rerun with the retrying driver (SobolevBound 13,348 vs c0 15,401; OpenCellBound 14,793 vs c0 16,025), and text did better on both reruns.
+  - The final `library.md` is 44 KB, mostly checker rules and lemma-name lists.
+  - **Meaning:** at 12 files, where each file fits in context, carried text memory doesn't help. This matches the Step 0 headroom estimate (≤30%). Frames (22 files) is the next scale.
