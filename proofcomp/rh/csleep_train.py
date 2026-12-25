@@ -15,7 +15,8 @@ import json, math, os, random, sys, time
 import torch, torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MLP = ["gate_proj", "up_proj", "down_proj"]
+MLP = ["gate_proj", "up_proj"] if "--mlp-in-only" in sys.argv else ["gate_proj", "up_proj", "down_proj"]  # --mlp-in-only: 32B adaptation (down_proj stats too large)
+STATM = ("gate_proj",) if "--mlp-in-only" in sys.argv else ("gate_proj", "down_proj")
 
 
 def arg(k, d):
@@ -42,7 +43,7 @@ def stats(model, tok, texts, names, max_len=6000):
     for n in names: hooks.append(mods[n].register_forward_hook(mk(n)))
     for t in texts:
         ids = tok(t, add_special_tokens=False).input_ids[-max_len:]; cnt[0] += len(ids)
-        model.model(input_ids=torch.tensor([ids]).cuda())
+        model.model(input_ids=torch.tensor([ids]).to(model.device))
     for h in hooks: h.remove()
     return {n: v / cnt[0] for n, v in S.items()}, cnt[0]
 
@@ -52,10 +53,10 @@ def sleep(base, wake, general, out):
     epochs, bs, lr, null_frac, seed = arg("--epochs", 3), arg("--bs", 8), arg("--lr", 2e-4), arg("--null", 0.75), arg("--seed", 0)
     init = arg("--init", base); rng = random.Random(seed); torch.manual_seed(seed); t0 = time.time()
     tok = AutoTokenizer.from_pretrained(base); W, G = load_data(wake, general)
-    model = AutoModelForCausalLM.from_pretrained(init, dtype=torch.bfloat16).cuda()
+    model = (AutoModelForCausalLM.from_pretrained(init, dtype=torch.bfloat16, device_map="auto") if "--mp" in sys.argv else AutoModelForCausalLM.from_pretrained(init, dtype=torch.bfloat16).cuda())
     model.gradient_checkpointing_enable(); model.enable_input_require_grads()
     nl = model.config.num_hidden_layers
-    names = [f"model.layers.{l}.mlp.{m}" for l in range(nl) for m in ("gate_proj", "down_proj")]
+    names = [f"model.layers.{l}.mlp.{m}" for l in range(nl) for m in STATM]
     # null-space protection (generic mode, as in g2): drop the top null_frac share of general-input directions from LoRA A
     PROJ = {}
     if null_frac:
@@ -79,7 +80,7 @@ def sleep(base, wake, general, out):
     project()
     print(f"wake examples {len(W)} (alts {sum(len(w['alts']) for w in W)}), general traces {len(G)}, projected LoRA modules {len(lp)}", flush=True)
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
-    n_per_epoch = 2 * len(W); steps = epochs * n_per_epoch // bs
+    n_per_epoch = len(W) + min(len(W), arg("--nkl", 10 ** 9)); steps = epochs * n_per_epoch // bs
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 10) * 0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
     eos = tok.eos_token
     def enc_ce(w):
@@ -90,16 +91,16 @@ def sleep(base, wake, general, out):
         return p, r
     step = 0; model.train()
     for ep in range(epochs):
-        items = [("ce", w) for w in W] + [("kl", G[rng.randrange(len(G))]) for _ in range(len(W))]; rng.shuffle(items)
+        items = [("ce", w) for w in W] + [("kl", G[rng.randrange(len(G))]) for _ in range(min(len(W), arg("--nkl", 10 ** 9)))]; rng.shuffle(items)
         for b in range(0, len(items) - bs + 1, bs):
             opt.zero_grad(); tce = tkl = 0.0; nce = nkl = 0
             seqs = [(k, *(enc_ce(x) if k == "ce" else enc_kl(x))) for k, x in items[b:b + bs]]
             n_ce_tok = sum(len(r) for k, p, r in seqs if k == "ce"); n_kl_tok = sum(len(r) for k, p, r in seqs if k == "kl")
             for k, p, r in seqs:
-                ids = torch.tensor([(p + r)[-6144:]]).cuda(); L = ids.shape[1]; nr = min(len(r), L - 1)
+                ids = torch.tensor([(p + r)[-6144:]]).to(model.device); L = ids.shape[1]; nr = min(len(r), L - 1)
                 if k == "ce":
                     lab = ids.clone(); lab[:, : L - nr] = -100
-                    logits = model(input_ids=ids).logits[0, :-1].float(); loss = F.cross_entropy(logits, lab[0, 1:], ignore_index=-100, reduction="sum") / max(1, n_ce_tok)
+                    logits = model(input_ids=ids).logits[0, :-1].float(); loss = F.cross_entropy(logits, lab[0, 1:].to(logits.device), ignore_index=-100, reduction="sum") / max(1, n_ce_tok)
                     tce += loss.item()
                 else:
                     with torch.no_grad(), model.disable_adapter():
@@ -118,22 +119,22 @@ def sleep(base, wake, general, out):
 def clean(base, wake, general, out):
     src, lam, init = arg("--src", f"{out}/grad"), arg("--lam", 0.3), arg("--init", base)
     tok = AutoTokenizer.from_pretrained(base); W, Gtr = load_data(wake, general)
-    G = AutoModelForCausalLM.from_pretrained(src, dtype=torch.bfloat16).cuda().eval()
+    G = (AutoModelForCausalLM.from_pretrained(src, dtype=torch.bfloat16, device_map="auto") if "--mp" in sys.argv else AutoModelForCausalLM.from_pretrained(src, dtype=torch.bfloat16).cuda()).eval()
     B = AutoModelForCausalLM.from_pretrained(init, dtype=torch.bfloat16)   # reference = this cycle's starting model
     bw = {n: p.detach() for n, p in B.named_parameters()}; nl = G.config.num_hidden_layers
-    names = [f"model.layers.{l}.mlp.{m}" for l in range(nl) for m in ("gate_proj", "down_proj")]
+    names = [f"model.layers.{l}.mlp.{m}" for l in range(nl) for m in STATM]
     fact = [chat(tok, w["user"]) + a for w in W for a in w["alts"]]
     gen = [chat(tok, g["user"]) + g["resp"] for g in Gtr]
     Sf, nf = stats(G, tok, fact, names); Sg, ng = stats(G, tok, gen, names); print(f"stats: wake tokens {nf}, general tokens {ng}", flush=True)
     gp = dict(G.named_parameters()); rep = []
     for l in range(nl):
-        for m, sn in (("gate_proj", "gate_proj"), ("up_proj", "gate_proj"), ("down_proj", "down_proj")):
+        for m, sn in [x for x in (("gate_proj", "gate_proj"), ("up_proj", "gate_proj"), ("down_proj", "down_proj")) if x[0] in MLP]:
             n = f"model.layers.{l}.mlp.{m}.weight"; key = f"model.layers.{l}.mlp.{sn}"
-            W0 = bw[n].cuda().float(); dW = gp[n].float() - W0
+            dev = gp[n].device; W0 = bw[n].to(dev).float(); dW = gp[n].float() - W0; Sfk, Sgk = Sf[key].to(dev), Sg[key].to(dev)
             if dW.norm() < 1e-8: continue
-            A = Sf[key] + lam * Sg[key]; A = A + 1e-6 * torch.trace(A) / A.shape[0] * torch.eye(A.shape[0], device="cuda")
-            dWp = torch.linalg.solve(A.double(), (Sf[key].double() @ dW.double().T)).T.float()
-            eg = lambda X: float(torch.einsum("oi,ij,oj->", X, Sg[key], X)); ef = lambda X: float(torch.einsum("oi,ij,oj->", X, Sf[key], X))
+            A = Sfk + lam * Sgk; A = A + 1e-6 * torch.trace(A) / A.shape[0] * torch.eye(A.shape[0], device=dev)
+            dWp = torch.linalg.solve(A.double(), (Sfk.double() @ dW.double().T)).T.float()
+            eg = lambda X: float(torch.einsum("oi,ij,oj->", X, Sgk, X)); ef = lambda X: float(torch.einsum("oi,ij,oj->", X, Sfk, X))
             rep.append((eg(dWp) / max(eg(dW), 1e-12), ef(dWp) / max(ef(dW), 1e-12)))
             gp[n].data.copy_((W0 + dWp).to(torch.bfloat16))
     print(f"lam {lam}: general-input energy of update kept {sum(r[0] for r in rep) / len(rep):.3f}, wake-input energy kept {sum(r[1] for r in rep) / len(rep):.3f}", flush=True)

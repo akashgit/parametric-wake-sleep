@@ -1,0 +1,252 @@
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/273 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 201/273 [00:00<00:00, 2005.23it/s]Loading weights: 100%|██████████| 273/273 [00:00<00:00, 2613.01it/s]
+/home/USER/wsp/.venv/lib64/python3.12/site-packages/transformers/modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 72.70it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 93.69it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:00<00:00, 147.11it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 136.84it/s]
+null-space model.layers.0.mlp.gate_proj: kept 1024 dims, general energy kept 0.0016
+null-space model.layers.0.mlp.down_proj: kept 2752 dims, general energy kept 0.0047
+null-space model.layers.15.mlp.gate_proj: kept 1024 dims, general energy kept 0.0346
+null-space model.layers.15.mlp.down_proj: kept 2752 dims, general energy kept 0.0339
+wake examples 12057 (alts 12057), general traces 300, projected LoRA modules 90
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+ep 0 step 10/2373 ce 3.0768 kl 0.0000 t 317s
+ep 0 step 20/2373 ce 2.3170 kl 0.0015 t 358s
+ep 0 step 30/2373 ce 2.0795 kl 0.0025 t 396s
+ep 0 step 40/2373 ce 1.7847 kl 0.0000 t 434s
+ep 0 step 50/2373 ce 2.0099 kl 0.0031 t 471s
+ep 0 step 60/2373 ce 1.9123 kl 0.0000 t 502s
+ep 0 step 70/2373 ce 2.0788 kl 0.0023 t 536s
+ep 0 step 80/2373 ce 1.8722 kl 0.0000 t 575s
+ep 0 step 90/2373 ce 1.5957 kl 0.0019 t 609s
+ep 0 step 100/2373 ce 1.7242 kl 0.0034 t 644s
+ep 0 step 110/2373 ce 1.4049 kl 0.0000 t 678s
+ep 0 step 120/2373 ce 1.5398 kl 0.0035 t 706s
+ep 0 step 130/2373 ce 1.7018 kl 0.0000 t 734s
+ep 0 step 140/2373 ce 1.6265 kl 0.0000 t 762s
+ep 0 step 150/2373 ce 1.4001 kl 0.0038 t 793s
+ep 0 step 160/2373 ce 1.6316 kl 0.0037 t 825s
+ep 0 step 170/2373 ce 1.5582 kl 0.0040 t 857s
+ep 0 step 180/2373 ce 1.4565 kl 0.0040 t 887s
+ep 0 step 190/2373 ce 1.3158 kl 0.0046 t 916s
+ep 0 step 200/2373 ce 1.5765 kl 0.0000 t 944s
+ep 0 step 210/2373 ce 1.2229 kl 0.0030 t 975s
+ep 0 step 220/2373 ce 1.3475 kl 0.0000 t 1003s
+ep 0 step 230/2373 ce 1.4243 kl 0.0024 t 1032s
+ep 0 step 240/2373 ce 1.2515 kl 0.0035 t 1063s
+ep 0 step 250/2373 ce 1.5417 kl 0.0027 t 1092s
+ep 0 step 260/2373 ce 1.4743 kl 0.0039 t 1120s
+ep 0 step 270/2373 ce 1.3687 kl 0.0000 t 1147s
+ep 0 step 280/2373 ce 1.4625 kl 0.0026 t 1176s
+ep 0 step 290/2373 ce 1.2479 kl 0.0026 t 1207s
+ep 0 step 300/2373 ce 1.2630 kl 0.0026 t 1236s
+ep 0 step 310/2373 ce 1.3048 kl 0.0042 t 1267s
+ep 0 step 320/2373 ce 1.4414 kl 0.0000 t 1293s
+ep 0 step 330/2373 ce 1.3458 kl 0.0000 t 1324s
+ep 0 step 340/2373 ce 1.2478 kl 0.0000 t 1353s
+ep 0 step 350/2373 ce 1.1338 kl 0.0038 t 1384s
+ep 0 step 360/2373 ce 1.2165 kl 0.0000 t 1413s
+ep 0 step 370/2373 ce 1.3860 kl 0.0000 t 1443s
+ep 0 step 380/2373 ce 1.2927 kl 0.0000 t 1468s
+ep 0 step 390/2373 ce 1.2636 kl 0.0000 t 1498s
+ep 0 step 400/2373 ce 1.2002 kl 0.0000 t 1527s
+ep 0 step 410/2373 ce 1.2583 kl 0.0027 t 1555s
+ep 0 step 420/2373 ce 1.2331 kl 0.0040 t 1580s
+ep 0 step 430/2373 ce 1.2931 kl 0.0031 t 1607s
+ep 0 step 440/2373 ce 1.2337 kl 0.0000 t 1635s
+ep 0 step 450/2373 ce 1.2532 kl 0.0000 t 1664s
+ep 0 step 460/2373 ce 1.2686 kl 0.0000 t 1691s
+ep 0 step 470/2373 ce 1.1390 kl 0.0000 t 1718s
+ep 0 step 480/2373 ce 1.3513 kl 0.0043 t 1746s
+ep 0 step 490/2373 ce 1.1858 kl 0.0041 t 1775s
+ep 0 step 500/2373 ce 1.1780 kl 0.0000 t 1802s
+ep 0 step 510/2373 ce 1.0516 kl 0.0058 t 1831s
+ep 0 step 520/2373 ce 1.1479 kl 0.0000 t 1859s
+ep 0 step 530/2373 ce 1.1960 kl 0.0044 t 1888s
+ep 0 step 540/2373 ce 1.1240 kl 0.0000 t 1913s
+ep 0 step 550/2373 ce 1.1054 kl 0.0033 t 1941s
+ep 0 step 560/2373 ce 1.0936 kl 0.0049 t 1968s
+ep 0 step 570/2373 ce 1.3751 kl 0.0027 t 1996s
+ep 0 step 580/2373 ce 1.1002 kl 0.0000 t 2026s
+ep 0 step 590/2373 ce 1.2230 kl 0.0049 t 2053s
+ep 0 step 600/2373 ce 1.3388 kl 0.0000 t 2078s
+ep 0 step 610/2373 ce 1.1887 kl 0.0000 t 2103s
+ep 0 step 620/2373 ce 1.2440 kl 0.0050 t 2132s
+ep 0 step 630/2373 ce 0.9916 kl 0.0053 t 2158s
+ep 0 step 640/2373 ce 0.9948 kl 0.0000 t 2185s
+ep 0 step 650/2373 ce 1.1471 kl 0.0051 t 2214s
+ep 0 step 660/2373 ce 1.0936 kl 0.0048 t 2241s
+ep 0 step 670/2373 ce 1.4251 kl 0.0000 t 2267s
+ep 0 step 680/2373 ce 0.9288 kl 0.0000 t 2293s
+ep 0 step 690/2373 ce 1.0767 kl 0.0045 t 2320s
+ep 0 step 700/2373 ce 1.2339 kl 0.0000 t 2346s
+ep 0 step 710/2373 ce 1.3444 kl 0.0000 t 2373s
+ep 0 step 720/2373 ce 1.3172 kl 0.0051 t 2401s
+ep 0 step 730/2373 ce 1.2344 kl 0.0000 t 2431s
+ep 0 step 740/2373 ce 1.1251 kl 0.0000 t 2457s
+ep 0 step 750/2373 ce 1.2193 kl 0.0000 t 2484s
+ep 0 step 760/2373 ce 1.1569 kl 0.0044 t 2511s
+ep 0 step 770/2373 ce 1.3575 kl 0.0000 t 2541s
+ep 0 step 780/2373 ce 1.3149 kl 0.0041 t 2570s
+ep 0 step 790/2373 ce 1.2797 kl 0.0040 t 2600s
+ep 1 step 800/2373 ce 0.8958 kl 0.0051 t 2630s
+ep 1 step 810/2373 ce 1.0374 kl 0.0033 t 2661s
+ep 1 step 820/2373 ce 0.8603 kl 0.0046 t 2687s
+ep 1 step 830/2373 ce 0.8427 kl 0.0000 t 2715s
+ep 1 step 840/2373 ce 0.8528 kl 0.0000 t 2744s
+ep 1 step 850/2373 ce 1.1503 kl 0.0000 t 2770s
+ep 1 step 860/2373 ce 1.0275 kl 0.0051 t 2800s
+ep 1 step 870/2373 ce 0.8729 kl 0.0047 t 2826s
+ep 1 step 880/2373 ce 0.9770 kl 0.0000 t 2850s
+ep 1 step 890/2373 ce 1.0011 kl 0.0000 t 2877s
+ep 1 step 900/2373 ce 0.9198 kl 0.0000 t 2903s
+ep 1 step 910/2373 ce 0.8466 kl 0.0052 t 2934s
+ep 1 step 920/2373 ce 0.9877 kl 0.0029 t 2961s
+ep 1 step 930/2373 ce 0.8948 kl 0.0045 t 2990s
+ep 1 step 940/2373 ce 0.8527 kl 0.0047 t 3019s
+ep 1 step 950/2373 ce 0.8574 kl 0.0000 t 3047s
+ep 1 step 960/2373 ce 0.7935 kl 0.0041 t 3074s
+ep 1 step 970/2373 ce 1.0685 kl 0.0000 t 3100s
+ep 1 step 980/2373 ce 1.0270 kl 0.0037 t 3129s
+ep 1 step 990/2373 ce 1.0241 kl 0.0036 t 3158s
+ep 1 step 1000/2373 ce 0.8456 kl 0.0039 t 3184s
+ep 1 step 1010/2373 ce 0.9209 kl 0.0057 t 3211s
+ep 1 step 1020/2373 ce 0.9269 kl 0.0000 t 3240s
+ep 1 step 1030/2373 ce 1.0022 kl 0.0000 t 3269s
+ep 1 step 1040/2373 ce 1.2999 kl 0.0000 t 3294s
+ep 1 step 1050/2373 ce 0.8010 kl 0.0000 t 3321s
+ep 1 step 1060/2373 ce 1.0469 kl 0.0000 t 3349s
+ep 1 step 1070/2373 ce 0.9676 kl 0.0051 t 3378s
+ep 1 step 1080/2373 ce 0.8741 kl 0.0033 t 3405s
+ep 1 step 1090/2373 ce 0.7472 kl 0.0000 t 3433s
+ep 1 step 1100/2373 ce 0.9157 kl 0.0054 t 3459s
+ep 1 step 1110/2373 ce 0.9187 kl 0.0000 t 3486s
+ep 1 step 1120/2373 ce 0.9379 kl 0.0000 t 3511s
+ep 1 step 1130/2373 ce 0.9895 kl 0.0000 t 3538s
+ep 1 step 1140/2373 ce 0.9575 kl 0.0031 t 3568s
+ep 1 step 1150/2373 ce 0.9181 kl 0.0052 t 3601s
+ep 1 step 1160/2373 ce 0.7548 kl 0.0044 t 3633s
+ep 1 step 1170/2373 ce 0.9628 kl 0.0000 t 3661s
+ep 1 step 1180/2373 ce 0.7855 kl 0.0085 t 3692s
+ep 1 step 1190/2373 ce 1.0832 kl 0.0000 t 3722s
+ep 1 step 1200/2373 ce 0.8138 kl 0.0039 t 3754s
+ep 1 step 1210/2373 ce 1.0485 kl 0.0000 t 3785s
+ep 1 step 1220/2373 ce 1.0604 kl 0.0000 t 3815s
+ep 1 step 1230/2373 ce 0.9458 kl 0.0000 t 3846s
+ep 1 step 1240/2373 ce 0.9190 kl 0.0054 t 3878s
+ep 1 step 1250/2373 ce 0.8884 kl 0.0000 t 3906s
+ep 1 step 1260/2373 ce 0.9889 kl 0.0000 t 3932s
+ep 1 step 1270/2373 ce 0.9156 kl 0.0000 t 3959s
+ep 1 step 1280/2373 ce 0.7347 kl 0.0095 t 3988s
+ep 1 step 1290/2373 ce 0.9678 kl 0.0037 t 4016s
+ep 1 step 1300/2373 ce 0.9440 kl 0.0000 t 4046s
+ep 1 step 1310/2373 ce 0.8175 kl 0.0000 t 4076s
+ep 1 step 1320/2373 ce 0.8706 kl 0.0051 t 4102s
+ep 1 step 1330/2373 ce 0.9452 kl 0.0000 t 4127s
+ep 1 step 1340/2373 ce 0.9483 kl 0.0031 t 4156s
+ep 1 step 1350/2373 ce 0.9775 kl 0.0035 t 4184s
+ep 1 step 1360/2373 ce 0.9667 kl 0.0053 t 4211s
+ep 1 step 1370/2373 ce 0.8439 kl 0.0060 t 4240s
+ep 1 step 1380/2373 ce 0.7993 kl 0.0047 t 4267s
+ep 1 step 1390/2373 ce 0.7354 kl 0.0000 t 4296s
+ep 1 step 1400/2373 ce 0.7431 kl 0.0035 t 4324s
+ep 1 step 1410/2373 ce 1.0139 kl 0.0000 t 4352s
+ep 1 step 1420/2373 ce 0.6779 kl 0.0050 t 4379s
+ep 1 step 1430/2373 ce 0.9386 kl 0.0000 t 4405s
+ep 1 step 1440/2373 ce 0.8839 kl 0.0000 t 4432s
+ep 1 step 1450/2373 ce 0.9230 kl 0.0052 t 4460s
+ep 1 step 1460/2373 ce 0.9506 kl 0.0000 t 4486s
+ep 1 step 1470/2373 ce 0.8411 kl 0.0029 t 4511s
+ep 1 step 1480/2373 ce 0.7840 kl 0.0056 t 4539s
+ep 1 step 1490/2373 ce 0.7811 kl 0.0000 t 4566s
+ep 1 step 1500/2373 ce 0.8651 kl 0.0000 t 4595s
+ep 1 step 1510/2373 ce 0.7804 kl 0.0000 t 4622s
+ep 1 step 1520/2373 ce 0.9219 kl 0.0063 t 4650s
+ep 1 step 1530/2373 ce 0.9791 kl 0.0060 t 4679s
+ep 1 step 1540/2373 ce 0.8991 kl 0.0000 t 4705s
+ep 1 step 1550/2373 ce 0.9080 kl 0.0000 t 4734s
+ep 1 step 1560/2373 ce 1.0007 kl 0.0054 t 4761s
+ep 1 step 1570/2373 ce 0.9869 kl 0.0056 t 4788s
+ep 1 step 1580/2373 ce 0.7641 kl 0.0000 t 4817s
+ep 2 step 1590/2373 ce 0.8027 kl 0.0000 t 4844s
+ep 2 step 1600/2373 ce 0.6399 kl 0.0045 t 4871s
+ep 2 step 1610/2373 ce 0.8152 kl 0.0000 t 4896s
+ep 2 step 1620/2373 ce 0.6506 kl 0.0034 t 4927s
+ep 2 step 1630/2373 ce 0.7414 kl 0.0063 t 4955s
+ep 2 step 1640/2373 ce 0.7431 kl 0.0000 t 4990s
+ep 2 step 1650/2373 ce 0.7351 kl 0.0061 t 5026s
+ep 2 step 1660/2373 ce 0.6866 kl 0.0000 t 5057s
+ep 2 step 1670/2373 ce 0.6494 kl 0.0044 t 5090s
+ep 2 step 1680/2373 ce 0.9791 kl 0.0000 t 5118s
+ep 2 step 1690/2373 ce 0.7078 kl 0.0000 t 5146s
+ep 2 step 1700/2373 ce 0.9302 kl 0.0000 t 5177s
+ep 2 step 1710/2373 ce 0.5634 kl 0.0038 t 5208s
+ep 2 step 1720/2373 ce 0.7422 kl 0.0039 t 5237s
+ep 2 step 1730/2373 ce 0.6637 kl 0.0000 t 5267s
+ep 2 step 1740/2373 ce 0.7324 kl 0.0000 t 5298s
+ep 2 step 1750/2373 ce 0.5378 kl 0.0000 t 5328s
+ep 2 step 1760/2373 ce 0.5774 kl 0.0000 t 5354s
+ep 2 step 1770/2373 ce 0.6528 kl 0.0000 t 5384s
+ep 2 step 1780/2373 ce 0.6431 kl 0.0057 t 5413s
+ep 2 step 1790/2373 ce 0.6702 kl 0.0063 t 5440s
+ep 2 step 1800/2373 ce 0.6394 kl 0.0053 t 5468s
+ep 2 step 1810/2373 ce 0.7154 kl 0.0000 t 5494s
+ep 2 step 1820/2373 ce 0.5426 kl 0.0033 t 5522s
+ep 2 step 1830/2373 ce 0.7405 kl 0.0046 t 5551s
+ep 2 step 1840/2373 ce 0.5727 kl 0.0057 t 5578s
+ep 2 step 1850/2373 ce 0.6816 kl 0.0000 t 5602s
+ep 2 step 1860/2373 ce 0.5749 kl 0.0058 t 5630s
+ep 2 step 1870/2373 ce 0.6159 kl 0.0055 t 5659s
+ep 2 step 1880/2373 ce 0.6762 kl 0.0000 t 5688s
+ep 2 step 1890/2373 ce 0.6857 kl 0.0054 t 5716s
+ep 2 step 1900/2373 ce 0.6496 kl 0.0061 t 5745s
+ep 2 step 1910/2373 ce 0.6733 kl 0.0000 t 5771s
+ep 2 step 1920/2373 ce 0.6240 kl 0.0064 t 5799s
+ep 2 step 1930/2373 ce 0.8292 kl 0.0000 t 5826s
+ep 2 step 1940/2373 ce 0.5576 kl 0.0074 t 5852s
+ep 2 step 1950/2373 ce 0.5881 kl 0.0047 t 5882s
+ep 2 step 1960/2373 ce 0.6284 kl 0.0058 t 5911s
+ep 2 step 1970/2373 ce 0.6775 kl 0.0000 t 5941s
+ep 2 step 1980/2373 ce 0.6643 kl 0.0000 t 5970s
+ep 2 step 1990/2373 ce 0.5422 kl 0.0000 t 6000s
+ep 2 step 2000/2373 ce 0.7905 kl 0.0000 t 6029s
+ep 2 step 2010/2373 ce 0.4914 kl 0.0000 t 6056s
+ep 2 step 2020/2373 ce 0.5717 kl 0.0055 t 6083s
+ep 2 step 2030/2373 ce 0.6319 kl 0.0000 t 6110s
+ep 2 step 2040/2373 ce 0.6682 kl 0.0000 t 6138s
+ep 2 step 2050/2373 ce 0.7877 kl 0.0057 t 6164s
+ep 2 step 2060/2373 ce 0.6240 kl 0.0057 t 6192s
+ep 2 step 2070/2373 ce 0.7013 kl 0.0044 t 6222s
+ep 2 step 2080/2373 ce 0.6407 kl 0.0037 t 6248s
+ep 2 step 2090/2373 ce 0.5333 kl 0.0047 t 6276s
+ep 2 step 2100/2373 ce 0.8819 kl 0.0036 t 6305s
+ep 2 step 2110/2373 ce 0.5775 kl 0.0056 t 6332s
+ep 2 step 2120/2373 ce 0.7514 kl 0.0050 t 6359s
+ep 2 step 2130/2373 ce 0.6653 kl 0.0044 t 6391s
+ep 2 step 2140/2373 ce 0.4652 kl 0.0058 t 6419s
+ep 2 step 2150/2373 ce 0.4312 kl 0.0000 t 6447s
+ep 2 step 2160/2373 ce 0.7793 kl 0.0097 t 6475s
+ep 2 step 2170/2373 ce 0.5707 kl 0.0046 t 6501s
+ep 2 step 2180/2373 ce 0.8283 kl 0.0048 t 6529s
+ep 2 step 2190/2373 ce 0.7892 kl 0.0056 t 6557s
+ep 2 step 2200/2373 ce 0.7183 kl 0.0049 t 6582s
+ep 2 step 2210/2373 ce 0.6164 kl 0.0061 t 6609s
+ep 2 step 2220/2373 ce 0.6254 kl 0.0024 t 6636s
+ep 2 step 2230/2373 ce 0.6087 kl 0.0000 t 6666s
+ep 2 step 2240/2373 ce 0.7954 kl 0.0061 t 6694s
+ep 2 step 2250/2373 ce 0.5615 kl 0.0045 t 6722s
+ep 2 step 2260/2373 ce 0.6910 kl 0.0000 t 6749s
+ep 2 step 2270/2373 ce 0.6527 kl 0.0046 t 6780s
+ep 2 step 2280/2373 ce 0.6393 kl 0.0059 t 6811s
+ep 2 step 2290/2373 ce 0.7582 kl 0.0000 t 6837s
+ep 2 step 2300/2373 ce 0.5203 kl 0.0039 t 6866s
+ep 2 step 2310/2373 ce 0.6721 kl 0.0000 t 6893s
+ep 2 step 2320/2373 ce 0.6369 kl 0.0000 t 6919s
+ep 2 step 2330/2373 ce 0.7431 kl 0.0000 t 6946s
+ep 2 step 2340/2373 ce 0.6270 kl 0.0000 t 6973s
+ep 2 step 2350/2373 ce 0.7503 kl 0.0000 t 6999s
+ep 2 step 2360/2373 ce 0.7788 kl 0.0000 t 7026s
+ep 2 step 2370/2373 ce 0.6097 kl 0.0000 t 7052s
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.64s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.64s/it]
+saved rec/m1/grad

@@ -1,0 +1,9 @@
+{
+ "bm25_usable_recall@5": 0.36,
+ "rerank_usable_recall@5": 0.228,
+ "bm25_usable_recall@10": 0.405,
+ "rerank_usable_recall@10": 0.328,
+ "bm25_usable_recall@20": 0.443,
+ "rerank_usable_recall@20": 0.4,
+ "candidate_ceiling": 0.458
+}

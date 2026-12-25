@@ -65,10 +65,39 @@ rcx check     # build with your version of the file, verify, score. Budget: {bud
 Leave your best passing version in `src/{rel}`. If nothing passes, restore the original (`orig.lean`).
 """
 
+TOOLS = {"grep": """
+## Codebase search (text)
+```
+lib search QUERY    # search the WHOLE development (not just this part): regex over lemma names, then keyword match on statements
+```
+Returns up to 15 lemmas you can use here (already imported), with exact statements. The development is far larger than what you see; a
+shorter proof often exists via a lemma proved elsewhere. Search is free (does not use checks).
+""", "ask": """
+## Parametric memory
+```
+mem ask "GOAL"      # ask a model that has been trained on this whole development (and on compressed proofs of earlier files)
+```
+Give it a goal statement (Lean syntax); it suggests up to 15 existing lemmas that are usable here, with exact statements. It is a
+small model: suggestions can be wrong, so check them. Asking is free (does not use checks).
+"""}
+
 MEMORY = """
 ## Your library (memory across files)
 `library.md` holds notes that **you** wrote while compressing earlier files of this development: useful lemmas (with their file and exact statement), recurring proof patterns, and tactics that worked or failed. Read it first. Before finishing, **append** what will help with later files (keep it concise; it is all you will remember).
 """
+
+
+TOOLCFG = dict(index="/tmp/pc/recog/index.json", mem_url=os.environ.get("MEM_URL", "http://localhost:8102/v1"), mem_model=os.environ.get("MEM_MODEL", "mem"))
+
+
+def closure(rel):
+    """grh files transitively imported by rel (plus rel itself): lemmas usable without new imports."""
+    allm = S.mods(); seen, todo = set(), [rel[:-5].replace("/", ".")]
+    while todo:
+        m = todo.pop()
+        if m in seen or m not in allm: continue
+        seen.add(m); todo += S.imports(open(f"{S.GRH}/src/{allm[m]}").read())
+    return sorted(allm[m] for m in seen)
 
 
 def topo(taskdir):
@@ -109,7 +138,7 @@ def claude(ws, brief, log):
         os.rename(log, f"{log}.aborted{k}")
     with open(log, "w") as tf:
         subprocess.run(["claude", "-p", brief, "--model", "opus", "--output-format", "stream-json", "--verbose",
-                        "--allowedTools", "Bash(rcx:*)", "Bash(./rcx:*)", "Read(./**)", "Write(./**)", "Edit(./**)", "Bash(ls:*)",
+                        "--allowedTools", "Bash(rcx:*)", "Bash(./rcx:*)", "Bash(lib:*)", "Bash(./lib:*)", "Bash(mem:*)", "Bash(./mem:*)", "Read(./**)", "Write(./**)", "Edit(./**)", "Bash(ls:*)",
                         "--disallowedTools", "Read(//Users/**/frontier-math/**)", "Read(../**)", "Bash(cat:*)", "Bash(find:*)", "Bash(grep:*)", "WebSearch", "WebFetch"],
                        cwd=ws, env=env, stdout=tf, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, timeout=4 * 3600)
 
@@ -128,7 +157,8 @@ def main():
     runl = os.path.join(HERE, "..", "..", "runs", "proofcomp_rh", run, tname); os.makedirs(runl, exist_ok=True)
     root = os.path.expanduser(f"~/agent-ws/rh-{run}-{tname}"); os.makedirs(root, exist_ok=True)
     state = f"{root}/state"
-    if not os.path.exists(state): shutil.copytree(f"{taskdir}/orig", state)
+    if not os.path.exists(state): shutil.copytree(sys.argv[sys.argv.index("--state-from") + 1] if "--state-from" in sys.argv else f"{taskdir}/orig", state)
+    tools = sys.argv[sys.argv.index("--tools") + 1].split(",") if "--tools" in sys.argv else []
     sb = sandbox(f"{run}-{tname}")
     if mode == "full":
         ws = f"{root}/ws"; os.makedirs(ws, exist_ok=True)
@@ -145,6 +175,7 @@ def main():
         for f in order:
             ws = f"{root}/chunk_{f.replace('/', '_')[:-5]}"
             if os.path.exists(f"{ws}/done"): continue
+            if "--files" in sys.argv and f.split("/")[-1] not in sys.argv[sys.argv.index("--files") + 1].split(","): continue
             os.makedirs(f"{ws}/src/" + os.path.dirname(f), exist_ok=True)
             shutil.copy(f"{state}/{f}", f"{ws}/src/{f}"); shutil.copy(f"{state}/{f}", f"{ws}/orig.lean")
             m = f[:-5].replace("/", ".")
@@ -155,9 +186,13 @@ def main():
             if mode == "text": shutil.copy(lib, f"{ws}/library.md")
             open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA='--extra {ws}/extra.json'\n")
             open(f"{ws}/rcx", "w").write(RCX.replace("$EXTRA", "--extra $XTRA").replace(". ./.rcx", ". ./.rcx; XTRA=" + f"{ws}/extra.json")); os.chmod(f"{ws}/rcx", 0o755)
+            if tools:
+                json.dump(dict(index=TOOLCFG["index"], closure=closure(f), mem_url=TOOLCFG["mem_url"], mem_model=TOOLCFG["mem_model"]), open(f"{ws}/.tools.json", "w"))
+                for t, sub in [x for x in (("lib", "search"), ("mem", "ask")) if {"lib": "grep", "mem": "ask"}[x[0]] in tools]:
+                    open(f"{ws}/{t}", "w").write(f'#!/bin/sh\ncd "$(dirname "$0")" && exec python3 {HERE}/libtool.py {sub} "$@"\n'); os.chmod(f"{ws}/{t}", 0o755)
             s0 = S.size(open(f"{state}/{f}").read())
             for _try in range(2):  # retry once if the session died without doing anything (e.g. 128k output-token cap)
-                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=MEMORY if mode == "text" else ""), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=(MEMORY if mode == "text" else "") + "".join(TOOLS[t] for t in tools)), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
                 if os.path.isdir(f"{ws}/.checks") and os.listdir(f"{ws}/.checks"): break
                 if S.size(open(f"{ws}/src/{f}").read()) != s0: break
             cand = f"{root}/tmpcand"; assemble(state, f"{ws}/src", cand)

@@ -1,0 +1,591 @@
+{
+ "summary": {
+  "recall@5": 0.158,
+  "usable_recall@5": 0.097,
+  "recall@10": 0.162,
+  "usable_recall@10": 0.101,
+  "recall@20": 0.162,
+  "usable_recall@20": 0.101,
+  "n": 39
+ },
+ "ranks": [
+  {
+   "name": "New.BesselSystem.integrableOn_smul_piKernel",
+   "used": [
+    "New.BesselSystem.continuous_piKernel",
+    "New.Grading.HasBoundedOrbit.of_forall"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.exists_isCompact_enorm_integral_piKernel_le",
+   "used": [
+    "New.BesselSystem.exists_isOpenCellBound",
+    "New.BesselSystem.integrableOn_smul_piKernel",
+    "New.IsL2Contraction.pi",
+    "New.RealPlace.euclidean_enorm_sq_eq_sum"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "IsCompact.image_of_continuous"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.hasCompactSupport_and_enorm_integral_piKernel_le",
+   "used": [
+    "New.BesselSystem.exists_isCompact_enorm_integral_piKernel_le",
+    "New.BesselSystem.inCut_of_piKernel_ne_zero",
+    "New.BesselSystem.integrableOn_smul_piKernel",
+    "New.BesselSystem.one_le_b",
+    "New.frameVector_mul_of_mem_besselFixer"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.formalDegree_pos"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.enorm_integral_pairKernel_cut_le",
+   "used": [
+    "New.BesselSystem.hasCompactSupport_and_enorm_integral_piKernel_le",
+    "New.Filling.frameGram_inv",
+    "New.Variety.HodgeH.map_zero"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.pairWeil_apply",
+    "New.formalDegree_pos",
+    "New.IsBoundedMeasurable.of_continuous",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU"
+   ]
+  },
+  {
+   "name": "New.RealPlace.l2_opNorm_le_pow_four",
+   "used": [
+    "New.l2_opNorm_le_of_apply"
+   ],
+   "top": [
+    "New.DiscreteSeries.frobenius_norm_sq_eq_sum",
+    "New.l2_opNorm_le_of_apply",
+    "New.Hall.mul_apply"
+   ]
+  },
+  {
+   "name": "New.RealPlace.isBoundedInCell_of_inv_le_gramDiscReal",
+   "used": [
+    "New.RealPlace.gramDiscReal_eq_norm_det_sq_mul",
+    "New.RealPlace.l2_opNorm_le_pow_four",
+    "New.RealPlace.oneSubNormSqInvCorner_le_one",
+    "New.RealPlace.oneSubNormSqInvCorner_pos",
+    "New.l2_opNorm_le_of_apply",
+    "New.norm_det_le_norm_pow"
+   ],
+   "top": [
+    "New.RealPlace.oneSubNormSqInvCorner_pos",
+    "New.abs_norm_eq_prod_norm_sq",
+    "New.U.norm_inv",
+    "star_mulVec_dotProduct",
+    "New.gram_mul",
+    "New.norm_det_le_norm_pow"
+   ]
+  },
+  {
+   "name": "New.RealPlace.gramDiscReal_div_two_le_and_isBoundedInCell",
+   "used": [
+    "New.RealPlace.isBoundedInCell_of_inv_le_gramDiscReal"
+   ],
+   "top": [
+    "New.U.norm_inv",
+    "New.RealPlace.gramDiscReal_eq_norm_det_sq_mul",
+    "New.U.form_mul_inv_eq",
+    "New.RealPlace.oneSubNormSqInvCorner_pos",
+    "New.RealPlace.inclMatrix_gram_eq_zero",
+    "New.norm_det_le_norm_pow"
+   ]
+  },
+  {
+   "name": "New.RealPlace.sectionCoeff_castSucc_castSucc",
+   "used": [
+    "New.Hall.mul_apply",
+    "New.Hall.one_apply"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.RealPlace.inclMatrix_gram_eq_zero",
+    "New.U.form_mulVec_mulVec",
+    "New.U.form_mul_inv_eq",
+    "New.U.gram_invariant"
+   ]
+  },
+  {
+   "name": "New.RealPlace.sectionCoeff_last_castSucc",
+   "used": [
+    "New.Hall.mul_apply",
+    "New.Hall.one_apply"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.Hall.one_apply",
+    "New.apply_inr_of_mem_besselU"
+   ]
+  },
+  {
+   "name": "New.inv_apply_eStar_eq_sum_frameVector",
+   "used": [
+    "New.Hall.mul_apply",
+    "New.Hall.one_apply",
+    "New.RealPlace.coe_gramSection",
+    "New.RealPlace.realFrameGram_gramSection",
+    "New.RealPlace.sectionCoeff_castSucc_castSucc",
+    "New.RealPlace.sectionCoeff_last_castSucc",
+    "New.RealPlace.sectionMatrix_mul_frameCols",
+    "New.det_eq_one_of_unitriangular",
+    "New.frameMatrix_unitriangular",
+    "New.mul_inclMatrix",
+    "New.realFrameGram_eq_frameMatrix_mul",
+    "New.submatrix_mul_besselFrame"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.gram_mul",
+    "New.U.form_mul_inv_eq",
+    "New.U.gram_invariant"
+   ]
+  },
+  {
+   "name": "New.norm_le_of_besselLength_gramSection_mul_le",
+   "used": [
+    "New.Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU",
+    "New.RealPlace.exists_norm_le_of_besselLength_le",
+    "New.RealPlace.isBoundedInCell_of_inv_le_gramDiscReal",
+    "New.RealPlace.realFrameGram_gramSection",
+    "New.U.norm_inv",
+    "New.inv_apply_eStar_eq_sum_frameVector",
+    "New.norm_add_one_le_of_mem_frameBox",
+    "New.norm_apply_le_l2_opNorm",
+    "New.norm_frameVector_le",
+    "New.norm_realFrameGram_le_mul"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.norm_det_le_norm_pow",
+    "New.IsHermitianInvolution.isUnit",
+    "New.besselLength_nonneg",
+    "New.U.norm_inv",
+    "New.blockDiagAlg.inv_mem",
+    "New.U.one_le_norm",
+    "New.mem_U"
+   ]
+  },
+  {
+   "name": "New.sum_enorm_sq_integral_mul_star",
+   "used": [
+    "New.RealPlace.euclidean_enorm_sq_eq_sum"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.integral_quotMeasure_eq_integral_cosetMeasure",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU",
+    "New.Floors.IntegralPlace.measurableSet_unitaryLevel",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup",
+    "New.toBesselH_mem"
+   ]
+  },
+  {
+   "name": "New.gramDiscReal_le_pow",
+   "used": [
+    "New.RealPlace.gramDiscReal_eq_norm_det_sq_mul",
+    "New.RealPlace.l2_opNorm_le_pow_four",
+    "New.RealPlace.oneSubNormSqInvCorner_le_one",
+    "New.norm_det_le_norm_pow"
+   ],
+   "top": [
+    "New.RealPlace.oneSubNormSqInvCorner_pos",
+    "New.norm_det_le_norm_pow",
+    "New.U.gram_invariant",
+    "New.mul_inclMatrix"
+   ]
+  },
+  {
+   "name": "New.le_pow_div_gramDiscReal",
+   "used": [
+    "New.gramDiscReal_le_pow"
+   ],
+   "top": [
+    "New.RealPlace.oneSubNormSqInvCorner_pos",
+    "New.volU_pos"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.lintegral_indicator_mul_enorm_sq_le",
+   "used": [
+    "New.U.norm_inv",
+    "New.lintegral_mul_le_of_frameMatrix_le",
+    "New.norm_apply_le_l2_opNorm"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.U.one_le_norm",
+    "New.IsBoundedMeasurable.memLp_top",
+    "New.U.norm_inv"
+   ]
+  },
+  {
+   "name": "New.isL2Contraction_of_columns",
+   "used": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.RealPlace.euclidean_enorm_sq_eq_sum",
+    "New.sum_enorm_sq_integral_mul_star"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.besselS_le_normalizer_besselU",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU",
+    "New.IsBoundedMeasurable.of_continuous",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.isL2Contraction_gramSection",
+   "used": [
+    "New.RealPlace.lintegral_gramSection_integral_le",
+    "New.isL2Contraction_of_columns"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.U.gram_invariant",
+    "New.weylNormSq_nonneg"
+   ]
+  },
+  {
+   "name": "New.norm_inv_mul_le_of_besselLength_le",
+   "used": [
+    "New.RealPlace.mul_embedH_mem_besselFixer",
+    "New.RealPlace.norm_embedH_mul",
+    "New.besselLength_besselS_mul",
+    "New.blockDiagAlg.inv_mem",
+    "New.frameVector_mul_of_mem_besselFixer",
+    "New.norm_le_of_besselLength_gramSection_mul_le"
+   ],
+   "top": [
+    "New.U.norm_inv",
+    "New.Hall.mul_apply",
+    "New.norm_frameVector_le",
+    "New.U.inv_coe_eq_mul_conjTranspose_mul",
+    "New.U.one_le_norm",
+    "New.norm_mulVec_le"
+   ]
+  },
+  {
+   "name": "New.exists_mul_eq_mul_gramSection_mul",
+   "used": [
+    "New.RealPlace.exists_eq_mul_gramSection_mul",
+    "New.RealPlace.mul_embedH_mem_besselFixer",
+    "New.RealPlace.unipotentOf_mem_besselU0",
+    "New.mem_besselFixer_of_mem_besselU0",
+    "New.mem_besselS_of_mem_besselFixer"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.exists_besselU_mul_toBesselH",
+    "New.mul_inclMatrix",
+    "New.blockDiagAlg.inv_mem"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.exists_isKernelBound_gramSection",
+   "used": [
+    "New.RealPlace.exists_tube",
+    "New.RealPlace.gramDiscReal_div_two_le_and_isBoundedInCell",
+    "New.RealPlace.isBoundedInCell_of_inv_le_gramDiscReal",
+    "New.Shape.openCellConst_pos",
+    "New.norm_inv_mul_le_of_besselLength_le",
+    "New.scale_mul_le_pow",
+    "New.toReal_inv_mul_mul_le"
+   ],
+   "top": [
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.DiscreteSeries.norm_dsCoeff_le_pow",
+    "New.le_scaledBesselLength",
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.ideleAbs_pos",
+    "New.genIndex_pos"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.exists_isOpenCellBound",
+   "used": [
+    "New.exists_mul_eq_mul_gramSection_mul",
+    "New.inv_pow_div_gramDiscReal_le",
+    "New.le_pow_div_gramDiscReal",
+    "New.mem_besselS_of_mem_besselFixer",
+    "New.norm_realFrameGram_le_mul"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.IsBoundedMeasurable.of_continuous",
+    "New.conj_weightMinors",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU"
+   ]
+  },
+  {
+   "name": "New.lintegral_mul_le_of_frameMatrix_le",
+   "used": [
+    "New.Period.FrobGal.smul_def",
+    "New.RealPlace.liftUnitriangular_mem_besselU",
+    "New.frameMatrix_mul",
+    "New.lintegral_orbitMeasure_lintegral",
+    "New.volume_upperEntries_closedBall_le"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup",
+    "New.besselS_le_normalizer_besselU",
+    "New.Floors.measurableSet_floorGroup",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU",
+    "New.toBesselH_mem"
+   ]
+  },
+  {
+   "name": "New.RealPlace.exists_real_coordinates",
+   "used": [
+    "New.HasGaussianIntegral.measurePreserving",
+    "New.l2_opNorm_le_of_apply"
+   ],
+   "top": [
+    "New.Hall.one_apply",
+    "New.Hall.mul_apply",
+    "New.Variety.TotalH.comp_def",
+    "New.Grading.HasBoundedOrbit.of_forall"
+   ]
+  },
+  {
+   "name": "New.RealPlace.exists_hasDerivAt_gramSection_mul_norm_le",
+   "used": [
+    "New.Gf.coe_mul",
+    "New.RealPlace.coe_gramSection",
+    "New.RealPlace.differentiableAt_sectionMatrix",
+    "New.RealPlace.gramSection_eventuallyEq",
+    "New.U.norm_inv"
+   ],
+   "top": [
+    "New.U.norm_inv",
+    "New.U.gram_invariant",
+    "New.gramForm_apply"
+   ]
+  },
+  {
+   "name": "New.RealPlace.norm_frameMatrix_le_of_isBoundedInCell",
+   "used": [
+    "New.norm_apply_le_l2_opNorm",
+    "New.realFrameGram_eq_frameMatrix_mul"
+   ],
+   "top": [
+    "New.U.norm_inv"
+   ]
+  },
+  {
+   "name": "New.RealPlace.lintegral_lintegral_gramSection_le",
+   "used": [
+    "New.RealPlace.lintegral_fixerHaar",
+    "New.RealPlace.lintegral_fixerHaar_eq_inv",
+    "New.RealPlace.lintegral_gramSection_le",
+    "New.RealPlace.mem_openCell",
+    "New.RealPlace.mul_embedH_mem_besselFixer",
+    "New.RealPlace.norm_frameMatrix_le_of_isBoundedInCell",
+    "New.RealPlace.realFrameGram_gramSection",
+    "New.blockDiagAlg.inv_mem",
+    "New.lintegral_mul_le_of_frameMatrix_le",
+    "New.mem_besselS_of_mem_besselFixer",
+    "New.realFrameGram_mul_of_mem_besselFixer"
+   ],
+   "top": [
+    "New.mem_partialUnitriangularGroup_of_mem_besselU",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup",
+    "New.formalDegree_pos"
+   ]
+  },
+  {
+   "name": "New.RealPlace.HasDerivWords.exists_hasDerivAt_gramSection_mul",
+   "used": [
+    "New.RealPlace.exists_hasDerivAt_gramSection_mul_norm_le"
+   ],
+   "top": [
+    "New.U.one_le_norm",
+    "New.blockDiagAlg.inv_mem",
+    "New.Hall.one_apply",
+    "New.U.norm_inv"
+   ]
+  },
+  {
+   "name": "New.RealPlace.sobolev_const_mul_le_pow",
+   "used": [
+    "New.Parameters.IsLargeScale.one_le"
+   ],
+   "top": []
+  },
+  {
+   "name": "New.RealPlace.exists_real_coordinates_mapsTo_ball",
+   "used": [
+    "New.RealPlace.exists_real_coordinates"
+   ],
+   "top": [
+    "New.Hall.mul_apply",
+    "New.U.form_mulVec_mulVec",
+    "New.Hall.one_apply"
+   ]
+  },
+  {
+   "name": "New.RealPlace.lintegral_gramSection_le_of_hasDerivWords",
+   "used": [
+    "New.Parameters.IsLargeScale.one_le",
+    "New.RealPlace.exists_real_coordinates_mapsTo_ball",
+    "New.RealPlace.lintegral_lintegral_gramSection_le",
+    "New.RealPlace.norm_embedH_mul",
+    "New.RealPlace.sobolev_const_mul_le_pow",
+    "New.Selmer.HasKummerType.map_inv",
+    "New.Shape.measurableSet_fixerBall",
+    "New.U.norm_inv",
+    "New.Variety.HodgeH.map_zero",
+    "New.sobolev_trace_cube"
+   ],
+   "top": [
+    "New.Filling.two_le_tailScale",
+    "New.U.form_mulVec_mulVec"
+   ]
+  },
+  {
+   "name": "New.RealPlace.norm_convolutionWeight_le",
+   "used": [
+    "New.RealPlace.convolutionWeight_cons",
+    "New.U.norm_inv",
+    "New.norm_apply_le_l2_opNorm"
+   ],
+   "top": [
+    "New.U.norm_inv",
+    "New.DiscreteSeries.norm_dsCoeff_le_one",
+    "New.IsBoundedMeasurable.memLp_top"
+   ]
+  },
+  {
+   "name": "New.RealPlace.hasDerivWords_integral",
+   "used": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.Hall.mul_apply",
+    "New.IsBoundedMeasurable.integrable_smul",
+    "New.norm_apply_le_l2_opNorm"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.mem_integralBox",
+    "New.rep_apply_apply"
+   ]
+  },
+  {
+   "name": "New.RealPlace.lintegral_gramSection_integral_le",
+   "used": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.IsBesselFunction.enorm_integral_besselS_mul",
+    "New.Parameters.IsLargeScale.one_le",
+    "New.RealPlace.convolutionWeight_cons",
+    "New.RealPlace.convolutionWeight_nil",
+    "New.RealPlace.hasDerivWords_integral",
+    "New.RealPlace.lintegral_gramSection_le_of_hasDerivWords",
+    "New.RealPlace.measurable_convolutionWeight",
+    "New.RealPlace.norm_convolutionWeight_le"
+   ],
+   "top": [
+    "New.lintegral_enorm_sq",
+    "New.DiscreteSeries.measure_ball_le_covering",
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.U.form_mul_inv_eq",
+    "New.strongIntegral_apply",
+    "New.U.norm_inv",
+    "New.gramForm_apply"
+   ]
+  },
+  {
+   "name": "New.IsBesselFunction.integral_mul_conj_embedH_mul",
+   "used": [
+    "New.RealPlace.measurePreserving_conj_bessel",
+    "New.besselS_le_normalizer_besselU",
+    "New.identDistrib_orbitMeasure_comp",
+    "New.mem_besselU",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup",
+    "New.toBesselH_mem"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.IsBoundedMeasurable.of_continuous",
+    "New.U.form_mul_inv_eq",
+    "New.mem_partialUnitriangularGroup_of_mem_besselU"
+   ]
+  },
+  {
+   "name": "New.IsBesselFunction.integral_mul_conj_eq",
+   "used": [
+    "New.Hall.mul_apply"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.mem_partialUnitriangularGroup_of_mem_floorGroup",
+    "New.DiscreteSeries.lintegral_unfold_besselGraphMeasure",
+    "New.hasSum_integral_of_lintegral_tsum_lt_top",
+    "New.IsBoundedMeasurable.of_continuous",
+    "New.simpleRootSum_eq_zero_of_mem_besselH",
+    "New.Floors.IntegralPlace.unitaryLevel_le_unitaryLevel_one"
+   ]
+  },
+  {
+   "name": "New.BesselSystem.orthonormal",
+   "used": [
+    "New.lintegral_enorm_sq"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.lintegral_gaussian_eq_one"
+   ]
+  },
+  {
+   "name": "New.IsCutPair.integrable_cut",
+   "used": [
+    "New.one_le_scaledBesselLength"
+   ],
+   "top": [
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.formalDegree_pos"
+   ]
+  },
+  {
+   "name": "New.IsCutPair.exists_integral_cut_mul_conj_eq",
+   "used": [
+    "New.lintegral_enorm_sq"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.U.coe_inv",
+    "New.IsGramSection.lintegral_eq"
+   ]
+  },
+  {
+   "name": "New.IsCutPair.lintegral_sq_inner_cut_le",
+   "used": [
+    "New.IsBoundedMeasurable.memLp_top",
+    "New.lintegral_enorm_sq"
+   ],
+   "top": [
+    "New.Grading.HasBoundedOrbit.of_forall",
+    "New.IsBoundedMeasurable.memLp_top",
+    "New.DiscreteSeries.integrable_of_compactSpace",
+    "New.sq_lintegral_le",
+    "New.lintegral_enorm_sq"
+   ]
+  }
+ ]
+}

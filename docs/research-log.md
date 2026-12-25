@@ -970,3 +970,48 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   - text wins 7 of 12 files, and the totals differ by 0.8%: **a tie**. The two text files that hit the 128k-output-token crash were rerun with the retrying driver (SobolevBound 13,348 vs c0 15,401; OpenCellBound 14,793 vs c0 16,025), and text did better on both reruns.
   - The final `library.md` is 44 KB, mostly checker rules and lemma-name lists.
   - **Meaning:** at 12 files, where each file fits in context, carried text memory doesn't help. This matches the Step 0 headroom estimate (≤30%). Frames (22 files) is the next scale.
+
+## Proof compression: hypotheses ledger (2026-12-24 night)
+> [!note] Akash: "you're making a lot of claims… write all those hypotheses" — every claim below is open until a listed experiment tests it. Status is updated in place.
+
+| # | Hypothesis (claim I've been making) | Test | Status |
+|---|---|---|---|
+| H1 | Memory (text or weights) only helps once the useful knowledge **doesn't fit in Opus's context** | Exp B: compress held-out files where shortcuts live in the 1.8M-char codebase, outside the context. Arms: none / grep / parametric memory | open |
+| H2 | At ≤12 files that each fit in context, carried text memory doesn't help | Bessel pilot c0 vs text | **supported** (0.719 vs 0.714, 7/12) |
+| H3 | The slept small prover's bottleneck is **capability**, not the consolidation method → a bigger prover under the same recipe solves more | Exp A: Goedel-Prover-V2-32B + Opus recipe vs 7B | open |
+| H4 | Parametric memory is better used for **recognition** (which lemma / tactic closes this goal) than for proof generation | Exp C: lemma-recall@k of a recognition-slept model vs base vs BM25 over statements | open |
+| H5 | Opus with a slept-memory tool compresses better than Opus alone | Exp B arm "ask" vs "none" | open |
+| H6 | Parametric memory beats or complements plain **text retrieval** (grep), e.g. when Opus doesn't know a lemma's name | Exp B arm "ask" vs "grep" vs "both" | open |
+| H7 | Opus's sleep recipe transmits **style** to a prover (shorter, idiomatic proofs) | C-sleep v2 | **supported** (passing/orig 14.7× → 1.0×) |
+| H8 | Opus's sleep recipe transmits **capability** to a 7B prover | C-sleep v2 | **not supported** (3/53 → 3/53) |
+| H9 | The clean-up step protects general ability on proofs | C-sleep v2 | **untestable so far** (sleep alone did no measurable damage) |
+| H10 | Whole-view inlining and per-file tightening are complementary (full → c0 beats either) | Exp D: run c0 starting from the full-view output | open |
+| H11 | When Opus itself designs what goes into the memory (not my fixed pipeline), the memory is more useful | Exp E (leap): Opus agent with a sleep tool on the GPU, judged by its own later compression | open |
+- **Ledger update, 2026-12-25 ~01:00**
+  - **H3 (bigger prover closes the gap), base level: not supported.** Goedel-Prover-V2-32B base solves **3/53** held-out and **4/60** general (7B base: 3/53, 5/60). Passing proofs are 3–17× longer than the originals. Slept 32B results pending.
+    - **Deviation:** for 32B the recipe is applied to `gate_proj`/`up_proj` only (`--mlp-in-only`), because `down_proj` input stats would be ~170 GB.
+    - Its clean-up kept 86% of wake-input energy and 41% of general (7B: 85/43).
+  - **H4 (memory works better as recognition than generation): not supported vs text retrieval.** Usable recall@10 on 39 held-out goals:
+
+    | memory | generate | rerank BM25 top-50 |
+    |---|---|---|
+    | base 7B | 0.00 | – |
+    | plain LoRA (no recipe) | 0.063 | 0.328 |
+    | Opus recipe, grad stage | 0.089 | 0.293 |
+    | **BM25 over statements** | **0.405** | (top-50 ceiling 0.458) |
+
+    - **Why:** lemma names and statements share tokens with the goal, so text retrieval is strong. The slept model emits only ~3 names, mostly from training recall. And 54% of the used lemmas aren't in BM25's top 50 at all, so a reranker can't recover them.
+    - **Recipe vs plain:** roughly a wash (+0.026 generate, −0.035 rerank).
+  - **H4 final:** Opus recipe after clean-up (comb): generate **0.101**, rerank 0.307. The clean-up kept **97%** wake / **62%** general energy, almost exactly the facts run's 96/62.
+    - Clean-up slightly *improved* held-out generation over grad (0.089 → 0.101; n=39, within noise).
+    - **Verdict:** as a lemma index, the slept memory loses to BM25 (0.405) under every variant. **H4 not supported.**
+  - **Leap (new) — DREAM phase.** The slept prover tries to shorten every proof in Opus's compressed held-out files, with every candidate verified by Lean. Base vs slept (Opus recipe) 7B is running now (`proofcomp/rh/dream.py`).
+- **Ledger update, 2026-12-25 ~01:30**
+  - **DREAM (leap): negative.** Base 7B and slept 7B (Opus recipe on Opus's files 1–8) each tried to shorten every proof ≥40 chars in Opus's compressed held-out files 9–12 (39,840 chars), k=4, Lean-verified. **0 chars saved by either.** Most shorter candidates fail Lean.
+    - **Meaning:** Opus's proofs are already tighter than anything a 7B prover can produce, so "memory as golfer" adds nothing at this capability level.
+  - **H3, slept 32B (grad): not supported.** 3/53 held-out, 3/60 general, the same as 32B base (3/53, 4/60) and 7B base (3/53, 5/60). Scale and sleep both leave capability flat on this codebase.
+  - **Exp B first file (SobolevBound, 21,383 orig):**
+    - none **14,462** (pilot c0 15,401; ≈6% run-to-run noise)
+    - grep **12,995** (−10% vs none)
+    - ask / both pending
+    - Early sign for **H1/H6**: access to the out-of-context codebase helps, at least as text retrieval. n=1 file.

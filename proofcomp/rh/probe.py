@@ -6,7 +6,7 @@ the model writes the proof; we splice it into F truncated after T and compile wi
 
     python probe.py TASKDIR OUT.jsonl [--n 40] [--k 4] [--model goedel] [--url http://localhost:8100/v1]
 """
-import concurrent.futures as cf, json, os, random, re, subprocess, sys, tempfile, time, urllib.request
+import concurrent.futures as cf, json, os, random, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import subtree as S
 from flatten import blocks, split_decl
@@ -52,7 +52,11 @@ def gen(url, model, prompt, k):
     body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=k, temperature=0.8,
                            top_p=0.95, max_tokens=20000)).encode()
     req = urllib.request.Request(url + "/chat/completions", body, {"Content-Type": "application/json"})
-    r = json.load(urllib.request.urlopen(req, timeout=3600))
+    for attempt in range(8):  # tunnels drop: retry connection errors instead of scoring them as failures
+        try: r = json.load(urllib.request.urlopen(req, timeout=3600)); break
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError):
+            if attempt == 7: raise
+            time.sleep(30)
     return [(c["message"]["content"] or "") + ("" if c.get("finish_reason") == "stop" else "\n[[TRUNCATED]]") for c in r["choices"]]
 
 
