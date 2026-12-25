@@ -1260,3 +1260,33 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > Cumulative across rounds: 1,846 → 2,348 → **2,773**. The four held-out files went from 59,299 to 56,526 (0.953) with no Opus involvement, all Lean-verified.
   >
   > Rounds 2 and 3 are similar in size, so the fixed point is not reached yet. With k = 4 samples per round, each round is partly a re-roll. Round 4 is running.
+- > [!todo] DOUBLE DOWN: the overflow experiment. Does skills-in-weights recover what text memory loses when it can't fit? (2026-12-25 13:15)
+  > Akash: "show that once the context reaches a point where it can't fit all this memory, this really helps."
+  >
+  > **Claim to test (H13):** when Opus's skills memory (`library.md`) overflows, a prover slept online on Opus's edits (Opus's recipe, fine-tune → clean → fine-tune → clean) recovers part of the lost compression.
+  >
+  > **My prior:** partial recovery. The prover absorbs local rewrite patterns, not process know-how or lemma catalogues.
+  >
+  > **Quick test (cheap, uses existing Frames run 1 outputs):**
+  > - skills model retrained with Frames files 12–22 *and* Bessel 9–12 held out: 229 pairs;
+  > - it rewrites (dream, several rounds) frames1**c0**'s output on files 12–22;
+  > - question: how much of the c0 → text gap (0.751 → 0.635 on those files) does it close? The same pass on frames1**text** output is the control.
+  >
+  > **Real experiment** (`rhrun.py --libcap 8000 [--skill URL,MODEL,2 --sleep-every 4]`, Frames, 22 files, budget 4):
+  > - `library.md` hard-capped at 8k characters. Full notes reach 116k, so this is ~7% of them. Opus is told to condense; overflow is cut.
+  > - `frames3cap`: capped text only.
+  > - `frames3capskill`: capped text + skills post-pass (2 dream rounds on each accepted file, then re-check).
+  >   - The prover is re-slept every 4 accepted files on seed Bessel edits (71) plus *this run's own Opus edits*, with `--init` from the previous cycle's comb. This is the closed wake–sleep loop.
+  > - References from the earlier seed: c0 0.773, uncapped text 0.666.
+  >
+  > **H13 predicts:** capskill < cap, with the gap growing over cycles as the prover accumulates skills that the capped text forgot.
+  >
+  > Also stopped, to free Lean slots:
+  > - dream round 4 (+79 at 25/48: flattening);
+  > - H12 Bessel budget 4, partial at 7/12: c0 96,896 vs text 96,177 of 119,432, i.e. ≈ no effect on the short Bessel series.
+- > [!info] RESUME POINTER (2026-12-25 13:45)
+  > Full restart instructions are in the repo at `docs/RESUME.md`: what is running, exact relaunch commands, where state lives.
+  >
+  > - `/tmp/pc` is wiped on reboot. A durable copy is at `~/frontier-math/wake-sleep-state/pc/` (restore with `rsync -a ~/frontier-math/wake-sleep-state/pc/ /tmp/pc/`).
+  > - All rhrun drivers are resume-safe.
+  > - wsp disk was cleaned: deleted cs2/c1, rec/m1 and skill/c1/grad (results already recorded); 169 GB free. `online_sleep.py` now keeps only the newest cleaned model per run.

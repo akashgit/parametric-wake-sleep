@@ -37,6 +37,7 @@ def main():
     sh(f"cd {R} && (kill $(cat serve_{name}.pid) 2>/dev/null; sleep 10; "
        f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py sleep models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} {init} > {rd}/c{cyc}/sleep.log 2>&1 && "
        f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py clean models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} > {rd}/c{cyc}/clean.log 2>&1; "
+       f"rm -rf {rd}/c{cyc}/grad {rd}/c{cyc - 1}/comb; "   # disk: keep only the newest cleaned model (~13 GB per checkpoint)
        f"bash serve.sh {gpu} {port} {name} {rd}/c{cyc}/comb) < /dev/null")
     for _ in range(60):
         try: urllib.request.urlopen(f"http://localhost:{port}/v1/models", timeout=10); break
