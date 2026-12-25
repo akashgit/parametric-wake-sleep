@@ -1160,3 +1160,19 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > - Train the memory on the compression relation itself: mine Opus's successful edits across all runs as (proof chunk → replacing lemma or tactic) pairs. Contrastive, same Exp E pipeline.
   > - Test where text search *structurally* fails: the memory knows usage across a development too large to read, and queries are subgoals with no lexical overlap. Frames (505k characters) is the place; H12 is running there.
   > - The parametric story is now sharply split. Weights work as an **index** (H11, retrieval); they did not yet work as **knowledge that changes reasoning** (H3/H8 flat, H5 flat).
+  > **Diagnostic that settles reason 1/3 (2026-12-25 09:35).** I diffed the identifiers in each arm's final files 9–12 against the start state.
+  >
+  > **Across all four arms (none, grep, new memory, grep + new memory): 0 development lemmas were newly introduced.** About 60 were *dropped* (inlined or made unnecessary) in every arm.
+  >
+  > The new identifiers are:
+  > - renamed hypotheses and dot-notation (`hT.isCompact.measurableSet`);
+  > - a handful of Mathlib lemmas (`continuousOn.integrableOn_compact`, `setLIntegral_comp_preimage`);
+  > - **helper lemmas Opus defined itself** (`New.Q1…Q15`, `L₈…L₁₅`).
+  >
+  > So at this scale proof compression is **factoring and restructuring, not retrieval**. Grep's small edge most likely comes from checking exact statements of lemmas that are already used, not from discovering new ones.
+  >
+  > Any memory that answers "which existing lemma?" (text or parametric) has almost nothing to act on here. **H5 is not refuted for memory in general. It is refuted for *retrieval* memory on this task.**
+  >
+  > A memory that helped compression would have to store *transformations*: recurring factorings, tactic idioms, the helper lemmas Opus keeps re-deriving across files. That is exactly what `library.md` (text memory) stores, and text memory is the one with a positive result (Frames, H12).
+  >
+  > **Next parametric test, if pursued:** sleep on Opus's own (before → after) proof edits across all runs (a skills memory, not a facts memory). Then check whether a prover with that memory proposes the same restructurings: the dream phase, but trained on the right data.
