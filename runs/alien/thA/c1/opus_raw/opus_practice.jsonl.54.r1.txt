@@ -1,0 +1,240 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1194 (x y z w : α) : y ⨳ ((x ⊝ w) ⊝ z) = (⌁⌁x ⊝ (y ⊝ ⌁w)) ⊝ z := by
+  sorry
+```
+
+```lean4
+theorem thm_1899 (x y z : α) : (y ⊝ z) ⊝ (z ⨳ ⌁x) = ⌁z ⊝ ⌁(z ⊝ (y ⨳ ⌁x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_1972 (x y z : α) : (y ⊝ x) ⨳ ⌁(⌁y ⊝ z) = ⌁x ⨳ ((⌁z ⊝ y) ⨳ ⌁y) := by
+  sorry
+```
+
+```lean4
+theorem thm_2105 (x y z : α) : x ⊝ ((y ⨳ (z ⊝ z)) ⊝ x) = ⌁((z ⨳ ⌁((⌁x ⨳ x) ⊝ z)) ⊝ y) := by
+  sorry
+```
+
+```lean4
+theorem thm_3574 (x y z : α) : (z ⨳ (z ⨳ x)) ⨳ (y ⊝ z) = ⌁(z ⊝ (⌁⌁(z ⊝ x) ⨳ z)) ⨳ y := by
+  sorry
+```
+
+```lean4
+theorem thm_1799 (x y z w : α) : ((x ⊝ w) ⨳ z) ⨳ (y ⨳ x) = ⌁(⌁(⌁w ⊝ y) ⊝ ⌁(⌁(x ⊝ z) ⊝ x)) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these: there's no Lean toolchain here, only a browser. I checked every rewrite step by hand against the exact axiom statements. I also checked each intermediate expression in a model where all the axioms hold: an abelian group with x ⊝ y = x − y, x ⨳ y = y − x and ⌁x = −x.
+
+A few helper facts come up repeatedly, and I proved each one inside the theorem that uses it with `have`:
+- **F2a:** `a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a)`, from `punil` and `lupe`.
+- **N23:** `a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c)`.
+- **Swap13:** `a ⊝ (b ⊝ (c ⊝ d)) = c ⊝ (b ⊝ (a ⊝ d))`, from `lupe`, `raska`, `forur`, `lupe`.
+- **Rs / Rb:** `a ⊝ (b ⨳ c) = b ⊝ (a ⨳ c)` and `a ⨳ (b ⨳ c) = b ⨳ (a ⨳ c)`.
+- **Hs:** `⌁a ⊝ (b ⨳ c) = (b ⊝ a) ⊝ c`, which is `hospu` with an extra ⌁ applied to both sides.
+
+```lean4
+theorem thm_1194 (x y z w : α) : y ⨳ ((x ⊝ w) ⊝ z) = (⌁⌁x ⊝ (y ⊝ ⌁w)) ⊝ z := by
+  calc y ⨳ ((x ⊝ w) ⊝ z) = ⌁z ⊝ (y ⊝ (x ⊝ w)) := (punil z y (x ⊝ w)).symm
+    _ = (y ⨳ (x ⊝ w)) ⊝ ⌁⌁z := (senhu y (x ⊝ w) (⌁z)).symm
+    _ = (y ⨳ (x ⊝ w)) ⊝ z := by rw [zinde z]
+    _ = (y ⨳ (x ⊝ ⌁⌁w)) ⊝ z := by rw [zinde w]
+    _ = (x ⊝ (y ⊝ ⌁w)) ⊝ z := by rw [lupe y x (⌁w)]
+    _ = (⌁⌁x ⊝ (y ⊝ ⌁w)) ⊝ z := by rw [zinde x]
+```
+
+```lean4
+theorem thm_1899 (x y z : α) : (y ⊝ z) ⊝ (z ⨳ ⌁x) = ⌁z ⊝ ⌁(z ⊝ (y ⨳ ⌁x)) := by
+  calc (y ⊝ z) ⊝ (z ⨳ ⌁x) = (y ⊝ z) ⊝ ⌁(z ⊝ ⌁x) := by rw [forur z (⌁x)]
+    _ = z ⊝ ((y ⊝ z) ⨳ ⌁x) := raska (y ⊝ z) z (⌁x)
+    _ = z ⊝ (⌁z ⨳ (y ⨳ ⌁x)) := by rw [hospu z y (⌁x)]
+    _ = ⌁z ⊝ ⌁(z ⊝ (y ⨳ ⌁x)) := (raska (⌁z) z (y ⨳ ⌁x)).symm
+```
+
+```lean4
+theorem thm_1972 (x y z : α) : (y ⊝ x) ⨳ ⌁(⌁y ⊝ z) = ⌁x ⨳ ((⌁z ⊝ y) ⨳ ⌁y) := by
+  have Hs : ∀ a b c : α, ⌁a ⊝ (b ⨳ c) = (b ⊝ a) ⊝ c := by
+    intro a b c
+    rw [← zinde (⌁a ⊝ (b ⨳ c)), forur (⌁a) (b ⨳ c), hospu a b c, ← forur (b ⊝ a) c, zinde ((b ⊝ a) ⊝ c)]
+  have Rs : ∀ a b c : α, a ⊝ (b ⨳ c) = b ⊝ (a ⨳ c) := by
+    intro a b c
+    rw [← forur b c, raska a b c]
+  have Rb : ∀ a b c : α, a ⨳ (b ⨳ c) = b ⨳ (a ⨳ c) := by
+    intro a b c
+    rw [← forur a (b ⨳ c), Rs a b c, forur b (a ⨳ c)]
+  have inner : (y ⊝ x) ⊝ y = (⌁x ⊝ ⌁y) ⊝ y := by
+    calc (y ⊝ x) ⊝ y = (y ⊝ x) ⊝ ⌁⌁y := by rw [zinde y]
+      _ = y ⊝ (⌁y ⨳ x) := korge y x (⌁y)
+      _ = ⌁⌁y ⊝ (⌁y ⨳ x) := by rw [zinde y]
+      _ = (⌁y ⊝ ⌁y) ⊝ x := Hs (⌁y) (⌁y) x
+      _ = (⌁y ⊝ ⌁y) ⊝ ⌁⌁x := by rw [zinde x]
+      _ = ⌁y ⊝ (⌁x ⨳ ⌁y) := korge (⌁y) (⌁y) (⌁x)
+      _ = ⌁x ⊝ (⌁y ⨳ ⌁y) := Rs (⌁y) (⌁x) (⌁y)
+      _ = (⌁x ⊝ ⌁y) ⊝ ⌁⌁y := (korge (⌁x) (⌁y) (⌁y)).symm
+      _ = (⌁x ⊝ ⌁y) ⊝ y := by rw [zinde y]
+  calc (y ⊝ x) ⨳ ⌁(⌁y ⊝ z) = ⌁((y ⊝ x) ⊝ ⌁(⌁y ⊝ z)) := (forur (y ⊝ x) (⌁(⌁y ⊝ z))).symm
+    _ = ⌁(⌁y ⊝ ((y ⊝ x) ⨳ z)) := by rw [raska (y ⊝ x) (⌁y) z]
+    _ = ⌁y ⨳ ((y ⊝ x) ⨳ z) := forur (⌁y) ((y ⊝ x) ⨳ z)
+    _ = ((y ⊝ x) ⊝ y) ⨳ z := hospu y (y ⊝ x) z
+    _ = ((⌁x ⊝ ⌁y) ⊝ y) ⨳ z := by rw [inner]
+    _ = ⌁(((⌁x ⊝ ⌁y) ⊝ y) ⊝ z) := (forur ((⌁x ⊝ ⌁y) ⊝ y) z).symm
+    _ = ⌁(((⌁x ⊝ ⌁y) ⊝ y) ⊝ ⌁⌁z) := by rw [zinde z]
+    _ = ⌁((⌁x ⊝ ⌁y) ⊝ (⌁z ⨳ y)) := by rw [korge (⌁x ⊝ ⌁y) y (⌁z)]
+    _ = (⌁x ⊝ ⌁y) ⨳ (⌁z ⨳ y) := forur (⌁x ⊝ ⌁y) (⌁z ⨳ y)
+    _ = (⌁z ⊝ y) ⨳ ⌁(⌁x ⊝ ⌁y) := (gisak (⌁z) y (⌁x ⊝ ⌁y)).symm
+    _ = (⌁z ⊝ y) ⨳ (⌁x ⨳ ⌁y) := by rw [forur (⌁x) (⌁y)]
+    _ = ⌁x ⨳ ((⌁z ⊝ y) ⨳ ⌁y) := Rb (⌁z ⊝ y) (⌁x) (⌁y)
+```
+
+```lean4
+theorem thm_2105 (x y z : α) : x ⊝ ((y ⨳ (z ⊝ z)) ⊝ x) = ⌁((z ⨳ ⌁((⌁x ⨳ x) ⊝ z)) ⊝ y) := by
+  have F2a : ∀ a b c : α, a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a) := by
+    intro a b c
+    calc a ⊝ (b ⊝ c) = ⌁⌁a ⊝ (b ⊝ c) := by rw [zinde a]
+      _ = b ⨳ (c ⊝ ⌁a) := punil (⌁a) b c
+      _ = c ⊝ (b ⊝ a) := lupe b c a
+  have N23 : ∀ a b c : α, a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c) := by
+    intro a b c
+    calc a ⊝ (b ⊝ c) = ⌁⌁a ⊝ (b ⊝ c) := by rw [zinde a]
+      _ = b ⨳ (c ⊝ ⌁a) := punil (⌁a) b c
+      _ = ⌁(b ⊝ (c ⊝ ⌁a)) := (forur b (c ⊝ ⌁a)).symm
+      _ = ⌁(⌁a ⊝ (c ⊝ b)) := by rw [F2a b c (⌁a)]
+      _ = ⌁a ⨳ (c ⊝ b) := forur (⌁a) (c ⊝ b)
+      _ = ⌁b ⊝ (⌁a ⊝ c) := (punil b (⌁a) c).symm
+  have Swap13 : ∀ a b c d : α, a ⊝ (b ⊝ (c ⊝ d)) = c ⊝ (b ⊝ (a ⊝ d)) := by
+    intro a b c d
+    calc a ⊝ (b ⊝ (c ⊝ d)) = b ⨳ (a ⊝ ⌁(c ⊝ d)) := (lupe b a (c ⊝ d)).symm
+      _ = b ⨳ (c ⊝ (a ⨳ d)) := by rw [raska a c d]
+      _ = b ⨳ (c ⊝ ⌁(a ⊝ d)) := by rw [forur a d]
+      _ = c ⊝ (b ⊝ (a ⊝ d)) := lupe b c (a ⊝ d)
+  calc x ⊝ ((y ⨳ (z ⊝ z)) ⊝ x) = x ⊝ ((y ⨳ (z ⊝ z)) ⊝ ⌁⌁x) := by rw [zinde x]
+    _ = x ⊝ (⌁x ⊝ (y ⊝ (z ⊝ z))) := by rw [senhu y (z ⊝ z) (⌁x)]
+    _ = x ⊝ (⌁y ⊝ (⌁⌁x ⊝ (z ⊝ z))) := by rw [N23 (⌁x) y (z ⊝ z)]
+    _ = x ⊝ (⌁y ⊝ (x ⊝ (z ⊝ z))) := by rw [zinde x]
+    _ = x ⊝ (⌁y ⊝ (z ⊝ (z ⊝ x))) := by rw [F2a x z z]
+    _ = z ⊝ (⌁y ⊝ (x ⊝ (z ⊝ x))) := Swap13 x (⌁y) z (z ⊝ x)
+    _ = z ⊝ ((x ⨳ (z ⊝ x)) ⊝ ⌁⌁y) := by rw [senhu x (z ⊝ x) (⌁y)]
+    _ = z ⊝ ((x ⨳ (z ⊝ x)) ⊝ y) := by rw [zinde y]
+    _ = z ⊝ (⌁(x ⊝ (z ⊝ x)) ⊝ y) := by rw [forur x (z ⊝ x)]
+    _ = z ⊝ (⌁((⌁x ⨳ x) ⊝ z) ⊝ y) := by rw [donuk x x z]
+    _ = ⌁⌁(z ⊝ (⌁((⌁x ⨳ x) ⊝ z) ⊝ y)) := by rw [zinde (z ⊝ (⌁((⌁x ⨳ x) ⊝ z) ⊝ y))]
+    _ = ⌁(z ⨳ (⌁((⌁x ⨳ x) ⊝ z) ⊝ y)) := by rw [forur z (⌁((⌁x ⨳ x) ⊝ z) ⊝ y)]
+    _ = ⌁(⌁y ⊝ (z ⊝ ⌁((⌁x ⨳ x) ⊝ z))) := by rw [punil y z (⌁((⌁x ⨳ x) ⊝ z))]
+    _ = ⌁((z ⨳ ⌁((⌁x ⨳ x) ⊝ z)) ⊝ ⌁⌁y) := by rw [senhu z (⌁((⌁x ⨳ x) ⊝ z)) (⌁y)]
+    _ = ⌁((z ⨳ ⌁((⌁x ⨳ x) ⊝ z)) ⊝ y) := by rw [zinde y]
+```
+
+```lean4
+theorem thm_3574 (x y z : α) : (z ⨳ (z ⨳ x)) ⨳ (y ⊝ z) = ⌁(z ⊝ (⌁⌁(z ⊝ x) ⨳ z)) ⨳ y := by
+  have F2a : ∀ a b c : α, a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a) := by
+    intro a b c
+    calc a ⊝ (b ⊝ c) = ⌁⌁a ⊝ (b ⊝ c) := by rw [zinde a]
+      _ = b ⨳ (c ⊝ ⌁a) := punil (⌁a) b c
+      _ = c ⊝ (b ⊝ a) := lupe b c a
+  have N23 : ∀ a b c : α, a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c) := by
+    intro a b c
+    calc a ⊝ (b ⊝ c) = ⌁⌁a ⊝ (b ⊝ c) := by rw [zinde a]
+      _ = b ⨳ (c ⊝ ⌁a) := punil (⌁a) b c
+      _ = ⌁(b ⊝ (c ⊝ ⌁a)) := (forur b (c ⊝ ⌁a)).symm
+      _ = ⌁(⌁a ⊝ (c ⊝ b)) := by rw [F2a b c (⌁a)]
+      _ = ⌁a ⨳ (c ⊝ b) := forur (⌁a) (c ⊝ b)
+      _ = ⌁b ⊝ (⌁a ⊝ c) := (punil b (⌁a) c).symm
+  have Swap13 : ∀ a b c d : α, a ⊝ (b ⊝ (c ⊝ d)) = c ⊝ (b ⊝ (a ⊝ d)) := by
+    intro a b c d
+    calc a ⊝ (b ⊝ (c ⊝ d)) = b ⨳ (a ⊝ ⌁(c ⊝ d)) := (lupe b a (c ⊝ d)).symm
+      _ = b ⨳ (c ⊝ (a ⨳ d)) := by rw [raska a c d]
+      _ = b ⨳ (c ⊝ ⌁(a ⊝ d)) := by rw [forur a d]
+      _ = c ⊝ (b ⊝ (a ⊝ d)) := lupe b c (a ⊝ d)
+  have Rs : ∀ a b c : α, a ⊝ (b ⨳ c) = b ⊝ (a ⨳ c) := by
+    intro a b c
+    rw [← forur b c, raska a b c]
+  calc (z ⨳ (z ⨳ x)) ⨳ (y ⊝ z) = (z ⨳ (z ⨳ x)) ⨳ (y ⊝ ⌁⌁z) := by rw [zinde z]
+    _ = y ⊝ ((z ⨳ (z ⨳ x)) ⊝ ⌁z) := lupe (z ⨳ (z ⨳ x)) y (⌁z)
+    _ = y ⊝ (z ⊝ (z ⊝ (z ⨳ x))) := by rw [senhu z (z ⨳ x) z]
+    _ = ⌁z ⊝ (⌁y ⊝ (z ⊝ (z ⨳ x))) := N23 y z (z ⊝ (z ⨳ x))
+    _ = z ⊝ (⌁y ⊝ (⌁z ⊝ (z ⨳ x))) := Swap13 (⌁z) (⌁y) z (z ⨳ x)
+    _ = z ⊝ (⌁y ⊝ (z ⊝ (⌁z ⨳ x))) := by rw [Rs (⌁z) z x]
+    _ = z ⊝ (⌁y ⊝ ((z ⊝ x) ⊝ ⌁⌁z)) := by rw [korge z x (⌁z)]
+    _ = z ⊝ (⌁y ⊝ ((z ⊝ x) ⊝ z)) := by rw [zinde z]
+    _ = z ⊝ (((z ⊝ x) ⨳ z) ⊝ ⌁⌁y) := by rw [senhu (z ⊝ x) z (⌁y)]
+    _ = z ⊝ (((z ⊝ x) ⨳ z) ⊝ y) := by rw [zinde y]
+    _ = ⌁⌁(z ⊝ (((z ⊝ x) ⨳ z) ⊝ y)) := by rw [zinde (z ⊝ (((z ⊝ x) ⨳ z) ⊝ y))]
+    _ = ⌁(z ⨳ (((z ⊝ x) ⨳ z) ⊝ y)) := by rw [forur z (((z ⊝ x) ⨳ z) ⊝ y)]
+    _ = ⌁(⌁y ⊝ (z ⊝ ((z ⊝ x) ⨳ z))) := by rw [punil y z ((z ⊝ x) ⨳ z)]
+    _ = ⌁((z ⨳ ((z ⊝ x) ⨳ z)) ⊝ ⌁⌁y) := by rw [senhu z ((z ⊝ x) ⨳ z) (⌁y)]
+    _ = ⌁((z ⨳ ((z ⊝ x) ⨳ z)) ⊝ y) := by rw [zinde y]
+    _ = (z ⨳ ((z ⊝ x) ⨳ z)) ⨳ y := forur (z ⨳ ((z ⊝ x) ⨳ z)) y
+    _ = ⌁(z ⊝ ((z ⊝ x) ⨳ z)) ⨳ y := by rw [forur z ((z ⊝ x) ⨳ z)]
+    _ = ⌁(z ⊝ (⌁⌁(z ⊝ x) ⨳ z)) ⨳ y := by rw [zinde (z ⊝ x)]
+```
+
+```lean4
+theorem thm_1799 (x y z w : α) : ((x ⊝ w) ⨳ z) ⨳ (y ⨳ x) = ⌁(⌁(⌁w ⊝ y) ⊝ ⌁(⌁(x ⊝ z) ⊝ x)) := by
+  have F2a : ∀ a b c : α, a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a) := by
+    intro a b c
+    calc a ⊝ (b ⊝ c) = ⌁⌁a ⊝ (b ⊝ c) := by rw [zinde a]
+      _ = b ⨳ (c ⊝ ⌁a) := punil (⌁a) b c
+      _ = c ⊝ (b ⊝ a) := lupe b c a
+  have Swap13 : ∀ a b c d : α, a ⊝ (b ⊝ (c ⊝ d)) = c ⊝ (b ⊝ (a ⊝ d)) := by
+    intro a b c d
+    calc a ⊝ (b ⊝ (c ⊝ d)) = b ⨳ (a ⊝ ⌁(c ⊝ d)) := (lupe b a (c ⊝ d)).symm
+      _ = b ⨳ (c ⊝ (a ⨳ d)) := by rw [raska a c d]
+      _ = b ⨳ (c ⊝ ⌁(a ⊝ d)) := by rw [forur a d]
+      _ = c ⊝ (b ⊝ (a ⊝ d)) := lupe b c (a ⊝ d)
+  calc ((x ⊝ w) ⨳ z) ⨳ (y ⨳ x) = (⌁w ⨳ (x ⨳ z)) ⨳ (y ⨳ x) := by rw [hospu w x z]
+    _ = ⌁((⌁w ⨳ (x ⨳ z)) ⊝ ⌁(y ⊝ x)) := by rw [forur y x, forur (⌁w ⨳ (x ⨳ z)) (y ⨳ x)]
+    _ = ⌁((y ⊝ x) ⊝ (⌁w ⊝ (x ⨳ z))) := by rw [senhu (⌁w) (x ⨳ z) (y ⊝ x)]
+    _ = ⌁((x ⨳ z) ⊝ (⌁w ⊝ (y ⊝ x))) := by rw [F2a (y ⊝ x) (⌁w) (x ⨳ z)]
+    _ = ⌁(y ⊝ (⌁w ⊝ ((x ⨳ z) ⊝ x))) := by rw [Swap13 (x ⨳ z) (⌁w) y x]
+    _ = ⌁(((x ⨳ z) ⊝ x) ⊝ (⌁w ⊝ y)) := by rw [F2a y (⌁w) ((x ⨳ z) ⊝ x)]
+    _ = ⌁((⌁w ⨳ y) ⊝ ⌁((x ⨳ z) ⊝ x)) := by rw [senhu (⌁w) y ((x ⨳ z) ⊝ x)]
+    _ = ⌁(⌁(⌁w ⊝ y) ⊝ ⌁(⌁(x ⊝ z) ⊝ x)) := by rw [forur (⌁w) y, forur x z]
+```

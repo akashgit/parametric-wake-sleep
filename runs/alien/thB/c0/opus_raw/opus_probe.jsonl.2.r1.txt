@@ -1,0 +1,238 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `kezo`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [kezo a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Bebe structure. -/
+class BebeOps (α : Type u) where
+  virva : α → α → α
+  luka : α → α → α
+  milri : α → α
+
+infixl:65 " ⨳ " => BebeOps.virva
+infixl:70 " ⋒ " => BebeOps.luka
+prefix:max "♮" => BebeOps.milri
+
+/-- The axioms of a Bebe. -/
+class Bebe (α : Type u) extends BebeOps α where
+  fuhul : ∀ x : α, ♮♮x = x
+  kezo : ∀ x y : α, x ⨳ ♮y = ♮x ⋒ y
+  feva : ∀ x y z : α, (♮x ⨳ y) ⋒ z = x ⋒ (z ⋒ y)
+  manen : ∀ x y z : α, x ⋒ ♮(y ⨳ z) = x ⋒ (z ⨳ y)
+  folda : ∀ x y z : α, ♮(x ⨳ (y ⋒ z)) = z ⋒ (x ⨳ y)
+  javor : ∀ x y z : α, x ⨳ (y ⋒ ♮z) = (y ⨳ x) ⨳ z
+  lisru : ∀ x y z : α, ♮(x ⨳ y) ⋒ z = (y ⨳ x) ⋒ z
+  refu : ∀ x y z : α, (x ⋒ y) ⋒ ♮z = (y ⋒ x) ⨳ z
+  gokmis : ∀ x y z : α, ♮((x ⋒ y) ⨳ z) = (z ⨳ x) ⋒ y
+  hinda : ∀ x y z : α, x ⨳ ♮(y ⋒ z) = x ⨳ (z ⋒ y)
+
+namespace Bebe
+
+variable {α : Type u} [Bebe α]
+
+
+end Bebe
+```
+
+Theorems:
+
+```lean4
+theorem thm_0001 (x y z : α) : (x ⋒ ♮z) ⨳ (♮z ⋒ y) = ♮(♮♮((z ⋒ ♮x) ⨳ ♮♮♮y) ⨳ z) := by
+  sorry
+```
+
+```lean4
+theorem thm_0006 (x y z w : α) : ♮(w ⨳ ((y ⨳ z) ⨳ x)) = (♮z ⋒ (x ⨳ ♮y)) ⨳ ♮♮w := by
+  sorry
+```
+
+```lean4
+theorem thm_0015 (x y : α) : (y ⨳ x) ⨳ (♮y ⋒ y) = (♮x ⋒ (y ⋒ y)) ⋒ ♮♮y := by
+  sorry
+```
+
+```lean4
+theorem thm_0017 (x y z : α) : z ⨳ (((z ⨳ y) ⨳ x) ⨳ z) = ♮(♮(z ⨳ ♮y) ⨳ ((x ⨳ ♮z) ⨳ z)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0021 (x y z : α) : ♮(y ⨳ (x ⨳ ♮x)) ⨳ z = ♮y ⋒ (♮(z ⨳ x) ⨳ x) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these: there is no Lean toolchain in this environment, and I didn't paste the problem into an online Lean editor. I checked every rewrite step and both sides of each theorem by hand.
+
+**Approach.** Each proof first derives five helper lemmas from the axioms. These lemmas turn the theory into a rewriting system that uses only `⋒` and `♮`:
+
+- `hV`: `a ⨳ b = ♮a ⋒ ♮b`
+- `hA`: `(a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b)`
+- `hSL`: `♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c`
+- `hSR`: `c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a)`
+- `hF`: `♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b)`
+
+Together with `fuhul`, this system always stops (a lexicographic ordering decreases at every step). It also gives a unique normal form: I checked every pair of overlapping rules. So `simp only` reduces both sides to the same normal form. I worked out the normal forms by hand:
+
+- thm_0001: `♮z ⋒ (y ⋒ (♮x ⋒ z))`
+- thm_0006: `♮x ⋒ (♮w ⋒ (♮y ⋒ ♮z))`
+- thm_0015: `♮x ⋒ (y ⋒ (y ⋒ y))`
+- thm_0017: `♮z ⋒ (♮z ⋒ (♮x ⋒ (♮y ⋒ ♮z)))`
+- thm_0021: `♮y ⋒ (♮z ⋒ (♮x ⋒ x))`
+
+thm_0015 doesn't use `hF`, which might cause an unused-variable warning but not an error.
+
+```lean4
+theorem thm_0001 (x y z : α) : (x ⋒ ♮z) ⨳ (♮z ⋒ y) = ♮(♮♮((z ⋒ ♮x) ⨳ ♮♮♮y) ⨳ z) := by
+  have hV : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    rw [← kezo a (♮b), fuhul b]
+  have hA : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [← feva a (♮b) c, kezo (♮a) b, fuhul a]
+  have hSL : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [← kezo (a ⋒ b) c, ← refu b a (♮c), fuhul c]
+  have hSR : ∀ a b c : α, c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a) := by
+    intro a b c
+    have h1 := kezo (♮c) (b ⋒ a)
+    have h2 := hinda (♮c) b a
+    have h3 := kezo (♮c) (♮(a ⋒ b))
+    rw [fuhul c] at h1
+    rw [fuhul c, fuhul (a ⋒ b)] at h3
+    exact h3.symm.trans (h2.symm.trans h1)
+  have hF : ∀ u a b : α, ♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b) := by
+    intro u a b
+    have h1 := kezo (♮u) (a ⋒ b)
+    rw [fuhul u, hinda (♮u) a b] at h1
+    have h2 := folda (♮u) b a
+    have h3 := kezo (♮u) (♮b)
+    rw [fuhul b, fuhul u] at h3
+    rw [← h1, h2, h3]
+  simp only [hV, fuhul, hA, hSL, hSR, hF]
+```
+
+```lean4
+theorem thm_0006 (x y z w : α) : ♮(w ⨳ ((y ⨳ z) ⨳ x)) = (♮z ⋒ (x ⨳ ♮y)) ⨳ ♮♮w := by
+  have hV : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    rw [← kezo a (♮b), fuhul b]
+  have hA : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [← feva a (♮b) c, kezo (♮a) b, fuhul a]
+  have hSL : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [← kezo (a ⋒ b) c, ← refu b a (♮c), fuhul c]
+  have hSR : ∀ a b c : α, c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a) := by
+    intro a b c
+    have h1 := kezo (♮c) (b ⋒ a)
+    have h2 := hinda (♮c) b a
+    have h3 := kezo (♮c) (♮(a ⋒ b))
+    rw [fuhul c] at h1
+    rw [fuhul c, fuhul (a ⋒ b)] at h3
+    exact h3.symm.trans (h2.symm.trans h1)
+  have hF : ∀ u a b : α, ♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b) := by
+    intro u a b
+    have h1 := kezo (♮u) (a ⋒ b)
+    rw [fuhul u, hinda (♮u) a b] at h1
+    have h2 := folda (♮u) b a
+    have h3 := kezo (♮u) (♮b)
+    rw [fuhul b, fuhul u] at h3
+    rw [← h1, h2, h3]
+  simp only [hV, fuhul, hA, hSL, hSR, hF]
+```
+
+```lean4
+theorem thm_0015 (x y : α) : (y ⨳ x) ⨳ (♮y ⋒ y) = (♮x ⋒ (y ⋒ y)) ⋒ ♮♮y := by
+  have hV : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    rw [← kezo a (♮b), fuhul b]
+  have hA : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [← feva a (♮b) c, kezo (♮a) b, fuhul a]
+  have hSL : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [← kezo (a ⋒ b) c, ← refu b a (♮c), fuhul c]
+  have hSR : ∀ a b c : α, c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a) := by
+    intro a b c
+    have h1 := kezo (♮c) (b ⋒ a)
+    have h2 := hinda (♮c) b a
+    have h3 := kezo (♮c) (♮(a ⋒ b))
+    rw [fuhul c] at h1
+    rw [fuhul c, fuhul (a ⋒ b)] at h3
+    exact h3.symm.trans (h2.symm.trans h1)
+  have hF : ∀ u a b : α, ♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b) := by
+    intro u a b
+    have h1 := kezo (♮u) (a ⋒ b)
+    rw [fuhul u, hinda (♮u) a b] at h1
+    have h2 := folda (♮u) b a
+    have h3 := kezo (♮u) (♮b)
+    rw [fuhul b, fuhul u] at h3
+    rw [← h1, h2, h3]
+  simp only [hV, fuhul, hA, hSL, hSR, hF]
+```
+
+```lean4
+theorem thm_0017 (x y z : α) : z ⨳ (((z ⨳ y) ⨳ x) ⨳ z) = ♮(♮(z ⨳ ♮y) ⨳ ((x ⨳ ♮z) ⨳ z)) := by
+  have hV : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    rw [← kezo a (♮b), fuhul b]
+  have hA : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [← feva a (♮b) c, kezo (♮a) b, fuhul a]
+  have hSL : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [← kezo (a ⋒ b) c, ← refu b a (♮c), fuhul c]
+  have hSR : ∀ a b c : α, c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a) := by
+    intro a b c
+    have h1 := kezo (♮c) (b ⋒ a)
+    have h2 := hinda (♮c) b a
+    have h3 := kezo (♮c) (♮(a ⋒ b))
+    rw [fuhul c] at h1
+    rw [fuhul c, fuhul (a ⋒ b)] at h3
+    exact h3.symm.trans (h2.symm.trans h1)
+  have hF : ∀ u a b : α, ♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b) := by
+    intro u a b
+    have h1 := kezo (♮u) (a ⋒ b)
+    rw [fuhul u, hinda (♮u) a b] at h1
+    have h2 := folda (♮u) b a
+    have h3 := kezo (♮u) (♮b)
+    rw [fuhul b, fuhul u] at h3
+    rw [← h1, h2, h3]
+  simp only [hV, fuhul, hA, hSL, hSR, hF]
+```
+
+```lean4
+theorem thm_0021 (x y z : α) : ♮(y ⨳ (x ⨳ ♮x)) ⨳ z = ♮y ⋒ (♮(z ⨳ x) ⨳ x) := by
+  have hV : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    rw [← kezo a (♮b), fuhul b]
+  have hA : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [← feva a (♮b) c, kezo (♮a) b, fuhul a]
+  have hSL : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [← kezo (a ⋒ b) c, ← refu b a (♮c), fuhul c]
+  have hSR : ∀ a b c : α, c ⋒ ♮(a ⋒ b) = c ⋒ (b ⋒ a) := by
+    intro a b c
+    have h1 := kezo (♮c) (b ⋒ a)
+    have h2 := hinda (♮c) b a
+    have h3 := kezo (♮c) (♮(a ⋒ b))
+    rw [fuhul c] at h1
+    rw [fuhul c, fuhul (a ⋒ b)] at h3
+    exact h3.symm.trans (h2.symm.trans h1)
+  have hF : ∀ u a b : α, ♮(u ⋒ (a ⋒ b)) = a ⋒ (u ⋒ ♮b) := by
+    intro u a b
+    have h1 := kezo (♮u) (a ⋒ b)
+    rw [fuhul u, hinda (♮u) a b] at h1
+    have h2 := folda (♮u) b a
+    have h3 := kezo (♮u) (♮b)
+    rw [fuhul b, fuhul u] at h3
+    rw [← h1, h2, h3]
+  simp only [hV, fuhul, hA, hSL, hSR, hF]
+```

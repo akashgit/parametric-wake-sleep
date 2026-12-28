@@ -24,13 +24,38 @@ BANNED = re.compile(r"\b(sorry|admit|native_decide|implemented_by|extern|ofReduc
 import contextlib, fcntl, time as _time
 
 
+# Remote Lean: when LEAN_REMOTE (env) or the durable switch file names a host (e.g. wsp.minic, set up by scripts/wsp_lean_setup.sh),
+# every Lean build/compile runs there, in /scratch/lean/sb/<basename of the local sandbox path>; the Mac only ships files.
+_SW = os.path.expanduser("~/frontier-math/wake-sleep-state/lean_remote")
+REMOTE = os.environ.get("LEAN_REMOTE", open(_SW).read().strip() if os.path.exists(_SW) else "")
+RBASE = "/scratch/lean"
+SSH = ["ssh", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/pc/ssh-%C", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=30"]
+RENV = "ulimit -n 65536; export PATH=$HOME/.elan/bin:$PATH; "
+if os.environ.get("LEAN_THREADS"): RENV += f"export LEAN_NUM_THREADS={int(os.environ['LEAN_THREADS'])}; "   # cap Lean worker threads per check (default: all cores)
+
+
+def rsb(sandbox):
+    """Remote sandbox for a local sandbox path; created on first use: own src + own copy of the base build, packages shared."""
+    sb = f"{RBASE}/sb/{os.path.basename(sandbox.rstrip('/'))}"
+    init = (f"test -f {sb}/.ready || flock {sb}.lock sh -c 'test -f {sb}/.ready || (rm -rf {sb} && mkdir -p {sb}/.lake && "
+            f"cp -a {RBASE}/grh/src {RBASE}/grh/lakefile.toml {RBASE}/grh/lake-manifest.json {RBASE}/grh/lean-toolchain {sb}/ && "
+            f"cp -a {RBASE}/grh/.lake/build {sb}/.lake/ && ln -s {RBASE}/grh/.lake/packages {sb}/.lake/packages && touch {sb}/.ready)'; ")
+    return sb, init
+
+
+def remote(cmd, timeout, stdin=None):
+    return subprocess.run(SSH + [REMOTE, RENV + cmd], input=stdin, capture_output=True, timeout=timeout)
+
+
 @contextlib.contextmanager
 def lean_slot(n=3):
-    """Global semaphore across processes: at most n concurrent Lean builds/compiles (the Mac runs out of system file handles otherwise)."""
+    """Global semaphore across processes: at most n concurrent Lean builds/compiles (the Mac runs out of system file handles otherwise).
+    Remote Lean has its own, wider pool (wsp: 160 cores)."""
     os.makedirs("/tmp/pc/locks", exist_ok=True)
+    pre, n = ("rlean", 16) if REMOTE else ("lean", n)
     while True:
         for i in range(n):
-            f = open(f"/tmp/pc/locks/lean{i}", "w")
+            f = open(f"/tmp/pc/locks/{pre}{i}", "w")
             try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError: f.close(); continue
             try: yield
@@ -118,8 +143,14 @@ def check(taskdir, sandbox, canddir, extra=None):
             elif ct[name]["attrs"] != ot[name]["attrs"]: res["problems"].append(f"{rel}: attributes of {name} changed")
         for name, d in ct.items():  # no new non-theorem declarations
             if d["kind"] == "nonthm" and name not in ot: res["problems"].append(f"{rel}: new non-theorem declaration {name}")
-        shutil.copy(cp, f"{sandbox}/src/{rel}")
-    with lean_slot(): r = subprocess.run([LAKE, "build"] + meta["modules"], cwd=sandbox, capture_output=True, text=True, timeout=7200)
+        if not REMOTE: shutil.copy(cp, f"{sandbox}/src/{rel}")
+    if REMOTE:   # ship the candidate files (tar over ssh) and build remotely
+        sb, init = rsb(sandbox); fs = [rel for rel in meta["files"] if os.path.exists(f"{canddir}/{rel}")]
+        tb = subprocess.run(["tar", "--no-xattrs", "--no-mac-metadata", "-cf", "-", "-C", canddir] + fs, capture_output=True, check=True, env=dict(os.environ, COPYFILE_DISABLE="1")).stdout
+        with lean_slot(): r = remote(f"{init}cd {sb}/src && tar xf - && cd {sb} && lake build {' '.join(meta['modules'])}", 7200, tb)
+        r = subprocess.CompletedProcess(r.args, r.returncode, r.stdout.decode(errors="replace"), r.stderr.decode(errors="replace"))
+    else:
+        with lean_slot(): r = subprocess.run([LAKE, "build"] + meta["modules"], cwd=sandbox, capture_output=True, text=True, timeout=7200)
     out = r.stdout + r.stderr
     errs = [l for l in out.split("\n") if re.search(r"error", l) and ".lean:" in l]
     if r.returncode != 0 or errs: res["problems"].append(f"build failed ({len(errs)} error lines)"); res["errors"] = "\n".join(errs[:60])[-8000:] or out[-4000:]

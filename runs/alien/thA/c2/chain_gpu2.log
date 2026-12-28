@@ -1,0 +1,4 @@
+tself_heldout.jsonl                      d2: 29/30  d4: 21/30  d6: 6/30  d8: 4/30  d12: 0/30  d16: 1/30  | all 61/180
+tself_heldout_deep.jsonl                 d24: 0/30  d32: 0/30  | all 0/60
+tbook_heldout.jsonl                      d2: 28/30  d4: 24/30  d6: 6/30  d8: 6/30  d12: 0/30  d16: 1/30  | all 65/180
+tbook_heldout_deep.jsonl                 d24: 0/30  d32: 0/30  | all 0/60

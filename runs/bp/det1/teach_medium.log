@@ -1,0 +1,32 @@
+30 targets, 30 to teach
+sqrt_weylNormSq_lastPathKernel_le ladder ok 4 steps 1 calls 
+liftDenominator_smul_lastPathEdgeDatum_mem_raises ladder ok 3 steps 1 calls 
+exists_isFlatRestriction ladder ok 3 steps 1 calls 
+theta_zeroTerm_stdColDatum_eq_zero ladder ok 4 steps 1 calls 
+exists_triangleLift_triangleReversedLift_comm ladder ok 4 steps 1 calls 
+formRep_transposedChain_eq_self ladder ok 3 steps 1 calls 
+boxes_le_card_mul_of_isHCParam ladder ok 4 steps 1 calls 
+add_diagramWeight_mem_Icc_of_interlace ladder ok 7 steps 1 calls 
+card_stdClasses_lastPathLevel_le ladder ok 3 steps 1 calls 
+Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply ladder ok 4 steps 1 calls 
+exists_isLeftPair ladder ok 5 steps 1 calls 
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain ladder ok 3 steps 1 calls 
+exists_clm_eq_thetaIntegral_modDatum ladder ok 3 steps 2 calls 
+gridChar_mul_leftPairChar ladder ok 3 steps 1 calls 
+fixedByOuterLevels_lastPathConjDelta ladder ok 4 steps 1 calls 
+neg_mem_flipSpace_Gamma_iff ladder ok 3 steps 1 calls 
+exists_flipPoly_map_conj_eq ladder ok 3 steps 1 calls 
+integral_thetaOnRealData_eq_zero ladder ok 5 steps 1 calls 
+isSchwartzVector_realPairWeil ladder ok 4 steps 1 calls 
+exists_inner_triangleTransposedLift_eq ladder ok 3 steps 1 calls 
+exists_stdClassSum_eq_of_exchange ladder ok 4 steps 1 calls 
+exchange_theorem ladder ok 8 steps 1 calls 
+exists_isLiftWeight_isHCParam ladder ok 3 steps 1 calls 
+exists_inner_triangleReversedLift_eq ladder ok 3 steps 1 calls 
+IsPathDatum.sum_lastPathPairing_mul_level ladder ok 5 steps 1 calls 
+index_rangeParabolic_inl_eq ladder FAIL 3 steps 2 calls line 3: (lean.synthInstanceFailed): failed to synthesize instance of type class;
+pairWeil_modDatum_single_mul_left ladder ok 6 steps 2 calls 
+span_isShort_eq_top_gridLevelForms ladder ok 4 steps 2 calls 
+gridChar_detFin_eq_one ladder FAIL 3 steps 2 calls line 35: : Application type mismatch: The argument; line 35: : (deterministic) t
+one_square_identity_of_isEdgeFamily ladder ok 8 steps 1 calls 
+DONE

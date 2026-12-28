@@ -1,0 +1,49 @@
+549 theorems in 33 files; done opus 0 frozen 0 sleep 0
+549 theorems in 33 files; arms ['frozen', 'sleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done frozen 20 sleep 20 opus 46
+549 theorems in 33 files; arms ['frozen', 'sleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done frozen 20 sleep 20 opus 239
+549 theorems in 33 files; arms ['frozen', 'sleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done frozen 20 sleep 20 opus 326
+[1/33] New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean: 20 thms | opus 7 frozen 1 sleep 1 | sleeps {'sleep': 0}
+[2/33] New/Determinant/AuxiliaryForms/GridPaths.lean: 22 thms | opus 22 frozen 6 sleep 4 | sleeps {'sleep': 0}
+[3/33] New/Determinant/Exchange/MatchingPartners.lean: 23 thms | opus 16 frozen 3 sleep 2 | sleeps {'sleep': 0}
+  SLEEP sleep 1: 46 proofs, 171s | '100%|██████████| 1/1 [00:06<00:00,  6.60s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.60s/it]\nsaved /scratch/bp/run/det1_sleep/m1\n'
+549 theorems in 33 files; arms ['frozen', 'sleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done frozen 85 sleep 85 opus 394
+549 theorems in 33 files; arms ['frozen', 'sleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done frozen 85 sleep 85 opus 402
+[1/33] New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean: 20 thms | opus 7 frozen 1 sleep 1 | sleeps {'sleep': 1}
+[2/33] New/Determinant/AuxiliaryForms/GridPaths.lean: 22 thms | opus 22 frozen 6 sleep 4 | sleeps {'sleep': 1}
+[3/33] New/Determinant/Exchange/MatchingPartners.lean: 23 thms | opus 16 frozen 3 sleep 2 | sleeps {'sleep': 1}
+[4/33] New/Determinant/Chain/SquareLaw.lean: 20 thms | opus 18 frozen 2 sleep 1 | sleeps {'sleep': 1}
+[5/33] New/Determinant/Twist/FitTwists.lean: 5 thms | opus 4 frozen 4 sleep 4 | sleeps {'sleep': 1}
+[6/33] New/Determinant/AuxiliaryForms/PathData.lean: 40 thms | opus 33 frozen 13 sleep 11 | sleeps {'sleep': 1}
+  SLEEP sleep 2: 101 proofs, 245s | '100%|██████████| 1/1 [00:06<00:00,  6.80s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.80s/it]\nsaved /scratch/bp/run/det1_sleep/m2\n'
+[7/33] New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean: 18 thms | opus 9 frozen 1 sleep 0 | sleeps {'sleep': 2}
+[8/33] New/Determinant/Chain/Moduli.lean: 29 thms | opus 22 frozen 7 sleep 3 | sleeps {'sleep': 2}
+[9/33] New/Determinant/Exchange/EquivariantDifference.lean: 11 thms | opus 1 frozen 0 sleep 0 | sleeps {'sleep': 2}
+[10/33] New/Determinant/Exchange/NegativeIndices.lean: 14 thms | opus 7 frozen 1 sleep 0 | sleeps {'sleep': 2}
+  SLEEP sleep 3: 142 proofs, 300s | '100%|██████████| 1/1 [00:06<00:00,  6.60s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.60s/it]\nsaved /scratch/bp/run/det1_sleep/m3\n'
+[11/33] New/Determinant/Exchange/StableSpacesStandardData.lean: 16 thms | opus 0 frozen 1 sleep 0 | sleeps {'sleep': 3}
+[12/33] New/Determinant/Exchange/LargeTriple.lean: 30 thms | opus 11 frozen 2 sleep 1 | sleeps {'sleep': 3}
+[13/33] New/Determinant/Exchange/RealVectors.lean: 22 thms | opus 13 frozen 1 sleep 1 | sleeps {'sleep': 3}
+[14/33] New/Determinant/Exchange/ConeImage.lean: 17 thms | opus 9 frozen 1 sleep 1 | sleeps {'sleep': 3}
+[15/33] New/Determinant/Exchange/RemovingPlanes.lean: 19 thms | opus 3 frozen 0 sleep 0 | sleeps {'sleep': 3}
+[16/33] New/Determinant/Exchange/VanishingDescends.lean: 4 thms | opus 3 frozen 0 sleep 0 | sleeps {'sleep': 3}
+  SLEEP sleep 4: 183 proofs, 408s | '100%|██████████| 1/1 [00:17<00:00, 17.99s/it]\nWriting model shards: 100%|██████████| 1/1 [00:17<00:00, 17.99s/it]\nsaved /scratch/bp/run/det1_sleep/m4\n'
+[17/33] New/Determinant/Exchange/TheoremForPartners.lean: 25 thms | opus 5 frozen 1 sleep 1 | sleeps {'sleep': 4}
+[18/33] New/Determinant/Exchange/OneSquare.lean: 28 thms | opus 12 frozen 2 sleep 0 | sleeps {'sleep': 4}
+[19/33] New/Determinant/AuxiliaryForms/Turns.lean: 0 thms | opus 0 frozen 0 sleep 0 | sleeps {'sleep': 4}
+[20/33] New/Determinant/AuxiliaryForms/DiagonalTurns.lean: 0 thms | opus 0 frozen 0 sleep 0 | sleeps {'sleep': 4}
+[21/33] New/Determinant/AuxiliaryForms/GridFirstColumns.lean: 0 thms | opus 0 frozen 0 sleep 0 | sleeps {'sleep': 4}
+[22/33] New/Determinant/Chain/TriangleLifts.lean: 30 thms | opus 15 frozen 8 sleep 7 | sleeps {'sleep': 4}
+[23/33] New/Determinant/Chain/TriangleNorms.lean: 17 thms | opus 16 frozen 1 sleep 2 | sleeps {'sleep': 4}
+  SLEEP sleep 5: 233 proofs, 422s | '100%|██████████| 1/1 [00:06<00:00,  6.70s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.70s/it]\nsaved /scratch/bp/run/det1_sleep/m5\n'
+[24/33] New/Determinant/Chain/ChainNorms.lean: 23 thms | opus 2 frozen 1 sleep 0 | sleeps {'sleep': 5}
+[25/33] New/Determinant/AuxiliaryForms/FirstPath.lean: 14 thms | opus 2 frozen 0 sleep 1 | sleeps {'sleep': 5}
+[26/33] New/Determinant/AuxiliaryForms/RegularParameters.lean: 7 thms | opus 4 frozen 0 sleep 0 | sleeps {'sleep': 5}
+[27/33] New/Determinant/AuxiliaryForms/LastPath.lean: 30 thms | opus 11 frozen 3 sleep 3 | sleeps {'sleep': 5}
+[28/33] New/Determinant/AuxiliaryForms/SpanningForms.lean: 22 thms | opus 3 frozen 1 sleep 1 | sleeps {'sleep': 5}
+[29/33] New/Determinant/Chain/NormOfChain.lean: 0 thms | opus 0 frozen 0 sleep 0 | sleeps {'sleep': 5}
+[30/33] New/Determinant/Exchange/ExplicitMatching.lean: 27 thms | opus 12 frozen 1 sleep 2 | sleeps {'sleep': 5}
+[31/33] New/Determinant/Norms/AdjointThetaLift.lean: 0 thms | opus 0 frozen 0 sleep 0 | sleeps {'sleep': 5}
+[32/33] New/Determinant/Norms/VectorKernel.lean: 9 thms | opus 8 frozen 4 sleep 3 | sleeps {'sleep': 5}
+  SLEEP sleep 6: 277 proofs, 482s | '100%|██████████| 1/1 [00:06<00:00,  6.57s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.57s/it]\nsaved /scratch/bp/run/det1_sleep/m6\n'
+[33/33] New/Determinant/Twist/LongForms.lean: 7 thms | opus 2 frozen 0 sleep 0 | sleeps {'sleep': 6}
+DONE

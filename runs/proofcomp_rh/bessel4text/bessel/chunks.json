@@ -1,0 +1,58 @@
+[
+ {
+  "file": "New/Spanning/Bessel/Average.lean",
+  "size0": 4260,
+  "size1": 3989,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/Basic.lean",
+  "size0": 27882,
+  "size1": 25133,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/LargeFunction.lean",
+  "size0": 25107,
+  "size1": 20865,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/CutTailBound.lean",
+  "size0": 14190,
+  "size1": 10716,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/SchurBound.lean",
+  "size0": 9989,
+  "size1": 6407,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/FillingData.lean",
+  "size0": 16409,
+  "size1": 12761,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/GramSection.lean",
+  "size0": 21595,
+  "size1": 16306,
+  "accepted": true,
+  "problems": []
+ },
+ {
+  "file": "New/Spanning/Bessel/MeanValue.lean",
+  "size0": 20147,
+  "size1": 15034,
+  "accepted": true,
+  "problems": []
+ }
+]

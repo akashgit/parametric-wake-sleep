@@ -1,0 +1,154 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1589 (x y z : α) : ⌁((⌁x ⨳ y) ⊝ (z ⊝ y)) = ⌁(⌁(⌁(z ⊝ x) ⊝ ⌁y) ⨳ y) := by
+  sorry
+```
+
+```lean4
+theorem thm_1658 (x y z : α) : (z ⊝ x) ⨳ ((y ⨳ z) ⨳ z) = ⌁⌁z ⨳ ⌁(((y ⨳ z) ⊝ z) ⊝ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_1296 (x y z w : α) : (z ⊝ w) ⊝ (y ⊝ (y ⨳ x)) = ⌁((w ⊝ (z ⊝ y)) ⊝ x) ⊝ y := by
+  sorry
+```
+
+```lean4
+theorem thm_1831 (x y z w : α) : ((y ⊝ x) ⊝ (w ⊝ z)) ⊝ y = (((z ⊝ x) ⨳ ⌁⌁w) ⨳ y) ⊝ y := by
+  sorry
+```
+
+```lean4
+theorem thm_1665 (x y z w : α) : ⌁y ⊝ (x ⊝ (⌁z ⨳ w)) = ⌁(⌁(⌁z ⊝ w) ⊝ y) ⨳ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_4122 (x y z : α) : (z ⨳ z) ⨳ (x ⊝ ⌁y) = x ⊝ (⌁(⌁⌁⌁z ⊝ ⌁z) ⨳ ⌁y) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these: there's no Lean toolchain here, and I didn't want to paste your theory into an online Lean editor without asking. Instead I traced every `rw` step by hand, checking that each pattern exists in the goal, where it occurs, and what the goal looks like afterwards. I also checked every intermediate goal against a model where `x ⊝ y = x − y`, `x ⨳ y = y − x` and `⌁x = −x`. Each proof only uses the axioms and some small helper facts derived from them with `have`.
+
+```lean4
+theorem thm_1589 (x y z : α) : ⌁((⌁x ⨳ y) ⊝ (z ⊝ y)) = ⌁(⌁(⌁(z ⊝ x) ⊝ ⌁y) ⨳ y) := by
+  have h1 : (y ⨳ ⌁y) ⨳ x = ⌁x ⨳ (y ⊝ ⌁y) := by
+    rw [← forur (y ⨳ ⌁y) x, ← forur (⌁x) (y ⊝ ⌁y), ← senhu y (⌁y) (⌁x), zinde x]
+  rw [← forur (⌁x) y, punil (⌁x ⊝ y) z y, ← forur z (y ⊝ (⌁x ⊝ y)),
+    zinde (z ⊝ (y ⊝ (⌁x ⊝ y))), ← lupe (⌁x) y y, ← h1,
+    forur (⌁(z ⊝ x)) (⌁y), ← forur (⌁(z ⊝ x) ⨳ ⌁y) y,
+    zinde ((⌁(z ⊝ x) ⨳ ⌁y) ⊝ y), donuk (z ⊝ x) (⌁y) y,
+    ← korge z x (y ⨳ ⌁y), ← forur y (⌁y), zinde (y ⊝ ⌁y)]
+```
+
+```lean4
+theorem thm_1658 (x y z : α) : (z ⊝ x) ⨳ ((y ⨳ z) ⨳ z) = ⌁⌁z ⨳ ⌁(((y ⨳ z) ⊝ z) ⊝ x) := by
+  rw [zinde z, forur ((y ⨳ z) ⊝ z) x, ← forur (y ⨳ z) z,
+    ← forur (z ⊝ x) (⌁((y ⨳ z) ⊝ z)), korge z x ((y ⨳ z) ⊝ z),
+    forur z (((y ⨳ z) ⊝ z) ⨳ x)]
+```
+
+```lean4
+theorem thm_1296 (x y z w : α) : (z ⊝ w) ⊝ (y ⊝ (y ⨳ x)) = ⌁((w ⊝ (z ⊝ y)) ⊝ x) ⊝ y := by
+  have hA : ∀ a b c : α, a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a) := by
+    intro a b c
+    have h := punil (⌁a) b c
+    rw [zinde a, lupe b c a] at h
+    exact h
+  have F1 : ∀ a b : α, ⌁(a ⨳ b) = a ⊝ b := by
+    intro a b
+    rw [← forur a b, zinde (a ⊝ b)]
+  rw [hA (z ⊝ w) y (y ⨳ x), hA y z w, forur (w ⊝ (z ⊝ y)) x, ← F1 w (z ⊝ y),
+    senhu y x (w ⨳ (z ⊝ y)), donuk (w ⨳ (z ⊝ y)) x y]
+```
+
+```lean4
+theorem thm_1831 (x y z w : α) : ((y ⊝ x) ⊝ (w ⊝ z)) ⊝ y = (((z ⊝ x) ⨳ ⌁⌁w) ⨳ y) ⊝ y := by
+  have hA : ∀ a b c : α, a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a) := by
+    intro a b c
+    have h := punil (⌁a) b c
+    rw [zinde a, lupe b c a] at h
+    exact h
+  have F1 : ∀ a b : α, ⌁(a ⨳ b) = a ⊝ b := by
+    intro a b
+    rw [← forur a b, zinde (a ⊝ b)]
+  have hS : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁c ⊝ (a ⊝ b) := by
+    intro a b c
+    have h := senhu a b (⌁c)
+    rw [zinde c] at h
+    exact h
+  rw [zinde w]
+  rw [← F1 w z, korge y x (w ⨳ z), ← forur (w ⨳ z) x, hS w z x, punil x w z,
+    F1 w (z ⊝ x)]
+  rw [← forur ((z ⊝ x) ⨳ w) y, hS (z ⊝ x) w y, punil y (z ⊝ x) w,
+    F1 (z ⊝ x) (w ⊝ y), hA (z ⊝ x) w y]
+```
+
+```lean4
+theorem thm_1665 (x y z w : α) : ⌁y ⊝ (x ⊝ (⌁z ⨳ w)) = ⌁(⌁(⌁z ⊝ w) ⊝ y) ⨳ ⌁x := by
+  rw [forur (⌁z) w, punil y x (⌁z ⨳ w), forur (⌁z ⨳ w) y,
+    ← forur ((⌁z ⨳ w) ⨳ y) (⌁x), senhu (⌁z ⨳ w) y x, forur x ((⌁z ⨳ w) ⊝ y)]
+```
+
+```lean4
+theorem thm_4122 (x y z : α) : (z ⨳ z) ⨳ (x ⊝ ⌁y) = x ⊝ (⌁(⌁⌁⌁z ⊝ ⌁z) ⨳ ⌁y) := by
+  have hD : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b) := by
+    intro a b c
+    have h := donuk (⌁a) b c
+    rw [zinde a] at h
+    exact h
+  rw [lupe (z ⨳ z) x y, zinde (⌁z), forur (⌁z) (⌁z), hD z z y, ← lupe y (⌁z) z,
+    ← forur (⌁z ⨳ ⌁z) (⌁y), senhu (⌁z) (⌁z) y, forur y (⌁z ⊝ ⌁z)]
+```
+
+The proofs use these derived facts:
+- **`F1`:** `⌁(a ⨳ b) = a ⊝ b`, from `forur` and `zinde`.
+- **`hA`:** `a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a)`, from `punil` and `lupe`.
+- **`hS`, `hD`:** versions of `senhu` and `donuk` with the extra `⌁⌁` removed by `zinde`.
+- **`h1`:** an instance of `senhu` with `⌁` applied to both sides.
+
+All derived facts are proved inside each theorem with `have`, so no top-level lemmas were added. If any step fails to compile, it's most likely a single `rw` pattern, and the error message will show which one.

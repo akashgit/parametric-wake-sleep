@@ -1,0 +1,149 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_0506 (x y z w : α) : w ⊝ (y ⊝ (z ⨳ (x ⨳ w))) = ⌁((x ⊝ ⌁(y ⊝ w)) ⊝ ⌁z) ⊝ ⌁w := by
+  sorry
+```
+
+```lean4
+theorem thm_0880 (x y : α) : ⌁y ⊝ ((y ⨳ ⌁x) ⨳ x) = (⌁(x ⊝ ⌁y) ⊝ x) ⊝ y := by
+  sorry
+```
+
+```lean4
+theorem thm_0898 (x y z : α) : (⌁y ⨳ x) ⊝ (y ⨳ z) = ⌁((⌁z ⨳ ⌁y) ⊝ ⌁⌁(y ⊝ ⌁x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0339 (x y z : α) : (⌁x ⊝ ⌁y) ⨳ (y ⊝ z) = y ⨳ (⌁x ⨳ (y ⊝ z)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0318 (x y z : α) : (⌁y ⨳ ⌁x) ⨳ ⌁z = (z ⨳ ⌁y) ⊝ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_0441 (x y : α) : ⌁(y ⊝ ⌁x) ⨳ (y ⨳ y) = ⌁(⌁⌁(⌁x ⊝ y) ⊝ y) ⊝ y := by
+  sorry
+```
+
+=====
+
+I couldn't run Lean here, so none of these proofs have been machine-checked. I traced every rewrite by hand against the axiom statements. I also checked each intermediate equation in a concrete model of the axioms: an abelian monoid with an involution N, where `x ⊝ y = x + N y`, `x ⨳ y = N x + y` and `⌁ = N`.
+
+```lean4
+theorem thm_0506 (x y z w : α) : w ⊝ (y ⊝ (z ⨳ (x ⨳ w))) = ⌁((x ⊝ ⌁(y ⊝ w)) ⊝ ⌁z) ⊝ ⌁w := by
+  rw [raska x y w, forur (y ⊝ (x ⨳ w)) (⌁z), gisak y (x ⨳ w) z,
+    senhu z (y ⨳ (x ⨳ w)) w, ← forur z (x ⨳ w), raska y z (x ⨳ w)]
+```
+
+```lean4
+theorem thm_0880 (x y : α) : ⌁y ⊝ ((y ⨳ ⌁x) ⨳ x) = (⌁(x ⊝ ⌁y) ⊝ x) ⊝ y := by
+  have h1 : (y ⨳ ⌁x) ⊝ x = ⌁x ⊝ (y ⊝ ⌁x) := by
+    have h := senhu y (⌁x) (⌁x)
+    rw [zinde x] at h
+    exact h
+  have h2 : y ⊝ (⌁y ⊝ x) = x ⊝ (⌁y ⊝ y) := by
+    have h := punil (⌁y) (⌁y) x
+    rw [zinde y, lupe (⌁y) x y] at h
+    exact h
+  have h3 : (x ⨳ ⌁y) ⊝ x = ⌁x ⊝ (x ⊝ ⌁y) := by
+    have h := donuk (⌁x) (⌁y) x
+    rw [zinde x] at h
+    exact h
+  have h4 : (⌁x ⊝ (x ⊝ ⌁y)) ⊝ y = ⌁x ⊝ (⌁y ⨳ (x ⊝ ⌁y)) := by
+    have h := korge (⌁x) (x ⊝ ⌁y) (⌁y)
+    rw [zinde y] at h
+    exact h
+  rw [← forur (y ⨳ ⌁x) x, h1, raska (⌁y) (⌁x) (y ⊝ ⌁x), lupe (⌁y) y x, h2,
+    forur x (⌁y), h3, h4, lupe (⌁y) x y]
+```
+
+```lean4
+theorem thm_0898 (x y z : α) : (⌁y ⨳ x) ⊝ (y ⨳ z) = ⌁((⌁z ⨳ ⌁y) ⊝ ⌁⌁(y ⊝ ⌁x)) := by
+  have g : ∀ a b c : α, (⌁b ⨳ ⌁a) ⨳ ⌁c = (c ⨳ ⌁b) ⊝ ⌁a := by
+    intro a b c
+    rw [← forur (⌁b ⨳ ⌁a) (⌁c), senhu (⌁b) (⌁a) c, senhu c (⌁b) a,
+      forur c (⌁b ⊝ ⌁a), lupe c (⌁b) a, punil b c a, ← lupe c a (⌁b), zinde b]
+  have h := g (⌁x) y (⌁z)
+  rw [zinde x, zinde z] at h
+  rw [← forur y z, raska (⌁y ⨳ x) y z, zinde (y ⊝ ⌁x),
+    forur (⌁z ⨳ ⌁y) (y ⊝ ⌁x), lupe (⌁z ⨳ ⌁y) y x, h]
+```
+
+```lean4
+theorem thm_0339 (x y z : α) : (⌁x ⊝ ⌁y) ⨳ (y ⊝ z) = y ⨳ (⌁x ⨳ (y ⊝ z)) := by
+  rw [← hospu (⌁y) (⌁x) (y ⊝ z), zinde y]
+```
+
+```lean4
+theorem thm_0318 (x y z : α) : (⌁y ⨳ ⌁x) ⨳ ⌁z = (z ⨳ ⌁y) ⊝ ⌁x := by
+  rw [← forur (⌁y ⨳ ⌁x) (⌁z), senhu (⌁y) (⌁x) z, senhu z (⌁y) x,
+    forur z (⌁y ⊝ ⌁x), lupe z (⌁y) x, punil y z x, ← lupe z x (⌁y), zinde y]
+```
+
+```lean4
+theorem thm_0441 (x y : α) : ⌁(y ⊝ ⌁x) ⨳ (y ⨳ y) = ⌁(⌁⌁(⌁x ⊝ y) ⊝ y) ⊝ y := by
+  have k1 : (y ⊝ (y ⊝ ⌁x)) ⊝ y = y ⊝ (⌁y ⨳ (y ⊝ ⌁x)) := by
+    have h := korge y (y ⊝ ⌁x) (⌁y)
+    rw [zinde y] at h
+    exact h
+  have hL : ⌁(y ⊝ ⌁x) ⨳ (y ⨳ y) = x ⊝ ((y ⊝ y) ⊝ y) := by
+    rw [hospu (y ⊝ ⌁x) y y, ← forur (y ⊝ (y ⊝ ⌁x)) y, k1, lupe (⌁y) y x,
+      forur y (y ⊝ (⌁y ⊝ x)), ← punil (⌁y ⊝ x) y y, forur (⌁y) x,
+      donuk y x (y ⊝ y), ← lupe (y ⊝ y) y x, ← punil (⌁x) (y ⊝ y) y, zinde x]
+  have hR : ⌁(⌁⌁(⌁x ⊝ y) ⊝ y) ⊝ y = x ⊝ ((y ⊝ y) ⊝ y) := by
+    rw [forur (⌁x) y, forur (⌁(⌁x ⨳ y)) y, donuk (⌁x ⨳ y) y y, donuk x y (y ⊝ y)]
+  exact hL.trans hR.symm
+```
+
+**How the proofs work:**
+- **Basic move:** each proof turns `⨳` into `⌁(_ ⊝ _)` (or back) with `forur`, then applies the other axioms with explicit arguments.
+- **Removing `⌁⌁`:** when an axiom needs a `⌁⌁t` that the goal doesn't have, the proof states that instance as a local `have` and removes the `⌁⌁t` with `rw [zinde t] at h`.
+- **thm_0898:** it needs a general form of thm_0318, so that form is proved inside it as the local lemma `g`. This way it doesn't depend on thm_0318, which comes later in the list.
+- **thm_0441:** both sides are rewritten to the same term, `x ⊝ ((y ⊝ y) ⊝ y)`. The last swap uses `a ⊝ (b ⊝ c) = c ⊝ (b ⊝ a)`, which follows from `lupe` and then `punil`.
+
+**Thing to avoid:** with these axioms, two-variable terms don't commute. For example, `x ⊝ ⌁y = y ⊝ ⌁x` does not follow: there is a model where it fails. Terms built from three or more variables do behave commutatively, and every rearrangement in these proofs happens at that level.

@@ -1,0 +1,221 @@
+[
+ {
+  "file": "New/Spanning/Frames/Lengths.lean",
+  "size0": 14359,
+  "size1": 11682,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 4754,
+  "size_opus": 11797,
+  "skill_ok": true,
+  "recovered": true
+ },
+ {
+  "file": "New/Spanning/Frames/Levels.lean",
+  "size0": 23448,
+  "size1": 20064,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 7372,
+  "size_opus": 20093,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/TwoGauges.lean",
+  "size0": 13780,
+  "size1": 10109,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5824,
+  "size_opus": 10124,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/Correlations.lean",
+  "size0": 15263,
+  "size1": 11031,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6610,
+  "size_opus": 11031,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/QuadricVolumes.lean",
+  "size0": 18059,
+  "size1": 13326,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 7131,
+  "size_opus": 13384,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/QuadricPlancherel.lean",
+  "size0": 13846,
+  "size1": 9910,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5938,
+  "size_opus": 9978,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/Depth.lean",
+  "size0": 30794,
+  "size1": 19647,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6236,
+  "size_opus": 19801,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/Densities.lean",
+  "size0": 22183,
+  "size1": 15963,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5938,
+  "size_opus": 16138,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/StandardLevel.lean",
+  "size0": 33296,
+  "size1": 25899,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6216,
+  "size_opus": 25917,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/BesselVector.lean",
+  "size0": 22596,
+  "size1": 15089,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5745,
+  "size_opus": 15106,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/FiberMeasures.lean",
+  "size0": 17012,
+  "size1": 11217,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6804,
+  "size_opus": 11277,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/OneFrame.lean",
+  "size0": 24587,
+  "size1": 17897,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5960,
+  "size_opus": 17959,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/FiniteDepth.lean",
+  "size0": 17802,
+  "size1": 10801,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5851,
+  "size_opus": 10860,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/Gains.lean",
+  "size0": 35843,
+  "size1": 31473,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6091,
+  "size_opus": 31640,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/Shells.lean",
+  "size0": 8028,
+  "size1": 4176,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6087,
+  "size_opus": 4176,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/FiniteShells.lean",
+  "size0": 23629,
+  "size1": 23629,
+  "accepted": false,
+  "problems": [],
+  "lib_chars": 6087
+ },
+ {
+  "file": "New/Spanning/Frames/FixedLines.lean",
+  "size0": 27806,
+  "size1": 19594,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 5461,
+  "size_opus": 19603,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/RealPlaceGauge.lean",
+  "size0": 43059,
+  "size1": 33537,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6411,
+  "size_opus": 33733,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/RealShells.lean",
+  "size0": 23544,
+  "size1": 15945,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6473,
+  "size_opus": 15945,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/RealBandLimits.lean",
+  "size0": 24497,
+  "size1": 18391,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6427,
+  "size_opus": 18436,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/TopCorrelation.lean",
+  "size0": 26188,
+  "size1": 18947,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6149,
+  "size_opus": 18986,
+  "skill_ok": true
+ },
+ {
+  "file": "New/Spanning/Frames/TopFloor.lean",
+  "size0": 25972,
+  "size1": 16371,
+  "accepted": true,
+  "problems": [],
+  "lib_chars": 6499,
+  "size_opus": 16371,
+  "skill_ok": true
+ }
+]

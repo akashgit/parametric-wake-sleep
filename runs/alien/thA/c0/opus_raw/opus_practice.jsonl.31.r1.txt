@@ -1,0 +1,119 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_0693 (x y z w : α) : ((z ⊝ y) ⨳ x) ⨳ w = ⌁(⌁y ⊝ (z ⨳ x)) ⨳ w := by
+  sorry
+```
+
+```lean4
+theorem thm_0220 (x y z : α) : x ⊝ ⌁(y ⨳ (z ⨳ x)) = x ⊝ ⌁⌁(y ⊝ ⌁(z ⊝ x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0581 (x y z w : α) : (((w ⊝ y) ⨳ x) ⊝ z) ⊝ z = (y ⊝ (z ⊝ (w ⨳ x))) ⊝ z := by
+  sorry
+```
+
+```lean4
+theorem thm_0474 (x y : α) : (⌁y ⊝ y) ⨳ (y ⨳ x) = ⌁y ⨳ ((y ⊝ y) ⨳ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0697 (x y : α) : ⌁(y ⊝ x) ⊝ (⌁y ⊝ x) = (⌁y ⨳ x) ⊝ ⌁(y ⨳ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0336 (x y z : α) : (y ⨳ y) ⨳ (z ⨳ (x ⊝ z)) = (y ⨳ y) ⨳ ⌁((x ⨳ z) ⊝ ⌁z) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these because there's no Lean toolchain in this environment. Instead I checked every rewrite step by hand. Each axiom is given explicit arguments so `rw` can only match one place in the goal.
+
+```lean4
+theorem thm_0693 (x y z w : α) : ((z ⊝ y) ⨳ x) ⨳ w = ⌁(⌁y ⊝ (z ⨳ x)) ⨳ w := by
+  rw [forur (⌁y) (z ⨳ x), hospu y z x]
+```
+
+```lean4
+theorem thm_0220 (x y z : α) : x ⊝ ⌁(y ⨳ (z ⨳ x)) = x ⊝ ⌁⌁(y ⊝ ⌁(z ⊝ x)) := by
+  rw [forur y (⌁(z ⊝ x)), forur z x]
+```
+
+```lean4
+theorem thm_0581 (x y z w : α) : (((w ⊝ y) ⨳ x) ⊝ z) ⊝ z = (y ⊝ (z ⊝ (w ⨳ x))) ⊝ z := by
+  rw [← hospu y w x, donuk y (w ⨳ x) z]
+```
+
+```lean4
+theorem thm_0474 (x y : α) : (⌁y ⊝ y) ⨳ (y ⨳ x) = ⌁y ⨳ ((y ⊝ y) ⨳ x) := by
+  calc (⌁y ⊝ y) ⨳ (y ⨳ x)
+      = ⌁⌁(⌁y ⊝ y) ⨳ (y ⨳ x) := by rw [zinde (⌁y ⊝ y)]
+    _ = ⌁(⌁y ⨳ y) ⨳ (y ⨳ x) := by rw [forur (⌁y) y]
+    _ = (y ⊝ (⌁y ⨳ y)) ⨳ x := hospu (⌁y ⨳ y) y x
+    _ = ((y ⊝ y) ⊝ ⌁⌁y) ⨳ x := by rw [korge y y (⌁y)]
+    _ = ((y ⊝ y) ⊝ y) ⨳ x := by rw [zinde y]
+    _ = ⌁y ⨳ ((y ⊝ y) ⨳ x) := (hospu y (y ⊝ y) x).symm
+```
+
+```lean4
+theorem thm_0697 (x y : α) : ⌁(y ⊝ x) ⊝ (⌁y ⊝ x) = (⌁y ⨳ x) ⊝ ⌁(y ⨳ x) := by
+  rw [forur y x, senhu (⌁y) x (y ⨳ x)]
+```
+
+```lean4
+theorem thm_0336 (x y z : α) : (y ⨳ y) ⨳ (z ⨳ (x ⊝ z)) = (y ⨳ y) ⨳ ⌁((x ⨳ z) ⊝ ⌁z) := by
+  rw [senhu x z z, forur z (x ⊝ z)]
+```
+
+How each proof works:
+- **thm_0693:** `forur` turns the right side into `⌁y ⨳ (z ⨳ x)`, and `hospu` turns that into `(z ⊝ y) ⨳ x`.
+- **thm_0220:** applying `forur` twice turns `⌁⌁(y ⊝ ⌁(z ⊝ x))` into `⌁(y ⨳ (z ⨳ x))`.
+- **thm_0581:** reversing `hospu` changes `(w ⊝ y) ⨳ x` into `⌁y ⨳ (w ⨳ x)`. Then `donuk` gives `y ⊝ (z ⊝ (w ⨳ x))`.
+- **thm_0474:** the first factor is rewritten as `⌁(⌁y ⨳ y)` using `zinde` and `forur`, so `hospu` applies. Then `korge` and `zinde` reach `((y ⊝ y) ⊝ y) ⨳ x`, which is also what `hospu` gives for the right side.
+- **thm_0697:** `forur` makes the left side `(y ⨳ x) ⊝ (⌁y ⊝ x)`, and `senhu` turns the right side into the same thing.
+- **thm_0336:** `senhu` makes the right side `⌁(z ⊝ (x ⊝ z))`, and `forur` turns that into `z ⨳ (x ⊝ z)`.

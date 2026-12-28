@@ -1,0 +1,24 @@
+549 theorems in 33 files; arms ['study', 'studysleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done study 0 studysleep 0 opus 239
+549 theorems in 33 files; arms ['study', 'studysleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done study 20 studysleep 20 opus 326
+[1/33] New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean: 20 thms | opus 7 study 0 studysleep 0 | sleeps {'studysleep': 0}
+[2/33] New/Determinant/AuxiliaryForms/GridPaths.lean: 22 thms | opus 22 study 3 studysleep 3 | sleeps {'studysleep': 0}
+[3/33] New/Determinant/Exchange/MatchingPartners.lean: 23 thms | opus 16 study 4 studysleep 3 | sleeps {'studysleep': 0}
+  SLEEP studysleep 1: 45 proofs, 164s | '█████████| 1/1 [00:06<00:00,  6.71s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.71s/it]\nsaved /scratch/bp/run/det1s_studysleep/m1\n'
+[4/33] New/Determinant/Chain/SquareLaw.lean: 20 thms | opus 18 study 1 studysleep 2 | sleeps {'studysleep': 1}
+[5/33] New/Determinant/Twist/FitTwists.lean: 5 thms | opus 4 study 4 studysleep 4 | sleeps {'studysleep': 1}
+[6/33] New/Determinant/AuxiliaryForms/PathData.lean: 40 thms | opus 33 study 11 studysleep 13 | sleeps {'studysleep': 1}
+  SLEEP studysleep 2: 100 proofs, 241s | '█████████| 1/1 [00:06<00:00,  6.54s/it]\nWriting model shards: 100%|██████████| 1/1 [00:06<00:00,  6.54s/it]\nsaved /scratch/bp/run/det1s_studysleep/m2\n'
+549 theorems in 33 files; arms ['study', 'studysleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done study 135 studysleep 131 opus 395
+549 theorems in 33 files; arms ['study', 'studysleep']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/det1/opus.jsonl; done study 135 studysleep 131 opus 402
+[1/33] New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean: 20 thms | opus 7 study 0 studysleep 0 | sleeps {'studysleep': 2}
+[2/33] New/Determinant/AuxiliaryForms/GridPaths.lean: 22 thms | opus 22 study 3 studysleep 3 | sleeps {'studysleep': 2}
+[3/33] New/Determinant/Exchange/MatchingPartners.lean: 23 thms | opus 16 study 4 studysleep 3 | sleeps {'studysleep': 2}
+[4/33] New/Determinant/Chain/SquareLaw.lean: 20 thms | opus 18 study 1 studysleep 2 | sleeps {'studysleep': 2}
+[5/33] New/Determinant/Twist/FitTwists.lean: 5 thms | opus 4 study 4 studysleep 4 | sleeps {'studysleep': 2}
+[6/33] New/Determinant/AuxiliaryForms/PathData.lean: 40 thms | opus 33 study 11 studysleep 13 | sleeps {'studysleep': 2}
+[7/33] New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean: 18 thms | opus 9 study 0 studysleep 0 | sleeps {'studysleep': 2}
+[8/33] New/Determinant/Chain/Moduli.lean: 29 thms | opus 22 study 6 studysleep 5 | sleeps {'studysleep': 2}
+[9/33] New/Determinant/Exchange/EquivariantDifference.lean: 11 thms | opus 1 study 0 studysleep 0 | sleeps {'studysleep': 2}
+[10/33] New/Determinant/Exchange/NegativeIndices.lean: 14 thms | opus 7 study 0 studysleep 0 | sleeps {'studysleep': 2}
+[11/33] New/Determinant/Exchange/StableSpacesStandardData.lean: 16 thms | opus 0 study 0 studysleep 0 | sleeps {'studysleep': 2}
+[12/33] New/Determinant/Exchange/LargeTriple.lean: 30 thms | opus 11 study 0 studysleep 0 | sleeps {'studysleep': 2}

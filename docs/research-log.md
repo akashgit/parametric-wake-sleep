@@ -1290,3 +1290,157 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
   > - `/tmp/pc` is wiped on reboot. A durable copy is at `~/frontier-math/wake-sleep-state/pc/` (restore with `rsync -a ~/frontier-math/wake-sleep-state/pc/ /tmp/pc/`).
   > - All rhrun drivers are resume-safe.
   > - wsp disk was cleaned: deleted cs2/c1, rec/m1 and skill/c1/grad (results already recorded); 169 GB free. `online_sleep.py` now keeps only the newest cleaned model per run.
+- > [!info] Infrastructure: reboot recovery, and all Lean moved to minicloud (2026-12-25 15:10)
+  > Akash: "use minic for heavy gpu and cpu works as there are other processes running on this mac."
+  >
+  > **What happened:** the Mac rebooted at ~13:45, mid-experiment. `resume.sh` restored the runs, with three bugs found and fixed:
+  > - Its GPU `pgrep` matched its own ssh shell. The capskill driver then started retraining online-sleep cycle c1, which had already finished on the GPU before the reboot. I killed the duplicate, and the existing c1 model is served.
+  > - A restarted chunk kept the killed session's `.checks`. So **frames3cap's first file (Lengths) got 3 checks instead of 4** (one was used before the reboot). It is a small handicap for the cap arm on 1 of 22 files; noted for the H13 analysis. Fixed: stale checks are now set aside.
+  > - The capskill driver crashed at its first skills post-pass (new `dream.py` loaded next to the old in-memory `subtree`). Opus's Lengths edit had already been accepted. I finished that chunk with the driver's exact code path, flagged `recovered` in `chunks.json`. Opus got Lengths to 11,797 and the prover post-pass to 11,682 (cap arm: 11,769).
+  >
+  > **Online-sleep fix (before any cycle ≥ 2 ran):** the clean-up step is now measured against the cycle's *starting* model, as designed. Before, it re-cleaned the cumulative update relative to base, which would have eroded earlier cycles. `online_sleep.py` is also resume-safe now: it never runs duplicate cycles and marks a cycle done only if the cleaned model was saved.
+  >
+  > **Lean on wsp:**
+  > - Every Lean build and compile now runs on the minicloud workspace: Opus's `rcx check`, the acceptance checks, and the dream / skills post-pass compiles.
+  > - The Mac only ships files over a multiplexed ssh and runs the Opus drivers.
+  > - Base project in `/scratch/lean/grh`: 5 GB, built in 10 min on 160 cores. Sandboxes are 1.5 GB each, with 16 concurrent Lean jobs (was 3 on the Mac).
+  > - **Parity checked:** frames1c0's final state gets the same verdict and size remotely (390,892), and a broken proof is rejected with the same error.
+  > - Storage: `/scratch` at 4% of 250G, `~` at 39%.
+- > [!note] H13-lite round 1, and a text-retrieval arm added to H13 (2026-12-25 15:35)
+  > **Quick test, round 1:** the skills prover (Frames files 12–22 held out from its sleep data) rewrites Opus's frames1 outputs on files 12–22, Lean-verified, k = 4.
+  >
+  > | Opus output, files 12–22 | before | after round 1 | saved |
+  > |---|---|---|---|
+  > | frames1 **c0** (no memory) | 210,922 | 207,694 | **−3,228 (1.5%)** |
+  > | frames1 **text** (full library) | 178,373 | 177,543 | −830 (0.5%) |
+  >
+  > - The prover finds **3.9× more** to shorten where Opus had no memory. That is evidence its weights hold part of the same skills `library.md` holds: where the library's patterns were already applied, there is less left.
+  > - **Size:** round 1 closes **9.9% of the c0 → text gap** (32.5k chars). Rounds 2–3 are running. Partial recovery, as I expected.
+  >
+  > **New arm `frames3rag` (the baseline any reviewer would ask for):**
+  > - Opus's notes go into an *uncapped* archive. Each file sees only the **8k most relevant sections**, chosen by BM25 between the archive's `##` sections and the file's identifiers.
+  > - Opus appends as usual; new or changed sections join the archive.
+  > - Same Frames task and budget 4 as frames3cap (Opus condenses into 8k) and frames3capskill (8k + online-slept prover post-pass).
+  > - **The question H13 must answer:** does consolidating into weights beat plain retrieval at equal context? Predictions 7–8b are in `docs/predictions.md`. My prediction: capskill ≈ rag, within noise.
+- > [!important] H13-lite final: skills in weights recover ~1/6 of what the text memory gives (2026-12-25 16:10)
+  > **Testing:** the skills prover, slept with Frames files 12–22 held out, dreams 3 rounds over Opus's frames1 outputs on files 12–22 (k = 4, every edit Lean-verified on wsp).
+  >
+  > | Opus output, files 12–22 | before | r1 | r2 | r3 | total saved | proofs shortened (r1/r2/r3) |
+  > |---|---|---|---|---|---|---|
+  > | **c0** (no memory) | 210,922 | −3,228 | −1,269 | −662 | **−5,159 (2.4%)** | 70 / 44 / 31 of 198 |
+  > | **text** (full 116k library) | 178,373 | −830 | −233 | −234 | −1,297 (0.7%) | 36 / 15 / 10 of 161 |
+  >
+  > - **Gap closed:** 15.8% of the c0 → text gap (32,549 chars); 11.9% net of what the prover also saves on the text output. Prediction 7 was 12–18%.
+  > - **It acts where the library would have:** it saves more on the memory-less output in **10/10** files that changed (c0 1.5–4.3% per file vs text 0–1.4%). Across files, the c0–text gap correlates with the prover's saving on c0 at **r = 0.6**.
+  > - **But most of the text memory's value is out of its reach:** ~84% of the gap is cross-declaration restructuring, which Opus does with the notes and a one-proof-at-a-time prover can't.
+  >
+  > **Meaning:** weights *do* hold part of the skill that text memory carries, and that part survives overflow by construction. As a stand-alone post-pass it recovers about a sixth of the loss.
+  >
+  > **H13 is now a 2×2:** {capped 8k, BM25-retrieved 8k} × {no prover, online-slept prover}. `frames3ragskill` was added on GPU1. It asks whether weights add on top of the *best* text memory (prediction 9: yes, ~1%, additive).
+- > [!important] Meta-sleep: five memory forms answer the same question, and the first census of the 17M-line original (2026-12-25 evening)
+  > **Testing:** the same question about the original problem (why the machine RH proof is 17M lines; how to get a short one with a sleeping reasoner), answered from five forms of memory of the whole project: **A** my memory, **B** the research log, **C** everything raw (shell access), **D** my one-file summary, **E** weights (Qwen3-8B, LoRA r64, trained 4 epochs on 3,928 Opus-written Q/A pairs + the raw record; a fresh Opus could only ask it, 182 of 200 queries). Files: `docs/meta_sleep/forms/` (`COMPARISON.md` is the write-up).
+  >
+  > | form | what it gave | failure |
+  > |---|---|---|
+  > | A memory | storyline, freshest ideas | few numbers, can't self-check |
+  > | B log | early lessons; **only B saw Opus re-invent its own helpers (Q1…Q15) file after file** | inherits the log's errors |
+  > | C raw | **only form that found errors**: per-file brief says "non-whitespace characters" without "outside comments", so the notes' top tip "delete docstrings" gains nothing (verified in `rhrun.py`); compact removed structure (single-use 41% → 16%) | expensive (79 tool calls) |
+  > | D summary | sharpest interpretation, most decisive plan | states interpretations as facts |
+  > | E weights | the gaps and the overall shape; "the two threads never met" | **flipped the main result**: called text notes "a wash" (truth 0.666 vs 0.773, 21/22). It recalled 0.666 but attached Bessel's 0.719 and an invented verdict: look-alike episodes blend. Also invented entities and drifted numbers |
+  >
+  > **All five agree** on the gaps (never touched the original; deletion, not abstraction; per-file can't restructure; the sleeper was never the writer). *Gaps survive every compression; numbers don't.* Raw memory self-corrects; compressed memory is decisive; weights are confidently wrong on look-alikes.
+  >
+  > **First census of the original** (`tamnd/riemann-lean`, 175,187 files, 1.07M declarations; text-level, no build; `proofcomp/rh/census_*.py`, `runs/census/`):
+  >
+  > | part of the original (non-ws chars) | share |
+  > |---|---|
+  > | same statement proved again (up to renaming and numerals; 53,760 copies; `spMap_comp` ×130) | 4.2% |
+  > | identical proof text / duplicate definitions | 0.8% / 0.15% |
+  > | unused lemmas (lower bound) | ≥1.2% |
+  > | file headers | 17% |
+  > | **AbelianVarietyTheory (99,247 files)** | **51%** |
+  > | WeilBound + étale cohomology + resolution of singularities | 6.4% |
+  >
+  > - The readable edition shares only **5% of theorem names** with the original (18% of defs). Its README: "follows that proof's method; many steps are proved by other arguments". It touches abelian-variety material in ~124 of 803 files.
+  > - **So "mostly redundancy" is wrong if redundancy means copies (~5%).** The 55× comes from building only what the proof needs (the general abelian-variety theory is half the original) plus better arguments and coarser lemmas (≈25× even outside the big theories).
+  >
+  > **Meaning for the founding idea:** memory of "what I already proved" is worth ~5% here. The sleep that matters consolidates the *plan*: what downstream needs and which routes worked. Next (in `COMPARISON.md` §4): (1) build the original, get the declaration-level dependency cone of `riemannHypothesis` (how much of the 99k abelian files is used); (2) a matched region rewritten per-file vs goal-directed with a sleeping library; (3) write from the top with a sleeping planner.
+  >
+  > **Infra:** wsp2 used for the 8B memory and then stopped; model + Q/A saved to `~/data/pmem/`. The original's source is archived at `~/data/rh_orig/`. 185 GB of the 32B test (`cs2/g32c1`, Goedel-32B) moved from wsp2's home to `~/data/wsp2_archive/pc/` with symlinks (home 97% → 24%).
+- > [!important] Self-extension night: can Opus grow its skills by training an external model? First answers (2026-12-26, 00:00–05:00 EST)
+  > **Question (the user's challenge):** Opus stays frozen; it trains an external model (7B prover) by wake–sleep so that Opus + model permanently has skills Opus alone lacks. Design and thesis: `docs/self_extension/README.md`.
+  >
+  > **1. Blueprint 2×2 (real post-cutoff library, New/Determinant, 549 theorems, statements given, proofs hidden; `bpwake.py`).** First 10 files, 202 theorems:
+  >
+  > | | solved | solved where Opus failed |
+  > |---|---|---|
+  > | Opus (2 rounds) | 68.8% | – |
+  > | base prover (8 samples) | 18.8% | 3 |
+  > | base prover, slept every 40 verified proofs (replay all) | 12.9% | 1 |
+  > | studied prover (17.5k library proofs) | 14.4% | 0 |
+  > | studied, slept | 14.9% | 0 |
+  >
+  > - **Sleeping on Opus's proofs damaged the base prover:** after the first sleep, frozen-only 9 vs slept-only 0 (sign test p = 0.004). The studied prover was unaffected (2 vs 4). A few dozen to a hundred foreign-style proofs shift format and erase skill; this matches the alien lab (≈600 examples teach format only).
+  > - Studying the rest of the library (17.5k pairs) did not help in this region either.
+  > - The provers' solves are almost a subset of Opus's. As an *independent weaker prover*, the module extends Opus by ~1%.
+  >
+  > **2. Fill pass, "Opus sketches, the module fills" (`bpfill.py`).** Opus's failed attempts are cut at the failing steps into holes (`extract_goal`); the module proves the holes. So far: **0/17 holes filled** (base and studied), and Opus's own 3rd call solved 0/26. The holes are not routine: each is the crux of its theorem (the one step Opus could not do). Gap-filling cannot help when the gap is the idea.
+  >
+  > **3. Alien-math lab (helper agent; `runs/alien/REPORT.md`).** Opus 100% at every depth (no room to extend). The module improves only with quantity (1.8k→4k examples), not source. **Replay ≫ incremental sleep** (315 vs 276/715, p ≈ 0.002).
+  >
+  > **Meaning so far:** a small model cannot extend Opus by being a weaker copy of it (prover, gap-filler), and sleeping it on a few hundred Opus proofs hurts. What Opus lacks in a new library is *knowledge of the library* (which lemmas exist, how they are used). That is where weights already beat text (H11: usage index R@10 0.56 vs BM25 0.41).
+  >
+  > **Running:** (a) the index ratchet: H11's contrastive index retrained without the region (`/tmp/pc/idx2`, wsp3 `/scratch/idx`), evaluated on the lemmas used by the original proofs of files 15–28 (BM25 R@10 0.347), then slept on Opus's verified proofs of files 1–14 (vs replay-only control and an oracle); (b) Opus A/B on its failures with index-retrieved vs BM25-retrieved statements (`bpidx.py`); (c) the fill-sleep test (modules trained on 216 step pairs from files 1–14).
+  > **Update 07:00:** after the first sleep (345 theorems) base 45 vs slept 32, base-only 17 vs slept-only 4 (p = 0.007). Mechanism: the slept prover invents region-style names (made-up identifier as first error in 47% of its failures vs 34%). Sleep taught the vocabulary's shape, not its content (= the form-E blending failure). Index ratchet: trained index R@10 0.420 vs BM25 0.347 on files 15–28 (gain only on general-library lemmas, 0.239 vs 0.160); sleeping it on files 1–14 (Opus-verified or original usage) does not help files 15–28 (0.401 / 0.413 vs control 0.406), because the second half needs lemmas from outside the region (58%) or its own file (27%); only 4.7% appear in Opus's first-half proofs; Determinant lemmas are 1.4% of downstream usage. Fill: 51/55 holes are rest-of-proof cuts; 0/55 filled by any module. Opus A/B with index-retrieved lemmas running (`runs/bp/det1/idx_*.jsonl`).
+- **H12 replication done (2026-12-26 08:20 EST): text memory still helps on Frames, but about half as much, and it no longer grows with files.**
+
+  | run (budget 4, 22 files) | no memory | text memory | files where text is shorter | text/c0, 1st half → 2nd half |
+  |---|---|---|---|---|
+  | frames1 | 0.773 | 0.666 | 21 of 22 (p < 0.001) | 0.881 → 0.836 |
+  | frames2 (replication) | 0.760 | 0.712 | 15 of 22 (p = 0.13) | 0.919 → 0.952 |
+
+  > Frames1's large, growing effect was partly luck of one seed. The replicated effect is real in direction (−4.8 points) but small, and "memory matters more as it accumulates" did not replicate. Report the two runs together (pooled: text shorter on 36 of 44 file pairs).
+- **Original-proof build unblocked (08:00 EST):** the ~170 deep modules crashed because Lean 4.33 maps 3 files per imported module (~21k imports), which exceeds `vm.max_map_count` = 65530, and the container can't raise it. `scripts/nommap.c` (LD_PRELOAD) makes `.olean*` mmaps fail, so Lean reads them into memory instead: 21k mappings, ~15 GB per deep module, the failing module builds in 30 s. Build try 4 running with 12 jobs; the dependency cone follows automatically.
+- **Fresh round-1 A/B final (2026-12-26 08:40 EST; `bpidx.py det1 fresh_* --fresh`, all 262 theorems of BP files 15–28, one call, no history):** original region-only round 1 85; index over the whole library 99 (+24/−10, p = 0.024); **BM25 over the whole library 108** (+31/−8, p < 0.001); original after 2 rounds 98. Index vs BM25: 12 vs 21 (p = 0.16).
+
+  > The pool matters (whole library vs region), the learned ranking does not: weights lose to keyword search downstream even though they win offline (R@10 0.42 vs 0.35). A third arm (`fresh_union`: BM25 interleaved with the index at the same k) tests whether the index adds anything on top of BM25.
+- **Why the index doesn't beat BM25 for Opus: correction (09:10 EST).** The "index retrieves popular lemmas, Opus needs rare ones" story is not supported. The index recalls the original proof's other-file lemmas better in every popularity bucket (never used elsewhere 0.28 vs 0.23; ≥10 uses 0.20 vs 0.08), and Opus's verified proofs use more of its statements (80 vs 58). Shown statements appear in 21/24 index rescues and 25/31 BM25 rescues (the rescues are causal), but most used statements are *not* in the original proof's lemma set (50/80, 31/58): Opus takes other routes. Recall against original proofs is the wrong target; Opus's uptake is the right one (168 labels from 786 calls). The index-vs-BM25 gap itself is not significant (p = 0.16).
+- **H13 interim (15 files common to the 2×2):** cap 0.725, capskill 0.734, rag 0.746, ragskill 0.723; skill module vs none 8 vs 7 files in both pairs. No measurable gain from the online-slept skill prover on top of text memory so far.
+- **Opus's stuck points are not routine (09:50 EST).** A portfolio of 23 automation tactics (incl. `aesop`, `grind`, `exact?`, `simp_all`, `linarith`, `positivity`, `fun_prop`) filled 0 of 53 holes cut from Opus's failed attempts (30 of the 53 hole statements elaborate standalone; 0 of 30 filled). A routine-step module would not rescue these failures in this library.
+- **New-domain pilot: wake–sleep into a small transformer on a search problem (2026-12-26 11:20 EST; `patternboost/pb.py`, wsp `/scratch/pb`).** Most edges in a C4-free graph (optimum known to N = 40). Equal local-search budget per generation. Plain search: 104/110 (N=36), 120/127 (N=40). Elite restarts (no weights): 110/110, 125 → 126/127. Transformer seeds (PatternBoost-style): no better than empty seeds (after-search mean 98.5 / 113.7 in both). From the N = 40 plateau, hybrid (half elite, half model) and elite both reached 126; the hybrid's gains came from its elite half. The model memorizes (loss 0.03 nats/bit) but its samples all contain C4s and sit 37–171 edges from any stored graph; repair gives 102–109 edges.
+
+  > Same lesson as the Lean library: the stored artifacts (here, the best graphs) carry the experience forward as well as or better than weights trained on them. Weights should win only when the store is too big to search, or when the skill must generalize to cases with no stored example. Neither regime has been tested yet.
+- **Union arm final (12:05 EST):** BM25 interleaved with the index at the same k = 12: 112 of 260 vs BM25 108, index 99. Union vs BM25 13 vs 9 (p = 0.52): the weights add nothing significant on top of keyword search.
+- **H13 final (2026-12-26 20:20 EST, all 22 Frames files, budget 4):** cap 0.701, cap + online-slept skill prover 0.741; rag 0.732, rag + skill prover 0.726. The skill prover is shorter on 9 vs 13 files (cap pair) and 10 vs 12 (rag pair), neither significant. Online sleep of a skill prover on Opus's compression edits adds nothing on top of text memory. Capped text memory (8k chars) is the best arm (0.701), level with uncapped text (frames2text 0.712); no memory gives 0.760.
+
+> [!note] 2026-12-28 — Teacher–apprentice: practice on Opus's plans makes Opus + its own trained helper prove more (consolidated; details in `docs/self_extension/STATE.md` and `LEAP.md`)
+> **Idea.** Only Anthropic can train Opus. But Opus can train a small open prover (DeepSeek-Prover-V2-7B):
+> - Opus writes plans ("ladders" of small lemmas, checked by Lean);
+> - the prover practises the steps (trained on its own verified proofs);
+> - Opus re-plans the steps that stay stuck.
+>
+> **Results** (fixed checker; trained vs frozen helper, 16 samples per step each):
+> - **S1** (163 theorems Opus failed, Determinant files 15–28), steps:
+>   - round 1: 313 vs 247 of 875 (only-trained 105, only-frozen 39);
+>   - round 2: 103 vs 35 of 570.
+> - **S1 whole theorems:** trained arm 39 vs frozen arm 10. *Provisional:* frozen-arm attempts must be equalized and the 39 audited.
+> - **S1 at round 0:** 6 audited whole proofs; 3 were never solved by any Opus setup, even with 5 Opus calls per theorem against the system's ~1.7.
+> - **Transfer:** trained on S1 steps only, whole theorems of unseen files (Determinant 1–14): 67/287 vs 45/287 (30 vs 8).
+> - **Carry-over across areas of mathematics** (S1-trained helper on new sets' steps, against the frozen prover):
+>   - Determinant 1–14: 54% vs 37%;
+>   - Derivatives: 54% vs 41%;
+>   - Congruences: 51% vs 38%.
+> - **New sets built:** Derivatives (83 Opus-failed targets) and Congruences (118), with Opus baselines; Determinant 1–14 (115).
+>
+> **Replication** (one helper learning across all 4 sets, plus a "retrieval instead of training" control): round 1 has to be re-run, because of a missing tunnel and because wsp lost its GPUs.
+>
+> **Bugs fixed** (would have faked or hidden results):
+> - a killed Lean check counted as a pass;
+> - the teach2 parser;
+> - a double doc comment in ladders;
+> - the audit ran without imports;
+> - the memory cap (watchdog instead of `ulimit -d`);
+> - Lean thread overload (`-j 2`; three workspaces share one node);
+> - dead servers logged as failures.
+>
+> **Opus spend since the $1,000 grant:** $459 (experiments $441).

@@ -1,0 +1,11 @@
+10 ladders fully proved by the apprentice; checking
+integral_integral_sum_downIntegrand SYSTEM PROOF (retries 0)
+eq_zero_of_triangleFirstLift_eq_zero SYSTEM PROOF (retries 0)
+isEdgeFamily_triangleKernel SYSTEM PROOF (retries 0)
+card_gridIndex_le_quotientPair_negWeight SYSTEM PROOF (retries 0)
+exists_triangleLift_reversalScalar_eq SYSTEM PROOF (retries 0)
+diagramWeight_eq_add_succ SYSTEM PROOF (retries 0)
+diagramWeight_eq_zero_of_le_succ SYSTEM PROOF (retries 0)
+card_lastPathIndex_le SYSTEM PROOF (retries 0)
+le_div_two_add_of_paramsCorrespond SYSTEM PROOF (retries 0)
+integral_one_quotMeasure_of_isEmpty SYSTEM PROOF (retries 0)

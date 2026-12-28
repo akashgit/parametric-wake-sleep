@@ -1,0 +1,84 @@
+82 Opus failures to try; arms ['frozen', 'study', 'bpfw', 'bpfh', 'bpfsh']
+New.Data.exists_isSteep opus3 False sketch 0 no attempt  
+neg_mem_neg_Gamma_iff opus3 False sketch 0 errors remain: :70:38: error(lean.unknownIdentifier): Unknow  
+New.Space.IsLastColumn.inv_mul_mem_range opus3 False sketch 0 errors remain: :211:7: error: unexpected identifier; expecte  
+gridModulus_one_ideal opus3 False sketch 0 errors remain: :86:44: error: unsolved goals  
+isForm_neg_iff_and_integral_neg opus3 False sketch 0 hole = whole proof  
+exists_thetaLarge_thetaSmall_eq_circle_mul opus3 False sketch 0 hole = whole proof  
+realSlice_zero_comp opus3 False sketch 0 errors remain: :205:4: error: Tactic `rfl` failed: The left-  
+theta_zeroTerm_stdColDatum_eq_zero opus3 False sketch 0 no attempt  
+homSlice_localDatum_stdColDatum opus3 False sketch 0 statement-level error: failed to synthesize instance of type  
+exists_isBaseAdapted opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+integral_thetaSmall_lineRadical_eq_mul_thetaSmall opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+realSlice_zero_congr opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_circle_thetaIntegral_localDatum_eq_mul opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+neg_mem_flipSpace_Gamma_iff opus3 False sketch 0 errors remain: :127:4: error: Type mismatch  
+stdColDatum_mul_transpose_mem_schwartzBruhat opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+New.Space.IsLastColumn.le_norm_archCoords_sub opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+New.Space.IsLastColumn.norm_archCoords_le opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+mem_ratVectors_hom_move opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+integral_thetaOnRealData_eq_zero opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+isSchwartzVector_realPairWeil opus3 False sketch 0 no holes (passes?)  
+New.G.inlLine_snd_mem_principalLevel_iff opus3 False sketch 2  frozen:0/2 study:0/2 bpfw:0/2 bpfh:0/2 bpfsh:0/2 
+New.Space.exists_isLastColumn opus3 False sketch 2  frozen:0/2 study:0/2 bpfw:0/2 bpfh:0/2 bpfsh:0/2 
+RowColExchangeIdentity.dualCone opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+ThetaLargeVanishes.of_add_plane opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_localDatum_adjointDatum_eq_smul opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+RowColExchangeIdentity.cone opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+thetaLarge_eq_smul_of_areMatched opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_mul_thetaSmall_adjointDatum_eq_mul_integral opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_areMatched_modDatum_eq opus3 False sketch 0 no attempt  
+exists_rowColExchangeIdentity_removing_planes opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exchange_identity opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+exists_equalRankThetaRatio_ne_zero opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+pairWeil_modDatum_single_mul_right opus3 False sketch 0 errors remain: :84:7: error: unexpected identifier; expected  
+IsTameFor.exists_inv_rankTwist_inv opus3 False sketch 0 errors remain: :124:33: error(lean.invalidField): Invalid fi  
+exists_rowColExchangeIdentity_of_even_rank opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+IsSchwartzVector.adjointDatum opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_thetaLarge_eq_mul_quotMeasure opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+eq_mul_of_integral_pairTheta opus3 False sketch 1  frozen:1/1* study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_integral_upIntegrand_eq_mul_integral_lift opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+exists_quotMeasure_mul_eq_mul_integral_pairTheta opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_equalRankThetaRatio_add_plane opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_equalRankThetaRatio_eq_const opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+integral_integral_sum_downIntegrand opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+exists_sum_pairLift_comp_pairTransposedLift_eq_smul opus3 False sketch 0 no attempt  
+equivariant_and_exists_sum_eq_of_areMatched opus3 False sketch 0 statement-level error: (deterministic) timeout at `isDefEq`,  
+one_square_identity_of_isEdgeFamily opus3 False sketch 0 no attempt  
+pairWeil_modDatum_single_mul_left opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+Exchange.IsEdgeFamily.modTransposedLift_apply opus3 False sketch 0 errors remain: :137:16: error(lean.invalidField): Invalid fi  
+Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+pairWeil_flipScalar opus3 False sketch 0 errors remain: :181:11: error(lean.unknownIdentifier): Unkno  
+thetaLargeVanishes_of_equalRankThetaRatio_eq_zero opus3 False sketch 1  frozen:1/1* study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:1/1* 
+levelOfSubgroup_bot_le_triangleBaseLevel opus3 False sketch 0 errors remain: :266:2: error: (deterministic) timeout at `«t  
+modKernel_single_sum_right opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+isSharp_pointDatum opus3 False sketch 0 hole = whole proof  
+exchange_theorem opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+equalRankThetaRatio_eq_of_signs_eq opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+pairTransposedLift_comp_pairLift_mul opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_upIntegrand_bound opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_card_parabolic_blockNumber_eq. opus3 False sketch 0 no attempt  
+integrable_downIntegrand opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+card_gridIndex_le_quotientPair_negWeight opus3 False sketch 0 statement-level error: (deterministic) timeout at `whnf`, ma  
+exists_squareLaw_triangleTransposedLift opus3 False sketch 0 errors remain: :171:10: error(lean.unknownIdentifier): Unkno  
+modKernel_single_sum_left opus3 False sketch 1  frozen:1/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one opus3 True sketch 0 hole = whole proof  
+pairLift_comp_pairTransposedLift_mul opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+Exchange.IsEdgeFamily.exists_inner_modLift_eq_inner_modTransposedLift opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_inner_triangleReversedLift_eq opus3 False sketch 0 no holes (passes?)  
+integral_transposedLift_mul_transposedLift opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_triangleRep_triangleLift_eq_smul opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+Exchange.modTransposedLift_eq_sum opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_flipPoly_map_conj_eq opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+eq_zero_of_triangleFirstLift_eq_zero opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+two_mul_card_gridIndex_zero_lt opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_squareLaw_triangleReversedLift opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_conj_modKernel_leftPair_eq opus3 True sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+negCount_gridSigns_add opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_inner_triangleTransposedLift_eq opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_inner_triangleLift_eq opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+exists_triangleLift_reversalScalar_eq opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+triangleGLCard_false_eq_prod opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+isEdgeFamily_triangleKernel opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:1/1* bpfsh:0/1 
+inner_lowerChainAtLevel opus3 False sketch 1  frozen:0/1 study:0/1 bpfw:0/1 bpfh:0/1 bpfsh:0/1 
+DONE

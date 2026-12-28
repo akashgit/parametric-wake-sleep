@@ -1,0 +1,144 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `kezo`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [kezo a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Bebe structure. -/
+class BebeOps (α : Type u) where
+  virva : α → α → α
+  luka : α → α → α
+  milri : α → α
+
+infixl:65 " ⨳ " => BebeOps.virva
+infixl:70 " ⋒ " => BebeOps.luka
+prefix:max "♮" => BebeOps.milri
+
+/-- The axioms of a Bebe. -/
+class Bebe (α : Type u) extends BebeOps α where
+  fuhul : ∀ x : α, ♮♮x = x
+  kezo : ∀ x y : α, x ⨳ ♮y = ♮x ⋒ y
+  feva : ∀ x y z : α, (♮x ⨳ y) ⋒ z = x ⋒ (z ⋒ y)
+  manen : ∀ x y z : α, x ⋒ ♮(y ⨳ z) = x ⋒ (z ⨳ y)
+  folda : ∀ x y z : α, ♮(x ⨳ (y ⋒ z)) = z ⋒ (x ⨳ y)
+  javor : ∀ x y z : α, x ⨳ (y ⋒ ♮z) = (y ⨳ x) ⨳ z
+  lisru : ∀ x y z : α, ♮(x ⨳ y) ⋒ z = (y ⨳ x) ⋒ z
+  refu : ∀ x y z : α, (x ⋒ y) ⋒ ♮z = (y ⋒ x) ⨳ z
+  gokmis : ∀ x y z : α, ♮((x ⋒ y) ⨳ z) = (z ⨳ x) ⋒ y
+  hinda : ∀ x y z : α, x ⨳ ♮(y ⋒ z) = x ⨳ (z ⋒ y)
+
+namespace Bebe
+
+variable {α : Type u} [Bebe α]
+
+
+end Bebe
+```
+
+Theorems:
+
+```lean4
+theorem thm_0000 (x y z : α) : (y ⨳ z) ⋒ (♮x ⨳ x) = ♮♮(♮(x ⋒ ♮(z ⨳ y)) ⋒ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0003 (x y z w : α) : (x ⋒ z) ⨳ (y ⨳ (w ⨳ w)) = ♮(w ⨳ (w ⋒ (z ⋒ ♮(x ⨳ ♮y)))) := by
+  sorry
+```
+
+```lean4
+theorem thm_0007 (x y z : α) : (♮x ⨳ (z ⨳ y)) ⋒ ♮z = ♮((♮♮z ⨳ ♮y) ⋒ (x ⋒ z)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0020 (x y z : α) : y ⨳ (♮(z ⋒ x) ⨳ ♮x) = ♮((x ⋒ (z ⋒ x)) ⋒ ♮y) := by
+  sorry
+```
+
+```lean4
+theorem thm_0022 (x y z : α) : x ⋒ (z ⨳ (y ⨳ z)) = ♮♮(♮(y ⨳ ♮(x ⋒ z)) ⋒ ♮z) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these here because no Lean toolchain was available. Instead I checked each `rw` step by hand: the rewrite's left side appears in the goal and both sides match after rewriting. I also checked each statement in a model where these axioms hold: a group with `♮x = x⁻¹`, `x ⨳ y = x⁻¹y` and `x ⋒ y = xy⁻¹`.
+
+Two facts follow from `kezo` and `fuhul` and are used throughout: `♮a ⨳ ♮b = a ⋒ b` and `a ⨳ b = ♮a ⋒ ♮b`.
+
+```lean4
+theorem thm_0000 (x y z : α) : (y ⨳ z) ⋒ (♮x ⨳ x) = ♮♮(♮(x ⋒ ♮(z ⨳ y)) ⋒ x) := by
+  have h1 : ♮x ⨳ x = x ⋒ ♮x := by
+    have h := kezo (♮x) (♮x)
+    rw [fuhul x] at h
+    exact h
+  calc (y ⨳ z) ⋒ (♮x ⨳ x) = (y ⨳ z) ⋒ (x ⋒ ♮x) := by rw [h1]
+    _ = (♮(y ⨳ z) ⨳ ♮x) ⋒ x := (feva (y ⨳ z) (♮x) x).symm
+    _ = (♮♮(y ⨳ z) ⋒ x) ⋒ x := by rw [kezo (♮(y ⨳ z)) x]
+    _ = ((y ⨳ z) ⋒ x) ⋒ x := by rw [fuhul (y ⨳ z)]
+    _ = ((y ⨳ z) ⋒ x) ⋒ ♮♮x := by rw [fuhul x]
+    _ = (x ⋒ (y ⨳ z)) ⨳ ♮x := refu (y ⨳ z) x (♮x)
+    _ = ♮(x ⋒ (y ⨳ z)) ⋒ x := kezo (x ⋒ (y ⨳ z)) x
+    _ = ♮(x ⋒ ♮(z ⨳ y)) ⋒ x := by rw [manen x z y]
+    _ = ♮♮(♮(x ⋒ ♮(z ⨳ y)) ⋒ x) := (fuhul (♮(x ⋒ ♮(z ⨳ y)) ⋒ x)).symm
+```
+
+```lean4
+theorem thm_0003 (x y z w : α) : (x ⋒ z) ⨳ (y ⨳ (w ⨳ w)) = ♮(w ⨳ (w ⋒ (z ⋒ ♮(x ⨳ ♮y)))) := by
+  calc (x ⋒ z) ⨳ (y ⨳ (w ⨳ w)) = (x ⋒ z) ⨳ (y ⨳ ♮♮(w ⨳ w)) := by rw [fuhul (w ⨳ w)]
+    _ = (x ⋒ z) ⨳ (♮y ⋒ ♮(w ⨳ w)) := by rw [kezo y (♮(w ⨳ w))]
+    _ = (♮y ⨳ (x ⋒ z)) ⨳ (w ⨳ w) := javor (x ⋒ z) (♮y) (w ⨳ w)
+    _ = (♮y ⨳ (x ⋒ z)) ⨳ ♮♮(w ⨳ w) := by rw [fuhul (w ⨳ w)]
+    _ = ♮(♮y ⨳ (x ⋒ z)) ⋒ ♮(w ⨳ w) := kezo (♮y ⨳ (x ⋒ z)) (♮(w ⨳ w))
+    _ = (z ⋒ (♮y ⨳ x)) ⋒ ♮(w ⨳ w) := by rw [folda (♮y) x z]
+    _ = (z ⋒ (♮y ⨳ x)) ⋒ (w ⨳ w) := manen (z ⋒ (♮y ⨳ x)) w w
+    _ = (z ⋒ ♮(x ⨳ ♮y)) ⋒ (w ⨳ w) := by rw [manen z x (♮y)]
+    _ = ♮(w ⨳ (w ⋒ (z ⋒ ♮(x ⨳ ♮y)))) := (folda w w (z ⋒ ♮(x ⨳ ♮y))).symm
+```
+
+```lean4
+theorem thm_0007 (x y z : α) : (♮x ⨳ (z ⨳ y)) ⋒ ♮z = ♮((♮♮z ⨳ ♮y) ⋒ (x ⋒ z)) := by
+  calc (♮x ⨳ (z ⨳ y)) ⋒ ♮z = (♮x ⨳ (z ⨳ ♮♮y)) ⋒ ♮z := by rw [fuhul y]
+    _ = (♮x ⨳ (♮z ⋒ ♮y)) ⋒ ♮z := by rw [kezo z (♮y)]
+    _ = ((♮z ⨳ ♮x) ⨳ y) ⋒ ♮z := by rw [javor (♮x) (♮z) y]
+    _ = ((♮♮z ⋒ x) ⨳ y) ⋒ ♮z := by rw [kezo (♮z) x]
+    _ = ((z ⋒ x) ⨳ y) ⋒ ♮z := by rw [fuhul z]
+    _ = ((x ⋒ z) ⋒ ♮y) ⋒ ♮z := by rw [refu x z y]
+    _ = (♮♮(x ⋒ z) ⋒ ♮y) ⋒ ♮z := by rw [fuhul (x ⋒ z)]
+    _ = (♮(x ⋒ z) ⨳ ♮♮y) ⋒ ♮z := by rw [kezo (♮(x ⋒ z)) (♮y)]
+    _ = (♮(x ⋒ z) ⨳ y) ⋒ ♮z := by rw [fuhul y]
+    _ = ♮((y ⋒ ♮z) ⨳ ♮(x ⋒ z)) := (gokmis y (♮z) (♮(x ⋒ z))).symm
+    _ = ♮((♮z ⋒ y) ⋒ ♮♮(x ⋒ z)) := by rw [refu (♮z) y (♮(x ⋒ z))]
+    _ = ♮((♮z ⋒ y) ⋒ (x ⋒ z)) := by rw [fuhul (x ⋒ z)]
+    _ = ♮((z ⨳ ♮y) ⋒ (x ⋒ z)) := by rw [kezo z y]
+    _ = ♮((♮♮z ⨳ ♮y) ⋒ (x ⋒ z)) := by rw [fuhul z]
+```
+
+```lean4
+theorem thm_0020 (x y z : α) : y ⨳ (♮(z ⋒ x) ⨳ ♮x) = ♮((x ⋒ (z ⋒ x)) ⋒ ♮y) := by
+  calc y ⨳ (♮(z ⋒ x) ⨳ ♮x) = y ⨳ (♮♮(z ⋒ x) ⋒ x) := by rw [kezo (♮(z ⋒ x)) x]
+    _ = y ⨳ ((z ⋒ x) ⋒ x) := by rw [fuhul (z ⋒ x)]
+    _ = y ⨳ ((z ⋒ x) ⋒ ♮♮x) := by rw [fuhul x]
+    _ = ((z ⋒ x) ⨳ y) ⨳ ♮x := javor y (z ⋒ x) (♮x)
+    _ = ♮((z ⋒ x) ⨳ y) ⋒ x := kezo ((z ⋒ x) ⨳ y) x
+    _ = (y ⨳ (z ⋒ x)) ⋒ x := lisru (z ⋒ x) y x
+    _ = ♮(((z ⋒ x) ⋒ x) ⨳ y) := (gokmis (z ⋒ x) x y).symm
+    _ = ♮((x ⋒ (z ⋒ x)) ⋒ ♮y) := by rw [refu x (z ⋒ x) y]
+```
+
+```lean4
+theorem thm_0022 (x y z : α) : x ⋒ (z ⨳ (y ⨳ z)) = ♮♮(♮(y ⨳ ♮(x ⋒ z)) ⋒ ♮z) := by
+  calc x ⋒ (z ⨳ (y ⨳ z)) = x ⋒ (z ⨳ ♮♮(y ⨳ z)) := by rw [fuhul (y ⨳ z)]
+    _ = x ⋒ (♮z ⋒ ♮(y ⨳ z)) := by rw [kezo z (♮(y ⨳ z))]
+    _ = (♮x ⨳ ♮(y ⨳ z)) ⋒ ♮z := (feva x (♮(y ⨳ z)) (♮z)).symm
+    _ = (♮♮x ⋒ (y ⨳ z)) ⋒ ♮z := by rw [kezo (♮x) (y ⨳ z)]
+    _ = (x ⋒ (y ⨳ z)) ⋒ ♮z := by rw [fuhul x]
+    _ = ♮(y ⨳ (z ⋒ x)) ⋒ ♮z := by rw [folda y z x]
+    _ = ♮(y ⨳ ♮(x ⋒ z)) ⋒ ♮z := by rw [hinda y x z]
+    _ = ♮♮(♮(y ⨳ ♮(x ⋒ z)) ⋒ ♮z) := (fuhul (♮(y ⨳ ♮(x ⋒ z)) ⋒ ♮z)).symm
+```

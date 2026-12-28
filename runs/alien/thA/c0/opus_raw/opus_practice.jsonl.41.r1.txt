@@ -1,0 +1,146 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1039 (x y z : α) : ⌁(y ⊝ z) ⨳ (⌁x ⨳ z) = (z ⊝ z) ⨳ (⌁⌁x ⊝ ⌁y) := by
+  sorry
+```
+
+```lean4
+theorem thm_0533 (x y z w : α) : ((⌁x ⊝ w) ⨳ z) ⨳ y = ⌁(⌁((⌁w ⊝ x) ⊝ z) ⊝ y) := by
+  sorry
+```
+
+```lean4
+theorem thm_1291 (x y z : α) : y ⊝ ⌁(⌁x ⨳ z) = ⌁(y ⊝ ⌁z) ⨳ x := by
+  sorry
+```
+
+```lean4
+theorem thm_0605 (x y z w : α) : ⌁(x ⊝ z) ⊝ (w ⊝ y) = ((z ⨳ w) ⊝ y) ⨳ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_1047 (x y : α) : y ⊝ (⌁x ⊝ ⌁x) = ⌁(⌁y ⊝ x) ⊝ x := by
+  sorry
+```
+
+```lean4
+theorem thm_0664 (x y z w : α) : (z ⨳ ⌁x) ⨳ (⌁y ⊝ w) = ⌁⌁(⌁y ⊝ (w ⊝ (z ⊝ ⌁x))) := by
+  sorry
+```
+
+=====
+
+I don't have Lean in this environment, so I checked every proof by hand, one rewrite at a time. None has been run through the Lean compiler.
+
+Each `rw` uses fully instantiated axioms. That way each rewrite matches exactly one known subterm, and the goal only closes by `rfl` after the last rewrite. Some proofs use two helper facts proved inside the theorem with `have`:
+- **`E4`** comes from `donuk` and `zinde`: `(a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b)`.
+- **`E5`** comes from `senhu`, `donuk` and `zinde`: `a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c)`.
+
+```lean4
+theorem thm_1039 (x y z : α) : ⌁(y ⊝ z) ⨳ (⌁x ⨳ z) = (z ⊝ z) ⨳ (⌁⌁x ⊝ ⌁y) := by
+  have E4 : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b) := by
+    intro a b c
+    rw [← donuk (⌁a) b c, zinde a]
+  rw [zinde x, lupe (z ⊝ z) x y, ← forur (⌁(y ⊝ z)) (⌁x ⨳ z), forur y z,
+    E4 y z (⌁x ⨳ z), E4 (⌁x) z z, zinde x, punil y x (z ⊝ z),
+    ← forur x ((z ⊝ z) ⊝ y), zinde (x ⊝ ((z ⊝ z) ⊝ y))]
+```
+
+```lean4
+theorem thm_0533 (x y z w : α) : ((⌁x ⊝ w) ⨳ z) ⨳ y = ⌁(⌁((⌁w ⊝ x) ⊝ z) ⊝ y) := by
+  rw [forur (⌁((⌁w ⊝ x) ⊝ z)) y, forur (⌁w ⊝ x) z, ← hospu w (⌁x) z, ← hospu x (⌁w) z,
+    ← forur (⌁x) z, ← forur (⌁w) (⌁(⌁x ⊝ z)), raska (⌁w) (⌁x) z, forur (⌁x) (⌁w ⨳ z)]
+```
+
+```lean4
+theorem thm_1291 (x y z : α) : y ⊝ ⌁(⌁x ⨳ z) = ⌁(y ⊝ ⌁z) ⨳ x := by
+  have E4 : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b) := by
+    intro a b c
+    rw [← donuk (⌁a) b c, zinde a]
+  have E5 : ∀ a b c : α, a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c) := by
+    intro a b c
+    rw [← senhu b c a, ← donuk (⌁b) c (⌁a), zinde b]
+  rw [← forur (⌁x) z, zinde (⌁x ⊝ z), E5 y (⌁x) z, zinde x, ← lupe (⌁y) x z,
+    forur y (⌁z), ← forur (y ⨳ ⌁z) x, E4 y (⌁z) x, forur (⌁y) (x ⊝ ⌁z)]
+```
+
+```lean4
+theorem thm_0605 (x y z w : α) : ⌁(x ⊝ z) ⊝ (w ⊝ y) = ((z ⨳ w) ⊝ y) ⨳ ⌁x := by
+  have E4 : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b) := by
+    intro a b c
+    rw [← donuk (⌁a) b c, zinde a]
+  have E5 : ∀ a b c : α, a ⊝ (b ⊝ c) = ⌁b ⊝ (⌁a ⊝ c) := by
+    intro a b c
+    rw [← senhu b c a, ← donuk (⌁b) c (⌁a), zinde b]
+  rw [punil (x ⊝ z) w y, gisak (z ⨳ w) y x, ← forur (z ⨳ w) y, E4 z w y, punil z y w,
+    ← forur y (w ⊝ z), zinde (y ⊝ (w ⊝ z)), ← forur w (y ⊝ (x ⊝ z)),
+    ← forur x (y ⊝ (w ⊝ z)), E5 w y (x ⊝ z), E5 (⌁w) x z, zinde w,
+    E5 (⌁y) (⌁x) (w ⊝ z), zinde x, zinde y]
+```
+
+```lean4
+theorem thm_1047 (x y : α) : y ⊝ (⌁x ⊝ ⌁x) = ⌁(⌁y ⊝ x) ⊝ x := by
+  rw [forur (⌁y) x, donuk y x x, ← lupe (⌁x) y (⌁x), zinde x, ← forur (⌁x) (y ⊝ x),
+    punil x y x, ← forur y (x ⊝ x), zinde (y ⊝ (x ⊝ x))]
+```
+
+```lean4
+theorem thm_0664 (x y z w : α) : (z ⨳ ⌁x) ⨳ (⌁y ⊝ w) = ⌁⌁(⌁y ⊝ (w ⊝ (z ⊝ ⌁x))) := by
+  have E4 : ∀ a b c : α, (a ⨳ b) ⊝ c = ⌁a ⊝ (c ⊝ b) := by
+    intro a b c
+    rw [← donuk (⌁a) b c, zinde a]
+  rw [zinde (⌁y ⊝ (w ⊝ (z ⊝ ⌁x))), ← lupe z w (⌁x), zinde x, ← forur (z ⨳ ⌁x) (⌁y ⊝ w),
+    E4 z (⌁x) (⌁y ⊝ w), forur (⌁z) ((⌁y ⊝ w) ⊝ ⌁x), lupe (⌁z) (⌁y ⊝ w) x,
+    ← zinde (⌁z ⊝ x), forur (⌁z) x, korge (⌁y) w (⌁z ⨳ x), ← forur (⌁z ⨳ x) w,
+    donuk z x w, forur z (w ⊝ x)]
+```
+
+How each proof works:
+- **thm_1039:** Rewrite the RHS with `lupe`. Flatten the LHS with `E4` twice, then finish with `punil` and `forur`.
+- **thm_0533:** Strip the outer `⌁` on the RHS with `forur`. Both sides then become `⌁a ⨳ (⌁b ⨳ z)` (via `hospu`), and `raska` swaps `a` and `b`.
+- **thm_1291:** `E5` turns the LHS into `x ⊝ (⌁y ⊝ z)`, which is `⌁y ⨳ (x ⊝ ⌁z)` by `lupe`. `E4` turns the RHS into the same term.
+- **thm_0605:** `punil` and `gisak` reduce the goal to `w ⨳ (y ⊝ (x ⊝ z)) = x ⨳ (y ⊝ (w ⊝ z))`. Three uses of `E5` then swap `w` and `x`.
+- **thm_1047:** `donuk` turns the RHS into `y ⊝ (x ⊝ x)`. `lupe` and then `punil` take the LHS to the same term.
+- **thm_0664:** `lupe` turns the RHS into `⌁y ⊝ (z ⨳ (w ⊝ x))`. The LHS gets there via `E4`, `lupe`, `korge` and `donuk`.

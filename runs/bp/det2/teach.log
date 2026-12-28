@@ -1,0 +1,117 @@
+115 targets, 115 to teach
+New.Space.hasSum_integral_translates ladder ok 5 steps 1 calls 
+New.Space.IsLastColumn.inv_mul_mem_range ladder ok 3 steps 1 calls 
+New.G.inlLine_snd_mem_principalLevel_iff ladder ok 4 steps 1 calls 
+New.Exchange.norm_dsCoeff_translate_le ladder ok 6 steps 1 calls 
+New.Space.exists_isLastColumn ladder ok 6 steps 1 calls 
+New.Space.IsLastColumn.le_norm_archCoords_sub ladder ok 6 steps 1 calls 
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq ladder ok 4 steps 1 calls 
+New.Space.IsLastColumn.norm_archCoords_le ladder ok 7 steps 1 calls 
+exists_isCommonCosetRep ladder ok 7 steps 1 calls 
+New.Space.tsum_eq_tsum_cosets ladder ok 7 steps 1 calls 
+New.Data.exists_isSteep ladder ok 3 steps 2 calls 
+sameSectionPairs.translate_mem ladder ok 8 steps 1 calls 
+New.Exchange.integrable_mul_indicator ladder FAIL 5 steps 2 calls line 25: : numerals are data in Lean, but the expected type is universe polymorp
+New.Exchange.integrable_translatedCoeff_and_integral_norm_le ladder ok 5 steps 2 calls 
+exists_eq_invLastRows_iff_isPrimitiveMatrix ladder ok 7 steps 1 calls 
+gridModulus_one_ideal ladder ok 3 steps 1 calls 
+CriticalPair.IsMainPair.isRamified ladder ok 6 steps 1 calls 
+mem_sameSectionPairs ladder ok 7 steps 1 calls 
+isConjKernelPair_gridKernel ladder ok 4 steps 1 calls 
+isLocallyConstant_comp_transpose ladder ok 9 steps 1 calls 
+isEdgeFamily_grid_succ_right ladder ok 5 steps 1 calls 
+gridModulus_ideal_le_triangleModulus_ideal ladder ok 4 steps 2 calls 
+gridSpace_diag ladder ok 4 steps 1 calls 
+gridSpace_subdiag ladder ok 4 steps 1 calls 
+exists_eq_firstCols ladder ok 8 steps 1 calls 
+gridChar_det ladder ok 6 steps 1 calls 
+sameSectionPairs.exists_linear_factor ladder ok 9 steps 1 calls 
+New.Exchange.norm_prod_conj_dsCoeff_inv_mul_sub_le ladder ok 6 steps 1 calls 
+New.Exchange.norm_typeKernel_inv_mul_sub_le ladder ok 8 steps 1 calls 
+New.Exchange.norm_le_half_of_firstMinimum_lt ladder ok 5 steps 1 calls 
+New.Exchange.eq_zero_of_petersson_translate_eq_zero ladder ok 5 steps 1 calls 
+exists_sum_matrixFourier_nextDatum_eq ladder ok 9 steps 1 calls 
+card_residueRing_twistModulus ladder ok 3 steps 1 calls 
+CriticalPair.lRatioProd_one_pow ladder ok 5 steps 1 calls 
+CriticalPair.lValueProd_mul_inv_eq ladder ok 3 steps 1 calls 
+isRamified_quotientPair ladder ok 3 steps 1 calls 
+HasSmallRatios.heightLe_inv_rpow_mul_prod ladder ok 6 steps 1 calls 
+New.Exchange.integral_translatedCoeff_mul_eq_prod ladder FAIL 9 steps 2 calls line 4: : Function expected at; line 45: : Function expected at; line 75: : don'
+New.Exchange.norm_dsKernel_mul_pow_le ladder ok 9 steps 1 calls 
+New.Exchange.poincare_period_translatedCoeff_eq_zero ladder FAIL 3 steps 2 calls line 12: : Function expected at
+CriticalPair.isTameFor_mul ladder ok 6 steps 1 calls 
+isPrimitiveMulChar_of_isTameFor ladder ok 8 steps 1 calls 
+thetaIntegral_smul ladder ok 3 steps 1 calls 
+New.Rows.areMatched_block ladder FAIL 10 steps 2 calls line 177: : Application type mismatch: The argument; line 187: : Application typ
+IsTargetBounded.pairWeil_one_left ladder ok 4 steps 2 calls 
+thetaSmall_translate_mul ladder ok 3 steps 1 calls 
+thetaLarge_mul_of_mem_stdLevel ladder ok 3 steps 2 calls 
+thetaSmall_mul_of_mem_stdLevel ladder ok 4 steps 1 calls 
+ReadsAt.pairWeil_localDatum_of_mem_supportedOn ladder ok 5 steps 1 calls 
+exists_linear_thetaSmall ladder ok 5 steps 2 calls 
+thetaLarge_translate_mul ladder ok 10 steps 1 calls 
+exists_linear_thetaLarge ladder ok 8 steps 1 calls 
+New.Exchange.homSlice_pairWeil_stabilizer_mul ladder ok 3 steps 1 calls 
+New.Exchange.realPairWeil_rotation_polyVector ladder ok 6 steps 1 calls 
+exists_isEquivariantLift_eq_thetaLarge_sub_smul ladder ok 5 steps 2 calls 
+New.Exchange.exists_isometry_fock_functional_eq_zero ladder ok 6 steps 1 calls 
+New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero ladder ok 4 steps 1 calls 
+IntegralFrame.exists_stdRowDatum_eq_stdDatum ladder ok 4 steps 1 calls 
+New.Exchange.norm_le_half_of_le_firstMinimum ladder ok 10 steps 2 calls 
+IntegralFrame.stdColDatum_shear_of_isIntMatrix ladder ok 8 steps 1 calls 
+invOnUnits_det_eq_resChar_det ladder ok 3 steps 1 calls 
+New.Exchange.eval_eq_zero_of_rotation_fixed ladder ok 9 steps 1 calls 
+New.Exchange.centreCoeff_eq_zero_of_not_representedBy ladder ok 3 steps 2 calls 
+sum_mul_addChar_lift_eq_zero ladder ok 6 steps 1 calls 
+match_mem_of_stdColDatum ladder ok 10 steps 1 calls 
+exists_pow_smul_add_eq ladder ok 7 steps 2 calls 
+IntegralFrame.stdColDatum_mul_sub_smul ladder ok 7 steps 1 calls 
+New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian ladder ok 6 steps 1 calls 
+New.Data.exists_eq_zero_of_orthogonal_gridLevelForms ladder FAIL 3 steps 2 calls line 2: (lean.invalidField): Invalid field notation: Type of; line 5: (lean.unkn
+match_mul_stdColDatum_translate ladder ok 7 steps 2 calls 
+coordMatrix_mul_fromBlocks_eq_fromCols ladder ok 4 steps 1 calls 
+New.Exchange.IsEquivariantLift.partialMean_shear ladder ok 7 steps 1 calls 
+New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal ladder ok 5 steps 1 calls 
+New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched ladder ok 3 steps 1 calls 
+hasIntegrableTerms_localDatum_of_eq_stdDatum ladder ok 3 steps 1 calls 
+New.Exchange.exists_unitary_mulVec_eq_single ladder ok 4 steps 2 calls 
+thetaOnRealData_boxProd_eq_mul ladder ok 5 steps 1 calls 
+New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero ladder ok 6 steps 2 calls 
+New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum ladder ok 3 steps 1 calls 
+mem_map_sum_iff_fixes_cols ladder ok 5 steps 1 calls 
+thetaLarge_eq_apply_one_of_even_rank ladder ok 3 steps 1 calls 
+det_mem_idelesUnitOff_of_mul_mem ladder ok 8 steps 1 calls 
+New.Exchange.IsEquivariantLift.exists_linear_partialMean ladder ok 8 steps 1 calls 
+thetaTerm_localDatum_of_eq_stdDatum ladder FAIL 3 steps 2 calls line 34: (lean.synthInstanceFailed): failed to synthesize instance of type class
+namedVector_det_star_eq_vacElem ladder FAIL 3 steps 2 calls line 25: (lean.synthInstanceFailed): failed to synthesize instance of type class
+centreCoeff_thetaIntegral_localDatum_eq_zero ladder ok 3 steps 2 calls 
+stdColDatum_transpose_eq_stdDatum ladder ok 4 steps 1 calls 
+exists_blockSumOne_mul_mem_stdLevel ladder ok 9 steps 1 calls 
+thetaOnRealData_mul_real ladder ok 3 steps 2 calls 
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel ladder ok 3 steps 1 calls 
+IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing ladder ok 10 steps 1 calls 
+hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero ladder ok 6 steps 1 calls 
+exists_centreCoeff_eq_mul_of_isPeriodIdentity ladder ok 6 steps 1 calls 
+exists_isSchwartzVector_realSlice_eq ladder ok 5 steps 1 calls 
+namedVector_det_fromCols_eq_boxProd ladder FAIL 4 steps 2 calls line 50: (lean.synthInstanceFailed): failed to synthesize instance of type class
+exists_isSchwartzVector_exchangeSection ladder ok 5 steps 1 calls 
+exists_thetaLarge_eq_smul_of_isPeriodIdentity ladder ok 3 steps 1 calls 
+thetaTerm_stdColDatum_eq ladder FAIL 7 steps 2 calls line 46: (lean.synthInstanceFailed): failed to synthesize instance of type class
+atRealPlace_inv_sum_mul_fromRows ladder ok 6 steps 1 calls 
+prod_conj_pow_eq_norm_div ladder ok 6 steps 1 calls 
+isSchwartzVector_realBoxProd ladder ok 4 steps 2 calls 
+lineVector_ne_zero ladder ok 3 steps 1 calls 
+lineVector_isotropic ladder ok 4 steps 1 calls 
+exists_rowColExchangeIdentity_sum ladder ok 5 steps 1 calls 
+exists_coneIntegrand_eq_smul ladder ok 4 steps 1 calls 
+exists_slice_eq_smul_realPairWeil ladder ok 4 steps 1 calls 
+thetaLarge_realPairWeil ladder ok 3 steps 1 calls 
+exists_thetaLarge_cone_eq ladder ok 3 steps 1 calls 
+exists_hasPosMellinTransform_mulVec_eq_smul ladder ok 10 steps 1 calls 
+IsWittBump.isPeriodIdentity ladder ok 6 steps 2 calls 
+IsWittBump.eventually_bump_frameProjection_ne_zero ladder ok 8 steps 2 calls 
+exists_contDiff_witt ladder ok 3 steps 2 calls 
+exists_integral_thetaTerm_eq_of_periods ladder FAIL 5 steps 2 calls line 135: (lean.synthInstanceFailed): failed to synthesize instance of type clas
+exists_thetaLarge_cone_eq_mul ladder ok 6 steps 2 calls 
+New.Exchange.norm_poincare_period_sub_le ladder ok 10 steps 2 calls 
+DONE

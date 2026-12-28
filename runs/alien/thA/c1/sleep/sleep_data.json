@@ -1,0 +1,17 @@
+{
+ "theorems": 550,
+ "experience": 661,
+ "textbook": 550,
+ "by_source": {
+  "opus_practice.jsonl": 498,
+  "base_practice.jsonl": 163
+ },
+ "by_depth": {
+  "4": 94,
+  "12": 68,
+  "6": 89,
+  "8": 91,
+  "16": 78,
+  "2": 130
+ }
+}

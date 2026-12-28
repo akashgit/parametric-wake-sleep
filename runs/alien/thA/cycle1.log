@@ -1,0 +1,178 @@
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/sleep_data.py /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/sleep /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c0/opus_practice.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c0/base_practice.jsonl
+{"theorems": 550, "experience": 661, "textbook": 550, "by_source": {"opus_practice.jsonl": 498, "base_practice.jsonl": 163}, "by_depth": {"4": 94, "12": 68, "6": 89, "8": 91, "16": 78, "2": 130}}
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json
++ scp -q /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/sleep/experience.jsonl wsp3.minic:/scratch/alien/data/c1_exp.jsonl
++ ssh wsp3.minic cd /scratch/alien; for p in serve_*.pid; do grep -qz 'CUDA_VISIBLE_DEVICES=3' /proc/$(cat $p)/environ 2>/dev/null && kill $(cat $p); done; true
++ ssh wsp3.minic cd /scratch/alien; CUDA_VISIBLE_DEVICES=3 nohup ~/wsp/.venv/bin/python train_bp.py /scratch/bp/models/DeepSeek-Prover-V2-7B data/c1_exp.jsonl models/c1_exp --epochs 3 --bs 4 < /dev/null > train_c1_exp.log 2>&1 & echo $! > train_c1_exp.pid
++ ssh wsp3.minic test -f /scratch/alien/models/c1_book/config.json
++ scp -q /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/sleep/textbook.jsonl wsp3.minic:/scratch/alien/data/c1_book.jsonl
++ ssh wsp3.minic cd /scratch/alien; for p in serve_*.pid; do grep -qz 'CUDA_VISIBLE_DEVICES=2' /proc/$(cat $p)/environ 2>/dev/null && kill $(cat $p); done; true
++ ssh wsp3.minic cd /scratch/alien; CUDA_VISIBLE_DEVICES=2 nohup ~/wsp/.venv/bin/python train_bp.py /scratch/bp/models/DeepSeek-Prover-V2-7B data/c1_book.jsonl models/c1_book --epochs 3 --bs 4 < /dev/null > train_c1_book.log 2>&1 & echo $! > train_c1_book.pid
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_exp/config.json && grep -q '^saved' /scratch/alien/train_c1_exp.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_exp.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic test -f /scratch/alien/models/c1_book/config.json && grep -q '^saved' /scratch/alien/train_c1_book.log && echo done || (kill -0 $(cat /scratch/alien/train_c1_book.pid) 2>/dev/null && echo running || echo dead)
++ ssh wsp3.minic bash /scratch/alien/serve_alien.sh 3 8311 c1_exp /scratch/alien/models/c1_exp
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py prover /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA heldout /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/exp_heldout.jsonl --url http://localhost:8311/v1 --model c1_exp --n 8
+prover c1_exp: 180 theorems, 180 to do
+  20/180 solved 8 (32s)
+  40/180 solved 10 (52s)
+  60/180 solved 15 (67s)
+  80/180 solved 19 (87s)
+  100/180 solved 20 (103s)
+  120/180 solved 21 (125s)
+  140/180 solved 21 (144s)
+  160/180 solved 21 (176s)
+  180/180 solved 21 (200s)
+DONE
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py prover /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA heldout_deep /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/exp_heldout_deep.jsonl --url http://localhost:8311/v1 --model c1_exp --n 8
+prover c1_exp: 60 theorems, 60 to do
+  20/60 solved 0 (60s)
+  40/60 solved 0 (91s)
+  60/60 solved 0 (109s)
+DONE
++ ssh wsp3.minic bash /scratch/alien/serve_alien.sh 2 8312 c1_book /scratch/alien/models/c1_book
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py prover /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA heldout /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/book_heldout.jsonl --url http://localhost:8312/v1 --model c1_book --n 8
+prover c1_book: 180 theorems, 180 to do
+  20/180 solved 2 (4s)
+  40/180 solved 4 (7s)
+  60/180 solved 7 (10s)
+  80/180 solved 11 (13s)
+  100/180 solved 13 (16s)
+  120/180 solved 14 (19s)
+  140/180 solved 16 (22s)
+  160/180 solved 16 (25s)
+  180/180 solved 16 (43s)
+DONE
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py prover /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA heldout_deep /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/book_heldout_deep.jsonl --url http://localhost:8312/v1 --model c1_book --n 8
+prover c1_book: 60 theorems, 60 to do
+  20/60 solved 0 (4s)
+  40/60 solved 0 (8s)
+  60/60 solved 0 (11s)
+DONE
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py report /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/book_heldout.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/book_heldout_deep.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/exp_heldout.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/exp_heldout_deep.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/self_heldout.jsonl
+book_heldout.jsonl                       d2: 15/30  d4: 1/30  d6: 0/30  d8: 0/30  d12: 0/30  d16: 0/30  | all 16/180
+book_heldout_deep.jsonl                  d24: 0/30  d32: 0/30  | all 0/60
+exp_heldout.jsonl                        d2: 18/30  d4: 3/30  d6: 0/30  d8: 0/30  d12: 0/30  d16: 0/30  | all 21/180
+exp_heldout_deep.jsonl                   d24: 0/30  d32: 0/30  | all 0/60
+self_heldout.jsonl                       d2: 17/30  d4: 6/30  d6: 0/30  d8: 0/30  d12: 0/30  d16: 0/30  | all 23/180
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py prover /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA practice2 /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/mod_practice.jsonl --url http://localhost:8311/v1 --model c1_exp --n 8
+prover c1_exp: 900 theorems, 900 to do
+  20/900 solved 7 (19s)
+  40/900 solved 10 (33s)
+  60/900 solved 17 (50s)
+  80/900 solved 23 (66s)
+  100/900 solved 29 (83s)
+  120/900 solved 33 (102s)
+  140/900 solved 38 (122s)
+  160/900 solved 46 (141s)
+  180/900 solved 55 (159s)
+  200/900 solved 59 (173s)
+  220/900 solved 65 (189s)
+  240/900 solved 71 (202s)
+  260/900 solved 77 (221s)
+  280/900 solved 80 (244s)
+  300/900 solved 87 (262s)
+  320/900 solved 91 (284s)
+  340/900 solved 99 (302s)
+  360/900 solved 100 (325s)
+  380/900 solved 103 (342s)
+  400/900 solved 111 (362s)
+  420/900 solved 114 (387s)
+  440/900 solved 115 (410s)
+  460/900 solved 121 (428s)
+  480/900 solved 125 (447s)
+  500/900 solved 130 (477s)
+  520/900 solved 133 (500s)
+  540/900 solved 135 (514s)
+  560/900 solved 136 (548s)
+  580/900 solved 136 (574s)
+  600/900 solved 136 (597s)
+  620/900 solved 136 (624s)
+  640/900 solved 136 (655s)
+  660/900 solved 136 (688s)
+  680/900 solved 136 (726s)
+  700/900 solved 136 (752s)
+  720/900 solved 136 (780s)
+  740/900 solved 137 (818s)
+  760/900 solved 137 (842s)
+  780/900 solved 137 (868s)
+  800/900 solved 137 (898s)
+  820/900 solved 137 (928s)
+  840/900 solved 137 (952s)
+  860/900 solved 137 (976s)
+  880/900 solved 138 (1007s)
+  900/900 solved 138 (1031s)
+DONE
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py opus /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA practice2 /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/opus_practice.jsonl --names /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/mod_failed.json --batch 6 --rounds 2 --par 10 --max-calls 60 --shuffle
+opus: 762 theorems, 762 to do in 127 batches; calls used so far 147
+  batch 8: 6/6 solved; calls used 157
+  batch 0: 6/6 solved; calls used 158
+  batch 1: 6/6 solved; calls used 159
+  batch 2: 6/6 solved; calls used 160
+  batch 3: 6/6 solved; calls used 161
+  batch 4: 6/6 solved; calls used 162
+  batch 9: 6/6 solved; calls used 163
+  batch 5: 6/6 solved; calls used 164
+  batch 7: 6/6 solved; calls used 165
+  batch 13: 6/6 solved; calls used 166
+  batch 10: 6/6 solved; calls used 167
+  batch 11: 6/6 solved; calls used 168
+  batch 15: 6/6 solved; calls used 169
+  batch 12: 6/6 solved; calls used 170
+  batch 6: 6/6 solved; calls used 171
+  batch 17: 6/6 solved; calls used 172
+  batch 16: 6/6 solved; calls used 173
+  batch 19: 6/6 solved; calls used 174
+  batch 18: 6/6 solved; calls used 175
+  batch 14: 6/6 solved; calls used 176
+  batch 24: 6/6 solved; calls used 177
+  batch 21: 6/6 solved; calls used 178
+  batch 20: 6/6 solved; calls used 179
+  batch 28: 6/6 solved; calls used 180
+  batch 26: 6/6 solved; calls used 181
+  batch 25: 6/6 solved; calls used 182
+  batch 22: 6/6 solved; calls used 183
+  batch 23: 6/6 solved; calls used 184
+  batch 29: 6/6 solved; calls used 185
+  batch 33: 6/6 solved; calls used 186
+  batch 30: 6/6 solved; calls used 187
+  batch 27: 6/6 solved; calls used 188
+  batch 31: 6/6 solved; calls used 189
+  batch 32: 6/6 solved; calls used 190
+  batch 36: 6/6 solved; calls used 191
+  batch 38: 6/6 solved; calls used 192
+  batch 40: 6/6 solved; calls used 193
+  batch 34: 6/6 solved; calls used 194
+  batch 35: 6/6 solved; calls used 195
+  batch 42: 6/6 solved; calls used 196
+  batch 37: 6/6 solved; calls used 197
+  batch 41: 6/6 solved; calls used 198
+  batch 39: 6/6 solved; calls used 199
+  batch 44: 6/6 solved; calls used 200
+  batch 45: 6/6 solved; calls used 201
+  batch 46: 6/6 solved; calls used 202
+  batch 43: 6/6 solved; calls used 203
+  batch 49: 6/6 solved; calls used 204
+  batch 48: 6/6 solved; calls used 205
+  batch 50: 6/6 solved; calls used 206
+  batch 52: 6/6 solved; calls used 207
+  batch 47: 6/6 solved; calls used 207
+  batch 56: 6/6 solved; calls used 207
+  batch 53: 6/6 solved; calls used 207
+  batch 55: 6/6 solved; calls used 207
+  batch 51: 6/6 solved; calls used 207
+  batch 57: 6/6 solved; calls used 207
+  batch 59: 6/6 solved; calls used 207
+  batch 54: 6/6 solved; calls used 207
+  batch 58: 6/6 solved; calls used 207
+DONE
++ /Users/akasriva/frontier-math/.venv/bin/python3 /Users/akasriva/frontier-math/wake-sleep/alien/lab.py report /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/mod_practice.jsonl /Users/akasriva/frontier-math/wake-sleep/runs/alien/thA/c1/opus_practice.jsonl
+mod_practice.jsonl                       d2: 97/150  d4: 32/150  d6: 5/150  d8: 3/150  d12: 1/150  d16: 0/150  | all 138/900
+opus_practice.jsonl                      d2: 27/27  d4: 56/56  d6: 76/76  d8: 54/54  d12: 74/74  d16: 73/73  | all 360/360

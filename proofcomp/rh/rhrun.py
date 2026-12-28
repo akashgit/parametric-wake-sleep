@@ -102,7 +102,37 @@ MEMORY = """
 """
 
 
+RAG_NOTE = """**`library.md` shows only the notes most relevant to this file** ({shown} of {total} characters, at most {cap}), selected automatically (BM25 against this file) from your full notes archive. Append your new notes at the end as usual: everything you append is added to the archive, which keeps all notes.
+"""
 LIBCAP = int(sys.argv[sys.argv.index("--libcap") + 1]) if "--libcap" in sys.argv else 0
+LIBRAG = int(sys.argv[sys.argv.index("--librag") + 1]) if "--librag" in sys.argv else 0   # text retrieval over an uncapped archive
+
+
+def sections(lib):
+    """library.md split at '## ' headers (the first chunk is the '# Library' title)."""
+    parts = re.split(r"(?m)^(?=## )", lib)
+    return [x for x in parts if x.strip() and not re.fullmatch(r"\s*# Library\s*", x)]
+
+
+def rag(lib, query, cap):
+    """BM25 (k1 1.2, b 0.75) over the archive's sections against the file's identifiers; best sections up to cap chars, shown in
+    archive order. Returns (text, n_chars)."""
+    import math
+    tok = lambda t: [w.lower() for w in re.findall(r"[A-Za-z_][A-Za-z0-9_']{2,}", t.replace(".", " "))]
+    secs = sections(lib)
+    if sum(len(x) for x in secs) <= cap: return "# Library\n" + "".join(secs), sum(len(x) for x in secs)
+    docs = [tok(x) for x in secs]; N = len(docs); avg = sum(map(len, docs)) / N; df = {}
+    for d in docs:
+        for w in set(d): df[w] = df.get(w, 0) + 1
+    q = set(tok(query)); score = []
+    for i, d in enumerate(docs):
+        tf = {}
+        for w in d: tf[w] = tf.get(w, 0) + 1
+        score.append(sum(math.log(1 + (N - df[w] + .5) / (df[w] + .5)) * tf[w] * 2.2 / (tf[w] + 1.2 * (.25 + .75 * len(d) / avg)) for w in q if w in tf))
+    keep, used = set(), 0
+    for i in sorted(range(N), key=lambda i: -score[i]):
+        if used + len(secs[i]) <= cap: keep.add(i); used += len(secs[i])
+    return "# Library\n" + "".join(secs[i] for i in sorted(keep)), used
 SKILL = (lambda v: (v[0], v[1], int(v[2])))(sys.argv[sys.argv.index("--skill") + 1].split(",")) if "--skill" in sys.argv else None   # URL,MODEL,ROUNDS
 SLEEP_EVERY = int(sys.argv[sys.argv.index("--sleep-every") + 1]) if "--sleep-every" in sys.argv else 0
 
@@ -171,7 +201,8 @@ def claude(ws, brief, log):
 
 def sandbox(name):
     sb = f"/tmp/pc/sb-{name}"
-    if not os.path.exists(sb): subprocess.run(["cp", "-cR", S.GRH, sb], check=True)
+    if S.REMOTE: os.makedirs(sb, exist_ok=True)   # remote Lean: the sandbox lives on the remote host (subtree.rsb)
+    elif not os.path.exists(f"{sb}/lakefile.toml"): shutil.rmtree(sb, ignore_errors=True); subprocess.run(["cp", "-cR", S.GRH, sb], check=True)
     return sb
 
 
@@ -210,7 +241,9 @@ def main():
             open(f"{ws}/context.lean", "w").write(ctx or "-- (no imports from this part of the development)")
             fixed = {f: sorted(set(meta["targets"][f]) | set(iu[f]))}; json.dump(fixed, open(f"{ws}/fixed.json", "w"), indent=1)
             json.dump(fixed, open(f"{ws}/extra.json", "w"))
-            if mode == "text": shutil.copy(lib, f"{ws}/library.md")
+            if mode == "text" and LIBRAG:
+                shown, nshown = rag(open(lib).read(), open(f"{state}/{f}").read(), LIBRAG); open(f"{ws}/library.md", "w").write(shown)
+            elif mode == "text": shutil.copy(lib, f"{ws}/library.md")
             open(f"{ws}/.rcx", "w").write(f"STATE={state}\nTASK={taskdir}\nSANDBOX={sb}\nHERE={HERE}\nBUDGET={budget}\nEXTRA='--extra {ws}/extra.json'\n")
             open(f"{ws}/rcx", "w").write(RCX.replace("$EXTRA", "--extra $XTRA").replace(". ./.rcx", ". ./.rcx; XTRA=" + f"{ws}/extra.json")); os.chmod(f"{ws}/rcx", 0o755)
             if tools:
@@ -218,8 +251,12 @@ def main():
                 for t, sub in [x for x in (("lib", "search"), ("mem", "ask")) if {"lib": "grep", "mem": "ask"}[x[0]] in tools]:
                     open(f"{ws}/{t}", "w").write(f'#!/bin/sh\ncd "$(dirname "$0")" && exec python3 {HERE}/libtool.py {sub} "$@"\n'); os.chmod(f"{ws}/{t}", 0o755)
             s0 = S.size(open(f"{state}/{f}").read())
+            if os.path.isdir(f"{ws}/.checks") and os.listdir(f"{ws}/.checks"):   # resumed chunk: a killed session's checks must not eat this session's budget
+                k = 1
+                while os.path.exists(f"{ws}/.checks.aborted{k}"): k += 1
+                os.rename(f"{ws}/.checks", f"{ws}/.checks.aborted{k}")
             for _try in range(2):  # retry once if the session died without doing anything (e.g. 128k output-token cap)
-                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=((MEMORY + (LIBCAP_NOTE.format(cap=LIBCAP) if LIBCAP else "")) if mode == "text" else "") + "".join(TOOLS[t] for t in tools)), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
+                claude(ws, BRIEF_CHUNK.format(rel=f, budget=budget, memory=((MEMORY + (LIBCAP_NOTE.format(cap=LIBCAP) if LIBCAP else "") + (RAG_NOTE.format(shown=nshown, total=len(open(lib).read()), cap=LIBRAG) if LIBRAG else "")) if mode == "text" else "") + "".join(TOOLS[t] for t in tools)), f"{runl}/chunk_{f.replace('/', '_')[:-5]}.jsonl")
                 if os.path.isdir(f"{ws}/.checks") and os.listdir(f"{ws}/.checks"): break
                 if S.size(open(f"{ws}/src/{f}").read()) != s0: break
             cand = f"{root}/tmpcand"; assemble(state, f"{ws}/src", cand)
@@ -227,12 +264,16 @@ def main():
             if acc:
                 shutil.copy(f"{ws}/src/{f}", f"{state}/{f}")
                 os.makedirs(os.path.dirname(f"{root}/opus/{f}"), exist_ok=True); shutil.copy(f"{ws}/src/{f}", f"{root}/opus/{f}")   # Opus's own version (sleep data)
-            if mode == "text" and os.path.exists(f"{ws}/library.md"):
+            if mode == "text" and LIBRAG and os.path.exists(f"{ws}/library.md"):   # archive += every section Opus added or changed
+                old = set(sections(shown)); new = [x for x in sections(open(f"{ws}/library.md").read()) if x not in old]
+                A = open(lib).read(); open(lib, "w").write(A + ("" if A.endswith("\n") else "\n") + "".join(new))
+            elif mode == "text" and os.path.exists(f"{ws}/library.md"):
                 L = open(f"{ws}/library.md").read()
                 if LIBCAP and len(L) > LIBCAP: L = L[:LIBCAP] + "\n[library truncated at the cap]\n"   # hard cap: overflow is lost
                 open(lib, "w").write(L)
             rec = dict(file=f, size0=s0, size1=s1 if acc else s0, accepted=acc, problems=r["problems"][:3])
             if mode == "text": rec["lib_chars"] = len(open(lib).read())
+            if LIBRAG: rec["rag_shown"] = nshown
             if SKILL and acc:   # skills-memory post-pass: the slept prover rewrites proofs in Opus's accepted file (Lean-verified), then re-check
                 import dream as D
                 D.MODE = "shorten"; url, model, rounds = SKILL

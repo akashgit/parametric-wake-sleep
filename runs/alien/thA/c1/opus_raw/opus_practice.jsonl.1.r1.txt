@@ -1,0 +1,155 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1615 (x y z w : α) : (y ⨳ (z ⊝ ⌁w)) ⨳ ⌁x = ⌁(⌁(y ⊝ w) ⊝ ⌁(x ⊝ ⌁z)) := by
+  sorry
+```
+
+```lean4
+theorem thm_1563 (x y : α) : y ⊝ (y ⊝ ⌁x) = ⌁(⌁y ⊝ x) ⨳ y := by
+  sorry
+```
+
+```lean4
+theorem thm_1793 (x y : α) : (⌁(x ⊝ y) ⊝ x) ⨳ y = ⌁((x ⨳ ⌁(y ⨳ y)) ⊝ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_2621 (x y : α) : ⌁y ⊝ ((x ⨳ y) ⨳ x) = (⌁(y ⊝ y) ⊝ x) ⊝ x := by
+  sorry
+```
+
+```lean4
+theorem thm_0951 (x y : α) : ⌁x ⊝ (y ⊝ x) = ⌁(⌁⌁x ⊝ x) ⊝ y := by
+  sorry
+```
+
+```lean4
+theorem thm_1604 (x y z : α) : (z ⊝ z) ⊝ (⌁x ⊝ y) = (⌁y ⨳ (⌁z ⊝ ⌁z)) ⊝ ⌁x := by
+  sorry
+```
+
+=====
+
+I worked out all six proofs by hand. I couldn't compile them because no Lean toolchain was available here. To check each step, I traced every `rw` against the goal it acts on, and I gave the axioms explicit arguments so that each rewrite can only hit the intended subterm. I also checked every statement in the model x ⊝ y = x − y + c, ⌁x = d − x, which satisfies all ten axioms.
+
+The proofs reuse two derived facts:
+- **Swap rule:** ⌁v ⊝ a = ⌁a ⊝ v whenever v = p ⊝ q. This comes from `senhu` plus `zinde`.
+- **Adding a ⌁ to both sides:** `lupe x (⌁z) z` together with `punil z x z` gives x ⨳ (⌁z ⊝ ⌁z) = x ⨳ (z ⊝ z).
+
+```lean4
+theorem thm_1615 (x y z w : α) : (y ⨳ (z ⊝ ⌁w)) ⨳ ⌁x = ⌁(⌁(y ⊝ w) ⊝ ⌁(x ⊝ ⌁z)) := by
+  calc (y ⨳ (z ⊝ ⌁w)) ⨳ ⌁x = (z ⊝ (y ⊝ w)) ⨳ ⌁x := by rw [lupe y z w]
+    _ = x ⨳ (z ⨳ (y ⊝ w)) := gisak z (y ⊝ w) x
+    _ = x ⨳ ⌁(z ⊝ (y ⊝ w)) := by rw [forur z (y ⊝ w)]
+    _ = x ⨳ ⌁((y ⨳ w) ⊝ ⌁z) := by rw [senhu y w z]
+    _ = x ⨳ ⌁(⌁(y ⊝ w) ⊝ ⌁z) := by rw [forur y w]
+    _ = x ⨳ (⌁(y ⊝ w) ⨳ ⌁z) := by rw [forur (⌁(y ⊝ w)) (⌁z)]
+    _ = ⌁(x ⊝ (⌁(y ⊝ w) ⨳ ⌁z)) := (forur x (⌁(y ⊝ w) ⨳ ⌁z)).symm
+    _ = ⌁(⌁(y ⊝ w) ⊝ ⌁(x ⊝ ⌁z)) := by rw [raska (⌁(y ⊝ w)) x (⌁z)]
+```
+
+```lean4
+theorem thm_1563 (x y : α) : y ⊝ (y ⊝ ⌁x) = ⌁(⌁y ⊝ x) ⨳ y := by
+  calc y ⊝ (y ⊝ ⌁x) = y ⨳ (y ⊝ ⌁⌁x) := (lupe y y (⌁x)).symm
+    _ = y ⨳ (y ⊝ x) := by rw [zinde x]
+    _ = ⌁(y ⊝ (y ⊝ x)) := (forur y (y ⊝ x)).symm
+    _ = ⌁((⌁y ⨳ x) ⊝ y) := by rw [donuk y x y]
+    _ = ⌁(⌁(⌁y ⊝ x) ⊝ y) := by rw [forur (⌁y) x]
+    _ = ⌁(⌁y ⊝ x) ⨳ y := forur (⌁(⌁y ⊝ x)) y
+```
+
+```lean4
+theorem thm_1793 (x y : α) : (⌁(x ⊝ y) ⊝ x) ⨳ y = ⌁((x ⨳ ⌁(y ⨳ y)) ⊝ x) := by
+  have h1 : ⌁(x ⊝ y) ⨳ y = x ⊝ (y ⊝ y) := by
+    calc ⌁(x ⊝ y) ⨳ y = ⌁(⌁(x ⊝ y) ⊝ y) := (forur (⌁(x ⊝ y)) y).symm
+      _ = ⌁((x ⨳ y) ⊝ ⌁⌁y) := by rw [zinde y, forur x y]
+      _ = ⌁(⌁y ⊝ (x ⊝ y)) := by rw [senhu x y (⌁y)]
+      _ = ⌁(x ⨳ (y ⊝ y)) := by rw [punil y x y]
+      _ = ⌁⌁(x ⊝ (y ⊝ y)) := by rw [forur x (y ⊝ y)]
+      _ = x ⊝ (y ⊝ y) := zinde (x ⊝ (y ⊝ y))
+  have h2 : ⌁(y ⨳ y) = y ⊝ y := by rw [← forur y y, zinde]
+  calc (⌁(x ⊝ y) ⊝ x) ⨳ y = ⌁x ⨳ (⌁(x ⊝ y) ⨳ y) := (hospu x (⌁(x ⊝ y)) y).symm
+    _ = ⌁x ⨳ (x ⊝ (y ⊝ y)) := by rw [h1]
+    _ = ⌁(⌁x ⊝ (x ⊝ (y ⊝ y))) := (forur (⌁x) (x ⊝ (y ⊝ y))).symm
+    _ = ⌁((x ⨳ (y ⊝ y)) ⊝ ⌁⌁x) := by rw [senhu x (y ⊝ y) (⌁x)]
+    _ = ⌁((x ⨳ (y ⊝ y)) ⊝ x) := by rw [zinde x]
+    _ = ⌁((x ⨳ ⌁(y ⨳ y)) ⊝ x) := by rw [h2]
+```
+
+```lean4
+theorem thm_2621 (x y : α) : ⌁y ⊝ ((x ⨳ y) ⨳ x) = (⌁(y ⊝ y) ⊝ x) ⊝ x := by
+  have h1 : (x ⨳ y) ⨳ x = x ⊝ (y ⊝ x) := by
+    calc (x ⨳ y) ⨳ x = ⌁((x ⨳ y) ⊝ x) := (forur (x ⨳ y) x).symm
+      _ = ⌁((x ⨳ y) ⊝ ⌁⌁x) := by rw [zinde x]
+      _ = ⌁(⌁x ⊝ (x ⊝ y)) := by rw [senhu x y (⌁x)]
+      _ = ⌁(x ⨳ (y ⊝ x)) := by rw [punil x x y]
+      _ = ⌁⌁(x ⊝ (y ⊝ x)) := by rw [forur x (y ⊝ x)]
+      _ = x ⊝ (y ⊝ x) := zinde (x ⊝ (y ⊝ x))
+  calc ⌁y ⊝ ((x ⨳ y) ⨳ x) = ⌁y ⊝ (x ⊝ (y ⊝ x)) := by rw [h1]
+    _ = (⌁⌁y ⨳ (y ⊝ x)) ⊝ x := (donuk (⌁y) (y ⊝ x) x).symm
+    _ = (y ⨳ (y ⊝ x)) ⊝ x := by rw [zinde y]
+    _ = (⌁x ⊝ (y ⊝ y)) ⊝ x := by rw [punil x y y]
+    _ = ((y ⨳ y) ⊝ ⌁⌁x) ⊝ x := by rw [senhu y y (⌁x)]
+    _ = ((y ⨳ y) ⊝ x) ⊝ x := by rw [zinde x]
+    _ = (⌁(y ⊝ y) ⊝ x) ⊝ x := by rw [forur y y]
+```
+
+```lean4
+theorem thm_0951 (x y : α) : ⌁x ⊝ (y ⊝ x) = ⌁(⌁⌁x ⊝ x) ⊝ y := by
+  rw [forur (⌁⌁x) x, donuk (⌁x) x y]
+```
+
+```lean4
+theorem thm_1604 (x y z : α) : (z ⊝ z) ⊝ (⌁x ⊝ y) = (⌁y ⨳ (⌁z ⊝ ⌁z)) ⊝ ⌁x := by
+  have h1 : ⌁(z ⊝ z) ⨳ y = ⌁y ⨳ (z ⊝ z) := by
+    calc ⌁(z ⊝ z) ⨳ y = ⌁(⌁(z ⊝ z) ⊝ y) := (forur (⌁(z ⊝ z)) y).symm
+      _ = ⌁((z ⨳ z) ⊝ ⌁⌁y) := by rw [zinde y, forur z z]
+      _ = ⌁(⌁y ⊝ (z ⊝ z)) := by rw [senhu z z (⌁y)]
+      _ = ⌁y ⨳ (z ⊝ z) := forur (⌁y) (z ⊝ z)
+  calc (z ⊝ z) ⊝ (⌁x ⊝ y) = (⌁(z ⊝ z) ⨳ y) ⊝ ⌁x := (donuk (z ⊝ z) y (⌁x)).symm
+    _ = (⌁y ⨳ (z ⊝ z)) ⊝ ⌁x := by rw [h1]
+    _ = (⌁z ⊝ (⌁y ⊝ z)) ⊝ ⌁x := by rw [punil z (⌁y) z]
+    _ = (⌁y ⨳ (⌁z ⊝ ⌁z)) ⊝ ⌁x := by rw [lupe (⌁y) (⌁z) z]
+```

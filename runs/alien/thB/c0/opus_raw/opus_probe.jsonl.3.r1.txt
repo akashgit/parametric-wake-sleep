@@ -1,0 +1,251 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `kezo`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [kezo a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Bebe structure. -/
+class BebeOps (α : Type u) where
+  virva : α → α → α
+  luka : α → α → α
+  milri : α → α
+
+infixl:65 " ⨳ " => BebeOps.virva
+infixl:70 " ⋒ " => BebeOps.luka
+prefix:max "♮" => BebeOps.milri
+
+/-- The axioms of a Bebe. -/
+class Bebe (α : Type u) extends BebeOps α where
+  fuhul : ∀ x : α, ♮♮x = x
+  kezo : ∀ x y : α, x ⨳ ♮y = ♮x ⋒ y
+  feva : ∀ x y z : α, (♮x ⨳ y) ⋒ z = x ⋒ (z ⋒ y)
+  manen : ∀ x y z : α, x ⋒ ♮(y ⨳ z) = x ⋒ (z ⨳ y)
+  folda : ∀ x y z : α, ♮(x ⨳ (y ⋒ z)) = z ⋒ (x ⨳ y)
+  javor : ∀ x y z : α, x ⨳ (y ⋒ ♮z) = (y ⨳ x) ⨳ z
+  lisru : ∀ x y z : α, ♮(x ⨳ y) ⋒ z = (y ⨳ x) ⋒ z
+  refu : ∀ x y z : α, (x ⋒ y) ⋒ ♮z = (y ⋒ x) ⨳ z
+  gokmis : ∀ x y z : α, ♮((x ⋒ y) ⨳ z) = (z ⨳ x) ⋒ y
+  hinda : ∀ x y z : α, x ⨳ ♮(y ⋒ z) = x ⨳ (z ⋒ y)
+
+namespace Bebe
+
+variable {α : Type u} [Bebe α]
+
+
+end Bebe
+```
+
+Theorems:
+
+```lean4
+theorem thm_0027 (x y z : α) : (z ⋒ (x ⋒ (x ⨳ y))) ⋒ z = (♮(x ⨳ y) ⋒ z) ⨳ ♮(♮z ⨳ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0037 (x y z : α) : (z ⋒ y) ⋒ (y ⨳ (x ⋒ x)) = z ⋒ ♮(♮y ⋒ ((♮♮y ⨳ x) ⋒ x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_0039 (x y z : α) : (((z ⨳ x) ⋒ x) ⨳ y) ⨳ z = ♮((♮z ⋒ ♮(♮(x ⋒ x) ⨳ z)) ⨳ y) := by
+  sorry
+```
+
+```lean4
+theorem thm_0044 (x y : α) : (y ⨳ (♮y ⋒ x)) ⋒ ♮y = (y ⋒ ♮y) ⨳ ♮(y ⨳ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0046 (x y z : α) : (y ⋒ (x ⨳ y)) ⨳ (z ⨳ x) = x ⨳ (♮♮y ⋒ (♮(x ⨳ z) ⨳ y)) := by
+  sorry
+```
+
+=====
+
+I couldn't compile these, because no Lean toolchain was available in this session. I checked every rewrite step by hand, including where `rw` will match, and normalized all ten sides of the five theorems by hand. Each pair reaches the same normal form.
+
+**How it works:** Each proof first derives the same helper lemmas from the axioms. It then uses `simp only` to rewrite both sides into a fixed standard form, where they become identical.
+
+- **Removing ⨳:** `K1 : a ⨳ b = ♮a ⋒ ♮b` (from `kezo` and `fuhul`) replaces every `⨳` with `⋒` and `♮`.
+- **The four ⋒-only rules:**
+  - `F : (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b)` (from `feva`)
+  - `M : a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b)` (from `manen`)
+  - `L : ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c` (from `lisru`)
+  - `N : ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c)` (from `folda`)
+- **Why the result is unique:** Together with `fuhul`, these rules always produce the same final form no matter what order they're applied in. I checked every case where two rules can apply to the same term; each one ends in the same result. All ten axioms also come out the same on both sides under these rules.
+- **Why simp stops:** `simp` works from the inside out, and each step of that process uses up one leaf of the term, so it can't loop.
+
+```lean4
+theorem thm_0027 (x y z : α) : (z ⋒ (x ⋒ (x ⨳ y))) ⋒ z = (♮(x ⨳ y) ⋒ z) ⨳ ♮(♮z ⨳ x) := by
+  have K1 : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    have h := kezo a (♮b)
+    rw [fuhul] at h
+    exact h
+  have K2 : ∀ a b : α, a ⋒ b = ♮a ⨳ ♮b := by
+    intro a b
+    have h := kezo (♮a) b
+    rw [fuhul] at h
+    exact h.symm
+  have F : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [K2 a b]
+    exact feva a (♮b) c
+  have M : ∀ a b c : α, a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b) := by
+    intro a b c
+    rw [K2 b c, K2 c b]
+    exact manen a (♮b) (♮c)
+  have L : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [K2 a b, K2 b a]
+    exact lisru (♮a) (♮b) c
+  have N : ∀ a b c : α, ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c) := by
+    intro a b c
+    have h := folda (♮a) c b
+    rw [K1, K1, fuhul, M] at h
+    exact h
+  simp only [K1, fuhul, F, M, L, N]
+```
+
+```lean4
+theorem thm_0037 (x y z : α) : (z ⋒ y) ⋒ (y ⨳ (x ⋒ x)) = z ⋒ ♮(♮y ⋒ ((♮♮y ⨳ x) ⋒ x)) := by
+  have K1 : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    have h := kezo a (♮b)
+    rw [fuhul] at h
+    exact h
+  have K2 : ∀ a b : α, a ⋒ b = ♮a ⨳ ♮b := by
+    intro a b
+    have h := kezo (♮a) b
+    rw [fuhul] at h
+    exact h.symm
+  have F : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [K2 a b]
+    exact feva a (♮b) c
+  have M : ∀ a b c : α, a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b) := by
+    intro a b c
+    rw [K2 b c, K2 c b]
+    exact manen a (♮b) (♮c)
+  have L : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [K2 a b, K2 b a]
+    exact lisru (♮a) (♮b) c
+  have N : ∀ a b c : α, ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c) := by
+    intro a b c
+    have h := folda (♮a) c b
+    rw [K1, K1, fuhul, M] at h
+    exact h
+  simp only [K1, fuhul, F, M, L, N]
+```
+
+```lean4
+theorem thm_0039 (x y z : α) : (((z ⨳ x) ⋒ x) ⨳ y) ⨳ z = ♮((♮z ⋒ ♮(♮(x ⋒ x) ⨳ z)) ⨳ y) := by
+  have K1 : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    have h := kezo a (♮b)
+    rw [fuhul] at h
+    exact h
+  have K2 : ∀ a b : α, a ⋒ b = ♮a ⨳ ♮b := by
+    intro a b
+    have h := kezo (♮a) b
+    rw [fuhul] at h
+    exact h.symm
+  have F : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [K2 a b]
+    exact feva a (♮b) c
+  have M : ∀ a b c : α, a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b) := by
+    intro a b c
+    rw [K2 b c, K2 c b]
+    exact manen a (♮b) (♮c)
+  have L : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [K2 a b, K2 b a]
+    exact lisru (♮a) (♮b) c
+  have N : ∀ a b c : α, ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c) := by
+    intro a b c
+    have h := folda (♮a) c b
+    rw [K1, K1, fuhul, M] at h
+    exact h
+  simp only [K1, fuhul, F, M, L, N]
+```
+
+```lean4
+theorem thm_0044 (x y : α) : (y ⨳ (♮y ⋒ x)) ⋒ ♮y = (y ⋒ ♮y) ⨳ ♮(y ⨳ x) := by
+  have K1 : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    have h := kezo a (♮b)
+    rw [fuhul] at h
+    exact h
+  have K2 : ∀ a b : α, a ⋒ b = ♮a ⨳ ♮b := by
+    intro a b
+    have h := kezo (♮a) b
+    rw [fuhul] at h
+    exact h.symm
+  have F : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [K2 a b]
+    exact feva a (♮b) c
+  have M : ∀ a b c : α, a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b) := by
+    intro a b c
+    rw [K2 b c, K2 c b]
+    exact manen a (♮b) (♮c)
+  have L : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [K2 a b, K2 b a]
+    exact lisru (♮a) (♮b) c
+  have N : ∀ a b c : α, ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c) := by
+    intro a b c
+    have h := folda (♮a) c b
+    rw [K1, K1, fuhul, M] at h
+    exact h
+  simp only [K1, fuhul, F, M, L, N]
+```
+
+```lean4
+theorem thm_0046 (x y z : α) : (y ⋒ (x ⨳ y)) ⨳ (z ⨳ x) = x ⨳ (♮♮y ⋒ (♮(x ⨳ z) ⨳ y)) := by
+  have K1 : ∀ a b : α, a ⨳ b = ♮a ⋒ ♮b := by
+    intro a b
+    have h := kezo a (♮b)
+    rw [fuhul] at h
+    exact h
+  have K2 : ∀ a b : α, a ⋒ b = ♮a ⨳ ♮b := by
+    intro a b
+    have h := kezo (♮a) b
+    rw [fuhul] at h
+    exact h.symm
+  have F : ∀ a b c : α, (a ⋒ b) ⋒ c = a ⋒ (c ⋒ ♮b) := by
+    intro a b c
+    rw [K2 a b]
+    exact feva a (♮b) c
+  have M : ∀ a b c : α, a ⋒ ♮(b ⋒ c) = a ⋒ (c ⋒ b) := by
+    intro a b c
+    rw [K2 b c, K2 c b]
+    exact manen a (♮b) (♮c)
+  have L : ∀ a b c : α, ♮(a ⋒ b) ⋒ c = (b ⋒ a) ⋒ c := by
+    intro a b c
+    rw [K2 a b, K2 b a]
+    exact lisru (♮a) (♮b) c
+  have N : ∀ a b c : α, ♮(a ⋒ (b ⋒ c)) = b ⋒ (a ⋒ ♮c) := by
+    intro a b c
+    have h := folda (♮a) c b
+    rw [K1, K1, fuhul, M] at h
+    exact h
+  simp only [K1, fuhul, F, M, L, N]
+```
+
+Writing `♮a` for `♮a` and `·` for `⋒`, these are the final forms I got for both sides:
+
+| Theorem | Final form of both sides |
+|---|---|
+| 0027 | `z·(z·(♮x·(x·y)))` |
+| 0037 | `z·(♮y·(♮y·(x·x)))` |
+| 0039 | `♮y·(♮z·(♮z·(x·x)))` |
+| 0044 | `♮y·(♮y·(♮y·x))` |
+| 0046 | `♮x·(♮x·(y·(z·♮y)))` |

@@ -1,0 +1,120 @@
+118 targets, 118 to teach
+obeying_crysRelations ladder ok 3 steps 1 calls 
+tateTwist_smul ladder ok 4 steps 1 calls 
+eq_of_complexEmbeddingOf_localChart_eq ladder ok 5 steps 1 calls 
+exists_apply_eq_ite_of_prod_dvd ladder ok 3 steps 1 calls 
+commute_familyCoeff ladder ok 3 steps 1 calls 
+notMem_bPlaces_of_short_arc ladder ok 3 steps 1 calls 
+coeff_mul_C_sub_X_mul_C_of_notMem ladder ok 4 steps 1 calls 
+fixes_emb_of_fixes_rootsOfUnity ladder ok 8 steps 1 calls 
+exists_residue_log ladder ok 4 steps 1 calls 
+det_reduceGL ladder ok 4 steps 1 calls 
+placeClass_eq_cmSign_mul_pow ladder ok 9 steps 1 calls 
+exists_mem_fittingIdeal_addVal_constantCoeff_le ladder ok 6 steps 1 calls 
+nonempty_localChoice ladder ok 4 steps 2 calls 
+localFormRep_apply_eq_lineRep ladder ok 3 steps 1 calls 
+commute_heckeAction_residueRep ladder ok 4 steps 1 calls 
+cmSign_eq_of_mem_bPlaces ladder ok 10 steps 1 calls 
+map_valMinAbs_eq_zero_of_shift ladder ok 6 steps 1 calls 
+exists_block_rows ladder ok 10 steps 1 calls 
+heckeEigenvalues_mem_heckeAlgebra ladder ok 3 steps 1 calls 
+charpoly_coeff_mem_heckeAlgebra ladder ok 6 steps 1 calls 
+mem_parahoricEigenspace_det ladder ok 5 steps 1 calls 
+transfer_firstEntry_diagGL ladder ok 10 steps 1 calls 
+mem_levelSpace_proIwahori ladder ok 5 steps 2 calls 
+coefficientEmbedding_surjective ladder ok 3 steps 2 calls 
+exists_aevalHecke_weightedSum ladder ok 6 steps 1 calls 
+exists_mul_prod_X_mem_fittingIdeal ladder ok 10 steps 1 calls 
+isSMulRegular_integralEnd ladder ok 4 steps 1 calls 
+tameTrace_smul_eq_aevalHecke ladder ok 6 steps 1 calls 
+exists_mul_traceElement_tameGenerator_eq_frob ladder ok 4 steps 1 calls 
+exists_indicator_isCongruent ladder ok 10 steps 1 calls 
+lineRep_mul_eq_self ladder ok 8 steps 1 calls 
+heckeAction_mul_norm_mul_eq_zero ladder ok 3 steps 1 calls 
+commute_of_mem_localOperators_of_ne ladder ok 3 steps 1 calls 
+exists_norm_apply_eq_smul ladder ok 3 steps 1 calls 
+map_traceElement_sub_pow_mul ladder FAIL 4 steps 2 calls line 38: : don't know how to synthesize implicit argument `j`; line 38: : failed
+cyclotomicInv_frob ladder ok 4 steps 1 calls 
+tameTrace_smul_eq_diamond_sub_one ladder ok 6 steps 2 calls 
+continuous_cyclotomicInv ladder ok 6 steps 1 calls 
+exists_heckeAlgebra_ribetElement ladder FAIL 3 steps 2 calls line 44: : Invalid argument name `S` for function; line 48: : Function expected 
+exists_deformed_norm_family ladder ok 6 steps 1 calls 
+isLabelledAt_avatar ladder ok 3 steps 1 calls 
+map_aevalHecke_valMinAbs_mul_tameTrace ladder ok 7 steps 1 calls 
+avatar_conjGal_mul_avatar ladder ok 6 steps 1 calls 
+New.Data.TameChar.tamePart_eq_one_of_isChosen ladder ok 3 steps 2 calls 
+avatar_conjGal_mul_frob ladder ok 5 steps 1 calls 
+IsLiftSetting.typeProjection_eq_self_of_mem_range ladder ok 3 steps 1 calls 
+New.Data.isChosen_levelPlaces_chosenPlace ladder ok 3 steps 2 calls 
+IsLiftSetting.range_typeProjection_mem_invtSubmodule ladder ok 3 steps 1 calls 
+frequently_isSplit_notMem_places ladder ok 3 steps 1 calls 
+normalizingAvatar_eq_of_isFrob_inv ladder ok 3 steps 2 calls 
+weightedSum_mul_heckeAction_eq_of_eigen ladder ok 10 steps 1 calls 
+orthogonal_mem_invtSubmodule_heckePolyOnForms ladder ok 4 steps 1 calls 
+isRoot_hecke_chain ladder ok 5 steps 1 calls 
+IsMainSummandLike.eventually_lattice_unique ladder ok 5 steps 2 calls 
+norm_coeff_lt_one_of_mul_monic ladder ok 10 steps 1 calls 
+sub_one_smul_normaliserRow_mem_tiedRows ladder ok 5 steps 1 calls 
+IsLiftSetting.isSymmetric_typeProjection ladder ok 4 steps 2 calls 
+tie_mem_traceLeftIdeal ladder ok 4 steps 1 calls 
+le_of_isotypic_mem ladder ok 6 steps 1 calls 
+eventually_exists_hasRootChain ladder ok 5 steps 1 calls 
+New.Selmer.exists_integral_combination_norm_ge ladder FAIL 5 steps 2 calls line 1: : invalid binder annotation, type is not a class instance; line 5: : inv
+smul_top_coeff_mem_ellIntegralForms ladder FAIL 6 steps 2 calls line 80: : Application type mismatch: The argument; line 83: : Application type 
+exists_mem_fittingIdeal_character ladder ok 5 steps 1 calls 
+exists_tiedRows_addVal_det_le ladder ok 8 steps 1 calls 
+Selmer.exists_mul_eq_algebraMap_det ladder ok 7 steps 1 calls 
+exists_ringHom_comp_eq_algebraMap ladder ok 4 steps 1 calls 
+comp_mem_ribetCocyclesIn_iff ladder ok 4 steps 1 calls 
+amitsur_charpoly_comp_coeff_mem_range ladder ok 10 steps 1 calls 
+exists_diagOp_mem_ellIntegralForms ladder FAIL 10 steps 2 calls line 99: : Invalid argument name `S` for function; line 103: : Function expected
+exists_mulVec_eq_add_mul_of_mem_tiedRows ladder ok 6 steps 1 calls 
+exists_unit_rows_mem_tiedRows ladder ok 3 steps 2 calls 
+isCharacterCocycle_of_tiedRows ladder ok 10 steps 1 calls 
+Selmer.exists_adjugate_polynomial ladder ok 10 steps 1 calls 
+New.Selmer.valuation_pow_sub_one_lt_one_of_isFrob ladder ok 4 steps 2 calls 
+idOrConjInv_mem_inertiaAbove ladder ok 5 steps 1 calls 
+four_dvd_cyclotomicChar_sub_one ladder ok 4 steps 1 calls 
+New.Selmer.exists_discreteLog ladder ok 5 steps 2 calls 
+New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots ladder ok 6 steps 1 calls 
+IsTameGeneratorFamily.cyclotomicInv_withConjInv_eq_one_and_dvd ladder ok 6 steps 1 calls 
+length_ribetCocyclesVanishingOn_divisibleQuot_le ladder ok 10 steps 1 calls 
+add_conjGal_mem_evenClasses ladder ok 7 steps 1 calls 
+New.Selmer.mem_ker_inf_stabilizer_of_mem_normalClosure ladder FAIL 5 steps 2 calls line 2: : invalid binder annotation, type is not a class instance; line 10: : in
+New.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses ladder ok 4 steps 1 calls 
+apply_eq_zero_of_mem_obeying_crysRelations ladder FAIL 3 steps 2 calls line 28: (lean.synthInstanceFailed): failed to synthesize instance of type class
+IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero ladder ok 7 steps 1 calls 
+trivialLift_mem_range_typeProjection ladder ok 3 steps 1 calls 
+card_le_of_subset_placesAboveM ladder ok 4 steps 1 calls 
+levelPrime_pow_sub_one_dvd_chosenGroupOrder ladder ok 7 steps 1 calls 
+relLength_torsionBy_le_length_shaOdd ladder ok 7 steps 1 calls 
+isLiftSetting_mainPair ladder ok 7 steps 1 calls 
+isLiftSetting_descentPair ladder ok 3 steps 2 calls 
+New.Selmer.exists_isAuxPrimeDataAt ladder ok 10 steps 1 calls 
+exists_chosen_notMem_placesDividing ladder ok 5 steps 1 calls 
+count_jumps_comp_star ladder ok 4 steps 1 calls 
+isFiniteTypeAt_and_hasJumpsAt_of_conjPlace ladder ok 3 steps 1 calls 
+Selmer.exists_ribet_element_of_tied_rows ladder FAIL 10 steps 2 calls line 100: : (deterministic) timeout at `whnf`, maximum number of heartbeats (200
+IsRepOfType.twist_avatar ladder ok 4 steps 1 calls 
+IsLatticeIn.exists_algHom ladder ok 7 steps 2 calls 
+isRepOfType_of_hasProductLabel ladder ok 6 steps 1 calls 
+not_q₂_dvd_mul_pow_mul ladder ok 5 steps 1 calls 
+New.Selmer.isConjSelfDual_of_attached ladder ok 4 steps 2 calls 
+hasTriangleCost_tateTwist ladder FAIL 5 steps 2 calls line 9: (lean.synthInstanceFailed): failed to synthesize instance of type class
+New.Selmer.coeff_zero_mul_coeff_star ladder FAIL 3 steps 2 calls line 7: : Function expected at; line 8: : Function expected at; line 8: : Functi
+exists_family_algHom_charpoly_mem ladder ok 9 steps 2 calls 
+exists_inertiaGroup_isInertiaSpectrum ladder ok 6 steps 1 calls 
+exists_isInertiaSpectrum_chosenPlace ladder ok 5 steps 1 calls 
+IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le ladder ok 7 steps 1 calls 
+ellVal_det_sub_one_le_card_mul ladder ok 10 steps 1 calls 
+isSplit_twistPlace ladder ok 3 steps 1 calls 
+IsLiftSetting.exists_isCommonRootPower_of_eq_X_sub_one ladder ok 4 steps 1 calls 
+IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial ladder ok 6 steps 1 calls 
+normalisedRep_quadratic_on_inertia ladder ok 4 steps 1 calls 
+isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure ladder ok 8 steps 1 calls 
+invAvatar_eq_of_isTameExponent ladder ok 3 steps 2 calls 
+IsRepOfType.exists_inertia_isRoot_charpoly ladder ok 6 steps 2 calls 
+IsRepOfType.isMainSummandLike ladder ok 10 steps 1 calls 
+to ladder FAIL 6 steps 2 calls no steps or no theorem in the answer
+eventually_span_eq_top_and_exists_scalar_of_tame_pair ladder ok 9 steps 1 calls 
+DONE

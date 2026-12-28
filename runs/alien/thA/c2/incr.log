@@ -1,0 +1,3 @@
+incr_heldout.jsonl                       d2: 28/30  d4: 20/30  d6: 5/30  d8: 3/30  d12: 0/30  d16: 1/30  | all 57/180
+incr_heldout_deep.jsonl                  d24: 0/30  d32: 0/30  | all 0/60
+h2_c2_incr.jsonl                         d2: 133/150  d4: 83/150  d6: 39/150  d8: 21/117  d12: 0/48  d16: 0/100  | all 276/715

@@ -1,0 +1,273 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_7049 (x y z : α) : ⌁(((⌁z ⨳ z) ⨳ x) ⊝ y) = (⌁y ⨳ (⌁z ⨳ ⌁x)) ⊝ ⌁z := by
+  sorry
+```
+
+```lean4
+theorem thm_7050 (x y z w : α) : (x ⊝ y) ⨳ (z ⊝ (w ⨳ z)) = ⌁((⌁z ⨳ y) ⨳ ((z ⨳ w) ⨳ x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_7051 (x y z w : α) : (((y ⨳ w) ⨳ w) ⊝ x) ⨳ z = ⌁((⌁x ⊝ z) ⊝ ⌁(y ⊝ w)) ⊝ w := by
+  sorry
+```
+
+```lean4
+theorem thm_7054 (x y z w : α) : ⌁((y ⨳ w) ⊝ ⌁(x ⨳ z)) = x ⊝ ((⌁z ⨳ ⌁y) ⊝ ⌁w) := by
+  sorry
+```
+
+```lean4
+theorem thm_7056 (x y : α) : (y ⨳ x) ⨳ (y ⨳ x) = (⌁⌁(⌁x ⊝ y) ⨳ ⌁x) ⊝ y := by
+  sorry
+```
+
+=====
+
+I didn't have a Lean toolchain here, so I haven't compiled these proofs. I checked every rewrite step by hand against the exact syntactic form of the goal.
+
+**How the proofs work.** The axiom `forur` together with `zinde` gives `a ⊝ b = ⌁(a ⨳ b)`, so `⊝` can be removed everywhere. Each proof:
+1. Restates the axioms it needs using only `⨳` and `⌁` (as `have` lemmas P1–P8).
+2. Normalises the goal with `simp only [hZ, zinde]`.
+3. Rewrites with fully instantiated lemmas, so each `rw` matches exactly one term.
+
+One derived lemma does most of the work. It is a symmetry, `Tsym : a ⨳ ⌁(b ⨳ c) = c ⨳ ⌁(b ⨳ a)`, which follows from `punil` used twice, plus `senhu` and `donuk`.
+
+```lean4
+theorem thm_7049 (x y z : α) : ⌁(((⌁z ⨳ z) ⨳ x) ⊝ y) = (⌁y ⨳ (⌁z ⨳ ⌁x)) ⊝ ⌁z := by
+  have hZ : ∀ a b : α, a ⊝ b = ⌁(a ⨳ b) := fun a b => by
+    rw [← forur a b, zinde]
+  have P2 : ∀ a b c : α, ⌁a ⨳ (b ⨳ c) = ⌁(b ⨳ a) ⨳ c := fun a b c => by
+    have h := hospu a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P3 : ∀ a b c : α, (a ⨳ b) ⨳ ⌁c = c ⨳ ⌁(a ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (senhu a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P4 : ∀ a b c : α, (⌁a ⨳ b) ⨳ c = a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (donuk a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P5 : ∀ a b c : α, a ⨳ ⌁(b ⨳ ⌁c) = ⌁(b ⨳ ⌁(a ⨳ c)) := fun a b c => by
+    have h := lupe a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P6 : ∀ a b c : α, ⌁(⌁a ⨳ ⌁(b ⨳ c)) = b ⨳ ⌁(c ⨳ a) := fun a b c => by
+    have h := punil a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P8 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ ⌁c = a ⨳ (c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (korge a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  simp only [hZ, zinde]
+  have h6 := P4 (⌁z) (⌁(x ⨳ z)) y
+  rw [zinde] at h6
+  have h8 := P6 (⌁z) x y
+  rw [zinde] at h8
+  rw [P2 y (⌁z) (⌁x), P8 (⌁z) y x, P3 (⌁z) (x ⨳ y) z, ← P5 (⌁z) z (x ⨳ y),
+    P4 z z x, h6, ← P5 x y z, ← h8]
+```
+
+```lean4
+theorem thm_7050 (x y z w : α) : (x ⊝ y) ⨳ (z ⊝ (w ⨳ z)) = ⌁((⌁z ⨳ y) ⨳ ((z ⨳ w) ⨳ x)) := by
+  have hZ : ∀ a b : α, a ⊝ b = ⌁(a ⨳ b) := fun a b => by
+    rw [← forur a b, zinde]
+  have P1 : ∀ a b c : α, a ⨳ (b ⨳ c) = b ⨳ (a ⨳ c) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (raska a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P3 : ∀ a b c : α, (a ⨳ b) ⨳ ⌁c = c ⨳ ⌁(a ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (senhu a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P4 : ∀ a b c : α, (⌁a ⨳ b) ⨳ c = a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (donuk a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P5 : ∀ a b c : α, a ⨳ ⌁(b ⨳ ⌁c) = ⌁(b ⨳ ⌁(a ⨳ c)) := fun a b c => by
+    have h := lupe a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P6 : ∀ a b c : α, ⌁(⌁a ⨳ ⌁(b ⨳ c)) = b ⨳ ⌁(c ⨳ a) := fun a b c => by
+    have h := punil a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P8 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ ⌁c = a ⨳ (c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (korge a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have D4 : ∀ a b c : α, (a ⨳ b) ⨳ c = ⌁a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := P4 (⌁a) b c
+    rw [zinde] at h
+    exact h
+  have Tsym : ∀ a b c : α, a ⨳ ⌁(b ⨳ c) = c ⨳ ⌁(b ⨳ a) := fun a b c => by
+    have h4 := P4 (⌁b) a (⌁c)
+    rw [zinde] at h4
+    rw [← P6 c a b, ← P6 b (⌁c) a, zinde, ← h4, P3 b a c]
+  simp only [hZ, zinde]
+  have h4 := P5 x y (⌁(w ⨳ z))
+  rw [zinde] at h4
+  have h9 := P6 (⌁z) (⌁z ⨳ ⌁(x ⨳ w)) y
+  rw [zinde] at h9
+  rw [P8 x y (z ⨳ (w ⨳ z)), D4 z (w ⨳ z) y, P1 x (⌁z) (⌁(y ⨳ (w ⨳ z))), h4,
+    ← P6 z x w, zinde (⌁z ⨳ ⌁(x ⨳ w)), D4 z w x, P4 z y (⌁z ⨳ ⌁(x ⨳ w)), h9,
+    Tsym (⌁z ⨳ ⌁(x ⨳ w)) y (⌁z)]
+```
+
+```lean4
+theorem thm_7051 (x y z w : α) : (((y ⨳ w) ⨳ w) ⊝ x) ⨳ z = ⌁((⌁x ⊝ z) ⊝ ⌁(y ⊝ w)) ⊝ w := by
+  have hZ : ∀ a b : α, a ⊝ b = ⌁(a ⨳ b) := fun a b => by
+    rw [← forur a b, zinde]
+  have P3 : ∀ a b c : α, (a ⨳ b) ⨳ ⌁c = c ⨳ ⌁(a ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (senhu a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P4 : ∀ a b c : α, (⌁a ⨳ b) ⨳ c = a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (donuk a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P5 : ∀ a b c : α, a ⨳ ⌁(b ⨳ ⌁c) = ⌁(b ⨳ ⌁(a ⨳ c)) := fun a b c => by
+    have h := lupe a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P6 : ∀ a b c : α, ⌁(⌁a ⨳ ⌁(b ⨳ c)) = b ⨳ ⌁(c ⨳ a) := fun a b c => by
+    have h := punil a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P7 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ ⌁c = c ⨳ (a ⨳ b) := fun a b c => by
+    have h := gisak a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have D3 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ c = ⌁c ⨳ (a ⨳ b) := fun a b c => by
+    have h := P7 a b (⌁c)
+    rw [zinde] at h
+    exact h
+  have D4 : ∀ a b c : α, (a ⨳ b) ⨳ c = ⌁a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := P4 (⌁a) b c
+    rw [zinde] at h
+    exact h
+  have Q6 : ∀ a b c : α, ⌁a ⨳ ⌁(b ⨳ c) = ⌁(b ⨳ ⌁(c ⨳ a)) := fun a b c => by
+    rw [← P6 a b c, zinde]
+  have Tsym : ∀ a b c : α, a ⨳ ⌁(b ⨳ c) = c ⨳ ⌁(b ⨳ a) := fun a b c => by
+    have h4 := P4 (⌁b) a (⌁c)
+    rw [zinde] at h4
+    rw [← P6 c a b, ← P6 b (⌁c) a, zinde, ← h4, P3 b a c]
+  simp only [hZ, zinde]
+  rw [D3 ((y ⨳ w) ⨳ w) x z, D4 (y ⨳ w) w x, Q6 (y ⨳ w) x w,
+    P4 (⌁x ⨳ z) (y ⨳ w) w, P4 x z (⌁(w ⨳ (y ⨳ w))),
+    ← P5 (⌁(w ⨳ (y ⨳ w))) x z, Tsym (⌁(w ⨳ (y ⨳ w))) x (⌁z)]
+```
+
+```lean4
+theorem thm_7054 (x y z w : α) : ⌁((y ⨳ w) ⊝ ⌁(x ⨳ z)) = x ⊝ ((⌁z ⨳ ⌁y) ⊝ ⌁w) := by
+  have hZ : ∀ a b : α, a ⊝ b = ⌁(a ⨳ b) := fun a b => by
+    rw [← forur a b, zinde]
+  have P3 : ∀ a b c : α, (a ⨳ b) ⨳ ⌁c = c ⨳ ⌁(a ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (senhu a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P4 : ∀ a b c : α, (⌁a ⨳ b) ⨳ c = a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (donuk a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P5 : ∀ a b c : α, a ⨳ ⌁(b ⨳ ⌁c) = ⌁(b ⨳ ⌁(a ⨳ c)) := fun a b c => by
+    have h := lupe a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P6 : ∀ a b c : α, ⌁(⌁a ⨳ ⌁(b ⨳ c)) = b ⨳ ⌁(c ⨳ a) := fun a b c => by
+    have h := punil a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P8 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ ⌁c = a ⨳ (c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (korge a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have Tsym : ∀ a b c : α, a ⨳ ⌁(b ⨳ c) = c ⨳ ⌁(b ⨳ a) := fun a b c => by
+    have h4 := P4 (⌁b) a (⌁c)
+    rw [zinde] at h4
+    rw [← P6 c a b, ← P6 b (⌁c) a, zinde, ← h4, P3 b a c]
+  simp only [hZ, zinde]
+  have h2 := P5 (⌁z ⨳ ⌁y) x (⌁w)
+  rw [zinde] at h2
+  rw [Tsym (y ⨳ w) x z, ← h2, P4 z (⌁y) (⌁(x ⨳ w)), P8 x w y]
+```
+
+```lean4
+theorem thm_7056 (x y : α) : (y ⨳ x) ⨳ (y ⨳ x) = (⌁⌁(⌁x ⊝ y) ⨳ ⌁x) ⊝ y := by
+  have hZ : ∀ a b : α, a ⊝ b = ⌁(a ⨳ b) := fun a b => by
+    rw [← forur a b, zinde]
+  have P1 : ∀ a b c : α, a ⨳ (b ⨳ c) = b ⨳ (a ⨳ c) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (raska a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P4 : ∀ a b c : α, (⌁a ⨳ b) ⨳ c = a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (donuk a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have P5 : ∀ a b c : α, a ⨳ ⌁(b ⨳ ⌁c) = ⌁(b ⨳ ⌁(a ⨳ c)) := fun a b c => by
+    have h := lupe a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P6 : ∀ a b c : α, ⌁(⌁a ⨳ ⌁(b ⨳ c)) = b ⨳ ⌁(c ⨳ a) := fun a b c => by
+    have h := punil a b c
+    simp only [hZ, zinde] at h
+    exact h
+  have P8 : ∀ a b c : α, ⌁(a ⨳ b) ⨳ ⌁c = a ⨳ (c ⨳ b) := fun a b c => by
+    have h := congrArg DulsisOps.vuvi (korge a b c)
+    simp only [hZ, zinde] at h
+    exact h
+  have D4 : ∀ a b c : α, (a ⨳ b) ⨳ c = ⌁a ⨳ ⌁(c ⨳ b) := fun a b c => by
+    have h := P4 (⌁a) b c
+    rw [zinde] at h
+    exact h
+  have Q6 : ∀ a b c : α, ⌁a ⨳ ⌁(b ⨳ c) = ⌁(b ⨳ ⌁(c ⨳ a)) := fun a b c => by
+    rw [← P6 a b c, zinde]
+  simp only [hZ, zinde]
+  rw [P8 (⌁x) y x, P4 x (x ⨳ y) y, ← P5 y x (x ⨳ y), ← Q6 y x x, ← D4 y x x,
+    P1 (y ⨳ x) y x]
+```

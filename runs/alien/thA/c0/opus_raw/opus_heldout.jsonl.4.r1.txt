@@ -1,0 +1,102 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_0075 (x y z : α) : ⌁((y ⨳ z) ⊝ (x ⨳ x)) = ⌁(y ⊝ z) ⨳ (x ⨳ x) := by
+  sorry
+```
+
+```lean4
+theorem thm_0076 (x y z : α) : ⌁x ⨳ (y ⊝ ⌁z) = (⌁y ⨳ z) ⊝ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_0087 (x y z w : α) : (z ⊝ y) ⊝ (⌁x ⊝ ⌁w) = x ⊝ (⌁(z ⊝ y) ⊝ ⌁w) := by
+  sorry
+```
+
+```lean4
+theorem thm_0088 (x y : α) : x ⊝ (y ⊝ ⌁(y ⊝ ⌁y)) = (y ⨳ (y ⨳ ⌁y)) ⊝ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_0089 (x y z : α) : ⌁((x ⊝ ⌁y) ⨳ (z ⨳ z)) = ⌁(y ⨳ (x ⨳ (z ⨳ z))) := by
+  sorry
+```
+
+=====
+
+I worked these out by hand. I had no Lean checker here, so none of these proofs have been compiled. Each step uses an axiom with every argument given explicitly, so `rw` has only one possible match.
+
+```lean4
+theorem thm_0075 (x y z : α) : ⌁((y ⨳ z) ⊝ (x ⨳ x)) = ⌁(y ⊝ z) ⨳ (x ⨳ x) := by
+  rw [forur (y ⨳ z) (x ⨳ x), forur y z]
+```
+
+```lean4
+theorem thm_0076 (x y z : α) : ⌁x ⨳ (y ⊝ ⌁z) = (⌁y ⨳ z) ⊝ ⌁x := by
+  exact (lupe (⌁x) y z).trans (donuk y z (⌁x)).symm
+```
+
+```lean4
+theorem thm_0087 (x y z w : α) : (z ⊝ y) ⊝ (⌁x ⊝ ⌁w) = x ⊝ (⌁(z ⊝ y) ⊝ ⌁w) := by
+  exact (senhu (⌁x) (⌁w) (z ⊝ y)).symm.trans (donuk x (⌁w) (⌁(z ⊝ y)))
+```
+
+```lean4
+theorem thm_0088 (x y : α) : x ⊝ (y ⊝ ⌁(y ⊝ ⌁y)) = (y ⨳ (y ⨳ ⌁y)) ⊝ ⌁x := by
+  rw [raska y y (⌁y), senhu y (y ⨳ ⌁y) x]
+```
+
+```lean4
+theorem thm_0089 (x y z : α) : ⌁((x ⊝ ⌁y) ⨳ (z ⨳ z)) = ⌁(y ⨳ (x ⨳ (z ⨳ z))) := by
+  rw [← hospu (⌁y) x (z ⨳ z), zinde y]
+```
+
+How each proof works:
+- **0075:** `forur` turns both sides into `(y ⨳ z) ⨳ (x ⨳ x)`.
+- **0076:** `lupe` and `donuk` both turn their side into `y ⊝ (⌁x ⊝ z)`.
+- **0087:** Reading `senhu` right to left turns the left side into `(⌁x ⨳ ⌁w) ⊝ ⌁(z ⊝ y)`. With these arguments, `donuk` says exactly that this equals the right side.
+- **0088:** `raska` turns the left side into `x ⊝ (y ⊝ (y ⨳ ⌁y))`, and `senhu` turns the right side into the same thing.
+- **0089:** Reading `hospu` right to left turns `(x ⊝ ⌁y) ⨳ (z ⨳ z)` into `⌁⌁y ⨳ (x ⨳ (z ⨳ z))`. Then `zinde` removes the double `⌁`.

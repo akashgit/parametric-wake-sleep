@@ -1,0 +1,14 @@
+173 389
+fh
+fsh
+fw
+train_fh.log
+train_fsh.log
+train_fw.log
+whole_f14.jsonl
+wholeholes_f14.jsonl
+tail: option used in invalid context -- 2
+{"object":"list","data":[{"id":"bpfw","object":"model","created":1798278209,"owned_by":"vllm","root"
+{"object":"list","data":[{"id":"bpfh","object":"model","created":1798278209,"owned_by":"vllm","root"
+{"object":"list","data":[{"id":"bpfsh","object":"model","created":1798278209,"owned_by":"vllm","root
+TRAINED_AND_SERVED

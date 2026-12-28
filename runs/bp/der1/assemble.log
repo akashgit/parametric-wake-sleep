@@ -1,0 +1,5 @@
+4 ladders fully proved by the apprentice; checking
+map_differentIdeal_eq_span_sqrtNegDInE SYSTEM PROOF (retries 0)
+inv_alpha_mem SYSTEM PROOF (retries 0)
+finiteImage_coe_mem SYSTEM PROOF (retries 0)
+mul_sum_mul_conj_mem_lattice SYSTEM PROOF (retries 0)

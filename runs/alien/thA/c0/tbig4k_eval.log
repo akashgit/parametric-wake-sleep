@@ -1,0 +1,13 @@
+prover tbig4k: 180 theorems, 133 to do
+  20/133 solved 10 (6s)
+  40/133 solved 20 (11s)
+  60/133 solved 29 (16s)
+  80/133 solved 38 (20s)
+  100/133 solved 44 (25s)
+  120/133 solved 44 (30s)
+DONE
+prover tbig4k: 60 theorems, 60 to do
+  20/60 solved 0 (6s)
+  40/60 solved 0 (13s)
+  60/60 solved 0 (42s)
+DONE

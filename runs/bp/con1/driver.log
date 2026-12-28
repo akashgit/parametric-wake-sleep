@@ -1,0 +1,26 @@
+292 theorems in 15 files; arms ['bpbase3']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/con1/opus.jsonl; done bpbase3 0 opus 0
+[1/15] New/Congruences/LocalLoss/Basic.lean: 16 thms | opus 8 bpbase3 0 | sleeps {}
+[2/15] New/Congruences/FirstOrder/FittingBlock.lean: 18 thms | opus 14 bpbase3 2 | sleeps {}
+[3/15] New/Congruences/FirstOrder/OnePrime.lean: 46 thms | opus 40 bpbase3 7 | sleeps {}
+[4/15] New/Congruences/FirstOrder/TiedTraces.lean: 23 thms | opus 8 bpbase3 2 | sleeps {}
+[5/15] New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean: 15 thms | opus 6 bpbase3 1 | sleeps {}
+[6/15] New/Congruences/GaloisRepresentations/SelmerHypotheses.lean: 27 thms | opus 14 bpbase3 5 | sleeps {}
+[7/15] New/Congruences/FirstOrder/HeckeStrings.lean: 15 thms | opus 9 bpbase3 0 | sleeps {}
+[8/15] New/Congruences/FirstOrder/RibetMatrices.lean: 43 thms | opus 37 bpbase3 13 | sleeps {}
+292 theorems in 15 files; arms ['bpbase3']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/con1/opus.jsonl; done bpbase3 212 opus 292
+[1/15] New/Congruences/LocalLoss/Basic.lean: 16 thms | opus 8 bpbase3 0 | sleeps {}
+[2/15] New/Congruences/FirstOrder/FittingBlock.lean: 18 thms | opus 14 bpbase3 2 | sleeps {}
+[3/15] New/Congruences/FirstOrder/OnePrime.lean: 46 thms | opus 40 bpbase3 7 | sleeps {}
+[4/15] New/Congruences/FirstOrder/TiedTraces.lean: 23 thms | opus 8 bpbase3 2 | sleeps {}
+[5/15] New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean: 15 thms | opus 6 bpbase3 1 | sleeps {}
+[6/15] New/Congruences/GaloisRepresentations/SelmerHypotheses.lean: 27 thms | opus 14 bpbase3 5 | sleeps {}
+[7/15] New/Congruences/FirstOrder/HeckeStrings.lean: 15 thms | opus 9 bpbase3 0 | sleeps {}
+[8/15] New/Congruences/FirstOrder/RibetMatrices.lean: 43 thms | opus 37 bpbase3 13 | sleeps {}
+[9/15] New/Congruences/FirstOrder/RibetMethod.lean: 14 thms | opus 9 bpbase3 2 | sleeps {}
+[10/15] New/Congruences/FirstOrder/RibetLemma.lean: 17 thms | opus 12 bpbase3 1 | sleeps {}
+[11/15] New/Congruences/Selmer/AuxiliaryPrimes.lean: 8 thms | opus 2 bpbase3 2 | sleeps {}
+[12/15] New/Congruences/FirstOrder/EvenClasses.lean: 7 thms | opus 3 bpbase3 3 | sleeps {}
+[13/15] New/Congruences/FirstOrder/TateTwistCocycles.lean: 5 thms | opus 1 bpbase3 0 | sleeps {}
+[14/15] New/Congruences/GaloisRepresentations/AttachedRepresentations.lean: 20 thms | opus 7 bpbase3 1 | sleeps {}
+[15/15] New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean: 18 thms | opus 4 bpbase3 1 | sleeps {}
+DONE

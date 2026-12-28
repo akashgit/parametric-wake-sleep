@@ -1,0 +1,4 @@
+3 ladders fully proved by the apprentice; checking
+commute_familyCoeff SYSTEM PROOF (retries 0)
+exists_ringHom_comp_eq_algebraMap SYSTEM PROOF (retries 0)
+card_le_of_subset_placesAboveM SYSTEM PROOF (retries 0)

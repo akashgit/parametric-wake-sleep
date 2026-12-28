@@ -30,18 +30,29 @@ def main():
             p = os.path.join(root, fn); rel = os.path.relpath(p, od)
             r = SD.pairs(task, rel, open(p).read(), run, seen); recs += r; n += len(r)
     st[f"{run}/own"] = n
-    loc = f"/tmp/pc/online/{run}/c{cyc}"; SD.write(loc, recs, st)
+    loc = f"/tmp/pc/online/{run}/c{cyc}"
     rd = f"{R}/online/{run}"
-    sh(f"mkdir -p {rd}/c{cyc}"); subprocess.run(["scp", "-q", f"{loc}/wake.jsonl", f"{HOST}:{rd.replace('~', '~')}/c{cyc}/wake.jsonl"], check=True)
-    init = f"--init {rd}/c{cyc - 1}/comb" if cyc > 1 else ""
-    sh(f"cd {R} && (kill $(cat serve_{name}.pid) 2>/dev/null; sleep 10; "
-       f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py sleep models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} {init} > {rd}/c{cyc}/sleep.log 2>&1 && "
-       f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py clean models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} > {rd}/c{cyc}/clean.log 2>&1; "
-       f"rm -rf {rd}/c{cyc}/grad {rd}/c{cyc - 1}/comb; "   # disk: keep only the newest cleaned model (~13 GB per checkpoint)
-       f"bash serve.sh {gpu} {port} {name} {rd}/c{cyc}/comb) < /dev/null")
+    # resume safety: the remote chain survives a dropped ssh (e.g. a Mac reboot), so never start a duplicate cycle
+    while sh(f"pgrep -f '[c]sleep_train.py .*online/{run}/c{cyc}/' || true", check=False).strip():
+        print("[online_sleep] cycle", cyc, "already training on the GPU; waiting", flush=True); time.sleep(60)
+    if "saved" in sh(f"grep -s 'saved.*/c{cyc}/comb' {rd}/c{cyc}/clean.log || true", check=False):   # cycle already finished
+        if f'"{name}"' not in sh(f"curl -s localhost:{port}/v1/models || true", check=False):
+            sh(f"cd {R} && (kill $(cat serve_{name}.pid) 2>/dev/null; sleep 10; bash serve.sh {gpu} {port} {name} {rd}/c{cyc}/comb) < /dev/null")
+    else:
+        SD.write(loc, recs, st)
+        sh(f"mkdir -p {rd}/c{cyc}"); subprocess.run(["scp", "-q", f"{loc}/wake.jsonl", f"{HOST}:{rd.replace('~', '~')}/c{cyc}/wake.jsonl"], check=True)
+        init = f"--init {rd}/c{cyc - 1}/comb" if cyc > 1 else ""   # sleep starts from, and clean-up is measured against, this cycle's starting model
+        sh(f"cd {R} && (kill $(cat serve_{name}.pid) 2>/dev/null; sleep 10; "
+           f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py sleep models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} {init} > {rd}/c{cyc}/sleep.log 2>&1 && "
+           f"CUDA_VISIBLE_DEVICES={gpu} {PY} csleep_train.py clean models/DeepSeek-Prover-V2-7B {rd}/c{cyc}/wake.jsonl cs2/general_snap.jsonl {rd}/c{cyc} {init} > {rd}/c{cyc}/clean.log 2>&1 && "
+           f"rm -rf {rd}/c{cyc}/grad {rd}/c{cyc - 1}/comb; "   # disk: keep only the newest cleaned model (~13 GB per checkpoint); only after a successful clean
+           f"M={rd}/c{cyc}/comb; [ -d $M ] || M={rd}/c{cyc - 1}/comb; bash serve.sh {gpu} {port} {name} $M) < /dev/null")   # a failed cycle keeps serving the previous model
     for _ in range(60):
         try: urllib.request.urlopen(f"http://localhost:{port}/v1/models", timeout=10); break
         except Exception: time.sleep(10)
+    if "saved" not in sh(f"grep -s 'saved.*/c{cyc}/comb' {rd}/c{cyc}/clean.log || true", check=False):
+        print("[online_sleep] cycle", cyc, "FAILED (no cleaned model); previous model still served", flush=True); return
+    os.makedirs(loc, exist_ok=True)
     json.dump(dict(cycle=cyc, pairs=len(recs), own=n, t=time.time()), open(f"{loc}/done.json", "w")); print("[online_sleep] served", name, cyc, flush=True)
 
 

@@ -1,0 +1,158 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1116 (x y z : α) : (z ⊝ x) ⨳ (y ⊝ y) = ⌁y ⨳ ⌁((x ⨳ y) ⊝ ⌁z) := by
+  sorry
+```
+
+```lean4
+theorem thm_0142 (x y z : α) : (z ⊝ ⌁x) ⨳ (⌁y ⊝ x) = ⌁((⌁(z ⊝ ⌁x) ⨳ x) ⊝ ⌁y) := by
+  sorry
+```
+
+```lean4
+theorem thm_0308 (x y z w : α) : ⌁y ⊝ (⌁x ⨳ (z ⊝ w)) = ((z ⨳ w) ⊝ y) ⊝ x := by
+  sorry
+```
+
+```lean4
+theorem thm_0724 (x y z : α) : (⌁y ⊝ z) ⨳ (x ⊝ z) = ⌁⌁(x ⊝ (⌁y ⊝ (z ⨳ z))) := by
+  sorry
+```
+
+```lean4
+theorem thm_0773 (x y z : α) : (y ⨳ y) ⊝ (x ⨳ z) = (⌁(y ⊝ y) ⊝ z) ⊝ ⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_0907 (x y z : α) : (z ⨳ (⌁y ⨳ x)) ⊝ z = ⌁(⌁⌁((⌁z ⨳ ⌁x) ⊝ ⌁z) ⊝ y) := by
+  sorry
+```
+
+=====
+
+I wrote these proofs by hand. I had no Lean toolchain here, so none of them has been compiled. I followed each `rw` step through by hand, checking which subterm Lean's left-to-right search would match first, and I gave the axioms explicit arguments so each rewrite hits the intended subterm.
+
+The helper facts inside the proofs are short consequences of the axioms. Each one applies an axiom to `⌁w` and then removes the double negation with `zinde`:
+- `hC : (a ⨳ b) ⊝ c = a ⨳ (b ⊝ c)` (from `senhu` and `punil`)
+- `hK : (a ⊝ b) ⊝ c = a ⊝ (⌁c ⨳ b)` (from `korge`)
+- `hL : a ⨳ (b ⊝ w) = b ⊝ (a ⊝ ⌁w)` (from `lupe`)
+- `hD : ⌁a ⨳ (b ⊝ c) = a ⊝ (c ⊝ b)` (from `hC` and `donuk`)
+
+```lean4
+theorem thm_1116 (x y z : α) : (z ⊝ x) ⨳ (y ⊝ y) = ⌁y ⨳ ⌁((x ⨳ y) ⊝ ⌁z) := by
+  have hC : ∀ a b c : α, (a ⨳ b) ⊝ c = a ⨳ (b ⊝ c) := by
+    intro a b c
+    have h := senhu a b (⌁c)
+    rw [zinde c] at h
+    rw [h, punil c a b]
+  have hD : ∀ a b c : α, ⌁a ⨳ (b ⊝ c) = a ⊝ (c ⊝ b) := by
+    intro a b c
+    rw [← hC (⌁a) b c, donuk a b c]
+  have hL : ∀ a b w : α, a ⨳ (b ⊝ w) = b ⊝ (a ⊝ ⌁w) := by
+    intro a b w
+    have h := lupe a b (⌁w)
+    rw [zinde w] at h
+    exact h
+  rw [senhu x y z, forur z (x ⊝ y), ← punil y z x, hD y (⌁y) (z ⊝ x), hL (z ⊝ x) y y]
+```
+
+```lean4
+theorem thm_0142 (x y z : α) : (z ⊝ ⌁x) ⨳ (⌁y ⊝ x) = ⌁((⌁(z ⊝ ⌁x) ⨳ x) ⊝ ⌁y) := by
+  rw [donuk (z ⊝ ⌁x) x (⌁y), forur (z ⊝ ⌁x) (⌁y ⊝ x)]
+```
+
+```lean4
+theorem thm_0308 (x y z w : α) : ⌁y ⊝ (⌁x ⨳ (z ⊝ w)) = ((z ⨳ w) ⊝ y) ⊝ x := by
+  have hC : ∀ a b c : α, (a ⨳ b) ⊝ c = a ⨳ (b ⊝ c) := by
+    intro a b c
+    have h := senhu a b (⌁c)
+    rw [zinde c] at h
+    rw [h, punil c a b]
+  have hK : ∀ a b c : α, (a ⊝ b) ⊝ c = a ⊝ (⌁c ⨳ b) := by
+    intro a b c
+    have h := korge a b (⌁c)
+    rw [zinde c] at h
+    exact h
+  rw [← hK (⌁y) (z ⊝ w) x, punil y z w, hC z w y]
+```
+
+```lean4
+theorem thm_0724 (x y z : α) : (⌁y ⊝ z) ⨳ (x ⊝ z) = ⌁⌁(x ⊝ (⌁y ⊝ (z ⨳ z))) := by
+  have hL : ∀ a b w : α, a ⨳ (b ⊝ w) = b ⊝ (a ⊝ ⌁w) := by
+    intro a b w
+    have h := lupe a b (⌁w)
+    rw [zinde w] at h
+    exact h
+  rw [zinde (x ⊝ (⌁y ⊝ (z ⨳ z))), hL (⌁y ⊝ z) x z, korge (⌁y) z z]
+```
+
+```lean4
+theorem thm_0773 (x y z : α) : (y ⨳ y) ⊝ (x ⨳ z) = (⌁(y ⊝ y) ⊝ z) ⊝ ⌁x := by
+  rw [korge (⌁(y ⊝ y)) z x, forur y y]
+```
+
+```lean4
+theorem thm_0907 (x y z : α) : (z ⨳ (⌁y ⨳ x)) ⊝ z = ⌁(⌁⌁((⌁z ⨳ ⌁x) ⊝ ⌁z) ⊝ y) := by
+  have hC : ∀ a b c : α, (a ⨳ b) ⊝ c = a ⨳ (b ⊝ c) := by
+    intro a b c
+    have h := senhu a b (⌁c)
+    rw [zinde c] at h
+    rw [h, punil c a b]
+  have hK : ∀ a b c : α, (a ⊝ b) ⊝ c = a ⊝ (⌁c ⨳ b) := by
+    intro a b c
+    have h := korge a b (⌁c)
+    rw [zinde c] at h
+    exact h
+  rw [hC z (⌁y ⨳ x) z, hC (⌁y) x z, zinde ((⌁z ⨳ ⌁x) ⊝ ⌁z), senhu (⌁z) (⌁x) z,
+    hK z (⌁z ⊝ ⌁x) y, forur z (⌁y ⨳ (⌁z ⊝ ⌁x)), lupe (⌁y) (⌁z) x, punil z (⌁y) x]
+```
+
+How each proof works:
+- **thm_1116:** Both sides become `y ⊝ ((z ⊝ x) ⊝ ⌁y)`. The left side gets there with `hL`. The right side uses `senhu`, `forur`, `punil` backwards, then `hD`.
+- **thm_0142:** Applying `donuk` to the inner term on the right, then `forur`, gives exactly the left side.
+- **thm_0308:** Both sides become `(z ⨳ (w ⊝ y)) ⊝ x`.
+- **thm_0724:** Remove the `⌁⌁` with `zinde`. Then `hL` followed by `korge` turns the left side into the right side.
+- **thm_0773:** `korge` and then `forur` turn the right side into the left side.
+- **thm_0907:** Both sides become `z ⨳ (⌁y ⨳ (x ⊝ z))`. The left side uses `hC` twice. The right side uses `zinde`, `senhu`, `hK`, `forur`, `lupe` and `punil`.

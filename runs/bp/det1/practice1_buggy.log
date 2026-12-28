@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/Users/akasriva/frontier-math/wake-sleep/proofcomp/rh/bpteach.py", line 299, in <module>
+    elif cmd == "practice": practice(rd, int(sys.argv[3]))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/akasriva/frontier-math/wake-sleep/proofcomp/rh/bpteach.py", line 179, in practice
+    sc = {int(x) for x in sc.split(",")} if sc else None
+          ^^^^^^
+ValueError: invalid literal for int() with base 10: ''
+cycle 1 arm bpapp1: 158 valid ladders, 528 unsolved steps to try
+1 exists_circle_thetaIntegral_localDatum_eq_mul exists_circle_thetaIntegral_localDatum_eq_mul_step4 - 0
+1 exists_circle_thetaIntegral_localDatum_eq_mul exists_circle_thetaIntegral_localDatum_eq_mul_step2 - 0
+1 exists_circle_thetaIntegral_localDatum_eq_mul exists_circle_thetaIntegral_localDatum_eq_mul_step3 - 0
+1 isForm_neg_iff_and_integral_neg isForm_neg_iff_and_integral_neg_step8 - 0
+1 exists_circle_thetaIntegral_localDatum_eq_mul exists_circle_thetaIntegral_localDatum_eq_mul_step1 OK 2
+1 exists_circle_thetaIntegral_localDatum_eq_mul exists_circle_thetaIntegral_localDatum_eq_mul_step5 OK 2
+1 exists_thetaLarge_thetaSmall_eq_circle_mul exists_thetaLarge_thetaSmall_eq_circle_mul_step3 - 0
+1 mem_ratVectors_hom_move mem_ratVectors_hom_move_step7 - 0
+1 isForm_neg_iff_and_integral_neg isForm_neg_iff_and_integral_neg_step3 - 0
+1 neg_mem_neg_Gamma_iff neg_mem_neg_Gamma_iff_step3 OK 2
+1 mem_ratVectors_hom_move mem_ratVectors_hom_move_step2 OK 2
+1 mem_ratVectors_hom_move mem_ratVectors_hom_move_step5 - 0
+1 RowColExchangeIdentity.cone cone_step4 - 0
+1 mem_ratVectors_hom_move mem_ratVectors_hom_move_step4 - 0
+1 exists_thetaLarge_thetaSmall_eq_circle_mul exists_thetaLarge_thetaSmall_eq_circle_mul_step2 OK 1
+1 RowColExchangeIdentity.cone cone_step5 OK 2
+1 exists_isBaseAdapted exists_isBaseAdapted_step6 OK 2
+1 isForm_neg_iff_and_integral_neg isForm_neg_iff_and_integral_neg_step9 OK 2
+1 neg_mem_neg_Gamma_iff neg_mem_neg_Gamma_iff_step1 OK 2
+1 exists_isBaseAdapted exists_isBaseAdapted_step2 OK 2
+1 exists_thetaLarge_thetaSmall_eq_circle_mul exists_thetaLarge_thetaSmall_eq_circle_mul_step1 OK 2
+1 exists_isBaseAdapted exists_isBaseAdapted_step1 OK 2
+1 realSlice_zero_congr realSlice_zero_congr_step5 OK 2
+1 exists_rowColExchangeIdentity_removing_planes exists_rowColExchangeIdentity_removing_planes_step1 OK 2
+1 realSlice_zero_congr realSlice_zero_congr_step8 OK 2
+1 realSlice_zero_congr realSlice_zero_congr_step7 OK 2
+1 isForm_neg_iff_and_integral_neg isForm_neg_iff_and_integral_neg_step7 OK 2
+1 isForm_neg_iff_and_integral_neg isForm_neg_iff_and_integral_neg_step6 OK 2
+1 neg_mem_flipSpace_Gamma_iff neg_mem_flipSpace_Gamma_iff_step1 OK 2
+1 neg_mem_flipSpace_Gamma_iff neg_mem_flipSpace_Gamma_iff_step2 OK 2
+1 exists_isBaseAdapted exists_isBaseAdapted_step5 OK 2
+1 realSlice_zero_congr realSlice_zero_congr_step3 OK 2
+1 IsSchwartzVector.adjointDatum adjointDatum_step2 OK 2

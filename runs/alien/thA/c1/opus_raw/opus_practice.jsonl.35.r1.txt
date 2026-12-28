@@ -1,0 +1,165 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 6 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_1576 (x y z w : α) : (⌁w ⨳ z) ⨳ (y ⨳ ⌁x) = ⌁(x ⊝ ⌁z) ⊝ ⌁(y ⨳ ⌁w) := by
+  sorry
+```
+
+```lean4
+theorem thm_1340 (x y z w : α) : y ⨳ ((z ⊝ x) ⊝ w) = (⌁(⌁y ⊝ w) ⨳ z) ⊝ ⌁⌁x := by
+  sorry
+```
+
+```lean4
+theorem thm_3540 (x y : α) : x ⊝ (⌁(y ⊝ y) ⨳ ⌁x) = ⌁⌁(x ⊝ (⌁(⌁y ⊝ ⌁y) ⊝ x)) := by
+  sorry
+```
+
+```lean4
+theorem thm_1564 (x y z w : α) : (⌁x ⊝ z) ⨳ (w ⨳ y) = ⌁((w ⊝ (⌁x ⨳ y)) ⊝ z) := by
+  sorry
+```
+
+```lean4
+theorem thm_1123 (x y z : α) : (z ⨳ ⌁x) ⨳ (y ⊝ y) = (y ⨳ y) ⨳ ⌁⌁(z ⊝ ⌁x) := by
+  sorry
+```
+
+```lean4
+theorem thm_1526 (x y : α) : ((⌁x ⨳ x) ⊝ y) ⊝ ⌁y = y ⊝ ⌁((y ⨳ x) ⊝ ⌁x) := by
+  sorry
+```
+
+=====
+
+I didn't compile these: no Lean was available here, so I checked every rewrite step by hand. If something breaks, the most likely cause is one of the `simpa` normalisation steps.
+
+**Method.** `forur` says `a ⨳ b = ⌁(a ⊝ b)`, so every `⨳` can be removed. Each proof:
+1. Restates the axioms it needs as local `have` lemmas, with `⨳` written as `⌁(· ⊝ ·)` and `⌁⌁` removed. Each one is a single axiom instance pushed through `simpa only [← forur, zinde]`. For `hospu` and `gisak`, both sides start with `⨳`, so I apply `congrArg DulsisOps.vuvi` to the axiom first.
+2. Proves the goal in that same normalised form (`key`) with a `rw` chain. Every rewrite uses an explicitly instantiated lemma, so nothing depends on which subterm `rw` would pick.
+3. Finishes with `simpa only [← forur, zinde] using key`, which normalises the original goal and matches it to `key`.
+
+```lean4
+theorem thm_1576 (x y z w : α) : (⌁w ⨳ z) ⨳ (y ⨳ ⌁x) = ⌁(x ⊝ ⌁z) ⊝ ⌁(y ⨳ ⌁w) := by
+  have nH : ∀ a b c : α, ⌁a ⊝ ⌁(b ⊝ c) = (b ⊝ a) ⊝ c := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (hospu a b c)
+  have nK : ∀ a b c : α, (a ⊝ b) ⊝ ⌁c = a ⊝ ⌁(c ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using korge a b c
+  have nL' : ∀ a b c : α, ⌁(a ⊝ (b ⊝ c)) = b ⊝ (a ⊝ ⌁c) := fun a b c => by
+    simpa only [← forur, zinde] using lupe a b (⌁c)
+  have nP : ∀ a b c : α, ⌁a ⊝ (b ⊝ c) = ⌁(b ⊝ (c ⊝ a)) := fun a b c => by
+    simpa only [← forur, zinde] using punil a b c
+  have key : ⌁(⌁(⌁w ⊝ z) ⊝ ⌁(y ⊝ ⌁x)) = ⌁(x ⊝ ⌁z) ⊝ (y ⊝ ⌁w) := by
+    rw [nH (⌁w ⊝ z) y (⌁x), nK y (⌁w ⊝ z) x, nL' x (⌁w) z, nP (x ⊝ ⌁z) y (⌁w)]
+  simpa only [← forur, zinde] using key
+```
+
+```lean4
+theorem thm_1340 (x y z w : α) : y ⨳ ((z ⊝ x) ⊝ w) = (⌁(⌁y ⊝ w) ⨳ z) ⊝ ⌁⌁x := by
+  have nH : ∀ a b c : α, ⌁a ⊝ ⌁(b ⊝ c) = (b ⊝ a) ⊝ c := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (hospu a b c)
+  have nG' : ∀ a b c : α, (a ⊝ b) ⊝ c = ⌁c ⊝ ⌁(a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (gisak a b (⌁c))
+  have nS' : ∀ a b c : α, ⌁(a ⊝ b) ⊝ c = ⌁c ⊝ (a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using senhu a b (⌁c)
+  have nD : ∀ a b c : α, ⌁(⌁a ⊝ b) ⊝ c = a ⊝ (c ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using donuk a b c
+  have nP : ∀ a b c : α, ⌁a ⊝ (b ⊝ c) = ⌁(b ⊝ (c ⊝ a)) := fun a b c => by
+    simpa only [← forur, zinde] using punil a b c
+  have key : ⌁(y ⊝ ((z ⊝ x) ⊝ w)) = ⌁(⌁(⌁y ⊝ w) ⊝ z) ⊝ x := by
+    rw [nS' (⌁(⌁y ⊝ w)) z x, nD y w z, nP x y (z ⊝ w), nG' z x w, nH w z x]
+  simpa only [← forur, zinde] using key
+```
+
+```lean4
+theorem thm_3540 (x y : α) : x ⊝ (⌁(y ⊝ y) ⨳ ⌁x) = ⌁⌁(x ⊝ (⌁(⌁y ⊝ ⌁y) ⊝ x)) := by
+  have nS : ∀ a b c : α, ⌁(a ⊝ b) ⊝ ⌁c = c ⊝ (a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using senhu a b c
+  have nD : ∀ a b c : α, ⌁(⌁a ⊝ b) ⊝ c = a ⊝ (c ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using donuk a b c
+  have nL' : ∀ a b c : α, ⌁(a ⊝ (b ⊝ c)) = b ⊝ (a ⊝ ⌁c) := fun a b c => by
+    simpa only [← forur, zinde] using lupe a b (⌁c)
+  have key : x ⊝ ⌁(⌁(y ⊝ y) ⊝ ⌁x) = x ⊝ (⌁(⌁y ⊝ ⌁y) ⊝ x) := by
+    rw [nS y y x, nL' x y y, nD y (⌁y) x]
+  simpa only [← forur, zinde] using key
+```
+
+```lean4
+theorem thm_1564 (x y z w : α) : (⌁x ⊝ z) ⨳ (w ⨳ y) = ⌁((w ⊝ (⌁x ⨳ y)) ⊝ z) := by
+  have nH : ∀ a b c : α, ⌁a ⊝ ⌁(b ⊝ c) = (b ⊝ a) ⊝ c := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (hospu a b c)
+  have nH' : ∀ a b c : α, a ⊝ ⌁(b ⊝ c) = (b ⊝ ⌁a) ⊝ c := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (hospu (⌁a) b c)
+  have nG' : ∀ a b c : α, (a ⊝ b) ⊝ c = ⌁c ⊝ ⌁(a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (gisak a b (⌁c))
+  have nR : ∀ a b c : α, a ⊝ ⌁(b ⊝ c) = b ⊝ ⌁(a ⊝ c) := fun a b c => by
+    simpa only [← forur, zinde] using raska a b c
+  have key : ⌁((⌁x ⊝ z) ⊝ ⌁(w ⊝ y)) = ⌁((w ⊝ ⌁(⌁x ⊝ y)) ⊝ z) := by
+    rw [nH' (⌁x ⊝ z) w y, nR w (⌁x) z, nR w (⌁x) y, nH x w z, nH x w y,
+      nG' (w ⊝ x) z y, nH y (w ⊝ x) z]
+  simpa only [← forur, zinde] using key
+```
+
+```lean4
+theorem thm_1123 (x y z : α) : (z ⨳ ⌁x) ⨳ (y ⊝ y) = (y ⨳ y) ⨳ ⌁⌁(z ⊝ ⌁x) := by
+  have nS' : ∀ a b c : α, ⌁(a ⊝ b) ⊝ c = ⌁c ⊝ (a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using senhu a b (⌁c)
+  have key : ⌁(⌁(z ⊝ ⌁x) ⊝ (y ⊝ y)) = ⌁(⌁(y ⊝ y) ⊝ (z ⊝ ⌁x)) := by
+    rw [nS' z (⌁x) (y ⊝ y)]
+  simpa only [← forur, zinde] using key
+```
+
+```lean4
+theorem thm_1526 (x y : α) : ((⌁x ⨳ x) ⊝ y) ⊝ ⌁y = y ⊝ ⌁((y ⨳ x) ⊝ ⌁x) := by
+  have nS : ∀ a b c : α, ⌁(a ⊝ b) ⊝ ⌁c = c ⊝ (a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using senhu a b c
+  have nD : ∀ a b c : α, ⌁(⌁a ⊝ b) ⊝ c = a ⊝ (c ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using donuk a b c
+  have nG : ∀ a b c : α, (a ⊝ b) ⊝ ⌁c = c ⊝ ⌁(a ⊝ b) := fun a b c => by
+    simpa only [← forur, zinde] using congrArg DulsisOps.vuvi (gisak a b c)
+  have key : (⌁(⌁x ⊝ x) ⊝ y) ⊝ ⌁y = y ⊝ ⌁(⌁(y ⊝ x) ⊝ ⌁x) := by
+    rw [nD x x y, nS y x x, nG x (y ⊝ x) y]
+  simpa only [← forur, zinde] using key
+```
+
+**Extra check.** All axioms hold in an abelian group with `a ⊝ b = a − b`, `⌁a = −a` and `a ⨳ b = b − a`. I checked every helper lemma, every `key` statement and every step of each `rw` chain in that model too.

@@ -1,0 +1,21 @@
+286 theorems in 10 files; arms ['bpbase3']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/der1/opus.jsonl; done bpbase3 0 opus 0
+[1/10] New/Derivatives/Divisibility/NullFrames.lean: 10 thms | opus 9 bpbase3 1 | sleeps {}
+[2/10] New/Derivatives/Divisibility/NormalForm.lean: 26 thms | opus 22 bpbase3 2 | sleeps {}
+[3/10] New/Derivatives/FormalGroup/FrobeniusCongruence.lean: 20 thms | opus 10 bpbase3 1 | sleeps {}
+[4/10] New/Derivatives/FormalGroup/Exponent.lean: 34 thms | opus 24 bpbase3 5 | sleeps {}
+[5/10] New/Derivatives/FormalGroup/Resolution.lean: 11 thms | opus 6 bpbase3 1 | sleeps {}
+[6/10] New/Derivatives/Field/PrimeDecomposition.lean: 70 thms | opus 58 bpbase3 18 | sleeps {}
+[7/10] New/Derivatives/Field/WeilData.lean: 32 thms | opus 25 bpbase3 7 | sleeps {}
+[8/10] New/Derivatives/Vacuum/TightFrames.lean: 39 thms | opus 18 bpbase3 6 | sleeps {}
+286 theorems in 10 files; arms ['bpbase3']; opus from /Users/akasriva/frontier-math/wake-sleep/runs/bp/der1/opus.jsonl; done bpbase3 257 opus 286
+[1/10] New/Derivatives/Divisibility/NullFrames.lean: 10 thms | opus 9 bpbase3 1 | sleeps {}
+[2/10] New/Derivatives/Divisibility/NormalForm.lean: 26 thms | opus 22 bpbase3 2 | sleeps {}
+[3/10] New/Derivatives/FormalGroup/FrobeniusCongruence.lean: 20 thms | opus 10 bpbase3 1 | sleeps {}
+[4/10] New/Derivatives/FormalGroup/Exponent.lean: 34 thms | opus 24 bpbase3 5 | sleeps {}
+[5/10] New/Derivatives/FormalGroup/Resolution.lean: 11 thms | opus 6 bpbase3 1 | sleeps {}
+[6/10] New/Derivatives/Field/PrimeDecomposition.lean: 70 thms | opus 58 bpbase3 18 | sleeps {}
+[7/10] New/Derivatives/Field/WeilData.lean: 32 thms | opus 25 bpbase3 7 | sleeps {}
+[8/10] New/Derivatives/Vacuum/TightFrames.lean: 39 thms | opus 18 bpbase3 6 | sleeps {}
+[9/10] New/Derivatives/FormalGroup/ThetaProducts.lean: 16 thms | opus 10 bpbase3 0 | sleeps {}
+[10/10] New/Derivatives/Divisibility/Count.lean: 28 thms | opus 21 bpbase3 4 | sleeps {}
+DONE

@@ -1,0 +1,107 @@
+You are proving theorems in a small algebraic theory written in Lean 4 (core Lean v4.35.0, no Mathlib). You have never seen this theory: it is newly invented. Below is the theory (a class with its operations, notation and axioms), followed by 5 theorems to prove. Every theorem is true and follows from the axioms by equational reasoning.
+
+Rules: use only the axioms (inside the namespace they are available by their short names, e.g. `forur`); no `sorry`, `admit`, `decide`, `native_decide`, `grind`, `omega`, `simp_all` or new axioms; do not change any statement. `rw`, `simp only [...]`, `calc`, `exact`, `Eq.trans`, `congrArg` and term proofs are fine. Lean notes: `rw [h]` rewrites every instance of the first match of `h`'s left side in the goal (both sides of the equation), and you can instantiate an axiom explicitly, e.g. `rw [forur a b]`; `rw [← h]` rewrites right-to-left.
+
+Output, for each theorem, one ```lean4 code block containing the theorem statement exactly as given followed by `:=` and its proof.
+
+```lean4
+universe u
+
+/-- Operations of the Dulsis structure. -/
+class DulsisOps (α : Type u) where
+  bada : α → α → α
+  zobu : α → α → α
+  vuvi : α → α
+
+infixl:65 " ⨳ " => DulsisOps.bada
+infixl:70 " ⊝ " => DulsisOps.zobu
+prefix:max "⌁" => DulsisOps.vuvi
+
+/-- The axioms of a Dulsis. -/
+class Dulsis (α : Type u) extends DulsisOps α where
+  zinde : ∀ x : α, ⌁⌁x = x
+  forur : ∀ x y : α, ⌁(x ⊝ y) = x ⨳ y
+  raska : ∀ x y z : α, x ⊝ ⌁(y ⊝ z) = y ⊝ (x ⨳ z)
+  hospu : ∀ x y z : α, ⌁x ⨳ (y ⨳ z) = (y ⊝ x) ⨳ z
+  senhu : ∀ x y z : α, (x ⨳ y) ⊝ ⌁z = z ⊝ (x ⊝ y)
+  donuk : ∀ x y z : α, (⌁x ⨳ y) ⊝ z = x ⊝ (z ⊝ y)
+  lupe : ∀ x y z : α, x ⨳ (y ⊝ ⌁z) = y ⊝ (x ⊝ z)
+  punil : ∀ x y z : α, ⌁x ⊝ (y ⊝ z) = y ⨳ (z ⊝ x)
+  gisak : ∀ x y z : α, (x ⊝ y) ⨳ ⌁z = z ⨳ (x ⨳ y)
+  korge : ∀ x y z : α, (x ⊝ y) ⊝ ⌁z = x ⊝ (z ⨳ y)
+
+namespace Dulsis
+
+variable {α : Type u} [Dulsis α]
+
+
+end Dulsis
+```
+
+Theorems:
+
+```lean4
+theorem thm_0061 (x y z : α) : x ⨳ (⌁z ⊝ (z ⨳ y)) = ⌁(x ⊝ (z ⊝ ⌁(⌁z ⊝ y))) := by
+  sorry
+```
+
+```lean4
+theorem thm_0062 (x y z w : α) : (x ⨳ (w ⊝ ⌁y)) ⨳ z = ((x ⨳ w) ⊝ ⌁⌁⌁y) ⨳ z := by
+  sorry
+```
+
+```lean4
+theorem thm_0066 (x y z : α) : (⌁z ⨳ z) ⊝ (x ⨳ y) = x ⊝ ((⌁z ⨳ z) ⨳ y) := by
+  sorry
+```
+
+```lean4
+theorem thm_0067 (x y z w : α) : ((x ⊝ w) ⊝ ⌁y) ⊝ z = (y ⊝ ⌁(x ⊝ w)) ⊝ z := by
+  sorry
+```
+
+```lean4
+theorem thm_0073 (x y : α) : ((y ⨳ x) ⊝ ⌁x) ⊝ x = (y ⨳ (x ⊝ ⌁x)) ⊝ x := by
+  sorry
+```
+
+=====
+
+I couldn't compile these because I don't have a Lean toolchain here, so I checked each rewrite step by hand. Every `rw` uses explicitly instantiated axioms, so I could confirm which subterm each step changes. After the last rewrite both sides of each goal are syntactically identical, and `rw` closes it with `rfl`.
+
+**thm_0061.** `forur` turns the right side into `x ⨳ (z ⊝ ⌁(⌁z ⊝ y))`. Then `raska z (⌁z) y` rewrites `z ⊝ ⌁(⌁z ⊝ y)` to `⌁z ⊝ (z ⨳ y)`.
+
+```lean4
+theorem thm_0061 (x y z : α) : x ⨳ (⌁z ⊝ (z ⨳ y)) = ⌁(x ⊝ (z ⊝ ⌁(⌁z ⊝ y))) := by
+  rw [forur x (z ⊝ ⌁(⌁z ⊝ y)), raska z (⌁z) y]
+```
+
+**thm_0062.** First, `zinde`, `lupe` and `senhu` reduce the goal to `(w ⊝ (x ⊝ y)) ⨳ z = (y ⊝ (x ⊝ w)) ⨳ z`. The rest uses a derived identity: `y ⊝ (x ⊝ w) = x ⨳ (y ⊝ ⌁w) = ⌁⌁w ⊝ (x ⊝ y) = w ⊝ (x ⊝ y)`. Its steps are `lupe` and `punil` applied backwards, then `zinde`.
+
+```lean4
+theorem thm_0062 (x y z w : α) : (x ⨳ (w ⊝ ⌁y)) ⨳ z = ((x ⨳ w) ⊝ ⌁⌁⌁y) ⨳ z := by
+  rw [zinde (⌁y), lupe x w y, senhu x w y, ← lupe x y w, ← punil (⌁w) x y, zinde w]
+```
+
+**thm_0066.** Taking `a = ⌁z ⨳ z`, this uses the general identity `a ⊝ (x ⨳ y) = x ⊝ ⌁(a ⊝ y) = x ⊝ (a ⨳ y)`. The steps are `raska` applied backwards, then `forur`.
+
+```lean4
+theorem thm_0066 (x y z : α) : (⌁z ⨳ z) ⊝ (x ⨳ y) = x ⊝ ((⌁z ⨳ z) ⨳ y) := by
+  rw [← raska x (⌁z ⨳ z) y, forur (⌁z ⨳ z) y]
+```
+
+**thm_0067.** Both inner terms reduce to `x ⊝ (y ⨳ w)`: the left one by `korge` and the right one by `raska`.
+
+```lean4
+theorem thm_0067 (x y z w : α) : ((x ⊝ w) ⊝ ⌁y) ⊝ z = (y ⊝ ⌁(x ⊝ w)) ⊝ z := by
+  rw [korge x w y, raska y x w]
+```
+
+**thm_0073.** Both inner terms reduce to `x ⊝ (y ⊝ x)`: the left one by `senhu` and the right one by `lupe`.
+
+```lean4
+theorem thm_0073 (x y : α) : ((y ⨳ x) ⊝ ⌁x) ⊝ x = (y ⨳ (x ⊝ ⌁x)) ⊝ x := by
+  rw [senhu y x x, lupe y x x]
+```
+
+As a sanity check, all ten axioms and all five statements hold in an abelian group where `⊝` is subtraction, `⌁` is negation and `x ⨳ y = y − x`.

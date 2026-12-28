@@ -1,0 +1,13 @@
+{
+ "theorems": 126,
+ "experience": 225,
+ "textbook": 126,
+ "by_source": {
+  "base_practice.jsonl": 225
+ },
+ "by_depth": {
+  "2": 94,
+  "4": 29,
+  "6": 3
+ }
+}

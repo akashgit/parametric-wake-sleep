@@ -19,6 +19,12 @@ def arg(k, d):
 
 
 def compile_text(sb, src):
+    if S.REMOTE:   # remote Lean (see subtree.py): compile in the remote sandbox
+        rsb, init = S.rsb(sb)
+        with S.lean_slot():
+            try: r = S.remote(f'{init}cd {rsb} && f=$(mktemp /tmp/dreamXXXXXX.lean) && cat > $f && lake env lean $f; rc=$?; rm -f $f; exit $rc', 960, src.encode())
+            except subprocess.TimeoutExpired: return False
+        return r.returncode == 0 and b"error" not in r.stdout
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir="/tmp/pc", delete=False) as tf: tf.write(src)
     try:
         with S.lean_slot(): r = subprocess.run([S.LAKE, "env", "lean", tf.name], cwd=sb, capture_output=True, text=True, timeout=900)
@@ -59,13 +65,12 @@ def main():
     os.makedirs(out, exist_ok=True); cand = f"{out}/state"
     if os.path.exists(cand): shutil.rmtree(cand)
     shutil.copytree(state, cand); tot0 = tot1 = 0
-    with open(f"{out}/log.jsonl", "w") as log:
-        for r, _, fs in os.walk(cand):
-            for fn in fs:
-                if fn not in files: continue
-                p = os.path.join(r, fn); s0 = S.size(open(p).read())
-                txt, saved = dream_file(p, sb, url, model, k, mn, log); open(p, "w").write(txt)
-                s1 = S.size(txt); tot0 += s0; tot1 += s1; print(f"== {fn}: {s0} -> {s1}", flush=True)
+    paths = [os.path.join(r, fn) for r, _, fs in os.walk(cand) for fn in fs if fn in files]
+    def one(p):   # files are independent within a round (the sandbox holds the round's input state), so --par N verifies N at once
+        s0 = S.size(open(p).read()); txt, saved = dream_file(p, sb, url, model, k, mn, log); open(p, "w").write(txt)
+        print(f"== {os.path.basename(p)}: {s0} -> {S.size(txt)}", flush=True); return s0, S.size(txt)
+    with open(f"{out}/log.jsonl", "w") as log, cf.ThreadPoolExecutor(arg("--par", 1)) as ex:
+        for s0, s1 in ex.map(one, paths): tot0 += s0; tot1 += s1
     res = S.check(taskdir, sb, cand); res = {k_: v for k_, v in res.items() if k_ != "errors"}
     res.update(files_size0=tot0, files_size1=tot1); json.dump(res, open(f"{out}/score.json", "w")); print(res, flush=True)
 

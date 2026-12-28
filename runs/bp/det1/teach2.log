@@ -1,0 +1,138 @@
+91 unsolved steps in ladders with <= 2 left
+neg_mem_flipSpace_Gamma_iff_step1 sub-ladder ok 3 1 
+neg_mem_neg_Gamma_iff_step1 sub-ladder ok 3 1 
+neg_mem_flipSpace_Gamma_iff_step2 sub-ladder ok 3 1 
+adjointDatum_step2 sub-ladder ok 3 1 
+realSlice_zero_comp_step2 sub-ladder ok 3 1 
+dualCone_step4 sub-ladder ok 3 1 
+exchange_identity_step3 sub-ladder ok 3 1 
+exists_equalRankThetaRatio_ne_zero_step3 sub-ladder ok 3 1 
+cone_step4 sub-ladder ok 3 1 
+cone_step5 sub-ladder ok 5 1 
+equalRankThetaRatio_eq_of_signs_eq_step3 sub-ladder ok 5 1 
+dualCone_step5 sub-ladder ok 4 1 
+exists_quotMeasure_mul_eq_mul_integral_pairTheta_step5 sub-ladder ok 4 1 
+exchange_theorem_step7 sub-ladder ok 4 1 
+exchange_theorem_step5 sub-ladder ok 3 1 
+exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step4 sub-ladder ok 3 1 
+exists_equalRankThetaRatio_add_plane_step5 sub-ladder FAIL 5 1 INFRA lean exited 134 without errors (killed?)
+integral_integral_sum_downIntegrand_step1 sub-ladder ok 3 1 
+modTransposedLift_eq_sum_step3 sub-ladder ok 3 1 
+integral_thetaOnRealData_eq_zero_step4 sub-ladder ok 7 1 
+exchange_identity_step7 sub-ladder ok 3 1 
+_step4 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+stdColDatum_mul_transpose_mem_schwartzBruhat_step2 sub-ladder ok 4 1 
+_step2 sub-ladder ok 3 1 
+pairWeil_flipScalar_step1 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+pairWeil_flipScalar_step5 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+of_norm_sq_mul_card_pow_eq_one_step1 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+levelOfSubgroup_bot_le_triangleBaseLevel_step3 sub-ladder ok 3 1 
+exists_quotMeasure_mul_eq_mul_integral_pairTheta_step6 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+isSharp_pointDatum_step3 sub-ladder ok 3 1 
+modTransposedLift_eq_sum_step2 sub-ladder ok 4 1 
+isSharp_pointDatum_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+negCount_gridSigns_add_step1 sub-ladder FAIL 5 1 INFRA lean exited 134 without errors (killed?)
+exists_isReversedPair_step3 sub-ladder ok 3 1 
+exists_squareLaw_triangleReversedLift_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+exists_isLeftPair_step3 sub-ladder ok 4 1 
+exists_inner_triangleTransposedLift_eq_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+triangleRep_weightedChain_eq_self_step2 sub-ladder ok 3 1 
+exists_inner_triangleLift_eq_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+exists_conj_modKernel_leftPair_eq_step4 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+triangleGLCard_false_eq_prod_step1 sub-ladder FAIL 5 1 INFRA lean exited 134 without errors (killed?)
+exists_squareLaw_triangleReversedLift_step4 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+lowerChainAtLevel_injective_step9 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+exists_squareLaw_triangleTransposedLift_step5 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+stdLevelIndex_lastLevel_eq_prod_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+exists_isPathDatum_integral_eq_step1 sub-ladder ok 3 1 
+exists_inner_triangleTransposedLift_eq_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+triangleRep_weightedChain_eq_self_step3 sub-ladder ok 3 1 
+exists_isTriangle_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+diagramWeight_eq_zero_of_le_succ_step1 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+exists_inner_triangleReversedLift_eq_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+integral_transposedChain_mul_weightedChain_step4 sub-ladder ok 3 1 
+map_transposedChain_le_gridLevelForms_step1 sub-ladder ok 3 1 
+hcParameter_sub_one_step4 sub-ladder ok 5 1 
+exists_flipPoly_map_conj_eq_step2 sub-ladder FAIL 3 2 INFRA lean exited 134 without errors (killed?)
+norm_dotProduct_mulVec_le_of_isDualPairing_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+edges_last_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+exists_forall_diagonalPeriodForm_ne_zero_step2 sub-ladder ok 3 1 
+edges_last_step3 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+stdLevelIndex_lastLevel_eq_prod_step3 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+integral_transposedChain_mul_weightedChain_step5 sub-ladder ok 3 1 
+boxes_lastPathColumns_le_natB_mul_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+norm_dotProduct_mulVec_le_of_isDualPairing_step3 sub-ladder ok 3 1 
+add_diagramWeight_mem_Icc_of_interlace_step5 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+formRep_transposedChain_eq_self_step3 sub-ladder ok 4 1 
+liftDenominator_smul_lastPathEdgeDatum_mem_raises_step3 sub-ladder ok 3 1 
+generator_inv_mul_normQ_mul_star_mem_step2 sub-ladder ok 3 1 
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+lastPathLevel_le_principalLevel_step6 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+boxes_lastPathColumns_le_natB_mul_step5 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+weylGauge_lastPathConjDelta_le_one_step5 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+natAbs_lastPathDetExp_le_step3 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+natAbs_lastPathDetExp_le_step2 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+weylNormSq_le_of_dualPairing_step2 sub-ladder ok 3 1 
+card_stdClasses_lastPathLevel_le_step2 sub-ladder FAIL 5 1 INFRA lean exited 134 without errors (killed?)
+weylNormSq_lastPathConjDelta_le_step4 sub-ladder ok 3 1 
+exists_span_short_lifts_eq_top_step4 sub-ladder ok 3 1 
+lastPathLevel_le_principalLevel_step5 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+differentiable_apply_bind₁_pow_smul_step4 sub-ladder ok 3 1 
+liftDenominator_smul_lastPathEdgeDatum_mem_raises_step4 sub-ladder ok 3 1 
+differentiable_apply_bind₁_pow_smul_step2 sub-ladder ok 3 1 
+exists_span_short_lifts_eq_top_step3 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+vectorKernel_equivariant_step2 sub-ladder ok 4 1 
+fixedByOuterLevels_lastPathConjDelta_step3 sub-ladder ok 3 1 
+vectorKernel_equivariant_step8 sub-ladder ok 3 1 
+lastPathKernel_omega_lastPathEdgeDatum_step3 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step5 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+integral_modKernel_stackedDetProd_step1 sub-ladder FAIL 4 1 INFRA lean exited 134 without errors (killed?)
+fixedByOuterLevels_lastPathConjDelta_step4 sub-ladder FAIL 3 1 INFRA lean exited 134 without errors (killed?)
+integral_modKernel_stackedDetProd_step3 sub-ladder ok 3 1 
+span_isShort_eq_top_gridLevelForms_step1 sub-ladder ok 6 1 
+DONE
+43 unsolved steps in ladders with <= 2 left
+_step4 sub-ladder ok 3 0 
+negCount_gridSigns_add_step1 sub-ladder ok 5 0 
+exists_conj_modKernel_leftPair_eq_step4 sub-ladder ok 4 0 
+of_norm_sq_mul_card_pow_eq_one_step1 sub-ladder ok 3 0 
+exists_equalRankThetaRatio_add_plane_step5 sub-ladder ok 5 0 
+pairWeil_flipScalar_step1 sub-ladder ok 3 0 
+isSharp_pointDatum_step2 sub-ladder ok 3 0 
+exists_flipPoly_map_conj_eq_step2 sub-ladder ok 3 0 
+exists_isTriangle_step1 sub-ladder ok 4 0 
+exists_squareLaw_triangleReversedLift_step1 sub-ladder ok 4 0 
+exists_inner_triangleTransposedLift_eq_step2 sub-ladder ok 3 0 
+triangleGLCard_false_eq_prod_step1 sub-ladder ok 5 0 
+exists_inner_triangleTransposedLift_eq_step1 sub-ladder ok 4 0 
+pairWeil_flipScalar_step5 sub-ladder ok 3 0 
+exists_squareLaw_triangleReversedLift_step4 sub-ladder ok 4 0 
+modKernel_single_sum_left_step1 sub-ladder ok 3 1 
+exists_inner_triangleLift_eq_step2 sub-ladder ok 3 0 
+exists_inner_triangleReversedLift_eq_step2 sub-ladder ok 3 0 
+stdLevelIndex_lastLevel_eq_prod_step3 sub-ladder ok 3 0 
+stdLevelIndex_lastLevel_eq_prod_step1 sub-ladder ok 4 0 
+diagramWeight_eq_zero_of_le_succ_step1 sub-ladder ok 3 0 
+edges_last_step1 sub-ladder ok 4 0 
+lowerChainAtLevel_injective_step9 sub-ladder ok 3 0 
+lastPathLevel_le_principalLevel_step5 sub-ladder ok 4 0 
+lastPathLevel_le_principalLevel_step6 sub-ladder ok 3 0 
+natAbs_lastPathDetExp_le_step3 sub-ladder ok 3 0 
+add_diagramWeight_mem_Icc_of_interlace_step5 sub-ladder ok 3 0 
+edges_last_step3 sub-ladder ok 3 0 
+boxes_lastPathColumns_le_natB_mul_step2 sub-ladder ok 3 0 
+boxes_lastPathColumns_le_natB_mul_step5 sub-ladder ok 3 0 
+lastPathKernel_omega_lastPathEdgeDatum_step3 sub-ladder ok 3 0 
+norm_dotProduct_mulVec_le_of_isDualPairing_step1 sub-ladder ok 3 1 
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step2 sub-ladder ok 3 0 
+exists_quotMeasure_mul_eq_mul_integral_pairTheta_step6 sub-ladder FAIL 3 1 line 50: (lean.invalidField): Invalid field `character`: The environment does no
+card_stdClasses_lastPathLevel_le_step2 sub-ladder ok 5 0 
+fixedByOuterLevels_lastPathConjDelta_step4 sub-ladder ok 3 0 
+weylGauge_lastPathConjDelta_le_one_step5 sub-ladder ok 3 0 
+exists_span_short_lifts_eq_top_step3 sub-ladder ok 4 0 
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step5 sub-ladder ok 3 0 
+modKernel_single_sum_left_step7 sub-ladder ok 3 2 
+exists_squareLaw_triangleTransposedLift_step5 sub-ladder ok 4 1 
+natAbs_lastPathDetExp_le_step2 sub-ladder ok 3 1 
+integral_modKernel_stackedDetProd_step1 sub-ladder ok 4 0 
+DONE

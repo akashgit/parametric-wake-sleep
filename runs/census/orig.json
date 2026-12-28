@@ -1,0 +1,710 @@
+{
+ "files": 175187,
+ "header_chars": 126476756,
+ "all": {
+  "decls": 1065486,
+  "theorems": 818755,
+  "chars": 635255597,
+  "theorem_chars": 576864752,
+  "statement_chars": 137633433,
+  "proof_chars": 417450380,
+  "unused_theorems": 23701,
+  "unused_chars": 9392613,
+  "single_use_theorems": 347563,
+  "single_use_chars": 301256087,
+  "kinds": {
+   "theorem": 784092,
+   "def": 212819,
+   "abbrev": 13202,
+   "lemma": 34663,
+   "example": 4662,
+   "structure": 8286,
+   "instance": 7598,
+   "inductive": 121,
+   "class": 43
+  }
+ },
+ "repeated_statements": {
+  "groups": 36681,
+  "extra_copies": 45775,
+  "extra_chars": 29752434,
+  "top": [
+   {
+    "n": 8,
+    "names": [
+     "exists_shift_div_monomial",
+     "transl_horizontal",
+     "exists_basis_isKS_symbol",
+     "heat_div_monomial"
+    ],
+    "size": 9143
+   },
+   {
+    "n": 12,
+    "names": [
+     "harmonicValue_translate_dvd_unit",
+     "_root_.GlobalTheory.T.detFactorDepthInChart_chart_independent",
+     "_root_.GlobalTheory.T.nonempty_tateIsometry_integralFramedPoint_chart",
+     "nonempty_unifChart"
+    ],
+    "size": 4897
+   },
+   {
+    "n": 48,
+    "names": [
+     "det_ne_zero_of_hasSig",
+     "det_ne_zero_of_hasSig",
+     "det_ne_zero_of_hasSig",
+     "det_ne_zero_of_hasSig"
+    ],
+    "size": 1021
+   },
+   {
+    "n": 5,
+    "names": [
+     "glue_holds_var",
+     "glue_holds_var",
+     "glue_holds_var",
+     "glue_holds_var"
+    ],
+    "size": 7320
+   },
+   {
+    "n": 3,
+    "names": [
+     "exists_endo_spread_specialise",
+     "_root_.GlobalTheory.T.exists_abelian_endomorphism_spread_specialise",
+     "exists_spread_specialise"
+    ],
+    "size": 13670
+   },
+   {
+    "n": 7,
+    "names": [
+     "coreBaseFrames_eq_modelFrames_enlargedCoefficientBase",
+     "UpperTheory.localCuspNorms_indep_of_base_same_pre",
+     "UpperTheory.extVecPairing_indep_of_base_same_pre",
+     "UpperTheory.pointEquiv_family_transport_of_same_pre"
+    ],
+    "size": 4548
+   },
+   {
+    "n": 16,
+    "names": [
+     "proof",
+     "proof",
+     "proof",
+     "proof"
+    ],
+    "size": 1807
+   },
+   {
+    "n": 7,
+    "names": [
+     "exists_secB_isUnit_const",
+     "_root_.GlobalTheory.T.unitPart_periods_constant_along_tangent",
+     "_root_.GlobalTheory.T.exists_shifted_section_div_monomial_over_chart",
+     "_root_.GlobalTheory.T.exists_bundleSection_unit_at_closedPoint_torusChart"
+    ],
+    "size": 4195
+   },
+   {
+    "n": 2,
+    "names": [
+     "fbId",
+     "fbId"
+    ],
+    "size": 20488
+   },
+   {
+    "n": 18,
+    "names": [
+     "totDisc_quot",
+     "totDisc_quot",
+     "totDisc_quot",
+     "totDisc_quot"
+    ],
+    "size": 1098
+   },
+   {
+    "n": 6,
+    "names": [
+     "phi_condition_of_finite_cohomology",
+     "phi_condition_of_finite_cohomology",
+     "phi_condition_of_finite_cohomology",
+     "phi_condition_of_finite_cohomology"
+    ],
+    "size": 3486
+   },
+   {
+    "n": 3,
+    "names": [
+     "main",
+     "main",
+     "main"
+    ],
+    "size": 8021
+   },
+   {
+    "n": 2,
+    "names": [
+     "haar_chart_formula",
+     "_root_.GlobalTheory.T.haar_specialUnitary_product_chart_formula"
+    ],
+    "size": 15760
+   },
+   {
+    "n": 2,
+    "names": [
+     "io_eq_phase_smul_ofCore",
+     "io_eq_phase_smul_core"
+    ],
+    "size": 15693
+   },
+   {
+    "n": 4,
+    "names": [
+     "heckeKernelCoset",
+     "_root_.GlobalTheory.T.exists_heckeKernel_coset_framedPoint",
+     "GlobalTheory.HeckeGenConst.generator_constant",
+     "exists_coset_frBor_of_lift"
+    ],
+    "size": 5221
+   },
+   {
+    "n": 6,
+    "names": [
+     "annihilate",
+     "_root_.GlobalTheory.T.wachN_invQPow_gamma_stable",
+     "image",
+     "_root_.GlobalTheory.T.wachExpansionLattice_graded_of_level_le"
+    ],
+    "size": 3100
+   },
+   {
+    "n": 3,
+    "names": [
+     "hensAA_holds",
+     "hensAA_holds",
+     "hensAA_holds"
+    ],
+    "size": 7103
+   },
+   {
+    "n": 24,
+    "names": [
+     "dual_torsionFree",
+     "sumT_injective",
+     "sumV_bijective",
+     "patV_bLie"
+    ],
+    "size": 617
+   },
+   {
+    "n": 5,
+    "names": [
+     "X_pow_dvd_entry",
+     "_root_.GlobalTheory.T.wachLevelExpansionLaws_of_rootsOfUnity",
+     "_root_.GlobalTheory.T.wachLevel_expansion_at_root_of_unity",
+     "lev_at_root_of_unity"
+    ],
+    "size": 3535
+   },
+   {
+    "n": 4,
+    "names": [
+     "core",
+     "core",
+     "core",
+     "core"
+    ],
+    "size": 4664
+   },
+   {
+    "n": 7,
+    "names": [
+     "isVtOver_conj_pull_of_isTransPull",
+     "harmonic_value_normPull",
+     "_root_.GlobalTheory.T.exists_mulEquiv_uniformisedPoints_universal",
+     "_root_.GlobalTheory.T.iInf_theta_generators_le_local_depth_prime_to_level"
+    ],
+    "size": 2328
+   },
+   {
+    "n": 2,
+    "names": [
+     "g_height",
+     "_root_.GlobalTheory.T.cusp_intersection_height"
+    ],
+    "size": 13859
+   },
+   {
+    "n": 3,
+    "names": [
+     "densApprox_lc",
+     "densApprox_lc",
+     "densApprox_lc"
+    ],
+    "size": 6462
+   },
+   {
+    "n": 5,
+    "names": [
+     "kerTh_common_op",
+     "readB_tup",
+     "readB_rep",
+     "continuous_tensFlip"
+    ],
+    "size": 3218
+   },
+   {
+    "n": 2,
+    "names": [
+     "exists_continuous_latBasis_of_arc",
+     "_root_.GlobalTheory.T.exists_continuous_period_lattice_basis_arc"
+    ],
+    "size": 12629
+   }
+  ]
+ },
+ "repeated_proofs": {
+  "groups": 17584,
+  "extra_copies": 24673,
+  "extra_chars": 6376134,
+  "top": [
+   {
+    "n": 3,
+    "names": [
+     "cnt_meas",
+     "cnt_meas",
+     "cnt_meas"
+    ],
+    "psize": 5022
+   },
+   {
+    "n": 2,
+    "names": [
+     "ChartResidueDegree.proof",
+     "ChartResidueDegreeAlgClosed.proof"
+    ],
+    "psize": 9392
+   },
+   {
+    "n": 5,
+    "names": [
+     "exists_char",
+     "exists_char",
+     "exists_char",
+     "exists_char"
+    ],
+    "psize": 2315
+   },
+   {
+    "n": 3,
+    "names": [
+     "induced_eq",
+     "induced_eq",
+     "induced_eq"
+    ],
+    "psize": 4098
+   },
+   {
+    "n": 28,
+    "names": [
+     "normV_under_pow",
+     "normV_under_eq",
+     "UpperTheory.CBC.NormPowerUnderPlace.normV_under",
+     "normV_under"
+    ],
+    "psize": 301
+   },
+   {
+    "n": 5,
+    "names": [
+     "frob_dual",
+     "frob_dual",
+     "frob_dual",
+     "frob_dual"
+    ],
+    "psize": 1981
+   },
+   {
+    "n": 2,
+    "names": [
+     "levi_core",
+     "levi_core"
+    ],
+    "psize": 7704
+   },
+   {
+    "n": 4,
+    "names": [
+     "exists_witt_series_inverse_formalGroup_iso_short",
+     "exists_witt_series_inverse_formalGroup_iso",
+     "exists_witt_series_inverse_formalGroup_iso",
+     "exists_witt_series_inverse_formalGroup_iso"
+    ],
+    "psize": 2465
+   },
+   {
+    "n": 2,
+    "names": [
+     "moves_gen",
+     "moves_generate_lattices"
+    ],
+    "psize": 7135
+   },
+   {
+    "n": 4,
+    "names": [
+     "beInt_aesm",
+     "beInt_aesm",
+     "beInt_aesm",
+     "beInt_aesm"
+    ],
+    "psize": 2345
+   },
+   {
+    "n": 4,
+    "names": [
+     "chars_of_red",
+     "chars_of_red",
+     "chars_of_red",
+     "chars_of_red"
+    ],
+    "psize": 2342
+   },
+   {
+    "n": 3,
+    "names": [
+     "dense_hasCompactSupport",
+     "dense_hasCompactSupport",
+     "dense_hasCompactSupport"
+    ],
+    "psize": 3460
+   },
+   {
+    "n": 2,
+    "names": [
+     "keptPair_bounds",
+     "pairS_at"
+    ],
+    "psize": 6865
+   },
+   {
+    "n": 13,
+    "names": [
+     "continuous_ofMixed",
+     "continuous_ofMixed",
+     "continuous_ofMixed",
+     "continuous_symm"
+    ],
+    "psize": 562
+   },
+   {
+    "n": 6,
+    "names": [
+     "cyc_ine",
+     "cyc_ine",
+     "cyc_ine",
+     "cyc_ine"
+    ],
+    "psize": 1332
+   },
+   {
+    "n": 2,
+    "names": [
+     "sizeRows_of",
+     "sizeRows_of"
+    ],
+    "psize": 6528
+   },
+   {
+    "n": 11,
+    "names": [
+     "boxFun_mem_SB",
+     "box_mem_SB",
+     "box_mem_SB",
+     "sb_boxFun"
+    ],
+    "psize": 636
+   },
+   {
+    "n": 2,
+    "names": [
+     "CompanionTheory.Rg.BcB.G3.locDict_pf",
+     "PositivityTheory.Rg.BcB.G3.locDict_pf"
+    ],
+    "psize": 6349
+   },
+   {
+    "n": 2,
+    "names": [
+     "CompanionTheory.Rg.BcB.G3.baseFrame_pf",
+     "PositivityTheory.Rg.BcB.G3.baseFrame_pf"
+    ],
+    "psize": 6314
+   },
+   {
+    "n": 14,
+    "names": [
+     "mul_mem_intAE'",
+     "mul_mem_intAE",
+     "mul_int",
+     "mul_mem_intAE'"
+    ],
+    "psize": 481
+   },
+   {
+    "n": 2,
+    "names": [
+     "integrable_of_growth",
+     "integrable_of_growth"
+    ],
+    "psize": 6129
+   },
+   {
+    "n": 2,
+    "names": [
+     "thetaLift_approx_of",
+     "theta_lift_approx_of_approx_data"
+    ],
+    "psize": 6042
+   },
+   {
+    "n": 3,
+    "names": [
+     "not_linked",
+     "not_linked",
+     "not_linked"
+    ],
+    "psize": 2944
+   },
+   {
+    "n": 2,
+    "names": [
+     "pair_multiplicity_one_ramified",
+     "pair_multiplicity_one_ramified"
+    ],
+    "psize": 5709
+   },
+   {
+    "n": 2,
+    "names": [
+     "fib_of_ratio",
+     "fib_of_ratio"
+    ],
+    "psize": 5703
+   }
+  ]
+ },
+ "by_lib": {
+  "CompanionTheory": {
+   "decls": 11771,
+   "theorems": 9419,
+   "chars": 6993865,
+   "theorem_chars": 6496906,
+   "statement_chars": 1406482,
+   "proof_chars": 4871971,
+   "unused_theorems": 133,
+   "unused_chars": 49756,
+   "single_use_theorems": 3245,
+   "single_use_chars": 2690386,
+   "kinds": {
+    "theorem": 8970,
+    "def": 2154,
+    "lemma": 449,
+    "abbrev": 84,
+    "instance": 42,
+    "structure": 67,
+    "example": 4,
+    "inductive": 1
+   }
+  },
+  "Development": {
+   "decls": 696349,
+   "theorems": 562329,
+   "chars": 461260769,
+   "theorem_chars": 429299104,
+   "statement_chars": 108684960,
+   "proof_chars": 304821980,
+   "unused_theorems": 12246,
+   "unused_chars": 5161522,
+   "single_use_theorems": 248288,
+   "single_use_chars": 232699432,
+   "kinds": {
+    "theorem": 548600,
+    "def": 112584,
+    "abbrev": 8264,
+    "lemma": 13729,
+    "example": 3758,
+    "structure": 5277,
+    "instance": 4035,
+    "class": 27,
+    "inductive": 75
+   }
+  },
+  "Formalism": {
+   "decls": 240346,
+   "theorems": 162118,
+   "chars": 109199307,
+   "theorem_chars": 90571855,
+   "statement_chars": 18034972,
+   "proof_chars": 69027812,
+   "unused_theorems": 7991,
+   "unused_chars": 2937980,
+   "single_use_theorems": 63942,
+   "single_use_chars": 44503845,
+   "kinds": {
+    "theorem": 148219,
+    "def": 71083,
+    "structure": 2323,
+    "abbrev": 3095,
+    "instance": 1342,
+    "lemma": 13899,
+    "example": 343,
+    "inductive": 38,
+    "class": 4
+   }
+  },
+  "GroundTheory": {
+   "decls": 75573,
+   "theorems": 54211,
+   "chars": 36540486,
+   "theorem_chars": 31481467,
+   "statement_chars": 5929800,
+   "proof_chars": 23983561,
+   "unused_theorems": 2519,
+   "unused_chars": 781244,
+   "single_use_theorems": 20070,
+   "single_use_chars": 12644330,
+   "kinds": {
+    "def": 17425,
+    "theorem": 52111,
+    "example": 515,
+    "abbrev": 1207,
+    "instance": 1864,
+    "lemma": 2100,
+    "structure": 339,
+    "class": 9,
+    "inductive": 3
+   }
+  },
+  "Lemmata": {
+   "decls": 251,
+   "theorems": 245,
+   "chars": 287940,
+   "theorem_chars": 284735,
+   "statement_chars": 108374,
+   "proof_chars": 172269,
+   "unused_theorems": 0,
+   "unused_chars": 0,
+   "single_use_theorems": 22,
+   "single_use_chars": 12438,
+   "kinds": {
+    "theorem": 176,
+    "def": 6,
+    "lemma": 69
+   }
+  },
+  "Main.lean": {
+   "decls": 5,
+   "theorems": 5,
+   "chars": 337,
+   "theorem_chars": 337,
+   "statement_chars": 133,
+   "proof_chars": 39,
+   "unused_theorems": 5,
+   "unused_chars": 337,
+   "single_use_theorems": 0,
+   "single_use_chars": 0,
+   "kinds": {
+    "theorem": 5
+   }
+  },
+  "PositivityTheory": {
+   "decls": 4749,
+   "theorems": 2702,
+   "chars": 1944531,
+   "theorem_chars": 1594557,
+   "statement_chars": 293745,
+   "proof_chars": 1243634,
+   "unused_theorems": 44,
+   "unused_chars": 24331,
+   "single_use_theorems": 973,
+   "single_use_chars": 660043,
+   "kinds": {
+    "def": 1853,
+    "abbrev": 76,
+    "theorem": 2633,
+    "structure": 45,
+    "lemma": 69,
+    "instance": 68,
+    "example": 3,
+    "inductive": 2
+   }
+  },
+  "ReciprocityTheory": {
+   "decls": 36434,
+   "theorems": 27722,
+   "chars": 19027442,
+   "theorem_chars": 17135382,
+   "statement_chars": 3174769,
+   "proof_chars": 13328963,
+   "unused_theorems": 762,
+   "unused_chars": 437344,
+   "single_use_theorems": 11022,
+   "single_use_chars": 8045449,
+   "kinds": {
+    "theorem": 23374,
+    "def": 7710,
+    "structure": 235,
+    "lemma": 4348,
+    "abbrev": 476,
+    "instance": 247,
+    "example": 39,
+    "inductive": 2,
+    "class": 3
+   }
+  },
+  "Statements.lean": {
+   "decls": 4,
+   "theorems": 0,
+   "chars": 511,
+   "theorem_chars": 0,
+   "statement_chars": 0,
+   "proof_chars": 0,
+   "unused_theorems": 0,
+   "unused_chars": 0,
+   "single_use_theorems": 0,
+   "single_use_chars": 0,
+   "kinds": {
+    "def": 4
+   }
+  },
+  "Supplements": {
+   "decls": 4,
+   "theorems": 4,
+   "chars": 409,
+   "theorem_chars": 409,
+   "statement_chars": 198,
+   "proof_chars": 151,
+   "unused_theorems": 1,
+   "unused_chars": 99,
+   "single_use_theorems": 1,
+   "single_use_chars": 164,
+   "kinds": {
+    "theorem": 4
+   }
+  }
+ },
+ "theorem_size_quantiles": {
+  "0.1": 120,
+  "0.25": 197,
+  "0.5": 391,
+  "0.75": 805,
+  "0.9": 1635,
+  "0.99": 4590,
+  "0.999": 8269
+ }
+}
