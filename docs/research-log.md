@@ -1564,3 +1564,17 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 > - **Controls for der1 `exists_functional_equation_exponentSeries`:** Opus alone with 8 rounds failed, and Opus proving its own teach2 sub-ladder failed. But **Opus with 4 more rounds of Lean feedback on the stuck step proved it.** So the theorem is not beyond Opus. Cost: $9.3 for one theorem's controls.
 > - **Correction to 15:55:** the base prover (retry, no practice) has since cracked 3 never-proved stuck steps, one of them alone (der1 `taylorAtZero_prod_comp_mul_step1`, which completes a second stuck ladder). New cracks do not come only from trained models. 16:30 snapshot at 128 samples: bpc3 9 cracked of 237 steps (2 new), retry 6 of 227 (3 new), der specialist 5 of 41 (2 new).
 > - **Change of design.** Every cracked stuck step now gets the cheap Opus controls first: (b) 4 more Opus rounds on the step, then (c) Opus proving the teach2 sub-ladder, but only if (b) fails. A step or theorem counts as beyond Opus only if both fail (`scripts/analysis/step_controls.py`, `p2_controls.py`). Running on the 12 cracked steps (~$1–2 each). The second P2 theorem (taylorAtZero) is assembled, and its audit and controls are running.
+
+> [!success] 2026-12-29, 19:30 — Long Opus sessions: offloading stuck steps saves half the Opus budget and 60% of the context at no loss; clutter does not hurt (yet)
+> Following the user's point that practice in weights keeps the stuck-step mess out of the API model's context, one real Opus conversation (`claude -p --resume`) worked through 25–29 ladder steps of a file, in three versions on identical step sequences (5 files, 130 steps): **retry** (up to 4 rounds in context; failures stay), **offload** (one try; a failure is dropped and goes to the apprentices), **offload + proof** (the same, but the helper's verified proof comes back into the context).
+>
+> | | Opus first try | steps proved (Opus + helper) | Opus calls | output tokens | final context | cost |
+> |---|---|---|---|---|---|---|
+> | retry in context | 90 | 103 | 231 | 511k | 134k | $17.63 |
+> | offload | 76 | 97 (76 + 21) | 130 | 356k | 55k | $10.40 |
+> | offload + proof | 84 | 101 (84 + 17) | 130 | 250k | 52k | $7.83 |
+>
+> - **Same result, much lighter Opus:** offload + proof proves as many steps as retrying (101 vs 103; paired 5 : 7, p = 0.77) with 44% fewer Opus calls, half the output tokens, 61% less context and 56% lower cost.
+> - **Clutter did not hurt at these lengths** (contexts up to ~260k tokens). Retrying in context *helped* later steps when the helper's proof was hidden (first try 15 : 2 paired, p = 0.002); returning the proof closes most of the gap (9 : 3, p = 0.15). The history is useful mainly because it holds proofs of earlier steps (and maybe Lean's lessons about the local library).
+> - **Design lesson:** offload the mess, return the knowledge. The regime where pollution should bite (contexts near the window, compaction) needs sessions 3–5× longer.
+> - Cost note: `claude -p` reports total_cost_usd cumulatively over resumed or forked sessions; each call's own cost is the difference (ledger corrected).

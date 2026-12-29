@@ -1,0 +1,83 @@
+der1 New/Derivatives/Vacuum/TightFrames.lean: 19 ladders, session of 27 steps (7 Opus-stuck, 2 cracked in P1)
+intro session bf34bd51-ddaa-4d87-8fcc-68d997c5cb23
+offload_proof 0 finiteImage_coe_mem_step1  FAIL rounds 1 ctx 17k
+offload 0 finiteImage_coe_mem_step1  FAIL rounds 1 ctx 35k
+offload_proof 1 finiteImage_coe_mem_step2 stuck FAIL rounds 1 ctx 17k
+offload 1 finiteImage_coe_mem_step2 stuck FAIL rounds 1 ctx 17k
+offload_proof 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 17k
+offload 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 17k
+retry 0 finiteImage_coe_mem_step1  ok rounds 2 ctx 17k
+retry 1 finiteImage_coe_mem_step2 stuck ok rounds 1 ctx 22k
+retry 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 24k
+offload 3 taylorAtZero_prod_comp_mul_step1 stuck ok rounds 1 ctx 41k
+offload_proof 3 taylorAtZero_prod_comp_mul_step1 stuck FAIL rounds 1 ctx 42k
+offload 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 38k
+offload 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 40k
+offload_proof 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 20k
+offload_proof 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 22k
+offload_proof 6 taylorAtZero_prod_comp_mul_step4  FAIL rounds 1 ctx 23k
+offload 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 41k
+offload_proof 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 23k
+offload 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 47k
+offload_proof 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 24k
+offload 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 49k
+offload_proof 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 29k
+offload 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 54k
+offload_proof 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 1 ctx 30k
+offload 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 1 ctx 55k
+offload_proof 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 1 ctx 62k
+offload_proof 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 30k
+offload 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 1 ctx 55k
+offload_proof 13 sum_mul_conj_mem_quadInt_step1  ok rounds 1 ctx 31k
+offload 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 55k
+offload 13 sum_mul_conj_mem_quadInt_step1  ok rounds 1 ctx 57k
+offload_proof 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 1 ctx 67k
+offload_proof 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 33k
+offload 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 1 ctx 59k
+offload_proof 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 34k
+offload_proof 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 35k
+offload 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 59k
+offload_proof 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 1 ctx 35k
+offload 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 60k
+offload_proof 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 1 ctx 35k
+offload 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 61k
+offload 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 1 ctx 61k
+offload_proof 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 36k
+offload 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 1 ctx 61k
+offload_proof 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 37k
+offload_proof 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 1 ctx 39k
+offload_proof 23 span_vacuumRoot_eq_step4  FAIL rounds 1 ctx 39k
+offload 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 62k
+retry 3 taylorAtZero_prod_comp_mul_step1 stuck ok rounds 4 ctx 27k
+offload_proof 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 39k
+offload 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 64k
+offload_proof 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 40k
+offload 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 1 ctx 65k
+offload 23 span_vacuumRoot_eq_step4  FAIL rounds 1 ctx 65k
+retry 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 94k
+offload_proof 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 40k
+retry 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 97k
+offload 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 65k
+offload 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 65k
+offload 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 66k
+retry 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 97k
+retry 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 104k
+retry 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 106k
+retry 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 111k
+retry 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 4 ctx 112k
+retry 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 4 ctx 125k
+retry 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 132k
+retry 13 sum_mul_conj_mem_quadInt_step1  ok rounds 1 ctx 133k
+retry 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 4 ctx 135k
+retry 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 138k
+retry 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 139k
+retry 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 140k
+retry 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 4 ctx 141k
+retry 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 4 ctx 145k
+retry 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 147k
+retry 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 150k
+retry 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 4 ctx 150k
+retry 23 span_vacuumRoot_eq_step4  ok rounds 2 ctx 155k
+retry 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 157k
+retry 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 157k
+retry 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 158k

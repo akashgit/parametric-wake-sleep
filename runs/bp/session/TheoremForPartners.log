@@ -1,0 +1,77 @@
+det1 New/Determinant/Exchange/TheoremForPartners.lean: 20 ladders, session of 25 steps (3 Opus-stuck, 1 cracked in P1)
+intro session 570a7cac-935c-4e8e-bae4-c47696f78b60
+offload_proof 0 exists_rowColExchangeIdentity_of_even_rank_step1 stuck FAIL rounds 1 ctx 21k
+offload 0 exists_rowColExchangeIdentity_of_even_rank_step1 stuck FAIL rounds 1 ctx 43k
+offload_proof 1 exists_rowColExchangeIdentity_of_even_rank_step2  ok rounds 1 ctx 21k
+retry 0 exists_rowColExchangeIdentity_of_even_rank_step1 stuck FAIL rounds 4 ctx 42k
+offload 1 exists_rowColExchangeIdentity_of_even_rank_step2  ok rounds 1 ctx 42k
+retry 1 exists_rowColExchangeIdentity_of_even_rank_step2  ok rounds 1 ctx 29k
+offload_proof 2 exists_rowColExchangeIdentity_of_even_rank_step3  ok rounds 1 ctx 26k
+offload_proof 3 exists_rowColExchangeIdentity_of_even_rank_step4  ok rounds 1 ctx 29k
+offload 2 exists_rowColExchangeIdentity_of_even_rank_step3  FAIL rounds 1 ctx 32k
+retry 2 exists_rowColExchangeIdentity_of_even_rank_step3  FAIL rounds 4 ctx 33k
+offload_proof 4 exists_rowColExchangeIdentity_of_even_rank_step5  ok rounds 1 ctx 34k
+offload 3 exists_rowColExchangeIdentity_of_even_rank_step4  FAIL rounds 1 ctx 32k
+offload_proof 5 exists_rowColExchangeIdentity_of_even_rank_step6  FAIL rounds 1 ctx 34k
+offload_proof 6 exists_rowColExchangeIdentity_of_even_rank_step7  ok rounds 1 ctx 34k
+retry 3 exists_rowColExchangeIdentity_of_even_rank_step4  FAIL rounds 4 ctx 40k
+offload_proof 7 exists_rowColExchangeIdentity_of_even_rank_step8  FAIL rounds 1 ctx 37k
+offload 4 exists_rowColExchangeIdentity_of_even_rank_step5  FAIL rounds 1 ctx 32k
+offload_proof 8 adjointDatum_step1  ok rounds 1 ctx 43k
+retry 4 exists_rowColExchangeIdentity_of_even_rank_step5  ok rounds 1 ctx 51k
+offload_proof 9 adjointDatum_step2 stuck FAIL rounds 1 ctx 43k
+offload 5 exists_rowColExchangeIdentity_of_even_rank_step6  FAIL rounds 1 ctx 32k
+offload_proof 10 adjointDatum_step3  ok rounds 1 ctx 43k
+offload_proof 11 neg_mem_flipSpace_Gamma_iff_step1  ok rounds 1 ctx 45k
+offload_proof 12 neg_mem_flipSpace_Gamma_iff_step2 stuck FAIL rounds 1 ctx 45k
+offload 6 exists_rowColExchangeIdentity_of_even_rank_step7  ok rounds 1 ctx 32k
+offload_proof 13 neg_mem_flipSpace_Gamma_iff_step3  ok rounds 1 ctx 45k
+offload_proof 14 neg_mem_flipSpace_Gamma_iff_step4  ok rounds 1 ctx 46k
+offload_proof 15 exists_localDatum_adjointDatum_eq_smul_step1  FAIL rounds 1 ctx 51k
+retry 5 exists_rowColExchangeIdentity_of_even_rank_step6  ok rounds 4 ctx 53k
+offload_proof 16 exists_localDatum_adjointDatum_eq_smul_step2  ok rounds 1 ctx 51k
+retry 6 exists_rowColExchangeIdentity_of_even_rank_step7  ok rounds 1 ctx 65k
+offload 7 exists_rowColExchangeIdentity_of_even_rank_step8  FAIL rounds 1 ctx 39k
+offload_proof 17 exists_localDatum_adjointDatum_eq_smul_step3  ok rounds 1 ctx 53k
+offload 8 adjointDatum_step1  ok rounds 1 ctx 44k
+offload 9 adjointDatum_step2 stuck FAIL rounds 1 ctx 44k
+offload 10 adjointDatum_step3  ok rounds 1 ctx 44k
+offload_proof 18 exists_localDatum_adjointDatum_eq_smul_step4  FAIL rounds 1 ctx 55k
+offload 11 neg_mem_flipSpace_Gamma_iff_step1  ok rounds 1 ctx 46k
+offload 12 neg_mem_flipSpace_Gamma_iff_step2 stuck FAIL rounds 1 ctx 47k
+offload_proof 19 exists_localDatum_adjointDatum_eq_smul_step5  FAIL rounds 1 ctx 54k
+offload 13 neg_mem_flipSpace_Gamma_iff_step3  ok rounds 1 ctx 47k
+offload_proof 20 exists_localDatum_adjointDatum_eq_smul_step6  ok rounds 1 ctx 55k
+offload 14 neg_mem_flipSpace_Gamma_iff_step4  ok rounds 1 ctx 48k
+offload_proof 21 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step1  ok rounds 1 ctx 60k
+offload 15 exists_localDatum_adjointDatum_eq_smul_step1  FAIL rounds 1 ctx 53k
+retry 7 exists_rowColExchangeIdentity_of_even_rank_step8  FAIL rounds 4 ctx 66k
+offload_proof 22 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step2  ok rounds 1 ctx 62k
+offload 16 exists_localDatum_adjointDatum_eq_smul_step2  ok rounds 1 ctx 53k
+retry 8 adjointDatum_step1  ok rounds 1 ctx 82k
+offload_proof 23 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step3  ok rounds 1 ctx 63k
+offload 17 exists_localDatum_adjointDatum_eq_smul_step3  ok rounds 1 ctx 55k
+offload_proof 24 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step4  FAIL rounds 1 ctx 66k
+offload 18 exists_localDatum_adjointDatum_eq_smul_step4  FAIL rounds 1 ctx 57k
+offload 19 exists_localDatum_adjointDatum_eq_smul_step5  FAIL rounds 1 ctx 56k
+offload 20 exists_localDatum_adjointDatum_eq_smul_step6  ok rounds 1 ctx 56k
+retry 9 adjointDatum_step2 stuck FAIL rounds 4 ctx 82k
+offload 21 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step1  ok rounds 1 ctx 62k
+retry 10 adjointDatum_step3  ok rounds 1 ctx 87k
+offload 22 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step2  ok rounds 1 ctx 63k
+retry 11 neg_mem_flipSpace_Gamma_iff_step1  ok rounds 1 ctx 89k
+offload 23 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step3  ok rounds 1 ctx 65k
+offload 24 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step4  FAIL rounds 1 ctx 67k
+retry 12 neg_mem_flipSpace_Gamma_iff_step2 stuck FAIL rounds 4 ctx 89k
+retry 13 neg_mem_flipSpace_Gamma_iff_step3  ok rounds 1 ctx 95k
+retry 14 neg_mem_flipSpace_Gamma_iff_step4  ok rounds 1 ctx 95k
+retry 15 exists_localDatum_adjointDatum_eq_smul_step1  FAIL rounds 4 ctx 100k
+retry 16 exists_localDatum_adjointDatum_eq_smul_step2  ok rounds 1 ctx 107k
+retry 17 exists_localDatum_adjointDatum_eq_smul_step3  ok rounds 1 ctx 108k
+retry 18 exists_localDatum_adjointDatum_eq_smul_step4  FAIL rounds 4 ctx 110k
+retry 19 exists_localDatum_adjointDatum_eq_smul_step5  FAIL rounds 4 ctx 116k
+retry 20 exists_localDatum_adjointDatum_eq_smul_step6  ok rounds 1 ctx 122k
+retry 21 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step1  ok rounds 1 ctx 128k
+retry 22 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step2  ok rounds 1 ctx 129k
+retry 23 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step3  ok rounds 1 ctx 131k
+retry 24 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step4  FAIL rounds 4 ctx 133k

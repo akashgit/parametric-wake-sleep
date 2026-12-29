@@ -2915,12 +2915,503 @@
 {"t": "2026-12-29T22:08:21Z", "cost": 0.2900094, "effort": "high", "out": 9770, "cw": 17480, "cr": 35967, "inp": 4, "tag": "step_controls"}
 {"t": "2026-12-29T22:12:44Z", "cost": 0.9749764, "effort": "high", "out": 43562, "cw": 20360, "cr": 9642, "inp": 2, "tag": "step_controls"}
 {"t": "2026-12-29T22:15:30Z", "cost": 0.051588, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
-{"t": "2026-12-29T22:15:30Z", "cost": 0.103364, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
-{"t": "2026-12-29T22:15:30Z", "cost": 0.1057, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
-{"t": "2026-12-29T22:15:30Z", "cost": 0.1577, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
-{"t": "2026-12-29T22:18:07Z", "cost": 0.052668000000000006, "effort": "high", "out": 6, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_pilot"}
-{"t": "2026-12-29T22:18:45Z", "cost": 0.199559, "effort": "high", "out": 4265, "cw": 12315, "cr": 0, "inp": 4, "tag": "session_pilot"}
-{"t": "2026-12-29T22:18:47Z", "cost": 0.207219, "effort": "high", "out": 4648, "cw": 12315, "cr": 0, "inp": 4, "tag": "session_pilot"}
-{"t": "2026-12-29T22:19:03Z", "cost": 0.0991876, "effort": "high", "out": 1034, "cw": 4866, "cr": 7468, "inp": 4, "tag": "session_pilot"}
-{"t": "2026-12-29T22:19:14Z", "cost": 0.2875386, "effort": "high", "out": 1550, "cw": 9562, "cr": 7468, "inp": 4, "tag": "session_pilot"}
-{"t": "2026-12-29T22:19:20Z", "cost": 0.125035, "effort": "high", "out": 453, "cw": 2934, "cr": 10507, "inp": 4, "tag": "session_pilot"}
+{"t": "2026-12-29T22:15:30Z", "cost": 0.051776, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
+{"t": "2026-12-29T22:15:30Z", "cost": 0.002336, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
+{"t": "2026-12-29T22:15:30Z", "cost": 0.052, "effort": "low", "out": 0, "cw": 0, "cr": 0, "inp": 0, "tag": "session_test"}
+{"t": "2026-12-29T22:18:07Z", "cost": 0.052668000000000006, "effort": "high", "out": 6, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:18:45Z", "cost": 0.1469, "effort": "high", "out": 4265, "cw": 12315, "cr": 0, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:18:47Z", "cost": 0.1546, "effort": "high", "out": 4648, "cw": 12315, "cr": 0, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:03Z", "cost": 0.0465, "effort": "high", "out": 1034, "cw": 4866, "cr": 7468, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:14Z", "cost": 0.0803, "effort": "high", "out": 1550, "cw": 9562, "cr": 7468, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:20Z", "cost": 0.0258, "effort": "high", "out": 453, "cw": 2934, "cr": 10507, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:31Z", "cost": 0.0239, "effort": "high", "out": 618, "cw": 1623, "cr": 17030, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:41Z", "cost": 0.0445, "effort": "high", "out": 1054, "cw": 4303, "cr": 9648, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:19:51Z", "cost": 0.0242, "effort": "high", "out": 856, "cw": 675, "cr": 18653, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:20:06Z", "cost": 0.063, "effort": "high", "out": 2091, "cw": 3821, "cr": 10179, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:20:14Z", "cost": 0.0436, "effort": "high", "out": 1764, "cw": 886, "cr": 19328, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:20:34Z", "cost": 0.0529, "effort": "high", "out": 1547, "cw": 3853, "cr": 13441, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:20:52Z", "cost": 0.0807, "effort": "high", "out": 3386, "cw": 1794, "cr": 20214, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:21:04Z", "cost": 0.0382, "effort": "high", "out": 830, "cw": 3786, "cr": 13441, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:21:23Z", "cost": 0.0256, "effort": "high", "out": 883, "cw": 903, "cr": 17227, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:21:54Z", "cost": 0.0547, "effort": "high", "out": 2304, "cw": 994, "cr": 18130, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:23:01Z", "cost": 0.156, "effort": "high", "out": 7352, "cw": 1067, "cr": 18130, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:23:05Z", "cost": 0.2981, "effort": "high", "out": 13831, "cw": 3416, "cr": 22008, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:23:46Z", "cost": 0.1173, "effort": "high", "out": 3791, "cw": 7522, "cr": 19197, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:23:48Z", "cost": 0.1599, "effort": "high", "out": 4253, "cw": 13949, "cr": 25424, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:24:16Z", "cost": 0.0668, "effort": "high", "out": 1582, "cw": 5456, "cr": 39373, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:24:50Z", "cost": 0.0379, "effort": "high", "out": 1039, "cw": 1634, "cr": 44829, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:25:04Z", "cost": 0.0306, "effort": "high", "out": 780, "cw": 1146, "cr": 46463, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:25:16Z", "cost": 0.0255, "effort": "high", "out": 565, "cw": 929, "cr": 47609, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:25:30Z", "cost": 0.0295, "effort": "high", "out": 818, "cw": 691, "cr": 48538, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:25:49Z", "cost": 0.0305, "effort": "high", "out": 810, "cw": 891, "cr": 49229, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:26:23Z", "cost": 0.0661, "effort": "high", "out": 2573, "cw": 921, "cr": 50120, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:27:27Z", "cost": 0.153, "effort": "high", "out": 6458, "cw": 2715, "cr": 51041, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:28:07Z", "cost": 0.1259, "effort": "high", "out": 4134, "cw": 6488, "cr": 53756, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:28:36Z", "cost": 0.725, "effort": "high", "out": 34168, "cw": 7548, "cr": 19197, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:28:54Z", "cost": 0.1106, "effort": "high", "out": 3851, "cw": 4304, "cr": 60244, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:29:02Z", "cost": 0.0837, "effort": "high", "out": 2099, "cw": 7566, "cr": 19197, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:30:24Z", "cost": 0.185, "effort": "high", "out": 8413, "cw": 2267, "cr": 26763, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:31:29Z", "cost": 0.1592, "effort": "high", "out": 6660, "cw": 4131, "cr": 26763, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:31:43Z", "cost": 0.0406, "effort": "high", "out": 721, "cw": 4162, "cr": 26763, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:31:59Z", "cost": 0.0433, "effort": "high", "out": 842, "cw": 4221, "cr": 26763, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:32:17Z", "cost": 0.4604, "effort": "high", "out": 21384, "cw": 3951, "cr": 64548, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:32:18Z", "cost": 0.0258, "effort": "high", "out": 743, "cw": 939, "cr": 30984, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:32:38Z", "cost": 0.0281, "effort": "high", "out": 869, "cw": 860, "cr": 31923, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:33:00Z", "cost": 0.0333, "effort": "high", "out": 1097, "cw": 956, "cr": 32783, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:33:24Z", "cost": 0.0376, "effort": "high", "out": 1208, "cw": 1326, "cr": 33739, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:33:33Z", "cost": 0.2978, "effort": "high", "out": 8840, "cw": 21449, "cr": 68499, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:35:20Z", "cost": 0.2985, "effort": "high", "out": 11776, "cw": 8993, "cr": 89948, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:35:41Z", "cost": 0.0932, "effort": "high", "out": 695, "cw": 11904, "cr": 98941, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:36:00Z", "cost": 0.0406, "effort": "high", "out": 703, "cw": 863, "cr": 110845, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:36:59Z", "cost": 0.1409, "effort": "high", "out": 5253, "cw": 2692, "cr": 111708, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:37:22Z", "cost": 0.0807, "effort": "high", "out": 1545, "cw": 5388, "cr": 114400, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:37:44Z", "cost": 0.0635, "effort": "high", "out": 1555, "cw": 1685, "cr": 119788, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:38:31Z", "cost": 0.0772, "effort": "high", "out": 2242, "cw": 1607, "cr": 121473, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:39:03Z", "cost": 0.0548, "effort": "high", "out": 915, "cw": 2364, "cr": 123080, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:39:23Z", "cost": 0.0437, "effort": "high", "out": 677, "cw": 1006, "cr": 125444, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:39:46Z", "cost": 0.0448, "effort": "high", "out": 783, "cw": 774, "cr": 126450, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:40:10Z", "cost": 0.0466, "effort": "high", "out": 830, "cw": 900, "cr": 127224, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:40:39Z", "cost": 0.0537, "effort": "high", "out": 1176, "cw": 917, "cr": 128124, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:41:09Z", "cost": 0.0572, "effort": "high", "out": 1219, "cw": 1405, "cr": 129041, "inp": 4, "tag": "session_pilot", "note": "own cost (claude -p total_cost_usd is cumulative over a resumed/forked session)"}
+{"t": "2026-12-29T22:44:12Z", "cost": 0.053568, "effort": "high", "out": 51, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_full"}
+{"t": "2026-12-29T22:44:12Z", "cost": 0.053568, "effort": "high", "out": 51, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_full"}
+{"t": "2026-12-29T22:44:12Z", "cost": 0.052668, "effort": "high", "out": 6, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_full"}
+{"t": "2026-12-29T22:44:13Z", "cost": 0.053568, "effort": "high", "out": 51, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_full"}
+{"t": "2026-12-29T22:44:13Z", "cost": 0.053628, "effort": "high", "out": 54, "cw": 10508, "cr": 0, "inp": 2, "tag": "session_full"}
+{"t": "2026-12-29T22:44:21Z", "cost": 0.098147, "effort": "high", "out": 740, "cw": 16246, "cr": 10507, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:22Z", "cost": 0.099487, "effort": "high", "out": 807, "cw": 16246, "cr": 10507, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:23Z", "cost": 0.102287, "effort": "high", "out": 947, "cw": 16246, "cr": 10507, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:33Z", "cost": 0.147763, "effort": "high", "out": 1833, "cw": 21373, "cr": 21070, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:44:33Z", "cost": 0.095491, "effort": "high", "out": 337, "cw": 17361, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:33Z", "cost": 0.146486, "effort": "high", "out": 2056, "cw": 21070, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:34Z", "cost": 0.079771, "effort": "high", "out": 2007, "cw": 7537, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:35Z", "cost": 0.111121, "effort": "high", "out": 2465, "cw": 12361, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:35Z", "cost": 0.149816, "effort": "high", "out": 2333, "cw": 20628, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:37Z", "cost": 0.093067, "effort": "high", "out": 480, "cw": 16270, "cr": 10507, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:40Z", "cost": 0.164096, "effort": "high", "out": 3047, "cw": 20628, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:43Z", "cost": 0.101391, "effort": "high", "out": 3088, "cw": 7537, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:49Z", "cost": 0.182736, "effort": "high", "out": 3979, "cw": 20628, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:50Z", "cost": 0.121516, "effort": "high", "out": 3598, "cw": 8833, "cr": 26833, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:44:51Z", "cost": 0.035406, "effort": "high", "out": 990, "cw": 2732, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:44:51Z", "cost": 0.194923, "effort": "high", "out": 3996, "cw": 22153, "cr": 21070, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:45:08Z", "cost": 0.100876, "effort": "high", "out": 3007, "cw": 7758, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:10Z", "cost": 0.058383, "effort": "high", "out": 1967, "cw": 3118, "cr": 17185, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:11Z", "cost": 0.016587, "effort": "high", "out": 439, "cw": 1063, "cr": 12380, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:18Z", "cost": 0.081858, "effort": "high", "out": 3240, "cw": 1218, "cr": 54719, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:45:18Z", "cost": 0.125371, "effort": "high", "out": 1962, "cw": 17223, "cr": 0, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:19Z", "cost": 0.076812, "effort": "high", "out": 3029, "cw": 2418, "cr": 20628, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:24Z", "cost": 0.053641, "effort": "high", "out": 607, "cw": 7911, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:26Z", "cost": 0.082842, "effort": "high", "out": 3152, "cw": 3132, "cr": 20628, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:26Z", "cost": 0.098019, "effort": "high", "out": 3753, "cw": 2411, "cr": 54398, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:45:28Z", "cost": 0.140257, "effort": "high", "out": 6534, "cw": 842, "cr": 26753, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:33Z", "cost": 0.045498, "effort": "high", "out": 480, "cw": 6756, "cr": 10508, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:38Z", "cost": 0.099036, "effort": "high", "out": 4330, "cw": 1629, "cr": 21373, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:38Z", "cost": 0.105623, "effort": "high", "out": 3432, "cw": 5579, "cr": 45320, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:45:42Z", "cost": 0.053341, "effort": "high", "out": 1497, "cw": 4291, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:52Z", "cost": 0.062748, "effort": "high", "out": 2680, "cw": 746, "cr": 27009, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:52Z", "cost": 0.04766, "effort": "high", "out": 426, "cw": 6721, "cr": 27595, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:55Z", "cost": 0.166516, "effort": "high", "out": 5307, "cw": 11686, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:55Z", "cost": 0.063572, "effort": "high", "out": 2179, "cw": 3170, "cr": 20628, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:56Z", "cost": 0.050756, "effort": "high", "out": 2047, "cw": 889, "cr": 26777, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:45:56Z", "cost": 0.044451, "effort": "high", "out": 893, "cw": 4395, "cr": 23002, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:05Z", "cost": 0.033932, "effort": "high", "out": 923, "cw": 2043, "cr": 26207, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:08Z", "cost": 0.061816, "effort": "high", "out": 1888, "cw": 4422, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:18Z", "cost": 0.039887, "effort": "high", "out": 955, "cw": 3044, "cr": 27755, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:20Z", "cost": 0.033084, "effort": "high", "out": 774, "cw": 2411, "cr": 27666, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:22Z", "cost": 0.050982, "effort": "high", "out": 1822, "cw": 2093, "cr": 20303, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:26Z", "cost": 0.148734, "effort": "high", "out": 5938, "cw": 4024, "cr": 49151, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:46:33Z", "cost": 0.061667, "effort": "high", "out": 2281, "cw": 2158, "cr": 26207, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:33Z", "cost": 0.079843, "effort": "high", "out": 2372, "cw": 5624, "cr": 21334, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:33Z", "cost": 0.02818, "effort": "high", "out": 898, "cw": 945, "cr": 27397, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:34Z", "cost": 0.06628, "effort": "high", "out": 1751, "cw": 5212, "cr": 25881, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:46:38Z", "cost": 0.077409, "effort": "high", "out": 3329, "cw": 790, "cr": 34316, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:52Z", "cost": 0.068596, "effort": "high", "out": 1914, "cw": 4828, "cr": 30799, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:55Z", "cost": 0.059165, "effort": "high", "out": 1412, "cw": 5099, "cr": 27070, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:46:58Z", "cost": 0.075626, "effort": "high", "out": 2318, "cw": 4647, "cr": 30077, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:05Z", "cost": 0.282156, "effort": "high", "out": 10778, "cw": 12082, "cr": 30811, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:47:06Z", "cost": 0.048509, "effort": "high", "out": 1538, "cw": 2412, "cr": 28365, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:06Z", "cost": 0.070072, "effort": "high", "out": 2312, "cw": 3359, "cr": 35106, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:07Z", "cost": 0.158267, "effort": "high", "out": 6885, "cw": 3285, "cr": 20628, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:13Z", "cost": 0.079384, "effort": "high", "out": 3394, "cw": 1164, "cr": 28342, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:14Z", "cost": 0.029055, "effort": "high", "out": 768, "cw": 1449, "cr": 32169, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:16Z", "cost": 0.048976, "effort": "high", "out": 937, "cw": 5658, "cr": 9648, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:21Z", "cost": 0.032076, "effort": "high", "out": 729, "cw": 2071, "cr": 35627, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:25Z", "cost": 0.02132, "effort": "high", "out": 352, "cw": 1957, "cr": 22396, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:29Z", "cost": 0.042202, "effort": "high", "out": 1076, "cw": 3308, "cr": 20628, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:30Z", "cost": 0.041456, "effort": "high", "out": 1106, "cw": 2475, "cr": 34724, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:39Z", "cost": 0.042798, "effort": "high", "out": 582, "cw": 5808, "cr": 10508, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:46Z", "cost": 0.033595, "effort": "high", "out": 1113, "cw": 919, "cr": 33618, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:48Z", "cost": 0.025946, "effort": "high", "out": 698, "cw": 886, "cr": 37698, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:54Z", "cost": 0.075552, "effort": "high", "out": 2554, "cw": 3711, "cr": 29506, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:47:57Z", "cost": 0.027971, "effort": "high", "out": 710, "cw": 1263, "cr": 37199, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:03Z", "cost": 0.122809, "effort": "high", "out": 5159, "cw": 2384, "cr": 38465, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:09Z", "cost": 0.038744, "effort": "high", "out": 1600, "cw": 693, "cr": 16316, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:11Z", "cost": 0.098188, "effort": "high", "out": 3929, "cw": 2840, "cr": 26958, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:11Z", "cost": 0.020723, "effort": "high", "out": 438, "cw": 846, "cr": 38584, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:13Z", "cost": 0.043229, "effort": "high", "out": 1174, "cw": 2618, "cr": 33217, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:16Z", "cost": 0.035683, "effort": "high", "out": 1127, "cw": 1244, "cr": 34537, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:22Z", "cost": 0.021738, "effort": "high", "out": 487, "cw": 858, "cr": 38462, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:22Z", "cost": 0.088398, "effort": "high", "out": 3510, "cw": 1670, "cr": 49120, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:48:23Z", "cost": 0.397779, "effort": "high", "out": 18518, "cw": 3979, "cr": 37499, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:48:40Z", "cost": 0.024828, "effort": "high", "out": 691, "cw": 1241, "cr": 23936, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:42Z", "cost": 0.034972, "effort": "high", "out": 1144, "cw": 838, "cr": 39430, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:44Z", "cost": 0.104616, "effort": "high", "out": 3519, "cw": 5210, "cr": 40849, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:46Z", "cost": 0.199501, "effort": "high", "out": 9239, "cw": 1710, "cr": 30777, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:56Z", "cost": 0.253137, "effort": "high", "out": 9795, "cw": 10575, "cr": 21730, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:56Z", "cost": 0.044715, "effort": "high", "out": 1620, "cw": 887, "cr": 39320, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:48:57Z", "cost": 0.12315, "effort": "high", "out": 1534, "cw": 17641, "cr": 21243, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:02Z", "cost": 0.046378, "effort": "high", "out": 1645, "cw": 1259, "cr": 35835, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:05Z", "cost": 0.527007, "effort": "high", "out": 24995, "cw": 3888, "cr": 38216, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:49:06Z", "cost": 0.032586, "effort": "high", "out": 895, "cw": 1703, "cr": 30777, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:10Z", "cost": 0.022571, "effort": "high", "out": 681, "cw": 780, "cr": 25177, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:11Z", "cost": 0.067733, "effort": "high", "out": 1940, "cw": 3941, "cr": 46059, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:16Z", "cost": 0.040186, "effort": "high", "out": 651, "cw": 4238, "cr": 29798, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:20Z", "cost": 0.025553, "effort": "high", "out": 476, "cw": 1648, "cr": 38884, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:22Z", "cost": 0.04027, "effort": "high", "out": 1186, "cw": 1823, "cr": 37094, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:27Z", "cost": 0.045662, "effort": "high", "out": 1403, "cw": 1909, "cr": 40207, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:29Z", "cost": 0.048495, "effort": "high", "out": 1663, "cw": 1433, "cr": 40268, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:30Z", "cost": 0.169188, "effort": "high", "out": 7853, "cw": 1742, "cr": 17009, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:32Z", "cost": 0.030212, "effort": "high", "out": 939, "cw": 984, "cr": 32480, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:34Z", "cost": 0.059128, "effort": "high", "out": 1951, "cw": 3316, "cr": 17559, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:36Z", "cost": 0.149047, "effort": "high", "out": 6769, "cw": 1299, "cr": 35781, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:36Z", "cost": 0.039856, "effort": "high", "out": 916, "cw": 2304, "cr": 50000, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:48Z", "cost": 0.044437, "effort": "high", "out": 1328, "cw": 1964, "cr": 40207, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:51Z", "cost": 0.044013, "effort": "high", "out": 1504, "cw": 2103, "cr": 17009, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:52Z", "cost": 0.018316, "effort": "high", "out": 190, "cw": 2065, "cr": 20875, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:49:53Z", "cost": 0.06007, "effort": "high", "out": 1450, "cw": 2887, "cr": 83054, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:50:01Z", "cost": 0.092459, "effort": "high", "out": 3806, "cw": 1708, "cr": 38917, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:02Z", "cost": 0.177537, "effort": "high", "out": 5967, "cw": 10767, "cr": 21730, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:11Z", "cost": 0.077862, "effort": "high", "out": 2172, "cw": 4789, "cr": 52304, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:26Z", "cost": 0.106044, "effort": "high", "out": 2853, "cw": 6334, "cr": 86448, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:50:27Z", "cost": 0.051754, "effort": "high", "out": 2272, "cw": 342, "cr": 22940, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:30Z", "cost": 0.143802, "effort": "high", "out": 6627, "cw": 628, "cr": 40532, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:31Z", "cost": 0.108087, "effort": "high", "out": 3324, "cw": 6835, "cr": 37080, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:32Z", "cost": 0.03344, "effort": "high", "out": 518, "cw": 2329, "cr": 57093, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:33Z", "cost": 0.066798, "effort": "high", "out": 2798, "cw": 803, "cr": 34036, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:34Z", "cost": 0.085841, "effort": "high", "out": 2904, "cw": 3924, "cr": 40625, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:40Z", "cost": 0.018689, "effort": "high", "out": 608, "cw": 385, "cr": 22940, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:45Z", "cost": 0.051007, "effort": "high", "out": 641, "cw": 6026, "cr": 40207, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:46Z", "cost": 0.125243, "effort": "high", "out": 5454, "cw": 2549, "cr": 17009, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:47Z", "cost": 0.143314, "effort": "high", "out": 6557, "cw": 1093, "cr": 33464, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:52Z", "cost": 0.059318, "effort": "high", "out": 857, "cw": 6786, "cr": 41160, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:55Z", "cost": 0.034995, "effort": "high", "out": 986, "cw": 675, "cr": 59422, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:50:56Z", "cost": 0.169159, "effort": "high", "out": 5702, "cw": 7534, "cr": 87124, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:51:03Z", "cost": 0.031271, "effort": "high", "out": 1113, "cw": 866, "cr": 23325, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:04Z", "cost": 0.042258, "effort": "high", "out": 521, "cw": 5582, "cr": 19558, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:08Z", "cost": 0.049826, "effort": "high", "out": 1306, "cw": 2956, "cr": 44549, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:08Z", "cost": 0.522422, "effort": "high", "out": 25166, "cw": 2843, "cr": 24353, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:16Z", "cost": 0.026965, "effort": "high", "out": 463, "cw": 1134, "cr": 60097, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:16Z", "cost": 0.0378, "effort": "high", "out": 1131, "cw": 1115, "cr": 47946, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:18Z", "cost": 0.050608, "effort": "high", "out": 1970, "cw": 877, "cr": 34036, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:22Z", "cost": 0.019749, "effort": "high", "out": 563, "cw": 689, "cr": 25140, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:23Z", "cost": 0.045234, "effort": "high", "out": 712, "cw": 5228, "cr": 24191, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:25Z", "cost": 0.079178, "effort": "high", "out": 3242, "cw": 1015, "cr": 46233, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:28Z", "cost": 0.06049, "effort": "high", "out": 976, "cw": 6580, "cr": 40268, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:31Z", "cost": 0.299194, "effort": "high", "out": 14040, "cw": 1564, "cr": 52749, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:51:34Z", "cost": 0.065782, "effort": "high", "out": 2463, "cw": 1401, "cr": 47505, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:34Z", "cost": 0.152549, "effort": "high", "out": 6335, "cw": 3410, "cr": 43915, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:40Z", "cost": 0.040357, "effort": "high", "out": 1189, "cw": 863, "cr": 61231, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:42Z", "cost": 0.061598, "effort": "high", "out": 1277, "cw": 5246, "cr": 49061, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:43Z", "cost": 0.046794, "effort": "high", "out": 1352, "cw": 2551, "cr": 34913, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:43Z", "cost": 0.049911, "effort": "high", "out": 474, "cw": 6193, "cr": 47248, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:51Z", "cost": 0.046227, "effort": "high", "out": 1115, "cw": 2826, "cr": 48906, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:51:56Z", "cost": 0.23508, "effort": "high", "out": 5164, "cw": 25269, "cr": 27196, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:00Z", "cost": 0.058136, "effort": "high", "out": 2100, "cw": 1350, "cr": 46848, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:03Z", "cost": 0.030614, "effort": "high", "out": 850, "cw": 582, "cr": 53441, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:09Z", "cost": 0.094322, "effort": "high", "out": 3819, "cw": 2552, "cr": 25829, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:09Z", "cost": 0.081665, "effort": "high", "out": 3559, "cw": 917, "cr": 29419, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:17Z", "cost": 0.043791, "effort": "high", "out": 444, "cw": 5051, "cr": 48198, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:18Z", "cost": 0.050185, "effort": "high", "out": 1518, "cw": 1478, "cr": 62094, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:20Z", "cost": 0.050419, "effort": "high", "out": 136, "cw": 8140, "cr": 34913, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:22Z", "cost": 0.337947, "effort": "high", "out": 14017, "cw": 10649, "cr": 21730, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:24Z", "cost": 0.035262, "effort": "high", "out": 817, "cw": 2748, "cr": 25829, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:27Z", "cost": 0.058886, "effort": "high", "out": 856, "cw": 6457, "cr": 47325, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:28Z", "cost": 0.088587, "effort": "high", "out": 3515, "cw": 1482, "cr": 54307, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:38Z", "cost": 0.056956, "effort": "high", "out": 2070, "cw": 947, "cr": 54023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:38Z", "cost": 0.023966, "effort": "high", "out": 527, "cw": 552, "cr": 53249, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:38Z", "cost": 0.031872, "effort": "high", "out": 598, "cw": 2946, "cr": 25829, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:52Z", "cost": 0.024122, "effort": "high", "out": 718, "cw": 227, "cr": 43053, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:52Z", "cost": 0.06504, "effort": "high", "out": 2227, "cw": 1554, "cr": 63572, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:52Z", "cost": 0.031777, "effort": "high", "out": 814, "cw": 945, "cr": 53782, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:52:59Z", "cost": 0.018826, "effort": "high", "out": 479, "cw": 695, "cr": 28775, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:03Z", "cost": 0.116642, "effort": "high", "out": 4628, "cw": 2415, "cr": 59913, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:53:03Z", "cost": 0.047141, "effort": "high", "out": 1566, "cw": 1000, "cr": 54023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:05Z", "cost": 0.075017, "effort": "high", "out": 2916, "cw": 1267, "cr": 51732, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:11Z", "cost": 0.049676, "effort": "high", "out": 1789, "cw": 624, "cr": 53801, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:14Z", "cost": 0.01881, "effort": "high", "out": 389, "cw": 1026, "cr": 29419, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:18Z", "cost": 0.158712, "effort": "high", "out": 5084, "cw": 10534, "cr": 21730, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:19Z", "cost": 0.02493, "effort": "high", "out": 802, "cw": 596, "cr": 29470, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:27Z", "cost": 0.025721, "effort": "high", "out": 265, "cw": 1904, "cr": 54425, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:27Z", "cost": 0.013372, "effort": "high", "out": 172, "cw": 261, "cr": 43053, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:27Z", "cost": 0.044471, "effort": "high", "out": 1252, "cw": 1682, "cr": 55023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:28Z", "cost": 0.092957, "effort": "high", "out": 3694, "cw": 1640, "cr": 54307, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:36Z", "cost": 0.020274, "effort": "high", "out": 490, "cw": 889, "cr": 30066, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:39Z", "cost": 0.079516, "effort": "high", "out": 2706, "cw": 2956, "cr": 52999, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:39Z", "cost": 0.041475, "effort": "high", "out": 1438, "cw": 1322, "cr": 30445, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:39Z", "cost": 0.026872, "effort": "high", "out": 402, "cw": 1591, "cr": 54307, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:41Z", "cost": 0.363089, "effort": "high", "out": 17531, "cw": 1152, "cr": 33464, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:42Z", "cost": 0.022684, "effort": "high", "out": 203, "cw": 1989, "cr": 43314, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:49Z", "cost": 0.038027, "effort": "high", "out": 1242, "cw": 381, "cr": 56329, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:49Z", "cost": 0.054686, "effort": "high", "out": 1754, "cw": 1717, "cr": 55023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:53Z", "cost": 0.136651, "effort": "high", "out": 5611, "cw": 2278, "cr": 65126, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:53:58Z", "cost": 0.028922, "effort": "high", "out": 956, "cw": 719, "cr": 30955, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:01Z", "cost": 0.025792, "effort": "high", "out": 514, "cw": 846, "cr": 56329, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:01Z", "cost": 0.139301, "effort": "high", "out": 6175, "cw": 968, "cr": 54727, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:02Z", "cost": 0.024892, "effort": "high", "out": 704, "cw": 347, "cr": 45303, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:02Z", "cost": 0.048039, "effort": "high", "out": 1419, "cw": 2590, "cr": 33464, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:09Z", "cost": 0.054251, "effort": "high", "out": 1819, "cw": 1335, "cr": 55898, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:14Z", "cost": 0.088307, "effort": "high", "out": 3170, "cw": 2740, "cr": 55955, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:17Z", "cost": 0.020101, "effort": "high", "out": 275, "cw": 630, "cr": 57175, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:21Z", "cost": 0.041604, "effort": "high", "out": 1054, "cw": 2763, "cr": 33464, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:21Z", "cost": 0.080171, "effort": "high", "out": 2794, "cw": 2247, "cr": 65159, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:54:21Z", "cost": 0.131554, "effort": "high", "out": 6170, "cw": 348, "cr": 31990, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:22Z", "cost": 0.070082, "effort": "high", "out": 1349, "cw": 5921, "cr": 67404, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:23Z", "cost": 0.081341, "effort": "high", "out": 3078, "cw": 1752, "cr": 55023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:24Z", "cost": 0.400901, "effort": "high", "out": 19078, "cw": 1751, "cr": 52808, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:54:27Z", "cost": 0.021717, "effort": "high", "out": 544, "cw": 352, "cr": 45303, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:31Z", "cost": 0.0959, "effort": "high", "out": 2679, "cw": 6233, "cr": 55695, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:33Z", "cost": 0.035432, "effort": "high", "out": 404, "cw": 3155, "cr": 57805, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:34Z", "cost": 0.041851, "effort": "high", "out": 404, "cw": 4550, "cr": 55023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:36Z", "cost": 0.031294, "effort": "high", "out": 856, "cw": 1561, "cr": 31767, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:38Z", "cost": 0.051973, "effort": "high", "out": 1524, "cw": 2006, "cr": 57233, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:42Z", "cost": 0.017762, "effort": "high", "out": 254, "cw": 707, "cr": 45655, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:43Z", "cost": 0.046616, "effort": "high", "out": 1252, "cw": 1379, "cr": 73325, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:44Z", "cost": 0.043067, "effort": "high", "out": 1310, "cw": 2332, "cr": 25957, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:50Z", "cost": 0.089325, "effort": "high", "out": 3076, "cw": 3210, "cr": 58695, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:51Z", "cost": 0.018132, "effort": "high", "out": 315, "cw": 1030, "cr": 33328, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:54:58Z", "cost": 0.469404, "effort": "high", "out": 21628, "cw": 5267, "cr": 52465, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:00Z", "cost": 0.048433, "effort": "high", "out": 1623, "cw": 753, "cr": 60960, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:02Z", "cost": 0.043447, "effort": "high", "out": 1104, "cw": 1282, "cr": 74704, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:04Z", "cost": 0.055096, "effort": "high", "out": 1970, "cw": 753, "cr": 59573, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:05Z", "cost": 0.057908, "effort": "high", "out": 1133, "cw": 5192, "cr": 46362, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:06Z", "cost": 0.016283, "effort": "high", "out": 214, "cw": 1023, "cr": 34358, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:11Z", "cost": 0.038813, "effort": "high", "out": 882, "cw": 1942, "cr": 57233, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:14Z", "cost": 0.066915, "effort": "high", "out": 2187, "cw": 2431, "cr": 54979, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T22:55:22Z", "cost": 0.042619, "effort": "high", "out": 1055, "cw": 1832, "cr": 61713, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:26Z", "cost": 0.043556, "effort": "high", "out": 1029, "cw": 2179, "cr": 60326, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:26Z", "cost": 0.026832, "effort": "high", "out": 893, "cw": 376, "cr": 35381, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:26Z", "cost": 0.023951, "effort": "high", "out": 341, "cw": 1056, "cr": 59175, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:26Z", "cost": 0.042933, "effort": "high", "out": 1100, "cw": 1144, "cr": 75986, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:33Z", "cost": 0.050428, "effort": "high", "out": 687, "cw": 5480, "cr": 46362, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:33Z", "cost": 0.035042, "effort": "high", "out": 317, "cw": 3261, "cr": 61905, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:37Z", "cost": 0.167959, "effort": "high", "out": 6386, "cw": 6751, "cr": 32338, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:41Z", "cost": 0.031815, "effort": "high", "out": 667, "cw": 1150, "cr": 63545, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:42Z", "cost": 0.023067, "effort": "high", "out": 288, "cw": 1049, "cr": 60231, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:45Z", "cost": 0.037887, "effort": "high", "out": 1444, "cw": 383, "cr": 35381, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:49Z", "cost": 0.041497, "effort": "high", "out": 1168, "cw": 1124, "cr": 62505, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:49Z", "cost": 0.194777, "effort": "high", "out": 8441, "cw": 2711, "cr": 61928, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:57Z", "cost": 0.047444, "effort": "high", "out": 1532, "cw": 1284, "cr": 51842, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:58Z", "cost": 0.02957, "effort": "high", "out": 631, "cw": 799, "cr": 64695, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:55:59Z", "cost": 0.070544, "effort": "high", "out": 118, "cw": 12340, "cr": 32338, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:02Z", "cost": 0.059479, "effort": "high", "out": 2097, "cw": 898, "cr": 65166, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:05Z", "cost": 0.227676, "effort": "high", "out": 10708, "cw": 1251, "cr": 36227, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:07Z", "cost": 0.031082, "effort": "high", "out": 592, "cw": 1300, "cr": 63629, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:08Z", "cost": 0.045692, "effort": "high", "out": 1749, "cw": 724, "cr": 35381, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:09Z", "cost": 0.045042, "effort": "high", "out": 1526, "cw": 450, "cr": 61280, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:19Z", "cost": 0.029786, "effort": "high", "out": 806, "cw": 1281, "cr": 36227, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:22Z", "cost": 0.033357, "effort": "high", "out": 1168, "cw": 209, "cr": 44678, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:25Z", "cost": 0.053836, "effort": "high", "out": 1643, "cw": 2067, "cr": 53126, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:28Z", "cost": 0.043477, "effort": "high", "out": 1446, "cw": 457, "cr": 61280, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:28Z", "cost": 0.036827, "effort": "high", "out": 1020, "cw": 1838, "cr": 36105, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:28Z", "cost": 0.0581, "effort": "high", "out": 2064, "cw": 741, "cr": 65494, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:30Z", "cost": 0.013247, "effort": "high", "out": 154, "cw": 243, "cr": 44678, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:31Z", "cost": 0.044732, "effort": "high", "out": 1411, "cw": 702, "cr": 64929, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:33Z", "cost": 0.170647, "effort": "high", "out": 6387, "cw": 5493, "cr": 77130, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:40Z", "cost": 0.033228, "effort": "high", "out": 1026, "cw": 1038, "cr": 37508, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:45Z", "cost": 0.023995, "effort": "high", "out": 257, "cw": 1971, "cr": 44921, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:46Z", "cost": 0.042875, "effort": "high", "out": 1282, "cw": 824, "cr": 65494, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:47Z", "cost": 0.02807, "effort": "high", "out": 744, "cw": 1117, "cr": 37943, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:48Z", "cost": 0.042227, "effort": "high", "out": 1265, "cw": 785, "cr": 64929, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:52Z", "cost": 0.056742, "effort": "high", "out": 2024, "cw": 798, "cr": 61280, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:53Z", "cost": 0.070184, "effort": "high", "out": 2309, "cw": 2155, "cr": 66064, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:56Z", "cost": 0.017465, "effort": "high", "out": 202, "cw": 1164, "cr": 37943, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:56:59Z", "cost": 0.204879, "effort": "high", "out": 7479, "cw": 8471, "cr": 64639, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:02Z", "cost": 0.240845, "effort": "high", "out": 11326, "cw": 1699, "cr": 29071, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:02Z", "cost": 0.047011, "effort": "high", "out": 1377, "cw": 1766, "cr": 53126, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:05Z", "cost": 0.424537, "effort": "high", "out": 15229, "cw": 21679, "cr": 57732, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:06Z", "cost": 0.031579, "effort": "high", "out": 1009, "cw": 401, "cr": 46892, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:10Z", "cost": 0.030555, "effort": "high", "out": 818, "cw": 1318, "cr": 37943, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:11Z", "cost": 0.102516, "effort": "high", "out": 2653, "cw": 6583, "cr": 82623, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:14Z", "cost": 0.042257, "effort": "high", "out": 963, "cw": 2113, "cr": 62078, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:15Z", "cost": 0.027835, "effort": "high", "out": 668, "cw": 1729, "cr": 29071, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:22Z", "cost": 0.022144, "effort": "high", "out": 536, "cw": 406, "cr": 46892, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:27Z", "cost": 0.022173, "effort": "high", "out": 493, "cw": 889, "cr": 39261, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:28Z", "cost": 0.105883, "effort": "high", "out": 2636, "cw": 7705, "cr": 73110, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:34Z", "cost": 0.032034, "effort": "high", "out": 694, "cw": 1060, "cr": 64191, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:34Z", "cost": 0.033896, "effort": "high", "out": 694, "cw": 1875, "cr": 53126, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:36Z", "cost": 0.109895, "effort": "high", "out": 4216, "cw": 2383, "cr": 68219, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:37Z", "cost": 0.017591, "effort": "high", "out": 231, "cw": 699, "cr": 47298, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:39Z", "cost": 0.140843, "effort": "high", "out": 2419, "cw": 15313, "cr": 79411, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:42Z", "cost": 0.041676, "effort": "high", "out": 1550, "cw": 900, "cr": 30800, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:45Z", "cost": 0.025149, "effort": "high", "out": 338, "cw": 1107, "cr": 64191, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:46Z", "cost": 0.022306, "effort": "high", "out": 568, "cw": 580, "cr": 40150, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:53Z", "cost": 0.059524, "effort": "high", "out": 1117, "cw": 4201, "cr": 80815, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:55Z", "cost": 0.059996, "effort": "high", "out": 1221, "cw": 4288, "cr": 70602, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:57Z", "cost": 0.040106, "effort": "high", "out": 424, "cw": 2533, "cr": 94724, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:57Z", "cost": 0.058706, "effort": "high", "out": 887, "cw": 5990, "cr": 55001, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:57:58Z", "cost": 0.029619, "effort": "high", "out": 551, "cw": 1149, "cr": 64191, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:07Z", "cost": 0.07216, "effort": "high", "out": 1835, "cw": 5169, "cr": 47997, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:08Z", "cost": 0.117422, "effort": "high", "out": 4266, "cw": 2849, "cr": 89206, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:08Z", "cost": 0.148843, "effort": "high", "out": 6808, "cw": 1033, "cr": 37508, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:13Z", "cost": 0.036284, "effort": "high", "out": 647, "cw": 1265, "cr": 85016, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:21Z", "cost": 0.025294, "effort": "high", "out": 455, "cw": 622, "cr": 65340, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:24Z", "cost": 0.041904, "effort": "high", "out": 1178, "cw": 1226, "cr": 60991, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:30Z", "cost": 0.060504, "effort": "high", "out": 689, "cw": 7800, "cr": 38541, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:39Z", "cost": 0.0565, "effort": "high", "out": 980, "cw": 5457, "cr": 47997, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:40Z", "cost": 0.081457, "effort": "high", "out": 2075, "cw": 4306, "cr": 92055, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:42Z", "cost": 0.054794, "effort": "high", "out": 139, "cw": 7404, "cr": 74890, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:43Z", "cost": 0.025898, "effort": "high", "out": 499, "cw": 542, "cr": 65962, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:53Z", "cost": 0.047374, "effort": "high", "out": 1322, "cw": 1695, "cr": 62217, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:53Z", "cost": 0.024444, "effort": "high", "out": 564, "cw": 776, "cr": 46341, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:58:59Z", "cost": 0.171851, "effort": "high", "out": 8060, "cw": 895, "cr": 30800, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:01Z", "cost": 0.050153, "effort": "high", "out": 966, "cw": 2309, "cr": 96361, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:04Z", "cost": 0.029965, "effort": "high", "out": 617, "cw": 230, "cr": 82294, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:07Z", "cost": 0.154127, "effort": "high", "out": 6589, "cw": 576, "cr": 97257, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:08Z", "cost": 0.047592, "effort": "high", "out": 1450, "cw": 1577, "cr": 53454, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:19Z", "cost": 0.024661, "effort": "high", "out": 490, "cw": 1737, "cr": 30800, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:26Z", "cost": 0.04177, "effort": "high", "out": 766, "cw": 1340, "cr": 98670, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:28Z", "cost": 0.021119, "effort": "high", "out": 385, "cw": 827, "cr": 46341, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:41Z", "cost": 0.084043, "effort": "high", "out": 1536, "cw": 6748, "cr": 97833, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:42Z", "cost": 0.022868, "effort": "high", "out": 673, "cw": 577, "cr": 32537, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:42Z", "cost": 0.094163, "effort": "high", "out": 3540, "cw": 2113, "cr": 63912, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:44Z", "cost": 0.063347, "effort": "high", "out": 2120, "cw": 1985, "cr": 55031, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:46Z", "cost": 0.047463, "effort": "high", "out": 443, "cw": 3717, "cr": 100010, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:49Z", "cost": 0.022745, "effort": "high", "out": 494, "cw": 683, "cr": 47168, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:53Z", "cost": 0.015803, "effort": "high", "out": 307, "cw": 628, "cr": 32537, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:54Z", "cost": 0.216032, "effort": "high", "out": 9727, "cw": 844, "cr": 86281, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T22:59:59Z", "cost": 0.044076, "effort": "high", "out": 1198, "cw": 719, "cr": 82524, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:06Z", "cost": 0.050922, "effort": "high", "out": 1051, "cw": 1794, "cr": 104581, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:06Z", "cost": 0.037456, "effort": "high", "out": 697, "cw": 551, "cr": 103727, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:11Z", "cost": 0.016334, "effort": "high", "out": 333, "cw": 605, "cr": 33165, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:16Z", "cost": 0.082301, "effort": "high", "out": 764, "cw": 9916, "cr": 87125, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:18Z", "cost": 0.040891, "effort": "high", "out": 1412, "cw": 613, "cr": 47851, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:29Z", "cost": 0.064581, "effort": "high", "out": 873, "cw": 5166, "cr": 106375, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:34Z", "cost": 0.058962, "effort": "high", "out": 1976, "cw": 1684, "cr": 55031, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:35Z", "cost": 0.056722, "effort": "high", "out": 1594, "cw": 794, "cr": 104278, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:46Z", "cost": 0.05281, "effort": "high", "out": 2189, "cw": 452, "cr": 33770, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:49Z", "cost": 0.032427, "effort": "high", "out": 622, "cw": 1793, "cr": 55031, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:49Z", "cost": 0.067724, "effort": "high", "out": 2166, "cw": 996, "cr": 97041, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:50Z", "cost": 0.056545, "effort": "high", "out": 1680, "cw": 1256, "cr": 83243, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:52Z", "cost": 0.04803, "effort": "high", "out": 940, "cw": 1640, "cr": 105072, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:00:58Z", "cost": 0.045641, "effort": "high", "out": 1642, "cw": 643, "cr": 47851, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:01Z", "cost": 0.070414, "effort": "high", "out": 2135, "cw": 1078, "cr": 111541, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:09Z", "cost": 0.047881, "effort": "high", "out": 1119, "cw": 1717, "cr": 84499, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:09Z", "cost": 0.051031, "effort": "high", "out": 503, "cw": 5918, "cr": 56824, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:10Z", "cost": 0.031493, "effort": "high", "out": 243, "cw": 1055, "cr": 106712, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:10Z", "cost": 0.04738, "effort": "high", "out": 1910, "cw": 482, "cr": 33770, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:13Z", "cost": 0.030236, "effort": "high", "out": 777, "cw": 1022, "cr": 47851, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:20Z", "cost": 0.027704, "effort": "high", "out": 208, "cw": 1257, "cr": 86216, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:23Z", "cost": 0.020905, "effort": "high", "out": 557, "cw": 599, "cr": 33770, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:31Z", "cost": 0.035854, "effort": "high", "out": 954, "cw": 842, "cr": 62742, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:35Z", "cost": 0.034066, "effort": "high", "out": 997, "cw": 867, "cr": 48873, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:35Z", "cost": 0.032176, "effort": "high", "out": 227, "cw": 2025, "cr": 87473, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:36Z", "cost": 0.054504, "effort": "high", "out": 1557, "cw": 359, "cr": 107767, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:38Z", "cost": 0.058513, "effort": "high", "out": 1388, "cw": 2226, "cr": 98037, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:40Z", "cost": 0.0967, "effort": "high", "out": 3157, "cw": 2204, "cr": 112619, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:44Z", "cost": 0.026505, "effort": "high", "out": 819, "cw": 647, "cr": 34369, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:55Z", "cost": 0.033671, "effort": "high", "out": 695, "cw": 371, "cr": 89498, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:56Z", "cost": 0.047408, "effort": "high", "out": 1366, "cw": 1471, "cr": 63584, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:01:59Z", "cost": 0.064296, "effort": "high", "out": 1728, "cw": 1619, "cr": 108126, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:02Z", "cost": 0.063539, "effort": "high", "out": 1816, "cw": 1430, "cr": 100263, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:12Z", "cost": 0.063924, "effort": "high", "out": 2421, "cw": 1108, "cr": 49740, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:17Z", "cost": 0.040445, "effort": "high", "out": 463, "cw": 1844, "cr": 109745, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:23Z", "cost": 0.060445, "effort": "high", "out": 1543, "cw": 1846, "cr": 101693, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:25Z", "cost": 0.042855, "effort": "high", "out": 1055, "cw": 753, "cr": 89869, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:28Z", "cost": 0.080149, "effort": "high", "out": 3424, "cw": 930, "cr": 35016, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:34Z", "cost": 0.030629, "effort": "high", "out": 270, "cw": 579, "cr": 111589, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:43Z", "cost": 0.125416, "effort": "high", "out": 4325, "cw": 3187, "cr": 114823, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:44Z", "cost": 0.03009, "effort": "high", "out": 262, "cw": 3529, "cr": 35946, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:47Z", "cost": 0.05819, "effort": "high", "out": 1721, "cw": 1126, "cr": 90622, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:47Z", "cost": 0.038319, "effort": "high", "out": 434, "cw": 1783, "cr": 103539, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:50Z", "cost": 0.110832, "effort": "high", "out": 4351, "cw": 2157, "cr": 65055, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:51Z", "cost": 0.04672, "effort": "high", "out": 426, "cw": 3150, "cr": 112168, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:02:56Z", "cost": 0.030236, "effort": "high", "out": 371, "cw": 2526, "cr": 50848, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:04Z", "cost": 0.026291, "effort": "high", "out": 819, "cw": 400, "cr": 39475, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:05Z", "cost": 0.03831, "effort": "high", "out": 505, "cw": 1426, "cr": 105322, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:10Z", "cost": 0.058401, "effort": "high", "out": 1564, "cw": 1751, "cr": 91748, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:14Z", "cost": 0.051055, "effort": "high", "out": 1205, "cw": 775, "cr": 115318, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:17Z", "cost": 0.034336, "effort": "high", "out": 1055, "cw": 509, "cr": 53374, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:20Z", "cost": 0.032106, "effort": "high", "out": 238, "cw": 1726, "cr": 93499, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:23Z", "cost": 0.024471, "effort": "high", "out": 590, "cw": 936, "cr": 39875, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:23Z", "cost": 0.036666, "effort": "high", "out": 617, "cw": 592, "cr": 106748, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:35Z", "cost": 0.049425, "effort": "high", "out": 956, "cw": 1414, "cr": 116093, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:35Z", "cost": 0.100883, "effort": "high", "out": 2769, "cw": 4377, "cr": 118010, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:35Z", "cost": 0.027246, "effort": "high", "out": 309, "cw": 401, "cr": 95225, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:35Z", "cost": 0.029593, "effort": "high", "out": 647, "cw": 1172, "cr": 53883, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:44Z", "cost": 0.052279, "effort": "high", "out": 1378, "cw": 647, "cr": 107340, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:03:56Z", "cost": 0.049232, "effort": "high", "out": 1023, "cw": 1051, "cr": 117507, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:00Z", "cost": 0.071516, "effort": "high", "out": 1307, "cw": 5247, "cr": 95626, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:00Z", "cost": 0.042473, "effort": "high", "out": 691, "cw": 1408, "cr": 107987, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:16Z", "cost": 0.041723, "effort": "high", "out": 611, "cw": 1155, "cr": 118558, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:22Z", "cost": 0.081918, "effort": "high", "out": 2085, "cw": 3145, "cr": 122387, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:22Z", "cost": 0.057796, "effort": "high", "out": 1546, "cw": 1337, "cr": 100873, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:38Z", "cost": 0.046864, "effort": "high", "out": 965, "cw": 721, "cr": 119713, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:39Z", "cost": 0.05567, "effort": "high", "out": 1503, "cw": 743, "cr": 109395, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:49Z", "cost": 0.035894, "effort": "high", "out": 279, "cw": 1654, "cr": 110138, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:53Z", "cost": 0.055068, "effort": "high", "out": 1329, "cw": 1606, "cr": 102210, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:04:55Z", "cost": 0.050518, "effort": "high", "out": 1071, "cw": 999, "cr": 120434, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:04Z", "cost": 0.076427, "effort": "high", "out": 2031, "cw": 2137, "cr": 125532, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:05Z", "cost": 0.029819, "effort": "high", "out": 228, "cw": 577, "cr": 111792, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:12Z", "cost": 0.049558, "effort": "high", "out": 982, "cw": 1123, "cr": 121433, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:16Z", "cost": 0.063914, "effort": "high", "out": 1817, "cw": 1359, "cr": 103816, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:28Z", "cost": 0.047065, "effort": "high", "out": 1142, "cw": 347, "cr": 112369, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:28Z", "cost": 0.047607, "effort": "high", "out": 876, "cw": 1112, "cr": 122556, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:30Z", "cost": 0.048171, "effort": "high", "out": 757, "cw": 2396, "cr": 105175, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:41Z", "cost": 0.04146, "effort": "high", "out": 565, "cw": 1082, "cr": 123668, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:43Z", "cost": 0.092448, "effort": "high", "out": 1444, "cw": 2412, "cr": 257421, "inp": 6, "tag": "session_full"}
+{"t": "2026-12-29T23:05:48Z", "cost": 0.054364, "effort": "high", "out": 1292, "cw": 1193, "cr": 112716, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:05:59Z", "cost": 0.05222, "effort": "high", "out": 1196, "cw": 1354, "cr": 107571, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:06:03Z", "cost": 0.052292, "effort": "high", "out": 1015, "cw": 1192, "cr": 130081, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:06:33Z", "cost": 0.059536, "effort": "high", "out": 1454, "cw": 1731, "cr": 108925, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:06:42Z", "cost": 0.069138, "effort": "high", "out": 1981, "cw": 1344, "cr": 113909, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:06:45Z", "cost": 0.041001, "effort": "high", "out": 412, "cw": 1298, "cr": 131273, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:06:55Z", "cost": 0.058487, "effort": "high", "out": 1429, "cw": 1552, "cr": 110656, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:08Z", "cost": 0.066962, "effort": "high", "out": 1692, "cw": 2011, "cr": 115253, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:13Z", "cost": 0.055895, "effort": "high", "out": 1132, "cw": 1345, "cr": 132571, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:14Z", "cost": 0.053453, "effort": "high", "out": 1168, "cw": 1527, "cr": 112208, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:23Z", "cost": 0.046919, "effort": "high", "out": 709, "cw": 1854, "cr": 117264, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:31Z", "cost": 0.047338, "effort": "high", "out": 922, "cw": 1227, "cr": 113735, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:41Z", "cost": 0.03594, "effort": "high", "out": 377, "cw": 912, "cr": 119118, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:07:49Z", "cost": 0.052753, "effort": "high", "out": 1195, "cw": 1169, "cr": 114962, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:01Z", "cost": 0.043057, "effort": "high", "out": 835, "cw": 467, "cr": 120030, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:08Z", "cost": 0.051814, "effort": "high", "out": 921, "cw": 1319, "cr": 133916, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:12Z", "cost": 0.064587, "effort": "high", "out": 1761, "cw": 1225, "cr": 116131, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:22Z", "cost": 0.042425, "effort": "high", "out": 679, "cw": 946, "cr": 120497, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:32Z", "cost": 0.061702, "effort": "high", "out": 1456, "cw": 1819, "cr": 117356, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:38Z", "cost": 0.033585, "effort": "high", "out": 268, "cw": 784, "cr": 121443, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:41Z", "cost": 0.048448, "effort": "high", "out": 826, "cw": 973, "cr": 135235, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:08:56Z", "cost": 0.068001, "effort": "high", "out": 1836, "cw": 1486, "cr": 119175, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:00Z", "cost": 0.046611, "effort": "high", "out": 1006, "cw": 406, "cr": 122227, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:08Z", "cost": 0.044628, "effort": "high", "out": 486, "cw": 2152, "cr": 120661, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:11Z", "cost": 0.042328, "effort": "high", "out": 534, "cw": 878, "cr": 136208, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:22Z", "cost": 0.048578, "effort": "high", "out": 921, "cw": 1123, "cr": 122633, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:29Z", "cost": 0.067789, "effort": "high", "out": 715, "cw": 5782, "cr": 122813, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:38Z", "cost": 0.040423, "effort": "high", "out": 503, "cw": 586, "cr": 137086, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:09:51Z", "cost": 0.050785, "effort": "high", "out": 989, "cw": 1054, "cr": 128595, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:10:13Z", "cost": 0.044385, "effort": "high", "out": 682, "cw": 639, "cr": 137672, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:10:17Z", "cost": 0.056816, "effort": "high", "out": 1167, "cw": 1506, "cr": 129649, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:10:40Z", "cost": 0.047998, "effort": "high", "out": 802, "cw": 856, "cr": 138311, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:10:51Z", "cost": 0.076937, "effort": "high", "out": 2045, "cw": 1958, "cr": 131155, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:10:56Z", "cost": 0.039539, "effort": "high", "out": 207, "cw": 1510, "cr": 139167, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:11:17Z", "cost": 0.048096, "effort": "high", "out": 905, "cw": 369, "cr": 140677, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:11:26Z", "cost": 0.100729, "effort": "high", "out": 3166, "cw": 2154, "cr": 133113, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:11:36Z", "cost": 0.05803, "effort": "high", "out": 1246, "cw": 977, "cr": 141046, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:11:59Z", "cost": 0.104259, "effort": "high", "out": 3059, "cw": 3202, "cr": 135267, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:12:12Z", "cost": 0.059661, "effort": "high", "out": 1243, "cw": 1276, "cr": 142023, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:12:28Z", "cost": 0.09083, "effort": "high", "out": 2364, "cw": 3168, "cr": 138469, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:12:41Z", "cost": 0.048211, "effort": "high", "out": 653, "cw": 1295, "cr": 143299, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:13:10Z", "cost": 0.04399, "effort": "high", "out": 544, "cw": 835, "cr": 144594, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:13:44Z", "cost": 0.042242, "effort": "high", "out": 508, "cw": 596, "cr": 145429, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:14:16Z", "cost": 0.040221, "effort": "high", "out": 410, "cw": 560, "cr": 146025, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:14:46Z", "cost": 0.040723, "effort": "high", "out": 454, "cw": 462, "cr": 146585, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:15:30Z", "cost": 0.076265, "effort": "high", "out": 2106, "cw": 944, "cr": 147047, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:15:51Z", "cost": 0.048669, "effort": "high", "out": 404, "cw": 2195, "cr": 147991, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:16:13Z", "cost": 0.046138, "effort": "high", "out": 679, "cw": 501, "cr": 150186, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:16:51Z", "cost": 0.062488, "effort": "high", "out": 1434, "cw": 731, "cr": 150687, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:17:30Z", "cost": 0.07605, "effort": "high", "out": 1916, "cw": 1486, "cr": 151418, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:18:03Z", "cost": 0.057737, "effort": "high", "out": 865, "cw": 1968, "cr": 152904, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:18:14Z", "cost": 0.04104, "effort": "high", "out": 247, "cw": 1022, "cr": 154872, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:18:31Z", "cost": 0.04687, "effort": "high", "out": 704, "cw": 319, "cr": 155894, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:18:52Z", "cost": 0.044364, "effort": "high", "out": 449, "cw": 825, "cr": 156213, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:19:14Z", "cost": 0.042484, "effort": "high", "out": 423, "cw": 520, "cr": 157038, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-29T23:19:37Z", "cost": 0.049838, "effort": "high", "out": 788, "cw": 510, "cr": 157558, "inp": 4, "tag": "session_full"}

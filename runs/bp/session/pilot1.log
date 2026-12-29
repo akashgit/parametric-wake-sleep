@@ -1,0 +1,44 @@
+der1 New/Derivatives/FormalGroup/FrobeniusCongruence.lean: 10 ladders, session of 21 steps (3 Opus-stuck, 3 cracked in P1)
+intro session 69f88115-08d6-425c-9133-5134601c5198
+offload 0 norm_primeNorm_step1  FAIL rounds 1 ctx 12k
+retry 0 norm_primeNorm_step1  ok rounds 1 ctx 12k
+offload 1 norm_primeNorm_step2  ok rounds 1 ctx 12k
+retry 1 norm_primeNorm_step2  ok rounds 1 ctx 17k
+offload 2 norm_primeNorm_step3  ok rounds 1 ctx 13k
+retry 2 norm_primeNorm_step3  ok rounds 1 ctx 18k
+offload 3 norm_primeNorm_step4 stuck FAIL rounds 1 ctx 13k
+offload 4 norm_primeNorm_step5  ok rounds 1 ctx 14k
+offload 5 exists_rescale_theta_eq_pow_mul_aeval_step1  FAIL rounds 1 ctx 17k
+offload 6 exists_rescale_theta_eq_pow_mul_aeval_step2  ok rounds 1 ctx 17k
+offload 7 exists_rescale_theta_eq_pow_mul_aeval_step3  ok rounds 1 ctx 18k
+offload 8 exists_rescale_theta_eq_pow_mul_aeval_step4  FAIL rounds 1 ctx 19k
+retry 3 norm_primeNorm_step4 stuck FAIL rounds 4 ctx 19k
+offload 9 exists_rescale_theta_eq_pow_mul_aeval_step5  ok rounds 1 ctx 19k
+offload 10 exists_rescale_theta_eq_pow_mul_aeval_step6 stuck FAIL rounds 1 ctx 26k
+retry 4 norm_primeNorm_step5  ok rounds 1 ctx 39k
+retry 5 exists_rescale_theta_eq_pow_mul_aeval_step1  FAIL rounds 4 ctx 44k
+retry 6 exists_rescale_theta_eq_pow_mul_aeval_step2  ok rounds 1 ctx 49k
+retry 7 exists_rescale_theta_eq_pow_mul_aeval_step3  ok rounds 1 ctx 50k
+retry 8 exists_rescale_theta_eq_pow_mul_aeval_step4  ok rounds 1 ctx 51k
+retry 9 exists_rescale_theta_eq_pow_mul_aeval_step5  ok rounds 2 ctx 53k
+offload 11 exists_rescale_theta_eq_pow_mul_aeval_step7  FAIL rounds 1 ctx 26k
+offload 12 exists_rescale_theta_eq_pow_mul_aeval_step8  ok rounds 1 ctx 26k
+offload 13 exists_rescale_theta_eq_pow_mul_aeval_step9  FAIL rounds 1 ctx 29k
+offload 14 derivative_derivative_taylorVia_translatedX_step1 stuck FAIL rounds 1 ctx 30k
+offload 15 derivative_derivative_taylorVia_translatedX_step2  FAIL rounds 1 ctx 30k
+offload 16 derivative_derivative_taylorVia_translatedX_step3  ok rounds 1 ctx 30k
+offload 17 derivative_derivative_taylorVia_translatedX_step4  ok rounds 1 ctx 31k
+offload 18 derivative_derivative_taylorVia_translatedX_step5  ok rounds 1 ctx 32k
+offload 19 derivative_derivative_taylorVia_translatedX_step6  ok rounds 1 ctx 33k
+offload 20 derivative_derivative_taylorVia_translatedX_step7  ok rounds 1 ctx 35k
+retry 10 exists_rescale_theta_eq_pow_mul_aeval_step6 stuck ok rounds 3 ctx 64k
+retry 11 exists_rescale_theta_eq_pow_mul_aeval_step7  ok rounds 1 ctx 98k
+retry 12 exists_rescale_theta_eq_pow_mul_aeval_step8  ok rounds 1 ctx 110k
+retry 13 exists_rescale_theta_eq_pow_mul_aeval_step9  ok rounds 1 ctx 111k
+retry 14 derivative_derivative_taylorVia_translatedX_step1 stuck FAIL rounds 4 ctx 114k
+retry 15 derivative_derivative_taylorVia_translatedX_step2  ok rounds 1 ctx 125k
+retry 16 derivative_derivative_taylorVia_translatedX_step3  ok rounds 1 ctx 126k
+retry 17 derivative_derivative_taylorVia_translatedX_step4  ok rounds 1 ctx 127k
+retry 18 derivative_derivative_taylorVia_translatedX_step5  ok rounds 1 ctx 128k
+retry 19 derivative_derivative_taylorVia_translatedX_step6  ok rounds 1 ctx 129k
+retry 20 derivative_derivative_taylorVia_translatedX_step7  ok rounds 1 ctx 130k

@@ -1,0 +1,89 @@
+det1 New/Determinant/Chain/ChainNorms.lean: 20 ladders, session of 29 steps (6 Opus-stuck, 2 cracked in P1)
+intro session 8cfedcda-59e5-44e1-bac8-0978dbaba359
+offload_proof 0 stdLevelIndex_lastLevel_eq_prod_step1 stuck FAIL rounds 1 ctx 26k
+offload 0 stdLevelIndex_lastLevel_eq_prod_step1 stuck FAIL rounds 1 ctx 26k
+offload_proof 1 stdLevelIndex_lastLevel_eq_prod_step2  ok rounds 1 ctx 27k
+offload 1 stdLevelIndex_lastLevel_eq_prod_step2  ok rounds 1 ctx 26k
+offload_proof 2 stdLevelIndex_lastLevel_eq_prod_step3 stuck FAIL rounds 1 ctx 55k
+offload 2 stdLevelIndex_lastLevel_eq_prod_step3 stuck FAIL rounds 1 ctx 56k
+retry 0 stdLevelIndex_lastLevel_eq_prod_step1 stuck ok rounds 2 ctx 26k
+offload_proof 3 stdLevelIndex_lastLevel_eq_prod_step4  ok rounds 1 ctx 27k
+retry 1 stdLevelIndex_lastLevel_eq_prod_step2  ok rounds 1 ctx 34k
+offload 3 stdLevelIndex_lastLevel_eq_prod_step4  ok rounds 1 ctx 27k
+offload_proof 4 stdLevelIndex_lastLevel_eq_prod_step5  ok rounds 1 ctx 30k
+offload 4 stdLevelIndex_lastLevel_eq_prod_step5  ok rounds 1 ctx 30k
+offload_proof 5 inner_lowerChainAtLevel_step1  ok rounds 1 ctx 35k
+offload 5 inner_lowerChainAtLevel_step1  ok rounds 1 ctx 34k
+offload_proof 6 inner_lowerChainAtLevel_step2  ok rounds 1 ctx 37k
+offload 6 inner_lowerChainAtLevel_step2  ok rounds 1 ctx 37k
+offload_proof 7 inner_lowerChainAtLevel_step3  ok rounds 1 ctx 38k
+offload 7 inner_lowerChainAtLevel_step3  ok rounds 1 ctx 38k
+offload_proof 8 inner_lowerChainAtLevel_step4  ok rounds 1 ctx 39k
+offload 8 inner_lowerChainAtLevel_step4  ok rounds 1 ctx 39k
+retry 2 stdLevelIndex_lastLevel_eq_prod_step3 stuck FAIL rounds 4 ctx 35k
+offload_proof 9 inner_lowerChainAtLevel_step5  ok rounds 1 ctx 40k
+offload 9 inner_lowerChainAtLevel_step5  ok rounds 1 ctx 40k
+retry 3 stdLevelIndex_lastLevel_eq_prod_step4  ok rounds 1 ctx 50k
+offload 10 inner_lowerChainAtLevel_step6 stuck FAIL rounds 1 ctx 42k
+offload_proof 10 inner_lowerChainAtLevel_step6 stuck FAIL rounds 1 ctx 41k
+retry 4 stdLevelIndex_lastLevel_eq_prod_step5  ok rounds 1 ctx 52k
+offload 11 inner_lowerChainAtLevel_step7 stuck FAIL rounds 1 ctx 42k
+offload_proof 11 inner_lowerChainAtLevel_step7 stuck FAIL rounds 1 ctx 85k
+retry 5 inner_lowerChainAtLevel_step1  ok rounds 1 ctx 57k
+offload 12 negCount_gridSigns_add_step1 stuck FAIL rounds 1 ctx 92k
+retry 6 inner_lowerChainAtLevel_step2  ok rounds 1 ctx 59k
+offload 13 negCount_gridSigns_add_step2  ok rounds 1 ctx 46k
+retry 7 inner_lowerChainAtLevel_step3  ok rounds 1 ctx 60k
+offload_proof 12 negCount_gridSigns_add_step1 stuck FAIL rounds 1 ctx 94k
+retry 8 inner_lowerChainAtLevel_step4  ok rounds 1 ctx 61k
+offload 14 negCount_gridSigns_add_step3  ok rounds 1 ctx 47k
+offload_proof 13 negCount_gridSigns_add_step2  ok rounds 1 ctx 46k
+offload 15 negCount_gridSigns_add_lt_step1  ok rounds 1 ctx 53k
+retry 9 inner_lowerChainAtLevel_step5  ok rounds 1 ctx 62k
+offload_proof 14 negCount_gridSigns_add_step3  ok rounds 1 ctx 48k
+offload 16 negCount_gridSigns_add_lt_step2  ok rounds 1 ctx 54k
+offload_proof 15 negCount_gridSigns_add_lt_step1  ok rounds 1 ctx 53k
+offload 17 negCount_gridSigns_add_lt_step3  FAIL rounds 1 ctx 54k
+offload_proof 16 negCount_gridSigns_add_lt_step2  ok rounds 1 ctx 53k
+offload 18 negCount_gridSigns_add_lt_step4  ok rounds 1 ctx 55k
+offload_proof 17 negCount_gridSigns_add_lt_step3  ok rounds 1 ctx 54k
+offload 19 negCount_gridSigns_add_lt_step5  FAIL rounds 1 ctx 56k
+offload_proof 18 negCount_gridSigns_add_lt_step4  ok rounds 1 ctx 56k
+offload_proof 19 negCount_gridSigns_add_lt_step5  FAIL rounds 1 ctx 56k
+offload 20 negCount_gridSigns_add_lt_step6  FAIL rounds 1 ctx 56k
+retry 10 inner_lowerChainAtLevel_step6 stuck ok rounds 3 ctx 63k
+offload_proof 20 negCount_gridSigns_add_lt_step6  ok rounds 1 ctx 57k
+offload_proof 21 negCount_gridSigns_add_lt_step7  ok rounds 1 ctx 57k
+offload 21 negCount_gridSigns_add_lt_step7  FAIL rounds 1 ctx 56k
+offload_proof 22 card_gridIndex_le_quotientPair_negWeight_step1  ok rounds 1 ctx 60k
+offload 22 card_gridIndex_le_quotientPair_negWeight_step1  ok rounds 1 ctx 59k
+offload_proof 23 card_gridIndex_le_quotientPair_negWeight_step2  ok rounds 1 ctx 61k
+offload 23 card_gridIndex_le_quotientPair_negWeight_step2  ok rounds 1 ctx 60k
+offload_proof 24 card_gridIndex_le_quotientPair_negWeight_step3  ok rounds 1 ctx 63k
+retry 11 inner_lowerChainAtLevel_step7 stuck FAIL rounds 4 ctx 73k
+offload 24 card_gridIndex_le_quotientPair_negWeight_step3  ok rounds 1 ctx 62k
+offload_proof 25 card_gridIndex_le_quotientPair_negWeight_step4  ok rounds 1 ctx 64k
+offload 25 card_gridIndex_le_quotientPair_negWeight_step4  ok rounds 1 ctx 63k
+offload_proof 26 card_gridIndex_le_quotientPair_negWeight_step5  ok rounds 1 ctx 65k
+offload 26 card_gridIndex_le_quotientPair_negWeight_step5  ok rounds 1 ctx 64k
+offload_proof 27 card_gridIndex_le_quotientPair_negWeight_step6 stuck FAIL rounds 1 ctx 66k
+offload 27 card_gridIndex_le_quotientPair_negWeight_step6 stuck FAIL rounds 1 ctx 65k
+offload_proof 28 card_gridIndex_le_quotientPair_negWeight_step7  FAIL rounds 1 ctx 66k
+offload 28 card_gridIndex_le_quotientPair_negWeight_step7  ok rounds 1 ctx 65k
+retry 12 negCount_gridSigns_add_step1 stuck FAIL rounds 4 ctx 82k
+retry 13 negCount_gridSigns_add_step2  ok rounds 1 ctx 98k
+retry 14 negCount_gridSigns_add_step3  ok rounds 1 ctx 100k
+retry 15 negCount_gridSigns_add_lt_step1  ok rounds 1 ctx 103k
+retry 16 negCount_gridSigns_add_lt_step2  ok rounds 1 ctx 104k
+retry 17 negCount_gridSigns_add_lt_step3  ok rounds 2 ctx 105k
+retry 18 negCount_gridSigns_add_lt_step4  ok rounds 1 ctx 107k
+retry 19 negCount_gridSigns_add_lt_step5  ok rounds 2 ctx 108k
+retry 20 negCount_gridSigns_add_lt_step6  ok rounds 1 ctx 111k
+retry 21 negCount_gridSigns_add_lt_step7  ok rounds 1 ctx 112k
+retry 22 card_gridIndex_le_quotientPair_negWeight_step1  ok rounds 1 ctx 115k
+retry 23 card_gridIndex_le_quotientPair_negWeight_step2  ok rounds 1 ctx 116k
+retry 24 card_gridIndex_le_quotientPair_negWeight_step3  ok rounds 1 ctx 117k
+retry 25 card_gridIndex_le_quotientPair_negWeight_step4  ok rounds 1 ctx 118k
+retry 26 card_gridIndex_le_quotientPair_negWeight_step5  ok rounds 1 ctx 119k
+retry 27 card_gridIndex_le_quotientPair_negWeight_step6 stuck FAIL rounds 4 ctx 120k
+retry 28 card_gridIndex_le_quotientPair_negWeight_step7  ok rounds 1 ctx 124k
