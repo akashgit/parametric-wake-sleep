@@ -35,3 +35,5 @@
 {"arm": "opus8", "key": "New/Derivatives/Field/WeilData.lean::inv_alpha_mem", "name": "inv_alpha_mem", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}
 {"arm": "opus8", "key": "New/Derivatives/Vacuum/TightFrames.lean::finiteImage_coe_mem", "name": "finiteImage_coe_mem", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}
 {"arm": "opusL", "key": "New/Derivatives/Vacuum/TightFrames.lean::mul_sum_mul_conj_mem_lattice", "name": "mul_sum_mul_conj_mem_lattice", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}
+{"arm": "p2", "key": "New/Derivatives/FormalGroup/Exponent.lean::exists_functional_equation_exponentSeries", "name": "exists_functional_equation_exponentSeries", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}
+{"arm": "p2", "key": "New/Derivatives/Vacuum/TightFrames.lean::_root_.New.taylorAtZero_prod_comp_mul", "name": "_root_.New.taylorAtZero_prod_comp_mul", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}

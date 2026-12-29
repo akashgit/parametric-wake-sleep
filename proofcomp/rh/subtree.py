@@ -29,7 +29,7 @@ import contextlib, fcntl, time as _time
 _SW = os.path.expanduser("~/frontier-math/wake-sleep-state/lean_remote")
 REMOTE = os.environ.get("LEAN_REMOTE", open(_SW).read().strip() if os.path.exists(_SW) else "")
 RBASE = "/scratch/lean"
-SSH = ["ssh", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/pc/ssh-%C", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=30"]
+SSH = ["ssh", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/pc/ssh-%C", "-o", "ControlPersist=3600", "-o", "ServerAliveInterval=30"]
 RENV = "ulimit -n 65536; export PATH=$HOME/.elan/bin:$PATH; "
 if os.environ.get("LEAN_THREADS"): RENV += f"export LEAN_NUM_THREADS={int(os.environ['LEAN_THREADS'])}; "   # cap Lean worker threads per check (default: all cores)
 

@@ -2864,3 +2864,15 @@
 {"t": "2026-12-29T17:37:12Z", "cost": 0.0637714, "effort": "high", "out": 1327, "cw": 7059, "cr": 9642, "inp": 2, "tag": "det1_beyond"}
 {"t": "2026-12-29T17:37:40Z", "cost": 0.07684139999999999, "effort": "high", "out": 1903, "cw": 7369, "cr": 9642, "inp": 2, "tag": "det1_beyond"}
 {"t": "2026-12-29T17:37:57Z", "cost": 0.054596399999999996, "effort": "high", "out": 696, "cw": 7748, "cr": 9642, "inp": 2, "tag": "det1_beyond"}
+{"t": "2026-12-29T19:08:08Z", "cost": 1.580133, "effort": "high", "out": 73895, "cw": 20445, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T19:13:17Z", "cost": 0.603048, "effort": "high", "out": 23743, "cw": 25636, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T20:42:11Z", "cost": 2.5665788000000003, "effort": "high", "out": 26043, "cw": 232905, "cr": 41109, "inp": 28, "tag": "p2_controls"}
+{"t": "2026-12-29T20:48:31Z", "cost": 0.9878914000000001, "effort": "high", "out": 42080, "cw": 28871, "cr": 9642, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T20:58:02Z", "cost": 0.6417480000000001, "effort": "high", "out": 27639, "cw": 17792, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T21:12:46Z", "cost": 0.885293, "effort": "high", "out": 38954, "cw": 21241, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T21:20:23Z", "cost": 1.066313, "effort": "high", "out": 46925, "cw": 25561, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T21:21:36Z", "cost": 0.10529799999999999, "effort": "high", "out": 812, "cw": 17810, "cr": 0, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T21:23:16Z", "cost": 0.2884044, "effort": "high", "out": 9409, "cw": 19325, "cr": 17917, "inp": 4, "tag": "p2_controls"}
+{"t": "2026-12-29T21:24:19Z", "cost": 0.1777514, "effort": "high", "out": 6383, "cw": 9631, "cr": 9642, "inp": 2, "tag": "p2_controls"}
+{"t": "2026-12-29T21:25:28Z", "cost": 0.24729439999999997, "effort": "high", "out": 5298, "cw": 27878, "cr": 9642, "inp": 4, "tag": "p2_controls"}
+{"t": "2026-12-29T21:26:27Z", "cost": 0.15869139999999998, "effort": "high", "out": 5647, "cw": 8763, "cr": 9642, "inp": 2, "tag": "p2_controls"}

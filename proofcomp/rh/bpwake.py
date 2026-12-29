@@ -13,7 +13,7 @@ The system calls Opus only when its prover fails, so the prover's solve rate per
     python bpwake.py RUN REGION [--n 8] [--rounds 2] [--sleep-every 40] [--files K]
 state: runs/bp/RUN/{tasks.json, opus.jsonl, frozen.jsonl, sleep.jsonl, sleeps.jsonl}
 """
-import concurrent.futures as cf, contextlib, fcntl, json, math, os, re, subprocess, sys, threading, time, urllib.request, collections
+import concurrent.futures as cf, contextlib, random, fcntl, json, math, os, re, subprocess, sys, threading, time, urllib.request, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import subtree as S
 from flatten import blocks, split_decl as _split_decl, HDR, OPEN, CLOSE
@@ -105,9 +105,9 @@ SSH_FAIL = re.compile(r"mux_client|Session open refused|Rate limit|Connection cl
 
 
 def _remote(i, cmd, timeout, stdin=None):
-    """S.remote over one ssh control connection per group of 4 Lean slots. With a single connection per host, sshd's MaxSessions
+    """S.remote over one ssh control connection per group of 8 Lean slots (was 4). With a single connection per host, sshd's MaxSessions
     (10) refused the 11th concurrent check ("Session open refused"), which surfaced as INFRA failures."""
-    ssh = [f"ControlPath=/tmp/pc/ssh-%C-g{i // 4}" if x.startswith("ControlPath=") else x for x in S.SSH]
+    ssh = [f"ControlPath=/tmp/pc/ssh-%C-h{i // 8}" if x.startswith("ControlPath=") else x for x in S.SSH]   # 8 slots per master (MaxSessions 10); fewer masters = fewer proxy connects (minic rate limit, 29 Dec)
     return subprocess.run(ssh + [S.REMOTE, S.RENV + cmd], input=stdin, capture_output=True, timeout=timeout)
 
 
@@ -121,7 +121,7 @@ def lean(src):
                 out = (r.stdout + r.stderr).decode(errors="replace"); rc = r.returncode
                 if rc == 255 and attempt < 5 and not re.search(r":\d+:\d+: (error|warning)", out):   # ssh's own failure (no Lean output): retry. Lean itself can exit 255 (seen 28 Dec: 15-34 min checks retried for hours)
                     with open("/tmp/pc/logs/ssh255.log", "a") as lf: lf.write(f"{time.strftime('%H:%M:%S')} {S.REMOTE} slot {i} attempt {attempt} after {time.time() - t0:.0f}s: {out[-150:]!r}\n")
-                    time.sleep(5 + 10 * attempt); continue
+                    time.sleep(random.uniform(10, 30) * (attempt + 1)); continue     # jittered backoff: immediate retries fed a proxy rate-limit storm (29 Dec 14:20-15:40)
                 if rc == 137 and time.time() - t0 > 1150: out += "\nexcessive time (remote timeout, 1180 s)"   # killed by `timeout`: a hopeless candidate, not INFRA
                 if rc == 0 and CRASH.search(out): rc = 99        # Lean can crash (e.g. out of memory under ulimit) and still exit 0
                 return rc, out

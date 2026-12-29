@@ -58,4 +58,6 @@ Experiments P0–P3 are in `HANDOFF.md` §2:
 - **P2:** theorems beyond Opus, with the E8 controls and the strict audit.
 - **P3:** other domains.
 
+**First results (29 Dec, 16:30).** P1 is ~half done. On the 238 Opus-stuck steps at 128 samples, the practised apprentice bpc3 cracks 9 (2 never proved by anything before) and the unpractised base prover 6 (3 new); per-area specialists and seed replicas crack steps the others miss. P2: the first assembled stuck-ladder theorem is **not** beyond Opus. Opus proves the stuck step with 4 more feedback rounds, so "stuck after 2 rounds" is a soft definition. A claim needs each stuck step to also survive (b) more Opus rounds and (c) the Opus sub-ladder. The paper should define "Opus-stuck" by these controls, not by the 2-round pool.
+
 **Working title:** "Practice when stuck: decomposition and trained apprentices as test-time scaling for API-only models".
