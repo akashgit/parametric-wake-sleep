@@ -1,0 +1,52 @@
+det1: 107 steps left in nearly-done ladders over all arms; 18 new for Opus
+dualHook_mul_exp_le_step7 OPUS OK
+exists_squareLaw_triangleReversedLift_step1 OPUS OK
+exists_squareLaw_triangleReversedLift_step3 OPUS OK
+gridChar_detFin_eq_one_step2 failed :66:53: error: unsolved goals
+gridChar_detFin_eq_one_step3 failed :83:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+mem_embValRing_of_dualPairing_eq_dualHook_mul_step1 failed :282:23: error: Invalid projection: Projections cannot be used on functions, and; :282:12: error: Ta
+inner_lowerChainAtLevel_step6 failed :510:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+exists_squareLaw_triangleReversedLift_step4 failed :245:12: error(lean.unknownIdentifier): Unknown identifier `exists_squareLaw_triangleReversedLift_au
+inner_lowerChainAtLevel_step7 failed :498:5: error: Tactic `simp` failed with a nested error:
+modTransposedLift_eq_sum_step2 OPUS OK
+modTransposedLift_eq_sum_step1 OPUS OK
+pairTransposedLift_comp_pairLift_mul_step5 failed :412:61: error: unsolved goals
+pairWeil_modDatum_single_mul_right_step10 OPUS OK
+pairWeil_modDatum_single_mul_right_step2 OPUS OK
+pairTransposedLift_comp_pairLift_mul_step6 failed :425:78: error: unsolved goals
+of_planeConstantTerm_eq_step3 OPUS OK
+integral_modKernel_stackedDetProd_step5 failed :435:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+of_planeConstantTerm_eq_step7 failed :345:6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been 
+det1 app: 7 ladders completable with Opus's step proofs
+app HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+app pairWeil_modDatum_single_mul_right FINISHED
+app integrable_downIntegrand FINISHED
+app exists_chainDeterminant_one_div_eq FINISHED
+app eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+app weylGauge_lastPathConjDelta_le_one FINISHED
+app generator_inv_mul_normQ_mul_star_mem FINISHED
+det1 frozen: 12 ladders completable with Opus's step proofs
+frozen IsTameFor.exists_inv_rankTwist_inv FINISHED
+frozen mem_ratVectors_hom_move FINISHED
+frozen HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+frozen exists_isPathDatum_integral_eq FINISHED
+frozen integrable_downIntegrand FINISHED
+frozen exists_isFlatRestriction FINISHED
+frozen eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+frozen integral_integral_sum_downIntegrand FINISHED
+frozen exists_chainDeterminant_one_div_eq FINISHED
+frozen add_diagramWeight_mem_Icc_of_interlace FINISHED
+frozen weylGauge_lastPathConjDelta_le_one FINISHED
+frozen generator_inv_mul_normQ_mul_star_mem FINISHED
+det1 retr: 11 ladders completable with Opus's step proofs
+retr IsTameFor.exists_inv_rankTwist_inv FINISHED
+retr Exchange.modTransposedLift_eq_sum FINISHED
+retr HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+retr integrable_downIntegrand FINISHED
+retr exists_isPathDatum_integral_eq FINISHED
+retr pairWeil_modDatum_single_mul_right FINISHED
+retr integral_integral_sum_downIntegrand FINISHED
+retr exists_chainDeterminant_one_div_eq FINISHED
+retr eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+retr weylGauge_lastPathConjDelta_le_one FINISHED
+retr generator_inv_mul_normQ_mul_star_mem FINISHED

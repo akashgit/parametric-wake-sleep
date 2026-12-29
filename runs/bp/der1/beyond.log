@@ -5,3 +5,4 @@ star_zetaInt_pow_mul_zetaInt_pow_eq_one more-retries True | own ladder True
 finiteImage_coe_mem more-retries True | own ladder False Opus proved 2 of 3 steps
 inv_alpha_mem more-retries True | own ladder True 
 coe_sqrtNegDInE more-retries False | own ladder False Opus proved 2 of 3 steps
+jet_columnDetProd_subst more-retries True | own ladder False Opus proved 9 of 10 steps

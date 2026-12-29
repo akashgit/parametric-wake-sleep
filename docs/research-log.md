@@ -1535,3 +1535,19 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 > - **Bug 17.** In round 2 the retrieval arm was handed the trained arm's proofs of the very steps it was trying (123/179 successes). Voided, fixed and re-run as cycle 252.
 > - **Main contribution (agreed with the user).** The practice protocol lets an API-only model prove what it cannot prove alone; teacher finishing is part of the method.
 > - **New direction (user).** Practice as a different kind of test-time scaling: train on your own scratch work instead of retrying in context, perhaps with several apprentices of different biases. First look: the union of 3 different arms after 1 round beats the same model after 3 rounds at equal samples (main steps 91:41, p = 2e-5).
+
+> [!warning] 2026-12-29, 13:00 — E8 final: decomposition, not the apprentice, is what extends Opus so far (1 of 24 theorems beyond every Opus control)
+> For each of the 24 strict system theorems: (a) Opus alone with up to 8 rounds of Lean feedback (E2 + 4 more), (b) Opus proving every step of its own ladder, then assembling. All 28 Opus successes pass the strict audit (real file prefix, `#print axioms`, unchanged statements).
+>
+> | set | system theorems | Opus alone, ≤ 8 rounds | Opus's own ladder | either | beyond Opus |
+> |---|---|---|---|---|---|
+> | det1 | 12 | 1 | 12 | 12 | 0 |
+> | der1 | 7 | 6 | 4 | 6 | 1 (`coe_sqrtNegDInE`) |
+> | con1 | 5 | 5 | 5 | 5 | 0 |
+> | total | 24 | 12 | 21 | 23 | 1 |
+>
+> - In det1, retries fail on 11 of 12 but Opus's own ladder gets all 12: the ladder carries the value.
+> - The one survivor was proved by the frozen and retrieval arms (not the trained arm). Its ladder has 3 steps; Opus proves 2.
+> - **E7 after round 3** (Opus finishes ladders with 1–2 steps left, 49 new Opus step calls, ~$8): pipeline totals with finishing are trained 26 + 20 = 46, frozen 17 + 29 = 46, retrieval 17 + 28 = 45. Practice cuts the Opus finishing needed, not the total.
+> - **Pivot under way** (agreed with the user): practice past the point where Opus is stuck. The pool is now **238 Opus-stuck steps** (Opus failed them with 2 rounds of feedback) in **161 stuck ladders** (every unproved step is Opus-stuck); 124 of these ladders have a single step left, so one cracked step = one theorem beyond Opus's own ladder. Only 9 of the 238 were ever proved by an apprentice.
+> - **P1 started**: retry (base prover) vs one practised apprentice (bpc3), 128 fresh samples per stuck step, paired. Training a population: 2 seed replicas of bpc3 and 3 area specialists; Goedel-Prover-V2-8B as a second base prover.

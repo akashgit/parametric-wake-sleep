@@ -213,3 +213,11 @@ Medium ladders are coarser but just as provable step by step, and as many end up
 - Bug 17: the retrieval leak in round 2, fixed (STATE §0).
 - Agreed main claim: the protocol lets Opus prove what it can't alone, even with retries. E8 (`beyond_opus.py`) tests 8 Opus rounds and Opus proving its own ladder on all 24 system theorems.
 - New direction from the user: practice as test-time scaling, i.e. training on scratch work instead of in-context retry, and populations of apprentices. Candidate tests are in STATE §−1.
+
+## 29 Dec ~13:00 (Mac clock): E8 final, E7 after round 3, pivot P1 started
+- **E8 final.** 1 of 24 system theorems beyond every Opus control (der1 `coe_sqrtNegDInE`). Opus alone ≤ 8 rounds 12/24, own ladder 21/24, either 23/24. det1: retries 1/12, own ladder 12/12. New `audit_system.py --beyond` (arms opus8, opusL): all 28 Opus control successes are genuine.
+- **E7 after round 3.** 49 new Opus step calls (most steps were cached). With finishing, all arms reach 45–46 theorems (pipeline counts).
+- **Pool.** `stuck_pool.py`: 238 Opus-stuck steps, 161 stuck ladders (124 single-step), 195 with a teach2 sub-ladder, 9 ever proved by an apprentice.
+- **P1 runner** `stuck_practice.py`: fresh samples per stuck step (practice prompt), chunks of 16 Lean-checked, per-sample pass bits; a population = several model groups splitting n equally (`GROUP=SERVED@PORT`). Smoke test 4 steps × 16 OK. Launched `retry128` (base) and `bpc3_128` at n = 128 over 4 Lean hosts.
+- **Population training** started: bpc3s1/bpc3s2 (seeds), spdet/spder/spcon (area specialists). `train_bp.py` got `--seed` (it was fixed at 0). Goedel-Prover-V2-8B found complete on wsp; also downloading to wsp5.
+- Gotcha: `ssh host 'nohup ... &'` hangs on wsp/wsp3 even with redirects (the job does start): wrap in `timeout`. `stop_ports.sh` awk matched itself (gotcha 4): fixed with `!index($0, "awk")`.

@@ -1,0 +1,14 @@
+auditing 12 whole-theorem proofs
+opusL diagramWeight_eq_add_succ ok 
+opusL diagramWeight_eq_zero_of_le_succ ok 
+opusL neg_mem_neg_Gamma_iff ok 
+opusL differentiable_apply_bind₁_pow_smul ok 
+opusL mem_ratVectors_hom_move ok 
+opusL exists_isFlatRestriction ok 
+opusL IsTameFor.exists_inv_rankTwist_inv ok 
+opusL exists_card_parabolic_blockNumber_eq. ok 
+opusL le_div_two_add_of_paramsCorrespond ok 
+opusL add_diagramWeight_mem_Icc_of_interlace ok 
+opusL card_lastPathIndex_le ok 
+opusL exists_isPathDatum_integral_eq ok 
+AUDIT det1 {('opusL', 'ok'): 12}

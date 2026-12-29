@@ -1,0 +1,10 @@
+auditing 8 whole-theorem proofs
+opusL star_betaKInE ok 
+opusL inv_alpha_mem ok 
+opus8 star_zetaInt_pow_mul_zetaInt_pow_eq_one ok 
+opus8 jet_columnDetProd_subst ok 
+opusL star_zetaInt_pow_mul_zetaInt_pow_eq_one ok 
+opus8 inv_alpha_mem ok 
+opus8 finiteImage_coe_mem ok 
+opusL mul_sum_mul_conj_mem_lattice ok 
+AUDIT der1 {('opus8', 'ok'): 4, ('opusL', 'ok'): 4}

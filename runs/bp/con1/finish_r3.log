@@ -1,0 +1,42 @@
+con1: 60 steps left in nearly-done ladders over all arms; 15 new for Opus
+exists_mul_eq_algebraMap_det_step4 OPUS OK
+exists_mul_eq_algebraMap_det_step5 OPUS OK
+commute_heckeAction_residueRep_step3 OPUS OK
+add_conjGal_mem_evenClasses_step1 failed :65:33: error: unsolved goals
+add_conjGal_mem_evenClasses_step2 failed :80:36: error(lean.unknownIdentifier): Unknown constant `Set.mem_def`; :80:36: error(lean.unknownIde
+heckeAction_mul_norm_mul_eq_zero_step3 OPUS OK
+mem_parahoricEigenspace_det_step2 OPUS OK
+exists_algHom_step6 OPUS OK
+heckeAction_mul_norm_mul_eq_zero_step2 failed :534:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern; :536:6: error: T
+isRepOfType_of_hasProductLabel_step6 failed :368:17: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `New.Selmer.IsCon
+normalisedRep_quadratic_on_inertia_step4 OPUS OK
+normalisedRep_quadratic_on_inertia_step3 failed :407:45: error: unsolved goals
+isSymmetric_typeProjection_step4 OPUS OK
+mem_parahoricEigenspace_det_step3 failed :255:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+isSymmetric_typeProjection_step1 failed :610:18: error(lean.unknownIdentifier): Unknown identifier `tupleIdem_mul_tupleIdem`; :631:12: error
+con1 app: 7 ladders completable with Opus's step proofs
+app coeff_mul_C_sub_X_mul_C_of_notMem FINISHED
+app commute_familyCoeff FINISHED
+app New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+app det_reduceGL FINISHED
+app comp_mem_ribetCocyclesIn_iff FINISHED
+app idOrConjInv_mem_inertiaAbove FINISHED
+app IsLatticeIn.exists_algHom FINISHED
+con1 frozen: 7 ladders completable with Opus's step proofs
+frozen commute_familyCoeff FINISHED
+frozen New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+frozen det_reduceGL FINISHED
+frozen Selmer.exists_mul_eq_algebraMap_det FINISHED
+frozen comp_mem_ribetCocyclesIn_iff FINISHED
+frozen idOrConjInv_mem_inertiaAbove FINISHED
+frozen IsLatticeIn.exists_algHom FINISHED
+con1 retr: 9 ladders completable with Opus's step proofs
+retr commute_familyCoeff FINISHED
+retr transfer_firstEntry_diagGL FINISHED
+retr det_reduceGL FINISHED
+retr map_valMinAbs_eq_zero_of_shift FINISHED
+retr New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+retr comp_mem_ribetCocyclesIn_iff FINISHED
+retr idOrConjInv_mem_inertiaAbove FINISHED
+retr Selmer.exists_mul_eq_algebraMap_det FINISHED
+retr IsLatticeIn.exists_algHom FINISHED

@@ -76,3 +76,5 @@ runs/bp/*/steps_old.jsonl
 runs/bp/global/data_1.jsonl
 runs/bp/det1/steps.jsonl
 runs/bp/det2/steps.jsonl
+runs/bp/p1/cands/
+runs/bp/p1/logs/

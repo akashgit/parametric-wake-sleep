@@ -1,0 +1,19 @@
+det2: 71 steps left in nearly-done ladders over all arms; 8 new for Opus
+centreCoeff_eq_zero_of_not_representedBy_step2 OPUS OK
+eval_eq_zero_of_rotation_fixed_step8 OPUS OK
+exists_blockSumOne_mul_mem_stdLevel_step7 OPUS OK
+exists_blockSumOne_mul_mem_stdLevel_step9 failed :409:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been 
+coordMatrix_mul_fromBlocks_eq_fromCols_step3 failed :112:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+atRealPlace_inv_sum_mul_fromRows_step1 OPUS OK
+partialMean_shear_step7 failed :373:17: error: Invalid projection: Projections cannot be used on functions, and; :373:6: error: `si
+partialMean_shear_step6 failed :359:21: error: Invalid configuration option `config` for `Lean.Meta.SolveByElim.SolveByElimConfig`;
+det2 app: 2 ladders completable with Opus's step proofs
+app invOnUnits_det_eq_resChar_det FINISHED
+app thetaIntegral_smul FINISHED
+det2 frozen: 3 ladders completable with Opus's step proofs
+frozen invOnUnits_det_eq_resChar_det FINISHED
+frozen New.Exchange.eval_eq_zero_of_rotation_fixed FINISHED
+frozen thetaIntegral_smul FINISHED
+det2 retr: 2 ladders completable with Opus's step proofs
+retr invOnUnits_det_eq_resChar_det FINISHED
+retr thetaIntegral_smul FINISHED

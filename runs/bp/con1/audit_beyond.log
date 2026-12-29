@@ -1,0 +1,10 @@
+auditing 8 whole-theorem proofs
+opusL isSMulRegular_integralEnd ok 
+opus8 isSMulRegular_integralEnd ok 
+opus8 exists_ringHom_comp_eq_algebraMap ok 
+opusL exists_ringHom_comp_eq_algebraMap ok 
+opusL map_valMinAbs_eq_zero_of_shift ok 
+opusL exists_apply_eq_ite_of_prod_dvd ok 
+opusL obeying_crysRelations ok 
+opus8 obeying_crysRelations ok 
+AUDIT con1 {('opus8', 'ok'): 3, ('opusL', 'ok'): 5}

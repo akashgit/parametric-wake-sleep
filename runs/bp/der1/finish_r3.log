@@ -1,0 +1,29 @@
+der1: 57 steps left in nearly-done ladders over all arms; 8 new for Opus
+dvd_sum_pow_mul_of_root_dvd_step2 OPUS OK
+exists_seriesToCp_eq_exponentSeries_of_ramified_step3 OPUS OK
+exists_seriesToCp_eq_exponentSeries_of_ramified_step10 OPUS OK
+dvd_sum_pow_mul_of_root_dvd_step1 failed :58:59: error: unsolved goals
+exists_seriesToCp_eq_exponentSeries_of_ramified_step7 OPUS OK
+span_vacuumRoot_eq_step2 OPUS OK
+exists_negLogTheta_frobenius_congruence_step5 failed banned/none
+norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step3 OPUS OK
+der1 app: 4 ladders completable with Opus's step proofs
+app norm_primeNorm FINISHED
+app chiK_pow_eq_one_or_neg_one FINISHED
+app norm_piPrime_le_norm_sqrt_neg FINISHED
+app exists_seriesToCp_eq_exponentSeries_of_ramified FINISHED
+der1 frozen: 7 ladders completable with Opus's step proofs
+frozen exists_seriesToCp_eq_exponentSeries_of_ramified FINISHED
+frozen star_betaKInE FINISHED
+frozen chiK_pow_eq_one_or_neg_one FINISHED
+frozen derivative_taylorVia_translatedX_sq FINISHED
+frozen norm_primeNorm FINISHED
+frozen norm_piPrime_le_norm_sqrt_neg FINISHED
+frozen jet_columnDetProd_subst FINISHED
+der1 retr: 6 ladders completable with Opus's step proofs
+retr norm_primeNorm FINISHED
+retr star_betaKInE FINISHED
+retr chiK_pow_eq_one_or_neg_one FINISHED
+retr derivative_taylorVia_translatedX_sq FINISHED
+retr norm_piPrime_le_norm_sqrt_neg FINISHED
+retr exists_seriesToCp_eq_exponentSeries_of_ramified FINISHED

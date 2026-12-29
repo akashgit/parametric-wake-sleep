@@ -6,7 +6,9 @@ For every proved record of system.jsonl / system_frozen.jsonl / system_retr.json
   4. it compiles after the REAL file prefix (the development's own proofs, not the `sorry`-elided prefix the models saw), with a
      clean exit, no error and no `sorry` warning, and `#print axioms` lists only propext / Classical.choice / Quot.sound.
     LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python audit_system.py RUN [--par 8]        -> runs/bp/RUN/audit_system.jsonl (resumable)
-    --opus-more: audit the E2 Opus-alone successes (RUN/opus_more.jsonl) instead, as arm "opus2" (only the theorem itself allowed)"""
+    --opus-more: audit the E2 Opus-alone successes (RUN/opus_more.jsonl) instead, as arm "opus2" (only the theorem itself allowed)
+    --beyond: audit the E8 controls (RUN/beyond_opus.jsonl): Opus-alone successes after more retries as arm "opus8" (only the
+              theorem allowed), and Opus's own-ladder assemblies (Opus's step proofs from RUN/opus_steps.jsonl) as arm opusL."""
 import concurrent.futures as cf, json, os, re, sys, threading
 sys.path.insert(0, os.path.expanduser("~/frontier-math/wake-sleep/proofcomp/rh"))
 import bpteach as T, bpwake as B
@@ -29,12 +31,22 @@ for arm, f in (("app", "system.jsonl"), ("frozen", "system_frozen.jsonl"), ("ret
 if "--opus-more" in sys.argv:   # E2 (opus_alone_more.py): Opus-alone whole-theorem successes, audited the same way (no steps allowed)
     jobs = [("opus2", dict(r, src=TK[r["key"]]["stmt"] + " :=" + r["proof"])) for r in map(json.loads, open(f"{rd}/opus_more.jsonl"))
             if str(r.get("ok")) == "True" and ("opus2", r["key"]) not in done]
+if "--beyond" in sys.argv:      # E8 (beyond_opus.py): both Opus-alone controls
+    OPC = {(x["key"], x["step"]): x for x in map(json.loads, open(f"{rd}/opus_steps.jsonl")) if not str(x.get("why", "")).startswith("INFRA")}
+    jobs = []
+    for r in map(json.loads, open(f"{rd}/beyond_opus.jsonl")):
+        if r.get("more_ok") and ("opus8", r["key"]) not in done:
+            jobs.append(("opus8", dict(r, src=TK[r["key"]]["stmt"] + " :=" + r["more_proof"])))
+        if r.get("ladder_ok") and ("opusL", r["key"]) not in done:
+            st = L[r["key"]]["steps"]; pr = {nm: OPC[(r["key"], nm)]["proof"] for nm, _ in st}
+            src, _ = T.ladder_src("", st, TK[r["key"]], L[r["key"]]["assembly"], pr)
+            jobs.append(("opusL", dict(r, src=src.lstrip())))
 print(f"auditing {len(jobs)} whole-theorem proofs", flush=True); lock = threading.Lock(); tally = {}
 
 
 def one(job):
     arm, r = job; t = TK[r["key"]]; src = r["src"]; why = []
-    allowed = {short: norm(st) for short, st in ((nm, st) for nm, st in L[r["key"]]["steps"])} if arm != "opus2" else {}
+    allowed = {short: norm(st) for short, st in ((nm, st) for nm, st in L[r["key"]]["steps"])} if arm not in ("opus2", "opus8") else {}
     for s2 in T2.get(r["key"], {}).values(): allowed.update({nm: norm(st) for nm, st in s2["steps"]})
     decls = [b for b in B.blocks(src) if B.split_decl(b)]
     extra = [b for b in B.blocks(src) if not B.split_decl(b) and B.S.strip_comments(b).strip()]

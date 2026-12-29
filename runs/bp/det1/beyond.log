@@ -5,3 +5,9 @@ card_lastPathIndex_le more-retries False | own ladder True
 exists_isFlatRestriction more-retries False | own ladder True 
 differentiable_apply_bind₁_pow_smul more-retries E2-solved | own ladder True 
 diagramWeight_eq_zero_of_le_succ more-retries False | own ladder True 
+mem_ratVectors_hom_move more-retries False | own ladder True 
+neg_mem_neg_Gamma_iff more-retries False | own ladder True 
+exists_isPathDatum_integral_eq more-retries False | own ladder True 
+IsTameFor.exists_inv_rankTwist_inv more-retries False | own ladder True 
+exists_card_parabolic_blockNumber_eq. more-retries False | own ladder True 
+add_diagramWeight_mem_Icc_of_interlace more-retries False | own ladder True 
