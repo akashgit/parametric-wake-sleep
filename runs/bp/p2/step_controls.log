@@ -1,0 +1,22 @@
+12 cracked stuck steps, 10 to control
+12 cracked stuck steps, 10 to control
+jet_columnDetProd_subst_step8 (b) Opus 4 more rounds: False
+der1 jet_columnDetProd_subst_step8 more False sub None 
+forall_map_galOfPlaceInt_eq_pow_iff_step2 (b) Opus 4 more rounds: True
+der1 forall_map_galOfPlaceInt_eq_pow_iff_step2 more True sub None 
+derivative_derivative_taylorVia_translatedX_step1 (b) Opus 4 more rounds: True
+der1 derivative_derivative_taylorVia_translatedX_step1 more True sub None 
+exists_rescale_theta_eq_pow_mul_aeval_step6 (b) Opus 4 more rounds: False
+der1 exists_rescale_theta_eq_pow_mul_aeval_step6 more False sub None 
+norm_primeNorm_step4 (b) Opus 4 more rounds: True
+der1 norm_primeNorm_step4 more True sub None 
+finiteImage_coe_mem_step2 (b) Opus 4 more rounds: True
+der1 finiteImage_coe_mem_step2 more True sub None 
+inner_lowerChainAtLevel_step6 (b) Opus 4 more rounds: True
+det1 inner_lowerChainAtLevel_step6 more True sub None 
+stdLevelIndex_lastLevel_eq_prod_step1 (b) Opus 4 more rounds: True
+det1 stdLevelIndex_lastLevel_eq_prod_step1 more True sub None 
+exists_rowColExchangeIdentity_of_even_rank_step1 (b) Opus 4 more rounds: True
+det1 exists_rowColExchangeIdentity_of_even_rank_step1 more True sub None 
+sum_lastPathPairing_omega_invariant_step5 (b) Opus 4 more rounds: True
+det1 sum_lastPathPairing_omega_invariant_step5 more True sub None 

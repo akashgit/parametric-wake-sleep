@@ -261,6 +261,9 @@ def opus_spent():
     return tot, b["cap_usd"]
 
 
+_ouse = threading.local()     # usage of this thread's last Opus call (context tokens re-read, output tokens, cost)
+
+
 def opus(prompt, effort=None):
     """One Opus call through `claude -p` (no tools). Effort: arg, else env OPUS_EFFORT, else runs/opus_effort, else the user's setting (xhigh).
     Every call is logged with its cost; when the budget is spent the whole process stops (os._exit(3))."""
@@ -281,6 +284,7 @@ def opus(prompt, effort=None):
                        out=u.get("output_tokens", 0), cw=u.get("cache_creation_input_tokens", 0), cr=u.get("cache_read_input_tokens", 0),
                        inp=u.get("input_tokens", 0), tag=os.environ.get("OPUS_TAG", os.path.basename(sys.argv[0]) + ":" + ":".join(sys.argv[2:3])))
             with _olock, open(OPUS_LEDGER, "a") as f: f.write(json.dumps(rec) + "\n")
+            _ouse.last = dict(ctx=rec["inp"] + rec["cw"] + rec["cr"], out=rec["out"], cost=round(rec["cost"], 4))
         if r.returncode == 0 and not j.get("is_error") and (j.get("result") or "").strip(): return j["result"]
         time.sleep(20)
     return ""
@@ -290,15 +294,16 @@ def opus_task(t, prefix, lib, rounds):
     code = lib + prefix + "\n\n" + t["stmt"] + " := by\n  sorry"
     prompt = OPUS_BRIEF + "\n\n```lean4\n" + code[-30000:] + "\n```"
     hist = []; att = []      # att: every failed attempt with Lean's errors (training data for a repair module)
+    use = []                 # per round: context tokens Opus read, output tokens it wrote, cost (the price of retrying in context)
     for r in range(rounds):
-        out = opus(prompt + "".join(hist))
+        _ouse.last = None; out = opus(prompt + "".join(hist)); use.append(_ouse.last)
         p = extract(out, t["name"])
         ok, err = check(t, prefix, [p])[0]
-        if ok: return dict(ok=True, proof=p, rounds=r + 1, att=att)
-        if err.startswith("INFRA"): return dict(ok=False, why=err, rounds=r + 1, att=att)
+        if ok: return dict(ok=True, proof=p, rounds=r + 1, att=att, use=use)
+        if err.startswith("INFRA"): return dict(ok=False, why=err, rounds=r + 1, att=att, use=use)
         att.append(dict(proof=p, err=(err or "no proof found")[:3000]))
         hist.append(f"\n\nYour previous attempt:\n```lean4\n{t['stmt']} :={(p or '').rstrip()}\n```\nLean reported:\n{err or 'no proof found in your answer'}\nFix it.")
-    return dict(ok=False, why=err[:400], rounds=rounds, att=att)
+    return dict(ok=False, why=err[:400], rounds=rounds, att=att, use=use)
 
 
 def prover_task(arm, t, prefix, lib, n):

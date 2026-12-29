@@ -1,3 +1,5 @@
 1 assembled stuck-ladder theorems, 1 to control
 der1 exists_functional_equation_exponentSeries alone8 False {'exists_functional_equation_exponentSeries_step1': (True, False)}
 2 assembled stuck-ladder theorems, 1 to control
+_root_.New.taylorAtZero_prod_comp_mul taylorAtZero_prod_comp_mul_step1 (b) Opus 4 more rounds on the step: True
+der1 _root_.New.taylorAtZero_prod_comp_mul alone8 None {'taylorAtZero_prod_comp_mul_step1': (True, None)}

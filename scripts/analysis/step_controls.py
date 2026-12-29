@@ -59,6 +59,12 @@ def task(fn, *a):
     except Exception as e: return dict(ok=False, why=f"INFRA EXC {e}")
 
 
+def hist_chars(m):
+    """Characters of failure history Opus carries into its next round: every failed proof plus Lean's errors (minimal; an agent
+    that keeps its own reasoning carries the output tokens as well)."""
+    return sum(len(a.get("proof") or "") + len(a.get("err") or "") for a in m.get("att") or [])
+
+
 def one(s):
     run, k, nm = s; D = rdata(run); t = D["TK"][k]; r = D["L"][k]
     tp, _ = T.context(t, D["tasks"], D["order"]); lib = T.libtext(D["I"], D["fb"][k]["top"])
@@ -66,7 +72,7 @@ def one(s):
     ctx = tp + ("\n\n" + "\n\n".join(q + " := by\n  sorry" for _, q in pre) if pre else "")
     m = task(B.opus_task, dict(name=nm, stmt=stmt), ctx, lib, 4)
     v = dict(run=run, key=k, step=nm, more_ok=bool(m.get("ok")), more_proof=m.get("proof"), more_why=str(m.get("why", ""))[:200],
-             infra=INFRA(m.get("why", "")))
+             infra=INFRA(m.get("why", "")), more_rounds=m.get("rounds"), more_use=m.get("use"), more_hist=hist_chars(m), sub_use=[])
     print(nm, "(b) Opus 4 more rounds:", v["more_ok"], flush=True)
     if not v["more_ok"] and not v["infra"]:
         s2 = D["T2"].get((k, nm)); sp = {}
@@ -74,6 +80,7 @@ def one(s):
             for j, (sn, ss) in enumerate(s2["steps"]):
                 c2 = ctx + ("\n\n" + "\n\n".join(q + " := by\n  sorry" for _, q in s2["steps"][:j]) if j else "")
                 m2 = task(B.opus_task, dict(name=sn, stmt=ss), c2, lib, 2)
+                v["sub_use"] += [u for u in (m2.get("use") or []) if u]
                 print(nm, f"(c) Opus on sub-step {j + 1}/{len(s2['steps'])}:", bool(m2.get("ok")), flush=True)
                 if INFRA(m2.get("why", "")): v["infra"] = True; break
                 if not m2.get("ok"): v["sub_ok"] = False; v["sub_why"] = f"Opus failed sub-step {sn}: " + str(m2.get("why", ""))[:150]; break
