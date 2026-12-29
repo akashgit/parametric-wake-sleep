@@ -1,0 +1,79 @@
+auditing 49 whole-theorem proofs
+app diagramWeight_eq_add_succ ok 
+app le_div_two_add_of_paramsCorrespond ok 
+app realSlice_zero_comp FAIL non-standard axioms ['sorryAx']
+app eq_zero_of_triangleFirstLift_eq_zero FAIL non-standard axioms ['sorryAx']
+app exists_triangleLift_reversalScalar_eq FAIL non-standard axioms ['sorryAx']
+app card_lastPathIndex_le ok 
+app integral_one_quotMeasure_of_isEmpty FAIL non-standard axioms ['sorryAx']
+app IsTameFor.exists_inv_rankTwist_inv ok 
+app stdColDatum_mul_transpose_mem_schwartzBruhat FAIL non-standard axioms ['sorryAx']
+app equalRankThetaRatio_eq_of_signs_eq FAIL non-standard axioms ['sorryAx']
+app Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply FAIL non-standard axioms ['sorryAx']
+app integrable_downIntegrand FAIL non-standard axioms ['sorryAx']
+app exists_card_parabolic_blockNumber_eq. FAIL compile: :175:50: error: unexpected token '.'; expected command; non-standard axioms ['sorryAx']
+app exchange_theorem FAIL non-standard axioms ['sorryAx']
+app thetaLarge_eq_smul_of_areMatched FAIL non-standard axioms ['sorryAx']
+app two_mul_card_gridIndex_zero_lt FAIL non-standard axioms ['sorryAx']
+app Exchange.IsEdgeFamily.modTransposedLift_apply FAIL non-standard axioms ['sorryAx']
+app isEdgeFamily_triangleKernel FAIL non-standard axioms ['sorryAx']
+app integral_integral_sum_downIntegrand FAIL compile: :603:4: error: Tactic `simp` failed with a nested error:; non-standard axioms ['sorryAx']
+app levelOfSubgroup_bot_le_triangleBaseLevel FAIL non-standard axioms ['sorryAx']
+app card_gridIndex_le_quotientPair_negWeight FAIL non-standard axioms ['sorryAx']
+app exists_isTriangle FAIL non-standard axioms ['sorryAx']
+app exists_isLeftPair FAIL non-standard axioms ['sorryAx']
+app exists_isPathDatum_integral_eq ok 
+app triangleRep_weightedChain_eq_self FAIL non-standard axioms ['sorryAx']
+app diagramWeight_eq_zero_of_le_succ ok 
+app exists_inner_triangleLift_eq FAIL non-standard axioms ['sorryAx']
+app negCount_gridSigns_add_lt FAIL non-standard axioms ['sorryAx']
+app differentiable_apply_bind₁_pow_smul ok 
+app lowerChainAtLevel_injective FAIL non-standard axioms ['sorryAx']
+app exists_inner_triangleTransposedLift_eq FAIL non-standard axioms ['sorryAx']
+app exists_isFlatRestriction ok 
+app exists_chainDeterminant_one_div_eq ok 
+app eq_zero_of_weightedChain_triangleLift_eq_zero FAIL non-standard axioms ['sorryAx']
+app norm_dotProduct_mulVec_le_of_isDualPairing FAIL non-standard axioms ['sorryAx']
+app sqrt_weylNormSq_lastPathKernel_le FAIL non-standard axioms ['sorryAx']
+frozen eq_zero_of_triangleFirstLift_eq_zero FAIL non-standard axioms ['sorryAx']
+app span_isShort_eq_top_gridLevelForms FAIL non-standard axioms ['sorryAx']
+frozen diagramWeight_eq_add_succ ok 
+frozen diagramWeight_eq_zero_of_le_succ ok 
+frozen integral_integral_sum_downIntegrand FAIL compile: :603:4: error: Tactic `simp` failed with a nested error:; non-standard axioms ['sorryAx']
+frozen exists_triangleLift_reversalScalar_eq FAIL non-standard axioms ['sorryAx']
+frozen le_div_two_add_of_paramsCorrespond ok 
+app boxes_lastPathColumns_le_natB_mul FAIL non-standard axioms ['sorryAx']
+frozen card_gridIndex_le_quotientPair_negWeight FAIL non-standard axioms ['sorryAx']
+app exists_clm_eq_thetaIntegral_modDatum FAIL non-standard axioms ['sorryAx']
+frozen isEdgeFamily_triangleKernel FAIL non-standard axioms ['sorryAx']
+frozen card_lastPathIndex_le ok 
+frozen integral_one_quotMeasure_of_isEmpty FAIL non-standard axioms ['sorryAx']
+AUDIT det1 {('app', 'FAIL'): 30, ('app', 'ok'): 9, ('frozen', 'FAIL'): 6, ('frozen', 'ok'): 4}
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+auditing 12 whole-theorem proofs
+app diagramWeight_eq_zero_of_le_succ ok 
+app mem_ratVectors_hom_move ok 
+app differentiable_apply_bind₁_pow_smul ok 
+frozen diagramWeight_eq_zero_of_le_succ ok 
+app exists_isFlatRestriction ok 
+frozen differentiable_apply_bind₁_pow_smul ok 
+app add_diagramWeight_mem_Icc_of_interlace ok 
+retr neg_mem_neg_Gamma_iff ok 
+retr mem_ratVectors_hom_move ok 
+retr diagramWeight_eq_zero_of_le_succ ok 
+retr exists_card_parabolic_blockNumber_eq. FAIL compile: :189:50: error: unexpected token '.'; expected command
+app integral_integral_sum_downIntegrand FAIL compile: :603:4: error: Tactic `simp` failed with a nested error:
+AUDIT det1 {('app', 'FAIL'): 1, ('app', 'ok'): 5, ('frozen', 'ok'): 2, ('retr', 'FAIL'): 1, ('retr', 'ok'): 3}
+auditing 5 whole-theorem proofs
+app exists_card_parabolic_blockNumber_eq. ok 
+app neg_mem_neg_Gamma_iff ok 
+app IsTameFor.exists_inv_rankTwist_inv ok 
+retr differentiable_apply_bind₁_pow_smul ok 
+retr exists_isFlatRestriction ok 
+AUDIT det1 {('app', 'ok'): 3, ('retr', 'ok'): 2}
+auditing 4 whole-theorem proofs
+frozen exists_card_parabolic_blockNumber_eq. ok 
+retr add_diagramWeight_mem_Icc_of_interlace ok 
+frozen neg_mem_neg_Gamma_iff ok 
+app exists_isPathDatum_integral_eq ok 
+AUDIT det1 {('app', 'ok'): 1, ('frozen', 'ok'): 2, ('retr', 'ok'): 1}

@@ -1,0 +1,50 @@
+# Draft-paper checkpoint plan (set 28 Dec 22:05 EST, target 29 Dec ~12:00)
+
+**Working title.** Extending an API-only model with extra weights: a teacher–apprentice practice protocol.
+
+**One-sentence claim.** Opus can't be trained by us. If Opus plans and a small open prover practises on Opus's plans and is trained on its own verified proofs, the pair proves theorems neither proves alone. We test whether the gain comes from the practice going into weights, rather than from more samples, from text retrieval, or from spending the same money on Opus.
+
+## Claims and the experiment behind each
+
+| # | claim | experiment | status |
+|---|---|---|---|
+| C1 | Opus + apprentice proves theorems Opus alone fails (2 rounds) | round 0, 4 sets, 479 targets | done: 8 whole theorems, untrained apprentice |
+| C2 | the extra solves are not just extra Opus budget | E2: Opus alone, 2 more rounds, fixed random 40 per set + all system-solved targets | nearly done (23:10): Opus alone 16/148 random targets (11%; der1 8/34, con1 5/38, det 3/76) vs untrained system 1/148. Overlap small: of 7 system-solved, Opus alone got 1. At round 0 C2 is NEGATIVE on counts; report the union and whether rounds close the gap |
+| C3 | practice into weights beats the same number of samples without training | (round 1 final, 03:05) whole theorems STRICT trained 19 / frozen 13 / retrieval 15 (round 0: 8 each); only-trained vs only-frozen 6:0, p = 0.03. Steps (main, pooled): 94:51, p = 0.0005; new sub-steps 76:37, p = 0.0003 |
+| C3 (old row) | practice into weights beats the same number of samples without training | E1: independent trained vs frozen arms, equal attempts per step, rounds 1–3, paired sign tests (steps and whole theorems) | interim round 1 (00:15, ~1230 common steps): trained 130 vs frozen 89, only-trained 80 vs only-frozen 39, same direction in all 4 sets |
+| C4 | weights beat text: training beats putting the 4 most similar verified proofs in the prompt | E1 retrieval arm; also E4 transfer with retrieval (`transfer2.py --retrieve 4 --tag bpbase5g6_retr1`) | interim round 1 (00:15): trained ≈ retrieval (only 53 vs 46 on common steps), both beat frozen. C4 looks NEGATIVE in-distribution; transfer may differ |
+| C5 | the skill transfers to held-out theorems of the same areas | E4: 300 held-out Derivatives/Congruences theorems, n = 8, trained helper vs base, paired | round-1 helper done (01:22): 300 held-out theorems, helper 27 vs base 29 vs base+retrieval 30 (only 3 vs 5, p = 0.73). NO transfer to direct whole-theorem proving after 1 round; re-test with the final helper |
+| C7 | the apprentice adds proving power the teacher lacks at the step level | E6: Opus (2 rounds with Lean feedback) on a fixed random 30 steps per set that the untrained apprentice failed in cycle 0; paired vs each arm (`scripts/analysis/opus_steps.py RUN --compare`) | running (23:15), ~$40 |
+| C6 | expert iteration on an unsound checker amplifies reward hacking | E5: Lean audit of 794 old passes (sorry-regex bug) | done: 25% → 50% fake share across 2 trained cycles vs 8–21% frozen |
+
+## Tables and figures for the draft
+1. Setup: sets, targets, ladders, steps, ladder validity rate (97%).
+2. Main table: whole theorems per arm per round (headline.py), Opus $ per theorem.
+3. Paired tests: steps and whole theorems, trained vs frozen and trained vs retrieval, per set and pooled.
+4. Learning curve: cumulative steps solved per arm per round.
+5. Opus-alone equal-budget control (E2).
+6. Transfer (E4), paired.
+7. Reward hacking (E5): fake share per cycle, trained vs frozen.
+8. Cost breakdown: ladders, re-plans (teach2), baseline.
+
+## Checks before any claim goes in
+- Every comparison paired on the same items, with a sign test (memory: claims-need-paired-evidence).
+- Strict whole-theorem audit (`audit_system.py`) of every arm, every round.
+- Effects shown per set as well as pooled; no claim from one set.
+
+## Fallbacks
+- If round 3 doesn't finish by ~10:00, the draft uses rounds 1–2.
+- If transfer with the final helper doesn't finish, use the round-1 helper.
+
+## Status at the 29 Dec 12:40 checkpoint (supersedes the claim table above)
+**Agreed main contribution (with the user).** The practice protocol lets an API-only model prove theorems it cannot prove on its own, even with retries. Teacher finishing is part of the method; the point is capability, not cost.
+
+| claim | evidence now | gap |
+|---|---|---|
+| The system proves theorems Opus can't, even with retries | 24 system theorems (strict). Of the 22 with E2, Opus alone (4 rounds) got 5. Trained arm: 16 confirmed beyond 4 Opus rounds (+2 unchecked) | E8 running: 8 Opus rounds, and Opus proving its own ladder |
+| The gain comes from practice, not more samples | Whole theorems trained 23 vs frozen 17 (7:1, p = 0.07 strict; 10:1, p = 0.01 pipeline). Steps 185:80, p = 1e-10 | Small whole-theorem counts |
+| Weights vs text | Retrieval 20 whole theorems; steps trained vs retrieval 138:110, p = 0.09. Near-tie, weights ahead | Scale |
+| Teacher finishing multiplies yield | E7 after round 1: every arm ~doubles (to 38–41) | Not yet run after round 3 |
+| Transfer | None after round 1 (27 / 29 / 30 of 300) | Final helper not tested |
+| Reward hacking via an unsound verifier | Fake share 25% → 50% in 2 trained cycles; retrieval leak caught (bug 17) | — |
+| (new) Practice as test-time scaling; populations of apprentices | First look: the union of 3 different arms beats one model at equal samples on main steps (91:41, p = 2e-5) | Design tests (STATE §−1 step 5) |

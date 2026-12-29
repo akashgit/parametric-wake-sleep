@@ -1,0 +1,4 @@
+auditing 2 whole-theorem proofs
+opus2 integral_integral_sum_downIntegrand FAIL compile: :603:4: error: Tactic `simp` failed with a nested error:
+opus2 differentiable_apply_bind₁_pow_smul ok 
+AUDIT det1 {('opus2', 'FAIL'): 1, ('opus2', 'ok'): 1}

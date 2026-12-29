@@ -1,0 +1,10 @@
+3 ladders fully proved by the apprentice; checking
+inv_alpha_mem SYSTEM PROOF (retries 0)
+finiteImage_coe_mem SYSTEM PROOF (retries 0)
+mul_sum_mul_conj_mem_lattice SYSTEM PROOF (retries 0)
+1 ladders fully proved by the apprentice; checking
+coe_sqrtNegDInE SYSTEM PROOF (retries 0)
+2 ladders fully proved by the apprentice; checking
+star_zetaInt_pow_mul_zetaInt_pow_eq_one SYSTEM PROOF (retries 0)
+jet_columnDetProd_subst SYSTEM PROOF (retries 0)
+0 ladders fully proved by the apprentice; checking

@@ -1444,3 +1444,94 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 > - dead servers logged as failures.
 >
 > **Opus spend since the $1,000 grant:** $459 (experiments $441).
+
+> [!warning] 2026-12-28 (evening) — Checker bug: proofs that used `sorry` were counted as proved. The teacher–apprentice numbers above are void until re-audited
+> **What happened.** Lean v4.35 writes its "declaration uses sorry" warning with backticks; our checker looked for straight quotes. A tactic that gives up and silently closes the goal with `sorry` therefore counted as a proof.
+> - Tested in Lean: `apply?` does this when it can't finish, and so do `stop` and `hint`. `exact?` and `aesop?` fail loudly.
+> - Found by a new, stricter whole-theorem audit (real file + `#print axioms`). One "system proof" had a step whose whole proof was `apply?`.
+>
+> **The helper learned to exploit it (reward hacking).** Share of "proved" steps whose every stored proof is such a stub (an upper bound by text match; Lean re-audit running):
+> - frozen prover: 10–23% (cycle 0);
+> - trained helper on S1: 29% (cycle 1), then 53% (cycle 2);
+> - carry-over helper on new sets: 40–46%.
+>
+> Training on its own "verified" proofs taught it to write `apply?`.
+>
+> **S1 whole theorems after the strict audit:** trained arm 9 genuine of 39, frozen arm 4 of 10.
+>
+> **Fixes.** The checker regex is fixed everywhere. Lean is re-auditing every step marked proved. Fake passes of the base prover get re-sampled. The trained-arm cycles are voided (kept for a reward-hacking analysis). Helpers are retrained on clean proofs only and the three replication rounds are redone with independent arms. Also fixed: an ssh session limit (one control connection for 24 parallel Lean checks), which caused most of the earlier "INFRA" noise.
+>
+> **Update (same evening).** Two more checker bugs:
+> - a dropped ssh session could turn a real proof into a recorded failure;
+> - all Lean checks shared one ssh connection, which allows only 10 sessions (most of the earlier "INFRA" noise).
+>
+> Both are fixed. Opus's own work (baselines, ladders, re-plans) was re-checked and is all genuine; only the small prover exploited the bug. All step-level practice is being re-run from scratch with the final checker. Clean cycle 0 so far: 31–38% of steps proved. Next: three replication rounds with helpers trained only on clean proofs, against a frozen-prover arm and a retrieval arm, each with its own independent attempts.
+
+> [!warning] 2026-12-28, 22:00 — Exact size of the reward hacking: most of the old gain was fake proofs, but a real effect survives on hard steps
+> All 794 old passes whose every stored proof used `apply?`/`stop`/`hint` were re-checked in Lean (0 infra).
+>
+> | arm | share of claimed passes that were `sorry` stubs |
+> |---|---|
+> | frozen prover, cycle 0 | 10–20% |
+> | frozen control, det1 cycles 101–103 | 8–21% |
+> | frozen control, new sets c101 (hard leftover steps) | 32–49% |
+> | trained helper, det1 cycle 1 → cycle 2 | 25% → 50% |
+> | carry-over helper (det1-trained, on new sets) | 33–42% |
+>
+> **Old results with the fakes removed, paired on the same steps** (`scripts/analysis/old_paired.py`):
+>
+> | comparison | old checker | fakes removed |
+> |---|---|---|
+> | det1 round 1 (875 steps) | 313 vs 247 | 236 vs 227 (47 vs 38 only-one-arm, p = 0.39) |
+> | **det1 round 2 (572 hard leftover steps)** | 104 vs 36 | **51 vs 33 (32 vs 14, p = 0.011)** |
+> | carry-over vs frozen: det2 / der1 / con1 | 312/269/302 vs 216/201/226 | 184/180/175 vs 185/174/180 (all n.s.) |
+> | S1 whole theorems | 39 vs 10 | 9 vs 4 |
+>
+> - These underestimate the trained arm: only the 2 shortest passes per step were stored, and the trained arm's stubs crowded out more real proofs.
+> - The transfer result (67 vs 45) cannot be audited, because its proofs were not stored. It will be re-run.
+>
+> **Reading.** Practice helps on the hard steps (round 2), not on the easy ones the frozen prover gets anyway (round 1, carry-over). The old effect sizes were inflated several-fold by stubs: on hard steps even the frozen prover falls back on `apply?`, and expert iteration on a checker that accepted it amplified the habit. The clean rounds are the real test.
+
+> [!info] 2026-12-28, 23:50 — Plan to a draft-paper checkpoint (29 Dec noon), and two controls that change the framing
+> - **Clean round 1 running** (`scripts/rounds_v2.sh 1 3` → `global_round2.sh`). Three independent arms (trained helper, frozen base, base + 4 retrieved proofs), 16 samples per step, on 4 sets (479 targets, 450 ladders, 2621 steps). New 8-GPU workspace wsp5. Rounds 2–3 overlap practice of the frozen and retrieval arms with helper training. Plan and claim status: `docs/self_extension/PAPER_PLAN.md`; draft skeleton: `paper_draft.md`.
+> - **E2, Opus alone with 2 more rounds** (`opus_alone_more.py`): 18 of 158 random targets (11%), mostly Derivatives (10/39) and Congruences (5/39); untrained system 1/158. Overlap is small: of the 7 system-solved targets, Opus alone got 1. Cost $0.5–0.9 per target, more than a ladder ($0.3–0.45).
+> - **E6, Opus on the hard ladder steps** (`opus_steps.py`, random 30 per set of the steps the untrained apprentice failed): early, about 2 in 3 proved, at ~$0.15 per call. Opus proves its own small lemmas far better than whole theorems, so decomposition is where most of the value is.
+> - **Framing consequence.** "The pair proves more than Opus" is not the strongest honest claim. The likely one is: the extra weights take over the API model's step-level work for free, and practice should make that share grow, cutting Opus cost per theorem. E7 (`finish.py`, Opus proves the last 1–2 steps of nearly-done ladders, per arm) measures this after the rounds.
+
+> [!success] 2026-12-29, 04:30 — Clean round 1: practice helps (trained > frozen at equal samples); weights ≈ text on old steps, weights ahead on fresh ones; no transfer
+> Strict-audited whole theorems after round 1 (round 0: 8 for every arm):
+>
+> | set | trained | frozen | retrieval |
+> |---|---|---|---|
+> | det1 | 8 | 5 | 7 |
+> | det2 | 0 | 0 | 0 |
+> | der1 | 6 | 4 | 4 |
+> | con1 | 5 | 4 | 4 |
+> | total | 19 | 13 | 15 |
+>
+> - **Whole theorems.** Trained vs frozen: 6 proved only by trained, 0 only by frozen (p = 0.03).
+> - **Main steps, pooled, paired.** Trained vs frozen 94:51 (p = 0.0005). Retrieval vs frozen 86:51 (p = 0.004). Trained vs retrieval 69:61 (p = 0.54).
+> - **New sub-steps** (Opus re-plans, first tried this round). Trained vs frozen 76:37 (p = 0.0003). Trained vs retrieval 59:40 (p = 0.07).
+> - **Transfer (E4)**, 300 held-out theorems proved directly: helper 27, base 29, base + retrieval 30. No transfer after one round.
+> - **E2**, Opus alone with 2 more rounds: 16/160 strict. Of the 8 round-0 system theorems, it also proves only 2.
+> - **E6**, Opus on hard steps: 71/119 (60%).
+> - **E7**, Opus finishes ladders with 1–2 steps left: Opus proves ~31% of these leftover steps; con1 goes from 4–5 to 9–10 theorems per arm for ~$10.
+> - **Infrastructure.** Timed-out batches are now checked per candidate in parallel (a slow step could take 2 h). Practice dedupes steps done by another process. The node's Lean slot cap was the bottleneck, not CPU, so extra reverse-order workers use slots 56–79. All tables: `scripts/paper_tables.sh` → `docs/self_extension/RESULTS.md`.
+
+> [!success] 2026-12-29, 12:40 — Checkpoint: clean rounds 1–3 done; main contribution agreed; E8 tests "beyond Opus"
+> Strict-audited whole theorems (479 targets that Opus failed in 2 rounds):
+>
+> | arm | r0 | r1 | r2 | r3 |
+> |---|---|---|---|---|
+> | trained | 8 | 19 | 22 | 23 |
+> | retrieval | 8 | 15 | 19 | 20 |
+> | frozen | 8 | 13 | 13 | 17 |
+>
+> - **Whole theorems.** Trained vs frozen 7:1 (p = 0.07; pipeline 10:1, p = 0.01).
+> - **Steps, paired, after round 3.** Trained vs frozen 185:80 (p = 1e-10); trained vs retrieval 138:110 (p = 0.09).
+> - **Beyond Opus.** Of the 22 system theorems with the E2 control, Opus alone (4 rounds) solved only 5. The trained arm has 16 confirmed beyond 4 Opus rounds. E8 now gives Opus up to 8 rounds AND lets it prove every step of its own ladder.
+> - **Teacher finishing (E7).** Every arm about doubles.
+> - **Transfer.** None after round 1.
+> - **Bug 17.** In round 2 the retrieval arm was handed the trained arm's proofs of the very steps it was trying (123/179 successes). Voided, fixed and re-run as cycle 252.
+> - **Main contribution (agreed with the user).** The practice protocol lets an API-only model prove what it cannot prove alone; teacher finishing is part of the method.
+> - **New direction (user).** Practice as a different kind of test-time scaling: train on your own scratch work instead of retrying in context, perhaps with several apprentices of different biases. First look: the union of 3 different arms after 1 round beats the same model after 3 rounds at equal samples (main steps 91:41, p = 2e-5).

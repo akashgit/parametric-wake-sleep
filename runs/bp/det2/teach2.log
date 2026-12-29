@@ -1,0 +1,86 @@
+69 unsolved steps in ladders with <= 2 left
+gridModulus_one_ideal_step2 sub-ladder ok 3 1 
+inlLine_snd_mem_principalLevel_iff_step2 sub-ladder ok 3 1 
+exists_isLastColumn_step3 sub-ladder ok 3 1 
+inlLine_snd_mem_principalLevel_iff_step3 sub-ladder ok 4 1 
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step2 sub-ladder ok 3 1 
+isRamified_step3 sub-ladder ok 3 1 
+isConjKernelPair_gridKernel_step2 sub-ladder ok 3 1 
+exists_isSteep_step2 sub-ladder ok 5 1 
+isConjKernelPair_gridKernel_step3 sub-ladder ok 4 1 
+gridModulus_ideal_le_triangleModulus_ideal_step2 sub-ladder ok 3 1 
+gridModulus_ideal_le_triangleModulus_ideal_step1 sub-ladder ok 3 1 
+gridSpace_subdiag_step1 sub-ladder ok 3 1 
+isEdgeFamily_grid_succ_right_step4 sub-ladder ok 4 1 
+isEdgeFamily_grid_succ_right_step5 sub-ladder ok 5 1 
+norm_le_half_of_firstMinimum_lt_step3 sub-ladder ok 3 1 
+exists_isSteep_step1 sub-ladder FAIL 3 2 line 5: : Function expected at; line 21: : Function expected at; line 37: : don'
+gridChar_det_step5 sub-ladder ok 4 1 
+gridSpace_diag_step4 sub-ladder ok 3 1 
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step3 sub-ladder ok 3 2 
+gridSpace_subdiag_step3 sub-ladder ok 3 1 
+card_residueRing_twistModulus_step2 sub-ladder ok 3 1 
+gridChar_det_step6 sub-ladder ok 5 1 
+lRatioProd_one_pow_step1 sub-ladder ok 3 1 
+lRatioProd_one_pow_step3 sub-ladder ok 4 1 
+card_residueRing_twistModulus_step1 sub-ladder ok 3 2 
+thetaIntegral_smul_step1 sub-ladder ok 3 1 
+isRamified_quotientPair_step3 sub-ladder ok 3 1 
+norm_le_half_of_firstMinimum_lt_step4 sub-ladder ok 7 1 
+pairWeil_one_left_step2 sub-ladder ok 3 1 
+lValueProd_mul_inv_eq_step3 sub-ladder ok 4 1 
+thetaLarge_mul_of_mem_stdLevel_step1 sub-ladder ok 3 1 
+thetaIntegral_smul_step3 sub-ladder ok 3 1 
+thetaLarge_mul_of_mem_stdLevel_step2 sub-ladder ok 3 1 
+homSlice_pairWeil_stabilizer_mul_step2 sub-ladder ok 3 1 
+thetaSmall_mul_of_mem_stdLevel_step4 sub-ladder ok 4 1 
+pairWeil_one_left_step1 sub-ladder ok 3 2 
+homSlice_pairWeil_stabilizer_mul_step3 sub-ladder ok 3 1 
+invOnUnits_det_eq_resChar_det_step3 sub-ladder ok 5 1 
+exists_linear_thetaSmall_step5 sub-ladder ok 4 1 
+exists_linear_thetaSmall_step4 sub-ladder ok 3 1 
+centreCoeff_eq_zero_of_not_representedBy_step3 sub-ladder ok 3 1 
+hasIntegrableTerms_localDatum_of_eq_stdDatum_step2 sub-ladder ok 3 1 
+hasIntegrableTerms_localDatum_of_eq_stdDatum_step3 sub-ladder ok 3 1 
+thetaSmall_mul_of_mem_stdLevel_step3 sub-ladder ok 3 1 
+thetaLarge_eq_apply_one_of_even_rank_step1 sub-ladder ok 3 1 
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1 sub-ladder ok 3 1 
+apply_eq_zero_of_areMatched_step3 sub-ladder ok 4 1 
+centreCoeff_thetaIntegral_localDatum_eq_zero_step3 sub-ladder ok 4 1 
+lineVector_ne_zero_step1 sub-ladder ok 4 1 
+stdColDatum_transpose_eq_stdDatum_step4 sub-ladder ok 3 2 
+atRealPlace_inv_sum_mul_fromRows_step5 sub-ladder ok 5 1 
+thetaOnRealData_mul_real_step3 sub-ladder ok 3 2 
+atRealPlace_inv_sum_mul_fromRows_step1 sub-ladder ok 4 1 
+exists_coneIntegrand_eq_smul_step1 sub-ladder ok 5 1 
+isPeriodIdentity_step1 sub-ladder ok 3 1 
+exists_thetaLarge_cone_eq_step1 sub-ladder ok 5 1 
+exists_thetaLarge_cone_eq_step2 sub-ladder ok 3 1 
+exists_coneIntegrand_eq_smul_step2 sub-ladder ok 3 1 
+exists_isLastColumn_step5 sub-ladder ok 4 1 
+isRamified_step6 sub-ladder ok 3 1 
+thetaLarge_realPairWeil_step1 sub-ladder ok 3 1 
+invOnUnits_det_eq_resChar_det_step2 sub-ladder ok 3 1 
+gridSpace_diag_step2 sub-ladder ok 3 1 
+thetaOnRealData_boxProd_eq_mul_step3 sub-ladder ok 4 1 
+inv_mul_mem_range_step3 sub-ladder ok 4 1 
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3 sub-ladder ok 6 1 
+isPeriodIdentity_step6 sub-ladder ok 6 1 
+thetaOnRealData_boxProd_eq_mul_step2 sub-ladder ok 4 1 
+centreCoeff_eq_zero_of_not_representedBy_step1 sub-ladder ok 3 2 
+DONE
+0 unsolved steps in ladders with <= 2 left
+DONE
+3 unsolved steps in ladders with <= 2 left
+lValueProd_mul_inv_eq_step2 sub-ladder ok 3 1 
+coordMatrix_mul_fromBlocks_eq_fromCols_step2 sub-ladder ok 3 1 
+coordMatrix_mul_fromBlocks_eq_fromCols_step3 sub-ladder ok 8 1 
+DONE
+6 unsolved steps in ladders with <= 2 left
+eval_eq_zero_of_rotation_fixed_step7 sub-ladder ok 3 1 
+eval_eq_zero_of_rotation_fixed_step8 sub-ladder ok 3 1 
+exists_blockSumOne_mul_mem_stdLevel_step3 sub-ladder ok 3 1 
+exists_blockSumOne_mul_mem_stdLevel_step9 sub-ladder ok 4 1 
+partialMean_shear_step7 sub-ladder ok 3 1 
+partialMean_shear_step6 sub-ladder ok 7 1 
+DONE

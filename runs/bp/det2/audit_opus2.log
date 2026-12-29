@@ -1,0 +1,3 @@
+auditing 1 whole-theorem proofs
+opus2 mem_sameSectionPairs ok 
+AUDIT det2 {('opus2', 'ok'): 1}

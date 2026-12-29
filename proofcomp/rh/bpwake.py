@@ -87,7 +87,7 @@ def slot(n=int(os.environ.get("BP_SLOTS", 40))):
             f = open(f"/tmp/pc/locks/bplean_{S.REMOTE.split('.')[0]}_{i}", "w")    # one pool per Lean host: BP_SLOTS caps each machine separately
             try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError: f.close(); continue
-            try: yield
+            try: yield i
             finally: fcntl.flock(f, fcntl.LOCK_UN); f.close()
             return
         time.sleep(2)
@@ -101,13 +101,28 @@ LEAN_MEM = int(os.environ.get("LEAN_MEM", 16000))
 LEAN_J = int(os.environ.get("LEAN_THREADS", 2))   # `lean -j`: without it each check ran ~100 threads (LEAN_NUM_THREADS is ignored); wsp/wsp2/wsp3 share one node   # MB per Lean check: a runaway candidate aborts (memory_exception) instead of OOM-killing its neighbours
 
 
+SSH_FAIL = re.compile(r"mux_client|Session open refused|Rate limit|Connection closed|Connection reset|kex_exchange|ssh: connect")
+
+
+def _remote(i, cmd, timeout, stdin=None):
+    """S.remote over one ssh control connection per group of 4 Lean slots. With a single connection per host, sshd's MaxSessions
+    (10) refused the 11th concurrent check ("Session open refused"), which surfaced as INFRA failures."""
+    ssh = [f"ControlPath=/tmp/pc/ssh-%C-g{i // 4}" if x.startswith("ControlPath=") else x for x in S.SSH]
+    return subprocess.run(ssh + [S.REMOTE, S.RENV + cmd], input=stdin, capture_output=True, timeout=timeout)
+
+
 def lean(src):
     """Compile src in the remote base project. -> (returncode, combined output)."""
-    with slot():
-        for attempt in range(3):
+    with slot() as i:
+        for attempt in range(6):
+            t0 = time.time()
             try:
-                r = S.remote(f'cd {S.RBASE}/grh && f=$(mktemp /tmp/bpXXXXXX.lean) && cat > $f && lake env lean -M {LEAN_MEM} -j {LEAN_J} $f; rc=$?; [ -f $f.memkill ] && echo "excessive memory (watchdog killed this check)"; rm -f $f $f.memkill; exit $rc', 1200, src.encode())
+                r = _remote(i, f'cd {S.RBASE}/grh && f=$(mktemp /tmp/bpXXXXXX.lean) && cat > $f && timeout -s KILL 1180 lake env lean -M {LEAN_MEM} -j {LEAN_J} $f; rc=$?; [ -f $f.memkill ] && echo "excessive memory (watchdog killed this check)"; rm -f $f $f.memkill; exit $rc', 1200, src.encode())
                 out = (r.stdout + r.stderr).decode(errors="replace"); rc = r.returncode
+                if rc == 255 and attempt < 5 and not re.search(r":\d+:\d+: (error|warning)", out):   # ssh's own failure (no Lean output): retry. Lean itself can exit 255 (seen 28 Dec: 15-34 min checks retried for hours)
+                    with open("/tmp/pc/logs/ssh255.log", "a") as lf: lf.write(f"{time.strftime('%H:%M:%S')} {S.REMOTE} slot {i} attempt {attempt} after {time.time() - t0:.0f}s: {out[-150:]!r}\n")
+                    time.sleep(5 + 10 * attempt); continue
+                if rc == 137 and time.time() - t0 > 1150: out += "\nexcessive time (remote timeout, 1180 s)"   # killed by `timeout`: a hopeless candidate, not INFRA
                 if rc == 0 and CRASH.search(out): rc = 99        # Lean can crash (e.g. out of memory under ulimit) and still exit 0
                 return rc, out
             except subprocess.TimeoutExpired: return 1, "error: timeout"
@@ -182,14 +197,19 @@ def check(t, prefix, proofs):
         if out == "error: timeout" or out.startswith("error: ssh"): return None, out, []
         errs = [(int(m.group(1)), m.group(0)) for m in re.finditer(r":(\d+):\d+: error[^\n]*", out)]
         if rc != 0 and not errs: return None, f"lean exited {rc} without errors (killed?): " + out[-200:], []   # e.g. OOM-killed: never a pass
-        sw = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: warning: declaration uses 'sorry'", out)]
+        sw = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out)]
         return {i: ([e for l, e in errs if a <= l <= b], [l for l in sw if a <= l <= b]) for i, a, b in ranges}, out, errs
     def split(ids):            # a batch that died (memory cap hit, or killed) is halved until the culprit is alone
         r, out, errs = run(ids)
         if r is not None: return r, out, errs
         if len(ids) == 1:
-            if re.search(r"memory_exception|excessive memory|out of memory", out): return {ids[0]: (["memory limit exceeded"], [])}, out, []
+            if re.search(r"memory_exception|excessive memory|out of memory|excessive time", out): return {ids[0]: (["memory limit exceeded"], [])}, out, []
             return None, out, []
+        if "excessive time" in out and len(ids) > 2:     # a batch killed at the 1180 s cap: halving would re-run the slow candidate
+            with cf.ThreadPoolExecutor(len(ids)) as ex:  # log2(n) more times (hours for one step); check each candidate alone, in parallel
+                parts = list(ex.map(lambda i: split([i]), ids))
+            if any(p[0] is None for p in parts): return None, next(p[1] for p in parts if p[0] is None), []
+            return {k: v for p in parts for k, v in p[0].items()}, "".join(p[1] for p in parts), []
         h = len(ids) // 2; ra, oa, ea = split(ids[:h]); rb, ob, eb = split(ids[h:])
         if ra is None or rb is None: return None, (oa if ra is None else ob), []
         return {**ra, **rb}, oa + ob, []
@@ -203,7 +223,9 @@ def check(t, prefix, proofs):
     for i in passing:
         if confirmed >= 2: res[i] = (False, "not confirmed (enough passes)"); continue
         r1, out1, errs1 = run([i])
-        ok1 = r1 is not None and not errs1 and not r1[i][1]     # run() returns None unless Lean exited cleanly or reported errors
+        if r1 is None and re.search(r"memory_exception|excessive memory|out of memory|excessive time", out1): res[i] = (False, "memory limit exceeded when checked alone"); continue
+        if r1 is None: return [(False, "INFRA: confirm run died: " + out1[-200:])] * len(proofs)   # never a failure of the proof (was: lost passes)
+        ok1 = not errs1 and not r1[i][1]     # run() returns None unless Lean exited cleanly or reported errors
         res[i] = (ok1, "" if ok1 else "failed when checked alone: " + ("; ".join(e for _, e in errs1)[:300] if r1 is not None else out1[-100:]))
         confirmed += ok1
     if not passing and len(ids) == 1 and errs and not r[ids[0]][0]:   # single candidate with errors outside its range

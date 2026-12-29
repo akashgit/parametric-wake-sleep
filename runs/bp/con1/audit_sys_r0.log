@@ -1,0 +1,8 @@
+auditing 6 whole-theorem proofs
+retr exists_apply_eq_ite_of_prod_dvd ok 
+app exists_apply_eq_ite_of_prod_dvd ok 
+retr obeying_crysRelations ok 
+frozen obeying_crysRelations ok 
+frozen exists_apply_eq_ite_of_prod_dvd ok 
+app obeying_crysRelations ok 
+AUDIT con1 {('app', 'ok'): 2, ('frozen', 'ok'): 2, ('retr', 'ok'): 2}

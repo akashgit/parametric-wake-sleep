@@ -1,0 +1,1 @@
+{"arm": "opus2", "key": "New/Determinant/Exchange/MatchingPartners.lean::mem_sameSectionPairs", "name": "mem_sameSectionPairs", "ok": true, "infra": false, "axioms": ["Classical.choice", "Quot.sound", "propext"], "why": []}

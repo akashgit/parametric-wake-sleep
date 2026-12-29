@@ -1,0 +1,443 @@
+auditing 574 records
+step 0 notMem_bPlaces_of_short_arc_step1 ok 
+step 0 eq_of_complexEmbeddingOf_localChart_eq_step1 ok 
+step 0 obeying_crysRelations_step3 ok 
+step 300 eq_of_complexEmbeddingOf_localChart_eq_step2 ok 
+step 300 tateTwist_smul_step1 ok 
+step 0 eq_of_complexEmbeddingOf_localChart_eq_step2 ok 
+step 300 eq_of_complexEmbeddingOf_localChart_eq_step1 ok 
+step 300 tateTwist_smul_step4 ok 
+step 300 exists_apply_eq_ite_of_prod_dvd_step1 ok 
+step 0 tateTwist_smul_step1 ok 
+step 300 exists_apply_eq_ite_of_prod_dvd_step2 ok 
+step 0 tateTwist_smul_step2 ok 
+step 0 commute_familyCoeff_step3 ok 
+step 300 commute_familyCoeff_step3 ok 
+step 0 coeff_mul_C_sub_X_mul_C_of_notMem_step1 ok 
+step 0 coeff_mul_C_sub_X_mul_C_of_notMem_step3 ok 
+step 300 exists_apply_eq_ite_of_prod_dvd_step3 ok 
+step 0 eq_of_complexEmbeddingOf_localChart_eq_step4 FAIL uses sorry
+step 300 obeying_crysRelations_step2 ok 
+step 0 commute_familyCoeff_step1 ok 
+step 0 exists_apply_eq_ite_of_prod_dvd_step2 ok 
+step 0 exists_residue_log_step2 ok 
+step 0 exists_apply_eq_ite_of_prod_dvd_step3 ok 
+step 0 obeying_crysRelations_step2 ok 
+step 0 coeff_mul_C_sub_X_mul_C_of_notMem_step2 FAIL uses sorry
+step 300 commute_familyCoeff_step1 ok 
+step 0 det_reduceGL_step2 ok 
+step 0 placeClass_eq_cmSign_mul_pow_step3 ok 
+step 300 eq_of_complexEmbeddingOf_localChart_eq_step5 ok 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step8 FAIL uses sorry
+step 300 fixes_emb_of_fixes_rootsOfUnity_step3 FAIL uses sorry
+step 300 det_reduceGL_step2 ok 
+step 300 commute_familyCoeff_step2 FAIL uses sorry
+step 300 obeying_crysRelations_step3 ok 
+step 0 commute_familyCoeff_step2 FAIL uses sorry; failed when checked alone: 
+step 0 localFormRep_apply_eq_lineRep_step1 ok 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step8 FAIL uses sorry; uses sorry
+step 300 notMem_bPlaces_of_short_arc_step2 ok 
+step 0 nonempty_localChoice_step4 ok 
+step 0 localFormRep_apply_eq_lineRep_step2 ok 
+step 300 notMem_bPlaces_of_short_arc_step1 ok 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step4 ok 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step5 FAIL uses sorry
+step 300 fixes_emb_of_fixes_rootsOfUnity_step2 FAIL uses sorry
+step 0 det_reduceGL_step3 FAIL uses sorry; failed when checked alone: 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step4 ok 
+step 0 commute_heckeAction_residueRep_step2 ok 
+step 300 obeying_crysRelations_step1 ok 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step5 FAIL uses sorry
+step 0 placeClass_eq_cmSign_mul_pow_step7 ok 
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step3 FAIL uses sorry; failed when checked alone: 
+step 300 placeClass_eq_cmSign_mul_pow_step8 FAIL uses sorry
+step 0 fixes_emb_of_fixes_rootsOfUnity_step7 FAIL uses sorry
+step 300 exists_residue_log_step2 ok 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step6 FAIL uses sorry; failed when checked alone: 
+step 0 cmSign_eq_of_mem_bPlaces_step10 ok 
+step 300 det_reduceGL_step4 FAIL uses sorry; failed when checked alone: 
+step 0 map_valMinAbs_eq_zero_of_shift_step1 ok 
+step 0 cmSign_eq_of_mem_bPlaces_step8 ok 
+step 300 localFormRep_apply_eq_lineRep_step1 ok 
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step2 FAIL uses sorry
+step 300 commute_heckeAction_residueRep_step2 ok 
+step 300 localFormRep_apply_eq_lineRep_step2 ok 
+step 300 placeClass_eq_cmSign_mul_pow_step7 ok 
+step 0 commute_heckeAction_residueRep_step4 FAIL uses sorry
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step5 FAIL uses sorry; failed when checked alone: 
+step 300 det_reduceGL_step3 FAIL uses sorry; failed when checked alone: 
+step 0 map_valMinAbs_eq_zero_of_shift_step5 ok 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step7 FAIL uses sorry; failed when checked alone: 
+step 0 transfer_firstEntry_diagGL_step1 ok 
+step 300 cmSign_eq_of_mem_bPlaces_step1 FAIL uses sorry
+step 0 transfer_firstEntry_diagGL_step2 ok 
+step 0 transfer_firstEntry_diagGL_step6 ok 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step6 FAIL uses sorry; failed when checked alone: 
+step 300 cmSign_eq_of_mem_bPlaces_step2 ok 
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step3 FAIL uses sorry; failed when checked alone: 
+step 0 heckeEigenvalues_mem_heckeAlgebra_step3 ok 
+step 0 transfer_firstEntry_diagGL_step10 ok 
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step6 FAIL uses sorry; failed when checked alone: 
+step 300 map_valMinAbs_eq_zero_of_shift_step3 ok 
+step 300 map_valMinAbs_eq_zero_of_shift_step1 ok 
+step 0 transfer_firstEntry_diagGL_step4 ok 
+step 0 mem_parahoricEigenspace_det_step5 ok 
+step 300 map_valMinAbs_eq_zero_of_shift_step5 ok 
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step6 FAIL uses sorry; failed when checked alone: 
+step 300 nonempty_localChoice_step4 ok 
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_block_rows_step10 FAIL uses sorry
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step1 FAIL uses sorry
+step 0 exists_block_rows_step6 FAIL uses sorry
+step 0 mem_levelSpace_proIwahori_step5 ok 
+step 300 commute_heckeAction_residueRep_step4 FAIL uses sorry; failed when checked alone: 
+step 300 cmSign_eq_of_mem_bPlaces_step5 FAIL uses sorry; failed when checked alone: 
+step 300 nonempty_localChoice_step2 FAIL uses sorry
+step 0 exists_mul_prod_X_mem_fittingIdeal_step9 ok 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step1 ok 
+step 0 exists_aevalHecke_weightedSum_step3 ok 
+step 0 mem_levelSpace_proIwahori_step3 FAIL uses sorry
+step 300 commute_heckeAction_residueRep_step3 ok 
+step 0 isSMulRegular_integralEnd_step1 ok 
+step 0 mem_levelSpace_proIwahori_step2 FAIL uses sorry
+step 0 exists_aevalHecke_weightedSum_step1 ok 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step3 FAIL uses sorry
+step 0 isSMulRegular_integralEnd_step3 ok 
+step 0 exists_aevalHecke_weightedSum_step4 ok 
+step 300 heckeEigenvalues_mem_heckeAlgebra_step3 ok 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step2 ok 
+auditing 467 records
+step 300 transfer_firstEntry_diagGL_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 tameTrace_smul_eq_aevalHecke_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 transfer_firstEntry_diagGL_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_block_rows_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_parahoricEigenspace_det_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_indicator_isCongruent_step10 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_block_rows_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_parahoricEigenspace_det_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 map_valMinAbs_eq_zero_of_shift_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isSMulRegular_integralEnd_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 transfer_firstEntry_diagGL_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 map_valMinAbs_eq_zero_of_shift_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 tameTrace_smul_eq_aevalHecke_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 mem_levelSpace_proIwahori_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 transfer_firstEntry_diagGL_step8 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_indicator_isCongruent_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_aevalHecke_weightedSum_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_indicator_isCongruent_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_levelSpace_proIwahori_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 transfer_firstEntry_diagGL_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_indicator_isCongruent_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 transfer_firstEntry_diagGL_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_levelSpace_proIwahori_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_block_rows_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_levelSpace_proIwahori_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_aevalHecke_weightedSum_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_traceElement_tameGenerator_eq_frob_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_aevalHecke_weightedSum_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_norm_apply_eq_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_aevalHecke_weightedSum_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 lineRep_mul_eq_self_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 commute_of_mem_localOperators_of_ne_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 coefficientEmbedding_surjective_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 tameTrace_smul_eq_diamond_sub_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 lineRep_mul_eq_self_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_levelSpace_proIwahori_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 commute_of_mem_localOperators_of_ne_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_norm_apply_eq_smul_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 cyclotomicInv_frob_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 tameTrace_smul_eq_diamond_sub_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isSMulRegular_integralEnd_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isSMulRegular_integralEnd_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isSMulRegular_integralEnd_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 continuous_cyclotomicInv_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_deformed_norm_family_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 tameTrace_smul_eq_aevalHecke_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 avatar_conjGal_mul_avatar_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_aevalHecke_weightedSum_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_levelSpace_proIwahori_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 map_aevalHecke_valMinAbs_mul_tameTrace_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 typeProjection_eq_self_of_mem_range_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 continuous_cyclotomicInv_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 avatar_conjGal_mul_avatar_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_deformed_norm_family_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 tameTrace_smul_eq_aevalHecke_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isLabelledAt_avatar_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 typeProjection_eq_self_of_mem_range_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 avatar_conjGal_mul_avatar_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 avatar_conjGal_mul_frob_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 normalizingAvatar_eq_of_isFrob_inv_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 map_aevalHecke_valMinAbs_mul_tameTrace_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isChosen_levelPlaces_chosenPlace_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isChosen_levelPlaces_chosenPlace_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 normalizingAvatar_eq_of_isFrob_inv_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 frequently_isSplit_notMem_places_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 lineRep_mul_eq_self_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_indicator_isCongruent_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tameTrace_smul_eq_aevalHecke_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 range_typeProjection_mem_invtSubmodule_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 orthogonal_mem_invtSubmodule_heckePolyOnForms_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_indicator_isCongruent_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 commute_of_mem_localOperators_of_ne_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 weightedSum_mul_heckeAction_eq_of_eigen_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 weightedSum_mul_heckeAction_eq_of_eigen_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 weightedSum_mul_heckeAction_eq_of_eigen_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 eventually_lattice_unique_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_indicator_isCongruent_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_norm_apply_eq_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_lt_one_of_mul_monic_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_indicator_isCongruent_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 lineRep_mul_eq_self_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_lt_one_of_mul_monic_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 lineRep_mul_eq_self_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 commute_of_mem_localOperators_of_ne_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 orthogonal_mem_invtSubmodule_heckePolyOnForms_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_lt_one_of_mul_monic_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 weightedSum_mul_heckeAction_eq_of_eigen_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tameTrace_smul_eq_diamond_sub_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 continuous_cyclotomicInv_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_lt_one_of_mul_monic_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_lt_one_of_mul_monic_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isSymmetric_typeProjection_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_deformed_norm_family_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 le_of_isotypic_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eventually_lattice_unique_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 continuous_cyclotomicInv_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 sub_one_smul_normaliserRow_mem_tiedRows_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tameTrace_smul_eq_diamond_sub_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_norm_apply_eq_smul_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_eq_algebraMap_det_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mem_fittingIdeal_character_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 cyclotomicInv_frob_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isLabelledAt_avatar_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 avatar_conjGal_mul_avatar_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_deformed_norm_family_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 le_of_isotypic_mem_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_ringHom_comp_eq_algebraMap_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 map_aevalHecke_valMinAbs_mul_tameTrace_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_eq_algebraMap_det_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 avatar_conjGal_mul_frob_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mul_eq_algebraMap_det_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mem_fittingIdeal_character_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_deformed_norm_family_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 avatar_conjGal_mul_avatar_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 typeProjection_eq_self_of_mem_range_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_ringHom_comp_eq_algebraMap_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_ringHom_comp_eq_algebraMap_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_ringHom_comp_eq_algebraMap_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 map_aevalHecke_valMinAbs_mul_tameTrace_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 avatar_conjGal_mul_avatar_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isChosen_levelPlaces_chosenPlace_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 comp_mem_ribetCocyclesIn_iff_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_mulVec_eq_add_mul_of_mem_tiedRows_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 avatar_conjGal_mul_avatar_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 comp_mem_ribetCocyclesIn_iff_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 range_typeProjection_mem_invtSubmodule_step2 ok 
+step 300 isChosen_levelPlaces_chosenPlace_step3 ok 
+step 0 amitsur_charpoly_comp_coeff_mem_range_step4 ok 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step3 ok 
+step 300 normalizingAvatar_eq_of_isFrob_inv_step1 ok 
+step 300 range_typeProjection_mem_invtSubmodule_step2 ok 
+step 300 typeProjection_eq_self_of_mem_range_step3 ok 
+step 300 normalizingAvatar_eq_of_isFrob_inv_step2 ok 
+step 300 avatar_conjGal_mul_avatar_step6 ok 
+step 300 frequently_isSplit_notMem_places_step3 ok 
+step 300 range_typeProjection_mem_invtSubmodule_step1 FAIL uses sorry
+step 300 exists_block_rows_step9 FAIL uses sorry; uses sorry
+step 300 normalizingAvatar_eq_of_isFrob_inv_step3 FAIL uses sorry
+step 0 exists_unit_rows_mem_tiedRows_step3 ok 
+step 300 frequently_isSplit_notMem_places_step1 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step2 ok 
+step 300 orthogonal_mem_invtSubmodule_heckePolyOnForms_step1 ok 
+step 0 isCharacterCocycle_of_tiedRows_step1 ok 
+step 0 exists_unit_rows_mem_tiedRows_step2 ok 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step4 ok 
+step 0 exists_adjugate_polynomial_step5 ok 
+step 0 valuation_pow_sub_one_lt_one_of_isFrob_step1 ok 
+step 0 exists_adjugate_polynomial_step10 ok 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step5 FAIL uses sorry; failed when checked alone: 
+step 0 isCharacterCocycle_of_tiedRows_step3 ok 
+step 300 eventually_lattice_unique_step2 ok 
+step 0 idOrConjInv_mem_inertiaAbove_step5 ok 
+step 0 exists_mulVec_eq_add_mul_of_mem_tiedRows_step4 FAIL uses sorry; failed when checked alone: 
+step 0 valuation_pow_sub_one_lt_one_of_isFrob_step3 ok 
+step 0 idOrConjInv_mem_inertiaAbove_step4 ok 
+step 300 norm_coeff_lt_one_of_mul_monic_step1 ok 
+step 0 four_dvd_cyclotomicChar_sub_one_step4 ok 
+step 300 eventually_lattice_unique_step5 ok 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step1 ok 
+step 300 norm_coeff_lt_one_of_mul_monic_step6 ok 
+step 300 norm_coeff_lt_one_of_mul_monic_step3 ok 
+step 0 idOrConjInv_mem_inertiaAbove_step1 ok 
+step 300 norm_coeff_lt_one_of_mul_monic_step9 ok 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step10 FAIL uses sorry; failed when checked alone: 
+step 0 isCharacterCocycle_of_tiedRows_step7 ok 
+step 300 isRoot_hecke_chain_step4 FAIL uses sorry
+step 300 map_aevalHecke_valMinAbs_mul_tameTrace_step6 ok 
+step 0 cyclotomicInv_withConjInv_eq_one_and_dvd_step2 ok 
+step 0 cyclotomicInv_withConjInv_eq_one_and_dvd_step3 ok 
+step 0 idOrConjInv_mem_inertiaAbove_step3 ok 
+step 300 orthogonal_mem_invtSubmodule_heckePolyOnForms_step2 ok 
+step 300 eventually_lattice_unique_step1 ok 
+step 0 cyclotomicInv_withConjInv_eq_one_and_dvd_step6 ok 
+step 0 exists_anticyclotomicChar_of_frob_fixes_roots_step4 FAIL uses sorry
+step 300 isRoot_hecke_chain_step5 FAIL uses sorry; failed when checked alone: 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step2 FAIL uses sorry
+step 300 sub_one_smul_normaliserRow_mem_tiedRows_step2 ok 
+step 0 exists_discreteLog_step5 FAIL uses sorry; failed when checked alone: 
+step 0 add_conjGal_mem_evenClasses_step5 ok 
+step 0 add_conjGal_mem_evenClasses_step4 ok 
+step 0 valuation_pow_sub_one_lt_one_of_isFrob_step2 ok 
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step2 ok 
+step 300 isSymmetric_typeProjection_step3 FAIL uses sorry
+step 300 isRoot_hecke_chain_step2 FAIL uses sorry; uses sorry
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step5 FAIL uses sorry
+step 0 add_conjGal_mem_evenClasses_step6 ok 
+step 0 exists_discreteLog_step2 FAIL uses sorry; failed when checked alone: 
+step 0 isCharacterCocycle_of_tiedRows_step10 FAIL uses sorry
+step 0 eq_zero_of_forall_mem_Z1_of_mem_evenClasses_step1 ok 
+step 0 mem_selmerModule_of_tame_eq_zero_step4 ok 
+step 0 trivialLift_mem_range_typeProjection_step1 ok 
+step 300 exists_mul_eq_algebraMap_det_step1 ok 
+step 0 trivialLift_mem_range_typeProjection_step3 ok 
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step9 FAIL uses sorry
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step7 ok 
+step 300 exists_mul_eq_algebraMap_det_step2 ok 
+step 300 eventually_exists_hasRootChain_step1 FAIL uses sorry; failed when checked alone: 
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step8 ok 
+step 300 eventually_exists_hasRootChain_step3 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mul_eq_algebraMap_det_step3 ok 
+step 300 le_of_isotypic_mem_step5 ok 
+step 300 le_of_isotypic_mem_step4 ok 
+step 0 mem_selmerModule_of_tame_eq_zero_step6 FAIL uses sorry
+step 0 card_le_of_subset_placesAboveM_step3 ok 
+step 300 exists_ringHom_comp_eq_algebraMap_step1 ok 
+step 300 exists_ringHom_comp_eq_algebraMap_step4 ok 
+step 0 add_conjGal_mem_evenClasses_step7 FAIL uses sorry
+step 300 exists_ringHom_comp_eq_algebraMap_step3 ok 
+step 300 sub_one_smul_normaliserRow_mem_tiedRows_step5 FAIL uses sorry; failed when checked alone: 
+step 300 comp_mem_ribetCocyclesIn_iff_step3 ok 
+step 300 exists_mul_eq_algebraMap_det_step5 ok 
+step 0 isLiftSetting_mainPair_step1 ok 
+step 300 amitsur_charpoly_comp_coeff_mem_range_step4 ok 
+step 0 card_le_of_subset_placesAboveM_step4 ok 
+step 0 isLiftSetting_mainPair_step2 ok 
+step 0 isLiftSetting_mainPair_step3 ok 
+step 300 comp_mem_ribetCocyclesIn_iff_step2 ok 
+step 0 isLiftSetting_descentPair_step2 ok 
+step 0 card_le_of_subset_placesAboveM_step1 FAIL uses sorry
+step 0 levelPrime_pow_sub_one_dvd_chosenGroupOrder_step3 FAIL uses sorry; uses sorry
+step 300 amitsur_charpoly_comp_coeff_mem_range_step9 FAIL uses sorry
+step 300 amitsur_charpoly_comp_coeff_mem_range_step5 FAIL uses sorry
+step 300 exists_mem_fittingIdeal_character_step1 ok 
+step 300 exists_mem_fittingIdeal_character_step2 ok 
+step 0 count_jumps_comp_star_step1 ok 
+step 0 count_jumps_comp_star_step2 ok 
+step 0 isLiftSetting_mainPair_step5 ok 
+step 0 count_jumps_comp_star_step3 ok 
+step 0 isLiftSetting_descentPair_step3 ok 
+step 0 exists_isAuxPrimeDataAt_step1 ok 
+step 300 exists_mem_fittingIdeal_character_step4 FAIL uses sorry; failed when checked alone: 
+step 300 exists_ringHom_comp_eq_algebraMap_step2 FAIL uses sorry; uses sorry
+step 0 card_le_of_subset_placesAboveM_step2 FAIL uses sorry; failed when checked alone: 
+step 300 amitsur_charpoly_comp_coeff_mem_range_step8 FAIL uses sorry; failed when checked alone: 
+step 0 twist_avatar_step4 FAIL uses sorry
+step 0 relLength_torsionBy_le_length_shaOdd_step6 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mulVec_eq_add_mul_of_mem_tiedRows_step4 FAIL uses sorry
+step 300 valuation_pow_sub_one_lt_one_of_isFrob_step3 ok 
+step 0 twist_avatar_step3 ok 
+step 300 exists_unit_rows_mem_tiedRows_step3 ok 
+step 300 exists_adjugate_polynomial_step5 ok 
+step 300 valuation_pow_sub_one_lt_one_of_isFrob_step1 ok 
+step 300 idOrConjInv_mem_inertiaAbove_step4 ok 
+step 300 idOrConjInv_mem_inertiaAbove_step5 ok 
+step 300 exists_adjugate_polynomial_step4 FAIL uses sorry
+step 300 isCharacterCocycle_of_tiedRows_step3 ok 
+step 300 exists_unit_rows_mem_tiedRows_step2 ok 
+step 0 exists_algHom_step4 FAIL uses sorry
+step 300 exists_adjugate_polynomial_step3 FAIL uses sorry
+step 300 four_dvd_cyclotomicChar_sub_one_step4 ok 
+step 300 isCharacterCocycle_of_tiedRows_step7 ok 
+step 0 exists_isAuxPrimeDataAt_step8 ok 
+step 300 isCharacterCocycle_of_tiedRows_step1 ok 
+step 300 exists_mem_fittingIdeal_character_step5 FAIL uses sorry; failed when checked alone: 
+step 300 idOrConjInv_mem_inertiaAbove_step1 ok 
+step 0 isFiniteTypeAt_and_hasJumpsAt_of_conjPlace_step1 FAIL uses sorry
+auditing 336 records
+step 300 transfer_firstEntry_diagGL_step2 ok 
+step 300 transfer_firstEntry_diagGL_step1 ok 
+step 0 isSMulRegular_integralEnd_step2 ok 
+step 0 tameTrace_smul_eq_aevalHecke_step6 ok 
+step 300 mem_parahoricEigenspace_det_step2 ok 
+step 0 exists_indicator_isCongruent_step3 ok 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step6 FAIL uses sorry
+step 300 exists_block_rows_step7 FAIL uses sorry
+step 300 transfer_firstEntry_diagGL_step5 ok 
+step 0 exists_indicator_isCongruent_step10 ok 
+step 0 tameTrace_smul_eq_aevalHecke_step1 ok 
+step 300 transfer_firstEntry_diagGL_step6 ok 
+step 0 exists_indicator_isCongruent_step9 ok 
+step 300 transfer_firstEntry_diagGL_step8 ok 
+step 300 mem_parahoricEigenspace_det_step4 ok 
+step 300 map_valMinAbs_eq_zero_of_shift_step2 FAIL uses sorry; failed when checked alone: 
+step 300 map_valMinAbs_eq_zero_of_shift_step6 FAIL uses sorry; failed when checked alone: 
+step 300 mem_levelSpace_proIwahori_step4 ok 
+step 300 exists_block_rows_step6 FAIL uses sorry
+step 0 mem_levelSpace_proIwahori_step1 FAIL uses sorry; failed when checked alone: 
+step 300 transfer_firstEntry_diagGL_step4 ok 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step4 FAIL uses sorry; failed when checked alone: 
+step 0 exists_indicator_isCongruent_step4 ok 
+step 300 exists_aevalHecke_weightedSum_step2 FAIL uses sorry
+step 0 commute_of_mem_localOperators_of_ne_step2 ok 
+step 0 exists_norm_apply_eq_smul_step1 ok 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step1 ok 
+step 300 exists_aevalHecke_weightedSum_step3 ok 
+step 300 exists_aevalHecke_weightedSum_step4 ok 
+step 0 exists_mul_traceElement_tameGenerator_eq_frob_step1 FAIL uses sorry
+step 300 mem_levelSpace_proIwahori_step2 FAIL uses sorry
+step 300 exists_mul_prod_X_mem_fittingIdeal_step2 ok 
+step 0 cyclotomicInv_frob_step3 ok 
+step 0 lineRep_mul_eq_self_step7 ok 
+step 0 continuous_cyclotomicInv_step2 ok 
+step 300 exists_block_rows_step10 FAIL uses sorry; uses sorry
+step 300 mem_levelSpace_proIwahori_step1 FAIL uses sorry; failed when checked alone: 
+step 0 tameTrace_smul_eq_diamond_sub_one_step4 ok 
+step 0 exists_norm_apply_eq_smul_step3 ok 
+step 300 isSMulRegular_integralEnd_step1 ok 
+step 0 tameTrace_smul_eq_diamond_sub_one_step3 ok 
+step 0 commute_of_mem_localOperators_of_ne_step1 ok 
+step 0 continuous_cyclotomicInv_step1 ok 
+step 300 isSMulRegular_integralEnd_step3 ok 
+step 300 exists_aevalHecke_weightedSum_step1 ok 
+step 300 coefficientEmbedding_surjective_step2 FAIL uses sorry
+step 0 isLabelledAt_avatar_step1 ok 
+step 300 mem_levelSpace_proIwahori_step3 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step3 FAIL uses sorry; uses sorry
+step 300 tameTrace_smul_eq_aevalHecke_step6 ok 
+step 300 isSMulRegular_integralEnd_step2 FAIL uses sorry
+step 0 avatar_conjGal_mul_avatar_step3 ok 
+step 0 avatar_conjGal_mul_avatar_step2 FAIL uses sorry
+step 0 avatar_conjGal_mul_frob_step1 ok 
+step 300 mem_levelSpace_proIwahori_step5 ok 
+step 0 typeProjection_eq_self_of_mem_range_step1 ok 
+step 300 exists_aevalHecke_weightedSum_step6 FAIL uses sorry
+step 0 exists_deformed_norm_family_step2 ok 
+step 0 lineRep_mul_eq_self_step8 ok 
+step 0 isChosen_levelPlaces_chosenPlace_step2 ok 
+step 0 avatar_conjGal_mul_avatar_step4 FAIL uses sorry
+step 0 exists_deformed_norm_family_step3 FAIL uses sorry
+step 0 isChosen_levelPlaces_chosenPlace_step3 ok 
+step 0 typeProjection_eq_self_of_mem_range_step3 ok 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step6 ok 
+step 0 frequently_isSplit_notMem_places_step3 ok 
+step 0 normalizingAvatar_eq_of_isFrob_inv_step1 ok 
+step 0 map_aevalHecke_valMinAbs_mul_tameTrace_step5 ok 
+step 0 normalizingAvatar_eq_of_isFrob_inv_step2 ok 

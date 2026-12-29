@@ -1,0 +1,532 @@
+opus: 174 successes to re-check
+opus lt_natAbs_of_abs_add_liftWeight_le ok
+opus map_zeta_eq_zpow_cmSign ok
+opus map_sqrtNegDInE_eq_cmSign_mul ok
+opus ribetCocycles.exists_graph_subrepresentation FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_complexEmbeddingOf_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_ribetCocycles ok
+opus mem_ribetCocyclesVanishingOn FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_rows_det_eq_pow_mul_det FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_common_unit_row FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_forall_eq_one_and_forall_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_relations_det_eq_pow_mul_det FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_sum_mul_det_of_mem_fittingIdeal_map FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_nonDivisorIdeal FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus smul_X_smul_mem_of_forall_form FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus X_mem_colon_nonDivisorIdeal FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_sum_monoidHom FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_isReductionMod FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_monoidHom_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_mem_span_add_mul_eq_add_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus nsmul_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus nsmul_eq_norm_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus coeff_mul_prod_of_mem_colon FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsCompletionGroup.complexEmbeddingOf_eq_iff FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsCompletionGroup.index_eq_card_range FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus commutingProd_update FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_row_apply_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_nsmul_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus familyCoeff_empty FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_empty_eq_sum_and_insert_eq_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_familyCoeff_eq_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus commutingProd_sum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isCharacterCocycle_of_mem_formsMod FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus coeff_mul_C_sub_X_mul_C_insert FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_residueLineStabilizer FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus firstEntry_conj_diagGL FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus coe_firstEntry FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_top_coeff_mul_C_sub_X_mul_C_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_apply_zero_of_mem_residueLineStabilizer FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_map_pow_mul_family_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_toGL_transvection_eq_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transfer_comp_firstEntry FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transfer_firstEntry_diagGL_mulSingle FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsReductionMod.natCast_eq_zero ok
+opus reduceGL_mem_residueLineStabilizer_iff FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus eq_residueUnit FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus reduceGL_mem_iff_mem_residuePreimage FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus firstEntry_reduceGL FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_unit_row FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus det_firstEntry_reduceGL_eq_one_of_mem_proIwahori FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_eq_of_weights_modEq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus weightedSum_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus weightedSum_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus cosetNorm_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_weightedSum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_sub_one_mul_weightedSum_valMinAbs FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus cosetNorm_mul_sum_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_cosetNorm_mul_weightedSum_mul_cosetNormInv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transfer_indLine FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus indDet_diamond FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_map_nsmul_mul_sub_one_eq_sum_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_parahoricEigenspace_line FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transfer_eq_prod_cosetComponent FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsGalRepTwist.coe_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_map_valMinAbs_mul_sub_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus tameTrace_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus norm_mul_traceElement_tameGenerator_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus weightedSum_indDet_mul_tameTrace FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus integralEnd_mul_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus weightedSum_indLine_mem_levelSpace FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sub_dvd_pow_sub_smul_pow FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus weightedSum_mul FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus norm_mul_heckeAction_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus star_mem_placesAboveM FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus C_prod_sub_prod_mul_mem FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus placesDividing_union_subset_badPlaces FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_mul_residueRep_apply_eq_smul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus norm_natCast_le_norm_sub_of_pow_eq_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus heckeAction_pow_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsTwistedLattice.cyclotomicChar_eq_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Selmer.isChosen_chosenPlace FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasDivisibleSelmerLengthLe.hasTwistedLattice FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasDivisibleSelmerLengthLe.mono FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transfer_firstEntry ok
+opus IsMainSummandLike.eventually_eq_bot_or_eq_top FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsLiftSetting.card_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsLiftSetting.isChosen_chosenPlace FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Selmer.pow_finrank_le_nnnorm_det FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus length_selmerCocycles_le_crystallineSelmerLength FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Selmer.exists_diagonal_mem_norm_ge FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus norm_eval_one_lt_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_integral_multiple_eval_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_one_le_nnnorm_one_sub_pow_mul_root FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus normalizingAvatar_eq_of_isFrob FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus polyAction_single FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus prod_X_sub_C_dvd_comp_of_hasHeckePolyAt FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_eventually_one_le_norm_eval_charpoly FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus polyAction_aeval FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus norm_coeff_comp_sub_charpoly_smul_lt_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus _root_.New.Data.algebraMap_mem_cycloField ok
+opus: 164 successes to re-check
+opus sum_complexEmbeddingOf_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_rows_det_eq_pow_mul_det FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_ribetCocyclesVanishingOn FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_forall_eq_one_and_forall_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_sum_mul_det_of_mem_fittingIdeal_map FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_common_unit_row FAIL INFRA: lean exited 255 without errors (killed?): 
+opus smul_X_smul_mem_of_forall_form FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_nonDivisorIdeal FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_sum_monoidHom FAIL INFRA: lean exited 255 without errors (killed?): 
+opus X_mem_colon_nonDivisorIdeal FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_isReductionMod FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_monoidHom_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_mem_span_add_mul_eq_add_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus nsmul_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): 
+opus nsmul_eq_norm_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coeff_mul_prod_of_mem_colon FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_row_apply_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus commutingProd_update FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_nsmul_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): 
+opus familyCoeff_empty FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_empty_eq_sum_and_insert_eq_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus commutingProd_sum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_familyCoeff_eq_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coeff_mul_C_sub_X_mul_C_insert FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isCharacterCocycle_of_mem_formsMod FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_residueLineStabilizer FAIL INFRA: lean exited 255 without errors (killed?): 
+opus firstEntry_conj_diagGL FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_apply_zero_of_mem_residueLineStabilizer FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coe_firstEntry FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_map_pow_mul_family_eq_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_top_coeff_mul_C_sub_X_mul_C_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus transfer_comp_firstEntry FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_toGL_transvection_eq_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus transfer_firstEntry_diagGL_mulSingle FAIL INFRA: lean exited 255 without errors (killed?): 
+opus eq_residueUnit FAIL INFRA: lean exited 255 without errors (killed?): 
+opus reduceGL_mem_residueLineStabilizer_iff FAIL INFRA: lean exited 255 without errors (killed?): 
+opus reduceGL_mem_iff_mem_residuePreimage FAIL INFRA: lean exited 255 without errors (killed?): 
+opus firstEntry_reduceGL FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_relations_det_eq_pow_mul_det ok
+opus ribetCocycles.exists_graph_subrepresentation ok
+opus exists_unit_row FAIL INFRA: lean exited 255 without errors (killed?): 
+opus det_firstEntry_reduceGL_eq_one_of_mem_proIwahori FAIL INFRA: lean exited 255 without errors (killed?): 
+opus weightedSum_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus cosetNorm_mul_norm FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_weightedSum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_sub_one_mul_weightedSum_valMinAbs FAIL INFRA: lean exited 255 without errors (killed?): 
+opus cosetNorm_mul_sum_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_cosetNorm_mul_weightedSum_mul_cosetNormInv FAIL INFRA: lean exited 255 without errors (killed?): 
+opus transfer_indLine FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_map_nsmul_mul_sub_one_eq_sum_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus indDet_diamond FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_parahoricEigenspace_line FAIL INFRA: lean exited 255 without errors (killed?): 
+opus transfer_eq_prod_cosetComponent FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsGalRepTwist.coe_apply FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_map_valMinAbs_mul_sub_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus tameTrace_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_mul_traceElement_tameGenerator_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus weightedSum_indDet_mul_tameTrace FAIL INFRA: lean exited 255 without errors (killed?): 
+opus integralEnd_mul_apply FAIL INFRA: lean exited 255 without errors (killed?): 
+opus weightedSum_apply ok
+opus map_eq_of_weights_modEq ok
+opus star_mem_placesAboveM ok
+opus sub_dvd_pow_sub_smul_pow ok
+opus norm_mul_heckeAction_apply ok
+opus weightedSum_indLine_mem_levelSpace ok
+opus C_prod_sub_prod_mul_mem ok
+opus placesDividing_union_subset_badPlaces ok
+opus norm_natCast_le_norm_sub_of_pow_eq_one ok
+opus IsTwistedLattice.cyclotomicChar_eq_one ok
+opus sum_mul_residueRep_apply_eq_smul ok
+opus New.Selmer.isChosen_chosenPlace ok
+opus heckeAction_pow_apply ok
+opus HasDivisibleSelmerLengthLe.hasTwistedLattice ok
+opus HasDivisibleSelmerLengthLe.mono ok
+opus IsLiftSetting.card_le ok
+opus IsMainSummandLike.eventually_eq_bot_or_eq_top ok
+opus IsMainSummandLike.eventually_span_eq_top_and_exists_eq_smul_one ok
+opus IsLiftSetting.isChosen_chosenPlace ok
+opus New.Selmer.pow_finrank_le_nnnorm_det ok
+opus norm_eval_one_lt_one ok
+opus _root_.New.Data.IsChosen.mem_placesAboveM ok
+opus New.Selmer.exists_diagonal_mem_norm_ge ok
+opus length_selmerCocycles_le_crystallineSelmerLength ok
+opus exists_one_le_nnnorm_one_sub_pow_mul_root ok
+opus exists_integral_multiple_eval_one ok
+opus normalizingAvatar_eq_of_isFrob ok
+opus polyAction_single ok
+opus prod_X_sub_C_dvd_comp_of_hasHeckePolyAt ok
+opus exists_eventually_one_le_norm_eval_charpoly ok
+opus polyAction_aeval ok
+opus norm_coeff_comp_sub_charpoly_smul_lt_one ok
+opus polyChar_coordRows ok
+opus polyActionAtZero_single ok
+opus polyActionAtZero_X_smul ok
+opus polyActionAtZero_coordRows ok
+opus coordRows_apply ok
+opus rowValue_apply ok
+opus evalRowAtChar_apply ok
+opus ker_le_tieIdeal ok
+opus polyChar_single ok
+opus map_augmentationIdeal_le_tieIdeal ok
+opus tie_mem_tieIdeal ok
+opus mem_tiedRows ok
+opus mul_mem_tieIdeal ok
+opus C_algebraMap_trace ok
+opus polyAction_rowValue_coordRows_of_areCoordinates ok
+opus rowValue_mem_augmentationIdeal ok
+opus mem_tiedRows_of_forall_eq_zero ok
+opus coordRows_cocycle_mem_tiedRows ok
+opus polyAction_rowValue_coordRows ok
+opus coordRows_gen_sub_single_mem_tiedRows ok
+opus smul_mem_tiedRows ok
+opus coordRows_linearCombination_mem_tiedRows ok
+opus coordRows_tau_sub_mem_tiedRows ok
+opus polyAction_rowValue_normaliserRow ok
+opus single_mem_tiedRows ok
+opus tieIdeal_le ok
+opus mem_traceLeftIdeal_of_forall ok
+opus coboundary_eq_zero_of_apply_eq_zero ok
+opus smul_one_mem_traceLeftIdeal ok
+opus exists_mem_tiedRows_polyActionAtZero_eq ok
+opus mem_map_tiedRows_iff ok
+opus Selmer.det_comp_map_eq_mul_prod ok
+opus det_map_polyChar_tame_rows ok
+opus tie_mem_map_tiedRows ok
+opus Selmer.mem_traceIdeal ok
+opus Selmer.mul_aeval_eq_zero_of_adjugate ok
+opus Selmer.det_mem_of_coeff_mem ok
+opus exists_sum_mul_det_of_mem_fittingIdeal_evalRowAtChar ok
+opus Selmer.map_mem_span_range ok
+opus Selmer.trace_mul_aeval_apply ok
+opus Selmer.map_mul_eq_zero_of_blocks ok
+opus polyAction_eq_reindex ok
+opus Selmer.trace_mul_mem_of_mem_span ok
+opus det_polyAction_rowValue ok
+opus coeff_charpoly_map_polyAction_single ok
+opus: 85 successes to re-check
+opus mem_ribetCocyclesVanishingOn ok
+opus exists_common_unit_row ok
+opus exists_rows_det_eq_pow_mul_det ok
+opus sum_complexEmbeddingOf_le ok
+opus smul_X_smul_mem_of_forall_form ok
+opus exists_forall_eq_one_and_forall_eq_zero ok
+opus exists_sum_mul_det_of_mem_fittingIdeal_map ok
+opus mem_nonDivisorIdeal ok
+opus mul_sum_monoidHom ok
+opus exists_isReductionMod ok
+opus sum_monoidHom_mul ok
+opus X_mem_colon_nonDivisorIdeal ok
+opus nsmul_eq_mul_norm ok
+opus nsmul_eq_norm_mul ok
+opus exists_mem_span_add_mul_eq_add_mul ok
+opus commutingProd_update ok
+opus coeff_mul_prod_of_mem_colon ok
+opus map_nsmul_eq_mul_norm ok
+opus familyCoeff_empty ok
+opus exists_row_apply_eq_zero ok
+opus exists_empty_eq_sum_and_insert_eq_mul ok
+opus exists_familyCoeff_eq_mul ok
+opus commutingProd_sum ok
+opus coeff_mul_C_sub_X_mul_C_insert ok
+opus mem_residueLineStabilizer ok
+opus firstEntry_conj_diagGL ok
+opus coe_firstEntry ok
+opus mul_apply_zero_of_mem_residueLineStabilizer ok
+opus isCharacterCocycle_of_mem_formsMod ok
+opus map_top_coeff_mul_C_sub_X_mul_C_eq_zero ok
+opus transfer_comp_firstEntry ok
+opus exists_map_pow_mul_family_eq_mul_norm ok
+opus map_toGL_transvection_eq_one ok
+opus transfer_firstEntry_diagGL_mulSingle ok
+opus eq_residueUnit ok
+opus reduceGL_mem_residueLineStabilizer_iff ok
+opus reduceGL_mem_iff_mem_residuePreimage ok
+opus firstEntry_reduceGL ok
+opus det_firstEntry_reduceGL_eq_one_of_mem_proIwahori ok
+opus weightedSum_one ok
+opus cosetNorm_mul_norm ok
+opus mul_weightedSum ok
+opus map_sub_one_mul_weightedSum_valMinAbs ok
+opus exists_unit_row ok
+opus cosetNorm_mul_sum_mul ok
+opus transfer_indLine ok
+opus map_cosetNorm_mul_weightedSum_mul_cosetNormInv ok
+opus indDet_diamond ok
+opus exists_map_nsmul_mul_sub_one_eq_sum_mul ok
+opus mem_parahoricEigenspace_line ok
+opus IsGalRepTwist.coe_apply ok
+opus transfer_eq_prod_cosetComponent ok
+opus exists_map_valMinAbs_mul_sub_one ok
+opus tameTrace_one ok
+opus integralEnd_mul_apply ok
+opus norm_mul_traceElement_tameGenerator_eq_zero ok
+opus C_det_linearCombination_mem ok
+opus det_linearCombination_sub_one_eq_zero ok
+opus exists_character_projector ok
+opus weightedSum_indDet_mul_tameTrace ok
+opus exists_areCoordinates_ribetGenerators ok
+opus CharacterRows.addVal_constantCoeff_prod_le ok
+opus CharacterRows.sum_prod_coeff_mul_prod_det_tiedMatrix ok
+opus mem_ribetCocyclesIn_iff ok
+opus nonempty_characterRows ok
+opus IsTiedPrimes.apply_idOrConjInv_of_slope_ne_zero ok
+opus exists_traceIdeal_multiplier_eq_sum_det ok
+opus exists_smul_eq_zero_of_mem_ribetCocyclesIn ok
+opus withConjInv_true ok
+opus Selmer.exists_ribet_polynomial ok
+opus withConjInv_false ok
+opus tateTwist_eq_one_of_cyclotomicChar_eq_one ok
+opus not_isRoot_one_scaleRoots_inv ok
+opus ellVal_levelPrime_pow_sub_one_le ok
+opus New.Selmer.exists_ideleClassChar_of_local ok
+opus IsLatticeIn.eq_one ok
+opus apply_withConjInv_false_eq_neg ok
+opus IsLatticeIn.trace_eq ok
+opus IsLatticeIn.continuous ok
+opus IsInertiaSpectrum.of_conjPlace ok
+opus isTraceNondeg_transpose_inv ok
+opus prod_aroots_dvd_prod_aroots_scaleRoots_comp ok
+opus norm_pow_sub_pow_eq_one ok
+opus IsLiftSetting.exists_isCommonRootPower ok
+opus natCast_notMem_of_mem_conjClosure ok
+ladders: 107 to re-validate
+ladder eq_of_complexEmbeddingOf_localChart_eq ok
+ladder tateTwist_smul ok
+ladder exists_apply_eq_ite_of_prod_dvd ok
+ladder obeying_crysRelations ok
+ladder commute_familyCoeff ok
+ladder coeff_mul_C_sub_X_mul_C_of_notMem ok
+ladder notMem_bPlaces_of_short_arc ok
+ladder fixes_emb_of_fixes_rootsOfUnity ok
+ladder exists_residue_log ok
+ladder placeClass_eq_cmSign_mul_pow ok
+ladder exists_mem_fittingIdeal_addVal_constantCoeff_le ok
+ladder det_reduceGL ok
+ladder nonempty_localChoice ok
+ladder cmSign_eq_of_mem_bPlaces ok
+ladder localFormRep_apply_eq_lineRep ok
+ladder commute_heckeAction_residueRep ok
+ladder map_valMinAbs_eq_zero_of_shift ok
+ladder heckeEigenvalues_mem_heckeAlgebra ok
+ladder charpoly_coeff_mem_heckeAlgebra ok
+ladder mem_parahoricEigenspace_det ok
+ladder mem_levelSpace_proIwahori ok
+ladder transfer_firstEntry_diagGL ok
+ladder exists_block_rows ok
+ladder exists_mul_prod_X_mem_fittingIdeal ok
+ladder coefficientEmbedding_surjective ok
+ladder isSMulRegular_integralEnd ok
+ladder exists_aevalHecke_weightedSum ok
+ladder tameTrace_smul_eq_aevalHecke ok
+ladder exists_indicator_isCongruent ok
+ladder exists_mul_traceElement_tameGenerator_eq_frob ok
+ladder commute_of_mem_localOperators_of_ne ok
+ladder lineRep_mul_eq_self ok
+ladder exists_norm_apply_eq_smul ok
+ladder cyclotomicInv_frob ok
+ladder heckeAction_mul_norm_mul_eq_zero ok
+ladder tameTrace_smul_eq_diamond_sub_one ok
+ladder continuous_cyclotomicInv ok
+ladder isLabelledAt_avatar ok
+ladder avatar_conjGal_mul_avatar ok
+ladder exists_deformed_norm_family ok
+ladder New.Data.TameChar.tamePart_eq_one_of_isChosen ok
+ladder avatar_conjGal_mul_frob ok
+ladder map_aevalHecke_valMinAbs_mul_tameTrace ok
+ladder IsLiftSetting.typeProjection_eq_self_of_mem_range ok
+ladder New.Data.isChosen_levelPlaces_chosenPlace ok
+ladder IsLiftSetting.range_typeProjection_mem_invtSubmodule ok
+ladder frequently_isSplit_notMem_places ok
+ladder normalizingAvatar_eq_of_isFrob_inv ok
+ladder weightedSum_mul_heckeAction_eq_of_eigen ok
+ladder orthogonal_mem_invtSubmodule_heckePolyOnForms ok
+ladder isRoot_hecke_chain ok
+ladder norm_coeff_lt_one_of_mul_monic ok
+ladder IsMainSummandLike.eventually_lattice_unique ok
+ladder IsLiftSetting.isSymmetric_typeProjection ok
+ladder le_of_isotypic_mem ok
+ladder eventually_exists_hasRootChain ok
+ladder sub_one_smul_normaliserRow_mem_tiedRows ok
+ladder tie_mem_traceLeftIdeal ok
+ladder Selmer.exists_mul_eq_algebraMap_det ok
+ladder exists_ringHom_comp_eq_algebraMap ok
+ladder exists_mem_fittingIdeal_character ok
+ladder exists_tiedRows_addVal_det_le ok
+ladder amitsur_charpoly_comp_coeff_mem_range ok
+ladder comp_mem_ribetCocyclesIn_iff ok
+ladder exists_mulVec_eq_add_mul_of_mem_tiedRows ok
+ladder Selmer.exists_adjugate_polynomial ok
+ladder New.Selmer.valuation_pow_sub_one_lt_one_of_isFrob ok
+ladder idOrConjInv_mem_inertiaAbove ok
+ladder four_dvd_cyclotomicChar_sub_one ok
+ladder New.Selmer.exists_discreteLog ok
+ladder New.Selmer.exists_anticyclotomicChar_of_frob_fixes_roots ok
+ladder exists_unit_rows_mem_tiedRows ok
+ladder isCharacterCocycle_of_tiedRows ok
+ladder IsTameGeneratorFamily.cyclotomicInv_withConjInv_eq_one_and_dvd ok
+ladder add_conjGal_mem_evenClasses ok
+ladder New.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses ok
+ladder IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero ok
+ladder trivialLift_mem_range_typeProjection ok
+ladder card_le_of_subset_placesAboveM ok
+ladder levelPrime_pow_sub_one_dvd_chosenGroupOrder ok
+ladder length_ribetCocyclesVanishingOn_divisibleQuot_le ok
+ladder isLiftSetting_mainPair ok
+ladder isLiftSetting_descentPair ok
+ladder relLength_torsionBy_le_length_shaOdd ok
+ladder New.Selmer.exists_isAuxPrimeDataAt ok
+ladder exists_chosen_notMem_placesDividing ok
+ladder count_jumps_comp_star ok
+ladder isFiniteTypeAt_and_hasJumpsAt_of_conjPlace ok
+ladder IsRepOfType.twist_avatar ok
+ladder isRepOfType_of_hasProductLabel ok
+ladder not_q₂_dvd_mul_pow_mul ok
+ladder IsLatticeIn.exists_algHom ok
+ladder New.Selmer.isConjSelfDual_of_attached ok
+ladder exists_inertiaGroup_isInertiaSpectrum ok
+ladder exists_isInertiaSpectrum_chosenPlace ok
+ladder exists_family_algHom_charpoly_mem ok
+ladder IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le ok
+ladder ellVal_det_sub_one_le_card_mul ok
+ladder isSplit_twistPlace ok
+ladder IsLiftSetting.exists_isCommonRootPower_of_eq_X_sub_one ok
+ladder IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial ok
+ladder normalisedRep_quadratic_on_inertia ok
+ladder invAvatar_eq_of_isTameExponent ok
+ladder isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure ok
+ladder IsRepOfType.exists_inertia_isRoot_charpoly ok
+ladder IsRepOfType.isMainSummandLike ok
+ladder eventually_span_eq_top_and_exists_scalar_of_tame_pair ok
+DONE
+opus: 3 successes to re-check
+opus weightedSum_mul ok
+opus IsCompletionGroup.complexEmbeddingOf_eq_iff ok
+opus IsCompletionGroup.index_eq_card_range ok
+ladders: 0 to re-validate
+DONE

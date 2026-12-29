@@ -59,7 +59,7 @@ def check(task, cand_path):
     out = r.stdout + r.stderr
     errs = [l for l in out.split("\n") if ": error" in l]
     if errs or r.returncode != 0: res["problems"].append(f"{len(errs)} compile errors"); res["errors"] = out[-6000:]
-    if "declaration uses 'sorry'" in out: res["problems"].append("uses sorry")
+    if re.search(r"declaration uses [`']sorry[`']", out): res["problems"].append("uses sorry")
     so, sf, sc = body_size(orig), body_size(open(f"{task}/flat.lean").read()), body_size(cand)
     res.update(size_orig=so, size_flat=sf, size_cand=sc)
     if not res["problems"]:

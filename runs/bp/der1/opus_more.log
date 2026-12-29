@@ -1,0 +1,51 @@
+der1: sample 40, system-solved 3, to run 42
+exists_rescale_theta_eq_pow_mul_one_add_smul failed 2 banned/none
+expSubst_negLogThetaPart_sub_mem failed 2 :171:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+exists_negLogTheta_frobenius_congruence failed 2 :144:67: error: unsolved goals; :152:2: error: `exact?` could not close the goal
+norm_piPrime_mul_coeff_negLogTheta_le_one failed 2 :157:15: error: Tactic `rewrite` failed: Did not find an occurrence of the patte
+CMLattice.norm_coeff_exponentSeries_eq_one failed 2 :372:88: error: unsolved goals; :383:61: error: unsolved goals
+exists_rescale_theta_eq_mul_expSubst failed 2 :246:20: error(lean.invalidField): Invalid field `exists_rescale_eq_seriesToCp_o
+summable_smul_X_pow_mul_X_pow failed 2 :392:90: error: Application type mismatch: The argument; :396:12: error(lean.unk
+rescale_subst_linearSeries_eq_subst_smul OPUS SOLVED 1 
+exists_smul_rescale_negLogThetaPart_sub_rescale_eq failed 2 :255:6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeat
+norm_coeff_pow_taylorVia_translatedX_recursion_lt_one OPUS SOLVED 2 
+IsIntegralAbove.norm_le_one OPUS SOLVED 2 
+pderiv_mem_multiSeriesRing failed 2 banned/none
+rescale_mem_multiSeriesRing failed 2 :255:6: error: Type mismatch
+apply_Phi_eq_Phi_placePerm failed 2 :60:50: error: unsolved goals
+star_sqrtNegDInE failed 2 :130:11: error(lean.synthInstanceFailed): failed to synthesize instance of type 
+eval_derivative_cyclotomic_dvd_q₁ OPUS SOLVED 1 
+CMLattice.exists_exponent_tsum failed 2 :490:9: error: `exact?` could not close the goal. Try `apply?` to see partial su
+star_betaKInE OPUS SOLVED 1 
+exists_functional_equation_exponentSeries failed 2 :299:12: error(lean.unknownIdentifier): Unknown constant `PadicComplex.norm_natC
+prod_deltaE_eq_rootDiscr_pow OPUS SOLVED 2 
+inv_alpha_mem failed 2 :247:4: error: Tactic `aesop` failed, made no progress
+ideleAbs_alpha_eq_prod failed 2 banned/none
+map_differentIdeal_eq_span_sqrtNegDInE failed 2 :153:11: error: `exact?` could not close the goal. Try `apply?` to see partial s
+finiteImage_coe_mem failed 2 :275:12: error: unsolved goals
+adjoin_betaKInE_zetaInt_eq_top failed 2 :205:78: error: `exact?` could not close the goal. Try `apply?` to see partial s
+eq_zero_of_jetSeries_eq_zero failed 2 :343:6: error: `exact?` could not close the goal. Try `apply?` to see partial su
+isTightFrame_pow OPUS SOLVED 1 
+norm_gal_vacuumRoot failed 2 :460:46: error: ring failed, ring expressions not equal; :512:53: error: unsolve
+forall_map_galOfPlaceInt_eq_pow_iff failed 2 :509:59: error: unsolved goals; :575:27: error: Tactic `rewrite` failed: Did not
+iteratedDeriv_integral_exp_mul_realVac failed 2 :363:31: error(lean.invalidField): Invalid field `bddAbove_norm`: The environmen
+IsResolutionProduct.norm_iota_apply_le_one failed 2 banned/none
+_root_.New.mvPowerSeries_eq_of_forall_line OPUS SOLVED 2 
+resolutionLinearForm_realImage failed 2 :457:52: error: unsolved goals
+exists_unit_prod_phi_eq_one_and_mul_star_eq failed 2 :392:13: error(lean.unknownIdentifier): Unknown constant `NumberField.RingOfInte
+rescale_mem_range_of_mem_multiSeriesRing failed 2 :273:13: error(lean.invalidField): Invalid field `multiSeriesRing_le_range`: The
+_root_.New.taylorAtZero_prod_comp_mul failed 2 :402:41: error: Application type mismatch: The argument; :402:59: error: Invalid
+dvd_pow_sub_sum_partner OPUS SOLVED 2 
+mul_sum_mul_conj_mem_lattice OPUS SOLVED 2 
+norm_jet_columnDetProd_subst failed 2 :298:27: error(lean.invalidField): Invalid field `norm_p`: The environment does 
+norm_jet_minorProd_le_of_isChargeExponent failed 2 :510:10: error: `exact?` could not close the goal. Try `apply?` to see partial s
+mul_tsum_deductionAt OPUS SOLVED 2 
+dvd_sum_subst_sub_couplingSum failed 2 banned/none
+DONE
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+der1: sample 40, system-solved 8, to run 4
+star_zetaInt_pow_mul_zetaInt_pow_eq_one OPUS SOLVED 1 
+derivative_taylorVia_translatedX_sq failed 2 :204:20: error(lean.invalidField): Invalid field `derivative_taylorVia_translate
+coe_sqrtNegDInE failed 2 :111:68: error: unsolved goals
+jet_columnDetProd_subst failed 2 :252:86: error: `ring_nf` made no progress on the goal; :252:13: error: Type mis
+DONE

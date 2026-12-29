@@ -1,0 +1,904 @@
+opus: 270 successes to re-check
+opus column_self ok
+opus New.Space.IsLastColumn.norm_archCoords_one_le ok
+opus squares_append FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.poincareKernel_mul_inlLine ok
+opus column_of_lt FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus eq_row FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Space.hasSum_integral_of_summable_integral_norm ok
+opus squares_row FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus bounds_of_mem_squares FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus notMem_squares_down_right_append FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_corner_or_eq_down_or_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.integral_norm_mul_indicator FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus diagonalIndex_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_squares FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus squares_right_down_append FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus squares_subset FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Turn.mem_product FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus squares_first FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus squares_last FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus le_and_le FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Turn.exists_eq_down_and_eq_right FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Turn.exists_corner_of_lt FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.integral_mul_indicator_mul_eq_smul_realConv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_turn FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus turn_induction FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Turn.exists_half_true_eq_of_gt FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_linearMap_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_linearMap_eq_sum_and_isCommonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus commonCosetSum_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isCommonCosetRep_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus existsUnique_isPrimitiveMatrix_mul_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_isPrimitiveMatrix_localSection_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus localSection_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_firstCols FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_sameSectionPairs_iff FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Turn.squares_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.integral_norm_poincareKernel_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus star_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus inclMatrix_inl FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_eq_sum_fromCols FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_eq_sum_fromBlocks FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus blockInlGL_sumEmpty FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_eq_sum_fromRows FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_nextDatum_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isPrimitiveMatrix_of_apply_transpose_ne_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_inv_det_mul_eq_card_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus hasLeftInv_toCols_of_hasLeftInv_toRows FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isOpen_setOf_isIntegralUnit FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Twist.toAutChar_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus Twist.Q_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus _root_.New.AreMatched.unique FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus MFoldTwist.toTwist_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus toAutChar_one_and_toTwist_one_and_Q_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isIntegralUnit_one_sub_uniformizer_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus triangleModulus_false FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus triangleModulus_true FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus areMatched_matchOf FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus piM_dvd_gridLevelGen FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus gridChar_true FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus gridChar_false FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus hasLeftInv_submatrix_invLastRows FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_firstCols_eq_mul_of_invLastRows_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus _root_.New.AreMatched.translate FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transposedChain_of_lt FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus matrixFourier_nextDatum_fromBlocks FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus transposedChain_self FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus of_isOfFinOrder FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mono FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_left FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsPathDatum.mono FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus edgeCharProd_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_mem_nsmul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus tupleAction_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus tupleAction_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mem_tuplesOn FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus tuplesOn_empty FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isOfFinOrder_edgeCharProd FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_tuplesOn_tupleAction FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsPathDatum.sum_tupleAction FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus edges_append FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus formMap_append FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus formMap_congr FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus card_tuplesOn_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus SquareLaw.sum_eq_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus card_tuplesOn_edges_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_tuplesOn_insert FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus card_edges_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.HasDeepLevelSizes.sixteen_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus eq_and_le_of_mem_edges FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus card_matrix_le_edgeMatrixCountBound FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus lRatioProd_nonneg FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus levelIndex_eq_card_GL_untwisted FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.lRatioProd_eq_prod_norm_div FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.L_inv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.HasDeepLevelSizes.sq_le_pow_mul_firstMinimum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.tsum_div_norm_pow_le_of_separated FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isEdgeFamily_grid_succ_left FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.prod FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.inv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.of_norm_sq_eq_mul_card_zpow FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.ofReal_lRatioProd FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsRamifiedRatio.apply_one FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsRamifiedRatio.nonneg FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.HasDeepLevelSizes.beta_le_m FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.L_mul_inv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus quotientRatio_add_eq_lRatioProd FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus isRamifiedRatio_quotientRatio FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus quotientPair_character FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.realConv_translatedCoeff_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.isTameFor_mul_and_lValueProd_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.HasDeepLevelSizes.pow_places_le_div FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.isTameFor_mul_inv FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.norm_realConv_translatedCoeff_le FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.exists_forall_eq_zero_of_petersson_restrict_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.const FAIL failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus HasAbsUpToNormPower.exists_norm_div_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.lValueProd_mul_zpow_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Data.norm_gridLevelGen FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus pairWeil_inv_localDatum FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.eq_zero_of_stabilizer_fixes_polyVector FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.apply_eq_zero_of_forall_fixed_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.realPairWeil_mulSingle_mem_map_homogeneousSubmodule FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.mulSingle_mem_blockDiagAlg FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.exists_mem_maxCompactU_eq_rotation FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus New.Exchange.haar_map_mul_right_of_isCompact FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus thetaTerm_eq_and_centreCoeff_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus RepresentedBy.of_conjTranspose_mul_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus infiniteDet_apply FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus map_snd_adeleMatrix_inv_mul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus gram_sum_fromRows_one_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus det_eq_realIdele_mul_finIdeleIncl FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus thetaOnRealData_smul FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_isSchwartzVector_realSlice_zero_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus realSlice_eq_slice_placeMatrices_symm FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus mul_gram_inv_mul_of_isUnit_det FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus exists_mul_mul_eq_and_gram_eq FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus rowColExchangeIdentity_of_periods FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus hasIntegrableTerms_and_centreCoeff_thetaLarge_eq_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus IsWittBump.exists_mul_fromRows_mul_eq_of_ne_zero FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus adeleMatrix_inv_sum_mul_mul_fromRows FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus sum_norm_sq_lineVector_pos FAIL INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refused by peer
+
+opus CriticalPair.isTameFor_inv_mul_pow ok
+opus conePoint_apply ok
+opus maxCompact_fst_mem_maxCompactU ok
+opus exists_contDiff_witt_and_bump ok
+opus gram_signMatrix_fromRows_one_zero ok
+opus: 258 successes to re-check
+opus squares_append FAIL INFRA: lean exited 255 without errors (killed?): 
+opus column_of_lt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus squares_row FAIL INFRA: lean exited 255 without errors (killed?): 
+opus eq_row FAIL INFRA: lean exited 255 without errors (killed?): 
+opus notMem_squares_down_right_append FAIL INFRA: lean exited 255 without errors (killed?): 
+opus bounds_of_mem_squares FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_corner_or_eq_down_or_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus New.Exchange.integral_norm_mul_indicator FAIL INFRA: lean exited 255 without errors (killed?): 
+opus diagonalIndex_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus squares_subset FAIL INFRA: lean exited 255 without errors (killed?): 
+opus squares_right_down_append FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Turn.mem_product FAIL INFRA: lean exited 255 without errors (killed?): 
+opus squares_last FAIL INFRA: lean exited 255 without errors (killed?): 
+opus squares_first FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Turn.exists_eq_down_and_eq_right FAIL INFRA: lean exited 255 without errors (killed?): 
+opus New.Exchange.integral_mul_indicator_mul_eq_smul_realConv FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Turn.exists_corner_of_lt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_turn FAIL INFRA: lean exited 255 without errors (killed?): 
+opus turn_induction FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Turn.exists_half_true_eq_of_gt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_linearMap_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus commonCosetSum_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_linearMap_eq_sum_and_isCommonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): 
+opus existsUnique_isPrimitiveMatrix_mul_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isCommonCosetRep_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): 
+opus existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_isPrimitiveMatrix_localSection_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_firstCols FAIL INFRA: lean exited 255 without errors (killed?): 
+opus localSection_eq_sum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_sameSectionPairs_iff FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Turn.squares_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus New.Exchange.integral_norm_poincareKernel_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus star_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_squares ok
+opus inclMatrix_inl FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_eq_sum_fromCols FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_eq_sum_fromBlocks FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_eq_sum_fromRows FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_nextDatum_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isPrimitiveMatrix_of_apply_transpose_ne_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus hasLeftInv_toCols_of_hasLeftInv_toRows FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isOpen_setOf_isIntegralUnit FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_inv_det_mul_eq_card_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Twist.toAutChar_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus Twist.Q_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus _root_.New.AreMatched.unique FAIL INFRA: lean exited 255 without errors (killed?): 
+opus MFoldTwist.toTwist_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isIntegralUnit_one_sub_uniformizer_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus toAutChar_one_and_toTwist_one_and_Q_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus triangleModulus_false FAIL INFRA: lean exited 255 without errors (killed?): 
+opus triangleModulus_true FAIL INFRA: lean exited 255 without errors (killed?): 
+opus areMatched_matchOf FAIL INFRA: lean exited 255 without errors (killed?): 
+opus piM_dvd_gridLevelGen FAIL INFRA: lean exited 255 without errors (killed?): 
+opus gridChar_false FAIL INFRA: lean exited 255 without errors (killed?): 
+opus gridChar_true FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep FAIL INFRA: lean exited 255 without errors (killed?): 
+opus hasLeftInv_submatrix_invLastRows FAIL INFRA: lean exited 255 without errors (killed?): 
+opus SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_firstCols_eq_mul_of_invLastRows_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus _root_.New.AreMatched.translate FAIL INFRA: lean exited 255 without errors (killed?): 
+opus transposedChain_of_lt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus matrixFourier_nextDatum_fromBlocks FAIL INFRA: lean exited 255 without errors (killed?): 
+opus blockInlGL_sumEmpty ok
+opus transposedChain_self FAIL INFRA: lean exited 255 without errors (killed?): 
+opus zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mono FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_left FAIL INFRA: lean exited 255 without errors (killed?): 
+opus edgeCharProd_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsPathDatum.mono FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus tupleAction_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus tupleAction_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mul_mem_nsmul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus mem_tuplesOn FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isOfFinOrder_edgeCharProd FAIL INFRA: lean exited 255 without errors (killed?): 
+opus tuplesOn_empty FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_tuplesOn_tupleAction FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsPathDatum.sum_tupleAction FAIL INFRA: lean exited 255 without errors (killed?): 
+opus edges_append FAIL INFRA: lean exited 255 without errors (killed?): 
+opus formMap_append FAIL INFRA: lean exited 255 without errors (killed?): 
+opus formMap_congr FAIL INFRA: lean exited 255 without errors (killed?): 
+opus SquareLaw.sum_eq_nextDatum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus card_tuplesOn_edges_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus card_tuplesOn_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sum_tuplesOn_insert FAIL INFRA: lean exited 255 without errors (killed?): 
+opus card_edges_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus card_matrix_le_edgeMatrixCountBound FAIL INFRA: lean exited 255 without errors (killed?): 
+opus lRatioProd_nonneg FAIL INFRA: lean exited 255 without errors (killed?): 
+opus of_isOfFinOrder ok
+opus New.Exchange.HasDeepLevelSizes.sixteen_le ok
+opus CriticalPair.lRatioProd_eq_prod_norm_div ok
+opus eq_and_le_of_mem_edges ok
+opus levelIndex_eq_card_GL_untwisted ok
+opus New.Exchange.HasDeepLevelSizes.sq_le_pow_mul_firstMinimum ok
+opus New.Exchange.tsum_div_norm_pow_le_of_separated ok
+opus isEdgeFamily_grid_succ_left ok
+opus HasAbsUpToNormPower.one ok
+opus HasAbsUpToNormPower.prod ok
+opus HasAbsUpToNormPower.inv ok
+opus HasAbsUpToNormPower.of_norm_sq_eq_mul_card_zpow ok
+opus CriticalPair.L_inv ok
+opus HasAbsUpToNormPower.mul ok
+opus CriticalPair.ofReal_lRatioProd ok
+opus IsRamifiedRatio.nonneg ok
+opus IsRamifiedRatio.apply_one ok
+opus quotientRatio_add_eq_lRatioProd ok
+opus isRamifiedRatio_quotientRatio ok
+opus quotientPair_character ok
+opus New.Exchange.realConv_translatedCoeff_mul ok
+opus CriticalPair.isTameFor_mul_and_lValueProd_eq ok
+opus New.Exchange.HasDeepLevelSizes.pow_places_le_div ok
+opus CriticalPair.isTameFor_mul_inv ok
+opus New.Exchange.norm_realConv_translatedCoeff_le ok
+opus CriticalPair.L_mul_inv ok
+opus HasAbsUpToNormPower.exists_norm_div_eq ok
+opus New.Exchange.exists_forall_eq_zero_of_petersson_restrict_eq_zero ok
+opus CriticalPair.lValueProd_mul_zpow_eq ok
+opus New.Data.norm_gridLevelGen ok
+opus CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd ok
+opus pairWeil_inv_localDatum ok
+opus New.Exchange.eq_zero_of_stabilizer_fixes_polyVector ok
+opus New.Exchange.apply_eq_zero_of_forall_fixed_eq_zero ok
+opus New.Exchange.mulSingle_mem_blockDiagAlg ok
+opus New.Exchange.exists_mem_maxCompactU_eq_rotation ok
+opus New.Exchange.realPairWeil_mulSingle_mem_map_homogeneousSubmodule ok
+opus New.Exchange.haar_map_mul_right_of_isCompact ok
+opus thetaTerm_eq_and_centreCoeff_eq_zero ok
+opus RepresentedBy.of_conjTranspose_mul_mul ok
+opus map_snd_adeleMatrix_inv_mul ok
+opus infiniteDet_apply ok
+opus gram_sum_fromRows_one_zero ok
+opus thetaOnRealData_smul ok
+opus exists_isSchwartzVector_realSlice_zero_eq ok
+opus det_eq_realIdele_mul_finIdeleIncl ok
+opus mul_gram_inv_mul_of_isUnit_det ok
+opus realSlice_eq_slice_placeMatrices_symm ok
+opus exists_mul_mul_eq_and_gram_eq ok
+opus rowColExchangeIdentity_of_periods ok
+opus IsWittBump.exists_mul_fromRows_mul_eq_of_ne_zero ok
+opus adeleMatrix_inv_sum_mul_mul_fromRows ok
+opus sum_norm_sq_lineVector_pos ok
+opus continuous_conePoint ok
+opus exists_contDiff_eventuallyEq_inv ok
+opus hasIntegrableTerms_and_centreCoeff_thetaLarge_eq_zero ok
+opus thetaTerm_stdRowDatum_eq ok
+opus isClopen_setOf_isPrimitiveMatrix ok
+opus New.Exchange.exists_unit_dotProduct_col_eq_zero ok
+opus exchangeSection_frameProjection_mul ok
+opus New.Exchange.integral_typeKernelMajorant_le ok
+opus exists_unitary_pair_of_frame ok
+opus realPairWeil_exchangeSection ok
+opus SquareLaw.card_mul_apply_fromRows_eq ok
+opus HasPosMellinTransform.mul_sqrt_pow ok
+opus exists_isSchwartzVector_realSlice_bump ok
+opus hasCompactSupport_of_norm_sq_mem_Icc ok
+opus realSlice_eq_slice_conePoint ok
+opus exists_thetaLarge_eq_mul_thetaLarge ok
+opus hasPosMellinTransform_comp_conePoint ok
+opus exists_sum_one_eq_mul_mul_sum ok
+opus ThetaLargeVanishes.congr_spaces ok
+opus adjointCoords_finEquiv_apply ok
+opus exists_rowColExchangeIdentity_removing_plane ok
+opus sum_norm_sq_conePoint ok
+opus RowColExchangeIdentity.congr_second_space ok
+opus negCount_sumElim_hyperbolicSigns_unit ok
+opus ThetaLargeVanishes.of_add_planes ok
+opus exists_equalRankThetaRatio_const_ne_zero ok
+opus exists_equalRankThetaRatio_sq_eq ok
+opus integral_integral_sum_eq ok
+opus apply_invLastRows_eq_of_isPrimitiveMatrix ok
+opus upIntegrand_sub ok
+opus integrable_upIntegrand ok
+opus exists_norm_integral_upIntegrand_sub_le ok
+opus upIntegrand_add ok
+opus spaceChar_mul_spaceChar_eq_iff ok
+opus integral_neg_quotMeasure ok
+opus ne_zero_of_norm_sq_eq ok
+opus exists_integrable_kernel_bound ok
+opus formNegEquiv_apply_neg ok
+opus Exchange.lift_modDatum_apply ok
+opus integral_upIntegrand ok
+opus formNegEquiv_formRep ok
+opus exists_eq_mul_of_forall_polyVector ok
+opus triangleNegEquiv_succ_apply ok
+opus mem_triangleBase_iff ok
+opus triangleRep_triangleNegEquiv_of_mem_triangleBaseLevel ok
+opus triangleNegEquiv_triangleRep ok
+opus integral_downIntegrand ok
+opus triangleBaseLevel_le_stdLevel ok
+opus hasLevel_triangleNegEquiv ok
+opus exists_hasSum_inner_triangleFirstLift ok
+opus triangleLift_eq_triangleDatumLift ok
+opus triangleTransposedLift_eq_sum ok
+opus hasLeftInv_transpose_of_areMatched ok
+opus hasLeftInv_of_areMatched ok
+opus triangleReversedLift_eq_sum ok
+opus mem_triangleBase_of_inner_eq_inner_triangleFirstLift ok
+opus weightedChain_zero_apply ok
+opus _root_.New.AreMatched.right_eq_pow_mul_apply_smul ok
+opus weightedChain_succ_apply ok
+opus ChainAdjoint.succ ok
+opus IsTriangle.exists_chainAdjoint ok
+opus ChainCommutes.succ ok
+opus: 141 successes to re-check
+opus column_of_lt ok
+opus squares_row ok
+opus squares_append ok
+opus eq_row ok
+opus notMem_squares_down_right_append ok
+opus bounds_of_mem_squares ok
+opus exists_corner_or_eq_down_or_eq ok
+opus New.Exchange.integral_norm_mul_indicator ok
+opus diagonalIndex_le ok
+opus squares_right_down_append ok
+opus squares_subset ok
+opus Turn.mem_product ok
+opus squares_first ok
+opus squares_last ok
+opus Turn.exists_eq_down_and_eq_right ok
+opus Turn.exists_corner_of_lt ok
+opus exists_turn ok
+opus turn_induction ok
+opus Turn.exists_half_true_eq_of_gt ok
+opus New.Exchange.integral_mul_indicator_mul_eq_smul_realConv ok
+opus exists_linearMap_eq_sum ok
+opus exists_linearMap_eq_sum_and_isCommonCosetRep ok
+opus commonCosetSum_eq_sum ok
+opus isCommonCosetRep_commonCosetRep ok
+opus existsUnique_isPrimitiveMatrix_mul_commonCosetRep ok
+opus existsUnique_isPrimitiveMatrix_mul_inv_commonCosetRep ok
+opus exists_isPrimitiveMatrix_localSection_eq ok
+opus localSection_eq_sum ok
+opus mul_firstCols ok
+opus Turn.squares_eq ok
+opus mem_sameSectionPairs_iff ok
+opus New.Exchange.integral_norm_poincareKernel_le ok
+opus star_nextDatum ok
+opus inclMatrix_inl ok
+opus sum_eq_sum_fromCols ok
+opus sum_eq_sum_fromBlocks ok
+opus sum_eq_sum_fromRows ok
+opus sum_nextDatum_mul ok
+opus isPrimitiveMatrix_of_apply_transpose_ne_zero ok
+opus sum_inv_det_mul_eq_card_mul ok
+opus hasLeftInv_toCols_of_hasLeftInv_toRows ok
+opus isOpen_setOf_isIntegralUnit ok
+opus Twist.toAutChar_one ok
+opus Twist.Q_one ok
+opus _root_.New.AreMatched.unique ok
+opus MFoldTwist.toTwist_one ok
+opus toAutChar_one_and_toTwist_one_and_Q_one ok
+opus isIntegralUnit_one_sub_uniformizer_mul ok
+opus triangleModulus_false ok
+opus triangleModulus_true ok
+opus areMatched_matchOf ok
+opus piM_dvd_gridLevelGen ok
+opus gridChar_true ok
+opus gridChar_false ok
+opus exists_finset_isPrimitiveMatrix_mul_inv_commonCosetRep ok
+opus SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum ok
+opus hasLeftInv_submatrix_invLastRows ok
+opus exists_firstCols_eq_mul_of_invLastRows_eq ok
+opus _root_.New.AreMatched.translate ok
+opus transposedChain_of_lt ok
+opus matrixFourier_nextDatum_fromBlocks ok
+opus transposedChain_self ok
+opus zero ok
+opus mono ok
+opus mul_left ok
+opus sum ok
+opus IsPathDatum.mono ok
+opus edgeCharProd_mul ok
+opus mul_mem_nsmul ok
+opus tupleAction_one ok
+opus tupleAction_mul ok
+opus mem_tuplesOn ok
+opus tuplesOn_empty ok
+opus isOfFinOrder_edgeCharProd ok
+opus sum_tuplesOn_tupleAction ok
+opus IsPathDatum.sum_tupleAction ok
+opus edges_append ok
+opus formMap_append ok
+opus formMap_congr ok
+opus SquareLaw.sum_eq_nextDatum ok
+opus card_tuplesOn_le ok
+opus card_tuplesOn_edges_le ok
+opus sum_tuplesOn_insert ok
+opus card_edges_le ok
+opus card_matrix_le_edgeMatrixCountBound ok
+opus lRatioProd_nonneg ok
+opus IsTriangle.exists_chainCommutes ok
+opus chainCommutes_zero ok
+opus IsTriangle.exists_chainCommutes_and_chainAdjoint ok
+opus HasSquareModuli.exists_chainCommutes ok
+opus blockTriangular_fromBlocks_blockNumber_succ_iff ok
+opus IsTriangle.ne_zero_of_squareCommutes ok
+opus IsTriangle.eq_zero_of_weightedChain_eq_zero ok
+opus IsTriangle.ne_zero_of_chainCommutes ok
+opus IsTriangle.inner_weightedChain_succ ok
+opus card_gridIndex_add_card_gridIndex ok
+opus exists_triangleTransposedLift_adjoint_comm ok
+opus IsTriangle.exists_inner_weightedChain_eq ok
+opus pairWeil_gridChar_modDatum_eq_self ok
+opus card_parabolic_blockNumber_succ ok
+opus exists_isPathDatum_first ok
+opus natAbs_le_of_isHCParam ok
+opus abs_hcParameter_le_of_isHCParam ok
+opus exists_isHCParam_of_hasGap ok
+opus exists_eq_add_card_add_sum_Ioc ok
+opus exists_add_eq_of_interlace ok
+opus isLiftWeight_lastPathColumns ok
+opus gridWeight_eq_lastPathDetExp ok
+opus isHCParam_lastPathColumns ok
+opus isBranchingPairing_lastPathBranching ok
+opus exists_lastPathBranching_equivariant ok
+opus norm_dotProduct_lastPathBranching_mulVec_le ok
+opus boxes_le_boxes_of_interlace ok
+opus exists_integral_eq_lastPathPairing ok
+opus isDualPairing_dualPairing ok
+opus gridChar_hasWeight_lastPathDetExp ok
+opus edgeCharProd_last ok
+opus lastPathToAlgForm_lastPathConjDelta ok
+opus coe_inv_posBlockEmb ok
+opus exists_dualPairing_eq_mul_lastPathPeriod ok
+opus card_neg_blockSigns ok
+opus principalMinor_posBlockEmb_eq_one ok
+opus det_frameTorus ok
+opus posBlockEmb_mem_blockDiagAlg ok
+opus matchedPoly_smul ok
+opus principalMinor_posBlockEmb_eq_det ok
+opus conjKernel_apply ok
+opus matchedPoly_of_isEmpty ok
+opus normalizedDescent_apply ok
+opus continuous_posBlockEmb ok
+opus vectorKernel_rational_mul ok
+opus stackedDet_standardFrame ok
+opus vectorKernel_mul_level ok
+opus vectorKernelForm_apply ok
+opus exists_eval_stackedDet_eq ok
+opus integral_modKernel_matchedPoly_of_isEmpty ok
+opus gramForm_vectorKernel_left ok
+opus HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio ok
+opus gramForm_vectorKernel ok
+opus mul_completion_cost_le ok
+opus normalizedDescent_eq_inner_vectorKernelForm ok
+ladders: 250 to re-validate
+ladder IsSchwartzVector.adjointDatum ok
+ladder neg_mem_neg_Gamma_iff ok
+ladder isForm_neg_iff_and_integral_neg ok
+ladder exists_thetaLarge_thetaSmall_eq_circle_mul ok
+ladder exists_isBaseAdapted ok
+ladder exists_circle_thetaIntegral_localDatum_eq_mul ok
+ladder neg_mem_flipSpace_Gamma_iff ok
+ladder mem_ratVectors_hom_move ok
+ladder realSlice_zero_congr ok
+ladder stdColDatum_mul_transpose_mem_schwartzBruhat ok
+ladder exists_rowColExchangeIdentity_removing_planes ok
+ladder RowColExchangeIdentity.cone ok
+ladder realSlice_zero_comp ok
+ladder ThetaLargeVanishes.of_add_plane ok
+ladder exists_localDatum_adjointDatum_eq_smul ok
+ladder RowColExchangeIdentity.dualCone ok
+ladder theta_zeroTerm_stdColDatum_eq_zero ok
+ladder isSchwartzVector_realPairWeil ok
+ladder thetaLarge_eq_smul_of_areMatched ok
+ladder RowColExchangeIdentity.of_planeConstantTerm_eq ok
+ladder exists_equalRankThetaRatio_ne_zero ok
+ladder integral_thetaOnRealData_eq_zero ok
+ladder exchange_of_matches ok
+ladder equalRankThetaRatio_eq_of_signs_eq ok
+ladder eq_mul_of_integral_pairTheta ok
+ladder exists_mul_thetaSmall_adjointDatum_eq_mul_integral ok
+ladder exists_equalRankThetaRatio_add_plane ok
+ladder integral_thetaSmall_lineRadical_eq_mul_thetaSmall ok
+ladder exists_rowColExchangeIdentity_of_even_rank ok
+ladder IsTameFor.exists_inv_rankTwist_inv ok
+ladder modKernel_single_sum_left ok
+ladder exchange_identity ok
+ladder exists_quotMeasure_mul_eq_mul_integral_pairTheta ok
+ladder exchange_theorem ok
+ladder exists_upIntegrand_bound ok
+ladder exists_equalRankThetaRatio_eq_const ok
+ladder modKernel_single_sum_right ok
+ladder exists_areMatched_modDatum_eq ok
+ladder pairWeil_modDatum_single_mul_right ok
+ladder integrable_downIntegrand ok
+ladder pairWeil_modDatum_single_mul_left ok
+ladder integral_sum_upIntegrand_eq_mul ok
+ladder integral_integral_sum_downIntegrand ok
+ladder equivariant_and_exists_sum_eq_of_areMatched ok
+ladder Exchange.modTransposedLift_eq_sum ok
+ladder pairWeil_flipScalar ok
+ladder integral_transposedLift_mul_transposedLift ok
+ladder Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply ok
+ladder pairTransposedLift_comp_pairLift_mul ok
+ladder two_mul_card_gridIndex_zero_lt ok
+ladder eq_zero_of_triangleFirstLift_eq_zero ok
+ladder Exchange.IsEdgeFamily.modTransposedLift_apply ok
+ladder levelOfSubgroup_bot_le_triangleBaseLevel ok
+ladder exists_card_parabolic_blockNumber_eq. ok
+ladder isEdgeFamily_triangleKernel ok
+ladder pairLift_comp_pairTransposedLift_mul ok
+ladder negCount_gridSigns_add_lt ok
+ladder exists_integral_upIntegrand_eq_mul_integral_lift ok
+ladder Exchange.IsEdgeFamily.exists_inner_modLift_eq_inner_modTransposedLift ok
+ladder exists_isReversedPair ok
+ladder negCount_gridSigns_add ok
+ladder card_gridIndex_le_quotientPair_negWeight ok
+ladder HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one ok
+ladder isSharp_pointDatum ok
+ladder exists_triangleRep_triangleLift_eq_smul ok
+ladder thetaLargeVanishes_of_equalRankThetaRatio_eq_zero ok
+ladder one_square_identity_of_isEdgeFamily ok
+ladder exists_thetaLarge_eq_mul_quotMeasure ok
+ladder exists_flipPoly_map_conj_eq ok
+ladder exists_isLeftPair ok
+ladder gridChar_mul_leftPairChar ok
+ladder exists_triangleLift_triangleReversedLift_comm ok
+ladder exists_triangleLift_reversalScalar_eq ok
+ladder exists_hasSum_triangleRallisTerm ok
+ladder exists_conj_modKernel_leftPair_eq ok
+ladder exists_isTriangle ok
+ladder exists_triangleLift_triangleTransposedLift_comm ok
+ladder exists_squareLaw_triangleTransposedLift ok
+ladder exists_squareLaw_triangleReversedLift ok
+ladder exists_inner_triangleTransposedLift_eq ok
+ladder triangleGLCard_false_eq_prod ok
+ladder exists_inner_triangleLift_eq ok
+ladder triangleRep_weightedChain_eq_self ok
+ladder exists_inner_triangleReversedLift_eq ok
+ladder stdLevelIndex_lastLevel_eq_prod ok
+ladder exists_isPathDatum_integral_eq ok
+ladder lowerChainAtLevel_injective ok
+ladder formRep_transposedChain_eq_self ok
+ladder eq_zero_of_weightedChain_triangleLift_eq_zero ok
+ladder diagramWeight_eq_add_succ ok
+ladder hcParameter_sub_one ok
+ladder diagramWeight_eq_zero_of_le_succ ok
+ladder exists_isFlatRestriction ok
+ladder map_transposedChain_le_gridLevelForms ok
+ladder exists_forall_diagonalPeriodForm_ne_zero ok
+ladder gridLevelForms_eq_map_transposedChain ok
+ladder exists_stdLevelIndex_lastLevel_eq ok
+ladder inner_lowerChainAtLevel ok
+ladder exists_sum_pairLift_comp_pairTransposedLift_eq_smul ok
+ladder integral_transposedChain_mul_weightedChain ok
+ladder card_lastPathIndex_le ok
+ladder norm_dotProduct_mulVec_le_of_isDualPairing ok
+ladder edges_last ok
+ladder boxes_le_card_mul_of_isHCParam ok
+ladder le_div_two_add_of_paramsCorrespond ok
+ladder gridChar_detFin_eq_one ok
+ladder lastPathLevel_le_principalLevel ok
+ladder lastPathKernel_omega_lastPathEdgeDatum ok
+ladder exists_isHCParam_of_le ok
+ladder natAbs_lastPathDetExp_le ok
+ladder boxes_lastPathColumns_le_natB_mul ok
+ladder add_diagramWeight_mem_Icc_of_interlace ok
+ladder generator_inv_mul_normQ_mul_star_mem ok
+ladder exists_isBranchingPairing ok
+ladder liftDenominator_smul_lastPathEdgeDatum_mem_raises ok
+ladder exists_isFlatRestriction_range_eq_top ok
+ladder card_stdClasses_lastPathLevel_le ok
+ladder exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain ok
+ladder dualHook_mul_exp_le ok
+ladder sqrt_weylNormSq_lastPathKernel_le ok
+ladder lastPathPairing_lastPathChain_mem_smoothInvariants ok
+ladder mem_embValRing_of_dualPairing_eq_dualHook_mul ok
+ladder IsPathDatum.sum_lastPathPairing_omega_invariant ok
+ladder exists_lastPathPeriod_mem_smul_norm_le ok
+ladder exists_mul_lastPathPeriod_mem_embValRing ok
+ladder weylGauge_lastPathConjDelta_le_one ok
+ladder norm_mul_det_flipScalar_zpow_le_one ok
+ladder IsPathDatum.sum_lastPathPairing_mul_level ok
+ladder weylNormSq_le_of_dualPairing ok
+ladder fixedByOuterLevels_lastPathConjDelta ok
+ladder weylNormSq_lastPathConjDelta_le ok
+ladder exists_norm_mul_lastPathPairing_le_one ok
+ladder isProportional_lastPathPeriod ok
+ladder integral_lastPathConjDelta_mul ok
+ladder exists_linearMap_eq_integral_modKernel ok
+ladder exists_span_short_lifts_eq_top ok
+ladder differentiable_apply_bind₁_pow_smul ok
+ladder norm_lastPathPeriod_le ok
+ladder exists_clm_eq_thetaIntegral_modDatum ok
+ladder IsFlatRestriction.integral_lowerChainUpTo ok
+ladder integral_one_quotMeasure_of_isEmpty ok
+ladder areMatched_det_one ok
+ladder exists_stackedDetProd_eq_sum_unitary ok
+ladder exists_chainDeterminant_one_div_eq ok
+ladder modKernel_one_of_isEmpty ok
+ladder span_isShort_eq_top_gridLevelForms ok
+ladder exists_mul_eq_circle_mean ok
+ladder exists_isLiftWeight_isHCParam ok
+ladder exists_stdClassSum_eq_mul_integral_modKernel ok
+ladder vectorKernel_equivariant ok
+ladder realPairWeil_stackedDetProd ok
+ladder exists_mul_stdClassSum_eq_integral_modKernel ok
+ladder integral_modKernel_stackedDetProd ok
+ladder heightLe_chainDeterminant_one_div ok
+ladder exists_stdClassSum_eq_of_exchange ok
+ladder exists_span_isAuxiliaryForm_eq_top ok
+sub neg_mem_flipSpace_Gamma_iff ok
+ladder realPairWeil_matchedPoly ok
+ladder exists_mul_apply_eq_apply_matchedPoly ok
+sub neg_mem_neg_Gamma_iff ok
+sub neg_mem_flipSpace_Gamma_iff ok
+sub IsSchwartzVector.adjointDatum ok
+sub realSlice_zero_comp ok
+sub RowColExchangeIdentity.dualCone ok
+sub exists_equalRankThetaRatio_ne_zero ok
+sub exchange_identity ok
+sub RowColExchangeIdentity.cone ok
+sub RowColExchangeIdentity.cone ok
+sub equalRankThetaRatio_eq_of_signs_eq ok
+sub RowColExchangeIdentity.dualCone ok
+sub exists_quotMeasure_mul_eq_mul_integral_pairTheta ok
+sub exchange_theorem ok
+sub exchange_theorem ok
+sub exists_mul_thetaSmall_adjointDatum_eq_mul_integral ok
+sub integral_integral_sum_downIntegrand ok
+sub Exchange.modTransposedLift_eq_sum ok
+sub integral_thetaOnRealData_eq_zero ok
+sub exchange_identity ok
+sub stdColDatum_mul_transpose_mem_schwartzBruhat ok
+sub exists_card_parabolic_blockNumber_eq. ok
+sub levelOfSubgroup_bot_le_triangleBaseLevel ok
+sub isSharp_pointDatum ok
+sub Exchange.modTransposedLift_eq_sum ok
+sub exists_isReversedPair ok
+sub triangleRep_weightedChain_eq_self ok
+sub exists_isPathDatum_integral_eq ok
+sub exists_isLeftPair ok
+sub triangleRep_weightedChain_eq_self ok
+sub integral_transposedChain_mul_weightedChain ok
+sub map_transposedChain_le_gridLevelForms ok
+sub hcParameter_sub_one ok
+sub exists_forall_diagonalPeriodForm_ne_zero ok
+sub integral_transposedChain_mul_weightedChain ok
+sub norm_dotProduct_mulVec_le_of_isDualPairing ok
+sub formRep_transposedChain_eq_self ok
+sub liftDenominator_smul_lastPathEdgeDatum_mem_raises ok
+sub generator_inv_mul_normQ_mul_star_mem ok
+sub weylNormSq_le_of_dualPairing ok
+sub weylNormSq_lastPathConjDelta_le ok
+sub exists_span_short_lifts_eq_top ok
+sub differentiable_apply_bind₁_pow_smul ok
+sub liftDenominator_smul_lastPathEdgeDatum_mem_raises ok
+sub differentiable_apply_bind₁_pow_smul ok
+sub vectorKernel_equivariant ok
+sub vectorKernel_equivariant ok
+sub fixedByOuterLevels_lastPathConjDelta ok
+sub integral_modKernel_stackedDetProd ok
+sub exists_card_parabolic_blockNumber_eq. ok
+sub span_isShort_eq_top_gridLevelForms ok
+sub exists_conj_modKernel_leftPair_eq ok
+sub HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one ok
+sub pairWeil_flipScalar ok
+sub isSharp_pointDatum ok
+sub exists_flipPoly_map_conj_eq ok
+sub exists_isTriangle ok
+sub exists_squareLaw_triangleReversedLift ok
+sub exists_equalRankThetaRatio_add_plane ok
+sub exists_inner_triangleTransposedLift_eq ok
+sub triangleGLCard_false_eq_prod ok
+sub exists_inner_triangleTransposedLift_eq ok
+sub pairWeil_flipScalar ok
+sub modKernel_single_sum_left ok
+sub exists_squareLaw_triangleReversedLift ok
+sub exists_inner_triangleLift_eq ok
+sub exists_inner_triangleReversedLift_eq ok
+sub stdLevelIndex_lastLevel_eq_prod ok
+sub stdLevelIndex_lastLevel_eq_prod ok
+sub diagramWeight_eq_zero_of_le_succ ok
+sub edges_last ok
+sub negCount_gridSigns_add ok
+sub lowerChainAtLevel_injective ok
+sub lastPathLevel_le_principalLevel ok
+sub lastPathLevel_le_principalLevel ok
+sub add_diagramWeight_mem_Icc_of_interlace ok
+sub natAbs_lastPathDetExp_le ok
+sub edges_last ok
+sub boxes_lastPathColumns_le_natB_mul ok
+sub boxes_lastPathColumns_le_natB_mul ok
+sub lastPathKernel_omega_lastPathEdgeDatum ok
+sub norm_dotProduct_mulVec_le_of_isDualPairing ok
+sub card_stdClasses_lastPathLevel_le ok
+sub fixedByOuterLevels_lastPathConjDelta ok
+sub weylGauge_lastPathConjDelta_le_one ok
+sub exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain ok
+sub exists_span_short_lifts_eq_top ok
+sub exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain ok
+sub exists_squareLaw_triangleTransposedLift ok
+sub modKernel_single_sum_left ok
+sub natAbs_lastPathDetExp_le ok
+sub integral_modKernel_stackedDetProd ok
+DONE
+opus: 3 successes to re-check
+opus le_and_le ok
+opus HasAbsUpToNormPower.const ok
+opus New.Exchange.HasDeepLevelSizes.beta_le_m ok
+ladders: 0 to re-validate
+DONE

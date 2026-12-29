@@ -1,0 +1,17 @@
+3 ladders fully proved by the apprentice; checking
+diagramWeight_eq_add_succ SYSTEM PROOF (retries 0)
+card_lastPathIndex_le SYSTEM PROOF (retries 0)
+le_div_two_add_of_paramsCorrespond SYSTEM PROOF (retries 0)
+6 ladders fully proved by the apprentice; checking
+mem_ratVectors_hom_move SYSTEM PROOF (retries 0)
+integral_integral_sum_downIntegrand SYSTEM PROOF (retries 0)
+exists_isFlatRestriction SYSTEM PROOF (retries 0)
+diagramWeight_eq_zero_of_le_succ SYSTEM PROOF (retries 0)
+add_diagramWeight_mem_Icc_of_interlace SYSTEM PROOF (retries 0)
+differentiable_apply_bind₁_pow_smul SYSTEM PROOF (retries 0)
+3 ladders fully proved by the apprentice; checking
+neg_mem_neg_Gamma_iff SYSTEM PROOF (retries 0)
+IsTameFor.exists_inv_rankTwist_inv SYSTEM PROOF (retries 0)
+exists_card_parabolic_blockNumber_eq. SYSTEM PROOF (retries 0)
+1 ladders fully proved by the apprentice; checking
+exists_isPathDatum_integral_eq SYSTEM PROOF (retries 0)

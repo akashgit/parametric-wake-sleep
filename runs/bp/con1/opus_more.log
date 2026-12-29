@@ -1,0 +1,49 @@
+con1: sample 40, system-solved 2, to run 42
+notMem_bPlaces_of_short_arc failed 2 banned/none
+nonempty_localChoice failed 2 :107:6: error: `exact?` could not close the goal. Try `apply?` to see partial su
+exists_apply_eq_ite_of_prod_dvd OPUS SOLVED 2 
+charpoly_coeff_mem_heckeAlgebra failed 2 banned/none
+tameTrace_smul_eq_aevalHecke failed 2 banned/none
+eq_of_complexEmbeddingOf_localChart_eq failed 2 :450:84: error: unsolved goals; :438:13: error: unsolved goals
+exists_aevalHecke_weightedSum failed 2 :474:82: error: unsolved goals; :486:93: error: unsolved goals; :489:67: error: 
+map_valMinAbs_eq_zero_of_shift OPUS SOLVED 2 
+tameTrace_smul_eq_diamond_sub_one failed 2 :414:12: error: `exact?` could not close the goal. Try `apply?` to see partial s
+exists_norm_apply_eq_smul failed 2 banned/none
+heckeAction_mul_norm_mul_eq_zero failed 2 :531:2: error: `exact?` could not close the goal. Try `apply?` to see partial su
+obeying_crysRelations failed 2 :417:6: error: Type mismatch: After simplification, term; :452:6: error: Type mi
+continuous_cyclotomicInv failed 2 :128:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+New.Data.isChosen_levelPlaces_chosenPlace OPUS SOLVED 1 
+cyclotomicInv_frob failed 2 :127:27: error: (deterministic) timeout at `whnf`, maximum number of heartbeats 
+New.Data.TameChar.tamePart_eq_one_of_isChosen failed 2 :178:65: error: unsolved goals
+normalizingAvatar_eq_of_isFrob_inv failed 2 :466:35: error: Tactic `rewrite` failed: motive is not type correct:
+avatar_conjGal_mul_avatar failed 2 :201:10: error: `exact?` could not close the goal. Try `apply?` to see partial s
+sub_one_smul_normaliserRow_mem_tiedRows OPUS SOLVED 1 
+exists_unit_rows_mem_tiedRows failed 2 banned/none
+eventually_exists_hasRootChain failed 2 :233:6: error: `exact?` could not close the goal. Try `apply?` to see partial su
+lineRep_mul_eq_self failed 2 :513:6: error: Type mismatch; :534:12: error(lean.unknownIdentifier): Unknown id
+New.Selmer.exists_integral_combination_norm_ge failed 2 :84:41: error(lean.unknownIdentifier): Unknown identifier `_root_.norm_one`; :23
+to failed 2 banned/none
+length_ribetCocyclesVanishingOn_divisibleQuot_le OPUS SOLVED 1 
+tie_mem_traceLeftIdeal failed 2 :439:44: error: don't know how to synthesize placeholder; :383:68: error: unsolv
+four_dvd_cyclotomicChar_sub_one failed 2 :158:19: error(lean.unknownIdentifier): Unknown identifier `cyclotomicCharMod_eq
+IsTameGeneratorFamily.cyclotomicInv_withConjInv_eq_one_and_dvd failed 2 :213:8: error: `exact?` could not close the goal. Try `apply?` to see partial su
+Selmer.exists_ribet_element_of_tied_rows failed 2 :265:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (
+card_le_of_subset_placesAboveM failed 2 :155:60: error(lean.unknownIdentifier): Unknown identifier `𝓞`; :164:37: error(l
+add_conjGal_mem_evenClasses failed 2 :94:36: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeat
+isFiniteTypeAt_and_hasJumpsAt_of_conjPlace failed 2 :281:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+IsRepOfType.twist_avatar failed 2 :317:9: error: Tactic `rcases` failed: `labelled✝ : ∀ ⦃i : O.ChosenIndex⦄ ⦃A : C
+isRepOfType_of_hasProductLabel failed 2 :318:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (
+IsLatticeIn.exists_algHom OPUS SOLVED 1 
+not_q₂_dvd_mul_pow_mul failed 2 :88:53: error: unsolved goals; :113:88: error: simp_all made no progress; :121:2
+IsLiftSetting.exists_isCommonRootPower_of_isPrimitivePolynomial failed 2 :234:39: error: Application type mismatch: The argument
+isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure failed 2 :393:28: error(lean.invalidField): Invalid field `exists_twistPlace_eq`: The env
+IsRepOfType.exists_inertia_isRoot_charpoly failed 2 :298:12: error: Invalid projection: Projections cannot be used on functions, and
+IsLiftSetting.exists_isCommonRootPower_of_eq_X_sub_one failed 2 :254:4: error: unsolved goals; :281:6: error: `exact?` could not close the goal.
+New.Selmer.exists_discreteLog failed 2 :196:78: error: unsolved goals
+Selmer.exists_adjugate_polynomial failed 2 banned/none
+DONE
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+con1: sample 40, system-solved 5, to run 2
+exists_ringHom_comp_eq_algebraMap OPUS SOLVED 1 
+isSMulRegular_integralEnd OPUS SOLVED 1 
+DONE

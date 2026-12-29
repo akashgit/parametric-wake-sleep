@@ -1,0 +1,213 @@
+auditing 211 records
+step 0 eq_of_complexEmbeddingOf_localChart_eq_step4 FAIL uses sorry
+step 300 eq_of_complexEmbeddingOf_localChart_eq_step5 ok 
+step 0 coeff_mul_C_sub_X_mul_C_of_notMem_step2 FAIL uses sorry
+step 0 commute_familyCoeff_step2 FAIL uses sorry; failed when checked alone: 
+step 300 notMem_bPlaces_of_short_arc_step2 ok 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step8 FAIL uses sorry
+step 300 fixes_emb_of_fixes_rootsOfUnity_step3 FAIL uses sorry
+step 300 commute_familyCoeff_step2 FAIL uses sorry
+step 300 fixes_emb_of_fixes_rootsOfUnity_step8 FAIL uses sorry; uses sorry
+step 0 det_reduceGL_step3 FAIL uses sorry; failed when checked alone: 
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step3 FAIL uses sorry; failed when checked alone: 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step5 FAIL uses sorry
+step 300 fixes_emb_of_fixes_rootsOfUnity_step6 FAIL uses sorry; failed when checked alone: 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step2 FAIL uses sorry
+step 0 fixes_emb_of_fixes_rootsOfUnity_step5 FAIL uses sorry
+step 300 det_reduceGL_step4 FAIL uses sorry; failed when checked alone: 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step7 FAIL uses sorry
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step5 FAIL uses sorry; failed when checked alone: 
+step 300 placeClass_eq_cmSign_mul_pow_step8 FAIL uses sorry
+step 300 det_reduceGL_step3 FAIL uses sorry; failed when checked alone: 
+step 300 fixes_emb_of_fixes_rootsOfUnity_step7 FAIL uses sorry; failed when checked alone: 
+step 0 fixes_emb_of_fixes_rootsOfUnity_step6 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step3 FAIL uses sorry; failed when checked alone: 
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step2 FAIL uses sorry
+step 0 commute_heckeAction_residueRep_step4 FAIL uses sorry
+step 0 exists_mem_fittingIdeal_addVal_constantCoeff_le_step6 FAIL uses sorry; failed when checked alone: 
+step 300 cmSign_eq_of_mem_bPlaces_step1 FAIL uses sorry
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step5 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step6 FAIL uses sorry; failed when checked alone: 
+step 300 commute_heckeAction_residueRep_step4 FAIL uses sorry; failed when checked alone: 
+step 300 commute_heckeAction_residueRep_step3 ok 
+step 300 cmSign_eq_of_mem_bPlaces_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_block_rows_step10 FAIL uses sorry
+step 0 exists_block_rows_step6 FAIL uses sorry
+step 300 exists_mem_fittingIdeal_addVal_constantCoeff_le_step1 FAIL uses sorry
+step 300 nonempty_localChoice_step2 FAIL uses sorry
+step 0 mem_levelSpace_proIwahori_step3 FAIL uses sorry
+step 0 mem_levelSpace_proIwahori_step2 FAIL uses sorry
+step 300 map_valMinAbs_eq_zero_of_shift_step6 FAIL uses sorry; failed when checked alone: 
+step 0 exists_mul_prod_X_mem_fittingIdeal_step3 FAIL uses sorry
+step 300 map_valMinAbs_eq_zero_of_shift_step2 FAIL uses sorry; failed when checked alone: 
+step 300 exists_block_rows_step9 FAIL uses sorry; uses sorry
+step 0 exists_mul_prod_X_mem_fittingIdeal_step4 FAIL uses sorry; failed when checked alone: 
+step 0 mem_levelSpace_proIwahori_step1 FAIL uses sorry; failed when checked alone: 
+step 0 tameTrace_smul_eq_aevalHecke_step1 ok 
+step 300 exists_block_rows_step7 FAIL uses sorry
+step 0 exists_mul_prod_X_mem_fittingIdeal_step6 FAIL uses sorry
+step 300 mem_parahoricEigenspace_det_step4 ok 
+step 300 exists_block_rows_step6 FAIL uses sorry
+step 300 exists_block_rows_step10 FAIL uses sorry; uses sorry
+step 300 mem_levelSpace_proIwahori_step1 FAIL uses sorry; failed when checked alone: 
+step 300 exists_aevalHecke_weightedSum_step2 FAIL uses sorry
+step 300 mem_levelSpace_proIwahori_step2 FAIL uses sorry
+step 0 exists_mul_traceElement_tameGenerator_eq_frob_step1 FAIL uses sorry
+step 300 mem_levelSpace_proIwahori_step3 FAIL uses sorry; failed when checked alone: 
+step 300 exists_aevalHecke_weightedSum_step1 ok 
+step 300 coefficientEmbedding_surjective_step2 FAIL uses sorry
+step 300 exists_mul_prod_X_mem_fittingIdeal_step3 FAIL uses sorry; uses sorry
+step 0 exists_deformed_norm_family_step2 ok 
+step 300 exists_mul_prod_X_mem_fittingIdeal_step6 ok 
+step 300 isSMulRegular_integralEnd_step2 FAIL uses sorry
+step 0 avatar_conjGal_mul_avatar_step2 FAIL uses sorry
+step 300 exists_aevalHecke_weightedSum_step6 FAIL uses sorry
+step 0 avatar_conjGal_mul_avatar_step4 FAIL uses sorry
+step 0 exists_deformed_norm_family_step3 FAIL uses sorry
+step 300 lineRep_mul_eq_self_step1 FAIL uses sorry
+step 300 tameTrace_smul_eq_aevalHecke_step5 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step2 ok 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step1 FAIL uses sorry; failed when checked alone: 
+step 300 exists_indicator_isCongruent_step2 FAIL uses sorry
+step 0 weightedSum_mul_heckeAction_eq_of_eigen_step10 FAIL uses sorry; failed when checked alone: 
+step 300 exists_mul_traceElement_tameGenerator_eq_frob_step3 FAIL uses sorry
+step 300 exists_deformed_norm_family_step1 FAIL uses sorry
+step 300 tameTrace_smul_eq_diamond_sub_one_step5 FAIL uses sorry; uses sorry
+step 300 cyclotomicInv_frob_step4 FAIL uses sorry
+step 300 exists_deformed_norm_family_step3 FAIL uses sorry; uses sorry
+step 300 map_aevalHecke_valMinAbs_mul_tameTrace_step1 FAIL uses sorry
+step 300 avatar_conjGal_mul_avatar_step2 FAIL uses sorry; uses sorry
+step 300 avatar_conjGal_mul_avatar_step4 FAIL uses sorry
+step 300 range_typeProjection_mem_invtSubmodule_step1 FAIL uses sorry
+step 300 normalizingAvatar_eq_of_isFrob_inv_step3 FAIL uses sorry
+step 300 frequently_isSplit_notMem_places_step1 FAIL uses sorry; failed when checked alone: 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_mulVec_eq_add_mul_of_mem_tiedRows_step4 FAIL uses sorry; failed when checked alone: 
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step10 FAIL uses sorry; failed when checked alone: 
+step 300 isRoot_hecke_chain_step5 FAIL uses sorry; failed when checked alone: 
+step 300 isRoot_hecke_chain_step4 FAIL uses sorry
+step 0 exists_discreteLog_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_discreteLog_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_anticyclotomicChar_of_frob_fixes_roots_step4 FAIL uses sorry
+step 300 weightedSum_mul_heckeAction_eq_of_eigen_step2 FAIL uses sorry
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step5 FAIL uses sorry
+step 300 isRoot_hecke_chain_step2 FAIL uses sorry; uses sorry
+step 300 isSymmetric_typeProjection_step3 FAIL uses sorry
+step 0 isCharacterCocycle_of_tiedRows_step10 FAIL uses sorry
+step 300 eventually_exists_hasRootChain_step1 FAIL uses sorry; failed when checked alone: 
+step 300 sub_one_smul_normaliserRow_mem_tiedRows_step5 FAIL uses sorry; failed when checked alone: 
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step7 ok 
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step8 ok 
+step 300 eventually_exists_hasRootChain_step3 FAIL uses sorry; failed when checked alone: 
+step 0 mem_selmerModule_of_tame_eq_zero_step6 FAIL uses sorry
+step 0 length_ribetCocyclesVanishingOn_divisibleQuot_le_step9 FAIL uses sorry
+step 0 add_conjGal_mem_evenClasses_step7 FAIL uses sorry
+step 0 levelPrime_pow_sub_one_dvd_chosenGroupOrder_step3 FAIL uses sorry; uses sorry
+step 300 exists_mem_fittingIdeal_character_step4 FAIL uses sorry; failed when checked alone: 
+step 0 card_le_of_subset_placesAboveM_step1 FAIL uses sorry
+step 300 amitsur_charpoly_comp_coeff_mem_range_step5 FAIL uses sorry
+step 300 amitsur_charpoly_comp_coeff_mem_range_step9 FAIL uses sorry
+step 0 card_le_of_subset_placesAboveM_step2 FAIL uses sorry; failed when checked alone: 
+step 0 relLength_torsionBy_le_length_shaOdd_step6 FAIL uses sorry; failed when checked alone: 
+step 300 amitsur_charpoly_comp_coeff_mem_range_step8 FAIL uses sorry; failed when checked alone: 
+step 300 exists_ringHom_comp_eq_algebraMap_step2 FAIL uses sorry; uses sorry
+step 300 exists_mulVec_eq_add_mul_of_mem_tiedRows_step4 FAIL uses sorry
+step 0 twist_avatar_step4 FAIL uses sorry
+step 300 exists_mem_fittingIdeal_character_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_algHom_step4 FAIL uses sorry
+step 300 exists_mulVec_eq_add_mul_of_mem_tiedRows_step6 FAIL uses sorry; failed when checked alone: 
+step 300 exists_adjugate_polynomial_step4 FAIL uses sorry
+step 300 exists_adjugate_polynomial_step3 FAIL uses sorry
+step 0 isFiniteTypeAt_and_hasJumpsAt_of_conjPlace_step1 FAIL uses sorry
+step 300 four_dvd_cyclotomicChar_sub_one_step3 FAIL uses sorry; failed when checked alone: 
+step 300 exists_discreteLog_step5 FAIL uses sorry; failed when checked alone: 
+step 0 isRepOfType_of_hasProductLabel_step2 FAIL uses sorry
+step 300 four_dvd_cyclotomicChar_sub_one_step1 FAIL uses sorry; failed when checked alone: 
+step 300 exists_anticyclotomicChar_of_frob_fixes_roots_step1 FAIL uses sorry; uses sorry
+step 300 exists_discreteLog_step2 FAIL uses sorry
+step 300 valuation_pow_sub_one_lt_one_of_isFrob_step4 FAIL uses sorry; uses sorry
+step 300 cyclotomicInv_withConjInv_eq_one_and_dvd_step3 FAIL uses sorry
+step 300 exists_anticyclotomicChar_of_frob_fixes_roots_step6 FAIL uses sorry; failed when checked alone: 
+step 300 exists_anticyclotomicChar_of_frob_fixes_roots_step4 FAIL uses sorry
+step 300 isCharacterCocycle_of_tiedRows_step10 FAIL uses sorry; failed when checked alone: 
+step 0 ellVal_det_sub_one_le_card_mul_step2 ok 
+step 0 isSplit_twistPlace_step1 ok 
+step 300 length_ribetCocyclesVanishingOn_divisibleQuot_le_step5 FAIL uses sorry; failed when checked alone: 
+step 300 length_ribetCocyclesVanishingOn_divisibleQuot_le_step7 ok 
+step 300 length_ribetCocyclesVanishingOn_divisibleQuot_le_step9 FAIL uses sorry; uses sorry
+step 0 ellVal_det_sub_one_le_card_mul_step9 FAIL uses sorry
+step 0 exists_isCommonRootPower_of_eq_X_sub_one_step2 FAIL uses sorry
+step 300 length_ribetCocyclesVanishingOn_divisibleQuot_le_step8 ok 
+step 300 trivialLift_mem_range_typeProjection_step2 FAIL uses sorry
+step 300 add_conjGal_mem_evenClasses_step7 FAIL uses sorry; failed when checked alone: 
+step 300 card_le_of_subset_placesAboveM_step4 FAIL uses sorry; failed when checked alone: 
+step 300 length_ribetCocyclesVanishingOn_divisibleQuot_le_step4 FAIL uses sorry
+step 300 card_le_of_subset_placesAboveM_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_inertia_isRoot_charpoly_step6 FAIL uses sorry
+step 300 levelPrime_pow_sub_one_dvd_chosenGroupOrder_step7 FAIL uses sorry
+step 300 levelPrime_pow_sub_one_dvd_chosenGroupOrder_step3 FAIL uses sorry; uses sorry
+step 300 levelPrime_pow_sub_one_dvd_chosenGroupOrder_step6 FAIL uses sorry; failed when checked alone: 
+step 300 card_le_of_subset_placesAboveM_step1 FAIL uses sorry; failed when checked alone: 
+step 300 relLength_torsionBy_le_length_shaOdd_step6 FAIL uses sorry; failed when checked alone: 
+step 300 isLiftSetting_mainPair_step6 FAIL uses sorry; uses sorry
+step 300 exists_isAuxPrimeDataAt_step1 ok 
+step 300 exists_isAuxPrimeDataAt_step4 FAIL uses sorry; failed when checked alone: 
+step 300 exists_chosen_notMem_placesDividing_step3 FAIL uses sorry
+step 300 exists_isAuxPrimeDataAt_step8 FAIL uses sorry; failed when checked alone: 
+step 300 exists_isAuxPrimeDataAt_step9 FAIL uses sorry
+step 300 count_jumps_comp_star_step4 FAIL uses sorry; failed when checked alone: 
+step 300 twist_avatar_step2 FAIL uses sorry; failed when checked alone: 
+step 300 exists_algHom_step7 FAIL uses sorry; failed when checked alone: 
+step 300 twist_avatar_step4 FAIL uses sorry; failed when checked alone: 
+step 300 not_q₂_dvd_mul_pow_mul_step1 FAIL uses sorry; uses sorry
+step 300 not_q₂_dvd_mul_pow_mul_step3 FAIL uses sorry; uses sorry
+step 300 isRepOfType_of_hasProductLabel_step3 FAIL uses sorry
+step 300 isRepOfType_of_hasProductLabel_step4 FAIL uses sorry
+step 300 not_q₂_dvd_mul_pow_mul_step4 FAIL uses sorry
+step 300 exists_family_algHom_charpoly_mem_step4 FAIL uses sorry
+step 300 isRepOfType_of_hasProductLabel_step6 FAIL uses sorry; uses sorry
+step 300 exists_family_algHom_charpoly_mem_step7 FAIL uses sorry
+step 300 isConjSelfDual_of_attached_step4 FAIL uses sorry
+step 300 exists_inertiaGroup_isInertiaSpectrum_step1 FAIL uses sorry
+step 300 exists_family_algHom_charpoly_mem_step6 FAIL uses sorry; failed when checked alone: 
+step 300 ellVal_det_sub_one_le_card_mul_step4 ok 
+step 300 isConjSelfDual_of_attached_step3 FAIL uses sorry
+step 300 exists_isCommonRootPower_of_eq_X_sub_one_step2 FAIL uses sorry
+step 300 exists_isCommonRootPower_of_eq_X_sub_one_step1 FAIL uses sorry; uses sorry
+step 300 exists_map_pow_eq_one_and_ellVal_det_le_step7 FAIL uses sorry; failed when checked alone: 
+step 300 exists_isCommonRootPower_of_isPrimitivePolynomial_step4 FAIL uses sorry
+step 300 ellVal_det_sub_one_le_card_mul_step9 FAIL uses sorry; uses sorry
+step 300 normalisedRep_quadratic_on_inertia_step3 FAIL uses sorry
+step 300 exists_isCommonRootPower_of_isPrimitivePolynomial_step5 FAIL uses sorry
+step 300 isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure_step4 FAIL uses sorry
+step 300 isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure_step5 FAIL uses sorry; uses sorry
+step 300 exists_inertia_isRoot_charpoly_step6 FAIL uses sorry
+step 300 exists_inertia_isRoot_charpoly_step4 FAIL uses sorry; failed when checked alone: 
+step 300 isMainSummandLike_step1 FAIL uses sorry
+step 300 eventually_span_eq_top_and_exists_scalar_of_tame_pair_step7 FAIL uses sorry
+step 300 isMainSummandLike_step7 FAIL uses sorry; failed when checked alone: 
+step 300 eventually_span_eq_top_and_exists_scalar_of_tame_pair_step8 FAIL uses sorry; failed when checked alone: 
+step 300 eq_zero_of_forall_mem_Z1_of_mem_evenClasses_step2 FAIL uses sorry; failed when checked alone: 
+step 101 fixes_emb_of_fixes_rootsOfUnity_step3 FAIL uses sorry
+step 300 eventually_span_eq_top_and_exists_scalar_of_tame_pair_step9 FAIL uses sorry; uses sorry
+step 101 det_reduceGL_step4 FAIL uses sorry
+step 101 cyclotomicInv_frob_step1 FAIL uses sorry
+step 101 exists_aevalHecke_weightedSum_step6 FAIL uses sorry
+step 101 continuous_cyclotomicInv_step3 FAIL uses sorry
+step 101 isRoot_hecke_chain_step4 FAIL uses sorry
+step 101 continuous_cyclotomicInv_step4 FAIL uses sorry; uses sorry
+step 101 amitsur_charpoly_comp_coeff_mem_range_step9 FAIL uses sorry
+step 101 exists_mulVec_eq_add_mul_of_mem_tiedRows_step6 FAIL uses sorry
+step 101 valuation_pow_sub_one_lt_one_of_isFrob_step4 FAIL uses sorry
+step 101 sub_one_smul_normaliserRow_mem_tiedRows_step5 FAIL uses sorry; failed when checked alone: 
+step 101 exists_isAuxPrimeDataAt_step4 FAIL uses sorry
+step 101 isFiniteTypeAt_and_hasJumpsAt_of_conjPlace_step2 FAIL uses sorry
+step 101 isRepOfType_of_hasProductLabel_step3 FAIL uses sorry
+step 101 exists_family_algHom_charpoly_mem_step7 FAIL uses sorry; failed when checked alone: 
+step 101 exists_family_algHom_charpoly_mem_step6 FAIL uses sorry; failed when checked alone: 
+step 101 ellVal_det_sub_one_le_card_mul_step3 FAIL uses sorry
+step 101 exists_inertia_isRoot_charpoly_step4 FAIL uses sorry
+step 101 eventually_span_eq_top_and_exists_scalar_of_tame_pair_step2 FAIL uses sorry
+step 101 isMainSummandLike_step10 FAIL uses sorry
+step 101 eventually_span_eq_top_and_exists_scalar_of_tame_pair_step9 FAIL uses sorry
+AUDIT {'FAIL': 194, 'ok': 17}

@@ -1,0 +1,25 @@
+cycle 252 arm bpbase5g3: 159 valid ladders, 6 unsolved steps to try
+cycle 252 arm bpbase5g2: 159 valid ladders, 9 unsolved steps to try
+cycle 252 arm bpbase5g4: 159 valid ladders, 4 unsolved steps to try
+252 mem_parahoricEigenspace_det mem_parahoricEigenspace_det_step4 - 0
+252 coeff_mul_C_sub_X_mul_C_of_notMem coeff_mul_C_sub_X_mul_C_of_notMem_step4 - 0
+252 map_valMinAbs_eq_zero_of_shift map_valMinAbs_eq_zero_of_shift_step3 OK 2
+252 cmSign_eq_of_mem_bPlaces cmSign_eq_of_mem_bPlaces_step10 OK 1
+252 frequently_isSplit_notMem_places_step2 frequently_isSplit_notMem_places_step2_step3 OK 1
+252 eq_of_complexEmbeddingOf_localChart_eq_step4 eq_of_complexEmbeddingOf_localChart_eq_step4_step1 OK 1
+252 exists_ringHom_comp_eq_algebraMap exists_ringHom_comp_eq_algebraMap_step1 OK 2
+252 tie_mem_traceLeftIdeal tie_mem_traceLeftIdeal_step3 - 0
+252 transfer_firstEntry_diagGL_step9 transfer_firstEntry_diagGL_step9_step2 - 0
+252 commute_heckeAction_residueRep_step4 commute_heckeAction_residueRep_step4_step1 - 0
+252 avatar_conjGal_mul_frob avatar_conjGal_mul_frob_step5 OK 1
+252 coeff_mul_C_sub_X_mul_C_of_notMem_step3 coeff_mul_C_sub_X_mul_C_of_notMem_step3_step4 - 0
+252 map_valMinAbs_eq_zero_of_shift_step2 map_valMinAbs_eq_zero_of_shift_step2_step4 - 0
+252 map_aevalHecke_valMinAbs_mul_tameTrace map_aevalHecke_valMinAbs_mul_tameTrace_step7 - 0
+DONE
+252 tateTwist_smul tateTwist_smul_step4 - 0
+252 map_valMinAbs_eq_zero_of_shift_step2 map_valMinAbs_eq_zero_of_shift_step2_step1 - 0
+252 map_valMinAbs_eq_zero_of_shift_step2 map_valMinAbs_eq_zero_of_shift_step2_step2 OK 1
+DONE
+252 continuous_cyclotomicInv_step4 continuous_cyclotomicInv_step4_step3 - 0
+252 IsLatticeIn.exists_algHom exists_algHom_step4 - 0
+DONE

@@ -1,0 +1,16 @@
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+auditing 6 whole-theorem proofs
+app star_betaKInE ok 
+app star_zetaInt_pow_mul_zetaInt_pow_eq_one ok 
+app jet_columnDetProd_subst ok 
+retr coe_sqrtNegDInE ok 
+frozen star_zetaInt_pow_mul_zetaInt_pow_eq_one ok 
+app derivative_taylorVia_translatedX_sq FAIL compile: :183:4: error: failed to synthesize
+AUDIT der1 {('app', 'FAIL'): 1, ('app', 'ok'): 3, ('frozen', 'ok'): 1, ('retr', 'ok'): 1}
+auditing 2 whole-theorem proofs
+retr star_zetaInt_pow_mul_zetaInt_pow_eq_one ok 
+retr jet_columnDetProd_subst ok 
+AUDIT der1 {('retr', 'ok'): 2}
+auditing 1 whole-theorem proofs
+frozen coe_sqrtNegDInE ok 
+AUDIT der1 {('frozen', 'ok'): 1}

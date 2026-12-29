@@ -57,3 +57,17 @@ runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_BesselVector.
 runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_FixedLines.jsonl
 runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_RealPlaceGauge.jsonl
 runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_StandardLevel.jsonl
+
+# 2026-12-29 checkpoint -> ~/data/backup/ws_runs_2026-12-29.tgz
+runs/bp/clean/data_1.jsonl
+runs/bp/clean/data_2.jsonl
+runs/bp/clean/data_3.jsonl
+runs/bp/con1/steps_old.jsonl
+runs/bp/der1/steps_old.jsonl
+runs/bp/det1/steps_old.jsonl
+runs/bp/det2/steps_old.jsonl
+runs/bp/global/data_1.jsonl
+runs/bp/con1/steps.jsonl
+runs/bp/der1/steps.jsonl
+runs/bp/det1/steps.jsonl
+runs/bp/det2/steps.jsonl

@@ -1,0 +1,31 @@
+con1: 409 steps unproved in cycle 0; sample 30, 0 done
+lineRep_mul_eq_self_step5 OPUS OK
+mem_selmerModule_of_tame_eq_zero_step7 failed :206:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+exists_anticyclotomicChar_of_frob_fixes_roots_step1 OPUS OK
+levelPrime_pow_sub_one_dvd_chosenGroupOrder_step2 OPUS OK
+mem_levelSpace_proIwahori_step3 failed :230:5: error: Tactic `simp` failed with a nested error:
+exists_chosen_notMem_placesDividing_step5 failed :221:34: error: unsolved goals
+exists_family_algHom_charpoly_mem_step4 OPUS OK
+tameTrace_smul_eq_aevalHecke_step2 failed :423:76: error: unsolved goals
+exists_indicator_isCongruent_step2 OPUS OK
+count_jumps_comp_star_step4 failed :291:7: error: Tactic `simp` failed with a nested error:
+exists_tiedRows_addVal_det_le_step4 OPUS OK
+ellVal_det_sub_one_le_card_mul_step10 OPUS OK
+coeff_mul_C_sub_X_mul_C_of_notMem_step2 OPUS OK
+isRepOfType_of_hasProductLabel_step4 OPUS OK
+amitsur_charpoly_comp_coeff_mem_range_step2 OPUS OK
+exists_isAuxPrimeDataAt_step5 failed :262:34: error: Application type mismatch: The argument; :277:58: error: Application type mismatch: 
+exists_mul_prod_X_mem_fittingIdeal_step10 OPUS OK
+isSplit_twistPlace_step2 failed :367:9: error: Tactic `simp` failed with a nested error:
+tie_mem_traceLeftIdeal_step2 OPUS OK
+exists_isCommonRootPower_of_isPrimitivePolynomial_step4 failed :246:16: error: Application type mismatch: The argument; :252:22: error: unsolved goals; :260:35: er
+exists_inertiaGroup_isInertiaSpectrum_step2 failed :171:13: error(lean.unknownIdentifier): Unknown identifier `conjFinPlace`; :171:29: error(lean.unkno
+det_reduceGL_step1 OPUS OK
+exists_family_algHom_charpoly_mem_step7 OPUS OK
+tateTwist_smul_step3 failed :437:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+cmSign_eq_of_mem_bPlaces_step6 OPUS OK
+fixes_emb_of_fixes_rootsOfUnity_step3 OPUS OK
+exists_adjugate_polynomial_step2 failed banned/none
+cyclotomicInv_frob_step4 failed :156:43: error: `simp` made no progress
+eventually_exists_hasRootChain_step2 failed :236:27: error: typeclass instance problem is stuck; :270:6: error: `exact?` could not close the goa
+exists_mem_fittingIdeal_addVal_constantCoeff_le_step1 OPUS OK

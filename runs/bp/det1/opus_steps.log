@@ -1,0 +1,31 @@
+det1: 594 steps unproved in cycle 0; sample 30, 0 done
+integral_sum_upIntegrand_eq_mul_step7 OPUS OK
+isEdgeFamily_triangleKernel_step3 failed :506:28: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+sum_lastPathPairing_omega_invariant_step5 failed :598:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+pairWeil_modDatum_single_mul_left_step7 OPUS OK
+one_square_identity_of_isEdgeFamily_step5 OPUS OK
+exists_areMatched_modDatum_eq_step6 OPUS OK
+theta_zeroTerm_stdColDatum_eq_zero_step5 OPUS OK
+realSlice_zero_congr_step8 failed :207:41: error: unsolved goals
+exists_integral_upIntegrand_eq_mul_integral_lift_step1 failed :389:5: error: no candidate lemma closes the goal
+exists_mul_eq_circle_mean_step9 failed :343:85: error: unsolved goals
+exchange_theorem_step5 OPUS OK
+exists_linearMap_eq_integral_modKernel_step1 failed :377:77: error: unexpected token '|'; expected ')'; :366:62: error: unsolved goals
+negCount_gridSigns_add_step1 failed :115:48: error: Tactic `decide` proved that the proposition; :115:48: error: Tactic `decide` proved 
+liftDenominator_smul_lastPathEdgeDatum_mem_raises_step4 failed :119:40: error(lean.unknownIdentifier): Unknown identifier `lastPathEdgeDatum_raises`
+liftDenominator_smul_lastPathEdgeDatum_mem_raises_step3 OPUS OK
+exists_isLeftPair_step3 failed :539:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_mul_stdClassSum_eq_integral_modKernel_step9 OPUS OK
+exists_rowColExchangeIdentity_of_even_rank_step1 failed :223:12: error: overloaded, errors 
+lastPathPairing_lastPathChain_mem_smoothInvariants_step3 failed :699:5: error: unsolved goals
+lastPathPairing_lastPathChain_mem_smoothInvariants_step7 OPUS OK
+realSlice_zero_congr_step2 OPUS OK
+norm_lastPathPeriod_le_step6 OPUS OK
+integral_modKernel_stackedDetProd_step4 OPUS OK
+equivariant_and_exists_sum_eq_of_areMatched_step2 OPUS OK
+of_planeConstantTerm_eq_step5 OPUS OK
+exists_stdClassSum_eq_mul_integral_modKernel_step1 OPUS OK
+gridChar_mul_leftPairChar_step1 OPUS OK
+of_add_plane_step2 failed :81:48: error: unsolved goals
+exists_isLiftWeight_isHCParam_step9 OPUS OK
+natAbs_lastPathDetExp_le_step2 failed :461:22: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does no

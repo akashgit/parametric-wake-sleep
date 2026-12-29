@@ -1,0 +1,63 @@
+con1: 47 steps left in nearly-done ladders over all arms; 43 new for Opus
+coeff_mul_C_sub_X_mul_C_of_notMem_step3 OPUS OK
+exists_norm_apply_eq_smul_step2 failed :213:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+commute_familyCoeff_step2 OPUS OK
+orthogonal_mem_invtSubmodule_heckePolyOnForms_step4 failed :300:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+transfer_firstEntry_diagGL_step9 OPUS OK
+map_valMinAbs_eq_zero_of_shift_step2 OPUS OK
+comp_mem_ribetCocyclesIn_iff_step1 OPUS OK
+commute_of_mem_localOperators_of_ne_step3 failed :164:29: error: unsolved goals
+map_valMinAbs_eq_zero_of_shift_step3 OPUS OK
+exists_unit_rows_mem_tiedRows_step1 failed banned/none
+commute_heckeAction_residueRep_step1 failed :166:50: error: unsolved goals
+commute_heckeAction_residueRep_step4 OPUS OK
+heckeEigenvalues_mem_heckeAlgebra_step2 failed :259:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+heckeEigenvalues_mem_heckeAlgebra_step1 failed :242:28: error: unsolved goals
+isConjSelfDual_of_attached_step4 failed :261:17: error(lean.invalidField): Invalid field `traceForm_nondegenerate`: The environment does not
+localFormRep_apply_eq_lineRep_step3 failed :200:10: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been
+isLiftSetting_descentPair_step1 failed :117:5: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+twist_avatar_step2 failed :323:9: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.; :329:49: er
+twist_avatar_step4 failed :333:9: error: Tactic `rcases` failed: `labelled✝ : ∀ ⦃i : O.ChosenIndex⦄ ⦃A : ClosurePlace⦄,
+exists_isInertiaSpectrum_chosenPlace_step5 failed banned/none
+isSplit_twistPlace_step3 OPUS OK
+range_typeProjection_mem_invtSubmodule_step3 failed :622:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+eventually_lattice_unique_step2 OPUS OK
+trivialLift_mem_range_typeProjection_step2 failed :121:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+typeProjection_eq_self_of_mem_range_step2 failed :630:5: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+tamePart_eq_one_of_isChosen_step1 OPUS OK
+invAvatar_eq_of_isTameExponent_step3 failed :344:73: error: unsolved goals
+isChosen_levelPlaces_chosenPlace_step1 OPUS OK
+eventually_lattice_unique_step3 failed :539:4: error: Type mismatch
+continuous_cyclotomicInv_step3 OPUS OK
+continuous_cyclotomicInv_step4 failed :132:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+frequently_isSplit_notMem_places_step2 OPUS OK
+tamePart_eq_one_of_isChosen_step3 failed :217:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+frequently_isSplit_notMem_places_step1 failed :629:85: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+isLabelledAt_avatar_step3 failed :182:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+eq_of_complexEmbeddingOf_localChart_eq_step4 failed :450:86: error: unsolved goals
+isLabelledAt_avatar_step2 failed :156:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+avatar_conjGal_mul_avatar_step4 failed :224:42: error: Application type mismatch: The argument; :224:13: error: Tactic `rcases` failed: `x✝
+eq_of_complexEmbeddingOf_localChart_eq_step5 OPUS OK
+valuation_pow_sub_one_lt_one_of_isFrob_step4 failed :166:8: error: Type mismatch: After simplification, term; :172:23: error(lean.invalidField): Invalid
+notMem_bPlaces_of_short_arc_step3 failed :220:30: error: Tactic `apply` failed: could not unify the conclusion of `D.sparse`
+normalizingAvatar_eq_of_isFrob_inv_step3 failed :464:79: error: unsolved goals
+idOrConjInv_mem_inertiaAbove_step2 OPUS OK
+con1 app: 5 ladders completable with Opus's step proofs
+app New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+app commute_familyCoeff FINISHED
+app idOrConjInv_mem_inertiaAbove FINISHED
+app comp_mem_ribetCocyclesIn_iff FINISHED
+app coeff_mul_C_sub_X_mul_C_of_notMem FINISHED
+con1 frozen: 5 ladders completable with Opus's step proofs
+frozen New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+frozen commute_familyCoeff FINISHED
+frozen idOrConjInv_mem_inertiaAbove FINISHED
+frozen map_valMinAbs_eq_zero_of_shift FINISHED
+frozen comp_mem_ribetCocyclesIn_iff FINISHED
+con1 retr: 6 ladders completable with Opus's step proofs
+retr map_valMinAbs_eq_zero_of_shift FINISHED
+retr comp_mem_ribetCocyclesIn_iff FINISHED
+retr idOrConjInv_mem_inertiaAbove FINISHED
+retr New.Data.isChosen_levelPlaces_chosenPlace FINISHED
+retr commute_familyCoeff FINISHED
+retr transfer_firstEntry_diagGL FINISHED

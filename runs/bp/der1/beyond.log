@@ -1,0 +1,4 @@
+der1: 7 system theorems (strict), 7 to check
+mul_sum_mul_conj_mem_lattice more-retries E2-solved | own ladder True 
+star_betaKInE more-retries E2-solved | own ladder True 
+star_zetaInt_pow_mul_zetaInt_pow_eq_one more-retries True | own ladder True 

@@ -1,0 +1,10 @@
+2 ladders fully proved by the apprentice; checking
+obeying_crysRelations SYSTEM PROOF (retries 0)
+exists_apply_eq_ite_of_prod_dvd SYSTEM PROOF (retries 0)
+3 ladders fully proved by the apprentice; checking
+map_valMinAbs_eq_zero_of_shift SYSTEM PROOF (retries 0)
+isSMulRegular_integralEnd SYSTEM PROOF (retries 0)
+exists_ringHom_comp_eq_algebraMap SYSTEM PROOF (retries 0)
+1 ladders fully proved by the apprentice; checking
+Selmer.exists_mul_eq_algebraMap_det SYSTEM PROOF (retries 0)
+0 ladders fully proved by the apprentice; checking

@@ -1,0 +1,16 @@
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+auditing 7 whole-theorem proofs
+app isSMulRegular_integralEnd ok 
+app exists_ringHom_comp_eq_algebraMap ok 
+frozen isSMulRegular_integralEnd ok 
+frozen exists_ringHom_comp_eq_algebraMap ok 
+retr isSMulRegular_integralEnd ok 
+retr exists_ringHom_comp_eq_algebraMap ok 
+app map_valMinAbs_eq_zero_of_shift ok 
+AUDIT con1 {('app', 'ok'): 3, ('frozen', 'ok'): 2, ('retr', 'ok'): 2}
+auditing 1 whole-theorem proofs
+app Selmer.exists_mul_eq_algebraMap_det FAIL compile: :310:31: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+AUDIT con1 {('app', 'FAIL'): 1}
+auditing 1 whole-theorem proofs
+frozen map_valMinAbs_eq_zero_of_shift ok 
+AUDIT con1 {('frozen', 'ok'): 1}

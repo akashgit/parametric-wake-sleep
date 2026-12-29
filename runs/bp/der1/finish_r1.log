@@ -1,0 +1,69 @@
+der1: 55 steps left in nearly-done ladders over all arms; 51 new for Opus
+jet_columnDetProd_subst_step6 OPUS OK
+jet_columnDetProd_subst_step1 OPUS OK
+jet_columnDetProd_subst_step7 OPUS OK
+apply_Phi_eq_Phi_placePerm_step3 OPUS OK
+chiK_pow_eq_one_or_neg_one_step1 OPUS OK
+coe_sqrtNegDInE_step2 failed :103:60: error: unsolved goals
+apply_Phi_eq_Phi_placePerm_step5 failed :82:77: error: unsolved goals
+star_betaKInE_step1 OPUS OK
+star_zetaInt_pow_mul_zetaInt_pow_eq_one_step2 OPUS OK
+star_betaKInE_step3 OPUS OK
+star_sqrtNegDInE_step2 failed :124:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :110:62: erro
+exists_functional_equation_exponentSeries_step3 OPUS OK
+exists_chiFin_alpha_pow_mem_step1 failed :338:70: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+summable_smul_X_pow_mul_X_pow_step3 OPUS OK
+exists_chiFin_alpha_pow_mem_step2 OPUS OK
+derivative_taylorVia_translatedX_sq_step3 OPUS OK
+summable_smul_X_pow_mul_X_pow_step4 failed :390:74: error: Application type mismatch: The argument
+exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4 failed :334:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+norm_piPrime_le_norm_sqrt_neg_step8 OPUS OK
+norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4 failed :232:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+norm_piPrime_le_norm_sqrt_neg_step6 OPUS OK
+norm_piPrime_mul_coeff_negLogTheta_le_one_step3 failed :133:24: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+norm_primeNorm_step1 OPUS OK
+map_differentIdeal_eq_span_sqrtNegDInE_step1 failed :223:10: error(lean.unknownIdentifier): Unknown constant `IntermediateField.adjoin_simple_toSubalgeb
+pderiv_mem_multiSeriesRing_step4 failed :222:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+jetSeries_mul_eq_rescale_step4 OPUS OK
+norm_piPrime_mul_coeff_negLogTheta_le_one_step1 failed :142:79: error: unsolved goals
+jetSeries_mul_eq_rescale_step3 failed :212:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+rescale_subst_linearSeries_eq_subst_smul_step2 failed :162:2: error: unsolved goals
+norm_pow_sub_conj_partner_le_step1 OPUS OK
+norm_iota_apply_le_one_step2 failed banned/none
+rescale_subst_linearSeries_eq_subst_smul_step3 OPUS OK
+norm_iota_apply_le_one_step1 failed :511:10: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+taylorAtZero_prod_comp_mul_step4 OPUS OK
+norm_pow_sub_conj_partner_le_step3 failed :122:78: error: unsolved goals
+exists_isResolutionProduct_of_isTightFrame_step7 failed :595:12: error(lean.invalidField): Invalid field `twistedTranslate_monomialSection`: The environment
+entireTheta_zero_step2 failed :354:39: error: unsolved goals
+exists_isResolutionProduct_of_isTightFrame_step8 failed :615:12: error(lean.unknownIdentifier): Unknown constant `New.CMLattice.twistedTranslate_monomialSec
+exists_norm_adeleExtension_alpha_mul_eq_one_step3 failed banned/none
+taylorAtZero_prod_comp_mul_step1 failed :379:24: error: Application type mismatch: The argument; :380:42: error: Application type mismatch: 
+exists_norm_adeleExtension_alpha_mul_eq_one_step2 OPUS OK
+norm_iota_vacuumRoot_step2 failed :216:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been 
+mvPowerSeries_eq_of_forall_line_step3 failed :382:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :357:78: erro
+norm_iota_vacuumRoot_step3 failed :225:68: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been
+span_vacuumRoot_eq_step1 OPUS OK
+norm_map_selfDualAddChar_step1 failed :417:76: error(lean.unknownIdentifier): Unknown identifier `isOfFinOrder_one`
+sum_mul_conj_mem_quadInt_step1 OPUS OK
+resolutionLinearForm_realImage_step2 failed :466:54: error: unsolved goals
+span_vacuumRoot_eq_step3 failed :226:50: error: unsolved goals
+sum_mul_conj_mem_quadInt_step2 failed :201:26: error(lean.unknownIdentifier): Unknown constant `New.CMType.map_conj`; :206:10: error(lean.
+norm_iota_periodFactor_eq_one_step2 failed :295:32: error(lean.invalidField): Invalid field `nat_eq_one_iff`: The environment does not contain 
+der1 app: 3 ladders completable with Opus's step proofs
+app norm_piPrime_le_norm_sqrt_neg FINISHED
+app norm_primeNorm FINISHED
+app chiK_pow_eq_one_or_neg_one FINISHED
+der1 frozen: 5 ladders completable with Opus's step proofs
+frozen star_betaKInE FINISHED
+frozen jet_columnDetProd_subst FINISHED
+frozen chiK_pow_eq_one_or_neg_one FINISHED
+frozen derivative_taylorVia_translatedX_sq FINISHED
+frozen norm_piPrime_le_norm_sqrt_neg FINISHED
+der1 retr: 6 ladders completable with Opus's step proofs
+retr star_betaKInE FINISHED
+retr chiK_pow_eq_one_or_neg_one FINISHED
+retr norm_piPrime_le_norm_sqrt_neg FINISHED
+retr jet_columnDetProd_subst FINISHED
+retr star_zetaInt_pow_mul_zetaInt_pow_eq_one FINISHED
+retr derivative_taylorVia_translatedX_sq FINISHED

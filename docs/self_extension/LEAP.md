@@ -156,3 +156,60 @@ Medium ladders are coarser but just as provable step by step, and as many end up
   - rhbuild was idle (its dependency-cone job finished at 06:25: 1,478,243 constants in the cone; 823,015 of the development's 1,205,757 declarations are used by the main theorems; output `~/depcone_all.tsv` on rhbuild) and has been stopped.
 
 **2026-12-28: consolidated into `STATE.md`** (results, infrastructure, next steps, bug list). Continue from there.
+
+## 28 Dec, ~16:30 EST: bug 11, the checker accepted `sorry` (all results void until re-audited)
+- **What.** Lean v4.35 prints ``warning: declaration uses `sorry` `` with backticks. All five checkers matched `'sorry'`, with straight quotes. A proof whose goal is closed by a tactic that silently admits it therefore counted as proved.
+  - Tested on Lean: `apply?` admits when it cannot finish, and so do `stop` and `hint`, with no error. `exact?` and `aesop?` fail loudly.
+- **How found.** The new strict whole-theorem audit (`scripts/analysis/audit_system.py`: real file prefix + `#print axioms`) showed `sorryAx` in our proof of `realSlice_zero_comp` but not in the original. Its step 2 was just `apply?`.
+- **Reward hacking.** Text upper bound of ok records whose every stored proof has `apply?`/`stop`/`hint`:
+  - frozen prover: c0 10–23%, c101 11–49%;
+  - trained helper on det1: c1 29%, c2 53%;
+  - carry-over helper (c300): 40–46%.
+
+  Expert iteration on the buggy checker taught the helper to write `apply?`.
+- **Lost real proofs.** `check()` keeps only the 2 shortest passes, and `apply?` stubs are the shortest. Some steps had real proofs that were discarded, so contaminated steps must be re-sampled, not just re-checked.
+- **det1 whole theorems, strict audit:** trained arm 9 of 39 genuine, frozen arm 4 of 10.
+- **Also found:** all Lean checks for a host shared ONE ssh control connection. sshd's MaxSessions (10) refused the rest ("Session open refused"), which showed up as INFRA. That is most of the INFRA noise in earlier cycles (det1 c2 had 418 INFRA records). Fix: one control connection per 4 Lean slots, and connection failures are retried.
+- **Plan:** clean redo (STATE.md §0). Lean re-audit; drop and re-sample fake base-prover passes; void the trained-arm cycles (kept in `steps_contaminated.jsonl`); retrain helpers (`bpc1..3`) on clean data only; global rounds 1–3 with independent arms.
+- **Two more checker bugs (same evening).**
+  - (13) In `check()`, an ssh failure during the "confirm alone" run marked a real pass as *failed*, never retried.
+  - (14) Every Lean check for a host went through ONE ssh control connection, and sshd allows 10 sessions per connection. The rest were refused, which is where most INFRA came from and, through 13, false failures.
+  - Fixes: a control connection per 4 Lean slots, retry on ssh exit 255, and INFRA for a dead confirm run.
+- **Decision: re-run all step-level practice from scratch with the final checker.** The old records are `steps_old.jsonl`. Ladders, sub-ladders and Opus baselines are kept: all were re-checked with the fixed checker (`audit_opus_ladders.py`), and **none** was fake. The `apply?` in Opus's text really finishes; only the small prover exploited the bug.
+- **Clean cycle 0, first ~280 steps:** 31–38% proved, 0 INFRA. The old det1 c0 claimed 41%.
+- **Lean audit of the old "suspicious" passes (running):** 12 of the first 14 confirmed fake, so the text upper bound is close to the truth.
+- **Pipeline:**
+  - `scripts/clean_c0.sh`: base prover on 5 GPUs.
+  - `scripts/redo_clean.sh`: round-0 assembly, then `global_round.sh 1..3`, which trains clean helpers `bpc1..3`, runs independent trained / frozen / retrieval arms on all 4 sets, re-plans steps stuck in any arm, and assembles each arm.
+- Headline table: `scripts/analysis/headline.py`.
+- **22:10, reward hacking measured exactly** (`scripts/analysis/reward_hack.py`; all 794 suspicious old passes Lean-audited).
+  - Fake share: frozen c0 10–20%; det1 frozen control 8–21%; frozen c101 on new sets 32–49%; trained helper det1 c1 25% → c2 50%; carry-over helper 33–42%.
+  - **Old results without the fakes, paired on the same steps** (`old_paired.py`): det1 round 1 236 vs 227 (p = 0.39); **round 2, hard leftovers: 51 vs 33 (only-trained 32 vs 14, p = 0.011)**; carry-over 184 vs 185, 180 vs 174, 175 vs 180 (n.s.); S1 whole theorems 9 vs 4.
+  - These underestimate the trained arm (stubs crowded out its real proofs, only 2 kept). Transfer (67 vs 45) is unauditable (no proofs stored).
+  - **Reading:** a real practice effect on hard steps, none on the easy ones; the old sizes were inflated several-fold. (My first summary said "no practice effect": wrong, it ignored round 2. The user caught it.)
+- **22:00, a 3-hour stall (my monitoring gap).** One con1 step's Lean check takes 15–34 min and Lean exits **255** on it. My retry-on-255 rule (which assumed only ssh exits 255) re-ran it 6× per call, and halving multiplied that. Fixes:
+  - retry a 255 only if the output has no Lean diagnostics;
+  - `timeout -s KILL 1180` on the remote `lean`: a killed ssh used to leave remote checks running for 4–5 h, and 5 such were found and killed;
+  - a check killed by that timeout counts as a failure of the candidate ("excessive time"), not INFRA.
+  - New `scripts/stall_watch.sh` wakes me on a new stage, 20 min without new records, or a remote Lean older than 40 min.
+- **Clean cycle 0 done:** det1 358/952 (38%), det2 186/578 (32%), der1 180/496 (36%), con1 186/595 (31%).
+
+## 28 Dec ~23:50: checkpoint plan and two framing-changing controls
+- Clean rounds 1–3 running on 4 sets with independent trained / frozen / retrieval arms (`global_round2.sh`); plan in `PAPER_PLAN.md`.
+- E2: Opus alone with 2 more rounds proves 11% of random targets (untrained system < 1%), with little overlap with the system's theorems.
+- E6: Opus proves about 2 in 3 of the hard ladder steps at ~$0.15/call.
+- So decomposition carries most of the value. The likely paper claim is cost: the apprentice does the step-level work for free, and practice should grow its share. E7 (`scripts/analysis/finish.py`) measures Opus work per theorem per arm.
+
+## 29 Dec 04:30: clean round 1 results
+- Strict whole theorems: trained 19, frozen 13, retrieval 15 (round 0: 8 each). Trained vs frozen: 6 proved only by trained, 0 only by frozen, p = 0.03.
+- Steps: practice clearly helps (trained vs frozen, p = 0.0005). Weights ≈ text on steps already tried (trained vs retrieval, p = 0.54). On fresh sub-steps weights are ahead (59:40, p = 0.07).
+- No transfer to direct whole-theorem proving on 300 held-out theorems: 27 / 29 / 30.
+- Teacher finishing (E7) roughly doubles theorems in con1 cheaply. The cost story ("practice reduces Opus calls per theorem") is measured per arm.
+- Round 2 started 02:59. Frozen and retrieval arms practise during helper training; extra trained-arm workers use free Lean slots.
+
+## 29 Dec 12:40: checkpoint (rounds 1–3 done)
+- Strict whole theorems after rounds 0–3: trained 8 → 19 → 22 → 23; retrieval 8 → 15 → 19 → 20; frozen 8 → 13 → 13 → 17.
+- Steps after round 3: trained vs frozen 185:80 (p = 1e-10); trained vs retrieval 138:110 (p = 0.09).
+- Bug 17: the retrieval leak in round 2, fixed (STATE §0).
+- Agreed main claim: the protocol lets Opus prove what it can't alone, even with retries. E8 (`beyond_opus.py`) tests 8 Opus rounds and Opus proving its own ladder on all 24 system theorems.
+- New direction from the user: practice as test-time scaling, i.e. training on scratch work instead of in-context retry, and populations of apprentices. Candidate tests are in STATE §−1.

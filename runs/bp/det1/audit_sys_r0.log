@@ -1,0 +1,11 @@
+auditing 9 whole-theorem proofs
+app diagramWeight_eq_add_succ ok 
+retr diagramWeight_eq_add_succ ok 
+frozen le_div_two_add_of_paramsCorrespond ok 
+frozen diagramWeight_eq_add_succ ok 
+retr card_lastPathIndex_le ok 
+app card_lastPathIndex_le ok 
+retr le_div_two_add_of_paramsCorrespond ok 
+app le_div_two_add_of_paramsCorrespond ok 
+frozen card_lastPathIndex_le ok 
+AUDIT det1 {('app', 'ok'): 3, ('frozen', 'ok'): 3, ('retr', 'ok'): 3}

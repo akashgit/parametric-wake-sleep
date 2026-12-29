@@ -1,0 +1,72 @@
+det2: 67 steps left in nearly-done ladders over all arms; 62 new for Opus
+exists_isSteep_step2 failed :86:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_isSteep_step1 failed :81:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step3 failed :96:26: error: omega could not prove the goal:; :96:26: error: omega could not prove the goal:; :96:
+inlLine_snd_mem_principalLevel_iff_step3 failed :212:68: error: unsolved goals
+exists_isLastColumn_step3 failed :279:16: error: Application type mismatch: The argument
+inv_mul_mem_range_step3 failed :224:4: error: Type mismatch: After simplification, term; :230:15: error(lean.unknownIdentifier): Un
+inlLine_snd_mem_principalLevel_iff_step2 failed :180:79: error: unsolved goals
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step2 failed :259:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+exists_isLastColumn_step5 OPUS OK
+gridChar_det_step6 failed :371:66: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+gridModulus_ideal_le_triangleModulus_ideal_step1 failed :106:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+gridModulus_ideal_le_triangleModulus_ideal_step2 failed :130:50: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been re
+gridSpace_diag_step2 OPUS OK
+norm_le_half_of_firstMinimum_lt_step3 OPUS OK
+gridSpace_subdiag_step1 OPUS OK
+isConjKernelPair_gridKernel_step2 failed :266:5: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+gridSpace_subdiag_step3 failed :333:13: error: Application type mismatch: The argument; :340:52: error: unsolved goals; :340:52: er
+norm_le_half_of_firstMinimum_lt_step4 failed :254:52: error: Application type mismatch: The argument; :234:91: error: unsolved goals
+isEdgeFamily_grid_succ_right_step5 failed :281:22: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+isConjKernelPair_gridKernel_step3 failed :297:46: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been
+gridSpace_diag_step4 failed :282:86: error: unsolved goals; :278:6: error: (kernel) application type mismatch
+lValueProd_mul_inv_eq_step3 failed :123:17: error(lean.unknownIdentifier): Unknown identifier `pow_sum`; :111:70: error: unsolved goals
+lRatioProd_one_pow_step1 failed :148:11: error: unsolved goals; :158:11: error: unsolved goals
+card_residueRing_twistModulus_step2 failed :63:5: error: Tactic `simp` failed with a nested error:
+lRatioProd_one_pow_step3 failed :148:32: error(lean.invalidField): Invalid field `L_ne_zero`: The environment does not contain `New.
+isRamified_quotientPair_step3 failed :238:62: error: unsolved goals
+card_residueRing_twistModulus_step1 failed :41:63: error: unsolved goals
+exists_coneIntegrand_eq_smul_step2 failed banned/none
+exists_coneIntegrand_eq_smul_step1 failed :219:48: error: unsolved goals
+exists_thetaLarge_cone_eq_step1 failed :328:10: error: Type mismatch: After simplification, term
+lineVector_ne_zero_step1 failed :71:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+pairWeil_one_left_step1 failed :53:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reac
+exists_thetaLarge_cone_eq_step2 failed :328:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+thetaLarge_realPairWeil_step1 failed :254:14: error: `simp` made no progress
+isEdgeFamily_grid_succ_right_step4 failed :289:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_linear_thetaSmall_step5 failed :195:26: error: unsolved goals
+exists_linear_thetaSmall_step4 failed :227:8: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.; :261:6: 
+pairWeil_one_left_step2 OPUS OK
+thetaIntegral_smul_step3 OPUS OK
+thetaLarge_mul_of_mem_stdLevel_step1 failed :185:11: error: `simp` made no progress
+thetaSmall_mul_of_mem_stdLevel_step3 failed :196:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+centreCoeff_thetaIntegral_localDatum_eq_zero_step3 failed :203:52: error: unsolved goals
+hasIntegrableTerms_localDatum_of_eq_stdDatum_step2 failed :156:48: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goa
+thetaSmall_mul_of_mem_stdLevel_step4 failed :205:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+hasIntegrableTerms_localDatum_of_eq_stdDatum_step3 failed :172:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+stdColDatum_transpose_eq_stdDatum_step4 failed :441:2: error: unsolved goals
+thetaLarge_eq_apply_one_of_even_rank_step1 failed :299:83: error: unsolved goals
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1 OPUS OK
+thetaOnRealData_boxProd_eq_mul_step2 failed :306:25: error(lean.unknownIdentifier): Unknown identifier `pairWeil_boxProd`; :273:73: error: unsol
+thetaOnRealData_mul_real_step3 failed :614:33: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been
+centreCoeff_eq_zero_of_not_representedBy_step3 OPUS OK
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3 failed :462:5: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+isPeriodIdentity_step4 OPUS OK
+centreCoeff_eq_zero_of_not_representedBy_step1 failed :239:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+atRealPlace_inv_sum_mul_fromRows_step6 OPUS OK
+isPeriodIdentity_step6 failed banned/none
+homSlice_pairWeil_stabilizer_mul_step3 failed :261:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+apply_eq_zero_of_areMatched_step3 failed :425:36: error: unsolved goals; :395:0: error: (deterministic) timeout at `whnf`, maximum number of 
+isRamified_step6 OPUS OK
+isRamified_step3 failed :165:5: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+invOnUnits_det_eq_resChar_det_step3 OPUS OK
+atRealPlace_inv_sum_mul_fromRows_step5 failed :395:14: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_eq_one_comm.mp`; :373:69: error
+det2 app: 2 ladders completable with Opus's step proofs
+app invOnUnits_det_eq_resChar_det FINISHED
+app thetaIntegral_smul FINISHED
+det2 frozen: 2 ladders completable with Opus's step proofs
+frozen thetaIntegral_smul FINISHED
+frozen invOnUnits_det_eq_resChar_det FINISHED
+det2 retr: 2 ladders completable with Opus's step proofs
+retr invOnUnits_det_eq_resChar_det FINISHED
+retr thetaIntegral_smul FINISHED

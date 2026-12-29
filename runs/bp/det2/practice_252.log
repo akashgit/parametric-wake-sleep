@@ -1,0 +1,26 @@
+cycle 252 arm bpbase5g2: 173 valid ladders, 5 unsolved steps to try
+cycle 252 arm bpbase5g3: 173 valid ladders, 7 unsolved steps to try
+cycle 252 arm bpbase5g4: 173 valid ladders, 8 unsolved steps to try
+252 homSlice_pairWeil_stabilizer_mul_step2 homSlice_pairWeil_stabilizer_mul_step2_step3 - 0
+252 pairWeil_one_left_step2 pairWeil_one_left_step2_step3 - 0
+252 IntegralFrame.exists_stdRowDatum_eq_stdDatum exists_stdRowDatum_eq_stdDatum_step3 - 0
+252 New.Space.exists_isLastColumn exists_isLastColumn_step5 - 0
+252 atRealPlace_inv_sum_mul_fromRows atRealPlace_inv_sum_mul_fromRows_step6 OK 1
+252 thetaSmall_mul_of_mem_stdLevel_step4 thetaSmall_mul_of_mem_stdLevel_step4_step3 - 0
+252 sameSectionPairs.exists_linear_factor exists_linear_factor_step2 OK 2
+252 CriticalPair.lValueProd_mul_inv_eq lValueProd_mul_inv_eq_step1 OK 2
+252 exists_eq_firstCols exists_eq_firstCols_step3 OK 2
+252 hasIntegrableTerms_localDatum_of_eq_stdDatum_step2 hasIntegrableTerms_localDatum_of_eq_stdDatum_step2_step3 OK 1
+252 invOnUnits_det_eq_resChar_det_step3 invOnUnits_det_eq_resChar_det_step3_step4 OK 1
+252 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step2 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step2_step2 OK 2
+252 exists_isSteep_step2 exists_isSteep_step2_step3 OK 2
+252 IntegralFrame.stdColDatum_shear_of_isIntMatrix stdColDatum_shear_of_isIntMatrix_step4 - 0
+DONE
+252 CriticalPair.lValueProd_mul_inv_eq lValueProd_mul_inv_eq_step2 - 0
+252 exists_rowColExchangeIdentity_sum exists_rowColExchangeIdentity_sum_step2 - 0
+252 exists_blockSumOne_mul_mem_stdLevel exists_blockSumOne_mul_mem_stdLevel_step6 OK 1
+252 New.Exchange.norm_le_half_of_firstMinimum_lt norm_le_half_of_firstMinimum_lt_step2 OK 1
+252 centreCoeff_eq_zero_of_not_representedBy_step3 centreCoeff_eq_zero_of_not_representedBy_step3_step2 - 0
+DONE
+252 invOnUnits_det_eq_resChar_det_step2 invOnUnits_det_eq_resChar_det_step2_step1 OK 2
+DONE

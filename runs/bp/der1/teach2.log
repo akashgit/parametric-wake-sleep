@@ -1,0 +1,73 @@
+57 unsolved steps in ladders with <= 2 left
+norm_primeNorm_step4 sub-ladder ok 3 1 
+norm_piPrime_le_norm_sqrt_neg_step7 sub-ladder ok 3 1 
+norm_primeNorm_step1 sub-ladder ok 3 1 
+norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step1 sub-ladder ok 4 1 
+exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6 sub-ladder ok 4 1 
+norm_piPrime_le_norm_sqrt_neg_step6 sub-ladder ok 5 1 
+norm_piPrime_mul_coeff_negLogTheta_le_one_step1 sub-ladder ok 5 1 
+rescale_subst_linearSeries_eq_subst_smul_step3 sub-ladder ok 3 1 
+coe_sqrtNegDInE_step2 sub-ladder ok 4 1 
+rescale_subst_linearSeries_eq_subst_smul_step2 sub-ladder ok 3 1 
+apply_Phi_eq_Phi_placePerm_step3 sub-ladder ok 5 1 
+star_sqrtNegDInE_step2 sub-ladder ok 3 2 
+exists_functional_equation_exponentSeries_step6 sub-ladder ok 4 1 
+exists_functional_equation_exponentSeries_step1 sub-ladder ok 5 1 
+star_zetaInt_pow_mul_zetaInt_pow_eq_one_step2 sub-ladder ok 3 1 
+norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4 sub-ladder ok 5 1 
+exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4 sub-ladder ok 10 1 
+apply_Phi_eq_Phi_placePerm_step5 sub-ladder ok 4 1 
+map_differentIdeal_eq_span_sqrtNegDInE_step1 sub-ladder ok 5 1 
+sum_mul_conj_mem_quadInt_step1 sub-ladder ok 3 1 
+norm_piPrime_mul_coeff_negLogTheta_le_one_step3 sub-ladder ok 4 2 
+chiK_pow_eq_one_or_neg_one_step1 sub-ladder ok 4 2 
+exists_norm_adeleExtension_alpha_mul_eq_one_step3 sub-ladder ok 3 1 
+exists_norm_adeleExtension_alpha_mul_eq_one_step2 sub-ladder ok 4 1 
+norm_iota_vacuumRoot_step2 sub-ladder ok 3 1 
+exists_chiFin_alpha_pow_mem_step2 sub-ladder ok 7 1 
+sum_mul_conj_mem_quadInt_step2 sub-ladder ok 5 1 
+norm_iota_vacuumRoot_step3 sub-ladder ok 3 1 
+exists_chiFin_alpha_pow_mem_step1 sub-ladder ok 6 1 
+norm_map_selfDualAddChar_step1 sub-ladder ok 3 1 
+entireTheta_zero_step2 sub-ladder ok 3 1 
+norm_iota_periodFactor_eq_one_step2 sub-ladder ok 6 1 
+resolutionLinearForm_realImage_step2 sub-ladder ok 3 1 
+mvPowerSeries_eq_of_forall_line_step2 sub-ladder ok 3 1 
+norm_iota_apply_le_one_step1 sub-ladder ok 5 1 
+jet_columnDetProd_subst_step6 sub-ladder ok 4 1 
+jet_columnDetProd_subst_step9 sub-ladder ok 3 1 
+mvPowerSeries_eq_of_forall_line_step3 sub-ladder ok 3 2 
+norm_pow_sub_conj_partner_le_step1 sub-ladder ok 4 1 
+norm_piPrime_le_norm_sqrt_neg_step8 sub-ladder ok 4 1 
+star_zetaInt_pow_mul_zetaInt_pow_eq_one_step6 sub-ladder ok 3 1 
+summable_smul_X_pow_mul_X_pow_step2 sub-ladder ok 4 1 
+summable_smul_X_pow_mul_X_pow_step4 sub-ladder ok 4 1 
+star_betaKInE_step1 sub-ladder ok 5 1 
+derivative_taylorVia_translatedX_sq_step3 sub-ladder ok 7 1 
+star_betaKInE_step3 sub-ladder ok 3 1 
+taylorAtZero_prod_comp_mul_step4 sub-ladder ok 4 1 
+jetSeries_mul_eq_rescale_step4 sub-ladder ok 3 1 
+norm_iota_apply_le_one_step2 sub-ladder ok 6 1 
+jetSeries_mul_eq_rescale_step3 sub-ladder ok 3 1 
+span_vacuumRoot_eq_step1 sub-ladder ok 4 1 
+span_vacuumRoot_eq_step3 sub-ladder ok 3 1 
+pderiv_mem_multiSeriesRing_step4 sub-ladder ok 7 2 
+exists_isResolutionProduct_of_isTightFrame_step7 sub-ladder ok 6 1 
+norm_pow_sub_conj_partner_le_step3 sub-ladder ok 10 1 
+exists_isResolutionProduct_of_isTightFrame_step8 sub-ladder ok 9 1 
+taylorAtZero_prod_comp_mul_step1 sub-ladder FAIL 5 2 line 8: : Application type mismatch: The argument; line 9: : Invalid projection:
+DONE
+0 unsolved steps in ladders with <= 2 left
+DONE
+6 unsolved steps in ladders with <= 2 left
+dvd_sum_pow_mul_of_root_dvd_step1 sub-ladder ok 3 1 
+dvd_sum_pow_mul_of_root_dvd_step3 sub-ladder ok 4 1 
+exists_negLogTheta_frobenius_congruence_step4 sub-ladder ok 4 1 
+exists_seriesToCp_eq_exponentSeries_of_ramified_step3 sub-ladder ok 5 1 
+exists_seriesToCp_eq_exponentSeries_of_ramified_step7 sub-ladder ok 4 1 
+exists_negLogTheta_frobenius_congruence_step5 sub-ladder ok 5 2 
+DONE
+2 unsolved steps in ladders with <= 2 left
+exists_negLogTheta_frobenius_congruence_step2 sub-ladder ok 3 1 
+exists_functional_equation_exponentSeries_step3 sub-ladder ok 3 1 
+DONE

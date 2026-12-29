@@ -70,3 +70,9 @@ runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_RealPlaceGaug
 runs/proofcomp_rh/frames3ragskill/frames/chunk_New_Spanning_Frames_StandardLevel.jsonl
 runs/bp/*/steps.jsonl*
 runs/bp/*/teach_data_*.jsonl
+# 29 Dec 2026 checkpoint: backed up to minicloud ~/data/backup/ws_runs_2026-12-29.tgz (prompt-free step records: runs/bp/*/steps_slim.jsonl)
+runs/bp/clean/data_*.jsonl
+runs/bp/*/steps_old.jsonl
+runs/bp/global/data_1.jsonl
+runs/bp/det1/steps.jsonl
+runs/bp/det2/steps.jsonl

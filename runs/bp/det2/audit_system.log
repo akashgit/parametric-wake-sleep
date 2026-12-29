@@ -1,0 +1,7 @@
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+auditing 0 whole-theorem proofs
+AUDIT det2 {}
+auditing 0 whole-theorem proofs
+AUDIT det2 {}
+auditing 0 whole-theorem proofs
+AUDIT det2 {}

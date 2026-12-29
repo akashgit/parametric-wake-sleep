@@ -1,0 +1,550 @@
+auditing 514 records
+step 300 norm_piPrime_le_norm_sqrt_neg_step4 ok 
+step 300 norm_piPrime_le_norm_sqrt_neg_step3 ok 
+step 0 norm_primeNorm_step3 ok 
+step 300 norm_primeNorm_step3 ok 
+step 0 norm_primeNorm_step2 ok 
+step 300 norm_piPrime_le_norm_sqrt_neg_step1 ok 
+step 300 norm_primeNorm_step2 ok 
+step 300 norm_piPrime_le_norm_sqrt_neg_step2 ok 
+step 0 norm_primeNorm_step5 ok 
+step 300 norm_primeNorm_step5 ok 
+step 0 norm_piPrime_le_norm_sqrt_neg_step2 ok 
+step 0 summable_smul_partnerPowerSum_step3 ok 
+step 0 norm_piPrime_le_norm_sqrt_neg_step7 ok 
+step 0 norm_piPrime_le_norm_sqrt_neg_step1 ok 
+step 0 exists_rescale_theta_eq_pow_mul_aeval_step9 ok 
+step 0 exists_rescale_theta_eq_pow_mul_aeval_step2 FAIL uses sorry
+step 0 dvd_sum_pow_mul_of_root_dvd_step2 ok 
+step 300 norm_coeff_subst_le_one_step4 FAIL uses sorry
+step 0 norm_coeff_subst_le_one_step2 FAIL uses sorry
+step 0 exists_rescale_theta_eq_pow_mul_aeval_step3 ok 
+step 0 norm_coeff_subst_le_one_step3 ok 
+step 300 dvd_sum_pow_mul_of_root_dvd_step4 ok 
+step 0 dvd_sum_pow_mul_of_root_dvd_step1 FAIL uses sorry
+step 300 norm_coeff_subst_le_one_step2 FAIL uses sorry; uses sorry
+step 0 dvd_sum_pow_mul_of_root_dvd_step4 ok 
+step 0 dvd_sum_pow_mul_of_root_dvd_step5 ok 
+step 0 exists_rescale_theta_eq_pow_mul_aeval_step6 ok 
+step 300 exists_rescale_theta_eq_pow_mul_aeval_step2 FAIL uses sorry; failed when checked alone: 
+step 300 norm_piPrime_le_norm_sqrt_neg_step7 FAIL uses sorry; uses sorry
+step 0 derivative_taylorVia_translatedX_sq_step1 ok 
+step 300 dvd_sum_pow_mul_of_root_dvd_step1 FAIL uses sorry
+step 0 norm_coeff_taylorVia_translatedX_eq_one_step3 ok 
+step 300 norm_piPrime_le_norm_sqrt_neg_step8 FAIL uses sorry
+step 300 exists_rescale_theta_eq_pow_mul_aeval_step9 ok 
+step 0 summable_smul_partnerPowerSum_step1 ok 
+step 0 derivative_derivative_taylorVia_translatedX_step4 ok 
+step 300 exists_rescale_theta_eq_pow_mul_aeval_step3 ok 
+step 0 derivative_derivative_taylorVia_translatedX_step3 FAIL uses sorry
+step 0 dvd_pderiv_couplingSum_sub_step8 ok 
+step 0 derivative_taylorVia_translatedX_step2 ok 
+step 300 summable_smul_partnerPowerSum_step1 ok 
+step 0 derivative_derivative_taylorVia_translatedX_step5 ok 
+step 300 exists_rescale_theta_eq_pow_mul_aeval_step8 ok 
+step 0 exists_rescale_theta_eq_mul_expSubst_step3 ok 
+step 0 dvd_sum_pow_mul_of_root_dvd_step6 ok 
+step 0 norm_piPrime_mul_coeff_negLogTheta_le_one_step4 ok 
+step 0 dvd_pderiv_couplingSum_sub_step6 ok 
+step 300 derivative_taylorVia_translatedX_sq_step1 ok 
+step 300 dvd_sum_pow_mul_of_root_dvd_step5 ok 
+step 300 derivative_derivative_taylorVia_translatedX_step5 ok 
+step 300 norm_coeff_taylorVia_translatedX_eq_one_step3 ok 
+step 0 exists_negLogTheta_frobenius_congruence_step3 ok 
+step 0 exists_rescale_theta_eq_pow_mul_one_add_smul_step2 ok 
+step 300 dvd_pderiv_couplingSum_sub_step6 ok 
+step 300 derivative_derivative_taylorVia_translatedX_step4 ok 
+step 300 dvd_sum_pow_mul_of_root_dvd_step6 ok 
+step 0 exists_negLogTheta_frobenius_congruence_step2 ok 
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step1 ok 
+step 300 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step2 ok 
+step 300 dvd_pderiv_couplingSum_sub_step5 FAIL uses sorry; failed when checked alone: 
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step2 ok 
+step 300 derivative_derivative_taylorVia_translatedX_step6 FAIL uses sorry
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_negLogTheta_frobenius_congruence_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_coeff_taylorVia_translatedX_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 derivative_derivative_taylorVia_translatedX_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_congruencePart_eq_smul_formalParam_pow_add_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_coeff_exponentSeries_eq_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_rescale_theta_eq_pow_mul_one_add_smul_step5 ok 
+step 300 exists_rescale_theta_eq_mul_expSubst_step3 ok 
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step5 ok 
+step 0 dvd_pderiv_couplingSum_sub_step9 ok 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step5 ok 
+step 300 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step3 ok 
+step 0 norm_coeff_exponentSeries_eq_one_step3 ok 
+step 0 exists_congruencePart_eq_smul_formalParam_pow_add_step1 ok 
+step 300 exists_rescale_theta_eq_mul_expSubst_step1 ok 
+step 0 rescale_subst_linearSeries_eq_subst_smul_step3 FAIL uses sorry
+step 300 exists_negLogTheta_frobenius_congruence_step2 FAIL uses sorry
+step 0 norm_le_one_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step1 ok 
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_one_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 dvd_coeff_subst_couplingSum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 dvd_coeff_subst_couplingSum_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_coeff_exponentSeries_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step1 ok 
+step 300 exists_rescale_theta_eq_mul_expSubst_step5 FAIL uses sorry
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 jetSeries_mul_eq_rescale_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_coeff_exponentSeries_eq_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step10 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_one_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_one_step2 ok 
+step 300 norm_le_one_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 rescale_subst_linearSeries_eq_subst_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 coe_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_negLogTheta_frobenius_congruence_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 dvd_coeff_subst_couplingSum_step10 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 coe_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step3 ok 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step8 ok 
+step 300 dvd_pderiv_couplingSum_sub_step8 ok 
+step 0 expSubst_negLogThetaPart_sub_mem_step7 ok 
+step 0 star_sqrtNegDInE_step3 ok 
+step 300 derivative_taylorVia_translatedX_step2 ok 
+step 0 star_sqrtNegDInE_step1 ok 
+step 300 exists_negLogTheta_frobenius_congruence_step5 FAIL uses sorry; failed when checked alone: 
+step 0 expSubst_negLogThetaPart_sub_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 rescale_subst_linearSeries_eq_subst_smul_step1 ok 
+step 300 dvd_pderiv_couplingSum_sub_step9 ok 
+step 0 apply_Phi_eq_Phi_placePerm_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 dvd_coeff_subst_couplingSum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 apply_Phi_eq_Phi_placePerm_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 summable_smul_X_pow_mul_X_pow_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step3 ok 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 apply_Phi_eq_Phi_placePerm_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 expSubst_negLogThetaPart_sub_mem_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step4 ok 
+step 300 rescale_subst_linearSeries_eq_subst_smul_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 expSubst_negLogThetaPart_sub_mem_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 star_betaKInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 coe_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 rescale_mem_multiSeriesRing_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 coe_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_functional_equation_exponentSeries_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 dvd_coeff_subst_couplingSum_step10 FAIL uses sorry
+step 0 exists_functional_equation_exponentSeries_step10 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 chiK_pow_eq_one_or_neg_one_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 chiK_pow_eq_one_or_neg_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 prod_deltaE_eq_rootDiscr_pow_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 chiK_pow_eq_one_or_neg_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eval_derivative_cyclotomic_dvd_q₁_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 dvd_coeff_subst_couplingSum_step4 FAIL uses sorry; uses sorry
+step 0 prod_deltaE_eq_rootDiscr_pow_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 apply_Phi_eq_Phi_placePerm_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 prod_deltaE_eq_rootDiscr_pow_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 expSubst_negLogThetaPart_sub_mem_step6 ok 
+step 300 exists_exponent_tsum_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 prod_deltaE_eq_rootDiscr_pow_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_functional_equation_exponentSeries_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 star_betaKInE_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_one_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step8 ok 
+step 300 exists_functional_equation_exponentSeries_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 prod_deltaE_eq_rootDiscr_pow_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 betaKInE_mem_or_star_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 apply_Phi_eq_Phi_placePerm_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_functional_equation_exponentSeries_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 inv_alpha_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 summable_smul_X_pow_mul_X_pow_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_functional_equation_exponentSeries_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 inv_alpha_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_functional_equation_exponentSeries_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 dvd_coeff_subst_couplingSum_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_functional_equation_exponentSeries_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 inv_alpha_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 betaKInE_mem_or_star_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 summable_smul_X_pow_mul_X_pow_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 map_differentIdeal_eq_span_sqrtNegDInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 adjoin_betaKInE_zetaInt_eq_top_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 inv_alpha_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 map_differentIdeal_eq_span_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eq_of_smul_eq_or_smul_eq_star_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_betaKInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_chiFin_alpha_pow_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 adjoin_betaKInE_zetaInt_eq_top_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 pderiv_mem_multiSeriesRing_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 betaKInE_mem_or_star_mem_step3 FAIL uses sorry
+step 300 apply_Phi_eq_Phi_placePerm_step6 ok 
+step 300 exists_functional_equation_exponentSeries_step9 ok 
+auditing 418 records
+step 300 norm_coeff_taylorVia_translatedX_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_negLogTheta_frobenius_congruence_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_congruencePart_eq_smul_formalParam_pow_add_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_negLogTheta_frobenius_congruence_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_one_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 dvd_coeff_subst_couplingSum_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_coeff_exponentSeries_eq_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_one_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 derivative_derivative_taylorVia_translatedX_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 jetSeries_mul_eq_rescale_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step10 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 dvd_coeff_subst_couplingSum_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_one_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 coe_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_coeff_exponentSeries_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_coeff_exponentSeries_eq_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_subst_linearSeries_eq_subst_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_one_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 apply_Phi_eq_Phi_placePerm_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 dvd_coeff_subst_couplingSum_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 dvd_coeff_subst_couplingSum_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 coe_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 dvd_coeff_subst_couplingSum_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_one_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 expSubst_negLogThetaPart_sub_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 summable_smul_X_pow_mul_X_pow_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_functional_equation_exponentSeries_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_functional_equation_exponentSeries_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_functional_equation_exponentSeries_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_functional_equation_exponentSeries_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 apply_Phi_eq_Phi_placePerm_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 expSubst_negLogThetaPart_sub_mem_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 expSubst_negLogThetaPart_sub_mem_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_subst_linearSeries_eq_subst_smul_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 star_betaKInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 summable_smul_X_pow_mul_X_pow_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 coe_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 coe_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 rescale_mem_multiSeriesRing_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 prod_deltaE_eq_rootDiscr_pow_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 chiK_pow_eq_one_or_neg_one_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_functional_equation_exponentSeries_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 chiK_pow_eq_one_or_neg_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 prod_deltaE_eq_rootDiscr_pow_step8 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eval_derivative_cyclotomic_dvd_q₁_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 chiK_pow_eq_one_or_neg_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_exponent_tsum_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 apply_Phi_eq_Phi_placePerm_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 prod_deltaE_eq_rootDiscr_pow_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 star_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 apply_Phi_eq_Phi_placePerm_step4 ok 
+step 300 norm_le_one_step8 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 star_betaKInE_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 prod_deltaE_eq_rootDiscr_pow_step9 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 prod_deltaE_eq_rootDiscr_pow_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 summable_smul_X_pow_mul_X_pow_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 betaKInE_mem_or_star_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 expSubst_negLogThetaPart_sub_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 apply_Phi_eq_Phi_placePerm_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 map_differentIdeal_eq_span_sqrtNegDInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 inv_alpha_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 summable_smul_X_pow_mul_X_pow_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 inv_alpha_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 adjoin_betaKInE_zetaInt_eq_top_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 betaKInE_mem_or_star_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 map_differentIdeal_eq_span_sqrtNegDInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 inv_alpha_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 adjoin_betaKInE_zetaInt_eq_top_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eq_of_smul_eq_or_smul_eq_star_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_mem_multiSeriesRing_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 star_betaKInE_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 pderiv_mem_multiSeriesRing_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 star_betaKInE_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_chiFin_alpha_pow_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 pderiv_mem_multiSeriesRing_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 star_betaKInE_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 chiK_pow_eq_one_or_neg_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 chiK_pow_eq_one_or_neg_one_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 sum_mul_conj_mem_quadInt_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_functional_equation_exponentSeries_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 map_differentIdeal_eq_span_sqrtNegDInE_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 pderiv_mem_multiSeriesRing_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 chiK_pow_eq_one_or_neg_one_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_gal_vacuumRoot_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_gal_vacuumRoot_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_mem_multiSeriesRing_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_mem_multiSeriesRing_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_chiFin_alpha_pow_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 sum_mul_conj_mem_quadInt_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 eval_derivative_cyclotomic_dvd_q₁_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 rescale_mem_multiSeriesRing_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 prod_deltaE_eq_rootDiscr_pow_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_gal_vacuumRoot_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_unit_prod_phi_eq_one_and_mul_star_eq_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_periodFactor_mul_conj_le_one_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_periodFactor_mul_conj_le_one_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_periodFactor_mul_conj_le_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 prod_deltaE_eq_rootDiscr_pow_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_unit_prod_phi_eq_one_and_mul_star_eq_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_norm_adeleExtension_alpha_mul_eq_one_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_iota_vacuumRoot_step1 ok 
+step 0 norm_iota_periodFactor_eq_one_step1 ok 
+step 0 norm_periodFactor_mul_conj_le_one_step6 ok 
+step 0 norm_periodFactor_mul_conj_le_one_step5 ok 
+step 300 prod_deltaE_eq_rootDiscr_pow_step9 ok 
+step 0 sum_mul_conj_mem_quadInt_step2 FAIL uses sorry
+step 300 prod_deltaE_eq_rootDiscr_pow_step2 FAIL uses sorry; uses sorry
+step 0 inv_alpha_mem_step1 ok 
+step 300 prod_deltaE_eq_rootDiscr_pow_step3 FAIL uses sorry; uses sorry
+step 0 norm_gal_vacuumRoot_step8 ok 
+step 300 prod_deltaE_eq_rootDiscr_pow_step7 FAIL uses sorry; failed when checked alone: 
+step 0 norm_iota_periodFactor_eq_one_step3 ok 
+step 0 ideleAbs_alpha_eq_prod_step3 ok 
+step 300 betaKInE_mem_or_star_mem_step4 ok 
+step 0 norm_iota_periodFactor_eq_one_step4 ok 
+step 300 eval_derivative_cyclotomic_dvd_q₁_step5 FAIL uses sorry; failed when checked alone: 
+step 300 prod_deltaE_eq_rootDiscr_pow_step6 ok 
+step 300 inv_alpha_mem_step2 ok 
+step 0 taylorAtZero_prod_comp_mul_step3 ok 
+step 300 betaKInE_mem_or_star_mem_step1 ok 
+step 300 prod_deltaE_eq_rootDiscr_pow_step8 ok 
+step 0 span_vacuumRoot_eq_step6 ok 
+step 0 eq_zero_of_jetSeries_eq_zero_step2 FAIL uses sorry
+step 0 ideleAbs_alpha_eq_prod_step8 ok 
+step 0 ideleAbs_alpha_eq_prod_step9 ok 
+step 0 eq_zero_of_jetSeries_eq_zero_step5 FAIL uses sorry
+step 0 norm_map_selfDualAddChar_step2 ok 
+step 0 finiteImage_coe_mem_step2 ok 
+step 0 norm_map_selfDualAddChar_step3 ok 
+step 0 span_vacuumRoot_eq_step3 FAIL uses sorry
+step 300 inv_alpha_mem_step4 ok 
+step 0 norm_map_selfDualAddChar_step4 ok 
+step 300 adjoin_betaKInE_zetaInt_eq_top_step2 ok 
+step 300 betaKInE_mem_or_star_mem_step3 FAIL uses sorry; failed when checked alone: 
+step 0 finiteImage_coe_mem_step1 ok 
+step 300 betaKInE_mem_or_star_mem_step5 FAIL uses sorry; uses sorry
+step 0 finiteImage_coe_mem_step3 ok 
+step 300 inv_alpha_mem_step1 ok 
+step 300 inv_alpha_mem_step3 ok 
+step 0 resolutionLinearForm_realImage_step1 ok 
+step 0 resolutionLinearForm_realImage_step3 ok 
+step 300 pderiv_mem_multiSeriesRing_step1 ok 
+step 300 exists_chiFin_alpha_pow_mem_step2 FAIL uses sorry
+step 300 pderiv_mem_multiSeriesRing_step2 ok 
+step 300 eq_of_smul_eq_or_smul_eq_star_step1 FAIL uses sorry
+step 300 pderiv_mem_multiSeriesRing_step3 ok 
+step 300 sum_mul_conj_mem_quadInt_step4 ok 
+step 300 exists_norm_adeleExtension_alpha_mul_eq_one_step1 ok 
+step 0 span_vacuumRoot_eq_step1 FAIL uses sorry; failed when checked alone: 
+step 300 sum_mul_conj_mem_quadInt_step3 ok 
+step 0 taylorAtZero_prod_comp_mul_step4 FAIL uses sorry; failed when checked alone: 
+step 0 entireTheta_zero_step1 ok 
+step 0 normalizedShift_prod_comp_of_mem_lattice_step5 ok 
+step 0 entireTheta_zero_step3 ok 
+step 300 norm_gal_vacuumRoot_step2 ok 
+step 300 exists_chiFin_alpha_pow_mem_step3 ok 
+step 300 adjoin_betaKInE_zetaInt_eq_top_step5 FAIL uses sorry
+step 300 norm_gal_vacuumRoot_step5 ok 
+step 300 eq_of_smul_eq_or_smul_eq_star_step2 ok 
+step 0 span_vacuumRoot_eq_step5 ok 
+step 300 norm_gal_vacuumRoot_step3 ok 
+step 0 norm_pow_succ_div_mul_piPrimeInt_step9 ok 
+step 0 mul_sum_mul_conj_mem_lattice_step3 ok 
+step 0 eq_zero_of_jetSeries_eq_zero_step4 FAIL uses sorry; failed when checked alone: 
+step 0 mvPowerSeries_eq_of_forall_line_step4 ok 
+step 0 norm_pow_succ_div_mul_piPrimeInt_step8 ok 
+step 300 exists_norm_adeleExtension_alpha_mul_eq_one_step4 ok 
+step 0 mvPowerSeries_eq_of_forall_line_step5 ok 
+step 0 taylor_line_eq_subst_jetSeries_step1 ok 
+step 0 exists_isResolutionProduct_of_isTightFrame_step4 ok 
+step 300 exists_unit_prod_phi_eq_one_and_mul_star_eq_step7 ok 
+step 300 sum_mul_conj_mem_quadInt_step2 FAIL uses sorry; uses sorry
+step 300 norm_gal_vacuumRoot_step7 FAIL uses sorry
+step 0 exists_isResolutionProduct_of_isTightFrame_step1 ok 
+step 0 exists_isResolutionProduct_of_isTightFrame_step3 ok 
+step 300 exists_unit_prod_phi_eq_one_and_mul_star_eq_step3 FAIL uses sorry
+step 0 norm_iota_apply_le_one_step3 ok 
+step 300 norm_periodFactor_mul_conj_le_one_step1 ok 
+step 300 norm_periodFactor_mul_conj_le_one_step4 ok 
+step 0 mul_sum_mul_conj_mem_lattice_step2 ok 
+step 0 taylor_line_eq_subst_jetSeries_step5 ok 
+step 0 mul_sum_mul_conj_mem_lattice_step1 ok 
+step 0 iteratedDeriv_integral_exp_mul_realVac_step6 ok 
+step 0 rescale_mem_range_of_mem_multiSeriesRing_step2 ok 
+step 300 exists_unit_prod_phi_eq_one_and_mul_star_eq_step2 FAIL uses sorry
+step 0 norm_pow_sub_conj_partner_le_step2 ok 
+step 300 norm_gal_vacuumRoot_step8 ok 
+step 300 norm_iota_vacuumRoot_step1 ok 
+step 0 dvd_pow_sub_sum_partner_step4 ok 
+step 300 norm_gal_vacuumRoot_step6 FAIL uses sorry; failed when checked alone: 
+step 0 dvd_subst_coupling_step1 ok 
+step 0 dvd_subst_coupling_step2 ok 
+step 0 rescale_mem_range_of_mem_multiSeriesRing_step6 FAIL uses sorry
+step 300 norm_gal_vacuumRoot_step9 FAIL uses sorry; uses sorry
+step 0 minorProd_eq_sum_step2 ok 
+step 0 jet_columnDetProd_subst_step5 ok 
+step 300 norm_iota_vacuumRoot_step3 FAIL uses sorry
+step 300 norm_iota_periodFactor_eq_one_step4 ok 
+step 0 jet_columnDetProd_subst_step3 ok 
+step 0 jet_columnDetProd_subst_step7 ok 
+step 0 exists_isResolutionProduct_of_isTightFrame_step6 ok 
+step 300 norm_iota_vacuumRoot_step2 FAIL uses sorry
+step 0 dvd_pow_sub_sum_partner_step3 FAIL uses sorry; failed when checked alone: 
+step 300 exists_unit_prod_phi_eq_one_and_mul_star_eq_step4 FAIL uses sorry; failed when checked alone: 
+step 300 ideleAbs_alpha_eq_prod_step2 ok 
+step 300 finiteImage_coe_mem_step3 ok 
+step 0 jet_columnDetProd_subst_step8 ok 
+step 300 ideleAbs_alpha_eq_prod_step3 ok 
+step 300 finiteImage_coe_mem_step1 ok 
+step 0 jet_columnDetProd_subst_step10 ok 
+step 0 norm_jet_columnDetProd_subst_step4 ok 
+step 300 ideleAbs_alpha_eq_prod_step9 ok 
+step 300 norm_periodFactor_mul_conj_le_one_step3 ok 
+step 0 mul_tsum_deductionAt_step1 ok 
+step 0 dvd_pow_sub_sum_partner_step5 ok 
+step 0 norm_jet_columnDetProd_subst_step7 ok 
+step 0 mul_tsum_deductionAt_step3 ok 
+step 0 mul_tsum_deductionAt_step4 ok 
+step 0 mul_tsum_deductionAt_step5 ok 
+step 0 norm_jet_columnDetProd_subst_step5 ok 
+step 0 exists_norm_schurJet_le_norm_jet_minorProd_step2 ok 
+step 0 exists_norm_schurJet_le_norm_jet_minorProd_step4 ok 
+step 0 exists_norm_schurJet_le_norm_jet_minorProd_step8 ok 
+step 300 norm_periodFactor_mul_conj_le_one_step9 ok 
+step 0 dvd_sum_subst_sub_couplingSum_step1 ok 
+step 0 exists_hasNormalForm_step4 ok 
+step 300 eq_zero_of_jetSeries_eq_zero_step3 FAIL uses sorry
+step 300 finiteImage_coe_mem_step2 ok 
+step 0 exists_hasNormalForm_step6 ok 
+step 300 norm_iota_periodFactor_eq_one_step3 ok 
+step 300 span_vacuumRoot_eq_step4 ok 
+step 300 taylorAtZero_prod_comp_mul_step2 FAIL uses sorry
+step 0 exists_norm_schurJet_le_norm_jet_minorProd_step3 ok 
+step 300 span_vacuumRoot_eq_step3 FAIL uses sorry
+step 300 ideleAbs_alpha_eq_prod_step7 FAIL uses sorry
+step 0 dvd_subst_coupling_step7 ok 
+step 0 norm_jet_minorProd_le_of_isChargeExponent_step1 ok 
+step 300 taylorAtZero_prod_comp_mul_step3 ok 
+step 300 norm_iota_periodFactor_eq_one_step1 ok 
+step 300 span_vacuumRoot_eq_step6 ok 
+step 300 norm_map_selfDualAddChar_step2 ok 
+step 300 ideleAbs_alpha_eq_prod_step8 ok 
+step 0 norm_jet_minorProd_le_of_isChargeExponent_step5 ok 
+step 0 norm_jet_minorProd_le_of_isChargeExponent_step8 ok 
+step 300 ideleAbs_alpha_eq_prod_step6 FAIL uses sorry
+step 0 norm_jet_minorProd_le_of_isChargeExponent_step7 ok 
+step 300 eq_zero_of_jetSeries_eq_zero_step4 FAIL uses sorry; failed when checked alone: 
+step 300 taylorAtZero_prod_comp_mul_step5 FAIL uses sorry; failed when checked alone: 
+auditing 269 records
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step4 ok 
+step 0 norm_le_one_step9 ok 
+step 300 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step2 ok 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step2 ok 
+step 0 norm_le_one_step7 ok 
+step 0 exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step3 ok 
+step 0 norm_coeff_exponentSeries_eq_one_step4 ok 
+step 0 exists_congruencePart_eq_smul_formalParam_pow_add_step6 FAIL uses sorry
+step 300 norm_coeff_taylorVia_translatedX_eq_one_step5 FAIL uses sorry
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step1 ok 
+step 0 dvd_coeff_subst_couplingSum_step4 ok 
+step 300 norm_coeff_exponentSeries_eq_one_step5 ok 
+step 300 exists_negLogTheta_frobenius_congruence_step4 ok 
+step 300 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4 FAIL uses sorry
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 ok 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step6 FAIL uses sorry
+step 300 derivative_derivative_taylorVia_translatedX_step3 ok 
+step 0 norm_le_one_step4 ok 
+step 0 dvd_coeff_subst_couplingSum_step1 ok 
+step 300 norm_le_one_step7 ok 
+step 300 jetSeries_mul_eq_rescale_step3 FAIL uses sorry
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step10 FAIL uses sorry
+step 300 norm_piPrime_mul_coeff_negLogTheta_le_one_step3 FAIL uses sorry
+step 300 exists_negLogTheta_frobenius_congruence_step3 ok 
+step 0 coe_sqrtNegDInE_step1 ok 
+step 300 norm_le_one_step9 ok 
+step 300 norm_coeff_exponentSeries_eq_one_step4 ok 
+step 300 norm_le_one_step4 ok 
+step 300 exists_rescale_theta_eq_pow_mul_one_add_smul_step7 FAIL uses sorry; failed when checked alone: 
+step 0 coe_sqrtNegDInE_step3 ok 
+step 0 apply_Phi_eq_Phi_placePerm_step6 ok 
+step 300 exists_congruencePart_eq_smul_formalParam_pow_add_step6 FAIL uses sorry; failed when checked alone: 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 ok 
+step 0 exists_functional_equation_exponentSeries_step2 ok 
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step5 ok 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step1 ok 
+step 0 exists_functional_equation_exponentSeries_step7 ok 
+step 0 exists_functional_equation_exponentSeries_step9 ok 
+step 0 exists_seriesToCp_eq_exponentSeries_of_ramified_step4 ok 
+step 0 dvd_coeff_subst_couplingSum_step10 FAIL uses sorry; failed when checked alone: 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step5 ok 
+step 300 rescale_subst_linearSeries_eq_subst_smul_step1 ok 
+step 0 star_zetaInt_pow_mul_zetaInt_pow_eq_one_step3 ok 
+step 0 apply_Phi_eq_Phi_placePerm_step2 ok 
+step 300 dvd_coeff_subst_couplingSum_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_functional_equation_exponentSeries_step8 ok 
+step 0 expSubst_negLogThetaPart_sub_mem_step2 ok 
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step3 ok 
+step 300 expSubst_negLogThetaPart_sub_mem_step9 ok 
+step 300 dvd_coeff_subst_couplingSum_step1 ok 
+step 0 summable_smul_X_pow_mul_X_pow_step6 ok 
+step 0 map_differentIdeal_eq_span_sqrtNegDInE_step2 ok 
+step 300 norm_le_one_step2 ok 
+step 0 star_betaKInE_step2 ok 
+step 300 coe_sqrtNegDInE_step3 ok 
+step 300 coe_sqrtNegDInE_step1 ok 
+step 300 exists_seriesToCp_eq_exponentSeries_of_ramified_step6 ok 
+step 0 chiK_pow_eq_one_or_neg_one_step2 ok 
+step 0 chiK_pow_eq_one_or_neg_one_step3 ok 
+step 0 chiK_pow_eq_one_or_neg_one_step4 ok 
+step 300 star_sqrtNegDInE_step1 ok 
+step 300 expSubst_negLogThetaPart_sub_mem_step6 ok 
+step 300 apply_Phi_eq_Phi_placePerm_step1 ok 
+step 300 rescale_subst_linearSeries_eq_subst_smul_step3 FAIL uses sorry; failed when checked alone: 
+step 0 prod_deltaE_eq_rootDiscr_pow_step8 ok 
+step 0 prod_deltaE_eq_rootDiscr_pow_step5 FAIL uses sorry

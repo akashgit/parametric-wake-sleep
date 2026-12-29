@@ -1,0 +1,31 @@
+det2: 392 steps unproved in cycle 0; sample 30, 0 done
+thetaOnRealData_boxProd_eq_mul_step3 failed :301:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+norm_poincare_period_sub_le_step9 OPUS OK
+exists_centreCoeff_eq_mul_of_isPeriodIdentity_step5 OPUS OK
+eval_eq_zero_of_rotation_fixed_step7 OPUS OK
+sum_mul_addChar_lift_eq_zero_step4 OPUS OK
+exists_slice_eq_smul_realPairWeil_step1 failed :217:40: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been re
+pairWeil_localDatum_of_mem_supportedOn_step5 failed :102:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+mem_map_sum_iff_fixes_cols_step1 OPUS OK
+exists_linear_factor_step8 OPUS OK
+exists_linear_factor_step3 OPUS OK
+eval_eq_zero_of_rotation_fixed_step1 OPUS OK
+exists_isSchwartzVector_exchangeSection_step2 OPUS OK
+coordMatrix_mul_fromBlocks_eq_fromCols_step2 failed :122:5: error: Tactic `simp` failed with a nested error:
+lineVector_isotropic_step2 OPUS OK
+exists_eq_firstCols_step2 OPUS OK
+match_mul_stdColDatum_translate_step7 failed :145:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+eq_zero_of_petersson_translate_eq_zero_step2 failed :360:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+exists_hasPosMellinTransform_mulVec_eq_smul_step4 OPUS OK
+New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step2 OPUS OK
+gridChar_det_step5 failed :351:51: error: unsolved goals
+homSlice_pairWeil_stabilizer_mul_step2 OPUS OK
+exists_stdRowDatum_eq_stdDatum_step1 failed :122:5: error: `grind` failed
+norm_dsKernel_mul_pow_le_step4 failed :339:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_rowColExchangeIdentity_sum_step5 failed :483:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+gridModulus_one_ideal_step2 failed :90:26: error: Tactic `aesop` failed, made no progress
+exists_linear_partialMean_step6 OPUS OK
+invOnUnits_det_eq_resChar_det_step2 OPUS OK
+hasSum_integral_translates_step1 failed :138:39: error: unsolved goals; :105:0: error: (deterministic) timeout at `whnf`, maximum number of 
+thetaLarge_mul_of_mem_stdLevel_step2 failed :162:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_isEquivariantLift_eq_thetaLarge_sub_smul_step4 failed :326:9: error: Type mismatch; :327:17: error: Type mismatch; :328:47: error: Application type mismat

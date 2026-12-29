@@ -1,0 +1,82 @@
+54 unsolved steps in ladders with <= 2 left
+coeff_mul_C_sub_X_mul_C_of_notMem_step3 sub-ladder ok 4 1 
+coeff_mul_C_sub_X_mul_C_of_notMem_step2 sub-ladder ok 3 1 
+eq_of_complexEmbeddingOf_localChart_eq_step3 sub-ladder ok 3 1 
+commute_familyCoeff_step2 sub-ladder ok 5 1 
+map_valMinAbs_eq_zero_of_shift_step2 sub-ladder ok 4 1 
+map_valMinAbs_eq_zero_of_shift_step4 sub-ladder ok 3 1 
+localFormRep_apply_eq_lineRep_step3 sub-ladder ok 3 1 
+isSMulRegular_integralEnd_step4 sub-ladder ok 3 1 
+eq_of_complexEmbeddingOf_localChart_eq_step4 sub-ladder ok 4 1 
+tateTwist_smul_step3 sub-ladder ok 5 1 
+commute_of_mem_localOperators_of_ne_step3 sub-ladder ok 3 1 
+heckeEigenvalues_mem_heckeAlgebra_step2 sub-ladder ok 3 1 
+notMem_bPlaces_of_short_arc_step3 sub-ladder ok 3 1 
+avatar_conjGal_mul_avatar_step4 sub-ladder ok 3 1 
+isLabelledAt_avatar_step2 sub-ladder ok 4 1 
+heckeEigenvalues_mem_heckeAlgebra_step1 sub-ladder ok 3 1 
+tamePart_eq_one_of_isChosen_step1 sub-ladder ok 3 1 
+avatar_conjGal_mul_avatar_step5 sub-ladder ok 3 1 
+typeProjection_eq_self_of_mem_range_step1 sub-ladder ok 3 1 
+isChosen_levelPlaces_chosenPlace_step1 sub-ladder ok 3 1 
+tamePart_eq_one_of_isChosen_step3 sub-ladder ok 3 1 
+isLabelledAt_avatar_step3 sub-ladder ok 3 1 
+range_typeProjection_mem_invtSubmodule_step3 sub-ladder ok 3 1 
+orthogonal_mem_invtSubmodule_heckePolyOnForms_step3 sub-ladder ok 3 1 
+typeProjection_eq_self_of_mem_range_step2 sub-ladder FAIL 3 2 line 2: (lean.synthInstanceFailed): failed to synthesize instance of type class;
+frequently_isSplit_notMem_places_step1 sub-ladder ok 4 1 
+exists_norm_apply_eq_smul_step2 sub-ladder ok 7 1 
+eventually_lattice_unique_step4 sub-ladder ok 3 1 
+orthogonal_mem_invtSubmodule_heckePolyOnForms_step4 sub-ladder ok 4 1 
+normalizingAvatar_eq_of_isFrob_inv_step3 sub-ladder ok 3 1 
+trivialLift_mem_range_typeProjection_step2 sub-ladder ok 4 1 
+frequently_isSplit_notMem_places_step2 sub-ladder ok 4 2 
+comp_mem_ribetCocyclesIn_iff_step1 sub-ladder ok 5 1 
+idOrConjInv_mem_inertiaAbove_step2 sub-ladder ok 3 1 
+valuation_pow_sub_one_lt_one_of_isFrob_step4 sub-ladder ok 6 1 
+isLiftSetting_descentPair_step1 sub-ladder ok 3 2 
+count_jumps_comp_star_step4 sub-ladder ok 3 2 
+isSplit_twistPlace_step2 sub-ladder ok 3 1 
+twist_avatar_step2 sub-ladder ok 6 1 
+isSplit_twistPlace_step3 sub-ladder ok 3 1 
+twist_avatar_step4 sub-ladder ok 3 1 
+notMem_bPlaces_of_short_arc_step2 sub-ladder ok 3 1 
+isConjSelfDual_of_attached_step4 sub-ladder ok 3 2 
+exists_isInertiaSpectrum_chosenPlace_step5 sub-ladder ok 3 1 
+exists_unit_rows_mem_tiedRows_step1 sub-ladder ok 3 1 
+tateTwist_smul_step4 sub-ladder ok 3 1 
+invAvatar_eq_of_isTameExponent_step3 sub-ladder ok 3 1 
+continuous_cyclotomicInv_step3 sub-ladder ok 6 1 
+commute_heckeAction_residueRep_step4 sub-ladder ok 3 1 
+exists_ringHom_comp_eq_algebraMap_step1 sub-ladder ok 3 1 
+transfer_firstEntry_diagGL_step9 sub-ladder ok 3 1 
+continuous_cyclotomicInv_step4 sub-ladder ok 7 1 
+commute_heckeAction_residueRep_step1 sub-ladder FAIL 4 2 line 37: : Application type mismatch: The argument; line 37: (lean.synthInstance
+eventually_lattice_unique_step3 sub-ladder ok 7 2 
+DONE
+0 unsolved steps in ladders with <= 2 left
+DONE
+15 unsolved steps in ladders with <= 2 left
+exists_mul_eq_algebraMap_det_step4 sub-ladder ok 3 1 
+det_reduceGL_step3 sub-ladder ok 3 1 
+exists_mul_eq_algebraMap_det_step6 sub-ladder ok 3 1 
+isSymmetric_typeProjection_step2 sub-ladder ok 3 1 
+det_reduceGL_step1 sub-ladder ok 4 1 
+heckeAction_mul_norm_mul_eq_zero_step1 sub-ladder ok 3 1 
+isSymmetric_typeProjection_step1 sub-ladder ok 4 1 
+add_conjGal_mem_evenClasses_step2 sub-ladder ok 3 1 
+add_conjGal_mem_evenClasses_step1 sub-ladder ok 5 1 
+exists_algHom_step1 sub-ladder ok 3 1 
+exists_algHom_step6 sub-ladder FAIL 3 2 line 10: : type expected, got; line 17: (lean.unknownIdentifier): Unknown identi
+normalisedRep_quadratic_on_inertia_step2 sub-ladder ok 3 1 
+mem_parahoricEigenspace_det_step3 sub-ladder ok 4 2 
+normalisedRep_quadratic_on_inertia_step3 sub-ladder FAIL 3 2 line 3: : Application type mismatch: The argument; line 26: (lean.unknownIdentif
+heckeAction_mul_norm_mul_eq_zero_step2 sub-ladder ok 7 1 
+DONE
+5 unsolved steps in ladders with <= 2 left
+mem_parahoricEigenspace_det_step2 sub-ladder ok 3 1 
+exists_mul_eq_algebraMap_det_step7 sub-ladder ok 4 1 
+det_reduceGL_step4 sub-ladder ok 5 1 
+exists_algHom_step7 sub-ladder ok 3 2 
+isRepOfType_of_hasProductLabel_step6 sub-ladder ok 3 1 
+DONE

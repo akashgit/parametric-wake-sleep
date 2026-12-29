@@ -13,7 +13,7 @@ A theorem is solved by the system when every step has an apprentice proof and Op
 Targets: theorems of the test files (15-28) that Opus failed in its original 2 rounds (opus.jsonl), with the 12
 whole-library BM25 statements of the best Opus-alone arm (idx_fresh_bm25.jsonl, field `top`).
 """
-import concurrent.futures as cf, json, os, re, sys, threading
+import concurrent.futures as cf, json, os, re, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpwake as B
 S = B.S
@@ -98,6 +98,9 @@ def validate(prefix, steps, t, asm):
     errs = errors_after(out, first)
     if rc != 0 and not errs and not errors_after(out, 0): return False, f"INFRA lean exited {rc} without errors (killed?)"
     if errs: return False, "; ".join(f"line {l - first + 1}: {e.split(': error', 1)[-1][:300]}" for l, e in errs[:6])
+    thm = src[:src.rindex(t["stmt"])].count("\n") + 1           # the steps may use sorry; the theorem itself may not (`apply?`, `stop`, `hint` admit silently)
+    if any(int(m.group(1)) >= thm for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out)):
+        return False, f"line {thm - first + 1}: the theorem's proof is incomplete (a tactic such as `apply?` closed a goal with `sorry`); every goal must be closed"
     return True, ""
 
 
@@ -155,15 +158,21 @@ def teach2(rd):
     """Adaptive teacher: for valid ladders with at most --max-left unsolved steps, Opus breaks each unsolved step into a
     sub-ladder (same brief, the step plays the theorem). Records keyed (key, step) -> teach2.jsonl."""
     tasks, order, I, fb, key, targets = load(rd); T = {key(t): t for t in tasks}
-    L = [r for r in map(json.loads, open(f"{rd}/teach.jsonl")) if r.get("ok")]; P = solved_steps(rd); ml = B.arg("--max-left", 2)
+    L = [r for r in map(json.loads, open(f"{rd}/teach.jsonl")) if r.get("ok")]; ml = B.arg("--max-left", 2)
     out = f"{rd}/teach2.jsonl"; done, prev = set(), {}
     for x in (map(json.loads, open(out)) if os.path.exists(out) else []):      # an answer whose check died (INFRA) is re-checked, not re-bought
         if x.get("ok") or not x.get("why", "").startswith("INFRA"): done.add((x["key"], x["step"]))
         elif x.get("steps") and x.get("assembly"): prev[(x["key"], x["step"])] = x
-    jobs = []
-    for r in L:
-        left = [i for i, (nm, _) in enumerate(r["steps"]) if nm not in P.get(r["key"], {})]
-        if 0 < len(left) <= ml: jobs += [(r, i) for i in left if (r["key"], r["steps"][i][0]) not in done]
+    # --arms app,frozen,retr: a step is re-planned when it is stuck for ANY arm (ladder with 1..ml steps left for that arm), and every
+    # arm practises every sub-ladder. Keyed on the trained arm alone, the teacher would aim only at its stuck points (unfair to controls).
+    jobs, seen = [], set()
+    for a in B.arg("--arms", "app").split(","):
+        P = solved_steps(rd, arm=a)
+        for r in L:
+            left = [i for i, (nm, _) in enumerate(r["steps"]) if nm not in P.get(r["key"], {})]
+            if 0 < len(left) <= ml:
+                for i in left:
+                    if (r["key"], r["steps"][i][0]) not in done and (r["key"], i) not in seen: seen.add((r["key"], i)); jobs.append((r, i))
     print(f"{len(jobs)} unsolved steps in ladders with <= {ml} left", flush=True); lock = threading.Lock()
 
     def one(job):
@@ -215,15 +224,37 @@ def practice(rd, cycle):
             pr = par[s2["key"]]; i = [nm for nm, _ in pr["steps"]].index(s2["step"])
             L.append(dict(key=s2["key"] + "##" + s2["step"], name=s2["step"], steps=s2["steps"], parent=s2["key"], pre_steps=pr["steps"][:i]))
     jobs = [(r, i) for r in L for i, (nm, _) in enumerate(r["steps"]) if (r["key"], nm) not in solved and (r["key"], nm) not in tried]
+    if B.arg("--shard", ""):         # "i/n": this process takes every n-th step (several servers on one run and cycle, disjoint)
+        import zlib; si, sn = map(int, B.arg("--shard", "").split("/"))     # by a stable hash of the step, not list position (processes start at different times)
+        jobs = [(r, i) for r, i in jobs if zlib.crc32((r["key"] + "|" + r["steps"][i][0]).encode()) % sn == si]
+    if B.arg("--steps-list", ""):    # only these (key, step) pairs, e.g. a redo of voided records
+        keep = {(x["key"], x["step"]) for x in map(json.loads, open(B.arg("--steps-list", "")))}; jobs = [(r, i) for r, i in jobs if (r["key"], r["steps"][i][0]) in keep]
+    if "--reverse" in sys.argv: jobs = jobs[::-1]    # a second worker on the same shard starts from the other end (tried_since_start dedupes)
     K = B.arg("--retrieve", 0)      # control "text instead of weights": the K most similar verified proofs (BM25 on statements) go in the prompt
     if K:
         sys.path.insert(0, "/tmp/pc/idx"); from common import SparseBM25
         EX = [json.loads(l)["response"] for l in open(B.arg("--retrieve-data", ""))]      # the very data the trained helper learned from
         BM = SparseBM25([e.split(":=")[0] for e in EX])
     print(f"cycle {cycle} arm {arm}: {len(L)} valid ladders, {len(jobs)} unsolved steps to try", flush=True); lock = threading.Lock()
+    if jobs and not served(arm): print(f"ABORT: {arm} is not served at {B.ARMS[arm]['url']}", flush=True); sys.exit(2)
+    dead = dict(run=0, stop=False); par = B.arg("--par", 12)      # fail fast: many empty replies in a row = the server died mid-run
+    seen = dict(pos=os.path.getsize(sp) if os.path.exists(sp) else 0, t=time.time(), tried=set())
+    def tried_since_start(k, nm):     # another process on the same run and cycle (a second pass, an early run) may have done it meanwhile
+        with lock:
+            if time.time() - seen["t"] > 30 and os.path.exists(sp):
+                with open(sp) as f:
+                    f.seek(seen["pos"]); chunk = f.read(); chunk = chunk[:chunk.rfind("\n") + 1]; seen["pos"] += len(chunk.encode())
+                for l in chunk.splitlines():
+                    try: x = json.loads(l)
+                    except Exception: continue
+                    if x["cycle"] == cycle and not x["why"].startswith(("INFRA", "EXC")): seen["tried"].add((x["key"], x["step"]))
+                seen["t"] = time.time()
+            return (k, nm) in seen["tried"]
 
     def one(job):
+        if dead["stop"]: return
         r, i = job; root = r.get("parent", r["key"]); t = T[root]; nm, stmt = r["steps"][i]
+        if tried_since_start(r["key"], nm): return
         try:
             prefix, _ = context(t, tasks, order); lib = libtext(I, fb[root]["top"])
             before = (r.get("pre_steps") or []) + r["steps"][:i]
@@ -231,21 +262,37 @@ def practice(rd, cycle):
             prompt = step_prompt(lib, ctx, nm, stmt)
             if K:
                 import numpy as np
-                top = [EX[j] for j in np.argsort(-BM.scores(stmt), kind="stable")[:K]]
+                own = re.sub(r"\s+", " ", stmt.split(":=")[0]).strip()       # never retrieve a proof of this very statement (the round-2 leak:
+                top = [EX[j] for j in np.argsort(-BM.scores(stmt), kind="stable")[:K + 8]     # the trained arm's proof of a step the retrieval
+                       if own not in re.sub(r"\s+", " ", EX[j])][:K]                           # arm had not proved was handed to it)
                 prompt = "Verified proofs of similar statements from this development (for reference):\n\n" + "\n\n".join(top) + "\n\n" + prompt
-            outs = B.prover(arm, prompt, n); proofs = [B.extract(o, nm) for o in outs]
+            outs = B.prover(arm, prompt, n)
+            if not any((o or "").strip() for o in outs):     # dead server / missing tunnel: never a failure of the prover (round-1 bug)
+                raise RuntimeError("INFRA: no prover output")
+            proofs = [B.extract(o, nm) for o in outs]
             res = B.check(dict(name=nm, stmt=stmt), ctx, proofs)
             good = [proofs[j] for j, (ok, _) in enumerate(res) if ok]
             rec = dict(key=r["key"], step=nm, idx=i, cycle=cycle, arm=arm, ok=bool(good), npass=len(good), n=n,
                        proof=min(good, key=S.size) if good else None, proofs=sorted(set(p.strip() for p in good), key=S.size)[:8], why="" if good else (res[0][1] if res else "")[:200], prompt=prompt, stmt=stmt)
         except Exception as e:
-            rec = dict(key=r["key"], step=nm, idx=i, cycle=cycle, arm=arm, ok=False, npass=0, n=n, proof=None, why=f"EXC {e}"[:200])
+            w = str(e) if str(e).startswith("INFRA") else f"EXC {e}"
+            rec = dict(key=r["key"], step=nm, idx=i, cycle=cycle, arm=arm, ok=False, npass=0, n=n, proof=None, why=w[:200])
         with lock:
             with open(sp, "a") as f: f.write(json.dumps(rec) + "\n")
             print(cycle, r.get("name", ""), nm, "OK" if rec["ok"] else "-", rec["npass"], flush=True)
+            dead["run"] = dead["run"] + 1 if rec["why"].startswith("INFRA: no prover output") else 0
+            if dead["run"] >= max(8, 2 * par): dead["stop"] = True
 
-    with cf.ThreadPoolExecutor(B.arg("--par", 12)) as ex: list(ex.map(one, jobs))
+    with cf.ThreadPoolExecutor(par) as ex: list(ex.map(one, jobs))
+    if dead["stop"]: print(f"ABORT: {dead['run']} prover calls in a row returned nothing ({arm})", flush=True); sys.exit(3)
     print("DONE", flush=True)
+
+
+def served(arm):
+    """Is the arm's model listed by its server? (a missing tunnel or a dead server made round 1 of g1 record 0 proofs as failures)"""
+    import urllib.request
+    try: return any(m["id"] == B.ARMS[arm]["model"] for m in json.load(urllib.request.urlopen(B.ARMS[arm]["url"] + "/models", timeout=15))["data"])
+    except Exception: return False
 
 
 def assemble(rd):
@@ -274,11 +321,13 @@ def assemble(rd):
                 for x, xs in s2["steps"]: steps.append((x, xs)); alts[x] = sp[x][1]
                 steps.append((nm, st)); alts[nm] = [s2["assembly"]]; how.append("s")
         choice = {nm: 0 for nm, _ in steps}; sig = "".join(how)
+        rnd = max([P[k][nm][0] % 100 for nm, _ in r["steps"] if nm in P.get(k, {})] +              # round in which the last needed step was
+                  [P[k + "##" + nm][x][0] % 100 for nm, _ in r["steps"] if nm not in P.get(k, {}) for x, _ in via_sub(k, nm)["steps"]] + [0])   # first solved (0 = cycle 0)
         for attempt in range(7):
             proofs = {nm: alts[nm][choice[nm]] for nm, _ in steps}
             src, first = ladder_src(prefix, steps, t, r["assembly"], proofs)
             rc, out = B.lean(src)
-            errs = errors_after(out, first); sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses 'sorry'", out) if int(m.group(1)) >= first]
+            errs = errors_after(out, first); sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out) if int(m.group(1)) >= first]
             ok = rc == 0 and not errs and not sor and not out.startswith("error: timeout")
             if ok or not errs: break
             line, bad = first, None                       # which step holds the first error?
@@ -288,7 +337,7 @@ def assemble(rd):
                 line += n_lines + 1
             if bad is None or choice[bad] + 1 >= len(alts[bad]): break
             choice[bad] += 1
-        rec = dict(key=k, name=t["name"], ok=ok, sig=sig, sub_steps=sig.count("s"), retries=attempt,
+        rec = dict(key=k, name=t["name"], ok=ok, sig=sig, sub_steps=sig.count("s"), retries=attempt, round=rnd, arm=arm,
                    why="" if ok else (out[-300:] if not errs else errs[0][1][:300]), src=src[src.find(steps[0][1][:40]):] if ok else None)
         with open(outp, "a") as f: f.write(json.dumps(rec) + "\n")
         print(t["name"], "SYSTEM PROOF" if ok else "assembly failed", f"(retries {attempt})", flush=True)
@@ -336,13 +385,14 @@ def audit(rd):
     tasks, order, I, fb, key, targets = load(rd); T = {key(t): t for t in tasks}
     L = {r["key"]: r for r in map(json.loads, open(f"{rd}/teach.jsonl")) if r.get("ok")}
     cyc = B.arg("--cycles", ""); cyc = {int(x) for x in cyc.split(",") if x.strip()} if cyc else None
-    sp, ap = f"{rd}/steps.jsonl", f"{rd}/audit.jsonl"; St = [json.loads(l) for l in open(sp)]
+    sp, ap = f"{rd}/" + B.arg("--steps-file", "steps.jsonl"), f"{rd}/" + B.arg("--audit-file", "audit.jsonl"); St = [json.loads(l) for l in open(sp)]
+    syp = f"{rd}/" + B.arg("--system-file", "system.jsonl")
     done = {}
     if os.path.exists(ap):
         for a in map(json.loads, open(ap)):
             if not a.get("infra"): done[(a["key"], a["step"], a.get("cycle"))] = a
     jobs = [("step", i) for i, r in enumerate(St) if r["ok"] and (cyc is None or r["cycle"] in cyc) and (r["key"], r["step"], r["cycle"]) not in done]
-    Sy = [json.loads(l) for l in open(f"{rd}/system.jsonl")] if os.path.exists(f"{rd}/system.jsonl") else []
+    Sy = [json.loads(l) for l in open(syp)] if os.path.exists(syp) else []
     jobs += [("system", i) for i, r in enumerate(Sy) if r["ok"] and (r["key"], "SYSTEM", None) not in done]
     print(f"auditing {len(jobs)} records", flush=True); lock = threading.Lock(); tally = {}
 
@@ -352,7 +402,7 @@ def audit(rd):
             r = Sy[i]; t = T[r["key"]]; prefix, _ = context(t, tasks, order); first = (prefix + "\n\n").count("\n") + 1
             for attempt in range(3):
                 rc, out = B.lean(prefix + "\n\n" + r["src"])        # the stored src starts at the first step (no imports)
-                errs = errors_after(out, 0); sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses 'sorry'", out) if int(m.group(1)) >= first]
+                errs = errors_after(out, 0); sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out) if int(m.group(1)) >= first]
                 infra = (rc != 0 and not errs) or out.startswith("error: ")
                 if not infra: break
             a = dict(key=r["key"], step="SYSTEM", cycle=None, ok=not infra and rc == 0 and not errs and not sor, infra=infra, why=(errs[0][1] if errs else out[-200:] if infra else "")[:300])
@@ -390,11 +440,11 @@ def audit(rd):
         with open(sp, "w") as f:
             for r in St: f.write(json.dumps(r) + "\n")
         if Sy:
-            shutil.copy(f"{rd}/system.jsonl", f"{rd}/system.jsonl.preaudit")
+            shutil.copy(syp, syp + ".preaudit")
             for r in Sy:
                 a = A.get((r["key"], "SYSTEM", None))
                 if r["ok"] and a is not None and not a["ok"]: r.update(ok=False, why="AUDIT: " + a["why"]); nfix += 1
-            with open(f"{rd}/system.jsonl", "w") as f:
+            with open(syp, "w") as f:
                 for r in Sy: f.write(json.dumps(r) + "\n")
         print(f"APPLIED: {nfix} records demoted", flush=True)
 

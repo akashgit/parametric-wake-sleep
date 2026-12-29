@@ -1,0 +1,8 @@
+auditing 6 whole-theorem proofs
+opus2 length_ribetCocyclesVanishingOn_divisibleQuot_le ok 
+opus2 exists_apply_eq_ite_of_prod_dvd ok 
+opus2 IsLatticeIn.exists_algHom ok 
+opus2 map_valMinAbs_eq_zero_of_shift ok 
+opus2 New.Data.isChosen_levelPlaces_chosenPlace ok 
+opus2 sub_one_smul_normaliserRow_mem_tiedRows ok 
+AUDIT con1 {('opus2', 'ok'): 6}

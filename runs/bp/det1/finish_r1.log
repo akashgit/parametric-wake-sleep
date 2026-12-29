@@ -1,0 +1,129 @@
+det1: 95 steps left in nearly-done ladders over all arms; 90 new for Opus
+eq_zero_of_weightedChain_triangleLift_eq_zero_step3 OPUS OK
+exists_isFlatRestriction_step3 OPUS OK
+exists_isPathDatum_integral_eq_step1 OPUS OK
+formRep_transposedChain_eq_self_step3 failed banned/none
+integral_transposedChain_mul_weightedChain_step4 OPUS OK
+triangleRep_weightedChain_eq_self_step2 OPUS OK
+map_transposedChain_le_gridLevelForms_step1 failed :191:5: error: Type mismatch
+triangleRep_weightedChain_eq_self_step3 failed :119:93: error: unsolved goals
+add_diagramWeight_mem_Icc_of_interlace_step1 OPUS OK
+exists_forall_diagonalPeriodForm_ne_zero_step2 failed :192:28: error: unsolved goals
+edges_last_step3 failed :519:86: error: unsolved goals
+integral_transposedChain_mul_weightedChain_step5 failed :158:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step5 failed :684:28: error(lean.invalidField): Invalid field `exists_gridPathMap_row_succ_eq`: The environment d
+lastPathKernel_omega_lastPathEdgeDatum_step3 failed :545:49: error: unsolved goals
+edges_last_step1 failed :509:54: error: unsolved goals
+hcParameter_sub_one_step4 failed :72:51: error: unexpected token '|'; expected ')'
+dualHook_mul_exp_le_step1 failed :281:16: error: Tactic `aesop` failed, made no progress
+exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain_step2 OPUS OK
+card_stdClasses_lastPathLevel_le_step2 failed :202:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+fixedByOuterLevels_lastPathConjDelta_step3 failed :340:7: error: Tactic `aesop` failed, failed to prove the goal after exhaustive search.
+dualHook_mul_exp_le_step2 failed :255:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+norm_dotProduct_mulVec_le_of_isDualPairing_step3 failed :189:90: error: unexpected token '|'; expected ')'; :145:71: error: unsolved goals
+span_isShort_eq_top_gridLevelForms_step3 failed :411:43: error(lean.invalidField): Invalid field `exists_shortBasis_numbers`: The environment does n
+fixedByOuterLevels_lastPathConjDelta_step4 failed :329:45: error: Type mismatch
+sqrt_weylNormSq_lastPathKernel_le_step3 failed :195:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+generator_inv_mul_normQ_mul_star_mem_step2 OPUS OK
+weylGauge_lastPathConjDelta_le_one_step4 OPUS OK
+weylNormSq_lastPathConjDelta_le_step1 OPUS OK
+weylNormSq_le_of_dualPairing_step1 failed banned/none
+weylNormSq_le_of_dualPairing_step2 OPUS OK
+weylNormSq_lastPathConjDelta_le_step2 failed :362:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+weylGauge_lastPathConjDelta_le_one_step3 OPUS OK
+sqrt_weylNormSq_lastPathKernel_le_step2 failed :193:2: error: Invalid argument name `D` for function `«GL».weylNormSq_weylEval_permArray`
+of_norm_sq_mul_card_pow_eq_one_step3 OPUS OK
+card_gridIndex_le_quotientPair_negWeight_step6 failed :138:60: error: unsolved goals
+of_norm_sq_mul_card_pow_eq_one_step1 OPUS OK
+exists_conj_modKernel_leftPair_eq_step4 failed :302:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+exists_inner_triangleReversedLift_eq_step1 OPUS OK
+exists_inner_triangleLift_eq_step2 failed :363:7: error: `exact?` could not close the goal.
+exists_inner_triangleReversedLift_eq_step2 failed :321:49: error: Application type mismatch: The argument
+exists_isTriangle_step1 failed :382:17: error: `simp` made no progress; :388:9: error: Tactic `apply` failed: could not unify the c
+exists_triangleLift_reversalScalar_eq_step1 OPUS OK
+exists_isTriangle_step2 failed :390:8: error: `simp` made no progress; :390:8: error: `simp` made no progress; :390:8: error: `simp
+lowerChainAtLevel_injective_step8 OPUS OK
+exists_squareLaw_triangleTransposedLift_step5 failed :189:41: error: omega could not prove the goal:; :193:10: error: omega could not prove the goal:
+exists_triangleLift_reversalScalar_eq_step4 failed :345:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+stdLevelIndex_lastLevel_eq_prod_step1 failed :410:38: error(lean.unknownIdentifier): Unknown constant `Subgroup.mem_pi.mp`
+lowerChainAtLevel_injective_step9 failed :544:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+triangleGLCard_false_eq_prod_step1 failed :462:8: error: `simp` made no progress
+stdLevelIndex_lastLevel_eq_prod_step3 failed :497:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+modTransposedLift_apply_step2 failed :128:89: error: unsolved goals
+modTransposedLift_formRep_inv_apply_step4 failed :185:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+modTransposedLift_apply_step4 failed :189:7: error: Tactic `rfl` failed: The left-hand side
+eq_zero_of_triangleFirstLift_eq_zero_step2 failed :351:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+exists_flipPoly_map_conj_eq_step2 failed :416:44: error: unsolved goals; :416:44: error: unsolved goals; :416:44: error: unsolved goals; :416
+isEdgeFamily_triangleKernel_step2 failed :491:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+isSharp_pointDatum_step5 failed :339:14: error: Tactic `simp` failed with a nested error:; :312:0: error: (deterministic) timeout at
+pairWeil_flipScalar_step1 failed :170:5: error: Tactic `simp` failed with a nested error:
+pairWeil_flipScalar_step5 OPUS OK
+isSharp_pointDatum_step2 failed :304:2: error: unsolved goals
+exists_isReversedPair_step3 failed :519:4: error: Tactic `assumption` failed; :519:4: error: Tactic `assumption` failed; :519:4: error:
+_step3 OPUS OK
+two_mul_card_gridIndex_zero_lt_step3 failed :335:67: error: unsolved goals
+differentiable_apply_bind₁_pow_smul_step2 OPUS OK
+exists_inv_rankTwist_inv_step1 OPUS OK
+two_mul_card_gridIndex_zero_lt_step2 failed :339:56: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been re
+integral_integral_sum_downIntegrand_step3 OPUS OK
+integrable_downIntegrand_step3 OPUS OK
+_step2 OPUS OK
+cone_step5 OPUS OK
+cone_step4 failed :350:80: error: unsolved goals
+dualCone_step5 failed :376:86: error: unsolved goals
+dualCone_step3 OPUS OK
+neg_mem_neg_Gamma_iff_step1 OPUS OK
+mem_ratVectors_hom_move_step5 OPUS OK
+adjointDatum_step2 failed :126:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been rea
+equalRankThetaRatio_eq_of_signs_eq_step3 failed banned/none
+integral_one_quotMeasure_of_isEmpty_step1 failed :559:52: error: unsolved goals
+exchange_identity_step3 OPUS OK
+exchange_identity_step7 failed :605:8: error: ring failed, ring expressions not equal
+exchange_of_matches_step1 OPUS OK
+exists_equalRankThetaRatio_add_plane_step5 failed banned/none
+realSlice_zero_comp_step2 failed :215:15: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+integral_thetaOnRealData_eq_zero_step2 OPUS OK
+exchange_of_matches_step5 failed :234:72: error: unsolved goals
+exists_equalRankThetaRatio_ne_zero_step3 failed :378:20: error(lean.unknownIdentifier): Unknown identifier `not_thetaLargeVanishes_of_le`
+exchange_theorem_step4 failed :581:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+integral_thetaOnRealData_eq_zero_step4 failed :354:8: error(lean.unknownIdentifier): Unknown identifier `DENSITY_LEMMA`
+exists_chainDeterminant_one_div_eq_step1 OPUS OK
+neg_mem_flipSpace_Gamma_iff_step2 failed :131:23: error: Type mismatch
+det1 app: 10 ladders completable with Opus's step proofs
+app exists_card_parabolic_blockNumber_eq. FINISHED
+app IsTameFor.exists_inv_rankTwist_inv FINISHED
+app neg_mem_neg_Gamma_iff FINISHED
+app HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+app exists_isPathDatum_integral_eq FINISHED
+app integrable_downIntegrand FINISHED
+app exists_chainDeterminant_one_div_eq FINISHED
+app weylGauge_lastPathConjDelta_le_one FINISHED
+app eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+app generator_inv_mul_normQ_mul_star_mem FINISHED
+det1 frozen: 13 ladders completable with Opus's step proofs
+frozen IsTameFor.exists_inv_rankTwist_inv FINISHED
+frozen mem_ratVectors_hom_move FINISHED
+frozen neg_mem_neg_Gamma_iff FINISHED
+frozen exists_card_parabolic_blockNumber_eq. FINISHED
+frozen HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+frozen exists_isPathDatum_integral_eq FINISHED
+frozen integrable_downIntegrand FINISHED
+frozen exists_isFlatRestriction FINISHED
+frozen eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+frozen exists_chainDeterminant_one_div_eq FINISHED
+frozen integral_integral_sum_downIntegrand FINISHED
+frozen add_diagramWeight_mem_Icc_of_interlace FINISHED
+frozen generator_inv_mul_normQ_mul_star_mem FINISHED
+det1 retr: 12 ladders completable with Opus's step proofs
+retr IsTameFor.exists_inv_rankTwist_inv FINISHED
+retr HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one FINISHED
+retr exists_isPathDatum_integral_eq FINISHED
+retr integrable_downIntegrand FINISHED
+retr exists_isFlatRestriction FINISHED
+retr eq_zero_of_weightedChain_triangleLift_eq_zero FINISHED
+retr integral_integral_sum_downIntegrand FINISHED
+retr add_diagramWeight_mem_Icc_of_interlace FINISHED
+retr differentiable_apply_bind₁_pow_smul FINISHED
+retr exists_chainDeterminant_one_div_eq FINISHED
+retr weylGauge_lastPathConjDelta_le_one FINISHED
+retr generator_inv_mul_normQ_mul_star_mem FINISHED

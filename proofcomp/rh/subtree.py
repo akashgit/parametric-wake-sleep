@@ -154,7 +154,7 @@ def check(taskdir, sandbox, canddir, extra=None):
     out = r.stdout + r.stderr
     errs = [l for l in out.split("\n") if re.search(r"error", l) and ".lean:" in l]
     if r.returncode != 0 or errs: res["problems"].append(f"build failed ({len(errs)} error lines)"); res["errors"] = "\n".join(errs[:60])[-8000:] or out[-4000:]
-    if "declaration uses 'sorry'" in out: res["problems"].append("uses sorry")
+    if re.search(r"declaration uses [`']sorry[`']", out): res["problems"].append("uses sorry")
     res.update(size_orig=meta["size_orig"], size_cand=total)
     if not res["problems"]: res["ok"] = True; res["ratio_to_orig"] = round(total / meta["size_orig"], 3)
     return res

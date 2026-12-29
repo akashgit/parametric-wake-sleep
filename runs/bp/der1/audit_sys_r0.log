@@ -1,0 +1,11 @@
+auditing 9 whole-theorem proofs
+frozen mul_sum_mul_conj_mem_lattice ok 
+app mul_sum_mul_conj_mem_lattice ok 
+app inv_alpha_mem ok 
+frozen inv_alpha_mem ok 
+app finiteImage_coe_mem ok 
+frozen finiteImage_coe_mem ok 
+retr mul_sum_mul_conj_mem_lattice ok 
+retr inv_alpha_mem ok 
+retr finiteImage_coe_mem ok 
+AUDIT der1 {('app', 'ok'): 3, ('frozen', 'ok'): 3, ('retr', 'ok'): 3}

@@ -1,0 +1,9 @@
+2 ladders fully proved by the apprentice; checking
+obeying_crysRelations SYSTEM PROOF (retries 0)
+exists_apply_eq_ite_of_prod_dvd SYSTEM PROOF (retries 0)
+2 ladders fully proved by the apprentice; checking
+isSMulRegular_integralEnd SYSTEM PROOF (retries 0)
+exists_ringHom_comp_eq_algebraMap SYSTEM PROOF (retries 0)
+0 ladders fully proved by the apprentice; checking
+1 ladders fully proved by the apprentice; checking
+map_valMinAbs_eq_zero_of_shift SYSTEM PROOF (retries 0)

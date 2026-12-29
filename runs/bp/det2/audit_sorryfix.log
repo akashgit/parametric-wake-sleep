@@ -1,0 +1,675 @@
+auditing 564 records
+step 300 inlLine_snd_mem_principalLevel_iff_step1 ok 
+step 0 exists_isLastColumn_step4 ok 
+step 0 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step1 ok 
+step 0 exists_isLastColumn_step1 ok 
+step 0 le_norm_archCoords_sub_step2 ok 
+step 0 inlLine_snd_mem_principalLevel_iff_step1 ok 
+step 0 le_norm_archCoords_sub_step3 ok 
+step 0 exists_isLastColumn_step6 ok 
+step 300 inlLine_snd_mem_principalLevel_iff_step3 FAIL uses sorry
+step 0 le_norm_archCoords_sub_step4 ok 
+step 0 norm_archCoords_le_step5 ok 
+step 300 exists_isLastColumn_step1 ok 
+step 0 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step4 ok 
+step 0 inlLine_snd_mem_principalLevel_iff_step4 ok 
+step 0 norm_dsCoeff_translate_le_step4 ok 
+step 300 exists_isLastColumn_step2 ok 
+step 0 norm_dsCoeff_translate_le_step2 ok 
+step 300 exists_isLastColumn_step4 ok 
+step 300 exists_isLastColumn_step6 ok 
+step 0 exists_isCommonCosetRep_step3 FAIL uses sorry
+step 0 exists_isSteep_step3 ok 
+step 300 inlLine_snd_mem_principalLevel_iff_step4 ok 
+step 0 translate_mem_step3 ok 
+step 0 translate_mem_step2 ok 
+step 0 translate_mem_step1 ok 
+step 300 norm_dsCoeff_translate_le_step2 ok 
+step 300 le_norm_archCoords_sub_step3 ok 
+step 300 le_norm_archCoords_sub_step4 ok 
+step 0 exists_eq_invLastRows_iff_isPrimitiveMatrix_step2 ok 
+step 300 le_norm_archCoords_sub_step2 ok 
+step 0 gridModulus_one_ideal_step3 ok 
+step 0 exists_eq_invLastRows_iff_isPrimitiveMatrix_step5 ok 
+step 0 exists_eq_invLastRows_iff_isPrimitiveMatrix_step3 ok 
+step 0 gridModulus_one_ideal_step1 ok 
+step 0 isRamified_step1 ok 
+step 300 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step1 ok 
+step 0 isConjKernelPair_gridKernel_step1 ok 
+step 300 New.Data.abs_targetParameter_sub_lowestKType_le_and_eq_step4 ok 
+step 0 isRamified_step4 ok 
+step 300 inv_mul_mem_range_step3 FAIL uses sorry
+step 0 tsum_eq_tsum_cosets_step7 ok 
+step 0 isRamified_step5 ok 
+step 0 isLocallyConstant_comp_transpose_step8 ok 
+step 0 isConjKernelPair_gridKernel_step4 ok 
+step 0 isEdgeFamily_grid_succ_right_step1 ok 
+step 0 norm_archCoords_le_step2 ok 
+step 300 norm_dsCoeff_translate_le_step4 ok 
+step 300 norm_archCoords_le_step5 ok 
+step 0 gridModulus_ideal_le_triangleModulus_ideal_step3 ok 
+step 0 isEdgeFamily_grid_succ_right_step3 ok 
+step 0 gridModulus_ideal_le_triangleModulus_ideal_step4 ok 
+step 300 norm_archCoords_le_step1 FAIL uses sorry
+step 0 isRamified_step2 ok 
+step 0 hasSum_integral_translates_step4 ok 
+step 0 gridSpace_diag_step3 ok 
+step 0 gridSpace_diag_step1 ok 
+step 0 gridChar_det_step2 ok 
+step 0 mem_sameSectionPairs_step2 FAIL uses sorry; failed when checked alone: 
+step 0 isEdgeFamily_grid_succ_right_step2 ok 
+step 0 gridChar_det_step1 ok 
+step 0 exists_isCommonCosetRep_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_linear_factor_step2 ok 
+step 0 exists_eq_invLastRows_iff_isPrimitiveMatrix_step6 ok 
+step 0 gridChar_det_step3 FAIL uses sorry
+step 0 exists_linear_factor_step7 ok 
+step 0 norm_prod_conj_dsCoeff_inv_mul_sub_le_step6 ok 
+step 0 norm_typeKernel_inv_mul_sub_le_step1 ok 
+step 0 norm_typeKernel_inv_mul_sub_le_step2 ok 
+step 0 integrable_translatedCoeff_and_integral_norm_le_step3 ok 
+step 0 isLocallyConstant_comp_transpose_step2 ok 
+step 0 norm_typeKernel_inv_mul_sub_le_step4 ok 
+step 0 norm_le_half_of_firstMinimum_lt_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_prod_conj_dsCoeff_inv_mul_sub_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_typeKernel_inv_mul_sub_le_step8 ok 
+step 300 norm_archCoords_le_step3 FAIL uses sorry; failed when checked alone: 
+step 0 isRamified_quotientPair_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 card_residueRing_twistModulus_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 lValueProd_mul_inv_eq_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eq_zero_of_petersson_translate_eq_zero_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 lValueProd_mul_inv_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eq_zero_of_petersson_translate_eq_zero_step4 ok 
+step 0 lRatioProd_one_pow_step2 INFRA failed when checked alone: errors (killed?): mux_client_request_session: session request failed: Session open refused by
+step 0 isRamified_quotientPair_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_half_of_firstMinimum_lt_step5 ok 
+step 0 mem_sameSectionPairs_step5 FAIL uses sorry
+step 0 exists_sum_matrixFourier_nextDatum_eq_step3 ok 
+step 0 isLocallyConstant_comp_transpose_step4 ok 
+step 0 gridSpace_subdiag_step4 ok 
+step 0 heightLe_inv_rpow_mul_prod_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isEdgeFamily_grid_succ_right_step4 FAIL uses sorry
+step 0 norm_dsKernel_mul_pow_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isTameFor_mul_step5 ok 
+step 0 norm_dsKernel_mul_pow_le_step7 ok 
+step 300 hasSum_integral_translates_step4 ok 
+step 0 norm_dsKernel_mul_pow_le_step1 ok 
+step 0 pairWeil_one_left_step4 ok 
+step 0 thetaIntegral_smul_step2 ok 
+step 300 exists_isCommonCosetRep_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_dsKernel_mul_pow_le_step6 ok 
+step 0 lRatioProd_one_pow_step4 ok 
+step 0 thetaLarge_mul_of_mem_stdLevel_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_isCommonCosetRep_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 pairWeil_one_left_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 heightLe_inv_rpow_mul_prod_step4 FAIL uses sorry
+step 300 exists_isCommonCosetRep_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_isSteep_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 heightLe_inv_rpow_mul_prod_step2 ok 
+step 0 pairWeil_localDatum_of_mem_supportedOn_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 translate_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaSmall_mul_of_mem_stdLevel_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaLarge_translate_mul_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_prod_conj_dsCoeff_inv_mul_sub_le_step3 ok 
+step 300 translate_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 mem_sameSectionPairs_step3 FAIL uses sorry; failed when checked alone: 
+step 0 thetaLarge_translate_mul_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 tsum_eq_tsum_cosets_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_thetaSmall_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 translate_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isPrimitiveMulChar_of_isTameFor_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_archCoords_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaSmall_mul_of_mem_stdLevel_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_isSteep_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 tsum_eq_tsum_cosets_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 tsum_eq_tsum_cosets_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaLarge_translate_mul_step10 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isPrimitiveMulChar_of_isTameFor_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isPrimitiveMulChar_of_isTameFor_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 pairWeil_one_left_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 homSlice_pairWeil_stabilizer_mul_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_isSteep_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isPrimitiveMulChar_of_isTameFor_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_thetaLarge_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaLarge_translate_mul_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_archCoords_le_step7 FAIL uses sorry
+step 300 gridModulus_one_ideal_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eq_zero_of_petersson_translate_eq_zero_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 realPairWeil_rotation_polyVector_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridModulus_one_ideal_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 realPairWeil_rotation_polyVector_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 integrable_translatedCoeff_and_integral_norm_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_thetaLarge_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 translate_mem_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 translate_mem_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 isPrimitiveMulChar_of_isTameFor_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_thetaLarge_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isConjKernelPair_gridKernel_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_stdRowDatum_eq_stdDatum_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 mem_sameSectionPairs_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_thetaSmall_step1 ok 
+step 300 exists_isCommonCosetRep_step3 FAIL uses sorry; failed when checked alone: 
+step 0 eval_eq_zero_of_rotation_fixed_step2 ok 
+step 0 exists_linear_thetaLarge_step5 ok 
+step 0 eval_eq_zero_of_rotation_fixed_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 invOnUnits_det_eq_resChar_det_step1 ok 
+step 0 stdColDatum_shear_of_isIntMatrix_step6 ok 
+step 0 sum_mul_addChar_lift_eq_zero_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_shear_of_isIntMatrix_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eval_eq_zero_of_rotation_fixed_step9 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 mem_sameSectionPairs_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isLocallyConstant_comp_transpose_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 match_mem_of_stdColDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eval_eq_zero_of_rotation_fixed_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_shear_of_isIntMatrix_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_half_of_le_firstMinimum_step4 ok 
+step 300 isLocallyConstant_comp_transpose_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 eval_eq_zero_of_rotation_fixed_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_shear_of_isIntMatrix_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isEdgeFamily_grid_succ_right_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 sum_mul_addChar_lift_eq_zero_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isConjKernelPair_gridKernel_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isConjKernelPair_gridKernel_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isLocallyConstant_comp_transpose_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isConjKernelPair_gridKernel_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 match_mem_of_stdColDatum_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isLocallyConstant_comp_transpose_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 match_mem_of_stdColDatum_step10 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridModulus_ideal_le_triangleModulus_ideal_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridModulus_ideal_le_triangleModulus_ideal_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isEdgeFamily_grid_succ_right_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridSpace_diag_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridSpace_diag_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_half_of_le_firstMinimum_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridSpace_diag_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 sum_mul_addChar_lift_eq_zero_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_eq_firstCols_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_mul_sub_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridSpace_subdiag_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_mul_sub_smul_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_pow_smul_add_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridSpace_subdiag_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridChar_det_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isEdgeFamily_grid_succ_right_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridChar_det_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 coordMatrix_mul_fromBlocks_eq_fromCols_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_half_of_le_firstMinimum_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_pow_smul_add_eq_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isEdgeFamily_grid_succ_right_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 match_mul_stdColDatum_translate_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridChar_det_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isEdgeFamily_grid_succ_right_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_mul_sub_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 partialMean_shear_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 mem_sameSectionPairs_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_pow_smul_add_eq_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridChar_det_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 hasIntegrableTerms_localDatum_of_eq_stdDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 partialMean_shear_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_dsKernel_mul_pow_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isLocallyConstant_comp_transpose_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_linear_factor_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_typeKernel_inv_mul_sub_le_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 apply_eq_zero_of_areMatched_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_typeKernel_inv_mul_sub_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 gridChar_det_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_half_of_firstMinimum_lt_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaOnRealData_boxProd_eq_mul_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_typeKernel_inv_mul_sub_le_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 centreCoeff_eq_zero_of_orthonormal_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_typeKernel_inv_mul_sub_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 centreCoeff_eq_zero_of_orthonormal_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaOnRealData_boxProd_eq_mul_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 hasIntegrableTerms_localDatum_of_eq_stdDatum_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 exists_sum_matrixFourier_nextDatum_eq_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 coordMatrix_mul_fromBlocks_eq_fromCols_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaLarge_eq_apply_one_of_even_rank_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 eq_zero_of_petersson_translate_eq_zero_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 norm_le_half_of_le_firstMinimum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaLarge_eq_apply_one_of_even_rank_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 lRatioProd_one_pow_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 mem_map_sum_iff_fixes_cols_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_half_of_firstMinimum_lt_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 card_residueRing_twistModulus_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_quotientPair_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_linear_partialMean_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 mem_sameSectionPairs_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_quotientPair_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 centreCoeff_thetaIntegral_localDatum_eq_zero_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_half_of_firstMinimum_lt_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 lValueProd_mul_inv_eq_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_le_half_of_firstMinimum_lt_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_transpose_eq_stdDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 centreCoeff_thetaIntegral_localDatum_eq_zero_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 stdColDatum_transpose_eq_stdDatum_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_blockSumOne_mul_mem_stdLevel_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_blockSumOne_mul_mem_stdLevel_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaOnRealData_mul_real_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step7 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 heightLe_inv_rpow_mul_prod_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 det_mem_idelesUnitOff_of_mul_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isRamified_quotientPair_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_dsKernel_mul_pow_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_blockSumOne_mul_mem_stdLevel_step4 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaOnRealData_mul_real_step1 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 isTameFor_mul_step5 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_dsKernel_mul_pow_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 lValueProd_mul_inv_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 0 exists_blockSumOne_mul_mem_stdLevel_step8 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 norm_dsKernel_mul_pow_le_step6 INFRA INFRA: lean exited 255 without errors (killed?): mux_client_request_session: session request failed: Session open refuse
+step 300 mem_sameSectionPairs_step1 FAIL uses sorry; failed when checked alone: 
+step 0 exists_blockSumOne_mul_mem_stdLevel_step5 ok 
+step 300 thetaIntegral_smul_step2 ok 
+auditing 461 records
+step 0 lValueProd_mul_inv_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 lRatioProd_one_pow_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 isRamified_quotientPair_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 isRamified_quotientPair_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eq_zero_of_petersson_translate_eq_zero_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 lValueProd_mul_inv_eq_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isCommonCosetRep_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isCommonCosetRep_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 card_residueRing_twistModulus_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 pairWeil_one_left_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_half_of_firstMinimum_lt_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_dsKernel_mul_pow_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_archCoords_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_prod_conj_dsCoeff_inv_mul_sub_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 heightLe_inv_rpow_mul_prod_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isCommonCosetRep_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eq_zero_of_petersson_translate_eq_zero_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isPrimitiveMulChar_of_isTameFor_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaSmall_mul_of_mem_stdLevel_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isSteep_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_mul_of_mem_stdLevel_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_dsKernel_mul_pow_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 pairWeil_localDatum_of_mem_supportedOn_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 translate_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isSteep_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_translate_mul_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_translate_mul_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tsum_eq_tsum_cosets_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tsum_eq_tsum_cosets_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaSmall_mul_of_mem_stdLevel_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_linear_thetaSmall_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isPrimitiveMulChar_of_isTameFor_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isPrimitiveMulChar_of_isTameFor_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 translate_mem_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 translate_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 tsum_eq_tsum_cosets_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 pairWeil_one_left_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 homSlice_pairWeil_stabilizer_mul_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_translate_mul_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_isSteep_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridModulus_one_ideal_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridModulus_one_ideal_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 isPrimitiveMulChar_of_isTameFor_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_translate_mul_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 integrable_translatedCoeff_and_integral_norm_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_linear_thetaLarge_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 realPairWeil_rotation_polyVector_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 integrable_translatedCoeff_and_integral_norm_le_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 translate_mem_step7 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_linear_thetaLarge_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 realPairWeil_rotation_polyVector_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isConjKernelPair_gridKernel_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 isPrimitiveMulChar_of_isTameFor_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 translate_mem_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_linear_thetaLarge_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_sameSectionPairs_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_stdRowDatum_eq_stdDatum_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 sum_mul_addChar_lift_eq_zero_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isConjKernelPair_gridKernel_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_shear_of_isIntMatrix_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_half_of_le_firstMinimum_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 eval_eq_zero_of_rotation_fixed_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 eval_eq_zero_of_rotation_fixed_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 eval_eq_zero_of_rotation_fixed_step9 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 sum_mul_addChar_lift_eq_zero_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 eval_eq_zero_of_rotation_fixed_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isLocallyConstant_comp_transpose_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_sameSectionPairs_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 match_mem_of_stdColDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_sameSectionPairs_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_shear_of_isIntMatrix_step5 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isLocallyConstant_comp_transpose_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_shear_of_isIntMatrix_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isConjKernelPair_gridKernel_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isConjKernelPair_gridKernel_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 sum_mul_addChar_lift_eq_zero_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 gridModulus_ideal_le_triangleModulus_ideal_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridSpace_diag_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridSpace_diag_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isEdgeFamily_grid_succ_right_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isEdgeFamily_grid_succ_right_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 match_mem_of_stdColDatum_step10 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isLocallyConstant_comp_transpose_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 gridSpace_diag_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridModulus_ideal_le_triangleModulus_ideal_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_eq_firstCols_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_half_of_le_firstMinimum_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 match_mem_of_stdColDatum_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isLocallyConstant_comp_transpose_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_pow_smul_add_eq_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 gridChar_det_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridChar_det_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridSpace_subdiag_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 gridSpace_subdiag_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_pow_smul_add_eq_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 coordMatrix_mul_fromBlocks_eq_fromCols_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_mul_sub_smul_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isEdgeFamily_grid_succ_right_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_mul_sub_smul_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 norm_le_half_of_le_firstMinimum_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridChar_det_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isEdgeFamily_grid_succ_right_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_pow_smul_add_eq_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_mul_sub_smul_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 gridChar_det_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 isEdgeFamily_grid_succ_right_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 match_mul_stdColDatum_translate_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 hasIntegrableTerms_localDatum_of_eq_stdDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 mem_sameSectionPairs_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 coordMatrix_mul_fromBlocks_eq_fromCols_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isLocallyConstant_comp_transpose_step6 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_typeKernel_inv_mul_sub_le_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 apply_eq_zero_of_areMatched_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_typeKernel_inv_mul_sub_le_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 partialMean_shear_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 partialMean_shear_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_half_of_firstMinimum_lt_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_linear_factor_step7 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_mul_sub_smul_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 gridChar_det_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 centreCoeff_eq_zero_of_orthonormal_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaOnRealData_boxProd_eq_mul_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step6 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 hasIntegrableTerms_localDatum_of_eq_stdDatum_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 exists_sum_matrixFourier_nextDatum_eq_step4 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_eq_apply_one_of_even_rank_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 eq_zero_of_petersson_translate_eq_zero_step3 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_typeKernel_inv_mul_sub_le_step8 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaOnRealData_boxProd_eq_mul_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_half_of_firstMinimum_lt_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_typeKernel_inv_mul_sub_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_prod_conj_dsCoeff_inv_mul_sub_le_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 lRatioProd_one_pow_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 centreCoeff_eq_zero_of_orthonormal_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_half_of_firstMinimum_lt_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_quotientPair_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 mem_map_sum_iff_fixes_cols_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 isRamified_quotientPair_step1 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 300 card_residueRing_twistModulus_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_linear_partialMean_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaLarge_eq_apply_one_of_even_rank_step3 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 centreCoeff_thetaIntegral_localDatum_eq_zero_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 lValueProd_mul_inv_eq_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 300 norm_le_half_of_firstMinimum_lt_step4 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_transpose_eq_stdDatum_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 stdColDatum_transpose_eq_stdDatum_step1 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step8 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step2 INFRA INFRA: lean exited 255 without errors (killed?): 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step5 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 exists_blockSumOne_mul_mem_stdLevel_step2 INFRA INFRA: lean exited 255 without errors (killed?): ; INFRA: lean exited 255 without errors (killed?): 
+step 0 thetaOnRealData_mul_real_step2 ok 
+step 0 centreCoeff_thetaIntegral_localDatum_eq_zero_step2 ok 
+step 300 heightLe_inv_rpow_mul_prod_step6 ok 
+step 0 thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2 ok 
+step 0 thetaOnRealData_mul_real_step1 ok 
+step 0 exists_blockSumOne_mul_mem_stdLevel_step1 ok 
+step 300 norm_dsKernel_mul_pow_le_step5 ok 
+step 0 exists_blockSumOne_mul_mem_stdLevel_step4 ok 
+step 300 isRamified_quotientPair_step3 FAIL uses sorry; uses sorry
+step 300 norm_dsKernel_mul_pow_le_step6 ok 
+step 300 isTameFor_mul_step5 ok 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step7 ok 
+step 300 norm_dsKernel_mul_pow_le_step1 ok 
+step 0 match_mem_of_isPrimitiveMatrix_vanishing_step2 ok 
+step 0 match_mem_of_isPrimitiveMatrix_vanishing_step7 ok 
+step 0 exists_blockSumOne_mul_mem_stdLevel_step8 FAIL uses sorry
+step 300 isTameFor_mul_step4 FAIL uses sorry
+step 300 heightLe_inv_rpow_mul_prod_step4 FAIL uses sorry; uses sorry
+step 300 lValueProd_mul_inv_eq_step3 FAIL uses sorry; failed when checked alone: 
+step 300 pairWeil_one_left_step4 ok 
+step 0 exists_centreCoeff_eq_mul_of_isPeriodIdentity_step2 ok 
+step 300 isTameFor_mul_step1 FAIL uses sorry
+step 0 hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero_step4 ok 
+step 300 pairWeil_one_left_step3 ok 
+step 0 hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero_step2 ok 
+step 300 norm_dsKernel_mul_pow_le_step2 ok 
+step 300 isPrimitiveMulChar_of_isTameFor_step6 ok 
+step 0 exists_isSchwartzVector_realSlice_eq_step4 ok 
+step 0 exists_isSchwartzVector_realSlice_eq_step5 ok 
+step 300 thetaIntegral_smul_step1 ok 
+step 300 isTameFor_mul_step6 FAIL uses sorry
+step 300 thetaLarge_mul_of_mem_stdLevel_step3 ok 
+step 0 atRealPlace_inv_sum_mul_fromRows_step6 ok 
+step 0 atRealPlace_inv_sum_mul_fromRows_step2 ok 
+step 0 det_mem_idelesUnitOff_of_mul_mem_step4 ok 
+step 0 atRealPlace_inv_sum_mul_fromRows_step4 ok 
+step 300 pairWeil_localDatum_of_mem_supportedOn_step1 ok 
+step 0 atRealPlace_inv_sum_mul_fromRows_step3 ok 
+step 0 isSchwartzVector_realBoxProd_step1 ok 
+step 0 prod_conj_pow_eq_norm_div_step4 ok 
+step 300 isPrimitiveMulChar_of_isTameFor_step3 ok 
+step 0 lineVector_ne_zero_step3 ok 
+step 0 prod_conj_pow_eq_norm_div_step3 ok 
+step 0 lineVector_ne_zero_step2 ok 
+step 0 exists_rowColExchangeIdentity_sum_step1 ok 
+step 300 isPrimitiveMulChar_of_isTameFor_step4 FAIL uses sorry; failed when checked alone: 
+step 0 exists_coneIntegrand_eq_smul_step4 ok 
+step 0 hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero_step1 ok 
+step 300 thetaSmall_translate_mul_step2 FAIL uses sorry; failed when checked alone: 
+step 300 isPrimitiveMulChar_of_isTameFor_step8 ok 
+step 0 exists_coneIntegrand_eq_smul_step3 ok 
+step 300 pairWeil_localDatum_of_mem_supportedOn_step5 FAIL uses sorry
+step 300 thetaLarge_translate_mul_step1 ok 
+step 0 thetaLarge_realPairWeil_step2 ok 
+step 0 thetaLarge_realPairWeil_step3 ok 
+step 300 pairWeil_localDatum_of_mem_supportedOn_step3 FAIL uses sorry; uses sorry
+step 300 thetaSmall_mul_of_mem_stdLevel_step2 ok 
+step 300 thetaLarge_translate_mul_step10 ok 
+step 0 exists_thetaLarge_cone_eq_step3 ok 
+step 300 thetaSmall_mul_of_mem_stdLevel_step3 FAIL uses sorry; failed when checked alone: 
+step 300 pairWeil_one_left_step1 FAIL uses sorry; failed when checked alone: 
+step 0 exists_slice_eq_smul_realPairWeil_step2 ok 
+step 0 exists_hasPosMellinTransform_mulVec_eq_smul_step9 ok 
+step 300 thetaSmall_mul_of_mem_stdLevel_step1 ok 
+step 0 exists_hasPosMellinTransform_mulVec_eq_smul_step3 ok 
+step 0 exists_rowColExchangeIdentity_sum_step4 FAIL uses sorry; failed when checked alone: 
+step 300 thetaLarge_translate_mul_step8 ok 
+step 300 thetaSmall_mul_of_mem_stdLevel_step4 FAIL uses sorry; failed when checked alone: 
+step 0 exists_hasPosMellinTransform_mulVec_eq_smul_step10 ok 
+step 0 exists_hasPosMellinTransform_mulVec_eq_smul_step2 FAIL uses sorry
+step 300 exists_linear_thetaSmall_step5 FAIL uses sorry; uses sorry
+step 300 homSlice_pairWeil_stabilizer_mul_step1 ok 
+step 300 exists_linear_thetaLarge_step3 ok 
+step 300 exists_linear_thetaSmall_step2 ok 
+step 300 thetaLarge_translate_mul_step5 FAIL uses sorry; failed when checked alone: 
+step 300 thetaLarge_translate_mul_step7 ok 
+step 300 exists_linear_thetaSmall_step4 FAIL uses sorry; failed when checked alone: 
+step 0 exists_hasPosMellinTransform_mulVec_eq_smul_step5 ok 
+step 0 isPeriodIdentity_step3 ok 
+step 300 exists_linear_thetaSmall_step3 ok 
+step 0 isPeriodIdentity_step2 ok 
+step 300 realPairWeil_rotation_polyVector_step1 ok 
+step 300 exists_linear_thetaSmall_step1 ok 
+step 0 isPeriodIdentity_step4 ok 
+step 0 eventually_bump_frameProjection_ne_zero_step3 ok 
+step 0 eventually_bump_frameProjection_ne_zero_step8 ok 
+step 300 exists_linear_thetaLarge_step6 ok 
+step 300 exists_linear_thetaLarge_step7 ok 
+step 300 realPairWeil_rotation_polyVector_step4 FAIL uses sorry
+step 300 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step5 FAIL uses sorry
+step 300 exists_stdRowDatum_eq_stdDatum_step4 ok 
+step 300 realPairWeil_rotation_polyVector_step2 ok 
+step 300 exists_stdRowDatum_eq_stdDatum_step1 FAIL uses sorry
+step 300 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step2 FAIL uses sorry; uses sorry
+step 300 exists_linear_thetaLarge_step5 ok 
+step 300 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step4 FAIL uses sorry
+step 300 exists_isometry_fock_functional_eq_zero_step4 FAIL uses sorry
+step 300 norm_le_half_of_le_firstMinimum_step4 ok 
+step 300 realPairWeil_rotation_polyVector_step3 FAIL uses sorry; failed when checked alone: 
+step 0 eventually_bump_frameProjection_ne_zero_step2 FAIL uses sorry; failed when checked alone: 
+step 300 exists_stdRowDatum_eq_stdDatum_step3 ok 
+step 0 exists_thetaLarge_cone_eq_mul_step5 FAIL uses sorry
+step 300 stdColDatum_shear_of_isIntMatrix_step6 ok 
+step 300 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step1 FAIL uses sorry; failed when checked alone: 
+step 300 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step3 FAIL uses sorry; failed when checked alone: 
+step 300 eval_eq_zero_of_rotation_fixed_step5 ok 
+step 300 stdColDatum_shear_of_isIntMatrix_step5 FAIL uses sorry
+step 300 stdColDatum_shear_of_isIntMatrix_step8 ok 
+step 300 eval_eq_zero_of_rotation_fixed_step6 ok 
+step 300 norm_le_half_of_le_firstMinimum_step1 ok 
+step 300 eval_eq_zero_of_rotation_fixed_step9 ok 
+step 300 sum_mul_addChar_lift_eq_zero_step2 ok 
+step 300 sum_mul_addChar_lift_eq_zero_step5 ok 
+step 300 exists_isometry_fock_functional_eq_zero_step3 FAIL uses sorry; failed when checked alone: 
+step 300 match_mem_of_stdColDatum_step7 ok 
+step 300 match_mem_of_stdColDatum_step1 ok 
+step 300 eval_eq_zero_of_rotation_fixed_step4 ok 
+step 300 exists_linear_thetaLarge_step4 FAIL uses sorry; failed when checked alone: 
+step 300 sum_mul_addChar_lift_eq_zero_step1 ok 
+step 300 match_mem_of_stdColDatum_step10 ok 
+step 0 norm_poincare_period_sub_le_step2 ok 
+step 0 norm_poincare_period_sub_le_step4 FAIL uses sorry; failed when checked alone: 
+step 300 stdColDatum_mul_sub_smul_step1 ok 
+step 300 exists_pow_smul_add_eq_step7 ok 
+step 300 stdColDatum_shear_of_isIntMatrix_step2 FAIL uses sorry; failed when checked alone: 
+step 300 stdColDatum_mul_sub_smul_step5 ok 
+step 300 stdColDatum_shear_of_isIntMatrix_step3 FAIL uses sorry; failed when checked alone: 
+step 300 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step2 ok 
+step 300 norm_le_half_of_le_firstMinimum_step6 FAIL uses sorry; failed when checked alone: 
+step 300 centreCoeff_eq_zero_of_not_representedBy_step2 ok 
+step 300 exists_pow_smul_add_eq_step2 FAIL uses sorry
+step 300 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step1 FAIL uses sorry
+step 300 exists_pow_smul_add_eq_step3 ok 
+step 300 exists_pow_smul_add_eq_step4 FAIL uses sorry; uses sorry
+step 300 match_mul_stdColDatum_translate_step4 FAIL uses sorry
+step 300 norm_le_half_of_le_firstMinimum_step8 FAIL uses sorry; failed when checked alone: 
+step 300 coordMatrix_mul_fromBlocks_eq_fromCols_step4 ok 
+step 300 stdColDatum_mul_sub_smul_step2 FAIL uses sorry; uses sorry
+step 300 centreCoeff_eq_zero_of_not_representedBy_step1 FAIL uses sorry; failed when checked alone: 
+step 300 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step6 ok 
+step 300 stdColDatum_mul_sub_smul_step4 FAIL uses sorry; failed when checked alone: 
+step 300 coordMatrix_mul_fromBlocks_eq_fromCols_step1 ok 
+step 300 partialMean_shear_step1 ok 
+step 300 partialMean_shear_step5 ok 
+step 300 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step4 FAIL uses sorry; failed when checked alone: 
+step 300 hasIntegrableTerms_localDatum_of_eq_stdDatum_step1 ok 
+step 300 centreCoeff_eq_zero_of_not_representedBy_step3 ok 
+step 300 match_mul_stdColDatum_translate_step5 FAIL uses sorry; uses sorry
+step 300 match_mul_stdColDatum_translate_step2 FAIL uses sorry; failed when checked alone: 
+step 300 New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian_step5 FAIL uses sorry; failed when checked alone: 
+auditing 311 records
+step 0 lValueProd_mul_inv_eq_step2 ok 
+step 0 lRatioProd_one_pow_step2 ok 
+step 0 isRamified_quotientPair_step2 ok 
+step 0 isRamified_quotientPair_step1 ok 
+step 0 card_residueRing_twistModulus_step3 ok 
+step 0 heightLe_inv_rpow_mul_prod_step6 ok 
+step 0 norm_le_half_of_firstMinimum_lt_step1 ok 
+step 0 norm_dsKernel_mul_pow_le_step5 ok 
+step 0 lValueProd_mul_inv_eq_step3 FAIL uses sorry
+step 0 pairWeil_one_left_step3 ok 
+step 0 isPrimitiveMulChar_of_isTameFor_step6 ok 
+step 300 exists_isSteep_step3 ok 
+step 0 eq_zero_of_petersson_translate_eq_zero_step2 FAIL uses sorry
+step 300 exists_isCommonCosetRep_step7 FAIL uses sorry
+step 300 exists_isCommonCosetRep_step4 FAIL uses sorry
+step 0 thetaLarge_mul_of_mem_stdLevel_step3 ok 
+step 300 exists_isCommonCosetRep_step2 FAIL uses sorry
+step 0 pairWeil_localDatum_of_mem_supportedOn_step1 ok 
+step 0 norm_prod_conj_dsCoeff_inv_mul_sub_le_step5 ok 
+step 300 translate_mem_step2 ok 
+step 0 thetaLarge_translate_mul_step1 ok 
+step 300 translate_mem_step1 ok 
+step 300 translate_mem_step3 ok 
+step 0 thetaLarge_translate_mul_step7 ok 
+step 0 exists_linear_thetaSmall_step3 ok 
+step 300 norm_archCoords_le_step2 ok 
+step 0 thetaSmall_mul_of_mem_stdLevel_step2 ok 
+step 0 thetaLarge_translate_mul_step10 ok 
+step 300 exists_isSteep_step1 FAIL uses sorry
+step 300 tsum_eq_tsum_cosets_step1 FAIL uses sorry
+step 0 eq_zero_of_petersson_translate_eq_zero_step3 ok 
+step 0 exists_linear_thetaLarge_step3 ok 
+step 0 norm_dsKernel_mul_pow_le_step2 ok 
+step 0 thetaLarge_translate_mul_step8 ok 
+step 300 tsum_eq_tsum_cosets_step2 FAIL uses sorry; failed when checked alone: 
+step 0 homSlice_pairWeil_stabilizer_mul_step1 ok 
+step 0 isPrimitiveMulChar_of_isTameFor_step4 FAIL uses sorry
+step 300 gridModulus_one_ideal_step1 ok 
+step 300 exists_isSteep_step2 FAIL uses sorry
+step 0 pairWeil_one_left_step1 FAIL uses sorry
+step 0 realPairWeil_rotation_polyVector_step2 ok 
+step 0 realPairWeil_rotation_polyVector_step1 ok 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step5 ok 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step3 ok 
+step 0 isPrimitiveMulChar_of_isTameFor_step8 ok 
+step 300 gridModulus_one_ideal_step3 ok 
+step 0 thetaSmall_mul_of_mem_stdLevel_step1 ok 
+step 300 isRamified_step1 ok 
+step 300 tsum_eq_tsum_cosets_step7 ok 
+step 300 isRamified_step4 ok 
+step 300 isRamified_step5 ok 
+step 0 exists_linear_thetaLarge_step6 ok 
+step 0 isPrimitiveMulChar_of_isTameFor_step3 ok 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step2 ok 
+step 300 integrable_translatedCoeff_and_integral_norm_le_step1 FAIL uses sorry
+step 0 exists_stdRowDatum_eq_stdDatum_step3 ok 
+step 0 exists_linear_thetaLarge_step7 ok 
+step 300 isConjKernelPair_gridKernel_step1 ok 
+step 300 translate_mem_step7 FAIL uses sorry
+step 0 isPrimitiveMulChar_of_isTameFor_step1 FAIL uses sorry
+step 300 isRamified_step6 ok 
+step 0 stdColDatum_shear_of_isIntMatrix_step8 ok 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step1 FAIL uses sorry
+step 0 eval_eq_zero_of_rotation_fixed_step5 ok 
+step 0 eval_eq_zero_of_rotation_fixed_step3 ok 
+step 300 exists_eq_invLastRows_iff_isPrimitiveMatrix_step6 ok 
+step 0 eval_eq_zero_of_rotation_fixed_step6 ok 
+step 300 translate_mem_step8 FAIL uses sorry; failed when checked alone: 
+step 0 sum_mul_addChar_lift_eq_zero_step2 ok 
+step 0 eval_eq_zero_of_rotation_fixed_step9 ok 
+step 0 match_mem_of_stdColDatum_step1 ok 
+step 0 exists_isEquivariantLift_eq_thetaLarge_sub_smul_step5 FAIL uses sorry; failed when checked alone: 
+step 300 mem_sameSectionPairs_step2 FAIL uses sorry; failed when checked alone: 
+step 300 isConjKernelPair_gridKernel_step4 ok 
+step 0 sum_mul_addChar_lift_eq_zero_step5 ok 

@@ -1,0 +1,45 @@
+det2: sample 40, system-solved 0, to run 40
+exists_isCommonCosetRep failed 2 banned/none
+New.Space.IsLastColumn.norm_archCoords_le failed 2 :260:17: error(lean.unknownIdentifier): Unknown constant `New.Space.norm_archCoo
+isConjKernelPair_gridKernel failed 2 :248:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+New.Space.tsum_eq_tsum_cosets failed 2 :258:75: error: unsolved goals; :280:50: error: unsolved goals
+exists_eq_firstCols failed 2 :255:2: error: don't know how to synthesize implicit argument `α`; :279:4: error
+gridSpace_subdiag failed 2 :283:40: error: Application type mismatch: The argument; :295:8: error: Applicat
+card_residueRing_twistModulus failed 2 :85:4: error: Tactic `aesop` failed, made no progress
+New.Exchange.norm_le_half_of_firstMinimum_lt failed 2 :260:2: error: failed to synthesize
+thetaIntegral_smul failed 2 :79:5: error: `simp` made no progress
+thetaLarge_translate_mul failed 2 :145:79: error: Tactic `rewrite` failed: Did not find an occurrence of the patte
+HasSmallRatios.heightLe_inv_rpow_mul_prod failed 2 :199:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (
+thetaSmall_translate_mul failed 2 :158:8: error: Type mismatch: After simplification, term; :167:16: error: (deter
+mem_sameSectionPairs OPUS SOLVED 2 
+New.Exchange.norm_le_half_of_le_firstMinimum failed 2 :377:11: error: Function expected at; :378:4: error: No goals to be solved; :410
+IntegralFrame.exists_stdRowDatum_eq_stdDatum failed 2 banned/none
+New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero failed 2 :217:10: error: failed to synthesize; :214:92: error: unsolved goals; :233:16: e
+New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero failed 2 banned/none
+New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal failed 2 banned/none
+New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched failed 2 banned/none
+thetaOnRealData_boxProd_eq_mul failed 2 :271:67: error: unsolved goals
+hasIntegrableTerms_localDatum_of_eq_stdDatum failed 2 :137:48: error: unsolved goals
+mem_map_sum_iff_fixes_cols failed 2 banned/none
+exists_linear_thetaLarge failed 2 :261:94: error: unexpected token '|'; expected ')'; :219:8: error: `exact?` coul
+stdColDatum_transpose_eq_stdDatum failed 2 :437:63: error: unsolved goals
+thetaOnRealData_mul_real failed 2 :630:5: error: Tactic `rfl` failed: The left-hand side
+thetaTerm_stdRowDatum_mul_of_mem_stdLevel failed 2 :451:13: error: unsolved goals
+IntegralFrame.stdColDatum_mul_sub_smul failed 2 :231:6: error: don't know how to synthesize implicit argument `α`; :264:8: error
+exists_thetaLarge_eq_smul_of_isPeriodIdentity failed 2 :758:4: error: Application type mismatch: The argument
+exists_centreCoeff_eq_mul_of_isPeriodIdentity failed 2 banned/none
+prod_conj_pow_eq_norm_div failed 2 :324:47: error: unsolved goals; :331:24: error: unsolved goals
+IsWittBump.isPeriodIdentity failed 2 :447:10: error: Function expected at; :449:12: error: Function expected at; :452
+exists_slice_eq_smul_realPairWeil failed 2 :224:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (
+exists_integral_thetaTerm_eq_of_periods failed 2 banned/none
+exists_coneIntegrand_eq_smul failed 2 :239:34: error(lean.unknownIdentifier): Unknown identifier `targetZeroTerm_surje
+thetaLarge_realPairWeil failed 2 :251:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeat
+exists_rowColExchangeIdentity_sum failed 2 :543:8: error: `exact?` could not close the goal. Try `apply?` to see partial su
+exists_thetaLarge_cone_eq_mul failed 2 :368:19: error: Invalid argument name `ε` for function `hasDerivAt_integral_of_d
+isLocallyConstant_comp_transpose failed 2 banned/none
+exists_hasPosMellinTransform_mulVec_eq_smul failed 2 banned/none
+New.Exchange.norm_poincare_period_sub_le failed 2 banned/none
+DONE
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+det2: sample 40, system-solved 0, to run 0
+DONE

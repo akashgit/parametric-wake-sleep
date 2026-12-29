@@ -1,0 +1,346 @@
+opus: 203 successes to re-check
+opus sum_univ ok
+opus New.dotProduct_sum_mul ok
+opus sum_imposes_partner ok
+opus New.exists_det_dvd_prod_and_dvd_mulVec ok
+opus sum_imposes_source ok
+opus subst_expSubst ok
+opus subst_coupling ok
+opus rescale_coupling ok
+opus le_order_coupling ok
+opus New.exists_det_dvd_and_dvd_mulVec ok
+opus constantCoeff_couplingSum ok
+opus New.exists_congruenceChoice_cost_eq_and_covers ok
+opus hasSum_couplingSum ok
+opus rescale_couplingSum ok
+opus HasNormalForm.rescale ok
+opus New.norm_rpow_sum_cost_eq_prod_congruenceModulus ok
+opus le_order_subst_coupling_pow ok
+opus hasSum_subst_couplingSum ok
+opus: 185 successes to re-check
+opus HasNormalForm.of_dvd_sub FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coeff_partnerPowerSum_self FAIL INFRA: lean exited 255 without errors (killed?): 
+opus HasNormalForm.exists_of_norm_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus le_order_partnerPowerSum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_single_of_coeff_partnerPowerSum_ne_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus dvd_pderiv_coupling_sub FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_coeff_expSubst_smul_le_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_eq_single_of_residue_coeff_pderiv_ne_zero FAIL INFRA: lean exited 255 without errors (killed?): 
+opus residue_coeff_pderiv_couplingSum FAIL INFRA: lean exited 255 without errors (killed?): 
+opus odd_primeNorm FAIL INFRA: lean exited 255 without errors (killed?): 
+opus lt_primeNorm_of_chiK_eq_neg_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_piPrime_le_norm_mul_succ FAIL INFRA: lean exited 255 without errors (killed?): 
+opus residue_coeff_pderiv_couplingSum_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus ne_two_of_chiK_ne_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus dvd_pderiv_pow_pow ok
+opus norm_piPrime_le_rpow FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_piPrime_le_norm_natCast FAIL INFRA: lean exited 255 without errors (killed?): 
+opus New.exists_newDirection_dvd ok
+opus HasNormalForm.exists_subst_eq_mul_expSubst ok
+opus derivative_pow_mul_derivative_taylorVia_translatedX FAIL INFRA: lean exited 255 without errors (killed?): 
+opus leastFlatDegree_pos FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_coeff_smul_negLogTheta_sub_rescale_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_congruencePart_eq_smul_X_pow_add FAIL INFRA: lean exited 255 without errors (killed?): 
+opus chiK_eq_zero_of_ramified FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coeff_two_mul_taylorVia_translatedX_pow FAIL INFRA: lean exited 255 without errors (killed?): 
+opus add_one_modEq_leastFlatDegree FAIL INFRA: lean exited 255 without errors (killed?): 
+opus leastFlatDegree_lt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_seriesToCp_eq_and_C_dvd_sub FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_piPrime_mul_pow_leastFlatDegree_div FAIL INFRA: lean exited 255 without errors (killed?): 
+opus piPrime_sq_of_ramified FAIL INFRA: lean exited 255 without errors (killed?): 
+opus smul_exponentSeries FAIL INFRA: lean exited 255 without errors (killed?): 
+opus ramified_or_inert FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_coeff_pow_taylorVia_translatedX_lt_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_piPrime_pow_div_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_smul_negLogThetaPart_sub_rescale_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus constantCoeff_negLogThetaPart FAIL INFRA: lean exited 255 without errors (killed?): 
+opus norm_coeff_exponentSeries_sub_le FAIL INFRA: lean exited 255 without errors (killed?): 
+opus exists_seriesToCp_eq_exponentSeries_of_inert FAIL INFRA: lean exited 255 without errors (killed?): 
+opus reducePiPrime_eq_iff FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coeff_exponentSeries_eq_zero_of_lt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus C_dvd_sq_sub_primePowerSeries_univ_sq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_reducePiPrime_eq_primePowerSeries FAIL INFRA: lean exited 255 without errors (killed?): 
+opus map_reducePiPrime_eq_iff FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isUnit_of_piPrimeInt_dvd_sub FAIL INFRA: lean exited 255 without errors (killed?): 
+opus C_dvd_pow_sub_primePowerSeries_odd_mul_even FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsResolution.sum_conj_mul FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsIntegralAbove.exists_mul_eq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus ne_zero_of_norm_eq_rpow ok
+opus map_rescale FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsIntegralAbove.norm_conj_le_one FAIL INFRA: lean exited 255 without errors (killed?): 
+opus IsResolution.sum_smul_linearSeries FAIL INFRA: lean exited 255 without errors (killed?): 
+opus placePerm_apply FAIL INFRA: lean exited 255 without errors (killed?): 
+opus isPrimitiveRoot_zetaInt FAIL INFRA: lean exited 255 without errors (killed?): 
+opus rescale_thetaProd FAIL INFRA: lean exited 255 without errors (killed?): 
+opus CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sqrtNegDInE_dvd_d FAIL INFRA: lean exited 255 without errors (killed?): 
+opus sqrtNegDInE_sq FAIL INFRA: lean exited 255 without errors (killed?): 
+opus differentIdeal_eq_span_derivative_cyclotomic FAIL INFRA: lean exited 255 without errors (killed?): 
+opus betaKInE_mul_one_sub FAIL INFRA: lean exited 255 without errors (killed?): 
+opus relDifferentGen_dvd_q₁ FAIL INFRA: lean exited 255 without errors (killed?): 
+opus adjoin_eq_top_of_isPrimitiveRoot FAIL INFRA: lean exited 255 without errors (killed?): 
+opus coe_zetaInt ok
+opus relDifferent_spec ok
+opus span_derivative_cyclotomic_dvd_differentIdeal ok
+opus differentIdeal_eq_span_relDifferentGen ok
+opus differentIdeal_eq_span_and_adjoin_eq_top ok
+opus conductor_mem_differentIdeal ok
+opus relDifferentGen_ne_zero ok
+opus map_differentIdeal_adjoin_eq_span ok
+opus differentIdeal_eq_span_relDifferentGen_mul ok
+opus exists_unit_mul_relDifferentGen_real ok
+opus star_differentGenPhase_mul_relDifferentGen ok
+opus isUnit_differentGenPhase ok
+opus deltaE_def ok
+opus star_deltaE ok
+opus differentIdeal_eq_span_deltaE ok
+opus star_differentGenPhase_mul_self ok
+opus exists_unit_mul_zetaInt_sub_real ok
+opus relDifferentGen_eq_prod_sub ok
+opus coe_galOfPlaceInt ok
+opus isIdOrConjWithSign_refl ok
+opus mem_asIdeal_smul_iff ok
+opus IsIdOrConjWithSign.sign_eq_one_or_neg_one ok
+opus isIdOrConjWithSign_star ok
+opus ringHom_ext_zetaInt_betaKInE ok
+opus ne_two_of_not_dvd_q₁ ok
+opus isCoprime_q₀_of_not_dvd ok
+opus norm_Φ_differentGenPhase ok
+opus smul_eq_self_iff_exists_frobElem_pow ok
+opus smul_eq_iff_exists_frobElem_pow ok
+opus infinitePlace_apply_deltaE ok
+opus smul_eq_star_iff_exists_frobElem_pow ok
+opus natCast_notMem_sq ok
+opus map_galOfPlaceInt_zetaInt_inj ok
+opus intValuation_natCast_eq_exp_neg_one ok
+opus map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow ok
+opus smul_eq_self_iff_of_inert ok
+opus exists_gal_smul_mem_iff ok
+opus q_eq_pow_orderOf_frobElem ok
+opus natCast_dvd_pow_sub_galOfPlaceInt_star ok
+opus exists_mk_galOfPlaceInt_eq_pow_of_smul_eq ok
+opus betaKInE_mul_star_notMem_of_star_eq ok
+opus q_eq_pow_lcm_of_inert ok
+opus chiK_eq_one_of_modEq_one ok
+opus not_dvd_q₁_mul_d_of_modEq_one ok
+opus smul_eq_star_iff_of_inert ok
+opus smul_ne_star ok
+opus star_mem_iff_notMem ok
+opus smul_eq_self_iff_eq_one ok
+opus frobElem_eq_one ok
+opus intValuation_eq_of_mul_star ok
+opus diagonalAtPlaces_eq ok
+opus q_eq_of_modEq_one ok
+opus natCast_eq_neg_one_of_star_eq ok
+opus diagonalAtPlaces_apply ok
+opus valuation_star_relDifferentGen ok
+opus exists_smul_eq_or_star ok
+opus alpha_apply ok
+opus inv_alpha_apply ok
+opus valuation_map_relDifferentGen ok
+opus not_dvd_q₁_of_star_eq ok
+opus v_alpha_apply ok
+opus v_star_alpha_apply ok
+opus nonempty_infinitePlace_equiv_finPlace ok
+opus twelve_dvd_q₁ ok
+opus norm_zeta_pow_eq_one ok
+opus norm_zeta_sub_one_eq_one ok
+opus weilData_j_eq ok
+opus v_alpha_mul_star_mul_relDifferentGen ok
+opus v_weilData_j_mul_alpha_mul_star ok
+opus phi_weilData_j ok
+opus traceOne_eq_betaKInE ok
+opus vacuumRoot_pow_numInfPlaces ok
+opus exists_vacuumRoot_pow_mem ok
+opus latticeModule_cmCurve ok
+opus norm_iota_chowlaSelbergUnit ok
+opus area_mul_norm_chowlaSelbergUnit_sq ok
+opus finiteImage_id_eq_inv_alpha_mul ok
+opus coe_trace_eq_sum ok
+opus adeleExtension_alpha ok
+opus norm_iota_periodFactor ok
+opus exists_coe_eq_trace_of_isIntegral ok
+opus isTightFrame_zeta_pow ok
+opus theta_eq_prod_of_entireTheta_smul ok
+opus q₁_mul_alpha_mem ok
+opus jetSeries_eq_prod ok
+opus resolutionLinearForm_apply_eq_dotProduct ok
+opus IsResolutionProduct.theta_translate ok
+opus v_neg_inv_sqrtNegDInE_mul_alpha_mul_star ok
+opus rescale_subst_linearSeries ok
+opus cmPeriod_mem_cmCurve_lattice ok
+opus piPrimeInt_dvd_iff ok
+opus eq_of_phi_eq_of_isPrimitiveRoot ok
+opus jetSeries_eq_prod_of_entireTheta_smul ok
+opus coeff_subst_linearSeries ok
+opus norm_daggerForms_le_one ok
+opus rescale_subst_linearSeries_coe ok
+opus norm_conj_pow_sub_partner_le ok
+opus expSubst_nsmul ok
+opus card_directionVar_le ok
+opus seriesToCp_subst ok
+opus IsResolutionProduct.jetSeries_translate ok
+opus norm_jet_le_of_isHomogeneous ok
+opus linSubst_directionSubst_X ok
+opus map_columnDetProd ok
+opus isHomogeneous_columnDetProd ok
+opus rescale_thetaProd_eq_mul_expSubst ok
+opus isHomogeneous_det_directionVar ok
+opus fillingCharge_zero ok
+opus piPrimeInt_dvd_sum_linearSeries_sub_coupling ok
+opus dvd_subst_coupling_directionSubst_of_charges ok
+opus eraseHeightOne_empty ok
+opus norm_prod_factorial_le ok
+opus fillingCharge_congr ok
+opus deductionTerm_eraseHeightOne ok
+opus boxes_eq_sum ok
+opus deductionAt_nonneg ok
+opus deductionTerm_empty ok
+opus sum_pullForm_resolutionLinearForm_apply ok
+opus dvd_subst_coupling_directionSubst ok
+opus mul_sum_deductionTerm_le ok
+opus norm_jet_minorProd_le_of_hasNormalForm ok
+opus summable_deductionAt ok
+opus norm_jet_minorProd_le_of_charges ok
+opus exists_norm_le_norm_sum_mul_eval ok
+ladders: 80 to re-validate
+ladder norm_piPrime_le_norm_sqrt_neg ok
+ladder norm_primeNorm ok
+ladder HasNormalForm.norm_coeff_subst_le_one ok
+opus: 57 successes to re-check
+opus coeff_partnerPowerSum_self ok
+opus le_order_partnerPowerSum ok
+opus HasNormalForm.exists_of_norm_eq ok
+opus exists_single_of_coeff_partnerPowerSum_ne_zero ok
+opus dvd_pderiv_coupling_sub ok
+opus norm_coeff_expSubst_smul_le_one ok
+opus HasNormalForm.of_dvd_sub ok
+opus odd_primeNorm ok
+opus exists_eq_single_of_residue_coeff_pderiv_ne_zero ok
+opus residue_coeff_pderiv_couplingSum ok
+opus lt_primeNorm_of_chiK_eq_neg_one ok
+opus norm_piPrime_le_norm_mul_succ ok
+opus ne_two_of_chiK_ne_one ok
+opus residue_coeff_pderiv_couplingSum_eq ok
+opus norm_piPrime_le_rpow ok
+opus norm_piPrime_le_norm_natCast ok
+opus norm_coeff_smul_negLogTheta_sub_rescale_le ok
+opus derivative_pow_mul_derivative_taylorVia_translatedX ok
+opus leastFlatDegree_pos ok
+opus exists_congruencePart_eq_smul_X_pow_add ok
+opus coeff_two_mul_taylorVia_translatedX_pow ok
+opus chiK_eq_zero_of_ramified ok
+opus add_one_modEq_leastFlatDegree ok
+opus leastFlatDegree_lt ok
+opus exists_seriesToCp_eq_and_C_dvd_sub ok
+opus norm_piPrime_mul_pow_leastFlatDegree_div ok
+opus ramified_or_inert ok
+opus piPrime_sq_of_ramified ok
+opus smul_exponentSeries ok
+opus norm_piPrime_pow_div_le ok
+opus norm_coeff_pow_taylorVia_translatedX_lt_one ok
+opus exists_smul_negLogThetaPart_sub_rescale_eq ok
+opus constantCoeff_negLogThetaPart ok
+opus norm_coeff_exponentSeries_sub_le ok
+opus exists_seriesToCp_eq_exponentSeries_of_inert ok
+opus reducePiPrime_eq_iff ok
+opus coeff_exponentSeries_eq_zero_of_lt ok
+opus C_dvd_sq_sub_primePowerSeries_univ_sq ok
+opus map_reducePiPrime_eq_primePowerSeries ok
+opus map_reducePiPrime_eq_iff ok
+opus isUnit_of_piPrimeInt_dvd_sub ok
+opus IsResolution.sum_conj_mul ok
+opus IsIntegralAbove.exists_mul_eq ok
+opus IsIntegralAbove.norm_conj_le_one ok
+opus C_dvd_pow_sub_primePowerSeries_odd_mul_even ok
+opus IsResolution.sum_smul_linearSeries ok
+opus map_rescale ok
+opus isPrimitiveRoot_zetaInt ok
+opus placePerm_apply ok
+opus rescale_thetaProd ok
+opus sqrtNegDInE_dvd_d ok
+opus sqrtNegDInE_sq ok
+opus differentIdeal_eq_span_derivative_cyclotomic ok
+opus CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert ok
+opus adjoin_eq_top_of_isPrimitiveRoot ok
+opus betaKInE_mul_one_sub ok
+opus relDifferentGen_dvd_q₁ ok
+ladders: 77 to re-validate
+ladder New.dvd_sum_pow_mul_of_root_dvd ok
+ladder exists_rescale_theta_eq_pow_mul_aeval ok
+ladder summable_smul_partnerPowerSum ok
+ladder dvd_pderiv_couplingSum_sub ok
+ladder derivative_taylorVia_translatedX_sq ok
+ladder norm_coeff_taylorVia_translatedX_eq_one ok
+ladder norm_coeff_pow_taylorVia_translatedX_recursion_lt_one ok
+ladder exists_negLogTheta_frobenius_congruence ok
+ladder exists_rescale_theta_eq_mul_expSubst ok
+ladder derivative_derivative_taylorVia_translatedX ok
+ladder norm_piPrime_mul_coeff_negLogTheta_le_one ok
+ladder exists_rescale_theta_eq_pow_mul_one_add_smul ok
+ladder exists_smul_rescale_negLogThetaPart_sub_rescale_eq ok
+ladder exists_congruencePart_eq_smul_formalParam_pow_add ok
+ladder CMLattice.norm_coeff_exponentSeries_eq_one ok
+ladder rescale_subst_linearSeries_eq_subst_smul ok
+ladder Space.jetSeries_mul_eq_rescale ok
+ladder IsIntegralAbove.norm_le_one ok
+ladder dvd_coeff_subst_couplingSum ok
+ladder expSubst_negLogThetaPart_sub_mem ok
+ladder exists_seriesToCp_eq_exponentSeries_of_ramified ok
+ladder summable_smul_X_pow_mul_X_pow ok
+ladder coe_sqrtNegDInE ok
+ladder star_sqrtNegDInE ok
+ladder apply_Phi_eq_Phi_placePerm ok
+ladder CMLattice.exists_exponent_tsum ok
+ladder star_zetaInt_pow_mul_zetaInt_pow_eq_one ok
+ladder exists_functional_equation_exponentSeries ok
+ladder rescale_mem_multiSeriesRing ok
+ladder map_differentIdeal_eq_span_sqrtNegDInE ok
+ladder star_betaKInE ok
+ladder eval_derivative_cyclotomic_dvd_q₁ ok
+ladder chiK_pow_eq_one_or_neg_one ok
+ladder prod_deltaE_eq_rootDiscr_pow ok
+ladder betaKInE_mem_or_star_mem ok
+ladder inv_alpha_mem ok
+ladder not_dvd_q₁_mul_d_of_inert ok
+ladder eq_of_smul_eq_or_smul_eq_star ok
+ladder exists_chiFin_alpha_pow_mem ok
+ladder adjoin_betaKInE_zetaInt_eq_top ok
+ladder sum_mul_conj_mem_quadInt ok
+ladder pderiv_mem_multiSeriesRing ok
+ladder exists_norm_adeleExtension_alpha_mul_eq_one ok
+ladder norm_gal_vacuumRoot ok
+ladder finiteImage_coe_mem ok
+ladder exists_unit_prod_phi_eq_one_and_mul_star_eq ok
+ladder norm_periodFactor_mul_conj_le_one ok
+ladder norm_iota_vacuumRoot ok
+ladder norm_iota_periodFactor_eq_one ok
+ladder eq_zero_of_jetSeries_eq_zero ok
+ladder ideleAbs_alpha_eq_prod ok
+ladder _root_.New.taylorAtZero_prod_comp_mul ok
+ladder span_vacuumRoot_eq ok
+ladder norm_map_selfDualAddChar ok
+ladder forall_map_galOfPlaceInt_eq_pow_iff ok
+ladder mul_sum_mul_conj_mem_lattice ok
+ladder resolutionLinearForm_realImage ok
+ladder iteratedDeriv_integral_exp_mul_realVac ok
+ladder entireTheta_zero ok
+ladder normalizedShift_prod_comp_of_mem_lattice ok
+ladder norm_pow_succ_div_mul_piPrimeInt ok
+ladder _root_.New.mvPowerSeries_eq_of_forall_line ok
+ladder taylor_line_eq_subst_jetSeries ok
+ladder exists_isResolutionProduct_of_isTightFrame ok
+ladder IsResolutionProduct.norm_iota_apply_le_one ok
+ladder dvd_pow_sub_sum_partner ok
+ladder norm_pow_sub_conj_partner_le ok
+ladder rescale_mem_range_of_mem_multiSeriesRing ok
+ladder minorProd_eq_sum ok
+ladder dvd_subst_coupling ok
+ladder jet_columnDetProd_subst ok
+ladder norm_jet_columnDetProd_subst ok
+ladder mul_tsum_deductionAt ok
+ladder dvd_sum_subst_sub_couplingSum ok
+ladder exists_norm_schurJet_le_norm_jet_minorProd ok
+ladder exists_hasNormalForm ok
+ladder norm_jet_minorProd_le_of_isChargeExponent ok
+DONE

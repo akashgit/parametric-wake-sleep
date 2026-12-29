@@ -1,0 +1,52 @@
+det1: sample 40, system-solved 3, to run 43
+isForm_neg_iff_and_integral_neg failed 2 :81:4: error: unsolved goals; :88:4: error: unsolved goals; :94:59: error: unsol
+exists_circle_thetaIntegral_localDatum_eq_mul failed 2 :110:4: error(lean.unknownIdentifier): Unknown constant `New.Space.exists_eq_inv
+integral_thetaSmall_lineRadical_eq_mul_thetaSmall failed 2 :283:30: error(lean.unknownIdentifier): Unknown identifier `integrable_thetaInte
+theta_zeroTerm_stdColDatum_eq_zero failed 2 :248:67: error: unsolved goals
+RowColExchangeIdentity.dualCone failed 2 :369:8: error: `exact?` could not close the goal. Try `apply?` to see partial su
+exists_equalRankThetaRatio_add_plane failed 2 banned/none
+exists_quotMeasure_mul_eq_mul_integral_pairTheta failed 2 :412:4: error: No goals to be solved; :414:31: error: Application type mismatch:
+neg_mem_flipSpace_Gamma_iff failed 2 :124:31: error: (deterministic) timeout at `whnf`, maximum number of heartbeats 
+integral_thetaOnRealData_eq_zero failed 2 :320:24: error(lean.unknownIdentifier): Unknown constant `New.Exchange.IsSchwart
+pairWeil_modDatum_single_mul_right failed 2 :84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+exists_integral_upIntegrand_eq_mul_integral_lift failed 2 banned/none
+integral_transposedLift_mul_transposedLift failed 2 :453:24: error: (deterministic) timeout at `isDefEq`, maximum number of heartbea
+integral_integral_sum_downIntegrand OPUS SOLVED 2 
+exists_flipPoly_map_conj_eq failed 2 :427:19: error: typeclass instance problem is stuck
+Exchange.modTransposedLift_eq_sum failed 2 :138:14: error: unsolved goals; :141:25: error: unsolved goals
+isEdgeFamily_triangleKernel failed 2 :501:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+gridChar_mul_leftPairChar failed 2 :125:13: error: unsolved goals
+exists_conj_modKernel_leftPair_eq failed 2 :296:10: error(lean.unknownIdentifier): Unknown identifier `GENERAL_REVERSAL_LEM
+exchange_of_matches failed 2 :313:49: error(lean.unknownIdentifier): Unknown identifier `integral_mul_left`; 
+exists_hasSum_triangleRallisTerm failed 2 :387:55: error: Application type mismatch: The argument; :387:13: error: Tactic 
+exists_isFlatRestriction failed 2 :217:93: error: unsolved goals
+stdLevelIndex_lastLevel_eq_prod failed 2 :421:58: error: unsolved goals
+diagramWeight_eq_zero_of_le_succ failed 2 :96:44: error: omega could not prove the goal:
+le_div_two_add_of_paramsCorrespond failed 2 :220:52: error: omega could not prove the goal:
+card_lastPathIndex_le failed 2 :422:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+boxes_lastPathColumns_le_natB_mul failed 2 :420:11: error(lean.invalidField): Invalid field `gridParam_entry_bound_boxes`: 
+map_transposedChain_le_gridLevelForms failed 2 :184:9: error: Tactic `simp` failed with a nested error:; :229:17: error: Tactic
+diagramWeight_eq_add_succ failed 2 :68:66: error: unsolved goals
+lastPathKernel_omega_lastPathEdgeDatum failed 2 :556:4: error: `exact?` could not close the goal. Try `apply?` to see partial su
+isProportional_lastPathPeriod failed 2 :674:6: error: Tactic `rewrite` failed: Did not find an occurrence of the patter
+exists_lastPathPeriod_mem_smul_norm_le failed 2 banned/none
+weylNormSq_le_of_dualPairing failed 2 banned/none
+dualHook_mul_exp_le failed 2 :270:8: error: `exact?` could not close the goal. Try `apply?` to see partial su
+weylNormSq_lastPathConjDelta_le failed 2 :354:6: error: `exact?` could not close the goal. Try `apply?` to see partial su
+differentiable_apply_bind₁_pow_smul OPUS SOLVED 1 
+exists_clm_eq_thetaIntegral_modDatum failed 2 :367:7: error: `simp` made no progress; :368:5: error: unsolved goals; :374:55: 
+realPairWeil_matchedPoly failed 2 :229:11: error(lean.unknownIdentifier): Unknown identifier `New.Exchange.realPai
+exists_stdClassSum_eq_mul_integral_modKernel failed 2 :496:65: error: Application type mismatch: The argument; :492:14: error: unsolve
+exists_chainDeterminant_one_div_eq failed 2 :151:81: error: unsolved goals
+exists_triangleLift_triangleReversedLift_comm failed 2 :276:10: error: `exact?` could not close the goal. Try `apply?` to see partial s
+heightLe_chainDeterminant_one_div failed 2 :222:27: error(lean.unknownIdentifier): Unknown constant `Finset.empty_sigma`; :
+areMatched_det_one failed 2 :606:31: error: Application type mismatch: The argument; :533:32: error: unsolve
+exists_lowerChain_integral_and_weylNormSq_le failed 2 :453:7: error: Tactic `constructor` failed: target is not an inductive datatype
+DONE
+(eval):1: command not found: env LEAN_THREADS=2 LEAN_MEM=16000 LEAN_REMOTE=wsp5.minic BP_SLOTS=56
+det1: sample 40, system-solved 11, to run 4
+exists_card_parabolic_blockNumber_eq. failed 2 banned/none
+mem_ratVectors_hom_move failed 2 :106:7: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (
+neg_mem_neg_Gamma_iff failed 2 :83:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2
+add_diagramWeight_mem_Icc_of_interlace failed 2 :237:11: error: Invalid rewrite argument: The pattern to be substituted is a met
+DONE

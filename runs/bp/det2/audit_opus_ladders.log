@@ -1,0 +1,173 @@
+ladders: 105 to re-validate
+ladder New.Space.hasSum_integral_translates ok
+ladder New.Exchange.norm_dsCoeff_translate_le ok
+ladder New.G.inlLine_snd_mem_principalLevel_iff ok
+ladder New.Space.IsLastColumn.inv_mul_mem_range ok
+ladder New.Data.abs_targetParameter_sub_lowestKType_le_and_eq ok
+ladder New.Space.exists_isLastColumn ok
+ladder New.Space.IsLastColumn.le_norm_archCoords_sub ok
+ladder New.Space.IsLastColumn.norm_archCoords_le ok
+ladder exists_isCommonCosetRep ok
+ladder New.Data.exists_isSteep ok
+ladder New.Space.tsum_eq_tsum_cosets ok
+ladder sameSectionPairs.translate_mem ok
+ladder CriticalPair.IsMainPair.isRamified ok
+ladder gridModulus_one_ideal ok
+ladder exists_eq_invLastRows_iff_isPrimitiveMatrix ok
+ladder New.Exchange.integrable_translatedCoeff_and_integral_norm_le ok
+ladder isConjKernelPair_gridKernel ok
+ladder isLocallyConstant_comp_transpose ok
+ladder mem_sameSectionPairs ok
+ladder isEdgeFamily_grid_succ_right ok
+ladder gridModulus_ideal_le_triangleModulus_ideal ok
+ladder gridSpace_diag ok
+ladder gridSpace_subdiag ok
+ladder exists_eq_firstCols ok
+ladder New.Exchange.norm_prod_conj_dsCoeff_inv_mul_sub_le ok
+ladder gridChar_det ok
+ladder sameSectionPairs.exists_linear_factor ok
+ladder New.Exchange.norm_typeKernel_inv_mul_sub_le ok
+ladder New.Exchange.norm_le_half_of_firstMinimum_lt ok
+ladder card_residueRing_twistModulus ok
+ladder exists_sum_matrixFourier_nextDatum_eq ok
+ladder New.Exchange.eq_zero_of_petersson_translate_eq_zero ok
+ladder CriticalPair.lRatioProd_one_pow ok
+ladder CriticalPair.lValueProd_mul_inv_eq ok
+ladder HasSmallRatios.heightLe_inv_rpow_mul_prod ok
+ladder isRamified_quotientPair ok
+ladder New.Exchange.norm_dsKernel_mul_pow_le ok
+ladder thetaIntegral_smul ok
+ladder CriticalPair.isTameFor_mul ok
+ladder isPrimitiveMulChar_of_isTameFor ok
+ladder IsTargetBounded.pairWeil_one_left ok
+ladder thetaLarge_mul_of_mem_stdLevel ok
+ladders: 63 to re-validate
+ladder ReadsAt.pairWeil_localDatum_of_mem_supportedOn FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaSmall_translate_mul FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaSmall_mul_of_mem_stdLevel FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_linear_thetaSmall FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.homSlice_pairWeil_stabilizer_mul FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.realPairWeil_rotation_polyVector FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaLarge_translate_mul FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_linear_thetaLarge FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_isEquivariantLift_eq_thetaLarge_sub_smul FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.exists_isometry_fock_functional_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.norm_le_half_of_le_firstMinimum FAIL INFRA lean exited 255 without errors (killed?)
+ladder IntegralFrame.stdColDatum_shear_of_isIntMatrix FAIL INFRA lean exited 255 without errors (killed?)
+ladder IntegralFrame.exists_stdRowDatum_eq_stdDatum FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.eval_eq_zero_of_rotation_fixed FAIL INFRA lean exited 255 without errors (killed?)
+ladder invOnUnits_det_eq_resChar_det FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.centreCoeff_eq_zero_of_not_representedBy FAIL INFRA lean exited 255 without errors (killed?)
+ladder sum_mul_addChar_lift_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder match_mem_of_stdColDatum FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_pow_smul_add_eq FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian FAIL INFRA lean exited 255 without errors (killed?)
+ladder IntegralFrame.stdColDatum_mul_sub_smul FAIL INFRA lean exited 255 without errors (killed?)
+ladder match_mul_stdColDatum_translate FAIL INFRA lean exited 255 without errors (killed?)
+ladder coordMatrix_mul_fromBlocks_eq_fromCols FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.IsEquivariantLift.partialMean_shear FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.exists_unitary_mulVec_eq_single FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaOnRealData_boxProd_eq_mul FAIL INFRA lean exited 255 without errors (killed?)
+ladder hasIntegrableTerms_localDatum_of_eq_stdDatum FAIL INFRA lean exited 255 without errors (killed?)
+ladder det_mem_idelesUnitOff_of_mul_mem FAIL INFRA lean exited 255 without errors (killed?)
+ladder mem_map_sum_iff_fixes_cols FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaLarge_eq_apply_one_of_even_rank FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum FAIL INFRA lean exited 255 without errors (killed?)
+ladder stdColDatum_transpose_eq_stdDatum FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.IsEquivariantLift.exists_linear_partialMean FAIL INFRA lean exited 255 without errors (killed?)
+ladder centreCoeff_thetaIntegral_localDatum_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_blockSumOne_mul_mem_stdLevel FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaTerm_stdRowDatum_mul_of_mem_stdLevel FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaOnRealData_mul_real FAIL INFRA lean exited 255 without errors (killed?)
+ladder IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing FAIL INFRA lean exited 255 without errors (killed?)
+ladder hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_centreCoeff_eq_mul_of_isPeriodIdentity FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_isSchwartzVector_realSlice_eq FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_thetaLarge_eq_smul_of_isPeriodIdentity FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_isSchwartzVector_exchangeSection FAIL INFRA lean exited 255 without errors (killed?)
+ladder prod_conj_pow_eq_norm_div FAIL INFRA lean exited 255 without errors (killed?)
+ladder lineVector_ne_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder isSchwartzVector_realBoxProd FAIL INFRA lean exited 255 without errors (killed?)
+ladder atRealPlace_inv_sum_mul_fromRows FAIL INFRA lean exited 255 without errors (killed?)
+ladder lineVector_isotropic FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_slice_eq_smul_realPairWeil FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_coneIntegrand_eq_smul FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_rowColExchangeIdentity_sum FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_hasPosMellinTransform_mulVec_eq_smul FAIL INFRA lean exited 255 without errors (killed?)
+ladder IsWittBump.isPeriodIdentity FAIL INFRA lean exited 255 without errors (killed?)
+ladder thetaLarge_realPairWeil FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_thetaLarge_cone_eq FAIL INFRA lean exited 255 without errors (killed?)
+ladder IsWittBump.eventually_bump_frameProjection_ne_zero FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_contDiff_witt FAIL INFRA lean exited 255 without errors (killed?)
+ladder exists_thetaLarge_cone_eq_mul FAIL INFRA lean exited 255 without errors (killed?)
+ladder New.Exchange.norm_poincare_period_sub_le FAIL INFRA lean exited 255 without errors (killed?)
+DONE
+ladders: 63 to re-validate
+ladder ReadsAt.pairWeil_localDatum_of_mem_supportedOn ok
+ladder thetaSmall_mul_of_mem_stdLevel ok
+ladder exists_linear_thetaSmall ok
+ladder thetaSmall_translate_mul ok
+ladder thetaLarge_translate_mul ok
+ladder New.Exchange.realPairWeil_rotation_polyVector ok
+ladder New.Exchange.homSlice_pairWeil_stabilizer_mul ok
+ladder exists_linear_thetaLarge ok
+ladder IntegralFrame.exists_stdRowDatum_eq_stdDatum ok
+ladder New.Exchange.exists_isometry_fock_functional_eq_zero ok
+ladder exists_isEquivariantLift_eq_thetaLarge_sub_smul ok
+ladder New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero ok
+ladder IntegralFrame.stdColDatum_shear_of_isIntMatrix ok
+ladder invOnUnits_det_eq_resChar_det ok
+ladder New.Exchange.eval_eq_zero_of_rotation_fixed ok
+ladder New.Exchange.norm_le_half_of_le_firstMinimum ok
+ladder sum_mul_addChar_lift_eq_zero ok
+ladder exists_pow_smul_add_eq ok
+ladder New.Exchange.centreCoeff_eq_zero_of_not_representedBy ok
+ladder match_mem_of_stdColDatum ok
+ladder IntegralFrame.stdColDatum_mul_sub_smul ok
+ladder coordMatrix_mul_fromBlocks_eq_fromCols ok
+ladder match_mul_stdColDatum_translate ok
+ladder New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian ok
+ladder hasIntegrableTerms_localDatum_of_eq_stdDatum ok
+ladder New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal ok
+ladder New.Exchange.IsEquivariantLift.partialMean_shear ok
+ladder New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched ok
+ladder New.Exchange.exists_unitary_mulVec_eq_single ok
+ladder thetaOnRealData_boxProd_eq_mul ok
+ladder New.Exchange.IsEquivariantLift.shearInvariant_stdColDatum ok
+ladder New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero ok
+ladder mem_map_sum_iff_fixes_cols ok
+ladder thetaLarge_eq_apply_one_of_even_rank ok
+ladder New.Exchange.IsEquivariantLift.exists_linear_partialMean ok
+ladder det_mem_idelesUnitOff_of_mul_mem ok
+ladder centreCoeff_thetaIntegral_localDatum_eq_zero ok
+ladder stdColDatum_transpose_eq_stdDatum ok
+ladder exists_blockSumOne_mul_mem_stdLevel ok
+ladder thetaOnRealData_mul_real ok
+ladder thetaTerm_stdRowDatum_mul_of_mem_stdLevel ok
+ladder IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing ok
+ladder exists_isSchwartzVector_realSlice_eq ok
+ladder hasIntegrableTerms_and_centreCoeff_thetaSmall_eq_zero ok
+ladder exists_isSchwartzVector_exchangeSection ok
+ladder exists_centreCoeff_eq_mul_of_isPeriodIdentity ok
+ladder atRealPlace_inv_sum_mul_fromRows ok
+ladder isSchwartzVector_realBoxProd ok
+ladder exists_thetaLarge_eq_smul_of_isPeriodIdentity ok
+ladder prod_conj_pow_eq_norm_div ok
+ladder lineVector_ne_zero ok
+ladder lineVector_isotropic ok
+ladder exists_coneIntegrand_eq_smul ok
+ladder exists_rowColExchangeIdentity_sum ok
+ladder exists_slice_eq_smul_realPairWeil ok
+ladder thetaLarge_realPairWeil ok
+ladder exists_thetaLarge_cone_eq ok
+ladder exists_hasPosMellinTransform_mulVec_eq_smul ok
+ladder IsWittBump.eventually_bump_frameProjection_ne_zero ok
+ladder IsWittBump.isPeriodIdentity ok
+ladder exists_contDiff_witt ok
+ladder exists_thetaLarge_cone_eq_mul ok
+ladder New.Exchange.norm_poincare_period_sub_le ok
+DONE

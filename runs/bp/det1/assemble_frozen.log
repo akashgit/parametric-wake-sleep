@@ -9,3 +9,14 @@ diagramWeight_eq_zero_of_le_succ SYSTEM PROOF (retries 0)
 card_lastPathIndex_le SYSTEM PROOF (retries 0)
 le_div_two_add_of_paramsCorrespond SYSTEM PROOF (retries 0)
 integral_one_quotMeasure_of_isEmpty SYSTEM PROOF (retries 0)
+3 ladders fully proved by the apprentice; checking
+diagramWeight_eq_add_succ SYSTEM PROOF (retries 0)
+card_lastPathIndex_le SYSTEM PROOF (retries 0)
+le_div_two_add_of_paramsCorrespond SYSTEM PROOF (retries 0)
+2 ladders fully proved by the apprentice; checking
+diagramWeight_eq_zero_of_le_succ SYSTEM PROOF (retries 0)
+differentiable_apply_bind₁_pow_smul SYSTEM PROOF (retries 0)
+0 ladders fully proved by the apprentice; checking
+2 ladders fully proved by the apprentice; checking
+neg_mem_neg_Gamma_iff SYSTEM PROOF (retries 0)
+exists_card_parabolic_blockNumber_eq. SYSTEM PROOF (retries 0)

@@ -1,53 +1,98 @@
 #!/bin/bash
-# One global practice round of the replication (docs/self_extension/LEAP.md, "Replication plan").    bash global_round.sh R RUN1 RUN2 ...
-# ONE helper keeps learning across all problem sets: it is LoRA-trained (from the base prover) on every verified step proof it has
-# produced so far in all RUNs, then every RUN practises its unsolved steps with it (app cycle c+1) while the frozen prover gets the
-# same 16 samples on the same steps (cycle 101+c). Then Opus re-plans stuck steps (teach2), both arms practise the new sub-steps,
-# and each RUN is assembled per arm. Control 2 (text instead of weights): the frozen prover with the 4 most similar proofs of the
-# same training data in its prompt (cycle 201+c, wsp:8305).  Helper: wsp3 GPU1, port 8308 (model run/global/gR).  Frozen: wsp3 GPU0 bpbase3 (port 8307).
-set -u; R=$1; shift; RUNS="$@"; RH=~/frontier-math/wake-sleep/proofcomp/rh; BP=~/frontier-math/wake-sleep/runs/bp; H=wsp3.minic
-cd $RH; export LEAN_THREADS=2 LEAN_MEM=16000
-cyc() { python3 -c "import json,sys; print(max([r['cycle'] for r in map(json.loads, open('$BP/$1/steps.jsonl')) if r['cycle'] < 100] or [0]))"; }
-echo "== round $R $(date +%H:%M): data from $RUNS"
-: > /tmp/pc/global_data_$R.jsonl
-for run in $RUNS; do c=$(cyc $run); python3 bpteach.py $run data $c; cat $BP/$run/teach_data_$c.jsonl >> /tmp/pc/global_data_$R.jsonl; done
-wc -l < /tmp/pc/global_data_$R.jsonl
-ssh $H "mkdir -p /scratch/bp/run/global" && scp -q /tmp/pc/global_data_$R.jsonl $H:/scratch/bp/run/global/data_$R.jsonl
-ssh $H "cat > /scratch/bp/global_train.sh <<'X'
-#!/bin/bash
-# train on GPU1 and serve the result there as bpg\$1 on port 8308 (only the GPU1 server is stopped)
-[ -f /scratch/bp/serve_bpgcur.pid ] && kill \$(cat /scratch/bp/serve_bpgcur.pid) 2>/dev/null
-for i in \$(seq 60); do m=\$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i 1); [ \$m -lt 3000 ] && break; sleep 5; done
-cd /scratch/bp && CUDA_VISIBLE_DEVICES=1 ~/wsp/.venv/bin/python train_bp.py models/DeepSeek-Prover-V2-7B run/global/data_\$1.jsonl run/global/g\$1 > run/global/train_\$1.log 2>&1
-tail -n 2 run/global/train_\$1.log
-test -f run/global/g\$1/config.json || exit 1
-bash serve_bp.sh 1 8308 bpg\$1 run/global/g\$1 0.85; cp serve_bpg\$1.pid serve_bpgcur.pid
-rm -rf run/global/g\$((\$1-1))     # disk: keep only the helper being served (its training data stays)
-X
-bash /scratch/bp/global_train.sh $R" || { echo "training failed"; exit 1; }
-for i in $(seq 90); do curl -s -m 5 localhost:8308/v1/models | grep -q "\"bpg$R\"" && break; sleep 20; done
-echo "== round $R $(date +%H:%M): practice"
-prac() {   # prac RUN : app and frozen arms on the steps still unsolved by the app
-  local run=$1 c=$(cyc $1); local sc=$(seq -s, 0 $c | sed "s/,$//")
-  env LEAN_REMOTE=wsp3.minic BP_SLOTS=24 python3 bpteach.py $run practice $((c+1)) --arm bpg$R@8308 --n 16 --par 12 --solved-cycles $sc >> $BP/$run/practice_g.log 2>&1 &
-  env LEAN_REMOTE=wsp.minic BP_SLOTS=24 python3 bpteach.py $run practice $((101+c)) --arm bpbase3@8307 --n 16 --par 12 --solved-cycles $sc >> $BP/$run/practice_f.log 2>&1 &
-  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run practice $((201+c)) --arm bpfrozenw@8305 --n 16 --par 8 --solved-cycles $sc --retrieve 4 --retrieve-data /tmp/pc/global_data_$R.jsonl >> $BP/$run/practice_r.log 2>&1 &
-  wait
+# One global practice round of the clean replication (docs/self_extension/STATE.md §0).      bash global_round.sh R RUN1 RUN2 ...
+# Helpers are named bpc$R ("clean": trained after the sorry-checker fix; bpg1, m1, m2 were trained on contaminated data).
+# ONE helper (bpc$R) is LoRA-trained from the base prover on every verified step proof the TRAINED arm has produced so far in all
+# RUNs. Three INDEPENDENT arms then practise their own unsolved steps (each arm's solved set comes only from its own cycles):
+#   app    trained helper bpc$R                      cycle a (= last app cycle + 1)   solved cycles 0..a
+#   frozen base prover                               cycle 100+a                      solved cycles 0,101..100+a
+#   retr   base prover + the 4 most similar proofs of the helper's training data in the prompt ("text instead of weights")
+#                                                    cycle 200+a                      solved cycles 0,201..200+a
+# Then Opus re-plans the steps stuck for ANY arm (teach2 --arms), every arm practises the new sub-steps, each RUN is assembled per arm.
+# GPUs: helper wsp3 GPU1 :8308 (trained there) + a copy on wsp2 :8301 (via the bucket ~/data/bp_clean, also the archive);
+#       frozen bpbase3 wsp3 GPU0 :8307 + bpbase1 wsp GPU1 :8306; retrieval bpfrozenw wsp GPU0 :8305. Each arm with 2 servers
+#       is split by a stable hash of the step (--shard i/2). Pass 1 everywhere in parallel; pass 2 (retries infra) after it, unsharded.
+# Lean hosts (BP_SLOTS=24 checks per host, `lean -j 2`; the three workspaces share one 160-CPU node): wsp3 app shard 0 + frozen shard 1,
+#       wsp frozen shard 0 + retr, wsp2 (smallest memory cap, 198 GB) app shard 1; teacher and assembly wsp2.
+# Safe to re-run: the round's cycle numbers are fixed in runs/bp/clean/roundR_RUN.cyc, practice skips tried steps (retries infra),
+# teach2 skips answered steps, assemble skips proved ladders, training is skipped when bpc$R is already served.
+set -u; R=$1; shift; RUNS="$@"
+W=~/frontier-math/wake-sleep; RH=$W/proofcomp/rh; BP=$W/runs/bp; AN=$W/scripts/analysis; G=$BP/clean; H=wsp3.minic
+RETR_RUNS=${RETR_RUNS:-"$RUNS"}
+cd $RH; export LEAN_THREADS=2 LEAN_MEM=16000; mkdir -p $G; rm -f $G/round${R}_errors
+log() { echo "== round $R $(date +%H:%M): $*"; }
+die() { echo "ABORT round $R $(date +%H:%M): $*"; exit 1; }
+tun() { pgrep -f "tun.sh $1 $2" >/dev/null || { nohup ~/bin/tun.sh $1 $2 >/dev/null 2>&1 & sleep 5; }; }
+served() { curl -s -m 10 localhost:$1/v1/models | grep -q "\"$2\""; }
+cyc() { python3 -c "import json; print(max([r['cycle'] for r in map(json.loads, open('$BP/$1/steps.jsonl')) if r['cycle'] < 100] or [0]))"; }
+in_retr() { case " $RETR_RUNS " in *" $1 "*) return 0;; esac; return 1; }
+csv() { seq -s, $1 $2 | sed 's/,$//'; }
+gpu_free() {   # remote snippet: stop the vLLM server on GPU $1 (found by its CUDA_VISIBLE_DEVICES; nvidia-smi shows worker pids) and wait until the GPU is empty
+  echo "for p in \$(pgrep -f 'vllm serve'); do tr '\\0' '\\n' < /proc/\$p/environ 2>/dev/null | grep -qx CUDA_VISIBLE_DEVICES=$1 && kill \$p; done; for i in \$(seq 60); do [ \$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i $1) -lt 3000 ] && break; sleep 5; done"; }
+
+tun wsp3.minic 8307; tun wsp3.minic 8308; tun wsp.minic 8305; tun wsp.minic 8306; tun wsp2.minic 8301
+served 8307 bpbase3 || die "frozen prover bpbase3 not served on :8307"
+served 8306 bpbase1 || die "frozen prover bpbase1 not served on :8306"
+served 8305 bpfrozenw || die "retrieval base bpfrozenw not served on :8305"
+for run in $RUNS; do f=$G/round${R}_$run.cyc; [ -f $f ] || echo $(( $(cyc $run) + 1 )) > $f; done
+D=$G/data_$R.jsonl
+if [ ! -s $D ]; then
+  : > $D.tmp
+  for run in $RUNS; do p=$(( $(cat $G/round${R}_$run.cyc) - 1 )); python3 bpteach.py $run data $p; cat $BP/$run/teach_data_$p.jsonl >> $D.tmp; done
+  mv $D.tmp $D
+fi
+log "helper data: $(wc -l < $D) verified step proofs of the trained arm"
+if served 8308 bpc$R; then log "bpc$R already served on :8308, no training"
+else
+  ssh $H "mkdir -p /scratch/bp/run/clean" && scp -q $D $H:/scratch/bp/run/clean/data_$R.jsonl || die "copy of the data failed"
+  ssh $H "$(gpu_free 1); cd /scratch/bp && CUDA_VISIBLE_DEVICES=1 ~/wsp/.venv/bin/python train_bp.py models/DeepSeek-Prover-V2-7B run/clean/data_$R.jsonl run/clean/c$R > run/clean/train_$R.log 2>&1; tail -n 2 run/clean/train_$R.log; test -f run/clean/c$R/config.json && bash serve_bp.sh 1 8308 bpc$R run/clean/c$R 0.85" || die "training failed"
+  for i in $(seq 90); do served 8308 bpc$R && break; sleep 20; done
+fi
+served 8308 bpc$R || die "helper bpc$R not reachable on :8308 (tunnel or server)"
+if ! served 8301 bpc$R; then      # second copy of the helper on wsp2 (the bucket copy is also the archive of every helper)
+  ssh $H "mkdir -p ~/data/bp_clean && rm -rf ~/data/bp_clean/c$R && cp -r /scratch/bp/run/clean/c$R ~/data/bp_clean/c$R && rm -rf /scratch/bp/run/clean/c$((R-1))" || die "copy of bpc$R to the bucket failed"
+  ssh wsp2.minic "mkdir -p /scratch/bp/run/clean && rm -rf /scratch/bp/run/clean/c$((R-1)) /scratch/bp/run/clean/c$R && cp -r ~/data/bp_clean/c$R /scratch/bp/run/clean/ && $(gpu_free 0) && cd /scratch/bp && bash serve_bp.sh 0 8301 bpc$R run/clean/c$R 0.88" || die "serving bpc$R on wsp2 failed"
+  for i in $(seq 90); do served 8301 bpc$R && break; sleep 20; done
+  served 8301 bpc$R || die "helper copy bpc$R not reachable on :8301"
+fi
+
+one() {        # one RUN CYCLE SOLVED NAME@PORT LEAN_HOST [extra args]: one practice process; an abort is recorded and stops the round
+  local run=$1 c=$2 sc=$3 arm=$4 host=$5; shift 5
+  env LEAN_REMOTE=$host BP_SLOTS=24 python3 bpteach.py $run practice $c --arm $arm --n 16 --par 12 --solved-cycles $sc "$@" >> $BP/$run/practice_$c.log 2>&1 \
+    || echo "practice $run cycle $c ($arm $*) exited $?" >> $G/round${R}_errors
 }
-for run in $RUNS; do prac $run & done; wait
-echo "== round $R $(date +%H:%M): teacher"
-for run in $RUNS; do env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 OPUS_TAG=${run}_teach2 python3 bpteach.py $run teach2 --max-left 2 --par 8 >> $BP/$run/teach2.log 2>&1 & done; wait
-for run in $RUNS; do   # the new sub-ladder steps, same cycle numbers (practice skips what was tried)
-  c=$(cyc $run); c=$((c-1)); sc=$(seq -s, 0 $c | sed "s/,$//")
-  env LEAN_REMOTE=wsp3.minic BP_SLOTS=24 python3 bpteach.py $run practice $((c+1)) --arm bpg$R@8308 --n 16 --par 12 --solved-cycles $sc >> $BP/$run/practice_g.log 2>&1 &
-  env LEAN_REMOTE=wsp.minic BP_SLOTS=24 python3 bpteach.py $run practice $((101+c)) --arm bpbase3@8307 --n 16 --par 12 --solved-cycles $sc >> $BP/$run/practice_f.log 2>&1 &
-  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run practice $((201+c)) --arm bpfrozenw@8305 --n 16 --par 8 --solved-cycles $sc --retrieve 4 --retrieve-data /tmp/pc/global_data_$R.jsonl >> $BP/$run/practice_r.log 2>&1 &
+practice_all() {
+  for pass in 1 2; do
+    for run in $RUNS; do
+      a=$(cat $G/round${R}_$run.cyc); sa=$(csv 0 $a); sf=0,$(csv 101 $((100+a))); sr=0,$(csv 201 $((200+a)))
+      if [ $pass = 1 ]; then
+        one $run $a $sa bpc$R@8308 wsp3.minic --shard 0/2 & one $run $a $sa bpc$R@8301 wsp2.minic --shard 1/2 &
+        one $run $((100+a)) $sf bpbase3@8307 wsp.minic --shard 0/2 & one $run $((100+a)) $sf bpbase1@8306 wsp3.minic --shard 1/2 &
+      else
+        one $run $a $sa bpc$R@8308 wsp3.minic & one $run $((100+a)) $sf bpbase3@8307 wsp.minic &
+      fi
+      in_retr $run && one $run $((200+a)) $sr bpfrozenw@8305 wsp.minic --retrieve 4 --retrieve-data $D &
+    done; wait
+  done
+}
+health() {
+  local args=""; for run in $RUNS; do a=$(cat $G/round${R}_$run.cyc); args="$args $run:$a $run:$((100+a))"; in_retr $run && args="$args $run:$((200+a))"; done
+  python3 $AN/arm_health.py $BP $args || die "an arm proved nothing or mostly hit infra failures (see health lines)"
+  [ -s $G/round${R}_errors ] && die "practice aborted: $(tr '\n' ' ' < $G/round${R}_errors)"
+  return 0
+}
+
+log "practice"; practice_all; health
+log "teacher (re-plans steps stuck for any arm)"
+for run in $RUNS; do arms=app,frozen; in_retr $run && arms=app,frozen,retr
+  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 OPUS_TAG=${run}_teach2 python3 bpteach.py $run teach2 --max-left 2 --par 8 --arms $arms >> $BP/$run/teach2.log 2>&1 &
 done; wait
-echo "== round $R $(date +%H:%M): assemble"
+log "practice of the new sub-steps"; practice_all; health
+log "assemble"
 for run in $RUNS; do
-  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run assemble --arm app >> $BP/$run/assemble.log 2>&1
-  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run assemble --arm frozen >> $BP/$run/assemble_frozen.log 2>&1
-  env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run assemble --arm retr >> $BP/$run/assemble_retr.log 2>&1
-  python3 /tmp/pc/miss/cycle_cmp.py $(cyc $run) $run; python3 /tmp/pc/miss/whole_cmp.py $run
-done
-echo "== round $R $(date +%H:%M) done"
+  for arm in app frozen retr; do
+    [ $arm = retr ] && ! in_retr $run && continue
+    env LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python3 bpteach.py $run assemble --arm $arm >> $BP/$run/assemble_$arm.log 2>&1 &
+  done
+done; wait
+for run in $RUNS; do a=$(cat $G/round${R}_$run.cyc); python3 $AN/cycle_cmp.py $a $run; python3 $AN/whole_cmp.py $run; done
+log "done"; python3 $W/scripts/opus_spend.py | head -1

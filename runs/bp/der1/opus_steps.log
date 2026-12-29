@@ -1,0 +1,31 @@
+der1: 316 steps unproved in cycle 0; sample 30, 0 done
+norm_coeff_taylorVia_translatedX_eq_one_step4 OPUS OK
+mul_tsum_deductionAt_step9 OPUS OK
+mvPowerSeries_eq_of_forall_line_step2 OPUS OK
+exists_exponent_tsum_step6 OPUS OK
+exists_seriesToCp_eq_exponentSeries_of_ramified_step8 OPUS OK
+norm_primeNorm_step4 failed :102:49: error: omega could not prove the goal:
+norm_pow_succ_div_mul_piPrimeInt_step1 OPUS OK
+jetSeries_mul_eq_rescale_step2 OPUS OK
+exists_rescale_theta_eq_pow_mul_aeval_step6 failed :227:6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been 
+exists_unit_prod_phi_eq_one_and_mul_star_eq_step2 OPUS OK
+eval_derivative_cyclotomic_dvd_q₁_step3 OPUS OK
+exists_hasNormalForm_step8 OPUS OK
+dvd_pderiv_couplingSum_sub_step2 OPUS OK
+rescale_mem_range_of_mem_multiSeriesRing_step6 OPUS OK
+exists_exponent_tsum_step2 OPUS OK
+normalizedShift_prod_comp_of_mem_lattice_step2 failed :552:15: error: unsolved goals
+eq_zero_of_jetSeries_eq_zero_step6 failed :352:72: error: unsolved goals
+exists_functional_equation_exponentSeries_step1 failed :271:45: error: unsolved goals; :301:75: error: unsolved goals; :325:71: error: unsolved goals
+dvd_pderiv_couplingSum_sub_step4 OPUS OK
+exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6 OPUS OK
+norm_coeff_subst_le_one_step4 OPUS OK
+exists_hasNormalForm_step2 OPUS OK
+derivative_derivative_taylorVia_translatedX_step1 failed :191:25: error: unsolved goals
+dvd_pderiv_couplingSum_sub_step5 OPUS OK
+exists_rescale_theta_eq_pow_mul_aeval_step4 OPUS OK
+forall_map_galOfPlaceInt_eq_pow_iff_step2 failed :447:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+iteratedDeriv_integral_exp_mul_realVac_step9 failed :378:4: error: Application type mismatch: The argument
+expSubst_negLogThetaPart_sub_mem_step4 OPUS OK
+taylor_line_eq_subst_jetSeries_step2 OPUS OK
+rescale_mem_multiSeriesRing_step5 OPUS OK

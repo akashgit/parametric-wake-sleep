@@ -1,0 +1,13 @@
+auditing 11 whole-theorem proofs
+opus2 rescale_subst_linearSeries_eq_subst_smul ok 
+opus2 isTightFrame_pow ok 
+opus2 _root_.New.mvPowerSeries_eq_of_forall_line ok 
+opus2 prod_deltaE_eq_rootDiscr_pow ok 
+opus2 star_betaKInE ok 
+opus2 dvd_pow_sub_sum_partner ok 
+opus2 eval_derivative_cyclotomic_dvd_q₁ ok 
+opus2 mul_sum_mul_conj_mem_lattice ok 
+opus2 IsIntegralAbove.norm_le_one ok 
+opus2 mul_tsum_deductionAt ok 
+opus2 norm_coeff_pow_taylorVia_translatedX_recursion_lt_one FAIL compile: :183:4: error: failed to synthesize
+AUDIT der1 {('opus2', 'FAIL'): 1, ('opus2', 'ok'): 10}

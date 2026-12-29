@@ -1,0 +1,231 @@
+auditing 229 records
+step 0 isForm_neg_iff_and_integral_neg_step5 FAIL uses sorry
+step 0 realSlice_zero_congr_step6 FAIL uses sorry
+step 0 exists_isBaseAdapted_step4 FAIL uses sorry; failed when checked alone: 
+step 0 stdColDatum_mul_transpose_mem_schwartzBruhat_step3 FAIL uses sorry; failed when checked alone: 
+step 0 stdColDatum_mul_transpose_mem_schwartzBruhat_step1 FAIL uses sorry; failed when checked alone: 
+step 0 thetaLarge_eq_smul_of_areMatched_step3 FAIL uses sorry; failed when checked alone: 
+step 0 equalRankThetaRatio_eq_of_signs_eq_step2 ok 
+step 0 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step4 FAIL uses sorry; failed when checked alone: 
+step 0 integrable_downIntegrand_step3 FAIL uses sorry; uses sorry
+step 0 modTransposedLift_apply_step4 FAIL uses sorry
+step 0 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step3 FAIL uses sorry
+step 0 isEdgeFamily_triangleKernel_step3 FAIL uses sorry
+step 0 levelOfSubgroup_bot_le_triangleBaseLevel_step6 FAIL uses sorry
+step 0 exists_integral_upIntegrand_eq_mul_integral_lift_step6 FAIL uses sorry
+step 0 exists_triangleRep_triangleLift_eq_smul_step9 FAIL uses sorry
+step 0 eq_zero_of_triangleFirstLift_eq_zero_step2 FAIL uses sorry; failed when checked alone: 
+step 0 negCount_gridSigns_add_lt_step6 FAIL uses sorry
+step 0 negCount_gridSigns_add_lt_step5 FAIL uses sorry; failed when checked alone: 
+step 0 isSharp_pointDatum_step5 FAIL uses sorry; failed when checked alone: 
+step 0 integral_integral_sum_downIntegrand_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_triangleLift_reversalScalar_eq_step4 FAIL uses sorry
+step 0 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step8 FAIL uses sorry
+step 0 exists_isLeftPair_step1 FAIL uses sorry; failed when checked alone: 
+step 0 exists_isLeftPair_step2 FAIL uses sorry; failed when checked alone: 
+step 0 exists_inner_triangleTransposedLift_eq_step3 FAIL uses sorry
+step 0 exists_stdLevelIndex_lastLevel_eq_step2 FAIL uses sorry
+step 0 exists_stdLevelIndex_lastLevel_eq_step1 FAIL uses sorry
+step 0 gridLevelForms_eq_map_transposedChain_step5 FAIL uses sorry
+step 0 add_diagramWeight_mem_Icc_of_interlace_step6 FAIL uses sorry
+step 0 lastPathLevel_le_principalLevel_step4 FAIL uses sorry
+step 0 boxes_lastPathColumns_le_natB_mul_step4 FAIL uses sorry; failed when checked alone: 
+step 0 exists_isFlatRestriction_range_eq_top_step7 FAIL uses sorry
+step 0 boxes_lastPathColumns_le_natB_mul_step3 FAIL uses sorry; failed when checked alone: 
+step 0 exists_isFlatRestriction_range_eq_top_step5 FAIL uses sorry
+step 0 sqrt_weylNormSq_lastPathKernel_le_step3 FAIL uses sorry
+step 0 lastPathPairing_lastPathChain_mem_smoothInvariants_step1 FAIL uses sorry; failed when checked alone: 
+step 0 weylNormSq_lastPathConjDelta_le_step2 FAIL uses sorry
+step 0 exists_clm_eq_thetaIntegral_modDatum_step4 FAIL uses sorry
+step 0 exists_clm_eq_thetaIntegral_modDatum_step5 FAIL uses sorry
+step 0 integral_one_quotMeasure_of_isEmpty_step1 FAIL uses sorry
+step 0 exists_clm_eq_thetaIntegral_modDatum_step6 FAIL uses sorry
+step 101 mem_ratVectors_hom_move_step4 FAIL uses sorry
+step 1 dualCone_step3 FAIL uses sorry
+step 1 isForm_neg_iff_and_integral_neg_step4 FAIL uses sorry; failed when checked alone: 
+step 1 theta_zeroTerm_stdColDatum_eq_zero_step6 FAIL uses sorry
+step 1 integral_thetaOnRealData_eq_zero_step2 FAIL uses sorry
+step 1 stdColDatum_mul_transpose_mem_schwartzBruhat_step4 FAIL uses sorry; failed when checked alone: 
+step 1 isForm_neg_iff_and_integral_neg_step6 FAIL uses sorry
+step 1 exists_rowColExchangeIdentity_removing_planes_step3 FAIL uses sorry
+step 1 theta_zeroTerm_stdColDatum_eq_zero_step7 ok 
+step 1 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step1 ok 
+step 1 thetaLarge_eq_smul_of_areMatched_step5 FAIL uses sorry; uses sorry
+step 1 modKernel_single_sum_left_step4 FAIL uses sorry
+step 1 eq_mul_of_integral_pairTheta_step4 FAIL uses sorry
+step 101 eq_mul_of_integral_pairTheta_step3 FAIL uses sorry
+step 1 thetaLarge_eq_smul_of_areMatched_step1 FAIL uses sorry; failed when checked alone: 
+step 1 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step3 FAIL uses sorry; failed when checked alone: 
+step 101 exchange_theorem_step4 FAIL uses sorry
+step 1 exists_areMatched_modDatum_eq_step9 FAIL uses sorry
+step 101 integral_integral_sum_downIntegrand_step3 FAIL uses sorry; failed when checked alone: 
+step 1 exists_areMatched_modDatum_eq_step6 FAIL uses sorry; uses sorry
+step 1 eq_mul_of_integral_pairTheta_step2 FAIL uses sorry; failed when checked alone: 
+step 1 integral_integral_sum_downIntegrand_step3 FAIL uses sorry; failed when checked alone: 
+step 1 integral_transposedLift_mul_transposedLift_step4 FAIL uses sorry
+step 1 modTransposedLift_eq_sum_step1 FAIL uses sorry
+step 1 exchange_theorem_step4 FAIL uses sorry
+step 1 exists_upIntegrand_bound_step5 FAIL uses sorry; uses sorry
+step 101 pairLift_comp_pairTransposedLift_mul_step3 FAIL uses sorry
+step 101 integral_transposedLift_mul_transposedLift_step4 FAIL uses sorry; failed when checked alone: 
+step 1 modTransposedLift_formRep_inv_apply_step4 FAIL uses sorry; failed when checked alone: 
+step 1 two_mul_card_gridIndex_zero_lt_step3 FAIL uses sorry; uses sorry
+step 101 exists_upIntegrand_bound_step5 FAIL uses sorry
+step 101 exists_integral_upIntegrand_eq_mul_integral_lift_step1 FAIL uses sorry
+step 101 isEdgeFamily_triangleKernel_step2 FAIL uses sorry
+step 1 modTransposedLift_apply_step2 FAIL uses sorry; uses sorry
+step 101 card_gridIndex_le_quotientPair_negWeight_step6 FAIL uses sorry
+step 1 exists_inner_modLift_eq_inner_modTransposedLift_step2 FAIL uses sorry
+step 1 two_mul_card_gridIndex_zero_lt_step2 FAIL uses sorry; uses sorry
+step 1 card_gridIndex_le_quotientPair_negWeight_step7 ok 
+step 1 exists_integral_upIntegrand_eq_mul_integral_lift_step5 FAIL uses sorry; failed when checked alone: 
+step 1 negCount_gridSigns_add_lt_step3 FAIL uses sorry; failed when checked alone: 
+step 1 isEdgeFamily_triangleKernel_step2 FAIL uses sorry; failed when checked alone: 
+step 1 isSharp_pointDatum_step1 FAIL uses sorry
+step 1 exists_integral_upIntegrand_eq_mul_integral_lift_step1 FAIL uses sorry; failed when checked alone: 
+step 1 negCount_gridSigns_add_lt_step7 FAIL uses sorry; uses sorry
+step 101 natAbs_lastPathDetExp_le_step4 FAIL uses sorry
+step 1 exists_squareLaw_triangleReversedLift_step3 ok 
+step 1 card_gridIndex_le_quotientPair_negWeight_step6 FAIL uses sorry; uses sorry
+step 101 boxes_le_card_mul_of_isHCParam_step6 FAIL uses sorry
+step 1 exists_inner_triangleTransposedLift_eq_step4 FAIL uses sorry
+step 1 exists_isTriangle_step2 FAIL uses sorry
+step 1 exists_stdLevelIndex_lastLevel_eq_step5 FAIL uses sorry
+step 1 exists_isHCParam_of_le_step2 FAIL uses sorry
+step 101 modKernel_one_of_isEmpty_step4 FAIL uses sorry
+step 1 eq_zero_of_weightedChain_triangleLift_eq_zero_step3 FAIL uses sorry
+step 101 exists_stdClassSum_eq_of_exchange_step8 FAIL uses sorry
+step 1 boxes_le_card_mul_of_isHCParam_step7 FAIL uses sorry
+step 101 integral_modKernel_stackedDetProd_step5 FAIL uses sorry
+step 1 lastPathPairing_lastPathChain_mem_smoothInvariants_step8 FAIL uses sorry
+step 1 exists_isFlatRestriction_range_eq_top_step4 FAIL uses sorry; failed when checked alone: 
+step 1 natAbs_lastPathDetExp_le_step4 FAIL uses sorry; failed when checked alone: 
+step 1 add_diagramWeight_mem_Icc_of_interlace_step1 FAIL uses sorry; failed when checked alone: 
+step 1 sqrt_weylNormSq_lastPathKernel_le_step2 FAIL uses sorry; uses sorry
+step 1 dualHook_mul_exp_le_step2 FAIL uses sorry
+step 1 exists_span_short_lifts_eq_top_step6 FAIL uses sorry
+step 1 weylGauge_lastPathConjDelta_le_one_step3 FAIL uses sorry; failed when checked alone: 
+step 1 isProportional_lastPathPeriod_step1 FAIL uses sorry
+step 1 vectorKernel_equivariant_step7 FAIL uses sorry
+step 1 exists_isLiftWeight_isHCParam_step1 FAIL uses sorry; failed when checked alone: 
+step 1 exists_stdClassSum_eq_of_exchange_step8 FAIL uses sorry; uses sorry
+step 1 exists_mul_stdClassSum_eq_integral_modKernel_step2 FAIL uses sorry
+step 1 integral_modKernel_stackedDetProd_step5 FAIL uses sorry; failed when checked alone: 
+step 101 heightLe_chainDeterminant_one_div_step3 ok 
+step 101 exists_lastPathPeriod_mem_smul_norm_le_step6 FAIL uses sorry
+step 101 exists_lastPathPeriod_mem_smul_norm_le_step3 ok 
+step 101 neg_mem_flipSpace_Gamma_iff_step1_step2 ok 
+step 101 exists_equalRankThetaRatio_ne_zero_step3_step2 FAIL uses sorry
+step 101 integral_modKernel_stackedDetProd_step4 FAIL uses sorry
+step 101 integral_integral_sum_downIntegrand_step1_step2 ok 
+step 1 exists_mul_eq_circle_mean_step5 ok 
+step 1 exists_sum_pairLift_comp_pairTransposedLift_eq_smul_step9 FAIL uses sorry
+step 101 neg_mem_flipSpace_Gamma_iff_step2_step1 ok 
+step 101 _step2_step3 FAIL uses sorry; uses sorry
+step 1 exists_sum_pairLift_comp_pairTransposedLift_eq_smul_step6 FAIL uses sorry; uses sorry
+step 101 integral_integral_sum_downIntegrand_step1_step3 ok 
+step 101 stdColDatum_mul_transpose_mem_schwartzBruhat_step2_step4 FAIL uses sorry
+step 1 exists_lastPathPeriod_mem_smul_norm_le_step6 FAIL uses sorry; failed when checked alone: 
+step 1 exists_stdClassSum_eq_mul_integral_modKernel_step2 FAIL uses sorry
+step 1 span_isShort_eq_top_gridLevelForms_step3 FAIL uses sorry
+step 1 neg_mem_flipSpace_Gamma_iff_step2_step2 ok 
+step 101 generator_inv_mul_normQ_mul_star_mem_step2_step2 ok 
+step 1 exists_equalRankThetaRatio_ne_zero_step3_step2 FAIL uses sorry; failed when checked alone: 
+step 1 exchange_theorem_step5_step1 ok 
+step 1 exists_clm_eq_thetaIntegral_modDatum_step3 FAIL uses sorry
+step 1 neg_mem_flipSpace_Gamma_iff_step2_step1 ok 
+step 1 _step2_step3 FAIL uses sorry
+step 1 equalRankThetaRatio_eq_of_signs_eq_step3_step5 FAIL uses sorry; uses sorry
+step 1 stdColDatum_mul_transpose_mem_schwartzBruhat_step2_step4 FAIL uses sorry; failed when checked alone: 
+step 1 integral_integral_sum_downIntegrand_step1_step3 ok 
+step 1 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step5_step4 FAIL uses sorry; uses sorry
+step 1 integral_transposedChain_mul_weightedChain_step5_step1 FAIL uses sorry; failed when checked alone: 
+step 1 stdColDatum_mul_transpose_mem_schwartzBruhat_step2_step2 FAIL uses sorry; failed when checked alone: 
+step 1 exists_isPathDatum_integral_eq_step1_step2 ok 
+step 1 exists_isLeftPair_step3_step4 FAIL uses sorry; uses sorry
+step 1 exists_flipPoly_map_conj_eq_step2_step1 FAIL uses sorry
+step 1 exists_inner_triangleTransposedLift_eq_step2_step1 FAIL uses sorry
+step 1 triangleGLCard_false_eq_prod_step1_step3 FAIL uses sorry; failed when checked alone: 
+step 1 generator_inv_mul_normQ_mul_star_mem_step2_step2 ok 
+step 1 norm_dotProduct_mulVec_le_of_isDualPairing_step3_step2 FAIL uses sorry
+step 1 triangleGLCard_false_eq_prod_step1_step5 FAIL uses sorry; uses sorry
+step 1 lowerChainAtLevel_injective_step9_step1 FAIL uses sorry
+step 1 exists_inner_triangleLift_eq_step2_step1 FAIL uses sorry
+step 1 natAbs_lastPathDetExp_le_step3_step3 FAIL uses sorry; failed when checked alone: 
+step 1 boxes_lastPathColumns_le_natB_mul_step5_step2 FAIL uses sorry
+step 1 card_stdClasses_lastPathLevel_le_step2_step5 FAIL uses sorry
+step 1 integral_modKernel_stackedDetProd_step1_step1 ok 
+step 1 boxes_lastPathColumns_le_natB_mul_step5_step1 FAIL uses sorry
+step 1 natAbs_lastPathDetExp_le_step2_step1 ok 
+step 1 weylGauge_lastPathConjDelta_le_one_step5_step3 ok 
+step 2 exists_thetaLarge_thetaSmall_eq_circle_mul_step2 FAIL uses sorry
+step 2 mem_ratVectors_hom_move_step5 FAIL uses sorry
+step 2 realSlice_zero_comp_step2 FAIL uses sorry; uses sorry
+step 2 exists_localDatum_adjointDatum_eq_smul_step5 FAIL uses sorry
+step 2 isForm_neg_iff_and_integral_neg_step8 FAIL uses sorry; failed when checked alone: 
+step 102 exists_triangleLift_triangleReversedLift_comm_step2 FAIL uses sorry
+step 2 isForm_neg_iff_and_integral_neg_step9 FAIL uses sorry; failed when checked alone: 
+step 102 boxes_le_card_mul_of_isHCParam_step6 FAIL uses sorry
+step 2 exists_localDatum_adjointDatum_eq_smul_step4 FAIL uses sorry
+step 2 exists_equalRankThetaRatio_eq_const_step6 FAIL uses sorry; failed when checked alone: 
+step 2 exists_areMatched_modDatum_eq_step4 FAIL uses sorry
+step 2 exchange_identity_step3 ok 
+step 2 equalRankThetaRatio_eq_of_signs_eq_step3 FAIL uses sorry
+step 2 equivariant_and_exists_sum_eq_of_areMatched_step1 FAIL uses sorry; uses sorry
+step 2 equivariant_and_exists_sum_eq_of_areMatched_step2 FAIL uses sorry
+step 2 exists_upIntegrand_bound_step4 FAIL uses sorry; uses sorry
+step 2 modKernel_single_sum_right_step4 FAIL uses sorry; uses sorry
+step 2 exists_triangleRep_triangleLift_eq_smul_step7 ok 
+step 2 integral_sum_upIntegrand_eq_mul_step1 FAIL uses sorry
+step 102 lastPathKernel_omega_lastPathEdgeDatum_step3_step1 FAIL uses sorry
+step 2 exists_triangleRep_triangleLift_eq_smul_step4 FAIL uses sorry; failed when checked alone: 
+step 2 pairTransposedLift_comp_pairLift_mul_step5 FAIL uses sorry
+step 2 pairWeil_flipScalar_step5 FAIL uses sorry
+step 2 triangleRep_weightedChain_eq_self_step2 FAIL uses sorry
+step 2 one_square_identity_of_isEdgeFamily_step3 FAIL uses sorry; failed when checked alone: 
+step 2 exists_integral_upIntegrand_eq_mul_integral_lift_step4 FAIL uses sorry
+step 2 exists_inner_triangleTransposedLift_eq_step2 FAIL uses sorry
+step 2 triangleRep_weightedChain_eq_self_step3 FAIL uses sorry; failed when checked alone: 
+step 2 exists_triangleLift_triangleTransposedLift_comm_step5 FAIL uses sorry
+step 2 exists_squareLaw_triangleReversedLift_step1 FAIL uses sorry
+step 2 exists_isTriangle_step1 FAIL uses sorry
+step 2 exists_isFlatRestriction_range_eq_top_step3 FAIL uses sorry; failed when checked alone: 
+step 2 sum_lastPathPairing_omega_invariant_step7 ok 
+step 2 natAbs_lastPathDetExp_le_step3 FAIL uses sorry; failed when checked alone: 
+step 2 boxes_le_card_mul_of_isHCParam_step5 FAIL uses sorry; failed when checked alone: 
+step 2 sum_lastPathPairing_omega_invariant_step8 FAIL uses sorry; failed when checked alone: 
+step 2 exists_mul_lastPathPeriod_mem_embValRing_step7 FAIL uses sorry
+step 2 weylGauge_lastPathConjDelta_le_one_step2 FAIL uses sorry
+step 2 exists_isFlatRestriction_range_eq_top_step6 FAIL uses sorry; uses sorry
+step 2 exists_linearMap_eq_integral_modKernel_step3 FAIL uses sorry
+step 2 exists_isLiftWeight_isHCParam_step2 FAIL uses sorry
+step 2 modKernel_one_of_isEmpty_step4 FAIL uses sorry; failed when checked alone: 
+step 2 exists_isLiftWeight_isHCParam_step3 FAIL uses sorry
+step 2 exists_stdClassSum_eq_mul_integral_modKernel_step5 FAIL uses sorry; failed when checked alone: 
+step 2 exists_isLiftWeight_isHCParam_step8 FAIL uses sorry; failed when checked alone: 
+step 2 realPairWeil_stackedDetProd_step3 FAIL uses sorry
+step 2 neg_mem_flipSpace_Gamma_iff_step1_step3 FAIL uses sorry
+step 2 integral_modKernel_stackedDetProd_step1 FAIL uses sorry; uses sorry
+step 2 realSlice_zero_comp_step2_step1 FAIL uses sorry
+step 2 integral_thetaOnRealData_eq_zero_step4_step5 FAIL uses sorry
+step 2 exchange_theorem_step5_step2 FAIL uses sorry
+step 2 triangleRep_weightedChain_eq_self_step3_step3 FAIL uses sorry
+step 2 levelOfSubgroup_bot_le_triangleBaseLevel_step3_step3 FAIL uses sorry
+step 2 modTransposedLift_eq_sum_step2_step1 FAIL uses sorry; failed when checked alone: 
+step 2 triangleGLCard_false_eq_prod_step1_step1 FAIL uses sorry; uses sorry
+step 2 exists_isTriangle_step1_step4 FAIL uses sorry
+step 2 exists_inner_triangleTransposedLift_eq_step2_step3 FAIL uses sorry; uses sorry
+step 2 weylGauge_lastPathConjDelta_le_one_step5_step1 ok 
+step 2 lastPathKernel_omega_lastPathEdgeDatum_step3_step1 FAIL uses sorry; failed when checked alone: 
+step 2 exists_inner_triangleLift_eq_step2_step2 FAIL uses sorry
+step 103 eq_mul_of_integral_pairTheta_step5 FAIL uses sorry
+step 103 gridLevelForms_eq_map_transposedChain_step4 FAIL uses sorry
+step 103 realPairWeil_stackedDetProd_step4 FAIL uses sorry
+step 103 exists_lastPathPeriod_mem_smul_norm_le_step5 ok 
+step 103 integral_modKernel_stackedDetProd_step3 FAIL uses sorry
+step 102 thetaLarge_eq_smul_of_areMatched_step5 FAIL uses sorry
+step 102 isForm_neg_iff_and_integral_neg_step6 FAIL uses sorry
+step 102 thetaLarge_eq_smul_of_areMatched_step1 FAIL uses sorry; uses sorry
+step 102 neg_mem_flipSpace_Gamma_iff_step2_step2 ok 
+step 102 exists_integral_upIntegrand_eq_mul_integral_lift_step5 FAIL uses sorry; failed when checked alone: 
+AUDIT {'FAIL': 201, 'ok': 28}

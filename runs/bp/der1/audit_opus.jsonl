@@ -1,0 +1,260 @@
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::sum_univ", "name": "sum_univ", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.dotProduct_sum_mul", "name": "New.dotProduct_sum_mul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::sum_imposes_partner", "name": "sum_imposes_partner", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.exists_det_dvd_prod_and_dvd_mulVec", "name": "New.exists_det_dvd_prod_and_dvd_mulVec", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::sum_imposes_source", "name": "sum_imposes_source", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::subst_expSubst", "name": "subst_expSubst", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::subst_coupling", "name": "subst_coupling", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::rescale_coupling", "name": "rescale_coupling", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::le_order_coupling", "name": "le_order_coupling", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.exists_det_dvd_and_dvd_mulVec", "name": "New.exists_det_dvd_and_dvd_mulVec", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::constantCoeff_couplingSum", "name": "constantCoeff_couplingSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.exists_congruenceChoice_cost_eq_and_covers", "name": "New.exists_congruenceChoice_cost_eq_and_covers", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::hasSum_couplingSum", "name": "hasSum_couplingSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::rescale_couplingSum", "name": "rescale_couplingSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.rescale", "name": "HasNormalForm.rescale", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.norm_rpow_sum_cost_eq_prod_congruenceModulus", "name": "New.norm_rpow_sum_cost_eq_prod_congruenceModulus", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::le_order_subst_coupling_pow", "name": "le_order_subst_coupling_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::hasSum_subst_couplingSum", "name": "hasSum_subst_couplingSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.of_dvd_sub", "name": "HasNormalForm.of_dvd_sub", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::coeff_partnerPowerSum_self", "name": "coeff_partnerPowerSum_self", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.exists_of_norm_eq", "name": "HasNormalForm.exists_of_norm_eq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::le_order_partnerPowerSum", "name": "le_order_partnerPowerSum", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::exists_single_of_coeff_partnerPowerSum_ne_zero", "name": "exists_single_of_coeff_partnerPowerSum_ne_zero", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::dvd_pderiv_coupling_sub", "name": "dvd_pderiv_coupling_sub", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::norm_coeff_expSubst_smul_le_one", "name": "norm_coeff_expSubst_smul_le_one", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::exists_eq_single_of_residue_coeff_pderiv_ne_zero", "name": "exists_eq_single_of_residue_coeff_pderiv_ne_zero", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::residue_coeff_pderiv_couplingSum", "name": "residue_coeff_pderiv_couplingSum", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::odd_primeNorm", "name": "odd_primeNorm", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::lt_primeNorm_of_chiK_eq_neg_one", "name": "lt_primeNorm_of_chiK_eq_neg_one", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_norm_mul_succ", "name": "norm_piPrime_le_norm_mul_succ", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::residue_coeff_pderiv_couplingSum_eq", "name": "residue_coeff_pderiv_couplingSum_eq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::ne_two_of_chiK_ne_one", "name": "ne_two_of_chiK_ne_one", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::dvd_pderiv_pow_pow", "name": "dvd_pderiv_pow_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_rpow", "name": "norm_piPrime_le_rpow", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_norm_natCast", "name": "norm_piPrime_le_norm_natCast", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Divisibility/NullFrames.lean::New.exists_newDirection_dvd", "name": "New.exists_newDirection_dvd", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.exists_subst_eq_mul_expSubst", "name": "HasNormalForm.exists_subst_eq_mul_expSubst", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::derivative_pow_mul_derivative_taylorVia_translatedX", "name": "derivative_pow_mul_derivative_taylorVia_translatedX", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::leastFlatDegree_pos", "name": "leastFlatDegree_pos", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_coeff_smul_negLogTheta_sub_rescale_le", "name": "norm_coeff_smul_negLogTheta_sub_rescale_le", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_congruencePart_eq_smul_X_pow_add", "name": "exists_congruencePart_eq_smul_X_pow_add", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::chiK_eq_zero_of_ramified", "name": "chiK_eq_zero_of_ramified", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::coeff_two_mul_taylorVia_translatedX_pow", "name": "coeff_two_mul_taylorVia_translatedX_pow", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::add_one_modEq_leastFlatDegree", "name": "add_one_modEq_leastFlatDegree", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::leastFlatDegree_lt", "name": "leastFlatDegree_lt", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_seriesToCp_eq_and_C_dvd_sub", "name": "exists_seriesToCp_eq_and_C_dvd_sub", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_piPrime_mul_pow_leastFlatDegree_div", "name": "norm_piPrime_mul_pow_leastFlatDegree_div", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::piPrime_sq_of_ramified", "name": "piPrime_sq_of_ramified", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::smul_exponentSeries", "name": "smul_exponentSeries", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::ramified_or_inert", "name": "ramified_or_inert", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_coeff_pow_taylorVia_translatedX_lt_one", "name": "norm_coeff_pow_taylorVia_translatedX_lt_one", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_piPrime_pow_div_le", "name": "norm_piPrime_pow_div_le", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_smul_negLogThetaPart_sub_rescale_eq", "name": "exists_smul_negLogThetaPart_sub_rescale_eq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::constantCoeff_negLogThetaPart", "name": "constantCoeff_negLogThetaPart", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_coeff_exponentSeries_sub_le", "name": "norm_coeff_exponentSeries_sub_le", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_seriesToCp_eq_exponentSeries_of_inert", "name": "exists_seriesToCp_eq_exponentSeries_of_inert", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::reducePiPrime_eq_iff", "name": "reducePiPrime_eq_iff", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::coeff_exponentSeries_eq_zero_of_lt", "name": "coeff_exponentSeries_eq_zero_of_lt", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::C_dvd_sq_sub_primePowerSeries_univ_sq", "name": "C_dvd_sq_sub_primePowerSeries_univ_sq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::map_reducePiPrime_eq_primePowerSeries", "name": "map_reducePiPrime_eq_primePowerSeries", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::map_reducePiPrime_eq_iff", "name": "map_reducePiPrime_eq_iff", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::isUnit_of_piPrimeInt_dvd_sub", "name": "isUnit_of_piPrimeInt_dvd_sub", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::C_dvd_pow_sub_primePowerSeries_odd_mul_even", "name": "C_dvd_pow_sub_primePowerSeries_odd_mul_even", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsResolution.sum_conj_mul", "name": "IsResolution.sum_conj_mul", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsIntegralAbove.exists_mul_eq", "name": "IsIntegralAbove.exists_mul_eq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::ne_zero_of_norm_eq_rpow", "name": "ne_zero_of_norm_eq_rpow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::map_rescale", "name": "map_rescale", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsIntegralAbove.norm_conj_le_one", "name": "IsIntegralAbove.norm_conj_le_one", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsResolution.sum_smul_linearSeries", "name": "IsResolution.sum_smul_linearSeries", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::placePerm_apply", "name": "placePerm_apply", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isPrimitiveRoot_zetaInt", "name": "isPrimitiveRoot_zetaInt", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::rescale_thetaProd", "name": "rescale_thetaProd", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert", "name": "CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::sqrtNegDInE_dvd_d", "name": "sqrtNegDInE_dvd_d", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::sqrtNegDInE_sq", "name": "sqrtNegDInE_sq", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_derivative_cyclotomic", "name": "differentIdeal_eq_span_derivative_cyclotomic", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::betaKInE_mul_one_sub", "name": "betaKInE_mul_one_sub", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::relDifferentGen_dvd_q\u2081", "name": "relDifferentGen_dvd_q\u2081", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::adjoin_eq_top_of_isPrimitiveRoot", "name": "adjoin_eq_top_of_isPrimitiveRoot", "ok": false, "infra": true, "why": "INFRA: lean exited 255 without errors (killed?): "}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::coe_zetaInt", "name": "coe_zetaInt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::relDifferent_spec", "name": "relDifferent_spec", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::span_derivative_cyclotomic_dvd_differentIdeal", "name": "span_derivative_cyclotomic_dvd_differentIdeal", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_relDifferentGen", "name": "differentIdeal_eq_span_relDifferentGen", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_and_adjoin_eq_top", "name": "differentIdeal_eq_span_and_adjoin_eq_top", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::conductor_mem_differentIdeal", "name": "conductor_mem_differentIdeal", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::relDifferentGen_ne_zero", "name": "relDifferentGen_ne_zero", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::map_differentIdeal_adjoin_eq_span", "name": "map_differentIdeal_adjoin_eq_span", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_relDifferentGen_mul", "name": "differentIdeal_eq_span_relDifferentGen_mul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::exists_unit_mul_relDifferentGen_real", "name": "exists_unit_mul_relDifferentGen_real", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::star_differentGenPhase_mul_relDifferentGen", "name": "star_differentGenPhase_mul_relDifferentGen", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isUnit_differentGenPhase", "name": "isUnit_differentGenPhase", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::deltaE_def", "name": "deltaE_def", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::star_deltaE", "name": "star_deltaE", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_deltaE", "name": "differentIdeal_eq_span_deltaE", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::star_differentGenPhase_mul_self", "name": "star_differentGenPhase_mul_self", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::exists_unit_mul_zetaInt_sub_real", "name": "exists_unit_mul_zetaInt_sub_real", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::relDifferentGen_eq_prod_sub", "name": "relDifferentGen_eq_prod_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::coe_galOfPlaceInt", "name": "coe_galOfPlaceInt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isIdOrConjWithSign_refl", "name": "isIdOrConjWithSign_refl", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::mem_asIdeal_smul_iff", "name": "mem_asIdeal_smul_iff", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::IsIdOrConjWithSign.sign_eq_one_or_neg_one", "name": "IsIdOrConjWithSign.sign_eq_one_or_neg_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isIdOrConjWithSign_star", "name": "isIdOrConjWithSign_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::ringHom_ext_zetaInt_betaKInE", "name": "ringHom_ext_zetaInt_betaKInE", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::ne_two_of_not_dvd_q\u2081", "name": "ne_two_of_not_dvd_q\u2081", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isCoprime_q\u2080_of_not_dvd", "name": "isCoprime_q\u2080_of_not_dvd", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::norm_\u03a6_differentGenPhase", "name": "norm_\u03a6_differentGenPhase", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_eq_self_iff_exists_frobElem_pow", "name": "smul_eq_self_iff_exists_frobElem_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_eq_iff_exists_frobElem_pow", "name": "smul_eq_iff_exists_frobElem_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::infinitePlace_apply_deltaE", "name": "infinitePlace_apply_deltaE", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_eq_star_iff_exists_frobElem_pow", "name": "smul_eq_star_iff_exists_frobElem_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::natCast_notMem_sq", "name": "natCast_notMem_sq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::map_galOfPlaceInt_zetaInt_inj", "name": "map_galOfPlaceInt_zetaInt_inj", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::intValuation_natCast_eq_exp_neg_one", "name": "intValuation_natCast_eq_exp_neg_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow", "name": "map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_eq_self_iff_of_inert", "name": "smul_eq_self_iff_of_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::exists_gal_smul_mem_iff", "name": "exists_gal_smul_mem_iff", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::q_eq_pow_orderOf_frobElem", "name": "q_eq_pow_orderOf_frobElem", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::natCast_dvd_pow_sub_galOfPlaceInt_star", "name": "natCast_dvd_pow_sub_galOfPlaceInt_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::exists_mk_galOfPlaceInt_eq_pow_of_smul_eq", "name": "exists_mk_galOfPlaceInt_eq_pow_of_smul_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::betaKInE_mul_star_notMem_of_star_eq", "name": "betaKInE_mul_star_notMem_of_star_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::q_eq_pow_lcm_of_inert", "name": "q_eq_pow_lcm_of_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::chiK_eq_one_of_modEq_one", "name": "chiK_eq_one_of_modEq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::not_dvd_q\u2081_mul_d_of_modEq_one", "name": "not_dvd_q\u2081_mul_d_of_modEq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_eq_star_iff_of_inert", "name": "smul_eq_star_iff_of_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::smul_ne_star", "name": "smul_ne_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::star_mem_iff_notMem", "name": "star_mem_iff_notMem", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::smul_eq_self_iff_eq_one", "name": "smul_eq_self_iff_eq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::frobElem_eq_one", "name": "frobElem_eq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::intValuation_eq_of_mul_star", "name": "intValuation_eq_of_mul_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::diagonalAtPlaces_eq", "name": "diagonalAtPlaces_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::q_eq_of_modEq_one", "name": "q_eq_of_modEq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::natCast_eq_neg_one_of_star_eq", "name": "natCast_eq_neg_one_of_star_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::diagonalAtPlaces_apply", "name": "diagonalAtPlaces_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::valuation_star_relDifferentGen", "name": "valuation_star_relDifferentGen", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::exists_smul_eq_or_star", "name": "exists_smul_eq_or_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::alpha_apply", "name": "alpha_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::inv_alpha_apply", "name": "inv_alpha_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::valuation_map_relDifferentGen", "name": "valuation_map_relDifferentGen", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::not_dvd_q\u2081_of_star_eq", "name": "not_dvd_q\u2081_of_star_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::v_alpha_apply", "name": "v_alpha_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::v_star_alpha_apply", "name": "v_star_alpha_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::nonempty_infinitePlace_equiv_finPlace", "name": "nonempty_infinitePlace_equiv_finPlace", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::twelve_dvd_q\u2081", "name": "twelve_dvd_q\u2081", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::norm_zeta_pow_eq_one", "name": "norm_zeta_pow_eq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::norm_zeta_sub_one_eq_one", "name": "norm_zeta_sub_one_eq_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::weilData_j_eq", "name": "weilData_j_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::v_alpha_mul_star_mul_relDifferentGen", "name": "v_alpha_mul_star_mul_relDifferentGen", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::v_weilData_j_mul_alpha_mul_star", "name": "v_weilData_j_mul_alpha_mul_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::phi_weilData_j", "name": "phi_weilData_j", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::traceOne_eq_betaKInE", "name": "traceOne_eq_betaKInE", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::vacuumRoot_pow_numInfPlaces", "name": "vacuumRoot_pow_numInfPlaces", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::exists_vacuumRoot_pow_mem", "name": "exists_vacuumRoot_pow_mem", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::latticeModule_cmCurve", "name": "latticeModule_cmCurve", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::norm_iota_chowlaSelbergUnit", "name": "norm_iota_chowlaSelbergUnit", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::area_mul_norm_chowlaSelbergUnit_sq", "name": "area_mul_norm_chowlaSelbergUnit_sq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::finiteImage_id_eq_inv_alpha_mul", "name": "finiteImage_id_eq_inv_alpha_mul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::coe_trace_eq_sum", "name": "coe_trace_eq_sum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::adeleExtension_alpha", "name": "adeleExtension_alpha", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::norm_iota_periodFactor", "name": "norm_iota_periodFactor", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::exists_coe_eq_trace_of_isIntegral", "name": "exists_coe_eq_trace_of_isIntegral", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::isTightFrame_zeta_pow", "name": "isTightFrame_zeta_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::theta_eq_prod_of_entireTheta_smul", "name": "theta_eq_prod_of_entireTheta_smul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::q\u2081_mul_alpha_mem", "name": "q\u2081_mul_alpha_mem", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::jetSeries_eq_prod", "name": "jetSeries_eq_prod", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::resolutionLinearForm_apply_eq_dotProduct", "name": "resolutionLinearForm_apply_eq_dotProduct", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::IsResolutionProduct.theta_translate", "name": "IsResolutionProduct.theta_translate", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/WeilData.lean::v_neg_inv_sqrtNegDInE_mul_alpha_mul_star", "name": "v_neg_inv_sqrtNegDInE_mul_alpha_mul_star", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::rescale_subst_linearSeries", "name": "rescale_subst_linearSeries", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::cmPeriod_mem_cmCurve_lattice", "name": "cmPeriod_mem_cmCurve_lattice", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::piPrimeInt_dvd_iff", "name": "piPrimeInt_dvd_iff", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::eq_of_phi_eq_of_isPrimitiveRoot", "name": "eq_of_phi_eq_of_isPrimitiveRoot", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::jetSeries_eq_prod_of_entireTheta_smul", "name": "jetSeries_eq_prod_of_entireTheta_smul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::coeff_subst_linearSeries", "name": "coeff_subst_linearSeries", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::norm_daggerForms_le_one", "name": "norm_daggerForms_le_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::rescale_subst_linearSeries_coe", "name": "rescale_subst_linearSeries_coe", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::norm_conj_pow_sub_partner_le", "name": "norm_conj_pow_sub_partner_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::expSubst_nsmul", "name": "expSubst_nsmul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::card_directionVar_le", "name": "card_directionVar_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::seriesToCp_subst", "name": "seriesToCp_subst", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::IsResolutionProduct.jetSeries_translate", "name": "IsResolutionProduct.jetSeries_translate", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::norm_jet_le_of_isHomogeneous", "name": "norm_jet_le_of_isHomogeneous", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::linSubst_directionSubst_X", "name": "linSubst_directionSubst_X", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::map_columnDetProd", "name": "map_columnDetProd", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::isHomogeneous_columnDetProd", "name": "isHomogeneous_columnDetProd", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::rescale_thetaProd_eq_mul_expSubst", "name": "rescale_thetaProd_eq_mul_expSubst", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::isHomogeneous_det_directionVar", "name": "isHomogeneous_det_directionVar", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::fillingCharge_zero", "name": "fillingCharge_zero", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/ThetaProducts.lean::piPrimeInt_dvd_sum_linearSeries_sub_coupling", "name": "piPrimeInt_dvd_sum_linearSeries_sub_coupling", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::dvd_subst_coupling_directionSubst_of_charges", "name": "dvd_subst_coupling_directionSubst_of_charges", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::eraseHeightOne_empty", "name": "eraseHeightOne_empty", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::norm_prod_factorial_le", "name": "norm_prod_factorial_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::fillingCharge_congr", "name": "fillingCharge_congr", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::deductionTerm_eraseHeightOne", "name": "deductionTerm_eraseHeightOne", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::boxes_eq_sum", "name": "boxes_eq_sum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::deductionAt_nonneg", "name": "deductionAt_nonneg", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::deductionTerm_empty", "name": "deductionTerm_empty", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Vacuum/TightFrames.lean::sum_pullForm_resolutionLinearForm_apply", "name": "sum_pullForm_resolutionLinearForm_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::dvd_subst_coupling_directionSubst", "name": "dvd_subst_coupling_directionSubst", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::mul_sum_deductionTerm_le", "name": "mul_sum_deductionTerm_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::norm_jet_minorProd_le_of_hasNormalForm", "name": "norm_jet_minorProd_le_of_hasNormalForm", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::summable_deductionAt", "name": "summable_deductionAt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::norm_jet_minorProd_le_of_charges", "name": "norm_jet_minorProd_le_of_charges", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/Count.lean::exists_norm_le_norm_sum_mul_eval", "name": "exists_norm_le_norm_sum_mul_eval", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::coeff_partnerPowerSum_self", "name": "coeff_partnerPowerSum_self", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::le_order_partnerPowerSum", "name": "le_order_partnerPowerSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.exists_of_norm_eq", "name": "HasNormalForm.exists_of_norm_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::exists_single_of_coeff_partnerPowerSum_ne_zero", "name": "exists_single_of_coeff_partnerPowerSum_ne_zero", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::dvd_pderiv_coupling_sub", "name": "dvd_pderiv_coupling_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::norm_coeff_expSubst_smul_le_one", "name": "norm_coeff_expSubst_smul_le_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::HasNormalForm.of_dvd_sub", "name": "HasNormalForm.of_dvd_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::odd_primeNorm", "name": "odd_primeNorm", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::exists_eq_single_of_residue_coeff_pderiv_ne_zero", "name": "exists_eq_single_of_residue_coeff_pderiv_ne_zero", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::residue_coeff_pderiv_couplingSum", "name": "residue_coeff_pderiv_couplingSum", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::lt_primeNorm_of_chiK_eq_neg_one", "name": "lt_primeNorm_of_chiK_eq_neg_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_norm_mul_succ", "name": "norm_piPrime_le_norm_mul_succ", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::ne_two_of_chiK_ne_one", "name": "ne_two_of_chiK_ne_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Divisibility/NormalForm.lean::residue_coeff_pderiv_couplingSum_eq", "name": "residue_coeff_pderiv_couplingSum_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_rpow", "name": "norm_piPrime_le_rpow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_le_norm_natCast", "name": "norm_piPrime_le_norm_natCast", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_coeff_smul_negLogTheta_sub_rescale_le", "name": "norm_coeff_smul_negLogTheta_sub_rescale_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::derivative_pow_mul_derivative_taylorVia_translatedX", "name": "derivative_pow_mul_derivative_taylorVia_translatedX", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::leastFlatDegree_pos", "name": "leastFlatDegree_pos", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_congruencePart_eq_smul_X_pow_add", "name": "exists_congruencePart_eq_smul_X_pow_add", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::coeff_two_mul_taylorVia_translatedX_pow", "name": "coeff_two_mul_taylorVia_translatedX_pow", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::chiK_eq_zero_of_ramified", "name": "chiK_eq_zero_of_ramified", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::add_one_modEq_leastFlatDegree", "name": "add_one_modEq_leastFlatDegree", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::leastFlatDegree_lt", "name": "leastFlatDegree_lt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_seriesToCp_eq_and_C_dvd_sub", "name": "exists_seriesToCp_eq_and_C_dvd_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_piPrime_mul_pow_leastFlatDegree_div", "name": "norm_piPrime_mul_pow_leastFlatDegree_div", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::ramified_or_inert", "name": "ramified_or_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::piPrime_sq_of_ramified", "name": "piPrime_sq_of_ramified", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::smul_exponentSeries", "name": "smul_exponentSeries", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_piPrime_pow_div_le", "name": "norm_piPrime_pow_div_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_coeff_pow_taylorVia_translatedX_lt_one", "name": "norm_coeff_pow_taylorVia_translatedX_lt_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_smul_negLogThetaPart_sub_rescale_eq", "name": "exists_smul_negLogThetaPart_sub_rescale_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::constantCoeff_negLogThetaPart", "name": "constantCoeff_negLogThetaPart", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::norm_coeff_exponentSeries_sub_le", "name": "norm_coeff_exponentSeries_sub_le", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::exists_seriesToCp_eq_exponentSeries_of_inert", "name": "exists_seriesToCp_eq_exponentSeries_of_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::reducePiPrime_eq_iff", "name": "reducePiPrime_eq_iff", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::coeff_exponentSeries_eq_zero_of_lt", "name": "coeff_exponentSeries_eq_zero_of_lt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::C_dvd_sq_sub_primePowerSeries_univ_sq", "name": "C_dvd_sq_sub_primePowerSeries_univ_sq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::map_reducePiPrime_eq_primePowerSeries", "name": "map_reducePiPrime_eq_primePowerSeries", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::map_reducePiPrime_eq_iff", "name": "map_reducePiPrime_eq_iff", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::isUnit_of_piPrimeInt_dvd_sub", "name": "isUnit_of_piPrimeInt_dvd_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsResolution.sum_conj_mul", "name": "IsResolution.sum_conj_mul", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsIntegralAbove.exists_mul_eq", "name": "IsIntegralAbove.exists_mul_eq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsIntegralAbove.norm_conj_le_one", "name": "IsIntegralAbove.norm_conj_le_one", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::C_dvd_pow_sub_primePowerSeries_odd_mul_even", "name": "C_dvd_pow_sub_primePowerSeries_odd_mul_even", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::IsResolution.sum_smul_linearSeries", "name": "IsResolution.sum_smul_linearSeries", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::map_rescale", "name": "map_rescale", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::isPrimitiveRoot_zetaInt", "name": "isPrimitiveRoot_zetaInt", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::placePerm_apply", "name": "placePerm_apply", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Resolution.lean::rescale_thetaProd", "name": "rescale_thetaProd", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::sqrtNegDInE_dvd_d", "name": "sqrtNegDInE_dvd_d", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::sqrtNegDInE_sq", "name": "sqrtNegDInE_sq", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::differentIdeal_eq_span_derivative_cyclotomic", "name": "differentIdeal_eq_span_derivative_cyclotomic", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/FormalGroup/Exponent.lean::CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert", "name": "CMLattice.exists_eq_exponentSeries_dvd_sub_tsum_of_inert", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::adjoin_eq_top_of_isPrimitiveRoot", "name": "adjoin_eq_top_of_isPrimitiveRoot", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::betaKInE_mul_one_sub", "name": "betaKInE_mul_one_sub", "ok": true, "infra": false, "why": ""}
+{"key": "New/Derivatives/Field/PrimeDecomposition.lean::relDifferentGen_dvd_q\u2081", "name": "relDifferentGen_dvd_q\u2081", "ok": true, "infra": false, "why": ""}
