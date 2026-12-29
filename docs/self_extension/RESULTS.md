@@ -1,9 +1,9 @@
-# Results tables (generated 29 Dec 12:13 by scripts/paper_tables.sh; do not edit by hand)
+# Results tables (generated 29 Dec 12:23 by scripts/paper_tables.sh; do not edit by hand)
 
 ## 1. Whole theorems per arm per round, strict audit (headline.py --strict)
 ```
 
-## det1: 163 targets (Opus failed 2 rounds), 158 valid ladders (952 steps), 152 sub-ladders; Opus $78 in the ledger
+## det1: 163 targets (Opus failed 2 rounds), 158 valid ladders (952 steps), 152 sub-ladders; Opus $84 in the ledger
 | arm | round 0 | round 1 | round 2 | round 3 | main steps solved |
 |---|---|---|---|---|---|
 | trained | 3 | 8 | 11 | 12 | 467/952 |
@@ -12,7 +12,7 @@
 - trained vs frozen (round 3): only-trained 5, only-frozen 0, sign p = 0.0625
 - trained vs retrieval: only-trained 2, only-retrieval 0, sign p = 0.5000
 - steps: trained 467 vs frozen 434; only-trained 53, only-frozen 20, sign p = 0.0001
-- Opus $ per whole theorem of the trained system: $6.46 (ladders + re-plans)
+- Opus $ per whole theorem of the trained system: $6.98 (ladders + re-plans)
 
 ## det2: 115 targets (Opus failed 2 rounds), 105 valid ladders (578 steps), 77 sub-ladders; Opus $113 in the ledger
 | arm | round 0 | main steps solved |
@@ -24,7 +24,7 @@
 - trained vs retrieval: only-trained 0, only-retrieval 0, sign p = 1.0000
 - steps: trained 229 vs frozen 222; only-trained 18, only-frozen 11, sign p = 0.2649
 
-## der1: 83 targets (Opus failed 2 rounds), 80 valid ladders (496 steps), 64 sub-ladders; Opus $259 in the ledger
+## der1: 83 targets (Opus failed 2 rounds), 80 valid ladders (496 steps), 64 sub-ladders; Opus $263 in the ledger
 | arm | round 0 | round 1 | round 2 | round 3 | main steps solved |
 |---|---|---|---|---|---|
 | trained | 3 | 6 | 6 | 6 | 248/496 |
@@ -33,7 +33,7 @@
 - trained vs frozen (round 3): only-trained 2, only-frozen 1, sign p = 1.0000
 - trained vs retrieval: only-trained 1, only-retrieval 1, sign p = 1.0000
 - steps: trained 248 vs frozen 228; only-trained 31, only-frozen 11, sign p = 0.0029
-- Opus $ per whole theorem of the trained system: $43.24 (ladders + re-plans + baseline)
+- Opus $ per whole theorem of the trained system: $43.76 (ladders + re-plans + baseline)
 
 ## con1: 118 targets (Opus failed 2 rounds), 107 valid ladders (595 steps), 70 sub-ladders; Opus $258 in the ledger
 | arm | round 0 | round 1 | round 2 | round 3 | main steps solved |
@@ -44,7 +44,7 @@
 - trained vs frozen (round 3): only-trained 0, only-frozen 0, sign p = 1.0000
 - trained vs retrieval: only-trained 1, only-retrieval 0, sign p = 1.0000
 - steps: trained 235 vs frozen 225; only-trained 20, only-frozen 10, sign p = 0.0987
-- Opus $ per whole theorem of the trained system: $51.58 (ladders + re-plans + baseline)
+- Opus $ per whole theorem of the trained system: $51.70 (ladders + re-plans + baseline)
 
 STRICT (audited) whole theorems after the last round
 | set | targets | ladders | trained | frozen | retrieval |
@@ -158,22 +158,22 @@ total: sample 160, Opus alone 18 (strict 16); system-solved 18, also by Opus alo
 
 ## 5. E6: Opus on hard steps (opus_steps.py --compare)
 ```
-det1: 126 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 55
-  trained: proves 18; only-Opus 39, only-trained 2, both 16
-  frozen: proves 8; only-Opus 48, only-frozen 1, both 7
-  retrieval: proves 12; only-Opus 44, only-retrieval 1, both 11
+det1: 144 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 73
+  trained: proves 18; only-Opus 57, only-trained 2, both 16
+  frozen: proves 8; only-Opus 66, only-frozen 1, both 7
+  retrieval: proves 12; only-Opus 62, only-retrieval 1, both 11
 det2: 92 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 28
   trained: proves 8; only-Opus 20, only-trained 0, both 8
   frozen: proves 6; only-Opus 22, only-frozen 0, both 6
   retrieval: proves 7; only-Opus 21, only-retrieval 0, both 7
-der1: 92 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 55
-  trained: proves 18; only-Opus 40, only-trained 3, both 15
-  frozen: proves 10; only-Opus 47, only-frozen 2, both 8
-  retrieval: proves 16; only-Opus 42, only-retrieval 3, both 13
-con1: 88 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 47
-  trained: proves 9; only-Opus 38, only-trained 0, both 9
-  frozen: proves 6; only-Opus 41, only-frozen 0, both 6
-  retrieval: proves 8; only-Opus 39, only-retrieval 0, both 8
+der1: 103 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 65
+  trained: proves 18; only-Opus 50, only-trained 3, both 15
+  frozen: proves 10; only-Opus 57, only-frozen 2, both 8
+  retrieval: proves 16; only-Opus 52, only-retrieval 3, both 13
+con1: 91 hard steps (unproved by the untrained apprentice in cycle 0); Opus proves 50
+  trained: proves 9; only-Opus 41, only-trained 0, both 9
+  frozen: proves 6; only-Opus 44, only-frozen 0, both 6
+  retrieval: proves 8; only-Opus 42, only-retrieval 0, both 8
 ```
 
 ## 6.1 E7: Opus finishes nearly-done ladders after round 1 (finish.py --report --upto 1)
@@ -221,7 +221,7 @@ only-bpbase5g6_retr1 6, only-bpbase5g6 5, sign p = 1.0000
 
 ## 8. Opus spend (opus_spend.py)
 ```
-since 2026-12-27T03:17:00Z: experiments $734.70 of $900 cap   chat $69.54   total $804.25
+since 2026-12-27T03:17:00Z: experiments $744.51 of $900 cap   chat $71.60   total $816.11
   der1_baseline                              413 calls  $  144.46  ($0.35/call)
   con1_baseline                              441 calls  $  142.34  ($0.32/call)
   con1_teach                                 147 calls  $   51.36  ($0.35/call)
@@ -240,14 +240,14 @@ since 2026-12-27T03:17:00Z: experiments $734.70 of $900 cap   chat $69.54   tota
   der1_teach2                                 72 calls  $   12.86  ($0.18/call)
   det1_teach2                                 63 calls  $   12.09  ($0.19/call)
   con1_finish                                 77 calls  $   11.57  ($0.15/call)
+  det1_beyond                                 55 calls  $   11.05  ($0.20/call)
   con1_opus_steps                             46 calls  $    9.34  ($0.20/call)
   der1_opus_steps                             46 calls  $    8.96  ($0.19/call)
   det1_opus_steps                             46 calls  $    8.05  ($0.17/call)
+  der1_beyond                                 42 calls  $    7.61  ($0.18/call)
   det2_opus_steps                             47 calls  $    7.48  ($0.16/call)
   pilot_medium                                35 calls  $    7.26  ($0.21/call)
-  det1_beyond                                 24 calls  $    4.95  ($0.21/call)
-  der1_beyond                                 24 calls  $    4.51  ($0.19/call)
-  con1_beyond                                 21 calls  $    3.01  ($0.14/call)
+  con1_beyond                                 25 calls  $    3.61  ($0.14/call)
   smoke                                        1 calls  $    0.05  ($0.05/call)
-  by effort: {'low': 0.05, 'medium': 7.26, 'high': 727.39}
+  by effort: {'low': 0.05, 'medium': 7.26, 'high': 737.2}
 ```

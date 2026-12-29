@@ -2,3 +2,6 @@ der1: 7 system theorems (strict), 7 to check
 mul_sum_mul_conj_mem_lattice more-retries E2-solved | own ladder True 
 star_betaKInE more-retries E2-solved | own ladder True 
 star_zetaInt_pow_mul_zetaInt_pow_eq_one more-retries True | own ladder True 
+finiteImage_coe_mem more-retries True | own ladder False Opus proved 2 of 3 steps
+inv_alpha_mem more-retries True | own ladder True 
+coe_sqrtNegDInE more-retries False | own ladder False Opus proved 2 of 3 steps

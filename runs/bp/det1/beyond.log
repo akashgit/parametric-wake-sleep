@@ -2,3 +2,6 @@ det1: 12 system theorems (strict), 12 to check
 le_div_two_add_of_paramsCorrespond more-retries False | own ladder True 
 diagramWeight_eq_add_succ more-retries False | own ladder True 
 card_lastPathIndex_le more-retries False | own ladder True 
+exists_isFlatRestriction more-retries False | own ladder True 
+differentiable_apply_bind₁_pow_smul more-retries E2-solved | own ladder True 
+diagramWeight_eq_zero_of_le_succ more-retries False | own ladder True 

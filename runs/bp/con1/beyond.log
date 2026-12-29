@@ -3,3 +3,4 @@ exists_apply_eq_ite_of_prod_dvd more-retries E2-solved | own ladder True
 map_valMinAbs_eq_zero_of_shift more-retries E2-solved | own ladder True 
 isSMulRegular_integralEnd more-retries True | own ladder True 
 exists_ringHom_comp_eq_algebraMap more-retries True | own ladder True 
+obeying_crysRelations more-retries True | own ladder True 

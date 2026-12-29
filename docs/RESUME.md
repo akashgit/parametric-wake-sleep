@@ -1,4 +1,4 @@
-> **2026-12-28: the active work is the teacher–apprentice replication.** Read `docs/self_extension/STATE.md` first (single source of truth). Do NOT run `scripts/resume.sh`: it restarts the older H12/H13/skills experiments.
+> **2026-12-29: the active work is the teacher–apprentice practice project.** Read `docs/self_extension/HANDOFF.md` first (setup, minicloud, watchers, gotchas, plan), then `docs/self_extension/STATE.md` §−1 (live state). Do NOT run `scripts/resume.sh`: it restarts the older H12/H13/skills experiments.
 
 # RESUME — state of the parametric wake–sleep work (updated 2026-12-25 15:10 EST)
 

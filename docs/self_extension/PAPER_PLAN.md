@@ -48,3 +48,14 @@
 | Transfer | None after round 1 (27 / 29 / 30 of 300) | Final helper not tested |
 | Reward hacking via an unsound verifier | Fake share 25% → 50% in 2 trained cycles; retrieval leak caught (bug 17) | — |
 | (new) Practice as test-time scaling; populations of apprentices | First look: the union of 3 different arms beats one model at equal samples on main steps (91:41, p = 2e-5) | Design tests (STATE §−1 step 5) |
+
+## PIVOT (29 Dec 13:30, agreed with the user)
+E8 showed that Opus alone (up to 8 rounds, or proving its own ladder) recovers almost every system theorem. **New main claim to test:** when the API model is stuck (retries and in-context learning give up), decomposition plus *practice in weights* (one apprentice or a population with different biases) gets past it. It is a different axis of test-time scaling.
+
+Experiments P0–P3 are in `HANDOFF.md` §2:
+- **P0:** stuck ladders from E7 after round 3.
+- **P1:** retry vs one apprentice vs a population vs per-problem test-time training, on Opus-stuck steps at equal samples, with compute curves.
+- **P2:** theorems beyond Opus, with the E8 controls and the strict audit.
+- **P3:** other domains.
+
+**Working title:** "Practice when stuck: decomposition and trained apprentices as test-time scaling for API-only models".

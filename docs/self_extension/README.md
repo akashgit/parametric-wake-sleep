@@ -1,3 +1,5 @@
+> **Current work (29 Dec 2026):** the teacher–apprentice practice project. Start with `HANDOFF.md`, then `STATE.md` §−1.
+
 # Self-extension: can Opus permanently grow its skills by training external weights?
 
 *Started 2026-12-25, 23:30. Goal (the user's framing): Opus stays frozen; it trains an external module (Qwen-class model or MLP) through wake–sleep, so that Opus + module permanently has a skill that Opus alone lacks, and the gain compounds.*
