@@ -8,7 +8,8 @@ For every proved record of system.jsonl / system_frozen.jsonl / system_retr.json
     LEAN_REMOTE=wsp2.minic BP_SLOTS=24 python audit_system.py RUN [--par 8]        -> runs/bp/RUN/audit_system.jsonl (resumable)
     --opus-more: audit the E2 Opus-alone successes (RUN/opus_more.jsonl) instead, as arm "opus2" (only the theorem itself allowed)
     --beyond: audit the E8 controls (RUN/beyond_opus.jsonl): Opus-alone successes after more retries as arm "opus8" (only the
-              theorem allowed), and Opus's own-ladder assemblies (Opus's step proofs from RUN/opus_steps.jsonl) as arm opusL."""
+              theorem allowed), and Opus's own-ladder assemblies (Opus's step proofs from RUN/opus_steps.jsonl) as arm opusL.
+    --p2: audit runs/bp/p2/assembled.jsonl successes of RUN (stuck ladders finished with P1-cracked steps) as arm p2."""
 import concurrent.futures as cf, json, os, re, sys, threading
 sys.path.insert(0, os.path.expanduser("~/frontier-math/wake-sleep/proofcomp/rh"))
 import bpteach as T, bpwake as B
@@ -41,6 +42,9 @@ if "--beyond" in sys.argv:      # E8 (beyond_opus.py): both Opus-alone controls
             st = L[r["key"]]["steps"]; pr = {nm: OPC[(r["key"], nm)]["proof"] for nm, _ in st}
             src, _ = T.ladder_src("", st, TK[r["key"]], L[r["key"]]["assembly"], pr)
             jobs.append(("opusL", dict(r, src=src.lstrip())))
+if "--p2" in sys.argv:          # P2 (p2_assemble.py): stuck ladders completed with P1-cracked steps, audited as arm "p2"
+    jobs = [("p2", r) for r in map(json.loads, open(os.path.join(B.ROOT, "runs/bp/p2/assembled.jsonl")))
+            if r.get("ok") and r["run"] == sys.argv[1] and ("p2", r["key"]) not in done]
 print(f"auditing {len(jobs)} whole-theorem proofs", flush=True); lock = threading.Lock(); tally = {}
 
 

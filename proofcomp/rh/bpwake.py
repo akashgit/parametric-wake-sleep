@@ -236,7 +236,7 @@ def check(t, prefix, proofs):
 # ---------- generation ----------
 def prover(arm, prompt, n):
     url, model = ARMS[arm]["url"], ARMS[arm]["model"]
-    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=6000)).encode()
+    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=ARMS[arm].get("max_tokens", 6000))).encode()
     for attempt in range(20):
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(url + "/chat/completions", body, {"Content-Type": "application/json"}), timeout=1800))

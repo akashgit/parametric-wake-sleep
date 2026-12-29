@@ -7,6 +7,7 @@ earlier proofs elided, the ladder's earlier steps as `sorry` facts, library stat
   --icl FILE               jsonl {key, step, examples: [text]}: the examples go in the prompt (in-context version of a protocol)
   --retrieve K --retrieve-data D   the K most similar verified proofs (BM25), never a proof of the step's own statement
   --steps-list FILE        only these (key, step) pairs;  --shard i/k: stable-hash shard (one process per Lean host)
+  --adapter-by-file        sample each step from its file's LoRA adapter (P1(d), served on the given servers; ttt_data.py ids)
     LEAN_REMOTE=wsp5.minic BP_SLOTS=56 LEAN_THREADS=2 python stuck_practice.py TAG --models bpc3@8308 --n 64 [--par 8]
         -> runs/bp/p1/TAG.jsonl (one record per step; resumable) and runs/bp/p1/cands/TAG.jsonl (every candidate)
     python stuck_practice.py --compare TAG_A TAG_B [...]      (paired table + sign test, per run and pooled)"""
@@ -46,17 +47,21 @@ if "--compare" in sys.argv:
 TAG = sys.argv[1]; N = B.arg("--n", 64); CH = B.arg("--chunk", 16); OUT = f"{P1}/{TAG}.jsonl"; CAND = f"{P1}/cands/{TAG}.jsonl"
 models = {}                     # population member (GROUP) -> servers; GROUP=SERVED@PORT pools differently named servers of one model
 for m in B.arg("--models", "").split(","):
+    mt = 6000
+    if "#" in m: m, mt = m.split("#"); mt = int(mt)          # SERVER#MAXTOK: e.g. a reasoning prover (Goedel-Prover-V2) needs more
     g, sv = m.split("=") if "=" in m else (m.split("@")[0], m); served, port = sv.split("@")
-    models.setdefault(g, []).append(sv); B.ARMS[sv] = dict(url=f"http://localhost:{port}/v1", model=served)
+    models.setdefault(g, []).append(sv); B.ARMS[sv] = dict(url=f"http://localhost:{port}/v1", model=served, max_tokens=mt)
 K = len(models); assert K and N % K == 0, "n must split evenly over the population"
 rr = {g: itertools.cycle(svs) for g, svs in models.items()}; rrl = threading.Lock()
 pool = jl(B.arg("--pool", os.path.join(B.ROOT, "runs/bp/stuck_pool.jsonl")))
 if B.arg("--steps-list", ""):
     keep = {(x["key"], x["step"]) for x in jl(B.arg("--steps-list", ""))}; pool = [x for x in pool if (x["key"], x["step"]) in keep]
+if B.arg("--runs", ""): pool = [x for x in pool if x["run"] in B.arg("--runs", "").split(",")]     # e.g. a specialist on its own area
 if B.arg("--shard", ""):
     si, sn = B.arg("--shard", "").split("/"); si = {int(v) for v in si.split(",")}       # "0,1,2/6": several shards in one process
     pool = [x for x in pool if zlib.crc32((x["key"] + "|" + x["step"]).encode()) % int(sn) in si]
 done = set(first_recs(TAG)); pool = [x for x in pool if (x["key"], x["step"]) not in done][:B.arg("--limit", 10 ** 6)]
+if "--reverse" in sys.argv: pool = pool[::-1]       # a helper worker on the same shards starts from the other end
 ICL = {(x["key"], x["step"]): x["examples"] for x in jl(B.arg("--icl", ""))} if B.arg("--icl", "") else None
 KR = B.arg("--retrieve", 0)
 if KR:
@@ -92,7 +97,17 @@ def prompt_for(x):
     return p, ctx, nm, stmt
 
 
+def srv(sv, x):
+    """--adapter-by-file: the request goes to the per-file LoRA adapter (served name = file id, see ttt_data.py) on that server."""
+    if "--adapter-by-file" not in sys.argv: return sv
+    import hashlib
+    a = x["run"] + "_" + hashlib.md5(x["key"].split("::")[0].encode()).hexdigest()[:8]; port = sv.split("@")[1]; k = f"{a}@{port}"
+    if k not in B.ARMS: B.ARMS[k] = dict(url=f"http://localhost:{port}/v1", model=a)
+    return k
+
+
 def one(x):
+    if (x["key"], x["step"]) in first_recs(TAG): return          # another worker (e.g. a --reverse helper) did it meanwhile
     try:
         p, ctx, nm, stmt = prompt_for(x)
         jobs = []                      # (population member, server) per chunk
@@ -101,15 +116,17 @@ def one(x):
                 with rrl: jobs.append((m, next(rr[m])))
         rem = (N // K) % CH
         with cf.ThreadPoolExecutor(len(jobs) + K) as ex:
-            outs = list(ex.map(lambda j: (j[0], B.prover(j[1], p, j[2])), [(m, pt, CH) for m, pt in jobs] +
+            outs = list(ex.map(lambda j: (j[0], B.prover(srv(j[1], x), p, j[2])), [(m, pt, CH) for m, pt in jobs] +
                                ([(m, next(rr[m]), rem) for m in models] if rem else [])))
         cands = [(m, B.extract(o, nm)) for m, os_ in outs for o in os_]
         if not any(c for _, c in cands) and not any(o.strip() for _, os_ in outs for o in os_): raise RuntimeError("INFRA: no prover output")
-        chunks = [cands[i:i + CH] for i in range(0, len(cands), CH)]
-        with cf.ThreadPoolExecutor(len(chunks)) as ex:
-            res = list(ex.map(lambda c: B.check(dict(name=nm, stmt=stmt), ctx, [pp for _, pp in c]), chunks))
+        uniq = list(dict.fromkeys((pp or "").strip() for _, pp in cands))      # Lean-check each distinct candidate once
+        chunks = [uniq[i:i + CH] for i in range(0, len(uniq), CH)]
+        with cf.ThreadPoolExecutor(max(1, len(chunks))) as ex:
+            res = list(ex.map(lambda c: B.check(dict(name=nm, stmt=stmt), ctx, [pp or None for pp in c]), chunks))
         if any(w.startswith("INFRA") for rr_ in res for _, w in rr_): raise RuntimeError("INFRA: " + next(w for rr_ in res for _, w in rr_ if w.startswith("INFRA"))[:150])
-        flat = [v for rr_ in res for v in rr_]
+        U = dict(zip(uniq, (v for rr_ in res for v in rr_)))
+        flat = [U[(pp or "").strip()] for _, pp in cands]
         bits = [bool(ok or w == "not confirmed (enough passes)") for ok, w in flat]
         good = [cands[j][1] for j, (ok, _) in enumerate(flat) if ok]
         rec = dict(run=x["run"], key=x["key"], step=nm, tag=TAG, n=len(cands), ok=bool(good), npass=sum(bits), bits="".join("1" if b else "0" for b in bits),

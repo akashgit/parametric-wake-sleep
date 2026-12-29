@@ -5,7 +5,7 @@
 # with an ALERT line when disk > DISK%, memory > MEM% of the cap, node MemAvailable < AVAIL%, load > LOAD, or the OOM-kill count rises.
 #     bash watch_minic.sh [INTERVAL=300] [DISK=85] [MEM=85] [AVAIL=12] [LOAD=320]
 INT=${1:-300}; DISK=${2:-85}; MEM=${3:-85}; AVAIL=${4:-12}; LOAD=${5:-320}; LOG=/tmp/pc/logs/minic_watch.log; B=/tmp/pc/logs/oom0; mkdir -p $B; rm -f $B/*
-HOSTS_FALLBACK="wsp wsp2 wsp3"
+HOSTS_FALLBACK="wsp wsp2 wsp3 wsp5 wsp6 rhbuild"
 while true; do
   hs=$(minic workspaces 2>/dev/null | awk '$2=="running"{print $1}'); [ -z "$hs" ] && hs=$HOSTS_FALLBACK     # minic can be rate-limited
   for h in $hs; do
