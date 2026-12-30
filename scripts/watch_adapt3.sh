@@ -1,5 +1,5 @@
 #!/bin/bash
-# Exit (= notify) when the adaptive3 driver ends a round, aborts, finishes, dies, or stalls for 45 min.  bash scripts/watch_adapt2.sh NAME PID
+# Exit (= notify) when the adaptive3 driver ends a round, aborts, finishes, dies, or stalls for 45 min.  bash scripts/watch_adapt3.sh NAME PID
 cd ~/frontier-math/wake-sleep; L=runs/bp/adapt3/$1/logs; P=$2
 n0=$(grep -c "solved so far" $L/driver.log 2>/dev/null); n0=${n0:-0}
 while true; do

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Health watcher for the adaptive3 run: exits (= notifies) with an ALERT line on any of the failure modes seen before.
-#   bash scripts/watch_adapt2_health.sh NAME DRIVER_PID O_PID [INTERVAL=180]     (O_PID 0 = the O arm is finished: skip its checks)
+#   bash scripts/watch_adapt3_health.sh NAME DRIVER_PID O_PID [INTERVAL=180]     (O_PID 0 = the O arm is finished: skip its checks)
 # Local checks only (no ssh, so it never adds load on the minic gateway):
 #  - more than one tun.sh loop, or more than one `ssh -L` forward, for any prover port (the 30 Dec gateway rate-limit storm)
 #  - a plain bpc3 server down on 2 checks in a row; a specialist port down for > 15 min (the driver restarts them between rounds)
