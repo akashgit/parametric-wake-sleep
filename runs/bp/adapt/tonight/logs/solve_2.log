@@ -1,0 +1,7 @@
+solve B r2: 1 targets solved so far
+solve E r2: 0 targets solved so far
+SOLVED C r2 t21 gridSpace_diag_step4 via assembly r1
+SOLVED A r2 t2 span_vacuumRoot_eq_step3 via assembly r2
+solve A r2: 2 targets solved so far
+SOLVED C r2 t2 span_vacuumRoot_eq_step3 via assembly r2
+solve C r2: 3 targets solved so far

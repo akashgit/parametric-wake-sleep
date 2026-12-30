@@ -1,0 +1,23 @@
+[
+ {
+  "tid": 0,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::dualHook_mul_exp_le",
+  "step": "dualHook_mul_exp_le_step2",
+  "idx": 1
+ },
+ {
+  "tid": 1,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/NegativeIndices.lean::New.Exchange.homSlice_pairWeil_stabilizer_mul",
+  "step": "homSlice_pairWeil_stabilizer_mul_step3",
+  "idx": 2
+ },
+ {
+  "tid": 2,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::span_vacuumRoot_eq",
+  "step": "span_vacuumRoot_eq_step3",
+  "idx": 2
+ }
+]

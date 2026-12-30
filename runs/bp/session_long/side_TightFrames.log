@@ -1,0 +1,93 @@
+der1 New/Derivatives/Vacuum/TightFrames.lean: 19 ladders, session of 91 steps (17 Opus-stuck, 2 cracked in P1)
+intro session 2c40bf5f-d1a0-4972-81b1-a3cb47e4bd99
+side 0 finiteImage_coe_mem_step1  ok rounds 1 ctx 57k
+side 1 finiteImage_coe_mem_step2 stuck FAIL rounds 4 ctx 21k
+side 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 21k
+side 3 taylorAtZero_prod_comp_mul_step1 stuck ok rounds 4 ctx 24k
+side 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 29k
+side 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 32k
+side 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 32k
+side 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 38k
+side 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 40k
+side 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 45k
+side 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 4 ctx 47k
+side 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 4 ctx 47k
+side 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 47k
+side 13 sum_mul_conj_mem_quadInt_step1  FAIL rounds 4 ctx 49k
+side 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 4 ctx 49k
+side 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 50k
+side 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 51k
+side 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 52k
+side 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 4 ctx 53k
+side 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 4 ctx 53k
+side 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 54k
+side 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 58k
+side 22 span_vacuumRoot_eq_step3 stuck ok rounds 3 ctx 60k
+side 23 span_vacuumRoot_eq_step4  ok rounds 1 ctx 61k
+side 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 62k
+side 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 64k
+side 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 64k
+side 27 norm_periodFactor_mul_conj_le_one_step1  ok rounds 1 ctx 66k
+side 28 norm_periodFactor_mul_conj_le_one_step2  ok rounds 2 ctx 66k
+side 29 norm_periodFactor_mul_conj_le_one_step3  ok rounds 1 ctx 67k
+side 30 norm_periodFactor_mul_conj_le_one_step4  ok rounds 1 ctx 68k
+side 31 norm_periodFactor_mul_conj_le_one_step5  ok rounds 1 ctx 69k
+side 32 norm_periodFactor_mul_conj_le_one_step6  ok rounds 1 ctx 71k
+side 33 norm_periodFactor_mul_conj_le_one_step7  ok rounds 1 ctx 72k
+side 34 norm_periodFactor_mul_conj_le_one_step8  ok rounds 1 ctx 73k
+side 35 norm_periodFactor_mul_conj_le_one_step9  ok rounds 1 ctx 74k
+side 36 norm_iota_periodFactor_eq_one_step1  ok rounds 1 ctx 75k
+side 37 norm_iota_periodFactor_eq_one_step2 stuck FAIL rounds 4 ctx 76k
+side 38 norm_iota_periodFactor_eq_one_step3  ok rounds 1 ctx 77k
+side 39 norm_iota_periodFactor_eq_one_step4  ok rounds 1 ctx 78k
+side 40 iteratedDeriv_integral_exp_mul_realVac_step1  FAIL rounds 4 ctx 80k
+side 41 iteratedDeriv_integral_exp_mul_realVac_step2  ok rounds 1 ctx 81k
+side 42 iteratedDeriv_integral_exp_mul_realVac_step3  ok rounds 1 ctx 82k
+side 43 iteratedDeriv_integral_exp_mul_realVac_step4  ok rounds 1 ctx 85k
+side 44 iteratedDeriv_integral_exp_mul_realVac_step5  ok rounds 1 ctx 89k
+side 45 iteratedDeriv_integral_exp_mul_realVac_step6  ok rounds 1 ctx 91k
+side 46 iteratedDeriv_integral_exp_mul_realVac_step7  ok rounds 1 ctx 92k
+side 47 iteratedDeriv_integral_exp_mul_realVac_step8  ok rounds 1 ctx 93k
+side 48 iteratedDeriv_integral_exp_mul_realVac_step9 stuck ok rounds 2 ctx 95k
+side 49 iteratedDeriv_integral_exp_mul_realVac_step10  ok rounds 1 ctx 97k
+side 50 taylor_line_eq_subst_jetSeries_step1  ok rounds 1 ctx 99k
+side 51 taylor_line_eq_subst_jetSeries_step2  ok rounds 1 ctx 100k
+side 52 taylor_line_eq_subst_jetSeries_step3  ok rounds 2 ctx 105k
+side 53 taylor_line_eq_subst_jetSeries_step4  ok rounds 3 ctx 107k
+side 54 taylor_line_eq_subst_jetSeries_step5  ok rounds 1 ctx 108k
+side 55 taylor_line_eq_subst_jetSeries_step6  ok rounds 4 ctx 109k
+side 56 taylor_line_eq_subst_jetSeries_step7  ok rounds 1 ctx 110k
+side 57 taylor_line_eq_subst_jetSeries_step8  FAIL rounds 4 ctx 112k
+side 58 taylor_line_eq_subst_jetSeries_step9  ok rounds 1 ctx 112k
+side 59 eq_zero_of_jetSeries_eq_zero_step1  FAIL rounds 4 ctx 119k
+side 60 eq_zero_of_jetSeries_eq_zero_step2  ok rounds 1 ctx 119k
+side 61 eq_zero_of_jetSeries_eq_zero_step3  ok rounds 1 ctx 121k
+side 62 eq_zero_of_jetSeries_eq_zero_step4  ok rounds 1 ctx 122k
+side 63 eq_zero_of_jetSeries_eq_zero_step5  ok rounds 1 ctx 123k
+side 64 eq_zero_of_jetSeries_eq_zero_step6 stuck ok rounds 2 ctx 126k
+side 65 mvPowerSeries_eq_of_forall_line_step1  ok rounds 1 ctx 128k
+side 66 mvPowerSeries_eq_of_forall_line_step2  ok rounds 4 ctx 128k
+side 67 mvPowerSeries_eq_of_forall_line_step3 stuck ok rounds 4 ctx 130k
+side 68 mvPowerSeries_eq_of_forall_line_step4  ok rounds 1 ctx 132k
+side 69 mvPowerSeries_eq_of_forall_line_step5  ok rounds 1 ctx 132k
+side 70 entireTheta_zero_step1  ok rounds 1 ctx 133k
+side 71 entireTheta_zero_step2 stuck ok rounds 2 ctx 135k
+side 72 entireTheta_zero_step3  ok rounds 1 ctx 136k
+side 73 norm_map_selfDualAddChar_step1 stuck FAIL rounds 4 ctx 138k
+side 74 norm_map_selfDualAddChar_step2  ok rounds 1 ctx 139k
+side 75 norm_map_selfDualAddChar_step3  ok rounds 1 ctx 139k
+side 76 norm_map_selfDualAddChar_step4  ok rounds 1 ctx 140k
+side 77 resolutionLinearForm_realImage_step1  ok rounds 1 ctx 141k
+side 78 resolutionLinearForm_realImage_step2 stuck FAIL rounds 4 ctx 142k
+side 79 resolutionLinearForm_realImage_step3  ok rounds 1 ctx 143k
+side 80 mul_sum_mul_conj_mem_lattice_step1  ok rounds 1 ctx 144k
+side 81 mul_sum_mul_conj_mem_lattice_step2  ok rounds 2 ctx 144k
+side 82 mul_sum_mul_conj_mem_lattice_step3  ok rounds 1 ctx 145k
+side 83 norm_iota_apply_le_one_step1 stuck ok rounds 2 ctx 148k
+side 84 norm_iota_apply_le_one_step2 stuck FAIL rounds 4 ctx 150k
+side 85 norm_iota_apply_le_one_step3  ok rounds 1 ctx 150k
+side 86 normalizedShift_prod_comp_of_mem_lattice_step1  FAIL rounds 4 ctx 152k
+side 87 normalizedShift_prod_comp_of_mem_lattice_step2 stuck ok rounds 1 ctx 153k
+side 88 normalizedShift_prod_comp_of_mem_lattice_step3  ok rounds 3 ctx 157k
+side 89 normalizedShift_prod_comp_of_mem_lattice_step4  ok rounds 1 ctx 158k
+side 90 normalizedShift_prod_comp_of_mem_lattice_step5  ok rounds 1 ctx 159k

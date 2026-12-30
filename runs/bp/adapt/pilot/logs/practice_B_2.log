@@ -1,0 +1,13 @@
+practice B r2: 11 items over 3 targets, models ['B_1@8340', 'B_1@8341', 'B_1@8342', 'B_1@8343']
+B r2 t2 span_vacuumRoot_eq_step3_r1_4: 0/32
+B r2 t2 span_vacuumRoot_eq_step3_r1_1: 0/32
+B r2 t2 __target__: 0/32
+B r2 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_2: 0/32
+B r2 t2 span_vacuumRoot_eq_step3_r1_5: 0/32
+B r2 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_3: 0/32
+B r2 t2 span_vacuumRoot_eq_step3_r1_6: 0/32
+B r2 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_1: 0/32
+B r2 t1 __target__: 0/32
+B r2 t0 dualHook_mul_exp_le_step2_r1_5: 0/32
+B r2 t0 __target__: 0/32
+PRACTICE DONE B 2

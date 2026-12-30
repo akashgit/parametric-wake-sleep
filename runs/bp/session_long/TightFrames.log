@@ -1,0 +1,275 @@
+der1 New/Derivatives/Vacuum/TightFrames.lean: 19 ladders, session of 91 steps (17 Opus-stuck, 2 cracked in P1)
+intro session bb695952-3d92-473f-9d92-b7d215dd8f12
+offload 0 finiteImage_coe_mem_step1  ok rounds 1 ctx 57k
+offload_proof 0 finiteImage_coe_mem_step1  ok rounds 1 ctx 37k
+retry 0 finiteImage_coe_mem_step1  ok rounds 3 ctx 38k
+offload 1 finiteImage_coe_mem_step2 stuck ok rounds 1 ctx 21k
+offload_proof 1 finiteImage_coe_mem_step2 stuck ok rounds 1 ctx 22k
+offload 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 23k
+offload_proof 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 24k
+retry 1 finiteImage_coe_mem_step2 stuck ok rounds 1 ctx 26k
+retry 2 finiteImage_coe_mem_step3  ok rounds 1 ctx 28k
+offload_proof 3 taylorAtZero_prod_comp_mul_step1 stuck FAIL rounds 1 ctx 26k
+offload 3 taylorAtZero_prod_comp_mul_step1 stuck FAIL rounds 1 ctx 26k
+offload_proof 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 27k
+offload_proof 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 29k
+offload 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 26k
+offload 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 29k
+offload_proof 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 30k
+offload_proof 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 33k
+offload_proof 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 34k
+offload 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 30k
+offload_proof 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 39k
+offload 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 35k
+offload 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 36k
+offload_proof 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 1 ctx 40k
+offload 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 42k
+retry 3 taylorAtZero_prod_comp_mul_step1 stuck ok rounds 2 ctx 31k
+offload 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 1 ctx 43k
+offload_proof 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 1 ctx 40k
+retry 4 taylorAtZero_prod_comp_mul_step2  ok rounds 1 ctx 62k
+offload_proof 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 40k
+retry 5 taylorAtZero_prod_comp_mul_step3  ok rounds 1 ctx 65k
+offload_proof 13 sum_mul_conj_mem_quadInt_step1  FAIL rounds 1 ctx 41k
+offload 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 1 ctx 43k
+offload 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 43k
+retry 6 taylorAtZero_prod_comp_mul_step4  ok rounds 1 ctx 65k
+offload_proof 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 1 ctx 41k
+offload_proof 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 41k
+retry 7 taylorAtZero_prod_comp_mul_step5  ok rounds 1 ctx 70k
+offload_proof 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 42k
+retry 8 taylorAtZero_prod_comp_mul_step6  ok rounds 1 ctx 71k
+offload 13 sum_mul_conj_mem_quadInt_step1  ok rounds 1 ctx 44k
+offload_proof 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 43k
+offload_proof 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 1 ctx 43k
+retry 9 exists_norm_adeleExtension_alpha_mul_eq_one_step1  ok rounds 1 ctx 77k
+offload 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 1 ctx 46k
+offload 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 45k
+offload_proof 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 1 ctx 43k
+offload 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 46k
+offload 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 47k
+offload_proof 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 44k
+offload 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 1 ctx 48k
+offload_proof 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 46k
+offload 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 1 ctx 48k
+offload_proof 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 1 ctx 47k
+offload_proof 23 span_vacuumRoot_eq_step4  FAIL rounds 1 ctx 47k
+offload 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 48k
+retry 10 exists_norm_adeleExtension_alpha_mul_eq_one_step2  FAIL rounds 4 ctx 78k
+offload_proof 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 47k
+offload 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 50k
+offload_proof 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 48k
+offload 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 1 ctx 51k
+offload_proof 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 48k
+offload 23 span_vacuumRoot_eq_step4  ok rounds 1 ctx 51k
+offload_proof 27 norm_periodFactor_mul_conj_le_one_step1  ok rounds 1 ctx 49k
+offload 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 52k
+offload 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 52k
+offload_proof 28 norm_periodFactor_mul_conj_le_one_step2  FAIL rounds 1 ctx 50k
+offload_proof 29 norm_periodFactor_mul_conj_le_one_step3  FAIL rounds 1 ctx 50k
+offload 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 53k
+retry 11 exists_norm_adeleExtension_alpha_mul_eq_one_step3 stuck FAIL rounds 4 ctx 84k
+offload_proof 30 norm_periodFactor_mul_conj_le_one_step4  ok rounds 1 ctx 50k
+offload 27 norm_periodFactor_mul_conj_le_one_step1  ok rounds 1 ctx 54k
+retry 12 exists_norm_adeleExtension_alpha_mul_eq_one_step4  ok rounds 1 ctx 88k
+offload_proof 31 norm_periodFactor_mul_conj_le_one_step5  ok rounds 1 ctx 51k
+offload 28 norm_periodFactor_mul_conj_le_one_step2  FAIL rounds 1 ctx 54k
+offload_proof 32 norm_periodFactor_mul_conj_le_one_step6  ok rounds 1 ctx 52k
+offload 29 norm_periodFactor_mul_conj_le_one_step3  FAIL rounds 1 ctx 54k
+retry 13 sum_mul_conj_mem_quadInt_step1  ok rounds 1 ctx 89k
+offload_proof 33 norm_periodFactor_mul_conj_le_one_step7  ok rounds 1 ctx 52k
+offload 30 norm_periodFactor_mul_conj_le_one_step4  ok rounds 1 ctx 54k
+offload_proof 34 norm_periodFactor_mul_conj_le_one_step8  ok rounds 1 ctx 53k
+offload 31 norm_periodFactor_mul_conj_le_one_step5  ok rounds 1 ctx 55k
+offload_proof 35 norm_periodFactor_mul_conj_le_one_step9  ok rounds 1 ctx 54k
+offload 32 norm_periodFactor_mul_conj_le_one_step6  ok rounds 1 ctx 56k
+offload_proof 36 norm_iota_periodFactor_eq_one_step1  ok rounds 1 ctx 55k
+offload 33 norm_periodFactor_mul_conj_le_one_step7  ok rounds 1 ctx 57k
+offload 34 norm_periodFactor_mul_conj_le_one_step8  FAIL rounds 1 ctx 58k
+offload 35 norm_periodFactor_mul_conj_le_one_step9  ok rounds 1 ctx 58k
+offload_proof 37 norm_iota_periodFactor_eq_one_step2 stuck FAIL rounds 1 ctx 56k
+retry 14 sum_mul_conj_mem_quadInt_step2 stuck FAIL rounds 4 ctx 91k
+offload 36 norm_iota_periodFactor_eq_one_step1  ok rounds 1 ctx 59k
+retry 15 sum_mul_conj_mem_quadInt_step3  ok rounds 1 ctx 93k
+offload_proof 38 norm_iota_periodFactor_eq_one_step3  ok rounds 1 ctx 56k
+retry 16 sum_mul_conj_mem_quadInt_step4  ok rounds 1 ctx 94k
+offload_proof 39 norm_iota_periodFactor_eq_one_step4  ok rounds 1 ctx 58k
+retry 17 norm_iota_vacuumRoot_step1  ok rounds 1 ctx 95k
+offload 37 norm_iota_periodFactor_eq_one_step2 stuck FAIL rounds 1 ctx 60k
+offload_proof 40 iteratedDeriv_integral_exp_mul_realVac_step1  FAIL rounds 1 ctx 60k
+offload 38 norm_iota_periodFactor_eq_one_step3  ok rounds 1 ctx 60k
+offload_proof 41 iteratedDeriv_integral_exp_mul_realVac_step2  ok rounds 1 ctx 60k
+offload 39 norm_iota_periodFactor_eq_one_step4  ok rounds 1 ctx 61k
+offload_proof 42 iteratedDeriv_integral_exp_mul_realVac_step3  ok rounds 1 ctx 61k
+retry 18 norm_iota_vacuumRoot_step2 stuck FAIL rounds 4 ctx 96k
+offload 40 iteratedDeriv_integral_exp_mul_realVac_step1  FAIL rounds 1 ctx 63k
+offload 41 iteratedDeriv_integral_exp_mul_realVac_step2  ok rounds 1 ctx 63k
+offload_proof 43 iteratedDeriv_integral_exp_mul_realVac_step4  ok rounds 1 ctx 63k
+retry 19 norm_iota_vacuumRoot_step3 stuck FAIL rounds 4 ctx 98k
+offload_proof 44 iteratedDeriv_integral_exp_mul_realVac_step5  FAIL rounds 1 ctx 67k
+offload 42 iteratedDeriv_integral_exp_mul_realVac_step3  ok rounds 1 ctx 63k
+offload_proof 45 iteratedDeriv_integral_exp_mul_realVac_step6  ok rounds 1 ctx 67k
+retry 20 span_vacuumRoot_eq_step1  ok rounds 1 ctx 101k
+offload 43 iteratedDeriv_integral_exp_mul_realVac_step4  ok rounds 1 ctx 66k
+offload_proof 46 iteratedDeriv_integral_exp_mul_realVac_step7  ok rounds 1 ctx 68k
+retry 21 span_vacuumRoot_eq_step2  ok rounds 1 ctx 103k
+offload 44 iteratedDeriv_integral_exp_mul_realVac_step5  FAIL rounds 1 ctx 69k
+offload_proof 47 iteratedDeriv_integral_exp_mul_realVac_step8  ok rounds 1 ctx 70k
+offload 45 iteratedDeriv_integral_exp_mul_realVac_step6  ok rounds 1 ctx 69k
+offload 46 iteratedDeriv_integral_exp_mul_realVac_step7  ok rounds 1 ctx 70k
+offload_proof 48 iteratedDeriv_integral_exp_mul_realVac_step9 stuck FAIL rounds 1 ctx 72k
+offload 47 iteratedDeriv_integral_exp_mul_realVac_step8  ok rounds 1 ctx 71k
+retry 22 span_vacuumRoot_eq_step3 stuck FAIL rounds 4 ctx 104k
+offload 48 iteratedDeriv_integral_exp_mul_realVac_step9 stuck FAIL rounds 1 ctx 72k
+offload_proof 49 iteratedDeriv_integral_exp_mul_realVac_step10  FAIL rounds 1 ctx 72k
+retry 23 span_vacuumRoot_eq_step4  ok rounds 2 ctx 108k
+offload_proof 50 taylor_line_eq_subst_jetSeries_step1  ok rounds 1 ctx 72k
+retry 24 span_vacuumRoot_eq_step5  ok rounds 1 ctx 109k
+retry 25 span_vacuumRoot_eq_step6  ok rounds 1 ctx 109k
+offload 49 iteratedDeriv_integral_exp_mul_realVac_step10  FAIL rounds 1 ctx 72k
+retry 26 span_vacuumRoot_eq_step7  ok rounds 1 ctx 110k
+offload 50 taylor_line_eq_subst_jetSeries_step1  ok rounds 1 ctx 73k
+offload_proof 51 taylor_line_eq_subst_jetSeries_step2  ok rounds 1 ctx 73k
+retry 27 norm_periodFactor_mul_conj_le_one_step1  ok rounds 1 ctx 111k
+offload_proof 52 taylor_line_eq_subst_jetSeries_step3  FAIL rounds 1 ctx 78k
+offload 51 taylor_line_eq_subst_jetSeries_step2  ok rounds 1 ctx 74k
+offload_proof 53 taylor_line_eq_subst_jetSeries_step4  FAIL rounds 1 ctx 78k
+offload 52 taylor_line_eq_subst_jetSeries_step3  FAIL rounds 1 ctx 79k
+retry 28 norm_periodFactor_mul_conj_le_one_step2  FAIL rounds 4 ctx 112k
+offload 53 taylor_line_eq_subst_jetSeries_step4  FAIL rounds 1 ctx 78k
+offload_proof 54 taylor_line_eq_subst_jetSeries_step5  ok rounds 1 ctx 78k
+retry 29 norm_periodFactor_mul_conj_le_one_step3  ok rounds 1 ctx 114k
+offload 54 taylor_line_eq_subst_jetSeries_step5  ok rounds 1 ctx 78k
+retry 30 norm_periodFactor_mul_conj_le_one_step4  ok rounds 1 ctx 115k
+offload_proof 55 taylor_line_eq_subst_jetSeries_step6  FAIL rounds 1 ctx 79k
+retry 31 norm_periodFactor_mul_conj_le_one_step5  ok rounds 1 ctx 115k
+offload 55 taylor_line_eq_subst_jetSeries_step6  FAIL rounds 1 ctx 80k
+offload_proof 56 taylor_line_eq_subst_jetSeries_step7  ok rounds 1 ctx 79k
+retry 32 norm_periodFactor_mul_conj_le_one_step6  ok rounds 1 ctx 116k
+offload 56 taylor_line_eq_subst_jetSeries_step7  ok rounds 1 ctx 80k
+retry 33 norm_periodFactor_mul_conj_le_one_step7  ok rounds 1 ctx 117k
+retry 34 norm_periodFactor_mul_conj_le_one_step8  ok rounds 1 ctx 118k
+offload 57 taylor_line_eq_subst_jetSeries_step8  FAIL rounds 1 ctx 81k
+retry 35 norm_periodFactor_mul_conj_le_one_step9  ok rounds 1 ctx 118k
+offload_proof 57 taylor_line_eq_subst_jetSeries_step8  FAIL rounds 1 ctx 80k
+retry 36 norm_iota_periodFactor_eq_one_step1  ok rounds 1 ctx 119k
+offload 58 taylor_line_eq_subst_jetSeries_step9  FAIL rounds 1 ctx 81k
+offload_proof 58 taylor_line_eq_subst_jetSeries_step9  FAIL rounds 1 ctx 80k
+offload_proof 59 eq_zero_of_jetSeries_eq_zero_step1  FAIL rounds 1 ctx 81k
+offload 59 eq_zero_of_jetSeries_eq_zero_step1  FAIL rounds 1 ctx 81k
+offload_proof 60 eq_zero_of_jetSeries_eq_zero_step2  FAIL rounds 1 ctx 81k
+offload 60 eq_zero_of_jetSeries_eq_zero_step2  FAIL rounds 1 ctx 81k
+offload 61 eq_zero_of_jetSeries_eq_zero_step3  FAIL rounds 1 ctx 81k
+offload_proof 61 eq_zero_of_jetSeries_eq_zero_step3  FAIL rounds 1 ctx 81k
+retry 37 norm_iota_periodFactor_eq_one_step2 stuck FAIL rounds 4 ctx 120k
+retry 38 norm_iota_periodFactor_eq_one_step3  ok rounds 1 ctx 124k
+offload_proof 62 eq_zero_of_jetSeries_eq_zero_step4  ok rounds 1 ctx 81k
+offload 62 eq_zero_of_jetSeries_eq_zero_step4  ok rounds 1 ctx 81k
+retry 39 norm_iota_periodFactor_eq_one_step4  ok rounds 1 ctx 124k
+offload 63 eq_zero_of_jetSeries_eq_zero_step5  FAIL rounds 1 ctx 83k
+offload_proof 63 eq_zero_of_jetSeries_eq_zero_step5  FAIL rounds 1 ctx 82k
+offload 64 eq_zero_of_jetSeries_eq_zero_step6 stuck FAIL rounds 1 ctx 83k
+offload_proof 64 eq_zero_of_jetSeries_eq_zero_step6 stuck FAIL rounds 1 ctx 83k
+offload_proof 65 mvPowerSeries_eq_of_forall_line_step1  ok rounds 1 ctx 83k
+offload 65 mvPowerSeries_eq_of_forall_line_step1  ok rounds 1 ctx 84k
+retry 40 iteratedDeriv_integral_exp_mul_realVac_step1  FAIL rounds 4 ctx 126k
+retry 41 iteratedDeriv_integral_exp_mul_realVac_step2  ok rounds 1 ctx 130k
+offload_proof 66 mvPowerSeries_eq_of_forall_line_step2  FAIL rounds 1 ctx 84k
+offload 66 mvPowerSeries_eq_of_forall_line_step2  FAIL rounds 1 ctx 84k
+retry 42 iteratedDeriv_integral_exp_mul_realVac_step3  ok rounds 1 ctx 131k
+offload_proof 67 mvPowerSeries_eq_of_forall_line_step3 stuck FAIL rounds 1 ctx 84k
+offload 67 mvPowerSeries_eq_of_forall_line_step3 stuck FAIL rounds 1 ctx 85k
+offload_proof 68 mvPowerSeries_eq_of_forall_line_step4  ok rounds 1 ctx 84k
+retry 43 iteratedDeriv_integral_exp_mul_realVac_step4  ok rounds 1 ctx 133k
+offload 68 mvPowerSeries_eq_of_forall_line_step4  ok rounds 1 ctx 84k
+offload_proof 69 mvPowerSeries_eq_of_forall_line_step5  ok rounds 1 ctx 85k
+offload 69 mvPowerSeries_eq_of_forall_line_step5  ok rounds 1 ctx 85k
+offload_proof 70 entireTheta_zero_step1  ok rounds 1 ctx 86k
+retry 44 iteratedDeriv_integral_exp_mul_realVac_step5  ok rounds 1 ctx 136k
+offload 70 entireTheta_zero_step1  ok rounds 1 ctx 86k
+offload_proof 71 entireTheta_zero_step2 stuck FAIL rounds 1 ctx 87k
+retry 45 iteratedDeriv_integral_exp_mul_realVac_step6  ok rounds 1 ctx 138k
+offload_proof 72 entireTheta_zero_step3  ok rounds 1 ctx 87k
+offload 71 entireTheta_zero_step2 stuck FAIL rounds 1 ctx 87k
+retry 46 iteratedDeriv_integral_exp_mul_realVac_step7  ok rounds 1 ctx 139k
+offload 72 entireTheta_zero_step3  ok rounds 1 ctx 87k
+retry 47 iteratedDeriv_integral_exp_mul_realVac_step8  ok rounds 1 ctx 141k
+offload_proof 73 norm_map_selfDualAddChar_step1 stuck FAIL rounds 1 ctx 89k
+offload_proof 74 norm_map_selfDualAddChar_step2  ok rounds 1 ctx 89k
+offload 73 norm_map_selfDualAddChar_step1 stuck FAIL rounds 1 ctx 89k
+offload_proof 75 norm_map_selfDualAddChar_step3  ok rounds 1 ctx 89k
+offload 74 norm_map_selfDualAddChar_step2  ok rounds 1 ctx 89k
+offload_proof 76 norm_map_selfDualAddChar_step4  ok rounds 1 ctx 90k
+offload 75 norm_map_selfDualAddChar_step3  ok rounds 1 ctx 89k
+retry 48 iteratedDeriv_integral_exp_mul_realVac_step9 stuck ok rounds 2 ctx 143k
+offload 76 norm_map_selfDualAddChar_step4  ok rounds 1 ctx 90k
+offload_proof 77 resolutionLinearForm_realImage_step1  ok rounds 1 ctx 91k
+retry 49 iteratedDeriv_integral_exp_mul_realVac_step10  ok rounds 1 ctx 149k
+offload 77 resolutionLinearForm_realImage_step1  ok rounds 1 ctx 92k
+offload_proof 78 resolutionLinearForm_realImage_step2 stuck FAIL rounds 1 ctx 92k
+retry 50 taylor_line_eq_subst_jetSeries_step1  ok rounds 1 ctx 150k
+offload_proof 79 resolutionLinearForm_realImage_step3  ok rounds 1 ctx 92k
+offload 78 resolutionLinearForm_realImage_step2 stuck FAIL rounds 1 ctx 93k
+offload_proof 80 mul_sum_mul_conj_mem_lattice_step1  ok rounds 1 ctx 94k
+offload 79 resolutionLinearForm_realImage_step3  ok rounds 1 ctx 93k
+offload 80 mul_sum_mul_conj_mem_lattice_step1  ok rounds 1 ctx 94k
+retry 51 taylor_line_eq_subst_jetSeries_step2  ok rounds 1 ctx 151k
+offload_proof 81 mul_sum_mul_conj_mem_lattice_step2  ok rounds 1 ctx 94k
+offload 81 mul_sum_mul_conj_mem_lattice_step2  ok rounds 1 ctx 94k
+offload_proof 82 mul_sum_mul_conj_mem_lattice_step3  ok rounds 1 ctx 95k
+retry 52 taylor_line_eq_subst_jetSeries_step3  ok rounds 1 ctx 157k
+offload 82 mul_sum_mul_conj_mem_lattice_step3  ok rounds 1 ctx 95k
+offload_proof 83 norm_iota_apply_le_one_step1 stuck FAIL rounds 1 ctx 97k
+offload 83 norm_iota_apply_le_one_step1 stuck FAIL rounds 1 ctx 97k
+offload_proof 84 norm_iota_apply_le_one_step2 stuck FAIL rounds 1 ctx 97k
+offload 84 norm_iota_apply_le_one_step2 stuck FAIL rounds 1 ctx 97k
+offload_proof 85 norm_iota_apply_le_one_step3  ok rounds 1 ctx 97k
+offload 85 norm_iota_apply_le_one_step3  ok rounds 1 ctx 97k
+retry 53 taylor_line_eq_subst_jetSeries_step4  FAIL rounds 4 ctx 160k
+offload_proof 86 normalizedShift_prod_comp_of_mem_lattice_step1  FAIL rounds 1 ctx 99k
+retry 54 taylor_line_eq_subst_jetSeries_step5  ok rounds 1 ctx 164k
+offload 86 normalizedShift_prod_comp_of_mem_lattice_step1  FAIL rounds 1 ctx 99k
+offload 87 normalizedShift_prod_comp_of_mem_lattice_step2 stuck FAIL rounds 1 ctx 99k
+offload_proof 87 normalizedShift_prod_comp_of_mem_lattice_step2 stuck FAIL rounds 1 ctx 99k
+offload 88 normalizedShift_prod_comp_of_mem_lattice_step3  FAIL rounds 1 ctx 99k
+retry 55 taylor_line_eq_subst_jetSeries_step6  FAIL rounds 4 ctx 166k
+offload_proof 88 normalizedShift_prod_comp_of_mem_lattice_step3  FAIL rounds 1 ctx 99k
+retry 56 taylor_line_eq_subst_jetSeries_step7  ok rounds 1 ctx 170k
+offload 89 normalizedShift_prod_comp_of_mem_lattice_step4  FAIL rounds 1 ctx 99k
+offload_proof 89 normalizedShift_prod_comp_of_mem_lattice_step4  FAIL rounds 1 ctx 99k
+offload_proof 90 normalizedShift_prod_comp_of_mem_lattice_step5  FAIL rounds 1 ctx 99k
+retry 57 taylor_line_eq_subst_jetSeries_step8  FAIL rounds 4 ctx 171k
+offload 90 normalizedShift_prod_comp_of_mem_lattice_step5  ok rounds 1 ctx 99k
+retry 58 taylor_line_eq_subst_jetSeries_step9  ok rounds 2 ctx 174k
+retry 59 eq_zero_of_jetSeries_eq_zero_step1  ok rounds 2 ctx 180k
+retry 60 eq_zero_of_jetSeries_eq_zero_step2  FAIL rounds 4 ctx 182k
+retry 61 eq_zero_of_jetSeries_eq_zero_step3  ok rounds 1 ctx 185k
+retry 62 eq_zero_of_jetSeries_eq_zero_step4  ok rounds 1 ctx 186k
+retry 63 eq_zero_of_jetSeries_eq_zero_step5  ok rounds 1 ctx 188k
+retry 64 eq_zero_of_jetSeries_eq_zero_step6 stuck FAIL rounds 4 ctx 188k
+retry 65 mvPowerSeries_eq_of_forall_line_step1  ok rounds 1 ctx 191k
+retry 66 mvPowerSeries_eq_of_forall_line_step2  FAIL rounds 4 ctx 191k
+retry 67 mvPowerSeries_eq_of_forall_line_step3 stuck ok rounds 3 ctx 195k
+retry 68 mvPowerSeries_eq_of_forall_line_step4  ok rounds 1 ctx 205k
+retry 69 mvPowerSeries_eq_of_forall_line_step5  ok rounds 1 ctx 206k
+retry 70 entireTheta_zero_step1  ok rounds 1 ctx 207k
+retry 71 entireTheta_zero_step2 stuck FAIL rounds 4 ctx 207k
+retry 72 entireTheta_zero_step3  ok rounds 1 ctx 214k
+retry 73 norm_map_selfDualAddChar_step1 stuck FAIL rounds 4 ctx 216k
+retry 74 norm_map_selfDualAddChar_step2  ok rounds 1 ctx 219k
+retry 75 norm_map_selfDualAddChar_step3  ok rounds 1 ctx 219k
+retry 76 norm_map_selfDualAddChar_step4  ok rounds 1 ctx 220k
+retry 77 resolutionLinearForm_realImage_step1  ok rounds 1 ctx 222k
+retry 78 resolutionLinearForm_realImage_step2 stuck FAIL rounds 4 ctx 223k
+retry 79 resolutionLinearForm_realImage_step3  ok rounds 1 ctx 227k
+retry 80 mul_sum_mul_conj_mem_lattice_step1  ok rounds 1 ctx 228k
+retry 81 mul_sum_mul_conj_mem_lattice_step2  ok rounds 1 ctx 229k
+retry 82 mul_sum_mul_conj_mem_lattice_step3  ok rounds 1 ctx 229k
+retry 83 norm_iota_apply_le_one_step1 stuck FAIL rounds 4 ctx 232k
+retry 84 norm_iota_apply_le_one_step2 stuck FAIL rounds 4 ctx 234k
+retry 85 norm_iota_apply_le_one_step3  ok rounds 1 ctx 239k
+retry 86 normalizedShift_prod_comp_of_mem_lattice_step1  FAIL rounds 4 ctx 241k
+retry 87 normalizedShift_prod_comp_of_mem_lattice_step2 stuck FAIL rounds 4 ctx 246k
+retry 88 normalizedShift_prod_comp_of_mem_lattice_step3  FAIL rounds 4 ctx 250k
+retry 89 normalizedShift_prod_comp_of_mem_lattice_step4  ok rounds 3 ctx 253k
+retry 90 normalizedShift_prod_comp_of_mem_lattice_step5  ok rounds 1 ctx 256k

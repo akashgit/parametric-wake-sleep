@@ -1,0 +1,5 @@
+practice B r3: 117 items over 40 targets, models ['B_2@8340', 'B_2@8341', 'B_2@8342', 'B_2@8343']
+B r3 t2 __target__: 0/32
+B r3 t5 exists_isLastColumn_step3_r1_2: 0/32
+B r3 t1 __target__: 0/32
+B r3 t5 exists_isLastColumn_step3_r1_3: 0/32

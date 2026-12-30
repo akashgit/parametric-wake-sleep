@@ -1,0 +1,97 @@
+det1 New/Determinant/Exchange/TheoremForPartners.lean: 20 ladders, session of 95 steps (8 Opus-stuck, 1 cracked in P1)
+intro session f43cf979-38f4-4a99-bf6c-c782b28434a7
+side 0 exists_rowColExchangeIdentity_of_even_rank_step1 stuck ok rounds 3 ctx 45k
+side 1 exists_rowColExchangeIdentity_of_even_rank_step2  ok rounds 1 ctx 23k
+side 2 exists_rowColExchangeIdentity_of_even_rank_step3  ok rounds 2 ctx 28k
+side 3 exists_rowColExchangeIdentity_of_even_rank_step4  FAIL rounds 4 ctx 30k
+side 4 exists_rowColExchangeIdentity_of_even_rank_step5  ok rounds 1 ctx 61k
+side 5 exists_rowColExchangeIdentity_of_even_rank_step6  ok rounds 3 ctx 32k
+side 6 exists_rowColExchangeIdentity_of_even_rank_step7  ok rounds 1 ctx 33k
+side 7 exists_rowColExchangeIdentity_of_even_rank_step8  FAIL rounds 4 ctx 34k
+side 8 adjointDatum_step1  ok rounds 1 ctx 40k
+side 9 adjointDatum_step2 stuck FAIL rounds 4 ctx 40k
+side 10 adjointDatum_step3  ok rounds 1 ctx 41k
+side 11 neg_mem_flipSpace_Gamma_iff_step1  ok rounds 1 ctx 43k
+side 12 neg_mem_flipSpace_Gamma_iff_step2 stuck FAIL rounds 4 ctx 43k
+side 13 neg_mem_flipSpace_Gamma_iff_step3  ok rounds 1 ctx 43k
+side 14 neg_mem_flipSpace_Gamma_iff_step4  ok rounds 1 ctx 44k
+side 15 exists_localDatum_adjointDatum_eq_smul_step1  ok rounds 3 ctx 50k
+side 16 exists_localDatum_adjointDatum_eq_smul_step2  ok rounds 1 ctx 51k
+side 17 exists_localDatum_adjointDatum_eq_smul_step3  ok rounds 1 ctx 53k
+side 18 exists_localDatum_adjointDatum_eq_smul_step4  FAIL rounds 4 ctx 55k
+side 19 exists_localDatum_adjointDatum_eq_smul_step5  FAIL rounds 4 ctx 55k
+side 20 exists_localDatum_adjointDatum_eq_smul_step6  ok rounds 1 ctx 55k
+side 21 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step1  ok rounds 1 ctx 61k
+side 22 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step2  ok rounds 1 ctx 63k
+side 23 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step3  ok rounds 1 ctx 64k
+side 24 exists_mul_thetaSmall_adjointDatum_eq_mul_integral_step4  FAIL rounds 4 ctx 66k
+side 25 thetaLarge_eq_smul_of_areMatched_step1  FAIL rounds 4 ctx 72k
+side 26 thetaLarge_eq_smul_of_areMatched_step2  ok rounds 1 ctx 73k
+side 27 thetaLarge_eq_smul_of_areMatched_step3  ok rounds 1 ctx 74k
+side 28 thetaLarge_eq_smul_of_areMatched_step4  ok rounds 1 ctx 76k
+side 29 thetaLarge_eq_smul_of_areMatched_step5  FAIL rounds 4 ctx 77k
+side 30 exchange_of_matches_step1  ok rounds 1 ctx 83k
+side 31 exchange_of_matches_step2  ok rounds 1 ctx 85k
+side 32 exchange_of_matches_step3  ok rounds 1 ctx 85k
+side 33 exchange_of_matches_step4  ok rounds 1 ctx 86k
+side 34 exchange_of_matches_step5 stuck ok rounds 2 ctx 88k
+side 35 exchange_of_matches_step6  ok rounds 1 ctx 89k
+side 36 exchange_of_matches_step7  ok rounds 1 ctx 90k
+side 37 integral_thetaOnRealData_eq_zero_step1  ok rounds 1 ctx 97k
+side 38 integral_thetaOnRealData_eq_zero_step2  ok rounds 1 ctx 99k
+side 39 integral_thetaOnRealData_eq_zero_step3  ok rounds 1 ctx 101k
+side 40 integral_thetaOnRealData_eq_zero_step4 stuck FAIL rounds 4 ctx 103k
+side 41 isSchwartzVector_realPairWeil_step1  ok rounds 1 ctx 107k
+side 42 isSchwartzVector_realPairWeil_step2  FAIL rounds 4 ctx 109k
+side 43 isSchwartzVector_realPairWeil_step3  ok rounds 2 ctx 109k
+side 44 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step1  ok rounds 1 ctx 115k
+side 45 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step2  ok rounds 4 ctx 118k
+side 46 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step3  ok rounds 1 ctx 120k
+side 47 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step4  ok rounds 1 ctx 121k
+side 48 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step5  ok rounds 1 ctx 121k
+side 49 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step6  ok rounds 1 ctx 122k
+side 50 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step7  ok rounds 1 ctx 122k
+side 51 thetaLargeVanishes_of_equalRankThetaRatio_eq_zero_step8  FAIL rounds 4 ctx 123k
+side 52 exists_equalRankThetaRatio_ne_zero_step1  ok rounds 1 ctx 129k
+side 53 exists_equalRankThetaRatio_ne_zero_step2  ok rounds 1 ctx 129k
+side 54 exists_equalRankThetaRatio_ne_zero_step3 stuck FAIL rounds 4 ctx 130k
+side 55 exists_equalRankThetaRatio_ne_zero_step4  ok rounds 1 ctx 131k
+side 56 eq_mul_of_integral_pairTheta_step1  ok rounds 1 ctx 135k
+side 57 eq_mul_of_integral_pairTheta_step2  ok rounds 1 ctx 136k
+side 58 eq_mul_of_integral_pairTheta_step3  FAIL rounds 4 ctx 138k
+side 59 eq_mul_of_integral_pairTheta_step4  ok rounds 1 ctx 138k
+side 60 eq_mul_of_integral_pairTheta_step5  ok rounds 1 ctx 140k
+side 61 eq_mul_of_integral_pairTheta_step6  ok rounds 1 ctx 141k
+side 62 eq_mul_of_integral_pairTheta_step7  ok rounds 1 ctx 142k
+side 63 eq_mul_of_integral_pairTheta_step8  ok rounds 1 ctx 143k
+side 64 eq_mul_of_integral_pairTheta_step9  ok rounds 1 ctx 144k
+side 65 exists_thetaLarge_eq_mul_quotMeasure_step1  ok rounds 1 ctx 150k
+side 66 exists_thetaLarge_eq_mul_quotMeasure_step2  ok rounds 2 ctx 152k
+side 67 exists_thetaLarge_eq_mul_quotMeasure_step3  ok rounds 1 ctx 154k
+side 68 exists_thetaLarge_eq_mul_quotMeasure_step4  ok rounds 1 ctx 154k
+side 69 exists_thetaLarge_eq_mul_quotMeasure_step5  FAIL rounds 4 ctx 157k
+side 70 exists_thetaLarge_eq_mul_quotMeasure_step6  FAIL rounds 4 ctx 157k
+side 71 exists_thetaLarge_eq_mul_quotMeasure_step7  ok rounds 1 ctx 157k
+side 72 exists_thetaLarge_eq_mul_quotMeasure_step8  ok rounds 1 ctx 162k
+side 73 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step1  ok rounds 1 ctx 168k
+side 74 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step2  ok rounds 1 ctx 168k
+side 75 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step3  ok rounds 1 ctx 169k
+side 76 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step4  ok rounds 1 ctx 170k
+side 77 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step5  ok rounds 1 ctx 171k
+side 78 exists_quotMeasure_mul_eq_mul_integral_pairTheta_step6  ok rounds 3 ctx 174k
+side 79 exists_equalRankThetaRatio_add_plane_step1  ok rounds 1 ctx 181k
+side 80 exists_equalRankThetaRatio_add_plane_step2  ok rounds 1 ctx 184k
+side 81 exists_equalRankThetaRatio_add_plane_step3  ok rounds 1 ctx 184k
+side 82 exists_equalRankThetaRatio_add_plane_step4  ok rounds 1 ctx 185k
+side 83 exists_equalRankThetaRatio_add_plane_step5 stuck FAIL rounds 4 ctx 187k
+side 84 equalRankThetaRatio_eq_of_signs_eq_step1  ok rounds 1 ctx 192k
+side 85 equalRankThetaRatio_eq_of_signs_eq_step2  ok rounds 1 ctx 193k
+side 86 equalRankThetaRatio_eq_of_signs_eq_step3 stuck ok rounds 1 ctx 194k
+side 87 equalRankThetaRatio_eq_of_signs_eq_step4  ok rounds 1 ctx 196k
+side 88 exists_equalRankThetaRatio_eq_const_step1  ok rounds 1 ctx 201k
+side 89 exists_equalRankThetaRatio_eq_const_step2  ok rounds 1 ctx 201k
+side 90 exists_equalRankThetaRatio_eq_const_step3  ok rounds 1 ctx 202k
+side 91 exists_equalRankThetaRatio_eq_const_step4  ok rounds 1 ctx 205k
+side 92 exists_equalRankThetaRatio_eq_const_step5  ok rounds 1 ctx 206k
+side 93 exists_equalRankThetaRatio_eq_const_step6  ok rounds 4 ctx 209k
+side 94 exists_equalRankThetaRatio_eq_const_step7  ok rounds 1 ctx 211k

@@ -5,6 +5,8 @@ one file in order. Two arms see identical task sequences and fork from the same 
   offload : one attempt per step, forked from the last clean state; a failed attempt is dropped from the conversation, the step goes to
             the apprentices (proved iff an apprentice arm or a P1 protocol has a verified proof), and the next message says so;
   offload_proof : as offload, but the next message also shows the helper's verified proof (the knowledge comes back, the mess does not).
+  side    : Opus's own retries (up to R rounds, with Lean's errors) happen in a side branch forked from the clean main state; the main
+            conversation gets back only the verified proof (if any) and Opus's own <=4-line lesson note. Same attempts as retry, clean main context.
 Costs: `claude -p` reports total_cost_usd cumulatively over a resumed or forked session's lineage; each call's own cost is that total
 minus the parent session's total (logged to the ledger and as own_cost).
 Ladders that contain a P1-cracked stuck step come first (file order), then the other ladders, until --max-steps.
@@ -15,7 +17,7 @@ Logged per Opus call (context tokens read, output tokens, cost) and per step (fi
 import collections, concurrent.futures as cf, glob, json, os, subprocess, sys, threading, time
 sys.path.insert(0, os.path.expanduser("~/frontier-math/wake-sleep/proofcomp/rh"))
 import bpteach as T, bpwake as B
-D = os.path.join(B.ROOT, "runs/bp/session"); os.makedirs(D, exist_ok=True); CALLS, STEPS = f"{D}/calls.jsonl", f"{D}/steps.jsonl"
+D = os.path.join(B.ROOT, B.arg("--out", "runs/bp/session")); os.makedirs(D, exist_ok=True); CALLS, STEPS = f"{D}/calls.jsonl", f"{D}/steps.jsonl"
 CWD = "/tmp/pc/sess"; os.makedirs(CWD, exist_ok=True)
 jl = lambda p: [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 lock = threading.Lock(); CUM = {}          # session id -> cumulative cost reported by claude -p after its last call
@@ -24,6 +26,11 @@ INTRO = """In this one conversation we will work through a sequence of lemmas fr
 Rules for every answer: no `sorry`, `admit`, `native_decide` or new axioms; do not change the statement. Output exactly one ```lean4 code block containing the lemma with its proof (the statement line(s) followed by `:= by ...` or a term).
 
 Reply "Ready." to this message."""
+
+
+LESSON = """This side exchange will now be removed from our main conversation; only your final proof (if Lean accepted one) and a short note go back.
+Write that note: at most 4 short lines with the lessons from this exchange that will help with LATER lemmas of this file (e.g. Mathlib names or
+signatures that differ from what you expected, tactics that fail or work in this Lean version). No proof, no code block."""
 
 
 def W(path, rec):
@@ -36,13 +43,13 @@ if "--report" in sys.argv:
         print(f"\n## {run} {fn}")
         print("| arm | steps | Opus 1st try | Opus proved | proved (incl. helper) | Opus calls | output tok | context tok read | max context | cost |\n|---|---|---|---|---|---|---|---|---|---|")
         by = {}
-        for arm in ("retry", "offload", "offload_proof"):
+        for arm in ("retry", "offload", "offload_proof", "side"):
             s = [x for x in S if (x["run"], x["file"], x["arm"]) == (run, fn, arm)]; c = [x for x in C if (x["run"], x["file"], x["arm"]) == (run, fn, arm)]
             by[arm] = {x["step"]: x for x in s}
             if not s: continue
             print(f"| {arm} | {len(s)} | {sum(x['first_ok'] for x in s)} | {sum(x['opus_ok'] for x in s)} | {sum(x['proved'] for x in s)} | {len(c)} | "
                   f"{sum(x['out'] for x in c) // 1000}k | {sum(x['ctx'] for x in c) // 1000}k | {max(x['ctx'] for x in c) // 1000}k | ${sum(x.get('own_cost', x['cost']) for x in c):.2f} |")
-        for oa in ("offload", "offload_proof"):
+        for oa in ("offload", "offload_proof", "side"):
           com = [k for k in by.get("retry", {}) if k in by.get(oa, {})]
           if com:
             r0 = min((by["retry"][k]["i"] for k in com if by["retry"][k]["rounds"] > 1), default=10**9)   # first retry burst
@@ -155,6 +162,18 @@ def session(arm, intro):
                 out, sid2, _ = call(sid, f"Lean reported:\n{(err or 'no proof found in your answer')[:3000]}\nFix it.", False, arm, s["step"], rounds + 1)
                 sid = sid2 or sid; ok, err = lean(s, B.extract(out, s["step"])); rounds += 1
             notes = "" if ok else f"(`{s['step']}` is still unproved after {rounds} attempts; we move on. Its statement stays available.)\n\n"
+            proved = ok
+        elif arm == "side":
+            bsid, proof = sid2, B.extract(out, s["step"])
+            while not ok and rounds < R and bsid:             # retries live in a side branch forked from the clean main state
+                out, b2, _ = call(bsid, f"Lean reported:\n{(err or 'no proof found in your answer')[:3000]}\nFix it.", False, arm, s["step"], rounds + 1)
+                bsid = b2 or bsid; proof = B.extract(out, s["step"]); ok, err = lean(s, proof); rounds += 1
+            if ok and rounds == 1: sid, shown, notes = sid2, shown2, ""
+            else:                                              # only the verified proof and a short lesson return to the main conversation
+                les = (call(bsid, LESSON, False, arm, s["step"], 0)[0] if bsid else "").strip()[:1500]
+                notes += (f"(You proved `{s['step']}` in a side conversation after {rounds} attempts:\n```lean4\n{s['stmt']} :={proof.rstrip()}\n```\n" if ok
+                          else f"(`{s['step']}` is still unproved after {rounds} attempts in a side conversation; we move on. Its statement stays available.\n") \
+                         + (f"Your notes from that side conversation:\n{les}\n" if les else "") + ")\n\n"
             proved = ok
         else:
             if ok: sid, shown, notes = sid2, shown2, ""

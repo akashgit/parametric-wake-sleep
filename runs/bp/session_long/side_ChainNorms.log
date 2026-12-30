@@ -1,0 +1,92 @@
+det1 New/Determinant/Chain/ChainNorms.lean: 20 ladders, session of 90 steps (15 Opus-stuck, 2 cracked in P1)
+intro session f5ab2f37-a32b-4326-b3cd-1294dd07ea35
+side 0 stdLevelIndex_lastLevel_eq_prod_step1 stuck ok rounds 3 ctx 28k
+side 1 stdLevelIndex_lastLevel_eq_prod_step2  ok rounds 1 ctx 29k
+side 2 stdLevelIndex_lastLevel_eq_prod_step3 stuck FAIL rounds 4 ctx 61k
+side 3 stdLevelIndex_lastLevel_eq_prod_step4  ok rounds 1 ctx 30k
+side 4 stdLevelIndex_lastLevel_eq_prod_step5  ok rounds 1 ctx 33k
+side 5 inner_lowerChainAtLevel_step1  ok rounds 1 ctx 37k
+side 6 inner_lowerChainAtLevel_step2  ok rounds 1 ctx 40k
+side 7 inner_lowerChainAtLevel_step3  ok rounds 1 ctx 41k
+side 8 inner_lowerChainAtLevel_step4  ok rounds 1 ctx 42k
+side 9 inner_lowerChainAtLevel_step5  ok rounds 1 ctx 43k
+side 10 inner_lowerChainAtLevel_step6 stuck ok rounds 2 ctx 45k
+side 11 inner_lowerChainAtLevel_step7 stuck FAIL rounds 4 ctx 93k
+side 12 negCount_gridSigns_add_step1 stuck FAIL rounds 4 ctx 50k
+side 13 negCount_gridSigns_add_step2  ok rounds 1 ctx 51k
+side 14 negCount_gridSigns_add_step3  ok rounds 1 ctx 52k
+side 15 negCount_gridSigns_add_lt_step1  ok rounds 1 ctx 56k
+side 16 negCount_gridSigns_add_lt_step2  ok rounds 1 ctx 57k
+side 17 negCount_gridSigns_add_lt_step3  FAIL rounds 4 ctx 58k
+side 18 negCount_gridSigns_add_lt_step4  ok rounds 1 ctx 59k
+side 19 negCount_gridSigns_add_lt_step5  ok rounds 2 ctx 59k
+side 20 negCount_gridSigns_add_lt_step6  ok rounds 1 ctx 60k
+side 21 negCount_gridSigns_add_lt_step7  ok rounds 1 ctx 61k
+side 22 card_gridIndex_le_quotientPair_negWeight_step1  ok rounds 1 ctx 64k
+side 23 card_gridIndex_le_quotientPair_negWeight_step2  ok rounds 1 ctx 65k
+side 24 card_gridIndex_le_quotientPair_negWeight_step3  ok rounds 1 ctx 68k
+side 25 card_gridIndex_le_quotientPair_negWeight_step4  ok rounds 1 ctx 69k
+side 26 card_gridIndex_le_quotientPair_negWeight_step5  ok rounds 1 ctx 69k
+side 27 card_gridIndex_le_quotientPair_negWeight_step6 stuck FAIL rounds 4 ctx 70k
+side 28 card_gridIndex_le_quotientPair_negWeight_step7  ok rounds 3 ctx 71k
+side 29 gridChar_mul_leftPairChar_step1  ok rounds 1 ctx 74k
+side 30 gridChar_mul_leftPairChar_step2  FAIL rounds 4 ctx 75k
+side 31 gridChar_mul_leftPairChar_step3  FAIL rounds 4 ctx 75k
+side 32 gridChar_mul_leftPairChar_step4  ok rounds 2 ctx 76k
+side 33 gridChar_mul_leftPairChar_step5  ok rounds 1 ctx 77k
+side 34 gridChar_mul_leftPairChar_step6  ok rounds 1 ctx 90k
+side 35 exists_squareLaw_triangleTransposedLift_step1  ok rounds 1 ctx 97k
+side 36 exists_squareLaw_triangleTransposedLift_step2  ok rounds 1 ctx 98k
+side 37 exists_squareLaw_triangleTransposedLift_step3  ok rounds 1 ctx 98k
+side 38 exists_squareLaw_triangleTransposedLift_step4  ok rounds 1 ctx 99k
+side 39 exists_squareLaw_triangleTransposedLift_step5 stuck FAIL rounds 4 ctx 101k
+side 40 exists_triangleLift_triangleTransposedLift_comm_step1  ok rounds 1 ctx 104k
+side 41 exists_triangleLift_triangleTransposedLift_comm_step2  ok rounds 1 ctx 105k
+side 42 exists_triangleLift_triangleTransposedLift_comm_step3  ok rounds 1 ctx 109k
+side 43 exists_triangleLift_triangleTransposedLift_comm_step4  ok rounds 4 ctx 112k
+side 44 exists_triangleLift_triangleTransposedLift_comm_step5  ok rounds 1 ctx 114k
+side 45 exists_triangleLift_triangleTransposedLift_comm_step6  ok rounds 1 ctx 118k
+side 46 exists_triangleLift_triangleTransposedLift_comm_step7  ok rounds 1 ctx 121k
+side 47 exists_triangleLift_triangleTransposedLift_comm_step8  ok rounds 1 ctx 121k
+side 48 exists_squareLaw_triangleReversedLift_step1  ok rounds 1 ctx 127k
+side 49 exists_squareLaw_triangleReversedLift_step2  ok rounds 1 ctx 129k
+side 50 exists_squareLaw_triangleReversedLift_step3  ok rounds 1 ctx 129k
+side 51 exists_squareLaw_triangleReversedLift_step4 stuck FAIL rounds 4 ctx 131k
+side 52 exists_squareLaw_triangleReversedLift_step5  ok rounds 1 ctx 130k
+side 53 of_norm_sq_mul_card_pow_eq_one_step1  ok rounds 2 ctx 135k
+side 54 of_norm_sq_mul_card_pow_eq_one_step2  ok rounds 1 ctx 136k
+side 55 of_norm_sq_mul_card_pow_eq_one_step3  ok rounds 1 ctx 137k
+side 56 exists_triangleLift_triangleReversedLift_comm_step1  ok rounds 1 ctx 141k
+side 57 exists_triangleLift_triangleReversedLift_comm_step2  ok rounds 1 ctx 141k
+side 58 exists_triangleLift_triangleReversedLift_comm_step3  FAIL rounds 4 ctx 145k
+side 59 exists_triangleLift_triangleReversedLift_comm_step4  ok rounds 1 ctx 145k
+side 60 exists_triangleLift_triangleReversedLift_comm_step5  ok rounds 1 ctx 147k
+side 61 exists_conj_modKernel_leftPair_eq_step1  ok rounds 1 ctx 153k
+side 62 exists_conj_modKernel_leftPair_eq_step2  ok rounds 1 ctx 154k
+side 63 exists_conj_modKernel_leftPair_eq_step3  ok rounds 1 ctx 155k
+side 64 exists_conj_modKernel_leftPair_eq_step4 stuck ok rounds 4 ctx 156k
+side 65 exists_inner_triangleTransposedLift_eq_step1  ok rounds 2 ctx 161k
+side 66 exists_inner_triangleTransposedLift_eq_step2  FAIL rounds 4 ctx 162k
+side 67 exists_inner_triangleTransposedLift_eq_step3  ok rounds 1 ctx 162k
+side 68 exists_inner_triangleTransposedLift_eq_step4  FAIL rounds 4 ctx 164k
+side 69 exists_inner_triangleTransposedLift_eq_step5  ok rounds 1 ctx 165k
+side 70 exists_inner_triangleReversedLift_eq_step1  ok rounds 1 ctx 169k
+side 71 exists_inner_triangleReversedLift_eq_step2 stuck FAIL rounds 4 ctx 171k
+side 72 exists_inner_triangleReversedLift_eq_step3  ok rounds 1 ctx 172k
+side 73 exists_inner_triangleReversedLift_eq_step4  ok rounds 1 ctx 172k
+side 74 exists_triangleLift_reversalScalar_eq_step1  ok rounds 1 ctx 175k
+side 75 exists_triangleLift_reversalScalar_eq_step2  ok rounds 1 ctx 177k
+side 76 exists_triangleLift_reversalScalar_eq_step3  ok rounds 1 ctx 178k
+side 77 exists_triangleLift_reversalScalar_eq_step4 stuck FAIL rounds 4 ctx 178k
+side 78 exists_inner_triangleLift_eq_step1  ok rounds 1 ctx 181k
+side 79 exists_inner_triangleLift_eq_step2 stuck FAIL rounds 4 ctx 182k
+side 80 exists_inner_triangleLift_eq_step3  ok rounds 1 ctx 183k
+side 81 exists_isTriangle_step1 stuck FAIL rounds 4 ctx 187k
+side 82 exists_isTriangle_step2 stuck FAIL rounds 4 ctx 188k
+side 83 exists_isTriangle_step3  ok rounds 1 ctx 188k
+side 84 triangleGLCard_false_eq_prod_step1 stuck FAIL rounds 4 ctx 193k
+side 85 triangleGLCard_false_eq_prod_step2  ok rounds 1 ctx 193k
+side 86 triangleGLCard_false_eq_prod_step3  ok rounds 1 ctx 194k
+side 87 triangleGLCard_false_eq_prod_step4  ok rounds 1 ctx 195k
+side 88 triangleGLCard_false_eq_prod_step5  ok rounds 1 ctx 196k
+side 89 triangleGLCard_false_eq_prod_step6  ok rounds 1 ctx 197k

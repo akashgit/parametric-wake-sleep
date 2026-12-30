@@ -1,0 +1,45 @@
+22:54 === round 1: coach
+23:05 round 1: A uses bpc3, B uses bpc3
+copied 213 round-1 records from A to B
+copied 213 round-1 records from A to C
+23:31 round 1: practice done; solving
+solve E r1: 0 targets solved so far
+SOLVED C r1 t6 summable_smul_X_pow_mul_X_pow_step4 via assembly r1
+SOLVED B r1 t6 summable_smul_X_pow_mul_X_pow_step4 via assembly r1
+solve C r1: 1 targets solved so far
+solve B r1: 1 targets solved so far
+SOLVED A r1 t6 summable_smul_X_pow_mul_X_pow_step4 via assembly r1
+solve A r1: 1 targets solved so far
+23:31 round 1: training adapters
+data A r1: 224 training pairs
+data B r1: 224 training pairs
+23:38 round 1: restarting adapter servers
+serving 2 adapters on GPU 0 :8340
+serving 2 adapters on GPU 1 :8341
+serving 2 adapters on GPU 3 :8342
+serving 2 adapters on GPU 4 :8343
+23:40 round 1: adapter servers up (A_1)
+23:40 === round 2: coach
+23:47 round 2: A uses A_1, B uses B_1
+00:46 round 2: practice done; solving
+solve B r2: 1 targets solved so far
+solve E r2: 0 targets solved so far
+SOLVED C r2 t21 gridSpace_diag_step4 via assembly r1
+SOLVED A r2 t2 span_vacuumRoot_eq_step3 via assembly r2
+solve A r2: 2 targets solved so far
+SOLVED C r2 t2 span_vacuumRoot_eq_step3 via assembly r2
+solve C r2: 3 targets solved so far
+00:47 round 2: training adapters
+data A r2: 442 training pairs
+data B r2: 228 training pairs
+01:01 round 2: restarting adapter servers
+serving 4 adapters on GPU 0 :8340
+serving 4 adapters on GPU 1 :8341
+serving 4 adapters on GPU 3 :8342
+serving 4 adapters on GPU 4 :8343
+01:03 round 2: adapter servers up (A_2)
+01:03 === round 3: coach
+01:22 round 3: A uses bpc3, B uses bpc3
+01:50 RESTART from round 3 (round-3 A/B had run on plain bpc3: ssh rate limit broke the adapter lookup; their records removed, backup res.pre_r3fix.jsonl)
+01:50 === round 3: coach
+01:50 round 3: A uses A_2, B uses B_2

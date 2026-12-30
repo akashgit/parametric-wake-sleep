@@ -1,0 +1,39 @@
+22:25 === round 1: coach
+22:26 round 1: A uses bpc3, B uses bpc3
+22:30 === round 1: coach
+22:30 round 1: A uses bpc3, B uses bpc3
+copied 18 round-1 records from A to B
+copied 18 round-1 records from A to C
+22:38 round 1: practice done; solving
+solve A r1: 0 targets solved so far
+solve B r1: 0 targets solved so far
+solve E r1: 0 targets solved so far
+solve C r1: 0 targets solved so far
+22:38 round 1: training adapters
+data A r1: 18 training pairs
+data B r1: 18 training pairs
+22:40 round 1: restarting adapter servers
+serving 2 adapters on GPU 0 :8340
+serving 2 adapters on GPU 1 :8341
+serving 2 adapters on GPU 3 :8342
+serving 2 adapters on GPU 4 :8343
+22:42 round 1: adapter servers up (A_1)
+22:42 === round 2: coach
+22:44 round 2: A uses A_1, B uses B_1
+22:53 round 2: practice done; solving
+solve B r2: 0 targets solved so far
+solve A r2: 0 targets solved so far
+solve E r2: 0 targets solved so far
+solve C r2: 0 targets solved so far
+22:53 === DONE rounds 1-2
+3 targets; rounds [1, 2]
+| arm | solved by r1 | solved by r2 | lemmas proved | attempts |
+|---|---|---|---|---|
+| A | 0 | 0 | 18 | 1408 |
+| B | 0 | 0 | 7 | 928 |
+| C | 0 | 0 | 18 | 1408 |
+| E | 0 | 0 | 0 | 1408 |
+A vs B: only A 0, only B 0, both 0
+A vs C: only A 0, only C 0, both 0
+A vs E: only A 0, only E 0, both 0
+curriculum: 33 valid lemmas, 6 valid proofs of targets over 3 targets

@@ -79,3 +79,5 @@ runs/bp/det2/steps.jsonl
 runs/bp/p1/cands/
 runs/bp/p1/logs/
 runs/bp/ttt/*/data/
+runs/bp/adapt/*/data/
+runs/bp/adapt/*/res.pre_*.jsonl

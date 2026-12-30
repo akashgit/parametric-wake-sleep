@@ -1,0 +1,37 @@
+practice A r1: 18 items over 3 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+A r1 t2 span_vacuumRoot_eq_step3_r1_4: 0/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_1: 0/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_2: 0/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_3: 0/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_2: 13/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_3: 19/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_6: 30/32
+A r1 t1 __target__: 28/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_1: 0/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_1: 11/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_3: 17/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_6: 0/32
+A r1 t2 __target__: 18/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_5: 0/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_4: 26/32
+A r1 t0 __target__: 13/32
+practice A r1: 18 items over 3 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+A r1 t2 span_vacuumRoot_eq_step3_r1_4: 0/32
+A r1 t2 __target__: 0/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_2: 0/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_3: 0/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_3: 12/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_1: 7/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_2: 13/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_6: 32/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_1: 0/32
+A r1 t1 homSlice_pairWeil_stabilizer_mul_step3_r1_1: 0/32
+A r1 t1 __target__: 0/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_4: 31/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_3: 12/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_5: 0/32
+A r1 t2 span_vacuumRoot_eq_step3_r1_6: 0/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_2: 3/32
+A r1 t0 dualHook_mul_exp_le_step2_r1_5: 0/32
+A r1 t0 __target__: 0/32
+PRACTICE DONE A 1

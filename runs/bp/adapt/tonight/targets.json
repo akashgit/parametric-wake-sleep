@@ -1,0 +1,282 @@
+[
+ {
+  "tid": 0,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::dualHook_mul_exp_le",
+  "step": "dualHook_mul_exp_le_step2",
+  "idx": 1
+ },
+ {
+  "tid": 1,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/NegativeIndices.lean::New.Exchange.homSlice_pairWeil_stabilizer_mul",
+  "step": "homSlice_pairWeil_stabilizer_mul_step3",
+  "idx": 2
+ },
+ {
+  "tid": 2,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::span_vacuumRoot_eq",
+  "step": "span_vacuumRoot_eq_step3",
+  "idx": 2
+ },
+ {
+  "tid": 3,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean::isSplit_twistPlace",
+  "step": "isSplit_twistPlace_step2",
+  "idx": 1
+ },
+ {
+  "tid": 4,
+  "run": "det1",
+  "key": "New/Determinant/Chain/ChainNorms.lean::negCount_gridSigns_add",
+  "step": "negCount_gridSigns_add_step1",
+  "idx": 0
+ },
+ {
+  "tid": 5,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean::New.Space.exists_isLastColumn",
+  "step": "exists_isLastColumn_step3",
+  "idx": 2
+ },
+ {
+  "tid": 6,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Exponent.lean::summable_smul_X_pow_mul_X_pow",
+  "step": "summable_smul_X_pow_mul_X_pow_step4",
+  "idx": 3
+ },
+ {
+  "tid": 7,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/RibetMatrices.lean::exists_unit_rows_mem_tiedRows",
+  "step": "exists_unit_rows_mem_tiedRows_step1",
+  "idx": 0
+ },
+ {
+  "tid": 8,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::exchange_of_matches",
+  "step": "exchange_of_matches_step5",
+  "idx": 4
+ },
+ {
+  "tid": 9,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean::New.Space.IsLastColumn.inv_mul_mem_range",
+  "step": "inv_mul_mem_range_step3",
+  "idx": 2
+ },
+ {
+  "tid": 10,
+  "run": "der1",
+  "key": "New/Derivatives/Field/PrimeDecomposition.lean::star_sqrtNegDInE",
+  "step": "star_sqrtNegDInE_step2",
+  "idx": 1
+ },
+ {
+  "tid": 11,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::frequently_isSplit_notMem_places",
+  "step": "frequently_isSplit_notMem_places_step1",
+  "idx": 0
+ },
+ {
+  "tid": 12,
+  "run": "det1",
+  "key": "New/Determinant/Chain/TriangleLifts.lean::exists_flipPoly_map_conj_eq",
+  "step": "exists_flipPoly_map_conj_eq_step2",
+  "idx": 1
+ },
+ {
+  "tid": 13,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/NegativeIndices.lean::New.Exchange.centreCoeff_eq_zero_of_not_representedBy",
+  "step": "centreCoeff_eq_zero_of_not_representedBy_step1",
+  "idx": 0
+ },
+ {
+  "tid": 14,
+  "run": "der1",
+  "key": "New/Derivatives/Divisibility/NullFrames.lean::New.dvd_sum_pow_mul_of_root_dvd",
+  "step": "dvd_sum_pow_mul_of_root_dvd_step1",
+  "idx": 0
+ },
+ {
+  "tid": 15,
+  "run": "con1",
+  "key": "New/Congruences/LocalLoss/Basic.lean::tateTwist_smul",
+  "step": "tateTwist_smul_step3",
+  "idx": 2
+ },
+ {
+  "tid": 16,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::weylNormSq_lastPathConjDelta_le",
+  "step": "weylNormSq_lastPathConjDelta_le_step2",
+  "idx": 1
+ },
+ {
+  "tid": 17,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/PathData.lean::gridSpace_subdiag",
+  "step": "gridSpace_subdiag_step3",
+  "idx": 2
+ },
+ {
+  "tid": 18,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_coeff_pow_taylorVia_translatedX_recursion_lt_one",
+  "step": "norm_coeff_pow_taylorVia_translatedX_recursion_lt_one_step4",
+  "idx": 3
+ },
+ {
+  "tid": 19,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::continuous_cyclotomicInv",
+  "step": "continuous_cyclotomicInv_step4",
+  "idx": 3
+ },
+ {
+  "tid": 20,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/RegularParameters.lean::hcParameter_sub_one",
+  "step": "hcParameter_sub_one_step4",
+  "idx": 3
+ },
+ {
+  "tid": 21,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/PathData.lean::gridSpace_diag",
+  "step": "gridSpace_diag_step4",
+  "idx": 3
+ },
+ {
+  "tid": 22,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::resolutionLinearForm_realImage",
+  "step": "resolutionLinearForm_realImage_step2",
+  "idx": 1
+ },
+ {
+  "tid": 23,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::IsLiftSetting.isSymmetric_typeProjection",
+  "step": "isSymmetric_typeProjection_step1",
+  "idx": 0
+ },
+ {
+  "tid": 24,
+  "run": "det1",
+  "key": "New/Determinant/Chain/TriangleLifts.lean::pairWeil_flipScalar",
+  "step": "pairWeil_flipScalar_step1",
+  "idx": 0
+ },
+ {
+  "tid": 25,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::thetaLarge_eq_apply_one_of_even_rank",
+  "step": "thetaLarge_eq_apply_one_of_even_rank_step1",
+  "idx": 0
+ },
+ {
+  "tid": 26,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Resolution.lean::Space.jetSeries_mul_eq_rescale",
+  "step": "jetSeries_mul_eq_rescale_step3",
+  "idx": 2
+ },
+ {
+  "tid": 27,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::count_jumps_comp_star",
+  "step": "count_jumps_comp_star_step4",
+  "idx": 3
+ },
+ {
+  "tid": 28,
+  "run": "det1",
+  "key": "New/Determinant/Chain/ChainNorms.lean::exists_inner_triangleLift_eq",
+  "step": "exists_inner_triangleLift_eq_step2",
+  "idx": 1
+ },
+ {
+  "tid": 29,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/EquivariantDifference.lean::IsTargetBounded.pairWeil_one_left",
+  "step": "pairWeil_one_left_step1",
+  "idx": 0
+ },
+ {
+  "tid": 30,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/ThetaProducts.lean::norm_pow_sub_conj_partner_le",
+  "step": "norm_pow_sub_conj_partner_le_step3",
+  "idx": 2
+ },
+ {
+  "tid": 31,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::New.Selmer.isConjSelfDual_of_attached",
+  "step": "isConjSelfDual_of_attached_step4",
+  "idx": 3
+ },
+ {
+  "tid": 32,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/FirstPath.lean::formRep_transposedChain_eq_self",
+  "step": "formRep_transposedChain_eq_self_step3",
+  "idx": 2
+ },
+ {
+  "tid": 33,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/RealVectors.lean::atRealPlace_inv_sum_mul_fromRows",
+  "step": "atRealPlace_inv_sum_mul_fromRows_step5",
+  "idx": 4
+ },
+ {
+  "tid": 34,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::exists_negLogTheta_frobenius_congruence",
+  "step": "exists_negLogTheta_frobenius_congruence_step5",
+  "idx": 4
+ },
+ {
+  "tid": 35,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/HeckeStrings.lean::orthogonal_mem_invtSubmodule_heckePolyOnForms",
+  "step": "orthogonal_mem_invtSubmodule_heckePolyOnForms_step4",
+  "idx": 3
+ },
+ {
+  "tid": 36,
+  "run": "det1",
+  "key": "New/Determinant/Chain/ChainNorms.lean::lowerChainAtLevel_injective",
+  "step": "lowerChainAtLevel_injective_step9",
+  "idx": 8
+ },
+ {
+  "tid": 37,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/PathData.lean::gridModulus_one_ideal",
+  "step": "gridModulus_one_ideal_step2",
+  "idx": 1
+ },
+ {
+  "tid": 38,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::entireTheta_zero",
+  "step": "entireTheta_zero_step2",
+  "idx": 1
+ },
+ {
+  "tid": 39,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::New.Data.TameChar.tamePart_eq_one_of_isChosen",
+  "step": "tamePart_eq_one_of_isChosen_step3",
+  "idx": 2
+ }
+]

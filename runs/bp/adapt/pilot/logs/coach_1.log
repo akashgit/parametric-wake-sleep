@@ -1,0 +1,5 @@
+coach r1 t2 span_vacuumRoot_eq_step3: 6/6 lemmas valid, proof ok
+coach r1 t1 homSlice_pairWeil_stabilizer_mul_step3: 3/3 lemmas valid, proof ok
+coach r1 t0 dualHook_mul_exp_le_step2: 6/6 lemmas valid, proof ok
+COACH DONE 1
+COACH DONE 1

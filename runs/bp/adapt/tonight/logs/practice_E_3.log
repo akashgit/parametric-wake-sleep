@@ -1,0 +1,33 @@
+practice E r3: 20 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+practice E r3: 18 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+E r3 t5 __target__: 0/288
+E r3 t20 __target__: 0/288
+E r3 t8 __target__: 0/288
+E r3 t22 __target__: 0/224
+E r3 t12 __target__: 0/224
+E r3 t3 __target__: 0/288
+E r3 t24 __target__: 0/288
+E r3 t16 __target__: 0/288
+E r3 t15 __target__: 0/288
+E r3 t1 __target__: 0/288
+E r3 t21 __target__: 0/288
+E r3 t10 __target__: 0/288
+E r3 t30 __target__: 0/288
+E r3 t28 __target__: 0/288
+E r3 t26 __target__: 0/288
+E r3 t38 __target__: 0/288
+E r3 t14 __target__: 0/288
+E r3 t18 __target__: 0/288
+E r3 t32 __target__: 0/288
+E r3 t27 __target__: 0/288
+E r3 t4 __target__: 0/288
+E r3 t9 __target__: 0/288
+E r3 t17 __target__: 0/288
+E r3 t36 __target__: 0/288
+E r3 t25 __target__: 0/288
+E r3 t0 __target__: 0/256
+E r3 t13 __target__: 0/288
+E r3 t11 __target__: 0/288
+E r3 t23 __target__: 0/288
+practice E r3: 18 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+practice E r3: 20 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
