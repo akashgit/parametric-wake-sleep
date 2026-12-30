@@ -1590,3 +1590,6 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 
 > [!info] 2026-12-29, 20:10 — The two assembled theorems are not beyond Opus (now checked properly)
 > Opus attempted the 12 ladder steps of the two theorems it had never tried (the small provers had proved them): it proved all 12 on the first attempt. Together with the hard step (which it proves within 6 attempts), Opus's own proofs assemble into complete proofs of both theorems. So with its own ladder and a few more attempts, Opus proves both; neither is beyond Opus.
+
+> [!info] 2026-12-29, 21:25 — How practice makes progress, step by step (earlier practised versions on the stuck steps)
+> Same test (128 tries per Opus-stuck step) for the untrained prover and the practised versions after rounds 1, 2 and 3. Two stuck steps show the mechanism: the round-1 version solves them occasionally although it was never trained on them (24/128 and 18/128, vs 0 and 2 for the untrained model); those proofs then enter the training data and from round 2 on they are near-certain (108–124/128). On steps that no version ever solves even once, practice gets no traction (≤ 6/128 for any version), which is where Opus should step in and change what is practised (the adaptive protocol planned next).
