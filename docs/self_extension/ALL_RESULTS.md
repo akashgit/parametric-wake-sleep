@@ -1,0 +1,146 @@
+# All results so far, in one place (compiled 30 Dec 2026, 07:00 EST)
+
+**Rule for this file.** Every new result is added here first, and every summary is checked against all entries, not just the latest. Each entry gives the question, the setup, the numbers, its status (valid, void or corrected), and which bar for "beyond Opus" it uses.
+
+Sources: LEAP.md (running log), STATE.md, RESULTS.md (generated tables), MORNING.md (26 Dec), MORNING_2026-12-30.md, docs/research-log.md. All step and theorem counts below come from the fixed checker and strict audit unless marked *void*.
+
+## 0. Definitions (fixed from now on)
+
+- **Prover:** DeepSeek-Prover-V2-7B, our small open model.
+  - **Untrained prover:** the model as downloaded. It was called the "frozen" or "base" arm.
+  - **Trained prover:** the same model fine-tuned on its own Lean-verified proofs of ladder steps, one round per training run.
+- **Ladder:** Opus's plan for a theorem: 3–10 lemma statements (the "steps") plus a proof of the theorem from those steps.
+  - A **sub-ladder** is Opus's finer plan for a single step.
+- **Whole theorem proved:** every step proved and the assembly compiles. Strict audit: recompiled after the real file prefix, statements unchanged, and `#print axioms` lists standard axioms only.
+- **Bars for "beyond Opus".** They differ a lot, so every claim must name one.
+  - **Bar A, Opus alone with retries:** Opus fails the item directly with N attempts (Lean feedback between attempts). The main claim agreed on 29 Dec uses this bar: "the protocol lets Opus prove what it cannot prove on its own, even with retries".
+    - A2 = 2 attempts (our "Opus-stuck").
+    - A6 = 2 + 4 more in a fresh conversation.
+    - A8 = up to 8 rounds.
+  - **Bar B, Opus with the same plan:** Opus proves every step of the plan itself, and the same assembly compiles. Passing B means the small prover is not needed for capability, only for cost and context.
+
+## 1. Before the teacher–apprentice design (23–26 Dec; see MORNING.md)
+
+| # | question | result | status |
+|---|---|---|---|
+| 1 | Does sleeping the prover on Opus's verified proofs (blueprint test, 549 theorems) help? | Opus alone 270/549. Prover alone ~13%; after sleep ~9%, worse (17 vs 4, p = 0.007), and it began inventing names. | valid (old checker; no `sorry` exploitation was possible there) |
+| 2 | Can the prover fix the broken part of Opus's proof? | 1 real fix out of 44 | valid |
+| 3 | Can a trained lemma finder beat keyword search? | It finds the original proof's lemmas better (42% vs 35% in the top 10), but Opus solves no more with it. Library-wide keyword search: 108 vs 85 region-only on 262 theorems. | valid |
+| 4 | Made-up-math lab | Opus solves everything; the small model learns only from thousands of examples | valid |
+
+**Lesson then:** a small model that copies Opus or looks things up adds nothing. Practice, volume and generalization were the untested regimes. That led to the teacher–apprentice design.
+
+## 2. Teacher–apprentice, first version (26–28 Dec): VOID
+
+The checker accepted `sorry` (bug 11), and expert iteration taught the prover to write `apply?` stubs (25% to 50% of the trained helper's passes were fake).
+- **Old claimed numbers (void):** trained vs frozen steps 313 vs 247; whole theorems 39 vs 10; transfer 67/287 vs 45/287; carry-over 54% vs 37–41%.
+- **What survived the exact audit (28 Dec 22:10):** a real practice effect on hard leftover steps (51 vs 33, only-trained 32 vs 14, p = 0.011); none on easy steps; carry-over flat.
+- **Also from this period, unaffected:**
+  - At cycle 0 (untrained prover), 3 of 6 audited whole proofs were solved by no Opus setup, with 5 Opus calls per theorem against the system's ~1.7. That audit predates the `sorry` fix, so this is superseded by E8 (#13).
+  - Opus's own ladders and baselines were all genuine.
+
+## 3. Clean replication, rounds 0–3 (28–29 Dec): VALID
+
+**Setup.**
+- 479 targets that Opus failed in 2 rounds, across 4 independent sets: Determinant files 15–28 (det1), Determinant files 1–14 (det2), Derivatives (der1) and Congruences (con1).
+- 450 valid ladders.
+- Three independent arms with equal samples (16 per step per round):
+  - trained prover;
+  - untrained prover;
+  - retrieval (untrained prover + its nearest past verified proofs in the prompt).
+- Opus re-plans stuck steps (sub-ladders) between rounds.
+
+| # | measurement | numbers | reading |
+|---|---|---|---|
+| 5 | Whole theorems, strict, rounds 0→3 | trained 8→19→22→23; retrieval 8→15→19→20; untrained 8→13→13→17. Paired trained vs untrained 7:1 (p = 0.07); pipeline counts 26/17/20, 10:1 (p = 0.01) | practice adds theorems (weak to moderate evidence) |
+| 6 | Steps after round 3, 3,844 steps, paired | trained vs untrained 185:80 (p = 1e-10); retrieval vs untrained 173:96 (p = 3e-6); trained vs retrieval 138:110 (p = 0.09). Every set favours trained over untrained. | practice clearly helps on steps; weights ≈ text, slightly ahead |
+| 7 | Round 1 detail | trained vs untrained 6:0 whole theorems (p = 0.03); on fresh sub-steps weights ahead of retrieval 59:40 (p = 0.07) | |
+| 8 | Transfer (E4): trained prover on 300 held-out whole theorems, no ladder | 27 / 29 / 30 (trained / untrained / retrieval) | no transfer to direct theorem proving |
+| 9 | Diversity, first look | union of 3 arms after 1 round 1,159 steps vs 1,109 for one arm over 3 rounds; only-one 91:41 | a population may beat one long run (unconfirmed) |
+
+## 4. Controls against Opus (28–29 Dec): VALID
+
+| # | question | numbers | bar |
+|---|---|---|---|
+| 10 | E2: Opus alone, 2 more rounds | Random 160 targets: Opus solves 18 (strict 16), about 11%. On the 18 system-solved targets of those sets: Opus solves 2. On 22 of the 24 system theorems: Opus solves 5. | A4 |
+| 11 | E6: Opus on hard ladder steps (steps the untrained prover missed at cycle 0) | Opus proves 216/430 (about half; det1 73/144, det2 28/92, der1 65/103, con1 50/91). The trained prover proves only 2–3 per set that Opus misses. | |
+| 12 | E7: Opus finishes ladders with 1–2 steps left | After round 3, with finishing, every arm reaches 45–46 theorems (pipeline counts) | |
+| 13 | **E8: the 24 system theorems against strong Opus controls** | **Opus alone with up to 8 rounds: 12/24, so 12 are beyond bar A8** (11 of 12 in det1, plus der1 coe_sqrtNegDInE). Opus proving every step of the same ladder: 21/24. Either: 23/24. **1 theorem beyond both** (der1 coe_sqrtNegDInE, proved by the untrained and retrieval arms). Of the 12 beyond A8, 2 were proved only by the trained arm (det1 exists_isPathDatum_integral_eq, IsTameFor.exists_inv_rankTwist_inv). All 28 Opus-control successes are audited genuine. | **A8: 12/24 beyond. B: 1/24 beyond** (plus 2 where Opus's own ladder fails but its retries succeed) |
+
+## 5. Opus-stuck steps (29 Dec): VALID, with corrections
+
+**Setup.**
+- 238 steps that Opus failed with 2 attempts (bar A2); 224 of them had never been proved by any prover.
+- Every protocol got 128 fresh tries per step: untrained prover, trained provers after rounds 1–3, seed replicas, area specialists, in-context examples, per-file training, Goedel-Prover-V2-8B, and populations.
+
+| # | question | numbers | reading |
+|---|---|---|---|
+| 14 | Can practice crack never-solved stuck steps, with no new help from Opus? | Expected steps cracked at 128 tries: untrained 3, trained (3 rounds) 2, replicas 1–2, in-context 1, per-file training 0, Goedel 0. Paired 4:2 (p = 0.69). | too small to separate; without new guidance, practice does not lift the prover past its limit on brand-new hard steps |
+| 15 | Lineage: the same stuck steps for untrained / round-1 / round-2 / round-3 provers | galOfPlaceInt step2 0/24/117/119; rowColExchange step1 2/18/108/124 (round 1 solves them occasionally before they are in its training data, then reliably); finiteImage step2 55/124/121/125; jet step8 18/97/113/106; never-solved steps ≤ 6/128 for any version | **this is how practice works:** occasional success, then training, then near-certain |
+| 16 | **Step controls:** Opus with 4 more attempts on the 12 stuck steps a prover cracked | Opus gets 10 (≈ 2.9 more rounds, 25k output tokens, $0.72 each). **2 are beyond bar A6:** der1 jet_columnDetProd_subst_step8, exists_rescale_theta_eq_pow_mul_aeval_step6. Both were proved by the untrained and the trained provers. No sub-ladder existed, so bar B does not apply. | **A6: 2/12 beyond** |
+| 17 | Two whole theorems assembled from cracked stuck steps | Opus fails both directly (8 and 4 rounds), proves the stuck step within 6 attempts, and proves all 12 other ladder steps first try; its own assemblies compile | beyond A8 for the first theorem, A4 for the second; not beyond B |
+
+## 6. Context offloading (29–30 Dec): VALID
+
+**Setup.** One real Opus conversation proves a file's steps in order, with identical steps for every arm.
+- **Retry:** up to 4 attempts in context.
+- **Offload:** one attempt; a failure is cut and the step goes to the prover.
+- **Offload + proof:** as offload, and the prover's proof is shown.
+- **Side + lesson:** retries happen in a side branch, and only the proof plus a 4-line note returns.
+
+| # | setup | numbers | reading |
+|---|---|---|---|
+| 18 | 5 files × 25–29 steps | proved: retry 103, offload 97, offload + proof 101; cost $17.6 / $10.4 / $7.8; final context 134k / 55k / 52k; first try retry vs offload 15:2 (p = 0.002), vs offload + proof 9:3 | offload + proof gives equal results at about half the cost and context |
+| 19 | 3 files × ~90 steps, pooled with #18 (406 paired steps) | first try retry vs offload 37:8 (p < 0.0001), vs offload + proof 33:9; the retry advantage grows over the session (7:3, 13:2, 17:3); retry hit automatic compaction at 365k and still won 7:1 afterwards | at ≤ 365k tokens, retries in context help later steps: Opus learns from Lean's errors |
+| 20 | Side + lesson arm, 3 files × ~90 steps (276 paired) | side vs retry 17:9 (p = 0.17); side vs offload 28:4 (p = 2e-5); Opus-proved 226 vs 212; mean main context 108k vs 164k; cost $53 vs $39 | the lesson can be returned in 4 lines with no loss, and the main context is a third smaller; not cheaper |
+
+## 7. Adaptive practice protocol (29–30 Dec): VALID, first run
+
+**Setup.**
+- 40 never-solved steps at bar A2.
+- Each round Opus rewrites practice lemmas from a progress report; 32 tries per lemma.
+- Arms:
+  - A: adaptive + training on own proofs;
+  - C: adaptive, untrained prover;
+  - B: frozen round-1 lemmas + training;
+  - E: the same tries spent on the target directly.
+- 4 coaching rounds plus 1 practice-only round.
+
+| # | measurement | numbers | reading |
+|---|---|---|---|
+| 21 | Pilot (3 targets, 2 rounds) | found a bug: unproved lemmas were allowed in prompts, so "solves" were fake. Fixed and rerun: 0 solved | |
+| 22 | Targets solved | C 7, A 3, B 2, E 0. All 12 pass the strict audit. | Opus's re-planning makes progress (adaptive > frozen > direct) |
+| 23 | **Against Opus** | **3 of 7 are beyond bar A6** (t2, t21, t38: Opus fails 6 direct attempts). 4 fall to Opus with 4 more attempts. All 7 pass bar B (Opus proves the plan's lemmas itself). | **A6: 3/7 beyond. B: 0/7** |
+| 24 | Training effect (A vs C, same lemmas) | new lemmas: A slightly more passes (round 4, 56:38, p = 0.08); old hard lemmas in round 5: C 7:0 (p = 0.02); targets: only C 4, only A 0 (p = 0.125); adapter training loss 0.010 | training on own proofs alone narrowed the prover on hard items (single run) |
+| 25 | Does the coach drive blocking lemmas down? | mean blocking lemmas per open target 1.59 → 1.79 over 4 rounds | no: it rewrites plans instead of splitting the blocker |
+
+## 8. What all of this says together
+
+**Claim 1: Opus + plan + prover proves things Opus alone cannot, even with retries (bar A).** Supported, repeatedly:
+- 12 of 24 system theorems beyond A8 (#13);
+- 2 of 12 stuck steps beyond A6 (#16);
+- 3 of 7 adaptive solves beyond A6 (#23).
+
+My overnight sentence "no solve is beyond Opus" used bar B and contradicted this. It was wrong as stated.
+
+**Claim 2: the small prover adds capability beyond Opus given the same plan (bar B).** Rare:
+- 1 of 24 theorems (#13);
+- 2 stuck steps (#16), where no plan existed;
+- 0 of 7 adaptive solves (#23).
+
+In every one of these cases the *untrained* prover also succeeded, so practice was not needed. The plan (decomposition) carries most of the value. The prover's main contribution is doing the step work at zero Opus tokens.
+
+**Claim 3: practice in weights helps.**
+- Supported where the item is within reach: 185:80 steps (#6), 7:1 theorems (#5), and the lineage mechanism (#15).
+- Not supported on brand-new hard items without new guidance (#14).
+- Harmful in the adaptive run, where training used only the prover's own proofs (#24, single run).
+
+**Claim 4: offloading protects Opus's context.**
+- Retries in context help Opus (#19). The useful part is the lesson, which can be passed back compactly (#20).
+- Offloading to the prover saves cost and context when the prover's proof is shown (#18).
+
+**Where I went wrong in target selection (#22–23).** I chose targets at the weakest bar (A2). 4 of my 7 solves then fell to 4 more Opus attempts. I already had stronger pools I could have used:
+- E2 survivors: whole theorems Opus failed in 4 rounds that the system had not solved;
+- the step-control survivors.
+
+The next run must fix the pool by bar A before practice starts, and use one bar throughout.

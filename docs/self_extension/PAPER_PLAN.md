@@ -73,7 +73,8 @@ The contribution is the protocol: Opus watches where the small prover is stuck a
 ### First full test of the protocol (30 Dec night; details in `MORNING_2026-12-30.md`)
 - **Result.** 40 targets, 4 coaching rounds + 1 practice-only round. Solved: adaptive lemmas + untrained prover 7; adaptive + LoRA on own proofs 3; frozen round-1 lemmas + LoRA 2; the same attempts on the target 0. All 12 solves pass the strict audit.
 - **What it supports.** Opus's re-planning is what makes progress. Repeated sampling on the target alone solves nothing; a frozen plan solves little.
-- **What it does not support (yet).** "Beyond Opus": every solve falls either to Opus with 4 more attempts or to Opus proving the plan's lemmas. Also not "practice in weights helps": the LoRA made the prover narrower on hard lemmas (7 to 0 in round 5).
+- **Against Opus (corrected 07:00).** 3 of 7 solves are beyond Opus alone with 6 attempts (bar A6). None is beyond Opus proving the same plan (bar B). This matches the earlier pattern (ALL_RESULTS.md #13: 12/24 beyond 8 rounds, 1/24 beyond bar B).
+- **What it does not support (yet).** Also not "practice in weights helps": the LoRA made the prover narrower on hard lemmas (7 to 0 in round 5).
 - **Design changes before the next run.**
   - The coach keeps proved lemmas and recursively splits only the blocking lemma (tree search), instead of rewriting the plan each round.
   - Add an "Opus coaches itself" control.
