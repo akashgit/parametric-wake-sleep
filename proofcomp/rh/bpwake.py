@@ -234,12 +234,16 @@ def check(t, prefix, proofs):
 
 
 # ---------- generation ----------
+_puse = threading.local()     # token usage of this thread's last prover call: generated tokens (all n samples) and prompt tokens
+
+
 def prover(arm, prompt, n):
     url, model = ARMS[arm]["url"], ARMS[arm]["model"]
     body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=ARMS[arm].get("max_tokens", 6000))).encode()
     for attempt in range(20):
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(url + "/chat/completions", body, {"Content-Type": "application/json"}), timeout=1800))
+            _puse.last = dict(gen=(r.get("usage") or {}).get("completion_tokens", 0), prompt=(r.get("usage") or {}).get("prompt_tokens", 0))
             return [c["message"]["content"] or "" for c in r["choices"]]
         except Exception: time.sleep(30)   # server swapping after a sleep, or tunnel drop
     return [""] * n

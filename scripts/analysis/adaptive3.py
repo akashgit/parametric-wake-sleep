@@ -403,10 +403,10 @@ if MODE == "practice":
                     ks = spec[tid]; sv = ks[next(rrs[tid]) % len(ks)]
                 else:
                     with rrl: sv = next(rr)
-                return B.prover(sv, prompt, kk)
-            outs = []
+                B._puse.last = None; o = B.prover(sv, prompt, kk); return o, (B._puse.last or {}).get("gen", 0)
+            outs = []; gen = 0
             with cf.ThreadPoolExecutor(len(jobs)) as ex:
-                for o in ex.map(go, jobs): outs += o
+                for o, g_ in ex.map(go, jobs): outs += o; gen += g_
             outs = [o for o in outs if o.strip()]
             if len(outs) < N // 2: raise RuntimeError(f"INFRA: only {len(outs)} of {N} prover outputs")
             cands = [B.extract(o, item) for o in outs]
@@ -418,7 +418,7 @@ if MODE == "practice":
             good = sorted({cands[j].strip() for j, (ok, _) in enumerate(flat) if ok}, key=len)
             npass = sum(bool(ok or w == "not confirmed (enough passes)") for ok, w in flat)
             fails = [(cands[j] or "", w[:600]) for j, (ok, w) in enumerate(flat) if not ok and cands[j]][:2]
-            rec = dict(arm=arm, round=R, tid=tid, item=item, n=len(cands), npass=npass, proofs=good[:3], fails=fails,
+            rec = dict(arm=arm, round=R, tid=tid, item=item, n=len(cands), npass=npass, proofs=good[:3], fails=fails, gen_tokens=gen,
                        model=(spec[tid][0].split("@")[0] if arm == "S" else "bpc3"), secs=round(time.time() - t0))
         except Exception as e:
             rec = dict(arm=arm, round=R, tid=tid, item=item, n=0, npass=0, proofs=[], fails=[], infra=True, why=str(e)[:200])
@@ -692,6 +692,9 @@ if MODE == "report":
             onlyP += v["P"] and not v["S"]; onlyS += v["S"] and not v["P"]; both += v["P"] and v["S"]
             if v["P"] or v["S"]: seen.add(k)
     print(f"\nspecialist vs general prover (v3 rounds, same items and prompts, first time proved): only S {onlyS}, only P {onlyP}, both {both} (p = {sign(onlyS, onlyP):.3f})")
+    g3 = [r for r in RR if r.get("gen_tokens")]; per = sum(r["gen_tokens"] for r in g3) / max(1, sum(r["n"] for r in g3))
+    print(f"small-prover tokens generated: v3 rounds {sum(r['gen_tokens'] for r in g3) / 1e6:.1f}M (measured; {per:.0f} per attempt); "
+          f"v2 rounds about {per * sum(r['n'] for r in RR if r['arm'] in ('P', 'S') and r['round'] <= 4) / 1e6:.1f}M (estimated from attempts x that mean)")
     print(f"infrastructure failures (retried once): {len(jl(f'{D}/infra.jsonl'))}")
     A_ = [a for a in jl(f"{D}/audit.jsonl") if not a.get("v2")]; print(f"strict audit (v3): {sum(a['ok'] for a in A_)}/{len(A_)} pass" + "".join(f"\n  FAIL {a['arm']} t{a['tid']}: {a['why']}" for a in A_ if not a["ok"]))
     for b in jl(f"{D}/barb.jsonl"): print(f"bar B t{b['tid']} ({b['arm']} r{b['round']}): Opus re-proves {b['opus_pieces']} prover-found pieces; tree compiles with them: {b['barB']}")

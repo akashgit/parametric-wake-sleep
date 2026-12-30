@@ -93,4 +93,5 @@ v3 continues from v2's state at the end of v2's round 4, restricted to the 38: p
 9. Solve is retried once per round for infrastructure failures; stored sources are no longer truncated.
 10. Up to 10 pieces per theorem per round are practised (v2: 8); the set is smaller (38 vs 48), so the total prover work per round is similar.
 11. (30 Dec ~18:45, with the user) The definition of beyond Opus is now equal Opus TOKENS, not dollars (section above). `omatch` matches tokens, output tokens and dollars, and logs usage after every attempt.
-12. Caveat added to ALL_RESULTS: the earlier Opus-alone attempts on det1 never saw the library lemma list that the protocol's coach and provers saw (bar A results on det1 carry this caveat, including E8).
+12. (30 Dec ~18:50, the user) The small provers' generated tokens are logged per practice item (vLLM's count) and reported as a statistic; v2's are estimated from its attempt counts.
+13. Caveat added to ALL_RESULTS: the earlier Opus-alone attempts on det1 never saw the library lemma list that the protocol's coach and provers saw (bar A results on det1 carry this caveat, including E8).
