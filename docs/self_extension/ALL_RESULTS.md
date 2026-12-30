@@ -19,6 +19,8 @@ Sources: LEAP.md (running log), STATE.md, RESULTS.md (generated tables), MORNING
     - A8 = up to 8 rounds.
   - **Bar B, Opus with the same plan:** Opus proves every step of the plan itself, and the same assembly compiles. Passing B means the small prover is not needed for capability, only for cost and context.
 
+**From v3 on, ONE definition (agreed with the user, 30 Dec ~18:45): beyond Opus = the protocol's proof passes the strict audit, and Opus alone, given at least the same number of Opus tokens on that theorem (context read + output, all calls), fails.** Tokens, not dollars, because prices change. Dollars and output tokens are reported too. Bars A and B above remain as the way earlier results were measured.
+
 ## 1. Before the teacher–apprentice design (23–26 Dec; see MORNING.md)
 
 | # | question | result | status |

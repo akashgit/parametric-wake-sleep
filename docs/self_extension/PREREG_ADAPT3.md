@@ -48,10 +48,19 @@ v3 continues from v2's state at the end of v2's round 4, restricted to the 38: p
   - The protocol's dollars are every billed coach attempt on that theorem in v2 and v3 (including internal retries), plus its ladder ($0.35 per call) and the earlier pipeline's sub-ladders ($0.19 per call). The per-call means come from the ledger, since those calls were not costed per theorem.
   - There is a safety cap of 24 more attempts. If the cap is reached before the dollars match, the solve is reported as UNMATCHED and never counted as beyond Opus.
 
+## THE definition of "beyond Opus" (agreed with the user, 30 Dec ~18:45)
+**A theorem is beyond Opus if the protocol proves it (the proof passes the strict audit) and Opus alone, given at least the same number of Opus tokens on that theorem, fails.**
+- Opus tokens = context read (including cached) + output, summed over every Opus call. Tokens, not dollars: prices change and depend on caching, but the token count is under our control.
+- Protocol tokens = every coach call on that theorem (v2 and v3) + its ladder + the earlier pipeline's sub-ladders. The last two use per-call ledger means (ladder 20.9k context + 13.7k output; sub-ladder 22.4k + 6.0k), because those calls were not logged per theorem.
+- GPU work for the small provers is not counted against the protocol. It is reported separately as attempts and trainings.
+- Dollars and output tokens alone are reported as well, so other budget definitions can be read off later. `omatch` runs until Opus alone has used at least the protocol's total tokens, output tokens AND dollars. It logs the cumulative usage after every attempt.
+- Opus alone's earlier usage counts only v2's measured attempts 5–8; attempts 1–4 were not logged per theorem. This can only give Opus alone more budget.
+- The 8 failed attempts are how the 38 were chosen (the entry filter). They are not the success criterion.
+
 ## Outcomes (fixed)
 - **Primary 1:** protocol solves out of the 38, by round (1–8).
-- **Primary 2 (headline, beyond Opus):** a theorem the protocol solves, that passes the strict audit, that Opus alone failed in 8 attempts (true of all 38), AND that Opus alone also fails in `omatch` at matched dollars. For each one, the report gives the pieces by source (prover / pre-existing / Opus) and whether the prover found a piece in this run.
-- **Primary 3 (cost):** Opus dollars and output and context tokens per protocol solve; the curve of solves against cumulative coach dollars by round. Opus alone's spend on these 38 (attempts 5–8) bought 0 solves *by construction of the set*, so the fair cost comparison is per solve, at matched dollars (`omatch`). GPU work is reported as prover attempts and specialist trainings.
+- **Primary 2 (headline):** theorems beyond Opus by the definition above (equal Opus tokens). Also reported: the same at equal output tokens and at equal dollars. For each one, the report gives the pieces by source (prover / pre-existing / Opus) and whether the prover found a piece in this run.
+- **Primary 3 (cost):** Opus tokens (context and output) and dollars per protocol solve; the curve of solves against cumulative coach tokens by round. Opus alone's spend on these 38 (attempts 5–8) bought 0 solves *by construction of the set*, so the fair cost comparison is per solve, at matched dollars (`omatch`). GPU work is reported as prover attempts and specialist trainings.
 - **Secondary:**
   - Bar B on every protocol solve: Opus re-proves every prover-found piece itself (2 attempts each), and the same tree then compiles. Passing bar B means the prover was not needed for capability.
   - The strict audit on every solve: real file prefix, `#print axioms` standard only, statements unchanged.
@@ -83,4 +92,5 @@ v3 continues from v2's state at the end of v2's round 4, restricted to the 38: p
 8. Coach: a theorem whose pieces were already accepted this round is never redone after an infrastructure failure; route ids are unique; answers are appended, not overwritten.
 9. Solve is retried once per round for infrastructure failures; stored sources are no longer truncated.
 10. Up to 10 pieces per theorem per round are practised (v2: 8); the set is smaller (38 vs 48), so the total prover work per round is similar.
-11. Caveat added to ALL_RESULTS: the earlier Opus-alone attempts on det1 never saw the library lemma list that the protocol's coach and provers saw (bar A results on det1 carry this caveat, including E8).
+11. (30 Dec ~18:45, with the user) The definition of beyond Opus is now equal Opus TOKENS, not dollars (section above). `omatch` matches tokens, output tokens and dollars, and logs usage after every attempt.
+12. Caveat added to ALL_RESULTS: the earlier Opus-alone attempts on det1 never saw the library lemma list that the protocol's coach and provers saw (bar A results on det1 carry this caveat, including E8).

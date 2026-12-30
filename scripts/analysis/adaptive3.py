@@ -23,7 +23,8 @@ N, MAXIT, MAXW, CH = B.arg("--n", 32), 10, 3, 16
 R = B.arg("--round", 0); lock = threading.Lock(); RUNS = {}
 THM = "@thm"                                    # key of the theorem itself in a resolution map
 PENDING = {}                                    # tid -> {piece: missing pieces} for pieces that HAVE a prover/pre proof waiting on earlier pieces
-TEACH_USD, TEACH2_USD = 0.35, 0.19             # mean Opus cost per ladder call / sub-ladder call (ledger), counted as protocol dollars
+TEACH = dict(out=13735, ctx=20862, cost=0.328)   # mean Opus usage per ladder call (ledger, 389 calls): counted for the protocol
+TEACH2 = dict(out=6014, ctx=22409, cost=0.187)   # mean Opus usage per sub-ladder call (ledger, 404 calls)
 OMATCH_MAX = 24                                 # safety cap on omatch's extra Opus-alone attempts (a solve without a match is reported as unmatched)
 
 
@@ -552,37 +553,58 @@ if MODE == "audit":
 
 
 # ---------------------------------------------------------------- matched-dollar Opus alone on every protocol solve
-def protocol_usd(x, Cc):
-    """every Opus dollar spent on this theorem for the protocol: coach calls (v2 + v3, incl. retried attempts), its ladder and the
-    sub-ladders of the earlier pipeline (per-call means from the ledger, since those calls were not costed per theorem)."""
+def tot(u): return u["ctx"] + u["out"]           # total Opus tokens of a call: context read (incl. cached) + output
+
+
+def protocol_use(x, Cc):
+    """every Opus token (and dollar) spent on this theorem for the protocol: coach calls (v2 + v3), its ladder and the earlier
+    pipeline's sub-ladders (per-call ledger means, since those calls were not logged per theorem)."""
     rd = os.path.join(B.ROOT, "runs/bp", x["run"])
     nt = sum(y.get("calls", 1) for y in jl(f"{rd}/teach.jsonl") if y["key"] == x["key"])
     nt2 = sum(y.get("calls", 1) for y in jl(f"{rd}/teach2.jsonl") if y["key"] == x["key"])
-    coach = sum(u["cost"] for c in Cc if c["tid"] == x["tid"] for u in c["use"] if u)
-    return coach + TEACH_USD * nt + TEACH2_USD * nt2, dict(coach=round(coach, 2), ladder_calls=nt, subladder_calls=nt2)
+    us = [u for c in Cc if c["tid"] == x["tid"] for u in c["use"] if u]
+    agg = {k: sum(u[k] for u in us) + nt * TEACH[k] + nt2 * TEACH2[k] for k in ("out", "ctx", "cost")}
+    agg["tot"] = agg["out"] + agg["ctx"]
+    return agg, dict(coach_out=sum(u["out"] for u in us), coach_ctx=sum(u["ctx"] for u in us), coach_usd=round(sum(u["cost"] for u in us), 2), ladder_calls=nt, subladder_calls=nt2)
 
 
 if MODE == "omatch":
-    """Opus alone (the O procedure: fresh sessions of 4 attempts with Lean's feedback) continues on each theorem the protocol solved
-    until Opus alone's dollars on it (v2's 4 attempts + these) reach the protocol's Opus dollars on it (protocol_usd). It sees the
-    union of both lemma lists (its own same-region search AND the library list the coach saw). Safety cap OMATCH_MAX attempts; a solve
-    whose control hits the cap before matching is reported as UNMATCHED, never as beyond Opus."""
+    """Equal-Opus-tokens control (the definition of beyond Opus; see PREREG_ADAPT3.md). Opus alone (the O procedure: fresh sessions of
+    4 attempts with Lean's feedback, seeing BOTH lemma lists) continues on each theorem the protocol solved until it has used at least
+    the protocol's Opus usage on that theorem in total tokens, output tokens AND dollars (so any of the three definitions can be read
+    off afterwards from the per-attempt log). Usage before = v2's measured attempts 5-8 only (attempts 1-4 were not logged per
+    theorem, which can only give Opus alone more). Safety cap OMATCH_MAX attempts; a definition not reached is reported UNMATCHED."""
     TG = {x["tid"]: x for x in targets()}; Cc = jl(f"{D}/coach.jsonl"); O0 = {y["tid"]: y for y in jl(f"{D}/opusalone.jsonl")}
     done = {y["tid"] for y in jl(f"{D}/omatch.jsonl") if not y.get("infra")}
     todo = sorted({y["tid"] for y in jl(f"{D}/solved.jsonl") if y["solved"]} - done)
     def one(tid):
-        x = TG[tid]; need, parts = protocol_usd(x, Cc); have = sum(u["cost"] for u in (O0[tid].get("use") or []) if u)
+        x = TG[tid]; need, parts = protocol_use(x, Cc); u0 = [u for u in (O0[tid].get("use") or []) if u]
+        have = dict(out=sum(u["out"] for u in u0), tot=sum(tot(u) for u in u0), cost=sum(u["cost"] for u in u0))
         Dd = run_data(x["run"]); t = Dd["TK"][x["key"]]; prefix, lib = B.context(t, Dd["tasks"], Dd["order"])
         lib = T.libtext(Dd["I"], Dd["fb"][x["key"]]["top"]) + "\n" + lib
-        rec = dict(tid=tid, protocol_usd=round(need, 2), protocol_parts=parts, o_usd_before=round(have, 2), sessions=[], ok=False, use=[]); att = 0
-        while have < need and att < OMATCH_MAX:
-            B._ouse.all = []; m = B.opus_task(t, prefix, lib, 4); us = list(B._ouse.all)
-            rec["use"] += us; have += sum(u["cost"] for u in us); att += len(m.get("use") or [])
-            rec["sessions"].append(dict(ok=bool(m.get("ok")), rounds=m.get("rounds")))
+        rec = dict(tid=tid, protocol=dict(out=need["out"], tot=need["tot"], cost=round(need["cost"], 2)), protocol_parts=parts,
+                   o_before=dict(have, cost=round(have["cost"], 2)), attempts=[], ok=False, use=[]); att = 0
+        reached = lambda: have["tot"] >= need["tot"] and have["out"] >= need["out"] and have["cost"] >= need["cost"]
+        while not reached() and att < OMATCH_MAX:
+            B._ouse.all = []; m = B.opus_task(t, prefix, lib, 4); allu = list(B._ouse.all); per = [u for u in (m.get("use") or []) if u]
+            extra = dict(out=sum(u["out"] for u in allu) - sum(u["out"] for u in per), tot=sum(tot(u) for u in allu) - sum(tot(u) for u in per),
+                         cost=sum(u["cost"] for u in allu) - sum(u["cost"] for u in per))       # internal retries, booked on the last attempt
+            for k_, u in enumerate(per):
+                have["out"] += u["out"]; have["tot"] += tot(u); have["cost"] += u["cost"]
+                if k_ == len(per) - 1: have = {k: have[k] + extra[k] for k in have}
+                att += 1; last = k_ == len(per) - 1
+                rec["attempts"].append(dict(n=att, ok=bool(m.get("ok")) and last, cum_out=have["out"], cum_tot=have["tot"], cum_usd=round(have["cost"], 3)))
+            rec["use"] += allu
             if str(m.get("why", "")).startswith("INFRA"): rec["infra"] = True; break
             if m.get("ok"): rec["ok"] = True; rec["proof"] = m.get("proof"); break
-        rec.update(o_usd_total=round(have, 2), new_attempts=att, matched=have >= need or rec["ok"])
-        W("omatch.jsonl", rec); print("OMATCH", tid, x["name"], {k: v for k, v in rec.items() if k not in ("use", "proof")}, flush=True)
+        okat = next((a for a in rec["attempts"] if a["ok"]), None)
+        # per definition: matched = Opus alone was given at least the protocol's budget, or succeeded within it;
+        # beyond = it did not succeed within that budget
+        for dfn, key, nk in (("tokens", "cum_tot", "tot"), ("output_tokens", "cum_out", "out"), ("dollars", "cum_usd", "cost")):
+            within = okat is not None and okat[key] <= need[nk] + 1e-9
+            rec[dfn] = dict(matched=have[nk] >= need[nk] or within, opus_solved_within=within)
+        rec.update(o_total=dict(have, cost=round(have["cost"], 2)), new_attempts=att)
+        W("omatch.jsonl", rec); print("OMATCH", tid, x["name"], {k: v for k, v in rec.items() if k not in ("use", "proof", "attempts")}, flush=True)
     with cf.ThreadPoolExecutor(B.arg("--par", 4)) as ex: list(ex.map(one, todo))
     sys.exit()
 
@@ -637,15 +659,17 @@ if MODE == "report":
         om = OM.get(t)
         print(f"  t{t} {NM[t]}: round {y['round']} ({y['arm']}), via {y.get('via', 'ladder')}, pieces by source {y.get('sources')}; "
               f"protocol coach ${sum(u['cost'] for c in C if c['tid'] == t for u in c['use'] if u):.2f}; "
-              + (f"matched-dollar Opus alone: {'SOLVED' if om['ok'] else 'failed'} (${om['o_usd_total']:.2f} vs protocol ${om['protocol_usd']:.2f} {om.get('protocol_parts')}, {om['new_attempts']} more attempts{'' if om['matched'] else ', UNMATCHED'})" if om else "matched-dollar Opus alone: not run yet"))
+              + (f"Opus alone {'SOLVED' if om['ok'] else 'failed'} after {om['new_attempts']} more attempts; Opus alone used {om['o_total']['tot'] // 1000}k tokens "
+                 f"({om['o_total']['out'] // 1000}k output, ${om['o_total']['cost']:.2f}) vs protocol {om['protocol']['tot'] // 1000}k ({om['protocol']['out'] // 1000}k output, ${om['protocol']['cost']:.2f})" if om else "equal-token Opus alone: not run yet"))
     AUD = collections.defaultdict(list)
     for a in jl(f"{D}/audit.jsonl"):
         if not a.get("infra"): AUD[a["tid"]].append(a["ok"])
     aud_ok = {t for t, v in AUD.items() if any(v)}
-    beyond = sorted(t for t in prot[last] if t in OM and not OM[t]["ok"] and OM[t]["matched"] and t in aud_ok)
-    print(f"\nBEYOND OPUS (audited solve; Opus alone failed 8 attempts AND failed with at least the protocol's dollars): {len(beyond)} {[f't{t} {NM[t]}' for t in beyond]}")
-    print(f"  not yet decidable: unaudited {[f't{t}' for t in prot[last] if t not in aud_ok]}, control not run {[f't{t}' for t in prot[last] if t not in OM]}, "
-          f"control hit its cap unmatched {[f't{t}' for t in prot[last] if t in OM and not OM[t]['matched']]}")
+    for dfn, label in (("tokens", "EQUAL OPUS TOKENS (primary: context + output)"), ("output_tokens", "equal Opus output tokens"), ("dollars", "equal Opus dollars")):
+        bey = sorted(t for t in prot[last] if t in OM and t in aud_ok and OM[t][dfn]["matched"] and not OM[t][dfn]["opus_solved_within"])
+        print(f"\nBEYOND OPUS at {label}: {len(bey)} {[f't{t} {NM[t]}' for t in bey]}"
+              f"; unmatched {[f't{t}' for t in prot[last] if t in OM and not OM[t][dfn]['matched']]}")
+    print(f"  not yet decidable: unaudited {[f't{t}' for t in prot[last] if t not in aud_ok]}, control not run {[f't{t}' for t in prot[last] if t not in OM]}")
     print(f"  of which the prover found a piece in this run (source 'prover'): {[f't{t}' for t in beyond if any((y.get('sources') or {}).get('prover') for y in S_ if y['tid'] == t and y['solved'])]}")
     kinds = collections.Counter((c["round"], v["kind"]) for c in C for v in c["results"].values())
     routes = collections.Counter((c["round"], (c.get("route") or {}).get("kind", "none")) for c in C)
