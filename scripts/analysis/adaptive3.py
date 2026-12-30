@@ -65,7 +65,9 @@ if MODE == "init":
     O2 = {y["tid"]: y for y in jl(f"{V2}/opusalone.jsonl")}
     assert len(keep) == 38 and all(not O2[t]["ok"] and not O2[t].get("infra") and O2[t]["rounds"] == 4 for t in keep)
     assert not os.path.exists(f"{D}/tree.json"), "already initialised"
-    assert NAME != "main" or "=== DONE rounds 1-4" in open(f"{V2}/logs/driver.log").read(), "v2 has not finished round 4"
+    if NAME == "main":      # v2's protocol state is final once its round-4 coach and P/S practice are done (v2's fixed-plan arm F is not used here)
+        lg = lambda a: open(f"{V2}/logs/practice_{a}_4.log").read().count(f"PRACTICE DONE {a} 4")
+        assert lg("P") >= 2 and lg("S") >= 2, "v2's round-4 P/S practice has not finished"
     json.dump([x for x in json.load(open(f"{V2}/targets.json")) if x["tid"] in keep], open(f"{D}/targets.json", "w"), indent=1)
     shutil.copy(f"{V2}/pre.json", f"{D}/pre.json")
     for f in ("res.jsonl", "coach.jsonl", "solved.jsonl", "opusalone.jsonl", "audit.jsonl", "barb.jsonl"):
