@@ -3415,3 +3415,15 @@
 {"t": "2026-12-29T23:18:52Z", "cost": 0.044364, "effort": "high", "out": 449, "cw": 825, "cr": 156213, "inp": 4, "tag": "session_full"}
 {"t": "2026-12-29T23:19:14Z", "cost": 0.042484, "effort": "high", "out": 423, "cw": 520, "cr": 157038, "inp": 4, "tag": "session_full"}
 {"t": "2026-12-29T23:19:37Z", "cost": 0.049838, "effort": "high", "out": 788, "cw": 510, "cr": 157558, "inp": 4, "tag": "session_full"}
+{"t": "2026-12-30T00:48:23Z", "cost": 0.112553, "effort": "high", "out": 771, "cw": 19425, "cr": 0, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:48:50Z", "cost": 0.127783, "effort": "high", "out": 1476, "cw": 19651, "cr": 0, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:49:12Z", "cost": 0.06964900000000002, "effort": "high", "out": 1232, "cw": 8552, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:49:33Z", "cost": 0.2879562, "effort": "high", "out": 8783, "cw": 21614, "cr": 21051, "inp": 4, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:49:53Z", "cost": 0.07237400000000001, "effort": "high", "out": 1020, "cw": 9945, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:50:16Z", "cost": 0.21406799999999998, "effort": "high", "out": 5926, "cw": 18210, "cr": 22410, "inp": 4, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:50:25Z", "cost": 0.097719, "effort": "high", "out": 2217, "cw": 10226, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:50:35Z", "cost": 0.064219, "effort": "high", "out": 901, "cw": 8790, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:50:52Z", "cost": 0.09057399999999999, "effort": "high", "out": 1799, "cw": 10469, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:51:05Z", "cost": 0.090894, "effort": "high", "out": 2187, "cw": 8981, "cr": 11205, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:51:27Z", "cost": 0.125673, "effort": "high", "out": 1203, "cw": 20321, "cr": 0, "inp": 2, "tag": "p2_opus_ladder"}
+{"t": "2026-12-30T00:51:50Z", "cost": 0.129248, "effort": "high", "out": 1367, "cw": 20380, "cr": 0, "inp": 2, "tag": "p2_opus_ladder"}

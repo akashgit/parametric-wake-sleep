@@ -1,0 +1,15 @@
+2 assembled theorems, 2 to decide
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step2 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step4 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step5 new: 1 of 2 attempts
+_root_.New.taylorAtZero_prod_comp_mul taylorAtZero_prod_comp_mul_step2 new: 1 of 2 attempts
+_root_.New.taylorAtZero_prod_comp_mul taylorAtZero_prod_comp_mul_step3 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step6 new: 1 of 2 attempts
+_root_.New.taylorAtZero_prod_comp_mul taylorAtZero_prod_comp_mul_step5 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step7 new: 1 of 2 attempts
+_root_.New.taylorAtZero_prod_comp_mul taylorAtZero_prod_comp_mul_step6 new: 1 of 2 attempts
+der1 _root_.New.taylorAtZero_prod_comp_mul Opus proved 6/6 steps; own-ladder assembly ok = True
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step8 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step9 new: 1 of 2 attempts
+exists_functional_equation_exponentSeries exists_functional_equation_exponentSeries_step10 new: 1 of 2 attempts
+der1 exists_functional_equation_exponentSeries Opus proved 10/10 steps; own-ladder assembly ok = True

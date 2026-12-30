@@ -1587,3 +1587,6 @@ A reads B's weights to recover what was consolidated (the reverse channel). Inte
 > - Only 4 (not 9) of the previously solved stuck steps were in the practised prover's training data.
 > - "The two assembled theorems are not beyond Opus" was premature: Opus never tried most of their ladder steps (8 of 10, 4 of 6). Undecided until Opus tries them.
 > - "Practice does not help" overreached. Earlier rounds showed a clear practice effect on ladder steps (185 vs 80 solved only by one of the two models, p = 1e-10). Today's test gave the small prover no new help from Opus on the stuck steps. Correct reading: without new guidance, practice does not lift the small prover past its own limit on brand-new hard steps.
+
+> [!info] 2026-12-29, 20:10 — The two assembled theorems are not beyond Opus (now checked properly)
+> Opus attempted the 12 ladder steps of the two theorems it had never tried (the small provers had proved them): it proved all 12 on the first attempt. Together with the hard step (which it proves within 6 attempts), Opus's own proofs assemble into complete proofs of both theorems. So with its own ladder and a few more attempts, Opus proves both; neither is beyond Opus.
