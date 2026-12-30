@@ -536,24 +536,56 @@ if MODE == "noexplore":
 
 # ---------------------------------------------------------------- report
 if MODE == "report":
-    TG = targets(); S_ = jl(f"{D}/solved.jsonl"); rounds = sorted({y["round"] for y in S_}) or [0]
-    sol = {a: {r_: {y["tid"] for y in S_ if y["arm"] == a and y["round"] <= r_ and y["solved"]} for r_ in rounds} for a in ("P", "S", "F")}
-    O = {y["tid"]: y for y in jl(f"{D}/opusalone.jsonl") if not y.get("infra")}
-    print(f"{len(TG)} theorems; rounds {rounds}; Opus alone (8 attempts in total) done on {len(O)}: solved {sum(y['ok'] for y in O.values())}")
-    print("| arm | " + " | ".join(f"by r{r_}" for r_ in rounds) + " |\n|---|" + "---|" * len(rounds))
-    for a in ("P", "S", "F"): print(f"| {a} | " + " | ".join(str(len(sol[a][r_])) for r_ in rounds) + " |")
+    TG = targets(); NM = {x["tid"]: x["name"] for x in TG}; S_ = jl(f"{D}/solved.jsonl"); rounds = sorted({y["round"] for y in S_}) or [0]; last = rounds[-1]
+    first = {}                                   # (arm, tid) -> first solving record
+    for y in S_:
+        if y["solved"] and (y["arm"], y["tid"]) not in first: first[(y["arm"], y["tid"])] = y
+    sol = {a: {r_: {t for (a_, t), y in first.items() if a_ == a and y["round"] <= r_} for r_ in rounds} for a in ("P", "S", "F")}
+    sol["P|S"] = {r_: sol["P"][r_] | sol["S"][r_] for r_ in rounds}
+    O = {y["tid"]: y for y in jl(f"{D}/opusalone.jsonl") if not y.get("infra")}; Os = {t for t, y in O.items() if y["ok"]}
+    print(f"{len(TG)} theorems; rounds {rounds}; Opus alone (4 more attempts, 8 in total) done on {len(O)}: solved {len(Os)}\n")
+    print("| arm | " + " | ".join(f"by round {r_}" for r_ in rounds) + " |\n|---|" + "---|" * len(rounds))
+    for a in ("P", "S", "P|S", "F"): print(f"| {a} | " + " | ".join(str(len(sol[a][r_])) for r_ in rounds) + " |")
+    print(f"| O | {len(Os)} (after its 4 attempts) |\n")
     def sign(b, c):
         n = b + c; k = min(b, c); return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
-    last = rounds[-1]; Os = {t for t, y in O.items() if y["ok"]}
-    for a, b in (("P", "O"), ("S", "O"), ("PS", "O"), ("P", "F"), ("S", "P")):
-        A_ = sol["P"][last] | sol["S"][last] if a == "PS" else sol[a][last]; B_ = Os if b == "O" else sol[b][last]
-        if b == "O": A_ = {t for t in A_ if t in O}
-        print(f"{a} vs {b}: only {a} {len(A_ - B_)}, only {b} {len(B_ - A_)}, both {len(A_ & B_)} (p = {sign(len(A_ - B_), len(B_ - A_)):.3f})")
-    beyond = sorted(t for t in (sol["P"][last] | sol["S"][last]) if t in O and not O[t]["ok"])
-    print("beyond Opus alone with 8 attempts (solved by P or S, O failed):", beyond)
-    C = jl(f"{D}/coach.jsonl"); cost = sum(u["cost"] for c in C for u in c["use"] if u); out = sum(u["out"] for c in C for u in c["use"] if u)
-    oc = sum(u["cost"] for y in O.values() for u in (y.get("use") or []) if u); oo = sum(u["out"] for y in O.values() for u in (y.get("use") or []) if u)
-    kinds = collections.Counter(v["kind"] for c in C for v in c["results"].values())
-    print(f"coach: {len(C)} calls-records, ${cost:.2f}, {out // 1000}k output tokens; item outcomes {dict(kinds)}")
-    print(f"Opus alone: ${oc:.2f}, {oo // 1000}k output tokens")
+    for a, b in (("P", "O"), ("S", "O"), ("P|S", "O"), ("P", "F"), ("S", "P")):
+        A_ = sol[a][last]; B_ = Os if b == "O" else sol[b][last]
+        print(f"{a} vs {b}: only {a} {len(A_ - B_)}, only {b} {len(B_ - A_)}, both {len(A_ & B_)} (sign test p = {sign(len(A_ - B_), len(B_ - A_)):.3f})")
+    print("\nEvery protocol or fixed-plan solve (pieces by source: prover = found in this run, pre = found by the prover before this run, opus = proved by the coach, asm = coach's proof from lemmas):")
+    for (a, t), y in sorted(first.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        print(f"  t{t} {NM[t]}: {a} round {y['round']}, sources {y.get('sources')}; Opus alone {'SOLVED' if t in Os else 'failed'}")
+    beyond = sorted(t for t in sol["P|S"][last] if t in O and not O[t]["ok"])
+    print("\nBEYOND OPUS ALONE WITH 8 ATTEMPTS (solved by P or S; O failed):", [f"t{t} {NM[t]}" for t in beyond])
+    print("  of which the prover found a piece in this run:", [f"t{t}" for t in beyond if any((first.get((a, t)) or {}).get("sources", {}).get("prover") for a in ("P", "S"))])
+    # ---- cost: Opus dollars and tokens, protocol (coach) vs O; the curve of solves against cumulative dollars
+    C = jl(f"{D}/coach.jsonl"); cu = lambda recs, k: sum(u[k] for c in recs for u in c["use"] if u)
+    print("\n| round | coach $ (cumulative) | coach output tokens (cum.) | coach context tokens (cum.) | solved by P or S |\n|---|---|---|---|---|")
+    for r_ in rounds:
+        cr = [c for c in C if c["round"] <= r_]
+        print(f"| {r_} | {cu(cr, 'cost'):.2f} | {cu(cr, 'out') // 1000}k | {cu(cr, 'ctx') // 1000}k | {len(sol['P|S'][r_])} |")
+    print("\n| O attempt | O $ (cumulative) | O output tokens (cum.) | O context tokens (cum.) | solved by O |\n|---|---|---|---|---|")
+    for k in range(1, 5):
+        us = [u for y in O.values() for u in (y.get("use") or [])[:k] if u]
+        print(f"| {k} | {sum(u['cost'] for u in us):.2f} | {sum(u['out'] for u in us) // 1000}k | {sum(u['ctx'] for u in us) // 1000}k | {sum(1 for y in O.values() if y['ok'] and (y.get('rounds') or 9) <= k)} |")
+    cc, oc = cu(C, "cost"), sum(u["cost"] for y in O.values() for u in (y.get("use") or []) if u)
+    co, oo = cu(C, "out"), sum(u["out"] for y in O.values() for u in (y.get("use") or []) if u)
+    nps = len(sol["P|S"][last])
+    print(f"\nOpus per solve: protocol ${cc / max(nps, 1):.2f} and {co / max(nps, 1) / 1000:.0f}k output tokens ({nps} solves, ${cc:.2f}); "
+          f"O ${oc / max(len(Os), 1):.2f} and {oo / max(len(Os), 1) / 1000:.0f}k output tokens ({len(Os)} solves, ${oc:.2f})")
+    kinds = collections.Counter((c["round"], v["kind"]) for c in C for v in c["results"].values())
+    print("coach item outcomes by round:", {r_: {k_: n_ for (rr, k_), n_ in kinds.items() if rr == r_} for r_ in rounds})
+    # ---- prover work
+    RR = jl(f"{D}/res.jsonl")
+    print("\n| arm | round | items | items proved | attempts |\n|---|---|---|---|---|")
+    for a in ("P", "S", "F"):
+        for r_ in rounds:
+            x_ = [r for r in RR if r["arm"] == a and r["round"] == r_]
+            print(f"| {a} | {r_} | {len(x_)} | {sum(bool(r['proofs']) for r in x_)} | {sum(r['n'] for r in x_)} |")
+    print(f"infrastructure failures (retried once): {len(jl(f'{D}/infra.jsonl'))}")
+    # ---- controls
+    A_ = jl(f"{D}/audit.jsonl"); print(f"\nstrict audit: {sum(a['ok'] for a in A_)}/{len(A_)} pass" + "".join(f"\n  FAIL {a['arm']} t{a['tid']}: {a['why']}" for a in A_ if not a["ok"]))
+    for b in jl(f"{D}/barb.jsonl"): print(f"bar B t{b['tid']} ({b['arm']} r{b['round']}): Opus proved {b['opus_pieces']} prover-found pieces; tree compiles with them: {b['barB']}; ${sum(u['cost'] for u in b['use'] if u):.2f}")
+    NE = jl(f"{D}/noexplore.jsonl")
+    if NE: print(f"exploration control: of {len(NE)} items Opus proved after reading the exploration, it proves {sum(n['proved'] for n in NE)} without it")
     sys.exit()

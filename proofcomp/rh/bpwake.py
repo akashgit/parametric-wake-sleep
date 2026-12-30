@@ -285,6 +285,7 @@ def opus(prompt, effort=None):
                        inp=u.get("input_tokens", 0), tag=os.environ.get("OPUS_TAG", os.path.basename(sys.argv[0]) + ":" + ":".join(sys.argv[2:3])))
             with _olock, open(OPUS_LEDGER, "a") as f: f.write(json.dumps(rec) + "\n")
             _ouse.last = dict(ctx=rec["inp"] + rec["cw"] + rec["cr"], out=rec["out"], cost=round(rec["cost"], 4))
+            if hasattr(_ouse, "all"): _ouse.all.append(_ouse.last)   # every billed attempt, incl. internal retries (callers reset _ouse.all = [])
         if r.returncode == 0 and not j.get("is_error") and (j.get("result") or "").strip(): return j["result"]
         time.sleep(20)
     return ""

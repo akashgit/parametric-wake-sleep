@@ -1,12 +1,56 @@
-# HANDOFF — teacher–apprentice practice project (written 29 Dec 2026, 13:30 EST)
+# HANDOFF — teacher–apprentice practice project (rewritten 30 Dec 2026, 18:15 EST)
 
-Read this file first in a new session, then `STATE.md` §−1 (the live state and numbers), then `PAPER_PLAN.md`. The running log with every detail is `LEAP.md`. The results log for the user is `docs/research-log.md`, mirrored in the Obsidian note `Ideas/Parametric Wake–Sleep — Models That Reason in Weight Space.md` (iCloud vault `memories`). Append dated callouts to both.
+**A new session reads, in order:** this §0 → `ALL_RESULTS.md` (every result so far, with the fixed definitions of "beyond Opus") → `STATE.md` §−1 (live numbers) → the pre-registration of whatever is running (`PREREG_ADAPT3.md`, else `PREREG_ADAPT2.md`). Sections 1–2 below are HISTORY (29 Dec plans); sections 3–7 are the infrastructure reference and still hold.
 
-**Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`.** They restart the older H12/H13/skills experiments.
+**Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`** (older H12/H13/skills experiments).
 
 ---
 
-## 1. The research question and where we are
+## 0. START HERE
+
+### 0.1 Priorities (the user, 29–30 Dec)
+1. **Main contribution = the adaptive practice protocol**: Opus coaches a small prover (DeepSeek-Prover-V2-7B; `bpc3` = the version practised in clean rounds 1–3), steering what it practises where it is stuck, so that together they prove theorems Opus cannot prove alone. Second theme: context offloading (Opus's context stays small because the prover does the retries).
+2. **The test is ONLY on theorems that Opus definitively cannot prove: it failed 8 attempts with Lean feedback.** That set exists: `runs/bp/adapt2/main/definitive38.json` (38 theorems; md5 of sorted keys 4a3ddb5f72fdb068529c59e68de20afa). Never run the protocol on items that only survived fewer attempts. Never re-measure Opus on items already beyond that bar. If a new set is ever needed, run the Opus filter FIRST, then the protocol only on its survivors (the user, 30 Dec 18:00: "I don't want to hear the same excuse again").
+3. **Fairness in every comparison.** Same theorems for every arm. Matched prover attempts between prover arms. Same information in prompts. Opus-alone gets at least the Opus dollars the protocol spent on that theorem before a solve counts as beyond Opus. Token and dollar accounting for every Opus call.
+4. **Investment scaling, not retries.** Report solves against cumulative Opus dollars and tokens (the protocol vs Opus alone). The user's point: coaching + GPU practice should make Opus money go further than retries.
+5. **Specialists are reset, not accumulated.** A per-theorem LoRA, retrained from `bpc3` every round on that theorem's prover proofs only. The user does not accept "untrained beats trained" as a conclusion: narrowing comes from accumulating, so reset.
+6. **Opus reads the prover's exploration** (attempts, Lean errors, proved neighbours) and may prove a piece itself or re-route. This is part of the method.
+
+### 0.2 Standing rules (the user; also in the memory files)
+- Before any summary, re-read `ALL_RESULTS.md` and reconcile with ALL earlier results. Add new results there FIRST. Keep one fixed bar per claim and scope claims to it.
+- Explain results in full: claim → setup and history → method → numbers → proven / not proven → decision. No internal codes.
+- Paired tests on the same items for every comparison. Strict audit for every whole-theorem claim.
+- Act without asking for research steps, but ask the user for a number before exceeding the Opus budget. Use high effort for Opus calls.
+- Heavy compute runs on minicloud, never on the Mac. ALWAYS `--dedicated`, never spot. Clean up re-creatable data; big keepers go to `~/data`.
+- Monitoring is a duty. Keep `watch_minic.sh` running, plus a per-run watcher and the health watcher. Re-arm every watcher right after it fires. Check by hand every 30 min while runs are live.
+- Commit and push to `teacher-apprentice` at milestones. Keep STATE §−1, LEAP, PAPER_PLAN, `docs/research-log.md` and the vault note updated.
+
+### 0.3 Where things are
+| what | where |
+|---|---|
+| every result, bars A (Opus alone, N attempts) and B (Opus proves the same plan's pieces) | `docs/self_extension/ALL_RESULTS.md` |
+| live state, history log, paper plan | `STATE.md` §−1, `LEAP.md`, `PAPER_PLAN.md` |
+| protocol v2 code (modes: select coach practice solve data opusalone audit barb noexplore report) | `scripts/analysis/adaptive2.py` |
+| v2 driver, watchers, one-shot status | `scripts/adaptive2_run.sh NAME FROM TO`, `scripts/watch_adapt2.sh NAME PID`, `scripts/watch_adapt2_health.sh NAME DRIVER_PID O_PID\|0`, `scripts/adapt2_status.sh` |
+| v2 state | `runs/bp/adapt2/main/`: `targets.json` (48), `tree.json` (plan trees), `res.jsonl` (practice), `solved.jsonl`, `coach.jsonl` (with Opus usage per call), `prompts/` (coach prompts), `opusalone.jsonl` (O arm), `audit/barb/noexplore.jsonl` |
+| per-theorem specialists | wsp6 `/scratch/bp/train_ttt.py`, `serve_ttt.sh GPU PORT DIR` (bpc3 + all adapters; request with model=`S{tid}_{R}`) |
+| Opus spend | `python3 scripts/opus_spend.py`; cap in `runs/opus_budget.json` |
+| v1 protocol (40 single steps, 29–30 Dec night) | `scripts/analysis/adaptive.py`, `runs/bp/adapt/tonight/`, `MORNING_2026-12-30.md` |
+
+### 0.4 Live state (30 Dec, 18:15 EST)
+- **v2 (pre-registered, `PREREG_ADAPT2.md`)** on 48 theorems that survived 4 Opus attempts. Round 4 of 4 is in practice and should end ~19:15.
+  - After round 3: protocol 3/48 (general prover and specialist alike), fixed plan 1/48. Opus alone with 4 more attempts: **10/48**. All 3 protocol solves are among those 10, so v2's 48 were the wrong test set: 10 were not Opus-proof.
+  - The 38 that survived all 8 Opus attempts = `definitive38.json`. On them the protocol has 0 after round 3; round 4 may add t28 (see below).
+  - Diagnosis on the 38 (after the round-4 coach): 466 plan nodes, 71 proved by the prover. Coach item outcomes: 220 splits, 32 proved by Opus itself, 53 failures. 3 theorems (t15, t23, t29) got no valid split in any round. Trees reach depth 4.
+  - Exploration control: Opus proves 23 of 25 items again WITHOUT the prover's exploration, so seeing the attempts rarely mattered at the item level.
+- **Bug found (fix before reuse):** `check_item` computes an assembly's dependencies with the regex `(?<![\w.])NAME`, which misses namespace-qualified uses (`Ns.NAME`). The assembly is then stored with `deps: []`, treated as Opus's own proof, fails in the whole-file solve, and is dropped. It only ever loses solves (t5's round-1 split), never fakes them; the final compile and the audit stay sound.
+- **Structural limit of v2:** ladder steps are fixed. The coach can split a stuck step but never replace it, so a false or wrong-route step blocks the theorem forever.
+- **Budget:** cap $1438.55 (the user added $200 at 18:00 for the run on the 38). Experiments $1147 at 18:10.
+
+### 0.5 Next: v3 on the 38 only (`PREREG_ADAPT3.md`, written before launch)
+See the pre-registration for the fixed design: test set `definitive38.json`, continuing from v2's trees, a re-route option for the coach, the dependency fix, fair arms, and the matched-dollar Opus control on every solve.
+
+## 1. HISTORY (29 Dec): the research question and where we were
 
 **Setup.** Opus (API only, cannot be trained) is the *teacher*. For a Lean theorem it failed to prove, it writes a *ladder*: 3–10 lemmas `NAME_stepK` with `sorry` proofs, plus the proof of the theorem from them. DeepSeek-Prover-V2-7B is the *apprentice*.
 - The apprentice practises the steps: 16 samples each, Lean-checked.
@@ -27,7 +71,7 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 - The capability claim, not cost: Opus doing finishing work is part of the method.
 - The user allows a little more Opus budget if needed. Ask for a number before going past $1000 in total spend.
 
-## 2. The plan for the next session (practice past the point where Opus is stuck)
+## 2. HISTORY (29 Dec plan; P4 became the main contribution, see §0)
 
 **Pool of Opus-stuck steps.** These are steps where Opus failed with 2 rounds of Lean feedback (`opus_steps.jsonl`, `ok: false`, non-INFRA). Today there are 214 of 420 Opus-attempted steps (E6 random sample; E7 leftovers; E8 own-ladder steps). Only 7 of the 214 were proved by any apprentice arm so far (trained 6, frozen 3, retrieval 4). The goal is to raise this, with tests.
 
@@ -105,7 +149,7 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 - Lean: `/scratch/lean/grh` (Lean v4.35 project, `lake env lean`), elan in `~/.elan`. A watchdog `scripts/lean_watchdog.sh` runs on each Lean host and kills a check above 20 GB.
   - On a fresh host, copy `lean_root`, elan, the venv and the model via `~/data/xfer/` tars (as done for wsp5), then start the watchdog.
 
-### Servers at the checkpoint
+### Servers (30 Dec: plain bpc3 on :8325 wsp5, :8308 wsp3, :8301 wsp2, :8332 and :8336 wsp6; per-theorem specialists on :8340–8343 = wsp6 GPUs 0, 1, 3, 4; wsp6 GPUs 5, 7 train specialists). Older table from 29 Dec:
 | port (Mac tunnel) | host / GPU | model |
 |---|---|---|
 | 8308 | wsp3 GPU1 | bpc3 (trained helper, round 3) |
@@ -229,7 +273,7 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 14. **Slow con1 steps.** Some candidates hit the 1180 s cap; per-candidate parallel re-checks keep a step under ~40 min.
 
 ## 7. Budget
-- Opus cap: `runs/opus_budget.json` (cap $900 for experiments, since 27 Dec 03:17Z).
-- At 13:00, $742 is spent; E8 is finishing (+$5–10).
-- The user OK'd "a little more budget if needed": ask for a number before exceeding $1000 total (experiments + chat).
-- GPU time is free; prefer GPU-heavy, Opus-light designs.
+- Opus cap: `runs/opus_budget.json`, experiments since 27 Dec 03:17Z. The cap is $1438.55 after the user's additions (+$200 on 30 Dec morning, +$200 on 30 Dec 18:00). Spend: `python3 scripts/opus_spend.py`.
+- `bpwake.opus()` stops the whole process (exit 3) when the cap is reached. Plan runs so that the cap cannot cut a control short.
+- Typical costs: coach call ~$0.25–0.5 per theorem per round (rises as plans grow); Opus-alone attempt ~$0.3 (rises with history); Opus piece proof ~$0.15–0.3.
+- GPU time is free (dedicated hosts): prefer GPU-heavy, Opus-light designs.

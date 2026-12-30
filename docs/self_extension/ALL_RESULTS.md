@@ -114,6 +114,27 @@ The checker accepted `sorry` (bug 11), and expert iteration taught the prover to
 | 24 | Training effect (A vs C, same lemmas) | new lemmas: A slightly more passes (round 4, 56:38, p = 0.08); old hard lemmas in round 5: C 7:0 (p = 0.02); targets: only C 4, only A 0 (p = 0.125); adapter training loss 0.010 | training on own proofs alone narrowed the prover on hard items (single run) |
 | 25 | Does the coach drive blocking lemmas down? | mean blocking lemmas per open target 1.59 → 1.79 over 4 rounds | no: it rewrites plans instead of splitting the blocker |
 
+## 7b. Adaptive protocol v2 (30 Dec, pre-registered `PREREG_ADAPT2.md`): the test set was again too weak
+
+**Setup.**
+- 48 whole theorems that Opus failed in 4 attempts and the fixed-plan pipeline never solved (12 per set).
+- One plan tree per theorem. Each round the coach proves or splits up to 3 blocking pieces after reading the provers' exploration.
+- Arms: P = protocol + `bpc3`; S = protocol + a per-theorem specialist reset from `bpc3` every round; F = fixed plan with matched attempts; O = Opus alone with 4 more attempts.
+- 4 rounds.
+
+| # | measurement | numbers | reading |
+|---|---|---|---|
+| 26 | **Opus alone, 4 more attempts (bar A8)** | **10 of 48 solved** ($59.60, 1.94M output tokens; solves at attempts 6, 7, 8). The other 38 = `definitive38.json`. | "Survived 4" is not Opus-proof: a fifth fall to 4 more attempts. This matches E2 (18/160) and E8 (12/24). |
+| 27 | Protocol solves after round 3 | P 3, S 3, F 1. **All 3 are among O's 10.** P∪S vs O: only protocol 0, only O 7 (p = 0.016). Round 4: (pending) | On the 38 Opus-proof theorems: 0 after 3 rounds |
+| 28 | Cost | coach $55.75 for 3 solves (rounds 1–3) vs O $59.60 for 10 | Not cheaper per solve on this set |
+| 29 | Exploration control (25 items Opus proved after reading the prover's attempts) | Opus proves 23 of 25 again without the exploration | Reading the exploration rarely mattered at the item level |
+| 30 | Diagnosis on the 38 (after the round-4 coach) | 466 plan nodes, 71 proved by a prover; coach: 220 splits, 32 own proofs, 53 failures; 3 theorems never got a valid split; trees reach depth 4 | Plan steps were fixed (no re-route); a dependency-regex bug lost t5's round-1 split |
+| — | Audit / bar B on the 3 solves | strict audit 7/7 arm-solves pass; bar B: Opus re-proves all pieces of t3 and t34 (pass); t27 re-proved pieces do not compile together | Not beyond B |
+
+**Lesson (the user, 30 Dec 18:00).** Test ONLY on theorems already shown beyond Opus at the strongest bar measured (now: 8 attempts). Run the Opus filter first and the protocol second, never in parallel. v3 (`PREREG_ADAPT3.md`) runs on the 38 only.
+
+**Caveat on every bar-A result for det1 (found by the v3 review).** The coach and provers saw a library-wide lemma list (`T.libtext`, det1 only). Opus-alone attempts (baseline, E2, E8, v2 O) saw only same-region search. So for det1, "Opus alone fails" was measured with less lemma information than the protocol had. This affects E8 (#13: 11 of its 12 beyond-A8 theorems are det1) and the 10 det1 theorems in the 38. v3's matched-dollar control gives Opus alone both lists.
+
 ## 8. What all of this says together
 
 **Claim 1: Opus + plan + prover proves things Opus alone cannot, even with retries (bar A).** Supported, repeatedly:

@@ -1,0 +1,465 @@
+[
+{
+"tid": 0,
+"run": "det1",
+"key": "New/Determinant/AuxiliaryForms/LastPath.lean::lastPathKernel_omega_lastPathEdgeDatum",
+"name": "lastPathKernel_omega_lastPathEdgeDatum",
+"steps": [
+"lastPathKernel_omega_lastPathEdgeDatum_step1",
+"lastPathKernel_omega_lastPathEdgeDatum_step2",
+"lastPathKernel_omega_lastPathEdgeDatum_step3",
+"lastPathKernel_omega_lastPathEdgeDatum_step4"
+]
+},
+{
+"tid": 1,
+"run": "det1",
+"key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::dualHook_mul_exp_le",
+"name": "dualHook_mul_exp_le",
+"steps": [
+"dualHook_mul_exp_le_step1",
+"dualHook_mul_exp_le_step2",
+"dualHook_mul_exp_le_step3",
+"dualHook_mul_exp_le_step4",
+"dualHook_mul_exp_le_step5",
+"dualHook_mul_exp_le_step6",
+"dualHook_mul_exp_le_step7"
+]
+},
+{
+"tid": 2,
+"run": "det1",
+"key": "New/Determinant/Chain/ChainNorms.lean::exists_conj_modKernel_leftPair_eq",
+"name": "exists_conj_modKernel_leftPair_eq",
+"steps": [
+"exists_conj_modKernel_leftPair_eq_step1",
+"exists_conj_modKernel_leftPair_eq_step2",
+"exists_conj_modKernel_leftPair_eq_step3",
+"exists_conj_modKernel_leftPair_eq_step4"
+]
+},
+{
+"tid": 4,
+"run": "det1",
+"key": "New/Determinant/Exchange/TheoremForPartners.lean::exists_equalRankThetaRatio_add_plane",
+"name": "exists_equalRankThetaRatio_add_plane",
+"steps": [
+"exists_equalRankThetaRatio_add_plane_step1",
+"exists_equalRankThetaRatio_add_plane_step2",
+"exists_equalRankThetaRatio_add_plane_step3",
+"exists_equalRankThetaRatio_add_plane_step4",
+"exists_equalRankThetaRatio_add_plane_step5"
+]
+},
+{
+"tid": 5,
+"run": "det1",
+"key": "New/Determinant/AuxiliaryForms/FirstPath.lean::map_transposedChain_le_gridLevelForms",
+"name": "map_transposedChain_le_gridLevelForms",
+"steps": [
+"map_transposedChain_le_gridLevelForms_step1",
+"map_transposedChain_le_gridLevelForms_step2",
+"map_transposedChain_le_gridLevelForms_step3",
+"map_transposedChain_le_gridLevelForms_step4"
+]
+},
+{
+"tid": 6,
+"run": "det1",
+"key": "New/Determinant/Exchange/TheoremForPartners.lean::neg_mem_flipSpace_Gamma_iff",
+"name": "neg_mem_flipSpace_Gamma_iff",
+"steps": [
+"neg_mem_flipSpace_Gamma_iff_step1",
+"neg_mem_flipSpace_Gamma_iff_step2",
+"neg_mem_flipSpace_Gamma_iff_step3",
+"neg_mem_flipSpace_Gamma_iff_step4"
+]
+},
+{
+"tid": 7,
+"run": "det1",
+"key": "New/Determinant/Exchange/TheoremForPartners.lean::integral_thetaOnRealData_eq_zero",
+"name": "integral_thetaOnRealData_eq_zero",
+"steps": [
+"integral_thetaOnRealData_eq_zero_step1",
+"integral_thetaOnRealData_eq_zero_step2",
+"integral_thetaOnRealData_eq_zero_step3",
+"integral_thetaOnRealData_eq_zero_step4"
+]
+},
+{
+"tid": 8,
+"run": "det1",
+"key": "New/Determinant/Exchange/TheoremForPartners.lean::exchange_of_matches",
+"name": "exchange_of_matches",
+"steps": [
+"exchange_of_matches_step1",
+"exchange_of_matches_step2",
+"exchange_of_matches_step3",
+"exchange_of_matches_step4",
+"exchange_of_matches_step5",
+"exchange_of_matches_step6",
+"exchange_of_matches_step7"
+]
+},
+{
+"tid": 10,
+"run": "det1",
+"key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::weylNormSq_lastPathConjDelta_le",
+"name": "weylNormSq_lastPathConjDelta_le",
+"steps": [
+"weylNormSq_lastPathConjDelta_le_step1",
+"weylNormSq_lastPathConjDelta_le_step2",
+"weylNormSq_lastPathConjDelta_le_step3",
+"weylNormSq_lastPathConjDelta_le_step4"
+]
+},
+{
+"tid": 11,
+"run": "det1",
+"key": "New/Determinant/Chain/TriangleLifts.lean::Exchange.modTransposedLift_eq_sum",
+"name": "Exchange.modTransposedLift_eq_sum",
+"steps": [
+"modTransposedLift_eq_sum_step1",
+"modTransposedLift_eq_sum_step2",
+"modTransposedLift_eq_sum_step3",
+"modTransposedLift_eq_sum_step4",
+"modTransposedLift_eq_sum_step5"
+]
+},
+{
+"tid": 12,
+"run": "det2",
+"key": "New/Determinant/Exchange/ConeImage.lean::thetaLarge_realPairWeil",
+"name": "thetaLarge_realPairWeil",
+"steps": [
+"thetaLarge_realPairWeil_step1",
+"thetaLarge_realPairWeil_step2",
+"thetaLarge_realPairWeil_step3"
+]
+},
+{
+"tid": 14,
+"run": "det2",
+"key": "New/Determinant/Exchange/StableSpacesStandardData.lean::New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+"name": "New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+"steps": [
+"apply_eq_zero_of_areMatched_step1",
+"apply_eq_zero_of_areMatched_step2",
+"apply_eq_zero_of_areMatched_step3"
+]
+},
+{
+"tid": 15,
+"run": "det2",
+"key": "New/Determinant/Exchange/LargeTriple.lean::thetaOnRealData_mul_real",
+"name": "thetaOnRealData_mul_real",
+"steps": [
+"thetaOnRealData_mul_real_step1",
+"thetaOnRealData_mul_real_step2",
+"thetaOnRealData_mul_real_step3"
+]
+},
+{
+"tid": 17,
+"run": "det2",
+"key": "New/Determinant/Exchange/RealVectors.lean::IsWittBump.isPeriodIdentity",
+"name": "IsWittBump.isPeriodIdentity",
+"steps": [
+"isPeriodIdentity_step1",
+"isPeriodIdentity_step2",
+"isPeriodIdentity_step3",
+"isPeriodIdentity_step4",
+"isPeriodIdentity_step5",
+"isPeriodIdentity_step6"
+]
+},
+{
+"tid": 18,
+"run": "det2",
+"key": "New/Determinant/AuxiliaryForms/PathData.lean::gridSpace_subdiag",
+"name": "gridSpace_subdiag",
+"steps": [
+"gridSpace_subdiag_step1",
+"gridSpace_subdiag_step2",
+"gridSpace_subdiag_step3",
+"gridSpace_subdiag_step4"
+]
+},
+{
+"tid": 19,
+"run": "det2",
+"key": "New/Determinant/Exchange/LargeTriple.lean::hasIntegrableTerms_localDatum_of_eq_stdDatum",
+"name": "hasIntegrableTerms_localDatum_of_eq_stdDatum",
+"steps": [
+"hasIntegrableTerms_localDatum_of_eq_stdDatum_step1",
+"hasIntegrableTerms_localDatum_of_eq_stdDatum_step2",
+"hasIntegrableTerms_localDatum_of_eq_stdDatum_step3"
+]
+},
+{
+"tid": 20,
+"run": "det2",
+"key": "New/Determinant/Exchange/ConeImage.lean::exists_coneIntegrand_eq_smul",
+"name": "exists_coneIntegrand_eq_smul",
+"steps": [
+"exists_coneIntegrand_eq_smul_step1",
+"exists_coneIntegrand_eq_smul_step2",
+"exists_coneIntegrand_eq_smul_step3",
+"exists_coneIntegrand_eq_smul_step4"
+]
+},
+{
+"tid": 21,
+"run": "det2",
+"key": "New/Determinant/Exchange/LargeTriple.lean::thetaOnRealData_boxProd_eq_mul",
+"name": "thetaOnRealData_boxProd_eq_mul",
+"steps": [
+"thetaOnRealData_boxProd_eq_mul_step1",
+"thetaOnRealData_boxProd_eq_mul_step2",
+"thetaOnRealData_boxProd_eq_mul_step3",
+"thetaOnRealData_boxProd_eq_mul_step4",
+"thetaOnRealData_boxProd_eq_mul_step5"
+]
+},
+{
+"tid": 22,
+"run": "det2",
+"key": "New/Determinant/Exchange/LargeTriple.lean::thetaTerm_stdRowDatum_mul_of_mem_stdLevel",
+"name": "thetaTerm_stdRowDatum_mul_of_mem_stdLevel",
+"steps": [
+"thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1",
+"thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2",
+"thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3"
+]
+},
+{
+"tid": 23,
+"run": "det2",
+"key": "New/Determinant/Chain/Moduli.lean::card_residueRing_twistModulus",
+"name": "card_residueRing_twistModulus",
+"steps": [
+"card_residueRing_twistModulus_step1",
+"card_residueRing_twistModulus_step2",
+"card_residueRing_twistModulus_step3"
+]
+},
+{
+"tid": 24,
+"run": "der1",
+"key": "New/Derivatives/FormalGroup/Resolution.lean::pderiv_mem_multiSeriesRing",
+"name": "pderiv_mem_multiSeriesRing",
+"steps": [
+"pderiv_mem_multiSeriesRing_step1",
+"pderiv_mem_multiSeriesRing_step2",
+"pderiv_mem_multiSeriesRing_step3",
+"pderiv_mem_multiSeriesRing_step4"
+]
+},
+{
+"tid": 25,
+"run": "der1",
+"key": "New/Derivatives/Field/PrimeDecomposition.lean::map_differentIdeal_eq_span_sqrtNegDInE",
+"name": "map_differentIdeal_eq_span_sqrtNegDInE",
+"steps": [
+"map_differentIdeal_eq_span_sqrtNegDInE_step1",
+"map_differentIdeal_eq_span_sqrtNegDInE_step2",
+"map_differentIdeal_eq_span_sqrtNegDInE_step3"
+]
+},
+{
+"tid": 26,
+"run": "der1",
+"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::exists_negLogTheta_frobenius_congruence",
+"name": "exists_negLogTheta_frobenius_congruence",
+"steps": [
+"exists_negLogTheta_frobenius_congruence_step1",
+"exists_negLogTheta_frobenius_congruence_step2",
+"exists_negLogTheta_frobenius_congruence_step3",
+"exists_negLogTheta_frobenius_congruence_step4",
+"exists_negLogTheta_frobenius_congruence_step5"
+]
+},
+{
+"tid": 28,
+"run": "der1",
+"key": "New/Derivatives/Field/PrimeDecomposition.lean::star_sqrtNegDInE",
+"name": "star_sqrtNegDInE",
+"steps": [
+"star_sqrtNegDInE_step1",
+"star_sqrtNegDInE_step2",
+"star_sqrtNegDInE_step3"
+]
+},
+{
+"tid": 29,
+"run": "der1",
+"key": "New/Derivatives/Vacuum/TightFrames.lean::resolutionLinearForm_realImage",
+"name": "resolutionLinearForm_realImage",
+"steps": [
+"resolutionLinearForm_realImage_step1",
+"resolutionLinearForm_realImage_step2",
+"resolutionLinearForm_realImage_step3"
+]
+},
+{
+"tid": 30,
+"run": "der1",
+"key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_mul_coeff_negLogTheta_le_one",
+"name": "norm_piPrime_mul_coeff_negLogTheta_le_one",
+"steps": [
+"norm_piPrime_mul_coeff_negLogTheta_le_one_step1",
+"norm_piPrime_mul_coeff_negLogTheta_le_one_step2",
+"norm_piPrime_mul_coeff_negLogTheta_le_one_step3",
+"norm_piPrime_mul_coeff_negLogTheta_le_one_step4"
+]
+},
+{
+"tid": 31,
+"run": "der1",
+"key": "New/Derivatives/Field/PrimeDecomposition.lean::apply_Phi_eq_Phi_placePerm",
+"name": "apply_Phi_eq_Phi_placePerm",
+"steps": [
+"apply_Phi_eq_Phi_placePerm_step1",
+"apply_Phi_eq_Phi_placePerm_step2",
+"apply_Phi_eq_Phi_placePerm_step3",
+"apply_Phi_eq_Phi_placePerm_step4",
+"apply_Phi_eq_Phi_placePerm_step5",
+"apply_Phi_eq_Phi_placePerm_step6"
+]
+},
+{
+"tid": 32,
+"run": "der1",
+"key": "New/Derivatives/Vacuum/TightFrames.lean::IsResolutionProduct.norm_iota_apply_le_one",
+"name": "IsResolutionProduct.norm_iota_apply_le_one",
+"steps": [
+"norm_iota_apply_le_one_step1",
+"norm_iota_apply_le_one_step2",
+"norm_iota_apply_le_one_step3"
+]
+},
+{
+"tid": 36,
+"run": "con1",
+"key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::normalizingAvatar_eq_of_isFrob_inv",
+"name": "normalizingAvatar_eq_of_isFrob_inv",
+"steps": [
+"normalizingAvatar_eq_of_isFrob_inv_step1",
+"normalizingAvatar_eq_of_isFrob_inv_step2",
+"normalizingAvatar_eq_of_isFrob_inv_step3"
+]
+},
+{
+"tid": 37,
+"run": "con1",
+"key": "New/Congruences/LocalLoss/Basic.lean::notMem_bPlaces_of_short_arc",
+"name": "notMem_bPlaces_of_short_arc",
+"steps": [
+"notMem_bPlaces_of_short_arc_step1",
+"notMem_bPlaces_of_short_arc_step2",
+"notMem_bPlaces_of_short_arc_step3"
+]
+},
+{
+"tid": 39,
+"run": "con1",
+"key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::New.Data.TameChar.tamePart_eq_one_of_isChosen",
+"name": "New.Data.TameChar.tamePart_eq_one_of_isChosen",
+"steps": [
+"tamePart_eq_one_of_isChosen_step1",
+"tamePart_eq_one_of_isChosen_step2",
+"tamePart_eq_one_of_isChosen_step3"
+]
+},
+{
+"tid": 40,
+"run": "con1",
+"key": "New/Congruences/FirstOrder/TiedTraces.lean::heckeAction_mul_norm_mul_eq_zero",
+"name": "heckeAction_mul_norm_mul_eq_zero",
+"steps": [
+"heckeAction_mul_norm_mul_eq_zero_step1",
+"heckeAction_mul_norm_mul_eq_zero_step2",
+"heckeAction_mul_norm_mul_eq_zero_step3"
+]
+},
+{
+"tid": 41,
+"run": "con1",
+"key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::avatar_conjGal_mul_avatar",
+"name": "avatar_conjGal_mul_avatar",
+"steps": [
+"avatar_conjGal_mul_avatar_step1",
+"avatar_conjGal_mul_avatar_step2",
+"avatar_conjGal_mul_avatar_step3",
+"avatar_conjGal_mul_avatar_step4",
+"avatar_conjGal_mul_avatar_step5",
+"avatar_conjGal_mul_avatar_step6"
+]
+},
+{
+"tid": 42,
+"run": "con1",
+"key": "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean::exists_norm_apply_eq_smul",
+"name": "exists_norm_apply_eq_smul",
+"steps": [
+"exists_norm_apply_eq_smul_step1",
+"exists_norm_apply_eq_smul_step2",
+"exists_norm_apply_eq_smul_step3"
+]
+},
+{
+"tid": 43,
+"run": "con1",
+"key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::isRepOfType_of_hasProductLabel",
+"name": "isRepOfType_of_hasProductLabel",
+"steps": [
+"isRepOfType_of_hasProductLabel_step1",
+"isRepOfType_of_hasProductLabel_step2",
+"isRepOfType_of_hasProductLabel_step3",
+"isRepOfType_of_hasProductLabel_step4",
+"isRepOfType_of_hasProductLabel_step5",
+"isRepOfType_of_hasProductLabel_step6"
+]
+},
+{
+"tid": 44,
+"run": "con1",
+"key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::IsRepOfType.twist_avatar",
+"name": "IsRepOfType.twist_avatar",
+"steps": [
+"twist_avatar_step1",
+"twist_avatar_step2",
+"twist_avatar_step3",
+"twist_avatar_step4"
+]
+},
+{
+"tid": 46,
+"run": "con1",
+"key": "New/Congruences/FirstOrder/TateTwistCocycles.lean::add_conjGal_mem_evenClasses",
+"name": "add_conjGal_mem_evenClasses",
+"steps": [
+"add_conjGal_mem_evenClasses_step1",
+"add_conjGal_mem_evenClasses_step2",
+"add_conjGal_mem_evenClasses_step3",
+"add_conjGal_mem_evenClasses_step4",
+"add_conjGal_mem_evenClasses_step5",
+"add_conjGal_mem_evenClasses_step6",
+"add_conjGal_mem_evenClasses_step7"
+]
+},
+{
+"tid": 47,
+"run": "con1",
+"key": "New/Congruences/LocalLoss/Basic.lean::eq_of_complexEmbeddingOf_localChart_eq",
+"name": "eq_of_complexEmbeddingOf_localChart_eq",
+"steps": [
+"eq_of_complexEmbeddingOf_localChart_eq_step1",
+"eq_of_complexEmbeddingOf_localChart_eq_step2",
+"eq_of_complexEmbeddingOf_localChart_eq_step3",
+"eq_of_complexEmbeddingOf_localChart_eq_step4",
+"eq_of_complexEmbeddingOf_localChart_eq_step5"
+]
+}
+]
