@@ -1,0 +1,12 @@
+{"arm": "C", "tid": 6, "round": 1, "how": "assembly r1", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "B", "tid": 6, "round": 1, "how": "assembly r1", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "A", "tid": 6, "round": 1, "how": "assembly r1", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 21, "round": 2, "how": "assembly r1", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 38, "round": 5, "how": "direct", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 33, "round": 3, "how": "direct", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "A", "tid": 33, "round": 3, "how": "assembly r3", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "B", "tid": 21, "round": 5, "how": "assembly r1", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 2, "round": 2, "how": "assembly r2", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "A", "tid": 2, "round": 2, "how": "assembly r2", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 14, "round": 5, "how": "assembly r4", "ok": true, "why": [], "sorry_via_ladder": []}
+{"arm": "C", "tid": 19, "round": 5, "how": "assembly r4", "ok": true, "why": [], "sorry_via_ladder": []}

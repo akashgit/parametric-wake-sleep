@@ -31,3 +31,14 @@ E r3 t11 __target__: 0/288
 E r3 t23 __target__: 0/288
 practice E r3: 18 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
 practice E r3: 20 items over 20 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+E r3 t37 __target__: 0/288
+E r3 t39 __target__: 0/288
+E r3 t33 __target__: 0/224
+E r3 t29 __target__: 0/288
+E r3 t35 __target__: 0/288
+E r3 t31 __target__: 0/288
+E r3 t34 __target__: 0/288
+PRACTICE DONE E 3
+E r3 t19 __target__: 0/288
+E r3 t7 __target__: 0/160
+PRACTICE DONE E 3

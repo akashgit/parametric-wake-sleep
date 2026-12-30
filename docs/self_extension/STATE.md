@@ -3,8 +3,15 @@
 This is the single source of truth for the active work. The running log with every detail is `LEAP.md` (same folder).
 `docs/RESUME.md` and `scripts/resume.sh` describe the **older** experiments (H12/H13, skills models). **Do not run resume.sh**: it would relaunch obsolete jobs.
 
-## −1. RESUME HERE (29 Dec 2026; live state updated 13:00 EST by the Mac clock — earlier "13:00/13:30" labels in HANDOFF were an hour ahead)
+## −1. RESUME HERE (30 Dec 2026, 06:15 EST)
 **New session? Read `HANDOFF.md` (same folder) first**: setup, minicloud, servers, watchers, gotchas, and the plan.
+
+**LIVE STATE (30 Dec, 06:15 EST; supersedes everything below). Overnight results in plain words: `MORNING_2026-12-30.md` (same folder).**
+- **Adaptive practice protocol, first full run** (`scripts/analysis/adaptive.py`, driver `scripts/adaptive_run.sh NAME FROM TO`, state `runs/bp/adapt/tonight/`): 40 never-solved, Opus-stuck single-open-step targets; 4 coaching rounds plus 1 practice-only round. Solved: C (adaptive lemmas, untrained prover) 7, A (adaptive + LoRA on own proofs) 3, B (frozen round-1 lemmas + LoRA) 2, E (same attempts on the target) 0. All 12 solves pass the strict audit (real prefix, `#print axioms` clean). None is beyond Opus with the plan: 4 fall to Opus with 4 more attempts, and t2 and t21 fall to Opus proving the plan's lemmas (t38 too: Opus proves its 12 lemmas). Training made the prover narrower on hard items (round 5: 7 to 0 lemmas for untrained, p = 0.02). The coach rewrites plans instead of splitting the blocking lemma (blocking lemmas per target flat at ~1.7).
+- **Long sessions** (`session_pilot.py`, `session_analysis.py`): retrying in context beats offloading without feedback, 37:8 on later first tries (406 paired steps). Side branch + 4-line lesson ≥ retry (17:9, p = 0.17), with a third less main context, but 35% more cost.
+- **Next (proposed, to discuss with the user):** (1) a tree-search coach that keeps proved lemmas and recursively splits only the blocking lemma; (2) an "Opus coaches itself" control; (3) adapter recipe with replay/diversity, or no training; (4) stronger "beyond Opus" target bar (≥ 6 attempts, fresh conversations) before selecting targets; (5) lessons into the small prover vs Opus's notes.
+- **Infra lessons (in LEAP):** never start a second `tun.sh` loop for a port (it hammers the minic gateway, which then rate-limits every ssh); the driver reads adapters from the server's model list and aborts instead of falling back.
+- Opus: experiments $1002+ of the $1018.55 cap (the user's $200 for the night ≈ spent); total incl. chat ~$1150. **Ask the user before any further Opus spend.**
 
 **LIVE STATE (29 Dec, 16:30 EST; supersedes the "Running at checkpoint" and "Next steps" paragraphs below).**
 - **E8 final:** 1 of 24 system theorems is beyond every Opus control (der1 `coe_sqrtNegDInE`, proved by the frozen and retrieval arms). Opus alone with ≤ 8 rounds gets 12/24; Opus proving its own ladder gets 21/24; together 23/24. All 28 Opus control successes pass the strict audit (`audit_system.py RUN --beyond`, arms opus8 / opusL in `audit_system.jsonl`). So decomposition is what extends Opus; the apprentice has not yet been shown to add capability beyond Opus.

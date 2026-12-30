@@ -1,0 +1,6 @@
+solve B r3: 1 targets solved so far
+solve E r3: 0 targets solved so far
+SOLVED A r3 t33 atRealPlace_inv_sum_mul_fromRows_step5 via assembly r3
+solve A r3: 3 targets solved so far
+SOLVED C r3 t33 atRealPlace_inv_sum_mul_fromRows_step5 via direct
+solve C r3: 4 targets solved so far

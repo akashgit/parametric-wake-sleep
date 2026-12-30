@@ -325,3 +325,10 @@ C r3 t31 isConjSelfDual_of_attached_step4_r1_3: 0/32
 C r3 t30 norm_pow_sub_conj_partner_le_step3_r3_1: 0/32
 C r3 t39 tamePart_eq_one_of_isChosen_step3_r3_1: 0/32
 practice C r3: 331 items over 40 targets, models ['bpc3@8325', 'bpc3@8308', 'bpc3@8301', 'bpc3@8332', 'bpc3@8336']
+C r3 t39 tamePart_eq_one_of_isChosen_step3_r1_3: 0/32
+C r3 t39 tamePart_eq_one_of_isChosen_step3_r2_4: 0/32
+C r3 t39 tamePart_eq_one_of_isChosen_step3_r2_3: 0/32
+C r3 t36 lowerChainAtLevel_injective_step9_r1_3: 0/32
+C r3 t37 gridModulus_one_ideal_step2_r3_3: 0/32
+C r3 t34 __target__: 0/32
+PRACTICE DONE C 3

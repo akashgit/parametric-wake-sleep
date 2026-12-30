@@ -1,0 +1,8 @@
+solve A r5: 3 targets solved so far
+solve E r5: 0 targets solved so far
+SOLVED C r5 t38 entireTheta_zero_step2 via direct
+SOLVED B r5 t21 gridSpace_diag_step4 via assembly r1
+solve B r5: 2 targets solved so far
+SOLVED C r5 t14 dvd_sum_pow_mul_of_root_dvd_step1 via assembly r4
+SOLVED C r5 t19 continuous_cyclotomicInv_step4 via assembly r4
+solve C r5: 7 targets solved so far

@@ -69,3 +69,14 @@ Experiments P0–P3 are in `HANDOFF.md` §2:
 ## Main contribution (the user, 29 Dec 20:15): an adaptive practice protocol
 The contribution is the protocol: Opus watches where the small prover is stuck and keeps changing what it practises (it splits steps, writes warm-up variants, restates or reroutes the ladder), so that practice makes continuous progress. The key question is how to design practice so that it really makes progress. Today's results set the baselines. Static practice makes reachable steps reliable but does not get past the prover's limit on never-solved steps. One fixed Opus breakdown (teach2) left most stuck steps unsolved. Experiment design: HANDOFF §2 P4 (adaptive + practice vs static + practice vs adaptive without training vs Opus alone at the same budget).
 
+
+### First full test of the protocol (30 Dec night; details in `MORNING_2026-12-30.md`)
+- **Result.** 40 targets, 4 coaching rounds + 1 practice-only round. Solved: adaptive lemmas + untrained prover 7; adaptive + LoRA on own proofs 3; frozen round-1 lemmas + LoRA 2; the same attempts on the target 0. All 12 solves pass the strict audit.
+- **What it supports.** Opus's re-planning is what makes progress. Repeated sampling on the target alone solves nothing; a frozen plan solves little.
+- **What it does not support (yet).** "Beyond Opus": every solve falls either to Opus with 4 more attempts or to Opus proving the plan's lemmas. Also not "practice in weights helps": the LoRA made the prover narrower on hard lemmas (7 to 0 in round 5).
+- **Design changes before the next run.**
+  - The coach keeps proved lemmas and recursively splits only the blocking lemma (tree search), instead of rewriting the plan each round.
+  - Add an "Opus coaches itself" control.
+  - Select targets that survive 6+ Opus attempts in fresh conversations.
+  - Adapter: replay plus diversity, or none.
+- **Paper framing if the next run looks the same.** "Opus decomposes; cheap provers do the leaf work; the decomposition, not the weights, is what extends reach." Context offloading is the second claim: the side-branch + lesson result shows the knowledge from failures can be passed back in 4 lines, keeping the main context a third smaller at equal accuracy.

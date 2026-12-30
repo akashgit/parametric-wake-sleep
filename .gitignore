@@ -81,3 +81,4 @@ runs/bp/p1/logs/
 runs/bp/ttt/*/data/
 runs/bp/adapt/*/data/
 runs/bp/adapt/*/res.pre_*.jsonl
+runs/bp/adapt/*/opusctrl.pre_*.jsonl

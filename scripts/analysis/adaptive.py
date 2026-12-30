@@ -212,6 +212,8 @@ def report(tid, x, nm, c):
 
 
 if MODE == "coach":
+    if os.path.exists(f"{D}/skip_coach_{R}"):        # budget: a practice-only round on the previous curriculum (no new lemmas)
+        print(f"COACH SKIPPED for round {R} ({D}/skip_coach_{R} exists): practice continues on the round-{R - 1} curriculum", flush=True); sys.exit()
     c = curr(); done_A = solved("A", R - 1); TG = targets()
     def one(x):
         tid = x["tid"]
@@ -383,17 +385,21 @@ if MODE == "data":
 
 # ---------------------------------------------------------------- Opus alone on targets A solved
 if MODE == "opusctrl":
-    c = curr(); solA = solved("A", 99); done = {x["tid"] for x in jl(f"{D}/opusctrl.jsonl")}
+    c = curr(); done = {x["tid"] for x in jl(f"{D}/opusctrl.jsonl")}
+    solA = {}                                   # every target any trained/adaptive arm solved (A first, then C, then B), with that arm
+    for arm_ in ("B", "C", "A"): solA.update({t: dict(v, arm=arm_) for t, v in solved(arm_, 99).items()})
     def one(x):
         tid = x["tid"]
         if tid not in solA or tid in done: return
-        lib, ctx, nm, stmt = tinfo(x); rec = dict(tid=tid, step=x["step"])
+        lib, ctx, nm, stmt = tinfo(x); rec = dict(tid=tid, step=x["step"], arm=solA[tid]["arm"], how=solA[tid]["how"])
         m = B.opus_task(dict(name=nm, stmt=stmt), ctx, lib, 2)
         if not m.get("ok"): m2 = B.opus_task(dict(name=nm, stmt=stmt), ctx, lib, 4); m = m2 if m2.get("ok") else m
         rec["direct_ok"] = bool(m.get("ok"))
-        how = solA[tid]["how"]; cc = arm_curr("A", tid, c)
-        if how.startswith("assembly"):          # Opus proves the lemmas its own winning proof uses (2 attempts each), then the same assembly
-            asm = next(a["proof"] for a in cc["asm"] if "assembly r%d" % a["round"] == how)
+        how = solA[tid]["how"]; cc = arm_curr(solA[tid]["arm"], tid, c)
+        if how.startswith("assembly") or how == "direct":   # Opus proves the lemmas the winning proof uses (2 attempts each), then the same final proof
+            if how == "direct":                 # the prover's own proof of the target (with proved lemmas in context), from the solved file
+                sd = [B.split_decl(b_) for b_ in B.blocks(solA[tid]["src"].strip("\n")) if B.split_decl(b_)]; asm = sd[-1][2]
+            else: asm = next(a["proof"] for a in cc["asm"] if "assembly r%d" % a["round"] == how)
             need = [l for l in cc["lemmas"] if re.search(r"\b" + re.escape(l["name"]) + r"\b", asm)]; prf = {}
             for l in need:
                 mm = B.opus_task(dict(name=l["name"], stmt=l["stmt"]), item_ctx(ctx, cc["lemmas"], l["name"], set(prf)), lib, 2)
@@ -412,6 +418,57 @@ if MODE == "opusctrl":
 
 
 # ---------------------------------------------------------------- report
+if MODE == "audit":
+    """Strict audit of every solved target, independent of `solve`: compile after the REAL file prefix (the development's own proofs),
+    with only the ladder's earlier steps as `sorry`; then `#print axioms` for every declaration of the solution. A declaration may
+    depend on sorryAx only if it (transitively) uses one of those earlier ladder steps; also no banned token, statements unchanged."""
+    STD = {"propext", "Classical.choice", "Quot.sound"}; c = curr(); seen = set(); out = []
+    def one(x):
+        tid = x["tid"]; tg = next(y for y in targets() if y["tid"] == tid); Dd = run_data(tg["run"]); t = Dd["TK"][tg["key"]]
+        r = Dd["L"][tg["key"]]; i = tg["idx"]; nm, stmt = r["steps"][i]; early = [n for n, _ in r["steps"][:i]]
+        Bl = B.blocks(open(os.path.join(B.GRH_LOCAL, t["file"])).read()); real = "\n\n".join(Bl[:t["idx"]]); m = T.DOC_END.search(real)
+        real = real[:m.start()] if m else real
+        head = real + ("\n\n" + "\n\n".join(s_ + " := by\n  sorry" for _, s_ in r["steps"][:i]) if i else "") + "\n\n"
+        src = x["src"].strip("\n"); why = []
+        decls = [B.split_decl(b) for b in B.blocks(src) if B.split_decl(b)]
+        names = [re.search(r"(?:theorem|lemma)\s+(\S+)", d[0]).group(1) for d in decls]
+        nz = lambda q: re.sub(r"\s+", " ", re.sub(r"/--.*?-/", "", q, flags=re.S)).strip()
+        if names[-1] != nm or nz(decls[-1][0] + decls[-1][1]) != nz(stmt):
+            why.append("target statement differs")
+        cl = {l["name"]: l["stmt"] for l in arm_curr(x["arm"], tid, c)["lemmas"]}
+        for n_, d in zip(names[:-1], decls[:-1]):
+            if n_ not in cl: why.append(f"undeclared lemma {n_}")
+            elif nz(d[0] + d[1]) != nz(cl[n_]): why.append(f"lemma {n_} statement differs")
+        if B.S.BANNED.search(B.S.strip_comments(src)): why.append("banned token")
+        rc, o = B.lean(head + src + "\n\n" + "".join(f"#print axioms {n_}\n" for n_ in names))
+        first = head.count("\n") + 1; errs = [e.group(0) for e in re.finditer(r":(\d+):\d+: error[^\n]*", o) if int(e.group(1)) >= first]
+        sor = [q for q in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", o) if int(q.group(1)) >= first]
+        if o.startswith("error:"): why.append("INFRA " + o[:100])
+        if errs: why.append("compile: " + errs[0][:200])
+        if sor: why.append(f"{len(sor)} sorry warnings in the solution")
+        axl = re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", o)
+        ax = {}
+        for n_, a_ in axl:                           # printed names may carry the file's namespace: key by the declared (short) name
+            for m_ in names:
+                if n_ == m_ or n_.endswith("." + m_): ax[m_] = {a.strip() for a in a_.split(",") if a.strip()}
+        if not axl: why.append("raw: " + " | ".join(l_ for l_ in o.splitlines() if "axiom" in l_)[:300])
+        taint = set(early)
+        for n_, d in zip(names, decls):
+            uses = {u for u in taint if re.search(r"(?<![\w.])" + re.escape(u) + r"(?![\w'])", d[2])}
+            if uses: taint.add(n_)
+            a_ = ax.get(n_)
+            if a_ is None: why.append(f"no axioms output for {n_}"); continue
+            if a_ - STD - {"sorryAx"}: why.append(f"{n_}: non-standard axioms {sorted(a_ - STD - {'sorryAx'})}")
+            if "sorryAx" in a_ and n_ not in taint: why.append(f"{n_} depends on sorryAx without using an earlier ladder step (a silent sorry)")
+        rec = dict(arm=x["arm"], tid=tid, round=x["round"], how=x["how"], ok=not why, why=why, sorry_via_ladder=sorted(n_ for n_ in names if n_ in taint and "sorryAx" in ax.get(n_, set())))
+        W("audit.jsonl", rec); print("AUDIT", x["arm"], tid, x["how"], "ok" if not why else "FAIL " + "; ".join(why)[:300], flush=True)
+    jobs = []
+    for x in jl(f"{D}/solved.jsonl"):
+        if x["solved"] and (x["arm"], x["tid"]) not in seen: seen.add((x["arm"], x["tid"])); jobs.append(x)
+    with cf.ThreadPoolExecutor(B.arg("--par", 6)) as ex: list(ex.map(one, jobs))
+    sys.exit()
+
+
 if MODE == "report":
     TG = targets(); c = curr(); rounds = sorted({x["round"] for x in jl(f"{D}/res.jsonl")}) or [0]; last = rounds[-1]
     print(f"{len(TG)} targets; rounds {rounds}")

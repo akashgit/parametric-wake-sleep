@@ -43,3 +43,99 @@ serving 4 adapters on GPU 4 :8343
 01:50 RESTART from round 3 (round-3 A/B had run on plain bpc3: ssh rate limit broke the adapter lookup; their records removed, backup res.pre_r3fix.jsonl)
 01:50 === round 3: coach
 01:50 round 3: A uses A_2, B uses B_2
+02:47 round 3: practice done; solving
+solve B r3: 1 targets solved so far
+solve E r3: 0 targets solved so far
+SOLVED A r3 t33 atRealPlace_inv_sum_mul_fromRows_step5 via assembly r3
+solve A r3: 3 targets solved so far
+SOLVED C r3 t33 atRealPlace_inv_sum_mul_fromRows_step5 via direct
+solve C r3: 4 targets solved so far
+02:47 round 3: training adapters
+data A r3: 694 training pairs
+data B r3: 228 training pairs
+==> /scratch/bp/adapt/tonight/train_A_3.log <==
+A_3 examples 694 x1 steps 696 last-epoch loss 0.011 1194s
+TTT DONE
+
+==> /scratch/bp/adapt/tonight/train_B_3.log <==
+B_3 examples 228 x1 steps 228 last-epoch loss 0.012 399s
+TTT DONE
+03:11 round 3: restarting adapter servers
+serving 6 adapters on GPU 0 :8340
+serving 6 adapters on GPU 1 :8341
+serving 6 adapters on GPU 3 :8342
+serving 6 adapters on GPU 4 :8343
+03:13 round 3: adapter servers up (A_3)
+03:13 === round 4: coach
+03:30 round 4: A uses A_3, B uses B_3
+04:07 round 4: practice done; solving
+solve A r4: 3 targets solved so far
+solve C r4: 4 targets solved so far
+solve E r4: 0 targets solved so far
+solve B r4: 1 targets solved so far
+04:07 round 4: training adapters
+data A r4: 931 training pairs
+data B r4: 228 training pairs
+04:15 round 4: restarting adapter servers
+serving 6 adapters on GPU 0 :8340
+serving 6 adapters on GPU 1 :8341
+serving 6 adapters on GPU 3 :8342
+serving 6 adapters on GPU 4 :8343
+04:44 RESTART from round 4 (round-4 training data never reached wsp6: duplicate tunnel loops had triggered the gateway rate limit; fixed)
+04:44 === round 4: coach
+04:44 round 4: A uses A_3, B uses B_3
+04:44 round 4: practice done; solving
+solve A r4: 3 targets solved so far
+solve C r4: 4 targets solved so far
+solve E r4: 0 targets solved so far
+solve B r4: 1 targets solved so far
+solve C r4: 4 targets solved so far
+solve A r4: 3 targets solved so far
+solve B r4: 1 targets solved so far
+solve E r4: 0 targets solved so far
+04:44 round 4: training adapters
+data A r4: 931 training pairs
+data B r4: 228 training pairs
+==> /scratch/bp/adapt/tonight/train_A_4.log <==
+A_4 examples 931 x1 steps 932 last-epoch loss 0.010 1610s
+TTT DONE
+
+==> /scratch/bp/adapt/tonight/train_B_4.log <==
+B_4 examples 228 x1 steps 228 last-epoch loss 0.012 400s
+TTT DONE
+05:11 round 4: restarting adapter servers
+serving 8 adapters on GPU 0 :8340
+serving 8 adapters on GPU 1 :8341
+serving 8 adapters on GPU 3 :8342
+serving 8 adapters on GPU 4 :8343
+05:13 round 4: adapter servers up (A_4)
+05:13 === round 5: coach
+05:13 round 5: A uses A_4, B uses B_4
+05:48 round 5: practice done; solving
+solve A r5: 3 targets solved so far
+solve E r5: 0 targets solved so far
+SOLVED C r5 t38 entireTheta_zero_step2 via direct
+SOLVED B r5 t21 gridSpace_diag_step4 via assembly r1
+solve B r5: 2 targets solved so far
+SOLVED C r5 t14 dvd_sum_pow_mul_of_root_dvd_step1 via assembly r4
+SOLVED C r5 t19 continuous_cyclotomicInv_step4 via assembly r4
+solve C r5: 7 targets solved so far
+05:50 === DONE rounds 4-5
+40 targets; rounds [1, 2, 3, 4, 5]
+| arm | solved by r1 | solved by r2 | solved by r3 | solved by r4 | solved by r5 | lemmas proved | attempts |
+|---|---|---|---|---|---|---|---|
+| A | 1 | 2 | 3 | 3 | 3 | 399 | 46912 |
+| B | 1 | 1 | 1 | 1 | 2 | 96 | 21888 |
+| C | 1 | 3 | 4 | 4 | 7 | 397 | 46912 |
+| E | 0 | 0 | 0 | 0 | 0 | 0 | 46912 |
+A vs B: only A 2, only B 1, both 1
+A vs C: only A 0, only C 4, both 3
+A vs E: only A 3, only E 0, both 0
+curriculum: 758 valid lemmas, 143 valid proofs of targets over 40 targets
+  A solved 2 der1 span_vacuumRoot_eq_step3 assembly r2
+  A solved 6 der1 summable_smul_X_pow_mul_X_pow_step4 assembly r1
+  A solved 33 det2 atRealPlace_inv_sum_mul_fromRows_step5 assembly r3
+  Opus alone: {'tid': 6, 'step': 'summable_smul_X_pow_mul_X_pow_step4', 'arm': 'A', 'how': 'assembly r1', 'direct_ok': True, 'opus_lemmas': '2/2', 'own_ok': True}
+  Opus alone: {'tid': 2, 'step': 'span_vacuumRoot_eq_step3', 'arm': 'A', 'how': 'assembly r2', 'direct_ok': False, 'opus_lemmas': '4/4', 'own_ok': True}
+  Opus alone: {'tid': 33, 'step': 'atRealPlace_inv_sum_mul_fromRows_step5', 'arm': 'A', 'how': 'assembly r3', 'direct_ok': True, 'opus_lemmas': '5/5', 'own_ok': True}
+  Opus alone: {'tid': 21, 'step': 'gridSpace_diag_step4', 'arm': 'C', 'how': 'assembly r1', 'direct_ok': False, 'opus_lemmas': '2/2', 'own_ok': True}

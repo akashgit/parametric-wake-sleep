@@ -1,0 +1,7 @@
+{"tid": 6, "step": "summable_smul_X_pow_mul_X_pow_step4", "arm": "A", "how": "assembly r1", "direct_ok": true, "opus_lemmas": "2/2", "own_ok": true}
+{"tid": 2, "step": "span_vacuumRoot_eq_step3", "arm": "A", "how": "assembly r2", "direct_ok": false, "opus_lemmas": "4/4", "own_ok": true}
+{"tid": 33, "step": "atRealPlace_inv_sum_mul_fromRows_step5", "arm": "A", "how": "assembly r3", "direct_ok": true, "opus_lemmas": "5/5", "own_ok": true}
+{"tid": 21, "step": "gridSpace_diag_step4", "arm": "C", "how": "assembly r1", "direct_ok": false, "opus_lemmas": "2/2", "own_ok": true}
+{"tid": 14, "step": "dvd_sum_pow_mul_of_root_dvd_step1", "arm": "C", "how": "assembly r4", "direct_ok": true, "opus_lemmas": "5/5", "own_ok": true}
+{"tid": 19, "step": "continuous_cyclotomicInv_step4", "arm": "C", "how": "assembly r4", "direct_ok": true, "opus_lemmas": "11/11", "own_ok": true}
+{"tid": 38, "step": "entireTheta_zero_step2", "arm": "C", "how": "direct", "direct_ok": false, "opus_lemmas": "12/12", "own_ok": true}

@@ -73,6 +73,8 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 - **Budget:** about $0.3–1 of Opus per target per round, so 50 targets × 4 rounds ≈ $60–200. Total spend at the end of 29 Dec is ~$941; ask the user for a number first.
 - **Reuse:** teach2 (Opus sub-ladders), `bpteach.py` practice, `train_bp.py`, `stuck_practice.py`, `step_controls.py`, `session_pilot.py` (token logging; `claude -p` costs are cumulative over resumed sessions).
 
+**P4 first run: DONE (30 Dec night).** Code: `scripts/analysis/adaptive.py` (modes select / coach / practice / copy / solve / data / opusctrl / audit / report), driver `scripts/adaptive_run.sh NAME FROM TO`, watcher `scripts/adaptive_watch.sh NAME STALL MAX`, analysis `scripts/analysis/adaptive_analysis.py NAME`. State: `runs/bp/adapt/tonight/`. A skip file `runs/bp/adapt/NAME/skip_coach_R` makes round R practice-only. Results and next design: `MORNING_2026-12-30.md` and PAPER_PLAN "First full test". Watch-outs that came true: the targets did not survive 4 more Opus attempts (4 of 7 solves), and Opus alone finishes the rest given the plan.
+
 **P3 (later; the user wants it).** Other domains, to test generality.
 
 **Rules that still hold.**
