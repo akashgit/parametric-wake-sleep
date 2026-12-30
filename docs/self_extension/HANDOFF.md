@@ -51,6 +51,28 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 
 **P2. Theorem level.** Assemble every stuck ladder whose stuck steps got cracked, using the apprentice's and Opus's step proofs. Then run the E8 controls on each such theorem: Opus alone up to 8 rounds (Opus's own ladder already failed by construction), and the strict audit (`audit_system.py`; it needs a mode for these records). Each survivor is a theorem beyond Opus, the paper's headline.
 
+**Status at the end of 29 Dec (details in STATE §−1 and LEAP).** P0–P2 are done. P1: practice makes reachable stuck steps near-certain, but without new help from Opus it does not get the small prover past its own limit on never-solved steps (base 3 vs practised 2 of 224 at 128 tries). P2: both assembled theorems turned out not to be beyond Opus (Opus proves all of their steps itself within 6 attempts). Long-session test: offloading failed steps to helpers and returning only their proofs matches retrying in Opus's context at 56% lower cost and 61% less context.
+
+**P4. Adaptive practice protocol: THE MAIN CONTRIBUTION (the user, 29 Dec 20:15). Design and test it in the next session.** Opus acts as a coach. It watches where the small prover is stuck and keeps changing what it practises, round after round, so that it makes continuous progress: it adjusts the ladder. The protocol is the contribution: how do we design practice so that it really makes progress?
+- **Loop**, per stuck target (a step or a theorem):
+  1. The small prover practises on the current targets (N samples each); Lean checks; verified proofs go into its training data; LoRA update once per round, batched over many targets.
+  2. Opus gets a SHORT progress report per target: pass rates, the best failed attempts with Lean's errors, and which sub-steps are solved. Use a short report, not the whole history, so Opus's context stays small (long-session result).
+  3. Opus adjusts: split a failing step further; write easier warm-up variants; restate the step in a more provable form; or switch route (a different ladder). It can also drop targets that are solved or hopeless.
+  4. Repeat for R rounds, or until the target is solved.
+- **Arms** (same targets, equal GPU samples, Opus spend matched where possible):
+  - adaptive + practice (the protocol);
+  - static + practice: one Opus breakdown at the start, never changed (what the rounds did with teach2);
+  - adaptive without training: the same Opus adjustments, but the small prover only samples. This isolates practice in weights from Opus's re-planning;
+  - Opus alone with the same Opus budget (retries and its own ladders): the beyond-Opus control.
+- **Targets:** about 40–60 of the 224 never-solved stuck steps, plus stuck theorems. Pilot on ~5 targets first.
+- **Measures:** targets solved per round (progress curves); how deep in the ladder the small prover succeeds; Opus tokens and context; GPU-hours. Paired tests; strict audit and Opus-alone controls for every claimed success.
+- **Watch-outs:**
+  - Opus may make sub-lemmas so small that it is in effect proving the step itself. Check that Opus alone, with the same breakdown, cannot finish it.
+  - Count transfer separately from reproducing proofs the prover was trained on.
+  - "Opus-stuck" = 2 failed attempts is soft. Prefer targets that also survive 4 more Opus attempts.
+- **Budget:** about $0.3–1 of Opus per target per round, so 50 targets × 4 rounds ≈ $60–200. Total spend at the end of 29 Dec is ~$941; ask the user for a number first.
+- **Reuse:** teach2 (Opus sub-ladders), `bpteach.py` practice, `train_bp.py`, `stuck_practice.py`, `step_controls.py`, `session_pilot.py` (token logging; `claude -p` costs are cumulative over resumed sessions).
+
 **P3 (later; the user wants it).** Other domains, to test generality.
 
 **Rules that still hold.**
