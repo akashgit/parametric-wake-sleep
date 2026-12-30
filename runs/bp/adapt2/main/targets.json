@@ -1,0 +1,1281 @@
+[
+ {
+  "tid": 0,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/LastPath.lean::lastPathKernel_omega_lastPathEdgeDatum",
+  "name": "lastPathKernel_omega_lastPathEdgeDatum",
+  "steps": [
+   "lastPathKernel_omega_lastPathEdgeDatum_step1",
+   "lastPathKernel_omega_lastPathEdgeDatum_step2",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3",
+   "lastPathKernel_omega_lastPathEdgeDatum_step4"
+  ],
+  "open": [
+   "lastPathKernel_omega_lastPathEdgeDatum_step3"
+  ],
+  "tries": {
+   "lastPathKernel_omega_lastPathEdgeDatum_step3": 160
+  },
+  "errs": {
+   "lastPathKernel_omega_lastPathEdgeDatum_step3": [
+    ":545:49: error: unsolved goals",
+    ":545:49: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 1,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::dualHook_mul_exp_le",
+  "name": "dualHook_mul_exp_le",
+  "steps": [
+   "dualHook_mul_exp_le_step1",
+   "dualHook_mul_exp_le_step2",
+   "dualHook_mul_exp_le_step3",
+   "dualHook_mul_exp_le_step4",
+   "dualHook_mul_exp_le_step5",
+   "dualHook_mul_exp_le_step6",
+   "dualHook_mul_exp_le_step7"
+  ],
+  "open": [
+   "dualHook_mul_exp_le_step2"
+  ],
+  "tries": {
+   "dualHook_mul_exp_le_step2": 160
+  },
+  "errs": {
+   "dualHook_mul_exp_le_step2": [
+    ":260:23: error(lean.invalidField): Invalid field `dualHook_le_one`: The environment does not contain `New.Data.dualHook_le_one`, so it is not possible to project the field `dualHook_le_one` from an ex",
+    ":259:21: error(lean.unknownIdentifier): Unknown identifier `dualHook_pos.le`"
+   ]
+  }
+ },
+ {
+  "tid": 2,
+  "run": "det1",
+  "key": "New/Determinant/Chain/ChainNorms.lean::exists_conj_modKernel_leftPair_eq",
+  "name": "exists_conj_modKernel_leftPair_eq",
+  "steps": [
+   "exists_conj_modKernel_leftPair_eq_step1",
+   "exists_conj_modKernel_leftPair_eq_step2",
+   "exists_conj_modKernel_leftPair_eq_step3",
+   "exists_conj_modKernel_leftPair_eq_step4"
+  ],
+  "open": [
+   "exists_conj_modKernel_leftPair_eq_step4"
+  ],
+  "tries": {
+   "exists_conj_modKernel_leftPair_eq_step4": 160
+  },
+  "errs": {
+   "exists_conj_modKernel_leftPair_eq_step4": [
+    "banned/none",
+    ":298:13: error: don't know how to synthesize implicit argument `k`; :298:13: error: don't know how to synthesize implicit argument `C`; :298:13: error: don't know how to synthesize implicit argument `"
+   ]
+  }
+ },
+ {
+  "tid": 3,
+  "run": "det1",
+  "key": "New/Determinant/Twist/LongForms.lean::exists_chainDeterminant_one_div_eq",
+  "name": "exists_chainDeterminant_one_div_eq",
+  "steps": [
+   "exists_chainDeterminant_one_div_eq_step1",
+   "exists_chainDeterminant_one_div_eq_step2",
+   "exists_chainDeterminant_one_div_eq_step3",
+   "exists_chainDeterminant_one_div_eq_step4"
+  ],
+  "open": [
+   "exists_chainDeterminant_one_div_eq_step1"
+  ],
+  "tries": {
+   "exists_chainDeterminant_one_div_eq_step1": 160
+  },
+  "errs": {
+   "exists_chainDeterminant_one_div_eq_step1": [
+    ":123:18: error: Invalid simp theorem: Expected a proposition, but found; :128:6: error: simp_all made no progress",
+    ":123:18: error(lean.invalidField): Invalid field `chainDeterminant_eq`: The environment does not contain `New.Data.chainDeterminant_eq`, so it is not possible to project the field `chainDeterminant_eq"
+   ]
+  }
+ },
+ {
+  "tid": 4,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::exists_equalRankThetaRatio_add_plane",
+  "name": "exists_equalRankThetaRatio_add_plane",
+  "steps": [
+   "exists_equalRankThetaRatio_add_plane_step1",
+   "exists_equalRankThetaRatio_add_plane_step2",
+   "exists_equalRankThetaRatio_add_plane_step3",
+   "exists_equalRankThetaRatio_add_plane_step4",
+   "exists_equalRankThetaRatio_add_plane_step5"
+  ],
+  "open": [
+   "exists_equalRankThetaRatio_add_plane_step5"
+  ],
+  "tries": {
+   "exists_equalRankThetaRatio_add_plane_step5": 160
+  },
+  "errs": {
+   "exists_equalRankThetaRatio_add_plane_step5": [
+    ":480:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached; :479:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has",
+    ":472:12: error(lean.unknownIdentifier): Unknown identifier `zero_isSchwartzVector`; :475:19: error: numerals are data in Lean, but the expected type is a proposition; :476:12: error: Tactic `introN` f"
+   ]
+  }
+ },
+ {
+  "tid": 5,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/FirstPath.lean::map_transposedChain_le_gridLevelForms",
+  "name": "map_transposedChain_le_gridLevelForms",
+  "steps": [
+   "map_transposedChain_le_gridLevelForms_step1",
+   "map_transposedChain_le_gridLevelForms_step2",
+   "map_transposedChain_le_gridLevelForms_step3",
+   "map_transposedChain_le_gridLevelForms_step4"
+  ],
+  "open": [
+   "map_transposedChain_le_gridLevelForms_step1"
+  ],
+  "tries": {
+   "map_transposedChain_le_gridLevelForms_step1": 160
+  },
+  "errs": {
+   "map_transposedChain_le_gridLevelForms_step1": [
+    ":149:6: error(lean.unknownIdentifier): Unknown identifier `mem_gridLevelForms`; :148:30: error: unsolved goals",
+    ":157:12: error: Invalid simp theorem: Expected a proposition, but found; :157:30: error: Invalid simp theorem: Expected a proposition, but found; :157:46: error: Invalid simp theorem: Expected a propo"
+   ]
+  }
+ },
+ {
+  "tid": 6,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::neg_mem_flipSpace_Gamma_iff",
+  "name": "neg_mem_flipSpace_Gamma_iff",
+  "steps": [
+   "neg_mem_flipSpace_Gamma_iff_step1",
+   "neg_mem_flipSpace_Gamma_iff_step2",
+   "neg_mem_flipSpace_Gamma_iff_step3",
+   "neg_mem_flipSpace_Gamma_iff_step4"
+  ],
+  "open": [
+   "neg_mem_flipSpace_Gamma_iff_step2"
+  ],
+  "tries": {
+   "neg_mem_flipSpace_Gamma_iff_step2": 160
+  },
+  "errs": {
+   "neg_mem_flipSpace_Gamma_iff_step2": [
+    ":120:6: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    ":121:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached; :115:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has be"
+   ]
+  }
+ },
+ {
+  "tid": 7,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::integral_thetaOnRealData_eq_zero",
+  "name": "integral_thetaOnRealData_eq_zero",
+  "steps": [
+   "integral_thetaOnRealData_eq_zero_step1",
+   "integral_thetaOnRealData_eq_zero_step2",
+   "integral_thetaOnRealData_eq_zero_step3",
+   "integral_thetaOnRealData_eq_zero_step4"
+  ],
+  "open": [
+   "integral_thetaOnRealData_eq_zero_step4"
+  ],
+  "tries": {
+   "integral_thetaOnRealData_eq_zero_step4": 160
+  },
+  "errs": {
+   "integral_thetaOnRealData_eq_zero_step4": [
+    ":351:41: error(lean.unknownIdentifier): Unknown identifier `isSchwartz_zero`; :351:84: error(lean.unknownIdentifier): Unknown identifier `isSchwartz_zero`; :352:41: error(lean.unknownIdentifier): Unkn",
+    ":350:41: error(lean.unknownIdentifier): Unknown identifier `zero_isSchwartzVector`; :350:90: error(lean.unknownIdentifier): Unknown identifier `zero_isSchwartzVector`; :351:20: error(lean.synthInstanc"
+   ]
+  }
+ },
+ {
+  "tid": 8,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::exchange_of_matches",
+  "name": "exchange_of_matches",
+  "steps": [
+   "exchange_of_matches_step1",
+   "exchange_of_matches_step2",
+   "exchange_of_matches_step3",
+   "exchange_of_matches_step4",
+   "exchange_of_matches_step5",
+   "exchange_of_matches_step6",
+   "exchange_of_matches_step7"
+  ],
+  "open": [
+   "exchange_of_matches_step5"
+  ],
+  "tries": {
+   "exchange_of_matches_step5": 160
+  },
+  "errs": {
+   "exchange_of_matches_step5": [
+    ":234:72: error: unsolved goals",
+    ":234:72: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 9,
+  "run": "det1",
+  "key": "New/Determinant/Chain/TriangleLifts.lean::exists_flipPoly_map_conj_eq",
+  "name": "exists_flipPoly_map_conj_eq",
+  "steps": [
+   "exists_flipPoly_map_conj_eq_step1",
+   "exists_flipPoly_map_conj_eq_step2",
+   "exists_flipPoly_map_conj_eq_step3"
+  ],
+  "open": [
+   "exists_flipPoly_map_conj_eq_step2"
+  ],
+  "tries": {
+   "exists_flipPoly_map_conj_eq_step2": 160
+  },
+  "errs": {
+   "exists_flipPoly_map_conj_eq_step2": [
+    ":395:2: error: Type mismatch",
+    "banned/none"
+   ]
+  }
+ },
+ {
+  "tid": 10,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/SpanningForms.lean::weylNormSq_lastPathConjDelta_le",
+  "name": "weylNormSq_lastPathConjDelta_le",
+  "steps": [
+   "weylNormSq_lastPathConjDelta_le_step1",
+   "weylNormSq_lastPathConjDelta_le_step2",
+   "weylNormSq_lastPathConjDelta_le_step3",
+   "weylNormSq_lastPathConjDelta_le_step4"
+  ],
+  "open": [
+   "weylNormSq_lastPathConjDelta_le_step1",
+   "weylNormSq_lastPathConjDelta_le_step2"
+  ],
+  "tries": {
+   "weylNormSq_lastPathConjDelta_le_step1": 160,
+   "weylNormSq_lastPathConjDelta_le_step2": 160
+  },
+  "errs": {
+   "weylNormSq_lastPathConjDelta_le_step1": [
+    ":350:14: error(lean.unknownIdentifier): Unknown constant `ClassGroup.card_aut`; :350:35: error(lean.unknownIdentifier): Unknown constant `Fin.card_fin`; :352:20: error(lean.unknownIdentifier): Unknown",
+    ":345:14: error(lean.invalidField): Invalid field `weylNormSq_lastPathConjDelta_le_step2`: The environment does not contain `New.Data.weylNormSq_lastPathConjDelta_le_step2`, so it is not possible to pr"
+   ],
+   "weylNormSq_lastPathConjDelta_le_step2": [
+    ":345:8: error(lean.invalidField): Invalid field `classAut_bot`: The environment does not contain `New.Data.classAut_bot`, so it is not possible to project the field `classAut_bot` from an expression; ",
+    ":346:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+   ]
+  }
+ },
+ {
+  "tid": 11,
+  "run": "det1",
+  "key": "New/Determinant/Chain/TriangleLifts.lean::Exchange.modTransposedLift_eq_sum",
+  "name": "Exchange.modTransposedLift_eq_sum",
+  "steps": [
+   "modTransposedLift_eq_sum_step1",
+   "modTransposedLift_eq_sum_step2",
+   "modTransposedLift_eq_sum_step3",
+   "modTransposedLift_eq_sum_step4",
+   "modTransposedLift_eq_sum_step5"
+  ],
+  "open": [
+   "modTransposedLift_eq_sum_step1",
+   "modTransposedLift_eq_sum_step2"
+  ],
+  "tries": {
+   "modTransposedLift_eq_sum_step1": 160,
+   "modTransposedLift_eq_sum_step2": 160
+  },
+  "errs": {
+   "modTransposedLift_eq_sum_step1": [
+    ":101:4: error: simp_all made no progress",
+    ":100:6: error: No applicable extensionality theorem found for type"
+   ],
+   "modTransposedLift_eq_sum_step2": [
+    ":109:6: error: No applicable extensionality theorem found for type",
+    ":108:6: error: No applicable extensionality theorem found for type"
+   ]
+  }
+ },
+ {
+  "tid": 12,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/ConeImage.lean::thetaLarge_realPairWeil",
+  "name": "thetaLarge_realPairWeil",
+  "steps": [
+   "thetaLarge_realPairWeil_step1",
+   "thetaLarge_realPairWeil_step2",
+   "thetaLarge_realPairWeil_step3"
+  ],
+  "open": [
+   "thetaLarge_realPairWeil_step1"
+  ],
+  "tries": {
+   "thetaLarge_realPairWeil_step1": 160
+  },
+  "errs": {
+   "thetaLarge_realPairWeil_step1": [
+    ":240:76: error: Type mismatch; :239:57: error: unsolved goals",
+    ":240:51: error(lean.unknownIdentifier): Unknown identifier `exists_rep`; :245:10: error(lean.unknownIdentifier): Unknown identifier `thetaLarge_realPairWeil_step2`; :245:4: error: `simp` made no progr"
+   ]
+  }
+ },
+ {
+  "tid": 13,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::stdColDatum_transpose_eq_stdDatum",
+  "name": "stdColDatum_transpose_eq_stdDatum",
+  "steps": [
+   "stdColDatum_transpose_eq_stdDatum_step1",
+   "stdColDatum_transpose_eq_stdDatum_step2",
+   "stdColDatum_transpose_eq_stdDatum_step3",
+   "stdColDatum_transpose_eq_stdDatum_step4"
+  ],
+  "open": [
+   "stdColDatum_transpose_eq_stdDatum_step4"
+  ],
+  "tries": {
+   "stdColDatum_transpose_eq_stdDatum_step4": 160
+  },
+  "errs": {
+   "stdColDatum_transpose_eq_stdDatum_step4": [
+    ":439:21: error(lean.unknownIdentifier): Unknown identifier `stdDatum`; :437:18: error: unsolved goals",
+    ":440:26: error(lean.unknownIdentifier): Unknown identifier `mul_invOnUnits`; :440:16: error: simp_all made no progress; :440:26: error(lean.unknownIdentifier): Unknown identifier `mul_invOnUnits`; :44"
+   ]
+  }
+ },
+ {
+  "tid": 14,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/StableSpacesStandardData.lean::New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+  "name": "New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+  "steps": [
+   "apply_eq_zero_of_areMatched_step1",
+   "apply_eq_zero_of_areMatched_step2",
+   "apply_eq_zero_of_areMatched_step3"
+  ],
+  "open": [
+   "apply_eq_zero_of_areMatched_step3"
+  ],
+  "tries": {
+   "apply_eq_zero_of_areMatched_step3": 160
+  },
+  "errs": {
+   "apply_eq_zero_of_areMatched_step3": [
+    ":423:81: error: numerals are data in Lean, but the expected type is a proposition; :423:83: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :424:28: error(lean.synthInsta",
+    ":424:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :425:14: error(lean.invalidField): Invalid field `centreCoeff_def`: The environment does not contain `New.Space.S"
+   ]
+  }
+ },
+ {
+  "tid": 15,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::thetaOnRealData_mul_real",
+  "name": "thetaOnRealData_mul_real",
+  "steps": [
+   "thetaOnRealData_mul_real_step1",
+   "thetaOnRealData_mul_real_step2",
+   "thetaOnRealData_mul_real_step3"
+  ],
+  "open": [
+   "thetaOnRealData_mul_real_step3"
+  ],
+  "tries": {
+   "thetaOnRealData_mul_real_step3": 160
+  },
+  "errs": {
+   "thetaOnRealData_mul_real_step3": [
+    ":601:43: error(lean.unknownIdentifier): Unknown constant `New.PairFock.sum`; :602:6: error: Tactic `rfl` failed: The left-hand side",
+    ":600:94: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 16,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/EquivariantDifference.lean::thetaIntegral_smul",
+  "name": "thetaIntegral_smul",
+  "steps": [
+   "thetaIntegral_smul_step1",
+   "thetaIntegral_smul_step2",
+   "thetaIntegral_smul_step3"
+  ],
+  "open": [
+   "thetaIntegral_smul_step3"
+  ],
+  "tries": {
+   "thetaIntegral_smul_step3": 160
+  },
+  "errs": {
+   "thetaIntegral_smul_step3": [
+    ":77:6: error(lean.unknownIdentifier): Unknown identifier `X`; :79:6: error(lean.unknownIdentifier): Unknown identifier `m`; :85:4: error: `simp` made no progress",
+    ":77:6: error(lean.unknownIdentifier): Unknown identifier `X`; :77:24: error(lean.unknownIdentifier): Unknown identifier `m`; :82:60: error: Invalid argument: Variable `h` is not a proposition or let-d"
+   ]
+  }
+ },
+ {
+  "tid": 17,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/RealVectors.lean::IsWittBump.isPeriodIdentity",
+  "name": "IsWittBump.isPeriodIdentity",
+  "steps": [
+   "isPeriodIdentity_step1",
+   "isPeriodIdentity_step2",
+   "isPeriodIdentity_step3",
+   "isPeriodIdentity_step4",
+   "isPeriodIdentity_step5",
+   "isPeriodIdentity_step6"
+  ],
+  "open": [
+   "isPeriodIdentity_step6"
+  ],
+  "tries": {
+   "isPeriodIdentity_step6": 160
+  },
+  "errs": {
+   "isPeriodIdentity_step6": [
+    ":497:6: error: Tactic `aesop` failed, made no progress",
+    ":491:48: error(lean.unknownIdentifier): Unknown identifier `FramePeriodIdentity`; :481:67: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 18,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/PathData.lean::gridSpace_subdiag",
+  "name": "gridSpace_subdiag",
+  "steps": [
+   "gridSpace_subdiag_step1",
+   "gridSpace_subdiag_step2",
+   "gridSpace_subdiag_step3",
+   "gridSpace_subdiag_step4"
+  ],
+  "open": [
+   "gridSpace_subdiag_step1",
+   "gridSpace_subdiag_step3"
+  ],
+  "tries": {
+   "gridSpace_subdiag_step1": 160,
+   "gridSpace_subdiag_step3": 160
+  },
+  "errs": {
+   "gridSpace_subdiag_step1": [
+    ":263:85: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    ":263:85: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+   ],
+   "gridSpace_subdiag_step3": [
+    ":278:14: error: Invalid `\u27e8...\u27e9` notation: The expected type; :281:14: error: Invalid `\u27e8...\u27e9` notation: The expected type; :284:15: error: Tactic `rcases` failed: `val\u271d : BlockIndex; :287:15: error: Ta",
+    ":274:7: error(lean.unknownIdentifier): Unknown identifier `equivGridSigns`; :276:8: error(lean.unknownIdentifier): Unknown identifier `equivGridSigns`; :277:6: error: Tactic `aesop` failed, made no pr"
+   ]
+  }
+ },
+ {
+  "tid": 19,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::hasIntegrableTerms_localDatum_of_eq_stdDatum",
+  "name": "hasIntegrableTerms_localDatum_of_eq_stdDatum",
+  "steps": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step1",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step2",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step3"
+  ],
+  "open": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step2",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step3"
+  ],
+  "tries": {
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step2": 160,
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step3": 160
+  },
+  "errs": {
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step2": [
+    ":139:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+    ":138:56: error(lean.unknownIdentifier): Unknown identifier `Schwartz`; :135:74: error: unsolved goals"
+   ],
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step3": [
+    ":147:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    ":152:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+   ]
+  }
+ },
+ {
+  "tid": 20,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/ConeImage.lean::exists_coneIntegrand_eq_smul",
+  "name": "exists_coneIntegrand_eq_smul",
+  "steps": [
+   "exists_coneIntegrand_eq_smul_step1",
+   "exists_coneIntegrand_eq_smul_step2",
+   "exists_coneIntegrand_eq_smul_step3",
+   "exists_coneIntegrand_eq_smul_step4"
+  ],
+  "open": [
+   "exists_coneIntegrand_eq_smul_step1",
+   "exists_coneIntegrand_eq_smul_step2"
+  ],
+  "tries": {
+   "exists_coneIntegrand_eq_smul_step1": 176,
+   "exists_coneIntegrand_eq_smul_step2": 160
+  },
+  "errs": {
+   "exists_coneIntegrand_eq_smul_step1": [
+    ":221:56: error: unsolved goals",
+    ":221:58: error: unsolved goals"
+   ],
+   "exists_coneIntegrand_eq_smul_step2": [
+    ":243:10: error(lean.unknownIdentifier): Unknown constant `New.Exchange.IsSchwartzVector.zero`; :238:60: error: unsolved goals",
+    ":243:4: error: Type mismatch; :238:59: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 21,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::thetaOnRealData_boxProd_eq_mul",
+  "name": "thetaOnRealData_boxProd_eq_mul",
+  "steps": [
+   "thetaOnRealData_boxProd_eq_mul_step1",
+   "thetaOnRealData_boxProd_eq_mul_step2",
+   "thetaOnRealData_boxProd_eq_mul_step3",
+   "thetaOnRealData_boxProd_eq_mul_step4",
+   "thetaOnRealData_boxProd_eq_mul_step5"
+  ],
+  "open": [
+   "thetaOnRealData_boxProd_eq_mul_step2",
+   "thetaOnRealData_boxProd_eq_mul_step3"
+  ],
+  "tries": {
+   "thetaOnRealData_boxProd_eq_mul_step2": 160,
+   "thetaOnRealData_boxProd_eq_mul_step3": 160
+  },
+  "errs": {
+   "thetaOnRealData_boxProd_eq_mul_step2": [
+    ":275:6: error: Tactic `simp` failed with a nested error:",
+    "banned/none"
+   ],
+   "thetaOnRealData_boxProd_eq_mul_step3": [
+    ":284:2: error: `simp` made no progress",
+    ":285:6: error: Tactic `aesop` failed, made no progress"
+   ]
+  }
+ },
+ {
+  "tid": 22,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::thetaTerm_stdRowDatum_mul_of_mem_stdLevel",
+  "name": "thetaTerm_stdRowDatum_mul_of_mem_stdLevel",
+  "steps": [
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3"
+  ],
+  "open": [
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3"
+  ],
+  "tries": {
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1": 160,
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3": 160
+  },
+  "errs": {
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1": [
+    ":439:33: error(lean.unknownIdentifier): Unknown identifier `theta_term_mul_of_mem_stdLevel`; :438:66: error: unsolved goals",
+    ":439:13: error(lean.unknownIdentifier): Unknown identifier `D.thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2`; :438:66: error: unsolved goals"
+   ],
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3": [
+    ":456:65: error(lean.unknownIdentifier): Unknown constant `Matrix.dotProduct`; :455:71: error: unsolved goals",
+    ":456:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ]
+  }
+ },
+ {
+  "tid": 23,
+  "run": "det2",
+  "key": "New/Determinant/Chain/Moduli.lean::card_residueRing_twistModulus",
+  "name": "card_residueRing_twistModulus",
+  "steps": [
+   "card_residueRing_twistModulus_step1",
+   "card_residueRing_twistModulus_step2",
+   "card_residueRing_twistModulus_step3"
+  ],
+  "open": [
+   "card_residueRing_twistModulus_step1",
+   "card_residueRing_twistModulus_step2"
+  ],
+  "tries": {
+   "card_residueRing_twistModulus_step1": 160,
+   "card_residueRing_twistModulus_step2": 160
+  },
+  "errs": {
+   "card_residueRing_twistModulus_step1": [
+    ":43:6: error: Tactic `rfl` failed: The left-hand side",
+    ":44:2: error: Tactic `rfl` failed: The left-hand side"
+   ],
+   "card_residueRing_twistModulus_step2": [
+    ":51:6: error: Tactic `rfl` failed: The left-hand side",
+    ":51:6: error: Tactic `rfl` failed: The left-hand side"
+   ]
+  }
+ },
+ {
+  "tid": 24,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Resolution.lean::pderiv_mem_multiSeriesRing",
+  "name": "pderiv_mem_multiSeriesRing",
+  "steps": [
+   "pderiv_mem_multiSeriesRing_step1",
+   "pderiv_mem_multiSeriesRing_step2",
+   "pderiv_mem_multiSeriesRing_step3",
+   "pderiv_mem_multiSeriesRing_step4"
+  ],
+  "open": [
+   "pderiv_mem_multiSeriesRing_step4"
+  ],
+  "tries": {
+   "pderiv_mem_multiSeriesRing_step4": 160
+  },
+  "errs": {
+   "pderiv_mem_multiSeriesRing_step4": [
+    ":212:2: error: `simp` made no progress",
+    ":217:12: error: Invalid field notation: Function `pderiv_mem_multiSeriesRing_step2` does not have a usable parameter of type `CMLattice ...` for which to substitute `C`; :220:4: error: Type mismatch: "
+   ]
+  }
+ },
+ {
+  "tid": 25,
+  "run": "der1",
+  "key": "New/Derivatives/Field/PrimeDecomposition.lean::map_differentIdeal_eq_span_sqrtNegDInE",
+  "name": "map_differentIdeal_eq_span_sqrtNegDInE",
+  "steps": [
+   "map_differentIdeal_eq_span_sqrtNegDInE_step1",
+   "map_differentIdeal_eq_span_sqrtNegDInE_step2",
+   "map_differentIdeal_eq_span_sqrtNegDInE_step3"
+  ],
+  "open": [
+   "map_differentIdeal_eq_span_sqrtNegDInE_step1"
+  ],
+  "tries": {
+   "map_differentIdeal_eq_span_sqrtNegDInE_step1": 160
+  },
+  "errs": {
+   "map_differentIdeal_eq_span_sqrtNegDInE_step1": [
+    ":121:14: error(lean.invalidField): Invalid field `map_differentIdeal_eq_span_sqrtNegDInE_step1`: The environment does not contain `New.Parameters.map_differentIdeal_eq_span_sqrtNegDInE_step1`, so it i",
+    ":121:14: error(lean.invalidField): Invalid field `isCyclic`: The environment does not contain `New.Parameters.isCyclic`, so it is not possible to project the field `isCyclic` from an expression; :120:"
+   ]
+  }
+ },
+ {
+  "tid": 26,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::exists_negLogTheta_frobenius_congruence",
+  "name": "exists_negLogTheta_frobenius_congruence",
+  "steps": [
+   "exists_negLogTheta_frobenius_congruence_step1",
+   "exists_negLogTheta_frobenius_congruence_step2",
+   "exists_negLogTheta_frobenius_congruence_step3",
+   "exists_negLogTheta_frobenius_congruence_step4",
+   "exists_negLogTheta_frobenius_congruence_step5"
+  ],
+  "open": [
+   "exists_negLogTheta_frobenius_congruence_step5"
+  ],
+  "tries": {
+   "exists_negLogTheta_frobenius_congruence_step5": 160
+  },
+  "errs": {
+   "exists_negLogTheta_frobenius_congruence_step5": [
+    ":170:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `C.integralSeriesRing` is a value of type",
+    "uses sorry"
+   ]
+  }
+ },
+ {
+  "tid": 27,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Exponent.lean::exists_functional_equation_exponentSeries",
+  "name": "exists_functional_equation_exponentSeries",
+  "steps": [
+   "exists_functional_equation_exponentSeries_step1",
+   "exists_functional_equation_exponentSeries_step2",
+   "exists_functional_equation_exponentSeries_step3",
+   "exists_functional_equation_exponentSeries_step4",
+   "exists_functional_equation_exponentSeries_step5",
+   "exists_functional_equation_exponentSeries_step6",
+   "exists_functional_equation_exponentSeries_step7",
+   "exists_functional_equation_exponentSeries_step8",
+   "exists_functional_equation_exponentSeries_step9",
+   "exists_functional_equation_exponentSeries_step10"
+  ],
+  "open": [
+   "exists_functional_equation_exponentSeries_step1"
+  ],
+  "tries": {
+   "exists_functional_equation_exponentSeries_step1": 160
+  },
+  "errs": {
+   "exists_functional_equation_exponentSeries_step1": [
+    ":231:2: error: simp_all made no progress",
+    ":224:15: error(lean.invalidField): Invalid field `exists_smul_rescale_negLogThetaPart_sub_rescale_eq`: The environment does not contain `RingHom.exists_smul_rescale_negLogThetaPart_sub_rescale_eq`, so"
+   ]
+  }
+ },
+ {
+  "tid": 28,
+  "run": "der1",
+  "key": "New/Derivatives/Field/PrimeDecomposition.lean::star_sqrtNegDInE",
+  "name": "star_sqrtNegDInE",
+  "steps": [
+   "star_sqrtNegDInE_step1",
+   "star_sqrtNegDInE_step2",
+   "star_sqrtNegDInE_step3"
+  ],
+  "open": [
+   "star_sqrtNegDInE_step2"
+  ],
+  "tries": {
+   "star_sqrtNegDInE_step2": 160
+  },
+  "errs": {
+   "star_sqrtNegDInE_step2": [
+    ":115:6: error: Tactic `aesop` failed, made no progress",
+    ":112:6: error: Tactic `rfl` failed: The left-hand side"
+   ]
+  }
+ },
+ {
+  "tid": 29,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::resolutionLinearForm_realImage",
+  "name": "resolutionLinearForm_realImage",
+  "steps": [
+   "resolutionLinearForm_realImage_step1",
+   "resolutionLinearForm_realImage_step2",
+   "resolutionLinearForm_realImage_step3"
+  ],
+  "open": [
+   "resolutionLinearForm_realImage_step2"
+  ],
+  "tries": {
+   "resolutionLinearForm_realImage_step2": 160
+  },
+  "errs": {
+   "resolutionLinearForm_realImage_step2": [
+    ":446:6: error: Tactic `aesop` failed, made no progress",
+    ":446:6: error: Tactic `aesop` failed, made no progress"
+   ]
+  }
+ },
+ {
+  "tid": 30,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::norm_piPrime_mul_coeff_negLogTheta_le_one",
+  "name": "norm_piPrime_mul_coeff_negLogTheta_le_one",
+  "steps": [
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step1",
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step2",
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step3",
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step4"
+  ],
+  "open": [
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step1",
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step3"
+  ],
+  "tries": {
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step1": 160,
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step3": 160
+  },
+  "errs": {
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step1": [
+    ":116:32: error(lean.unknownIdentifier): Unknown identifier `coeff_zero`; :116:53: error(lean.unknownIdentifier): Unknown identifier `aeval_def`; :116:64: error(lean.unknownIdentifier): Unknown identif",
+    ":119:12: error(lean.unknownIdentifier): Unknown identifier `abs_coeff_zero_negLogTheta_le_one`; :126:16: error(lean.unknownIdentifier): Unknown identifier `piPrimeInt_norm_le_one`"
+   ],
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_step3": [
+    ":146:20: error(lean.invalidField): Invalid field `norm_coeff_negLogTheta_le_one`: The environment does not contain `New.CMLattice.norm_coeff_negLogTheta_le_one`, so it is not possible to project the f",
+    ":122:13: error: Function expected at; :122:43: error: Application type mismatch: The argument"
+   ]
+  }
+ },
+ {
+  "tid": 31,
+  "run": "der1",
+  "key": "New/Derivatives/Field/PrimeDecomposition.lean::apply_Phi_eq_Phi_placePerm",
+  "name": "apply_Phi_eq_Phi_placePerm",
+  "steps": [
+   "apply_Phi_eq_Phi_placePerm_step1",
+   "apply_Phi_eq_Phi_placePerm_step2",
+   "apply_Phi_eq_Phi_placePerm_step3",
+   "apply_Phi_eq_Phi_placePerm_step4",
+   "apply_Phi_eq_Phi_placePerm_step5",
+   "apply_Phi_eq_Phi_placePerm_step6"
+  ],
+  "open": [
+   "apply_Phi_eq_Phi_placePerm_step3",
+   "apply_Phi_eq_Phi_placePerm_step5"
+  ],
+  "tries": {
+   "apply_Phi_eq_Phi_placePerm_step3": 160,
+   "apply_Phi_eq_Phi_placePerm_step5": 160
+  },
+  "errs": {
+   "apply_Phi_eq_Phi_placePerm_step3": [
+    ":70:2: error: Tactic `apply` failed: could not unify the conclusion of `@apply_Phi_eq_Phi_placePerm_step2`",
+    ":73:6: error: Tactic `aesop` failed, made no progress"
+   ],
+   "apply_Phi_eq_Phi_placePerm_step5": [
+    ":86:6: error: Tactic `rfl` failed: The left-hand side",
+    ":84:4: error: Tactic `apply` failed: could not unify the conclusion of `@apply_Phi_eq_Phi_placePerm_step1`"
+   ]
+  }
+ },
+ {
+  "tid": 32,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::IsResolutionProduct.norm_iota_apply_le_one",
+  "name": "IsResolutionProduct.norm_iota_apply_le_one",
+  "steps": [
+   "norm_iota_apply_le_one_step1",
+   "norm_iota_apply_le_one_step2",
+   "norm_iota_apply_le_one_step3"
+  ],
+  "open": [
+   "norm_iota_apply_le_one_step1",
+   "norm_iota_apply_le_one_step2"
+  ],
+  "tries": {
+   "norm_iota_apply_le_one_step1": 176,
+   "norm_iota_apply_le_one_step2": 160
+  },
+  "errs": {
+   "norm_iota_apply_le_one_step1": [
+    ":501:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    ":500:20: error(lean.invalidField): Invalid field `out`: The environment does not contain `Subtype.out`, so it is not possible to project the field `out` from an expression"
+   ],
+   "norm_iota_apply_le_one_step2": [
+    ":509:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :510:12: error(lean.unknownIdentifier): Unknown identifier `theta_eq_norm_res`; :511:6: error: Tactic `aesop` fai",
+    ":509:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :516:4: error: Tactic `aesop` failed, made no progress"
+   ]
+  }
+ },
+ {
+  "tid": 33,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Exponent.lean::exists_smul_rescale_negLogThetaPart_sub_rescale_eq",
+  "name": "exists_smul_rescale_negLogThetaPart_sub_rescale_eq",
+  "steps": [
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step1",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step2",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step3",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step5",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step7"
+  ],
+  "open": [
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4",
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6"
+  ],
+  "tries": {
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4": 160,
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6": 160
+  },
+  "errs": {
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step4": [
+    ":221:85: error: Application type mismatch: The argument",
+    ":224:8: error: Tactic `aesop` failed, made no progress"
+   ],
+   "exists_smul_rescale_negLogThetaPart_sub_rescale_eq_step6": [
+    ":233:4: error(lean.unknownIdentifier): Unknown constant `AddMonoidAlgebra.algebraMap_eq_smul_one`; :236:4: error(lean.unknownIdentifier): Unknown constant `AddMonoidAlgebra.algebraMap_eq_smul_one`; :2",
+    ":235:6: error: Tactic `aesop` failed, made no progress"
+   ]
+  }
+ },
+ {
+  "tid": 34,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Exponent.lean::summable_smul_X_pow_mul_X_pow",
+  "name": "summable_smul_X_pow_mul_X_pow",
+  "steps": [
+   "summable_smul_X_pow_mul_X_pow_step1",
+   "summable_smul_X_pow_mul_X_pow_step2",
+   "summable_smul_X_pow_mul_X_pow_step3",
+   "summable_smul_X_pow_mul_X_pow_step4",
+   "summable_smul_X_pow_mul_X_pow_step5",
+   "summable_smul_X_pow_mul_X_pow_step6"
+  ],
+  "open": [
+   "summable_smul_X_pow_mul_X_pow_step2",
+   "summable_smul_X_pow_mul_X_pow_step4"
+  ],
+  "tries": {
+   "summable_smul_X_pow_mul_X_pow_step2": 160,
+   "summable_smul_X_pow_mul_X_pow_step4": 160
+  },
+  "errs": {
+   "summable_smul_X_pow_mul_X_pow_step2": [
+    ":384:4: error: linarith failed to find a contradiction; :390:4: error: linarith failed to find a contradiction",
+    ":384:25: error: Application type mismatch: The argument; :391:25: error: Application type mismatch: The argument"
+   ],
+   "summable_smul_X_pow_mul_X_pow_step4": [
+    ":388:51: error: Type mismatch; :391:8: error: omega could not prove the goal:",
+    ":388:2: error: Tactic `apply` failed: could not unify the conclusion of `Set.Finite.subset"
+   ]
+  }
+ },
+ {
+  "tid": 35,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::_root_.New.taylorAtZero_prod_comp_mul",
+  "name": "_root_.New.taylorAtZero_prod_comp_mul",
+  "steps": [
+   "taylorAtZero_prod_comp_mul_step1",
+   "taylorAtZero_prod_comp_mul_step2",
+   "taylorAtZero_prod_comp_mul_step3",
+   "taylorAtZero_prod_comp_mul_step4",
+   "taylorAtZero_prod_comp_mul_step5",
+   "taylorAtZero_prod_comp_mul_step6"
+  ],
+  "open": [
+   "taylorAtZero_prod_comp_mul_step1",
+   "taylorAtZero_prod_comp_mul_step4"
+  ],
+  "tries": {
+   "taylorAtZero_prod_comp_mul_step1": 160,
+   "taylorAtZero_prod_comp_mul_step4": 160
+  },
+  "errs": {
+   "taylorAtZero_prod_comp_mul_step1": [
+    ":338:10: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.taylorAtZero`; :339:4: error: No goals to be solved",
+    ":340:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ],
+   "taylorAtZero_prod_comp_mul_step4": [
+    ":353:6: error: Tactic `aesop` failed, made no progress",
+    ":359:8: error: No applicable extensionality theorem found for type"
+   ]
+  }
+ },
+ {
+  "tid": 36,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::normalizingAvatar_eq_of_isFrob_inv",
+  "name": "normalizingAvatar_eq_of_isFrob_inv",
+  "steps": [
+   "normalizingAvatar_eq_of_isFrob_inv_step1",
+   "normalizingAvatar_eq_of_isFrob_inv_step2",
+   "normalizingAvatar_eq_of_isFrob_inv_step3"
+  ],
+  "open": [
+   "normalizingAvatar_eq_of_isFrob_inv_step3"
+  ],
+  "tries": {
+   "normalizingAvatar_eq_of_isFrob_inv_step3": 160
+  },
+  "errs": {
+   "normalizingAvatar_eq_of_isFrob_inv_step3": [
+    ":468:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hc ?x ?a\u271d` is a proof of",
+    ":465:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+   ]
+  }
+ },
+ {
+  "tid": 37,
+  "run": "con1",
+  "key": "New/Congruences/LocalLoss/Basic.lean::notMem_bPlaces_of_short_arc",
+  "name": "notMem_bPlaces_of_short_arc",
+  "steps": [
+   "notMem_bPlaces_of_short_arc_step1",
+   "notMem_bPlaces_of_short_arc_step2",
+   "notMem_bPlaces_of_short_arc_step3"
+  ],
+  "open": [
+   "notMem_bPlaces_of_short_arc_step3"
+  ],
+  "tries": {
+   "notMem_bPlaces_of_short_arc_step3": 160
+  },
+  "errs": {
+   "notMem_bPlaces_of_short_arc_step3": [
+    ":236:12: error: Invalid simp theorem: Expected a proposition, but found; :238:11: error(lean.invalidField): Invalid field `cm_or_not`: The environment does not contain `New.Data.cm_or_not`, so it is n",
+    ":223:12: error: Invalid simp theorem: Expected a proposition, but found; :228:6: error: omega could not prove the goal:"
+   ]
+  }
+ },
+ {
+  "tid": 38,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/RibetMatrices.lean::exists_unit_rows_mem_tiedRows",
+  "name": "exists_unit_rows_mem_tiedRows",
+  "steps": [
+   "exists_unit_rows_mem_tiedRows_step1",
+   "exists_unit_rows_mem_tiedRows_step2",
+   "exists_unit_rows_mem_tiedRows_step3"
+  ],
+  "open": [
+   "exists_unit_rows_mem_tiedRows_step1"
+  ],
+  "tries": {
+   "exists_unit_rows_mem_tiedRows_step1": 160
+  },
+  "errs": {
+   "exists_unit_rows_mem_tiedRows_step1": [
+    ":620:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached; :614:93: error: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats ",
+    ":622:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached; :614:93: error: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats "
+   ]
+  }
+ },
+ {
+  "tid": 39,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::New.Data.TameChar.tamePart_eq_one_of_isChosen",
+  "name": "New.Data.TameChar.tamePart_eq_one_of_isChosen",
+  "steps": [
+   "tamePart_eq_one_of_isChosen_step1",
+   "tamePart_eq_one_of_isChosen_step2",
+   "tamePart_eq_one_of_isChosen_step3"
+  ],
+  "open": [
+   "tamePart_eq_one_of_isChosen_step3"
+  ],
+  "tries": {
+   "tamePart_eq_one_of_isChosen_step3": 160
+  },
+  "errs": {
+   "tamePart_eq_one_of_isChosen_step3": [
+    ":193:17: error: Tactic `rcases` failed: `h\u2081 : v.asIdeal.toAddSubsemigroup.1 D.piM` is not an inductive datatype",
+    ":189:12: error(lean.unknownIdentifier): Unknown identifier `TameChar.tamePart`; :189:45: error(lean.unknownIdentifier): Unknown identifier `isChosen_def`; :191:16: error(lean.unknownIdentifier): Unkno"
+   ]
+  }
+ },
+ {
+  "tid": 40,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/TiedTraces.lean::heckeAction_mul_norm_mul_eq_zero",
+  "name": "heckeAction_mul_norm_mul_eq_zero",
+  "steps": [
+   "heckeAction_mul_norm_mul_eq_zero_step1",
+   "heckeAction_mul_norm_mul_eq_zero_step2",
+   "heckeAction_mul_norm_mul_eq_zero_step3"
+  ],
+  "open": [
+   "heckeAction_mul_norm_mul_eq_zero_step2"
+  ],
+  "tries": {
+   "heckeAction_mul_norm_mul_eq_zero_step2": 160
+  },
+  "errs": {
+   "heckeAction_mul_norm_mul_eq_zero_step2": [
+    "INFRA: error: timeout",
+    ":511:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+   ]
+  }
+ },
+ {
+  "tid": 41,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::avatar_conjGal_mul_avatar",
+  "name": "avatar_conjGal_mul_avatar",
+  "steps": [
+   "avatar_conjGal_mul_avatar_step1",
+   "avatar_conjGal_mul_avatar_step2",
+   "avatar_conjGal_mul_avatar_step3",
+   "avatar_conjGal_mul_avatar_step4",
+   "avatar_conjGal_mul_avatar_step5",
+   "avatar_conjGal_mul_avatar_step6"
+  ],
+  "open": [
+   "avatar_conjGal_mul_avatar_step4"
+  ],
+  "tries": {
+   "avatar_conjGal_mul_avatar_step4": 160
+  },
+  "errs": {
+   "avatar_conjGal_mul_avatar_step4": [
+    ":160:4: error: failed to synthesize",
+    ":159:8: error: ambiguous term, use fully qualified name, possible interpretations [@_root_.funext, @Polynomial.funext]"
+   ]
+  }
+ },
+ {
+  "tid": 42,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean::exists_norm_apply_eq_smul",
+  "name": "exists_norm_apply_eq_smul",
+  "steps": [
+   "exists_norm_apply_eq_smul_step1",
+   "exists_norm_apply_eq_smul_step2",
+   "exists_norm_apply_eq_smul_step3"
+  ],
+  "open": [
+   "exists_norm_apply_eq_smul_step2"
+  ],
+  "tries": {
+   "exists_norm_apply_eq_smul_step2": 160
+  },
+  "errs": {
+   "exists_norm_apply_eq_smul_step2": [
+    ":205:29: error: unsolved goals",
+    ":209:14: error: Invalid simp theorem: Expected a proposition, but found; :207:23: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+   ]
+  }
+ },
+ {
+  "tid": 43,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::isRepOfType_of_hasProductLabel",
+  "name": "isRepOfType_of_hasProductLabel",
+  "steps": [
+   "isRepOfType_of_hasProductLabel_step1",
+   "isRepOfType_of_hasProductLabel_step2",
+   "isRepOfType_of_hasProductLabel_step3",
+   "isRepOfType_of_hasProductLabel_step4",
+   "isRepOfType_of_hasProductLabel_step5",
+   "isRepOfType_of_hasProductLabel_step6"
+  ],
+  "open": [
+   "isRepOfType_of_hasProductLabel_step6"
+  ],
+  "tries": {
+   "isRepOfType_of_hasProductLabel_step6": 176
+  },
+  "errs": {
+   "isRepOfType_of_hasProductLabel_step6": [
+    ":367:23: error(lean.invalidField): Invalid field `attached`: The environment does not contain `New.Selmer.IsLiftSetting.attached`, so it is not possible to project the field `attached` from an express",
+    ":377:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+   ]
+  }
+ },
+ {
+  "tid": 44,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean::IsRepOfType.twist_avatar",
+  "name": "IsRepOfType.twist_avatar",
+  "steps": [
+   "twist_avatar_step1",
+   "twist_avatar_step2",
+   "twist_avatar_step3",
+   "twist_avatar_step4"
+  ],
+  "open": [
+   "twist_avatar_step2",
+   "twist_avatar_step4"
+  ],
+  "tries": {
+   "twist_avatar_step2": 176,
+   "twist_avatar_step4": 176
+  },
+  "errs": {
+   "twist_avatar_step2": [
+    ":306:69: error: unsolved goals",
+    ":312:18: error(lean.invalidField): Invalid field `avatar_isConjSelfDual`: The environment does not contain `Subtype.avatar_isConjSelfDual`, so it is not possible to project the field `avatar_isConjSel"
+   ],
+   "twist_avatar_step4": [
+    ":334:11: error: Application type mismatch: The argument; :334:10: error: Invalid `\u27e8...\u27e9` notation: The expected type",
+    ":333:10: error: Invalid `\u27e8...\u27e9` notation: The expected type; :334:4: error: Type mismatch; :335:2: error: No goals to be solved"
+   ]
+  }
+ },
+ {
+  "tid": 45,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::continuous_cyclotomicInv",
+  "name": "continuous_cyclotomicInv",
+  "steps": [
+   "continuous_cyclotomicInv_step1",
+   "continuous_cyclotomicInv_step2",
+   "continuous_cyclotomicInv_step3",
+   "continuous_cyclotomicInv_step4",
+   "continuous_cyclotomicInv_step5",
+   "continuous_cyclotomicInv_step6"
+  ],
+  "open": [
+   "continuous_cyclotomicInv_step3",
+   "continuous_cyclotomicInv_step4"
+  ],
+  "tries": {
+   "continuous_cyclotomicInv_step3": 160,
+   "continuous_cyclotomicInv_step4": 160
+  },
+  "errs": {
+   "continuous_cyclotomicInv_step3": [
+    ":132:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :134:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class; :140:131: error: Type mism",
+    ":132:47: error(lean.unknownIdentifier): Unknown identifier `isOpen_fixedPoints`; :132:93: error: Application type mismatch: The argument"
+   ],
+   "continuous_cyclotomicInv_step4": [
+    ":128:43: error: Application type mismatch: The argument; :127:90: error: unsolved goals",
+    ":128:43: error: Application type mismatch: The argument; :127:90: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 46,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/TateTwistCocycles.lean::add_conjGal_mem_evenClasses",
+  "name": "add_conjGal_mem_evenClasses",
+  "steps": [
+   "add_conjGal_mem_evenClasses_step1",
+   "add_conjGal_mem_evenClasses_step2",
+   "add_conjGal_mem_evenClasses_step3",
+   "add_conjGal_mem_evenClasses_step4",
+   "add_conjGal_mem_evenClasses_step5",
+   "add_conjGal_mem_evenClasses_step6",
+   "add_conjGal_mem_evenClasses_step7"
+  ],
+  "open": [
+   "add_conjGal_mem_evenClasses_step1",
+   "add_conjGal_mem_evenClasses_step2"
+  ],
+  "tries": {
+   "add_conjGal_mem_evenClasses_step1": 176,
+   "add_conjGal_mem_evenClasses_step2": 176
+  },
+  "errs": {
+   "add_conjGal_mem_evenClasses_step1": [
+    ":67:27: error(lean.unknownIdentifier): Unknown constant `Module.End_apply`; :69:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+    ":69:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached; :65:32: error: (deterministic) timeout at `\u00abtactic execution\u00bb`, maximum number of heartbeats (2"
+   ],
+   "add_conjGal_mem_evenClasses_step2": [
+    ":70:25: error(lean.unknownIdentifier): Unknown identifier `shaSelSet`; :70:36: error(lean.unknownIdentifier): Unknown identifier `shaShaSel`; :74:14: error(lean.unknownIdentifier): Unknown identifier ",
+    ":73:4: error: unsolved goals; :77:4: error: unsolved goals"
+   ]
+  }
+ },
+ {
+  "tid": 47,
+  "run": "con1",
+  "key": "New/Congruences/LocalLoss/Basic.lean::eq_of_complexEmbeddingOf_localChart_eq",
+  "name": "eq_of_complexEmbeddingOf_localChart_eq",
+  "steps": [
+   "eq_of_complexEmbeddingOf_localChart_eq_step1",
+   "eq_of_complexEmbeddingOf_localChart_eq_step2",
+   "eq_of_complexEmbeddingOf_localChart_eq_step3",
+   "eq_of_complexEmbeddingOf_localChart_eq_step4",
+   "eq_of_complexEmbeddingOf_localChart_eq_step5"
+  ],
+  "open": [
+   "eq_of_complexEmbeddingOf_localChart_eq_step3",
+   "eq_of_complexEmbeddingOf_localChart_eq_step4"
+  ],
+  "tries": {
+   "eq_of_complexEmbeddingOf_localChart_eq_step3": 160,
+   "eq_of_complexEmbeddingOf_localChart_eq_step4": 160
+  },
+  "errs": {
+   "eq_of_complexEmbeddingOf_localChart_eq_step3": [
+    ":441:58: error: Invalid argument name `e` for function `eq_of_complexEmbeddingOf_localChart_eq_step1`; :440:19: error: unsolved goals",
+    ":445:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+   ],
+   "eq_of_complexEmbeddingOf_localChart_eq_step4": [
+    "uses sorry",
+    ":453:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions."
+   ]
+  }
+ }
+]
