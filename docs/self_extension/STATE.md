@@ -3,8 +3,16 @@
 This is the single source of truth for the active work. The running log with every detail is `LEAP.md` (same folder).
 `docs/RESUME.md` and `scripts/resume.sh` describe the **older** experiments (H12/H13, skills models). **Do not run resume.sh**: it would relaunch obsolete jobs.
 
-## −1. RESUME HERE (30 Dec 2026, 06:15 EST)
+## −1. RESUME HERE (30 Dec 2026, 12:35 EST)
 **New session? Read `HANDOFF.md` (same folder) first**: setup, minicloud, servers, watchers, gotchas, and the plan.
+
+**LIVE STATE (30 Dec, 12:35 EST; supersedes everything below).** Before any summary, re-read `ALL_RESULTS.md` (same folder; the cumulative results ledger).
+- **Adaptive protocol v2 RUNNING (pre-registered: `PREREG_ADAPT2.md`).** Code `scripts/analysis/adaptive2.py`; driver `scripts/adaptive2_run.sh main 1 4` (launched 12:26, pid in `runs/bp/adapt2/main/logs/`); watcher `scripts/watch_adapt2.sh main PID`; state `runs/bp/adapt2/main/`.
+  - Fixed test set: 48 whole theorems Opus failed in 4 attempts that the fixed pipeline did not solve (12 per set), 66 open ladder steps.
+  - Arms on the same theorems: P (protocol + bpc3), S (protocol + per-theorem specialist reset from bpc3 every round), F (fixed plan, matched attempts), O (Opus alone, 4 more attempts = 8 in total; `logs/opusalone.log`, Lean on rhbuild).
+  - Hosts: coach + solve Lean on wsp2; P on wsp5; S on wsp6 (specialists on :8340-8343 = wsp6 GPUs 0, 1, 3, 4; training on GPUs 5, 7); F on wsp3 + wsp.
+  - After the run: `audit`, `barb`, `noexplore`, `report` modes (see the docstring). Results go to `ALL_RESULTS.md` first.
+- Opus: user approved ~$200 more (cap $1238.55). Experiments $1010 at launch.
 
 **LIVE STATE (30 Dec, 06:15 EST; supersedes everything below). Overnight results in plain words: `MORNING_2026-12-30.md` (same folder).**
 - **Adaptive practice protocol, first full run** (`scripts/analysis/adaptive.py`, driver `scripts/adaptive_run.sh NAME FROM TO`, state `runs/bp/adapt/tonight/`): 40 never-solved, Opus-stuck single-open-step targets; 4 coaching rounds plus 1 practice-only round. Solved: C (adaptive lemmas, untrained prover) 7, A (adaptive + LoRA on own proofs) 3, B (frozen round-1 lemmas + LoRA) 2, E (same attempts on the target) 0. All 12 solves pass the strict audit (real prefix, `#print axioms` clean). Against Opus: 3 of 7 (t2, t21, t38) are beyond Opus alone with 6 attempts (bar A6); 4 fall to 4 more attempts; all 7 fall to Opus proving the plan's lemmas (bar B). **Always read `ALL_RESULTS.md` first:** across all experiments, bar A is passed repeatedly (12/24 system theorems beyond 8 Opus rounds), and bar B rarely (1/24 theorems, 2 stuck steps). Training made the prover narrower on hard items (round 5: 7 to 0 lemmas for untrained, p = 0.02). The coach rewrites plans instead of splitting the blocking lemma (blocking lemmas per target flat at ~1.7).
