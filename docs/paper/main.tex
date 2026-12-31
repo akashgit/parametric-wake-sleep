@@ -121,22 +121,26 @@ Retrying the frontier model is the root level of the same sampler, not a separat
 \end{enumerate}
 
 %======================================================================
-\section{Evidence so far (single instances, to be tested at scale)}
+\section{Evidence so far}
+Each move already has evidence. Some of it is at scale, some is a single instance. The system-level claim is not yet shown.
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{p{2.1cm}p{12.2cm}}
+\begin{tabular}{p{2.0cm}p{1.6cm}p{10.6cm}}
 \toprule
-Move & Instance \\
+Move & Scale & Result \\
 \midrule
-Factorize & One theorem (t28). The frontier model writing whole proofs succeeded in about 2 of 36 attempts. Under a re-planned route, the two hardest lemmas each fell in 1 of 32 small-model samples on local GPUs. Solved at 132k frontier tokens (\$1.36); an earlier run of the search took 265k. \\
-Select & In that route, the two hardest lemmas fell only to the untrained small prover (1/16 each); both practised versions scored 0/16. Which model succeeds varies by piece. \\
-Condition & Of 11 theorems that survived 8 frontier-model attempts without a library-wide lemma list, 7 fell within 4 attempts with it. \\
-Train & One lemma: the untrained prover passed 0 of 512 samples; after practice on its own verified proofs, 24 of 128. Practice raised the frequency of the one proof form that works from 0 to 48 of 256 samples. \\
-Axis $Z_0$ & Frontier-model success per attempt among still-unsolved theorems: 0.47 (attempt 1), 0.20 (attempt 2), $\approx$0.06 (attempts 3--8), $\approx$0.003 after 8 failures. On medium theorems, retrying beat the search (10 solves for \$60 against 5 for \$78), as predicted. \\
+Condition & many items & A library-wide lemma list in context: 7 of 11 theorems that had survived 8 frontier-model attempts without it fell within 4 attempts with it. Lean errors kept in context: first-try success, retry-in-context vs fresh, 37:8 over 406 paired steps. A lesson can be passed back in 4 lines with no loss. \\
+Train & 3,844 steps & Practised vs untrained prover on the same steps: 185:80 paired ($p=10^{-10}$). No gain on brand-new hard steps without new guidance. Training only on its own proofs narrowed the prover on old hard lemmas (7:0 for untrained, one run). \\
+Train & 1 lemma & Untrained 0 of 512 samples; practised 24 of 128. Practice raised the frequency of the one working proof form from 0 to 48 of 256. Strongly seed-dependent (8 of 256 for another seed). \\
+Select & first look & A population of 3 prover versions beat one long run on steps solved by only one (91:41; unconfirmed). On t28's winning route, the two hardest lemmas fell only to the untrained prover (1/16 each; practised 0/16). \\
+Factorize & 1 theorem & t28: whole-proof attempts about 2 in 36. Under a re-planned route, the hardest lemmas fell at 1 in 32 small-model samples on local GPUs; solved at 132k frontier tokens (\$1.36), earlier run 265k. \\
+Factorize & 38 theorems & At the earlier search's own frontier budget, retrying solved 3 (t11, t28, t31) and the earlier search 2 (t11, t28). No coverage advantage yet on the hardest set; the improved search is running. \\
+Axis $Z_0$ & all & Frontier success per attempt among unsolved theorems: 0.47, 0.20, $\approx$0.06 (attempts 3--8), $\approx$0.003 after 8 failures. On medium theorems retrying beat the search (10 solves for \$60 vs 5 for \$78), as the cost model predicts. \\
 \bottomrule
 \end{tabular}
 \end{table}
+\noindent\emph{Correction carried into the design.} An earlier result (12 of 24 theorems beyond 8 frontier-model retries) was measured without the library list. Most of those theorems fell once the list was given, so every ``beyond retries'' label must be measured with the same context for all arms.
 
 %======================================================================
 \section{Related work}
@@ -152,12 +156,53 @@ Axis $Z_0$ & Frontier-model success per attempt among still-unsolved theorems: 0
 \paragraph{Position.} Each ingredient exists separately. We found no work that treats a heterogeneous group of models as one particle search, in which proposals adapt through weights for some models and through context for others, the parts are verified exactly, and the decomposition itself is sampled. Our search was not exhaustive.
 
 %======================================================================
-\section{Planned tests}
+\section{Experiments (draft for discussion)}
+
+\paragraph{Claims to show.}
+\begin{enumerate}
+\item[C1] \textbf{Main.} Over theorems spread across $Z_0$, the group reaches proofs at lower cost than retrying $q_0$. The advantage grows as $Z_0$ falls, with a crossover at moderate $Z_0$.
+\item[C2] \textbf{Mechanism.} Each move lowers cost where its condition holds (ablations plus kernel-level measurements).
+\item[C3] \textbf{Beyond fixed decomposition.} At equal cost, the adaptive sampler beats a fixed decomposition cascade (Hilbert-style) built from the same models.
+\item[C4] \textbf{Generality.} The same holds on an outside benchmark (FATE-H/X) and, if affordable, with a second frontier model as $q_0$.
+\end{enumerate}
+
+\paragraph{Items, stratified by $Z_0$.} Strata are \emph{selected} on past frontier-model attempts and \emph{measured} on fresh attempts, which avoids regression to the mean. (i) First solved at attempts 2--4 ($Z_0\sim0.1$--$0.2$). (ii) First solved at attempts 5--8 ($\sim0.05$). (iii) Unsolved after 8 or more: the frozen set of 123. Target about 30 per stratum, with everyone seeing the same library context.
+
+\paragraph{Arms, at equal dollar budget per theorem.}
 \begin{itemize}
-\item \textbf{Items spread over $Z_0$.} Theorems the frontier model solves only after many attempts, where both methods finish and paired costs are exact, and theorems beyond its retries. Sources: a frozen set of 123 very hard theorems from a Lean development published after the frontier model's training cutoff; FATE-H/X~\cite{fate} as an outside set.
-\item \textbf{Primary comparison.} Cost-to-solve curves, paired per theorem, against retrying $q_0$ at equal cost.
-\item \textbf{Ablations.} Remove each move (select, condition, train, factorize) in turn; compare with a fixed cascade in the style of Hilbert.
+\item R: retries of $q_0$ with Lean feedback (the root level alone).
+\item H: Hilbert-style fixed cascade: prover on the whole theorem, then a frontier sketch with subgoals, then the prover per subgoal, then the frontier model on the subgoal, then recursion. All models frozen.
+\item S: the full sampler: the four moves, allocation by verified progress, and a full view of the tree for the planner.
+\item Ablations on a subset: S without train, S without select (one prover), S without condition (no failure reports or tree view).
 \end{itemize}
+Two repeats per theorem on a subset estimate the expected cost rather than one draw.
+
+\paragraph{Analysis.} Fraction solved against dollars (censored cost-to-solve curves) per stratum; paired comparisons per theorem (discordant solves, and cost ratios on co-solved theorems). Figure: advantage ratio against $Z_0$.
+
+\paragraph{Kernel measurements (cheap; they explain C1).}
+\begin{itemize}
+\item Plan validity $\rho$ with and without the failure report (replay the planner's request 20$\times$ each way).
+\item Per-piece success by model (already logged), which shows where selection pays.
+\item $\Delta p_i$ from one round of training on verified pieces, paired on the same open pieces.
+\item The frontier model's own $Z$ with and without each artifact (lemma list, verified pieces, tree view).
+\end{itemize}
+
+\paragraph{What we take from prior work.}
+\begin{itemize}
+\item \emph{Hilbert:} the cascade as arm H; a ``shallow solve'' step where the frontier model proves a subgoal itself with retrieved lemmas; a truth check of subgoals before samples are spent.
+\item \emph{Seed-Prover 1.0:} a lemma pool shared across plans and theorems, retrieved by name or statement and ranked by rarity (low proof rate marks crucial lemmas); conjecture proposing (broad properties rather than a plan) as a cheap condition move.
+\item \emph{Seed-Prover 1.5:} try to disprove a stuck lemma (the small prover attacks its negation) before re-planning; recursion with restart from proved lemmas; train only on ``marginally provable'' pieces; train the small prover with artifacts (proved lemmas, failures) in its prompt; the prover-alone vs workflow table by difficulty.
+\item \emph{DeepSeek-Prover-V2:} decomposition as offline training data. An extra contrast: train across the development offline vs train per problem during the search.
+\end{itemize}
+
+\paragraph{Order.}
+\begin{enumerate}
+\item Finish the running pre-registered test on the 38.
+\item Run the kernel measurements.
+\item Build H and the upgrades to S: training on, bounty, tree view, lemma pool, disproof.
+\item Pilot 10 theorems per stratum, then the main run.
+\end{enumerate}
+\emph{Open decisions:} budget; which frontier model serves as $q_0$ for the large sweep; whether to include FATE-X (Lean/Mathlib version check needed).
 
 \begin{thebibliography}{99}\small
 \bibitem{puri2025} I.~Puri, S.~Sudalairaj, G.~Xu, K.~Xu, A.~Srivastava. A probabilistic inference approach to inference-time scaling of LLMs using particle-based Monte Carlo methods. arXiv:2502.01618, 2025.
