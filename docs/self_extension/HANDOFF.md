@@ -1,12 +1,62 @@
-# HANDOFF — teacher–apprentice practice project (rewritten 30 Dec 2026, 23:55 EST, for a CLEAN session)
+# HANDOFF — teacher–apprentice practice project (rewritten 31 Dec 2026, 08:30 EST, for a CLEAN session)
 
-**A new session reads, in order:** this §0 (it is complete on its own for tonight's goal) → `ALL_RESULTS.md` (every result so far, with the fixed definitions) → §3–7 below (infrastructure reference). Sections marked HISTORY are background only. **Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`.**
+**A new session reads, in order:** this §0 (complete on its own) → `ALL_RESULTS.md` (all 38 results, the §8 update and §9) → `MORNING_2026-12-31.md` (last night in plain language) → `PAPER_PLAN.md` (status block at the top). §3–7 below are the infrastructure reference. Sections marked HISTORY are background only. **Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`.**
 
 ---
 
-## 0. START HERE — THE ONE GOAL FOR TONIGHT (the user, 30 Dec 23:40–23:55; results due the morning of 31 Dec)
+## 0. START HERE (31 Dec 2026, morning)
 
-### 0.1 The goal, in the user's words and then precisely
+### 0.1 The task for the next session (the user, 31 Dec 08:20)
+1. **Take a fresh view of ALL results (23–31 Dec) and work out which paper we actually have.** Propose the paper's claim, its supporting evidence, and its honest limits. Discuss with the user before running anything.
+2. **Then, possibly, test the user's idea (A/B):** "practice can take solutions that sit in Opus's tail and make them the mode". This is not yet tested; design below (0.4). The user thinks it is very likely true.
+
+### 0.2 What we know (one line per block; numbers and status in ALL_RESULTS)
+- **Copying or looking things up adds nothing** (#1–4, 23–26 Dec): sleeping the prover on Opus's proofs made it worse; a lemma finder does not help Opus.
+- **Practice clearly helps the small prover** (clean replication, #5–9): steps 185:80 vs untrained (p = 1e-10); whole theorems 23 vs 17 (weak); no transfer to held-out theorems; weights ≈ text (retrieval) in-distribution.
+- **Against Opus** (#10–13): 12 of 24 system theorems beyond Opus with 8 attempts, but 11 are det1, where the protocol had a lemma list Opus-alone lacked (caveat). Opus proving every step of the same plan: 21/24 → decomposition carries the value. 1/24 beyond both, solved by the untrained prover.
+- **How practice works** (#14–17): occasional success, then training, then near-certain (lineage 0 → 24 → 117 of 128). Practice alone does not crack never-solved steps without new guidance.
+- **Context offloading** (#18–20, VALID, strong): offloading failed steps to the prover and returning only its proof matches retrying in Opus's context at about half the cost and context; a 4-line lesson preserves what retries teach.
+- **Adaptive protocol** v1 (#21–25: 7 solves, 3 beyond 6 Opus attempts, 0 beyond the plan), v2 (#26–30: wrong test set, 10 of 48 fell to Opus), v3 on the 38 theorems Opus failed in 8 attempts (#31–33: 2 solves; only t28 beyond Opus alone at equal tokens).
+- **The breakdown question** (#34–35; the user's point): bar B ("Opus can prove the final plan's pieces") does not show the prover was unnecessary, because the prover decides where the plan stops. Control: **Opus coaching itself, with no prover, solves t28 in 3 of 3 repeats** (437k–847k tokens vs the protocol's 265k). On t28 the prover gave Opus-token efficiency, not capability.
+- **The hunt** (#36–38, 31 Dec night): one lemma (inside t40) meets every criterion: Opus 0/24 (also with the plan in view), untrained prover 0/512, trained prover 24/128. Mechanism (#38): practice shifted the prover's sampling mode to "reduce by extensionality, then library search" (0% → 3% → 20% of samples over rounds; another seed 5%); success tracks the strategy. Opus reached the same idea once (attempt 16) and failed on an unrelated error. Outside benchmarks (1,538 statements): Opus solves every correctly stated problem it finished (200/229, incl. Putnam 2025–26); none beyond Opus (#37). Of 2,133 mined items, 85 reached Opus and 84 fell (#36 funnel).
+
+### 0.3 Candidate papers (for the discussion; not decided)
+- **(a) Opus-token efficiency + context offloading.** Strongly supported: #18–20, and t28 (265k vs ≥ 437k for any Opus-only route). The adaptive protocol with a practising small prover reaches the same proofs with fewer frontier tokens and a smaller frontier context.
+- **(b) Practice as a test-time search method** (the user's framing): retries sample the model's existing distribution; practice moves rare strategies to the mode. Evidence: the lineage (#15), the strategy shift (#38), the step-level instance beyond Opus (#36), clean-round step gains (#6). Limits: one instance, thin margin, seed-sensitive; the tail that moved was the small prover's own, not Opus's.
+- **(c) A careful measurement paper:** where a practising small model does and does not extend a frontier model (decomposition carries capability; the prover carries cost; practice shifts modes; strict controls: equal tokens, self-coach, untrained arm, strict audit), with the negative results reported.
+- The user's main-contribution note (memory): the adaptive practice protocol. The user now asks which paper the data support.
+
+### 0.4 The proposed A/B test of the user's idea (not started; needs the user's go)
+**Idea:** practice can move solutions from Opus's tail to the mode. Opus cannot be trained, so the small prover is the vehicle.
+- Collect Opus's rare successes on hard items: late-attempt successes (e.g. t28 step 2 at attempt 6; the attempt-8 lemma `norm_pow_succ_div_mul_piPrimeInt_step6`; Track A's other late solves) and near-misses repaired.
+- **Arm A:** train the small prover on those Opus tail proofs plus its own proofs. **Arm B:** the same training without the Opus tail proofs (or the untrained prover). Measure on held-out similar items: how often the tail strategies appear and pass (strategy frequency, as in #38), against Opus retrying at equal Opus tokens.
+- Mostly GPU; about $30–60 of Opus. Pre-register before running.
+
+### 0.5 Rules that stay (the user; also in memory)
+- **One definition:** beyond Opus = audited protocol proof AND Opus alone fails at equal Opus tokens (context read incl. cached + output, all calls). Report dollars and output tokens too. Also run the Opus self-coach control before claiming the prover mattered.
+- Test only on items already beyond Opus at the strongest bar measured; free GPU filters before Opus; fresh confirmations for post-hoc selections; report every denominator.
+- Before any summary, re-read ALL_RESULTS and reconcile with ALL earlier results; add new results there FIRST. Explain in full: claim → setup → method → numbers → proven / not proven → decision. No internal codes in messages to the user.
+- Heavy compute on minicloud (`--dedicated`, never spot); clean up re-creatable data; commit and push to `teacher-apprentice` at milestones; keep STATE §−1, LEAP, PAPER_PLAN, `docs/research-log.md` and the vault note updated.
+
+### 0.6 Live state and budget (08:30)
+- **Nothing is running** (all hunt jobs ended; v3 done). The orchestrating session's `watch_minic.sh` may still run; start your own when you launch heavy jobs.
+- GPU servers still up (Mac tunnels exist): bpc3 on wsp5 :8320/:8321/:8325/:8327 (moved by Track A), untrained on wsp2 :8301, bpc2 :8326, bpc3s1 :8324; Track B's servers on wsp6 and wsp3 (incl. its trained `ei1`), wsp5 GPU 3 :8323. Stop or reuse as needed.
+- **Opus budget: $1,488.55 of the $1,638.55 cap** (includes conservative ledger corrections for calls killed by the MCP hang). Ask the user before exceeding.
+
+### 0.7 Lessons from the night (also in §6)
+- `claude -p` must get `--strict-mcp-config` (done in `bpwake.opus`), else MCP tool requests hang calls past the kill and they go unledgered (gotcha 15). After editing a `cmd` line, re-check every flag survived (the effort flag was briefly commented out at 04:40).
+- Background agents: do not let them wait on hours-long background tasks (messages reach them only between tool calls). Stopping an agent also kills processes it started, even nohup'd ones: relaunch them afterwards.
+- The Mac's midnight `/tmp` cleanup can delete `/tmp/pc` files (restore from `~/frontier-math/wake-sleep-state/pc_backup/`). wsp5 GPUs 1 and 3 throttle thermally. After restarting a vLLM server, reset its tunnel.
+
+### 0.8 This morning's discussion with the user (31 Dec, 07:30–08:20), so it is not lost
+- **The user's framing:** the real question is which test-time search method is better. Retrying samples Opus's existing distribution; practice could take solutions that sit in a model's tail and move them to the mode. On that framing, one lemma that Opus misses (#36) is not on its own a positive result.
+- **Did adaptive training find the right breakdown?** On t28, no: Opus coaching itself, with no prover, finds a working breakdown 3 of 3 times (#35). The coach splits only pieces the prover failed, so the prover decides where the plan stops (#34), but no split visibly uses the prover's error text. **Did training find the right search strategy?** On the #36 lemma, yes: practice made "extensionality, then library search" the prover's common strategy (0% → 20% of samples, #38), and that strategy is what solves it.
+- **A correction made in the discussion:** the "1 in 128" was the small prover's other seed (bpc3s1), not Opus. Opus was 0 of 24 on that lemma; it reached the right lemma once (attempt 16) and failed on an unrelated error. So the tail that practice moved was the small prover's own. Whether practice can move *Opus's* tail solutions into a model's mode has not been tested: that is the A/B test in 0.4.
+- **The user's conclusion:** "very likely" true but not proven; first a fresh summary of everything and a decision on the paper, then possibly the A/B test.
+
+## 0-N. HISTORY (30–31 Dec night): the hunt brief (done; results in ALL_RESULTS §9)
+
+### 0-N.1 The goal, in the user's words and then precisely
 > "Find problems where Opus cannot solve it, … but also cannot solve it using the breakdown itself … where you can conclusively show that the training, the practice, is able to solve it … You might have to evolve the practice, deliberately building smaller proofs … It can use the result of the breakdown and the exploration done by the small model … Look at other math problems … Don't just stay around in this theorem [set]."
 
 **Find a few problems X (any size, any source) that satisfy ALL FOUR, each measured fairly:**
@@ -19,7 +69,7 @@ A step-level X (one lemma) counts if it satisfies 1–3 and its proof passes the
 
 **Selection is post hoc, so confirm on fresh measurements:** a candidate found by screening gets fresh Opus attempts (8 more in a new conversation, or up to equal tokens), fresh base samples, and a fresh trained re-run before it is reported.
 
-### 0.2 Why this goal (what is already known; do not re-measure it)
+### 0-N.2 Why this goal (what is already known; do not re-measure it)
 From `ALL_RESULTS.md`:
 - **Decomposition, not the prover, carried every earlier "beyond Opus" result.** Bar B (Opus proves the same plan's pieces itself) passed on almost everything: E8 21 of 24 theorems (#13); adaptive v1 7 of 7 (#23); v2 t3, t34 (#27); v3 t28 (#31, beyond Opus alone at equal tokens, but Opus re-proves its 5 prover pieces with the plan) and t11 (#32, not even beyond Opus alone).
 - **When the prover did something Opus could not, the untrained prover could do it too:** E8's one theorem beyond both bars (der1 `coe_sqrtNegDInE`), stuck steps `jet_columnDetProd_subst_step8` and `exists_rescale_theta_eq_pow_mul_aeval_step6` (beyond 6 Opus attempts; #16).
@@ -28,7 +78,7 @@ From `ALL_RESULTS.md`:
 
 **Do NOT:** rerun the v2/v3 adaptive protocol on the 38 theorems (v3 is finishing; another session owns it); report a negative from a small screen; spend Opus on items before the free (GPU) filters; mix this goal with v3's write-up.
 
-### 0.3 Two tracks (run both; they share the budget, see 0.5)
+### 0-N.3 Two tracks (run both; they share the budget, see 0.5)
 
 **Track A — mine what we already have (fast, cheap; start first).**
 Facts measured 30 Dec 23:45 (script `scripts/analysis/hunt_pool.py`, output `runs/bp/hunt/pool_trained_only.json`):
@@ -57,19 +107,19 @@ Bar B (Opus proves every piece of the final tree) does not show the prover was u
 2. **Replay:** a fresh Opus gets only the final tree's lemma statements (no proofs, no history) and must prove the theorem.
 Budget ≤ $50 (`OPUS_TAG=hunt_C_*`), from the reserve. Files `scripts/analysis/hunt_C*.py`, `runs/bp/hunt/C/`.
 
-### 0.4 Deliverable by morning
+### 0-N.4 Deliverable by morning
 - `ALL_RESULTS.md`: a new section "§9 Hunt for problems beyond Opus that practice solves (31 Dec)", added FIRST, with every candidate's numbers (Opus attempts/tokens/$, untrained k/N, trained k/N, audit) and the screening denominators.
 - Then a plain explanation for the user: claim → setup → method → numbers → proven / not proven → decision. No internal codes.
 - Commit and push to branch `teacher-apprentice` (end commit messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`).
 
-### 0.5 Resources and budget tonight
+### 0-N.5 Resources and budget tonight
 - **Opus cap $1638.55** (`runs/opus_budget.json`; the user added $200 at 23:40 for this goal). Spend at handoff ~$1232 of it; v3's finish needs ~$10. **Track A ≤ $100, Track B ≤ $200, Track C ≤ $50, ~$40 reserve for confirmations.** Tags: `OPUS_TAG=hunt_A_*`, `hunt_B_*`. Check `python3 scripts/opus_spend.py`. `bpwake.opus()` exits the process (code 3) at the cap; the user is asleep, so do not exceed it.
 - **v3 owns until its driver logs `=== DONE`** (expected ~00:30–01:00): ports 8301 (wsp2), 8308 (wsp3), 8325 (wsp5), 8332/8336 (wsp6), 8340–8343 (wsp6 specialists), and Lean slots on wsp, wsp2, wsp3, wsp5, wsp6. Check with `tail -3 runs/bp/adapt3/main/logs/driver.log`. Do not touch them before that.
 - **Free now:** untrained prover on wsp5 :8320, :8321, :8322 (models `bpbase5g0/1/2`; Mac tunnels exist), `bpc2` :8326, `bpc3s1` :8324, `bpc3s2` :8327 (trained variants); wsp5 GPU 3 and wsp6 GPUs 5, 7 are idle (training/serving). **Lean: `rhbuild.minic`** (140 cores, 290 GB, idle): `LEAN_REMOTE=rhbuild.minic LEAN_THREADS=2 LEAN_MEM=16000`, Track A `BP_SLOTS=40`, Track B `BP_SLOTS=80` (the pool is global per host: slots 0–39 shared, 40–79 Track B only). After v3 is DONE, all hosts and ports are free; split them between the tracks explicitly.
 - Tunnels: `~/bin/tun.sh HOST PORT`; **never start a second tun.sh loop for a port that has one** (`pgrep -fl tun.sh`). Never edit a running bash script in place. Mac bash is 3.2. Heavy compute on minicloud, never on the Mac; `--dedicated`, never spot.
 - The orchestrating session (the one that wrote this) keeps `watch_minic.sh` and the v3 watchers running and checks on you; do not start duplicate watchers. Put long jobs under `nohup` with logs in `runs/bp/hunt/` and poll them; do not block on questions — the user is asleep and the orchestrator answers nothing interactively either. Decide, record the decision, continue.
 
-### 0.6 Standing rules (the user; also in memory)
+### 0-N.6 Standing rules (the user; also in memory)
 - Before any summary, re-read `ALL_RESULTS.md` and reconcile with ALL earlier results. Add new results there FIRST. One fixed definition per claim, scoped.
 - Paired tests on the same items for every comparison. Strict audit for every proof claimed.
 - Act without asking for research steps. Use high effort for Opus calls. Ask before exceeding the cap (the user is asleep: stay under it).
