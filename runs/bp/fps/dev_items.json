@@ -1,0 +1,78 @@
+[
+ {
+  "tid": 3,
+  "run": "det1",
+  "key": "New/Determinant/Twist/LongForms.lean::exists_chainDeterminant_one_div_eq",
+  "name": "exists_chainDeterminant_one_div_eq",
+  "steps": [
+   "exists_chainDeterminant_one_div_eq_step1",
+   "exists_chainDeterminant_one_div_eq_step2",
+   "exists_chainDeterminant_one_div_eq_step3",
+   "exists_chainDeterminant_one_div_eq_step4"
+  ]
+ },
+ {
+  "tid": 34,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Exponent.lean::summable_smul_X_pow_mul_X_pow",
+  "name": "summable_smul_X_pow_mul_X_pow",
+  "steps": [
+   "summable_smul_X_pow_mul_X_pow_step1",
+   "summable_smul_X_pow_mul_X_pow_step2",
+   "summable_smul_X_pow_mul_X_pow_step3",
+   "summable_smul_X_pow_mul_X_pow_step4",
+   "summable_smul_X_pow_mul_X_pow_step5",
+   "summable_smul_X_pow_mul_X_pow_step6"
+  ]
+ },
+ {
+  "tid": 16,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/EquivariantDifference.lean::thetaIntegral_smul",
+  "name": "thetaIntegral_smul",
+  "steps": [
+   "thetaIntegral_smul_step1",
+   "thetaIntegral_smul_step2",
+   "thetaIntegral_smul_step3"
+  ]
+ },
+ {
+  "tid": 45,
+  "run": "con1",
+  "key": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean::continuous_cyclotomicInv",
+  "name": "continuous_cyclotomicInv",
+  "steps": [
+   "continuous_cyclotomicInv_step1",
+   "continuous_cyclotomicInv_step2",
+   "continuous_cyclotomicInv_step3",
+   "continuous_cyclotomicInv_step4",
+   "continuous_cyclotomicInv_step5",
+   "continuous_cyclotomicInv_step6"
+  ]
+ },
+ {
+  "tid": 38,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/RibetMatrices.lean::exists_unit_rows_mem_tiedRows",
+  "name": "exists_unit_rows_mem_tiedRows",
+  "steps": [
+   "exists_unit_rows_mem_tiedRows_step1",
+   "exists_unit_rows_mem_tiedRows_step2",
+   "exists_unit_rows_mem_tiedRows_step3"
+  ]
+ },
+ {
+  "tid": 35,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::_root_.New.taylorAtZero_prod_comp_mul",
+  "name": "_root_.New.taylorAtZero_prod_comp_mul",
+  "steps": [
+   "taylorAtZero_prod_comp_mul_step1",
+   "taylorAtZero_prod_comp_mul_step2",
+   "taylorAtZero_prod_comp_mul_step3",
+   "taylorAtZero_prod_comp_mul_step4",
+   "taylorAtZero_prod_comp_mul_step5",
+   "taylorAtZero_prod_comp_mul_step6"
+  ]
+ }
+]
