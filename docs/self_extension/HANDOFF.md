@@ -4,6 +4,17 @@
 
 ---
 
+## 0.0 LATEST (31 Dec 2026, ~11:15 EST): the discussion is done; stage 1 is running
+- **Agreed with the user:** the paper is *inference-time scaling through verified decomposition* ("factorized particles": the plan splits a proof into finer-grained lemmas, each searched and checked separately; cannot/slower are one spectrum of cost-to-solve). Training the small prover is an optional amplifier. The user wants very hard test items and believes the search can be improved. The budget is approved: cap $2,238.55 (+$600). The user is away; don't ask, do the work.
+- **Read `PLAN_FACTORIZED_SEARCH.md`** (particle framing, re-examined suggestions, stage-2 draft) and **`PREREG_R38.md`** (stage 1).
+- **Stage 1 (running, launched 18:08Z):**
+  - M1 = retries at the loop's per-theorem budget on all 38: `adaptive3.py main rmatch`, output `runs/bp/adapt3/main/rmatch.jsonl`, log `runs/bp/vh/logs/rmatch.log`.
+  - M2 = very-hard screen of 103 (94 E2 survivors + E8 det1): `vh_screen.py`, output `runs/bp/vh/screen.jsonl`.
+  - Watcher: `runs/bp/vh/watch_stage1.sh`.
+  - When done: add the results to ALL_RESULTS (#39–40) FIRST, freeze `runs/bp/vh/veryhard.json` (md5), then pre-register stage 2.
+- **Correction made in the discussion:** t28 is still beyond every Opus-only route measured at equal tokens. Self-coaching needed 437k–847k and Opus's own first plan 410k, against the loop's 265k. "Opus with the plan" was Opus's own first plan only in the 24-theorem control, which was not token-matched.
+- A separate session in the iTerm pane "Weight-writing paper" drafts the weight-writing paper (`docs/weight_writing/`). Don't touch that folder.
+
 ## 0. START HERE (31 Dec 2026, morning)
 
 ### 0.1 The task for the next session: START WITH A DISCUSSION (the user, 31 Dec 08:20–08:45)
