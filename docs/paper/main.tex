@@ -2,6 +2,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -9,140 +11,295 @@
 \newtheorem{proposition}{Proposition}
 \newcommand{\V}{\mathsf{V}}
 \newcommand{\E}{\mathbb{E}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\tbd}{\textcolor{red}{[TBD]}}
+\newcommand{\internal}[1]{\textcolor{blue!60!black}{\small [Internal: #1]}}
 
-\title{Reaching Rare Proofs: Decomposition as Particle Filtering\\ over a Group of Models\\[4pt]
-\large Working draft (framing), 31 December 2026}
-\author{}
+\title{Reaching Rare Proofs Cheaply:\\ Particle Search over a Group of Models}
+\author{Draft for NeurIPS/ICLR. Working version, 31 December 2026}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Hard proofs are rarely impossible for a frontier model. More often they are \emph{rare events} under its distribution, reachable only after an expensive search.
-We view inference-time search over a \emph{group} of models as one particle filter. The group mixes large and small models, frozen and trainable, behind an API and local.
+For a frontier language model, a hard theorem is rarely impossible. More often its proof is a \emph{rare event} under the model's distribution, reachable only by an expensive search.
+We cast inference-time search over a \emph{group} of models as one particle method. The group may mix large and small, frozen and trainable, API and local models.
 As in step-level particle filtering, a solution is broken into parts and each part is sampled many times. Here the parts are lemmas of a plan, and their weights are exact, because a proof checker verifies them.
-Four moves change where the group puts probability mass: \emph{select} which model samples, \emph{condition} a model on verified artifacts, \emph{train} a model on verified pieces, and \emph{factorize} the target into lemmas.
-The question becomes how cheaply the group reaches a proof that is rare under its starting distribution, not whether the frontier model can solve a problem at all.
+The search uses four moves on the group's distribution: \emph{select} the model that samples, \emph{condition} a model on verified artifacts, \emph{train} a model on verified pieces, and \emph{factorize} the target into lemmas.
+A cost model predicts when each move pays, and in particular a crossover: plain retrying wins on proofs that are not rare, and the group wins as rarity grows.
+We test the prediction on theorems of a Lean development published after the frontier model's training cutoff, stratified by how rare their proofs are for the frontier model. Every arm runs at equal frontier-model cost and with the same information, and the analysis is pre-registered.
+\tbd~Results.
 \end{abstract}
 
 %======================================================================
-\section{Setting}
+\section{Introduction}
+
+Inference-time scaling spends more computation per problem: more samples, longer reasoning, search over steps~\cite{puri2025}. For formal theorem proving, the strongest recent systems add \emph{decomposition}. A reasoner writes a proof sketch whose subgoals a prover then attacks~\cite{hilbert2025,seed2025,seed15,dsp2}.
+These systems are built either around models trained offline at large scale~\cite{seed2025,seed15}, or around a fixed cascade of frozen models~\cite{hilbert2025}.
+
+We start from a different observation. When a frontier model fails on a theorem, the proof is usually not outside its distribution, only far into the tail. Retrying samples that tail directly and costs about $1/Z$ attempts, where $Z$ is the model's chance per attempt of a valid proof.
+The question is then not whether a model \emph{can} prove a theorem, but how \emph{cheaply} some system can reach a proof that is rare for it.
+
+\paragraph{Approach.} We treat a group of models and a verifier as one sampler (Section~\ref{sec:framework}):
+\begin{itemize}
+\item Decomposition plays the role of steps in particle filtering. A plan splits the theorem into lemmas, and each lemma is sampled many times.
+\item Unlike reward-model weights, the weights are exact: Lean checks each lemma.
+\item The decomposition is itself sampled and can recurse.
+\item The group's distribution moves through four moves: select, condition, train, factorize.
+\end{itemize}
+A frozen API model can only be conditioned; a local model can also be trained. The framework treats both as nodes of one search.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A framework.} Search for rare proofs is cast as a particle method over a heterogeneous group of models, with exact verifier weights. A cost model predicts where decomposition, model selection, conditioning and training pay off (Section~\ref{sec:framework}).
+\item \textbf{A system.} We instantiate the framework with a frontier API model as planner and small open provers that can be trained during the search (Section~\ref{sec:system}).
+\item \textbf{A pre-registered evaluation by rarity.} Theorems from a Lean development released after the frontier model's training cutoff, stratified by the frontier model's measured success rate. All arms run at equal frontier-model cost, with paired, censored cost-to-solve analysis (Section~\ref{sec:protocol}).
+\item \tbd~Findings.
+\end{enumerate}
+
+%======================================================================
+\section{Framework}\label{sec:framework}
 
 \paragraph{Problem.} A theorem $T$ and a verifier $\V$ (Lean): $\V(x)=1$ iff $x$ is a valid proof of $T$.
 
-\paragraph{A group of models.} The group is $G=\{1,\dots,M\}$. Model $m$ draws proofs from $q_m(x \mid c;\theta_m)$, where $c$ is its context and $\theta_m$ its parameters, at cost $\kappa_m$ per draw. Some models can be trained ($\theta_m$ can change); others cannot (an API model). For a frozen model, context is the only lever. This is a property of a node, not a limitation of the method.
-The group's proposal at time $t$ is the mixture
-\[
-q_t(x) \;=\; \sum_{m\in G} \alpha_{m,t}\, q_m(x \mid c_{m,t};\theta_{m,t}).
-\]
-The search starts from some point $q_0$ in this space. In our experiments $q_0$ is the frontier model alone, which is also the natural baseline.
+\paragraph{A group of models.} Model $m\in G$ draws proofs from $q_m(x\mid c;\theta_m)$, where $c$ is its context and $\theta_m$ its parameters, at cost $\kappa_m$ per draw. Some models can be trained; others are reachable only through an API, and for those, context is the only lever. This is a property of a node, not a limitation of the method.
+The group's proposal at time $t$ is the mixture $q_t(x)=\sum_m \alpha_{m,t}\,q_m(x\mid c_{m,t};\theta_{m,t})$. The search starts from a point $q_0$ in this space; in our experiments $q_0$ is the frontier model alone, which is also the baseline.
 
-\paragraph{Rare events.} Let $Z_t=\Pr_{x\sim q_t}[\V(x)=1]$ be the group's chance per draw of a valid proof. Naive sampling from $q_t$ needs $\approx 1/Z_t$ draws in expectation, at cost $\approx \bar\kappa/Z_t$.
-We call a theorem \emph{hard for $q_0$} when $Z_0$ is small. This does not require $Z_0=0$. Problems the frontier model can solve, but only after many attempts, are in scope; they are where the search is expensive.
-The target of the search is the starting proposal restricted to valid proofs, $\pi(x)\propto q_0(x)\,\V(x)$. Any sample from it, i.e.\ any verified proof, solves the problem.
+\paragraph{Rare events.} Let $Z_t=\Pr_{x\sim q_t}[\V(x)=1]$. Naive sampling from $q_t$ costs $\approx\bar\kappa/Z_t$.
+A theorem is \emph{hard for $q_0$} when $Z_0$ is small, not necessarily zero. The target is the starting proposal restricted to valid proofs, $\pi(x)\propto q_0(x)\V(x)$; any verified proof solves the problem.
 
-\paragraph{Cost.} All draws are priced in one unit: dollars, with local GPU time at its rental price. Frontier-model tokens are reported separately, because they dominate the cost.
-
-%======================================================================
-\section{Decomposition as particle filtering}
-
-\paragraph{Step-level particle filtering.} In particle-based inference-time scaling~\cite{puri2025}, a solution is a sequence of steps $x_{1:S}$. At each step, particles (partial solutions) are extended by sampling, weighted by a reward model's estimate of eventual success, and resampled. Search effort concentrates on promising prefixes instead of whole solutions.
-
-\paragraph{Lemmas as steps.} Decomposition has the same structure. A \emph{plan} $D=(\ell_1,\dots,\ell_k;\,a)$ is a set of lemma statements $\ell_i$ plus an assembly $a$ that proves $T$ from them. Lean checks the assembly at once, with the lemmas admitted.
-If each $\ell_i$ gets a valid proof $y_i$, then $a(y_1,\dots,y_k)$ is a valid proof of $T$. So instead of sampling whole proofs, we sample each lemma many times. The particles for step $i$ are candidate proofs $y_i$, and each lemma is usually far easier than $T$.
-Three differences from step-level filtering matter:
+\paragraph{Decomposition as particle filtering.} In step-level particle filtering~\cite{puri2025}, a solution is a sequence of steps; particles are extended, weighted by a reward model, and resampled.
+A \emph{plan} $D=(\ell_1,\dots,\ell_k;a)$ is a set of lemma statements plus an assembly $a$ that proves $T$ from them. Lean checks the assembly at once, with the lemmas admitted.
+If every $\ell_i$ gets a verified proof $y_i$, then $a(y_{1:k})$ proves $T$. Lemmas play the role of steps, and each is sampled many times. Three differences from step-level filtering matter:
 \begin{enumerate}
-\item \textbf{Exact weights.} A lemma particle has weight $\V_i(y_i)\in\{0,1\}$, checked by Lean, not a learned estimate. A verified lemma never needs resampling.
-\item \textbf{Conditionally independent steps.} Given the plan, the lemma statements are the interfaces, so the steps can be sampled in parallel and in any order. A failed step can be retried without discarding the others.
-\item \textbf{Adaptive, recursive steps.} The decomposition is itself sampled. Plans are particles at a higher level, proposed by models and weighted by verified progress. A lemma that stays unsolved can be split again, so the chain of steps becomes a tree, as in divide-and-conquer SMC~\cite{lindsten2017}.
+\item \textbf{Exact weights.} A lemma particle has weight $\V_i(y_i)\in\{0,1\}$, and a verified lemma never needs resampling.
+\item \textbf{Conditionally independent steps.} Given the plan, the lemmas can be sampled in parallel and in any order, and a failed step can be retried without discarding the others.
+\item \textbf{Sampled, recursive steps.} Plans are particles at a higher level, weighted by verified progress. A stuck lemma can be split again, which turns the chain into a tree, as in divide-and-conquer SMC~\cite{lindsten2017}.
 \end{enumerate}
 
-\paragraph{Why it helps.} Suppose a whole proof must get $k$ hard parts right, with chances $p_1,\dots,p_k$ per draw. Then roughly $Z\approx\prod_i p_i$: the chances \emph{multiply}. Sampling the parts separately under a plan that is valid with probability $\rho_D$ costs
-\[
-\E[\text{cost via } D] \;\approx\; \frac{1}{\rho_D}\Big(c_D + \sum_{i=1}^k \frac{\kappa_i}{p_i}\Big),
-\]
-where $c_D$ is the cost of proposing the plan. The costs now \emph{add}.
+\paragraph{Four moves on the group's distribution.}
+\begin{enumerate}
+\item \textbf{Select} (who samples): change $\alpha$. Sample from a model that has more mass on the proof, or that is cheaper. A defensive mixture ($\alpha_m\ge\epsilon$)~\cite{hesterberg1995} bounds the loss from a wrong choice.
+\item \textbf{Condition} (context): $c\to c'$. Add plans, library facts, verified pieces or failure reports.
+\item \textbf{Train} (weights): $\theta\to\theta'$, fitted to verified particles, as in the cross-entropy method~\cite{rubinstein1999}. Needed only when no model, in any affordable context, puts enough mass on the proof.
+\item \textbf{Factorize} (the event): replace ``prove $T$'' with ``prove $\ell_1,\dots,\ell_k$''. The other moves then act piece by piece.
+\end{enumerate}
+The moves are coupled. Training needs factorization, because fitting needs successes and the whole theorem has none while its pieces do (a multilevel cross-entropy method). Factorization needs selection and conditioning, because a piece is cheap only under the right model and a plan helps only if it is valid.
 
+\paragraph{Cost model.} If a whole proof must get $k$ hard parts right, with chances $p_i$ per draw, then roughly $Z\approx\prod_i p_i$. Under a plan that is valid with probability $\rho_D$,
+\[
+\E[\text{cost via }D]\approx\frac{1}{\rho_D}\Big(c_D+\sum_i \frac{\kappa_i}{p_i}\Big).
+\]
 \begin{proposition}[ideal splitting]
-If $Z$ can be split into $k$ valid levels of equal chance $Z^{1/k}$ at no proposal cost, the expected number of draws is $k\,Z^{-1/k}$. This is minimised at $k=\ln(1/Z)$, where it equals $e\ln(1/Z)$.
+With $k$ valid levels of equal chance $Z^{1/k}$ and free proposals, the expected number of draws is $kZ^{-1/k}$. This is minimised at $k=\ln(1/Z)$, where it equals $e\ln(1/Z)$.
 \end{proposition}
-\noindent This is the classical result behind multilevel splitting for rare events~\cite{kahn1951,cerou2007}. In practice the gain is limited by plan validity $\rho_D$ and by the proposal cost $c_D$.
+\noindent This is the classical result behind multilevel splitting~\cite{kahn1951,cerou2007}. In practice the gain is limited by $\rho_D$ and by the proposal cost $c_D$.
 
-%======================================================================
-\section{Four moves on the group's distribution}
-
-Every action of the system changes either the proposal $q_t$ or the event being targeted:
+\paragraph{Predictions.}
 \begin{enumerate}
-\item \textbf{Select} (change \emph{who} samples): change $\alpha_t$. If some model puts more mass where the proof lies, or draws more cheaply, sample from it directly. No distribution has to move. A defensive mixture ($\alpha_{m,t}\ge\epsilon$)~\cite{hesterberg1995} bounds the loss when the choice is wrong. Mixture weights can follow successes at each node: a bounty.
-\item \textbf{Condition} (change the \emph{context}): $c\to c'$. Add plans, library facts, verified pieces or failure reports. This moves a model's distribution without training it.
-\item \textbf{Train} (change the \emph{weights}): $\theta\to\theta'$, fitted to the verified particles. This is the cross-entropy method~\cite{rubinstein1999}: refit the proposal to the successes, then sample again. It is needed when no model, in any affordable context, puts enough mass where the proof lies.
-\item \textbf{Factorize} (change the \emph{event}): replace ``prove $T$'' by ``prove $\ell_1,\dots,\ell_k$'' for a plan $D$. Moves 1--3 can then act piece by piece.
+\item[P1] \textbf{Crossover.} Retrying costs $\bar\kappa/Z_0$; the search pays a fixed overhead (plans) plus piece costs. Retrying should therefore win at large $Z_0$ and the search at small $Z_0$. The crossover lies where $\bar\kappa/Z_0$ is about the planning overhead.
+\item[P2] \textbf{Each move pays only where its condition holds.} Select: some model has mass on the piece. Condition: an artifact exists that moves the distribution. Train: no model has mass, but similar pieces have verified successes. Factorize: a valid plan with easier pieces exists.
+\item[P3] \textbf{Bottleneck.} On the rarest proofs, failures come mostly from invalid plans or one unprovable piece, not from too few samples.
 \end{enumerate}
-Not every move is used at every node or for every model. The moves are coupled:
-\begin{itemize}
-\item \emph{Training needs factorization.} Fitting a proposal needs successes. The whole theorem has none, but its pieces do; this is the multilevel version of the cross-entropy method.
-\item \emph{Factorization needs selection and conditioning.} A piece is cheap only under the right model, and a plan helps only if it is valid.
-\end{itemize}
 
-%======================================================================
-\section{The sampler}
-
-Retrying the frontier model is the root level of the same sampler, not a separate method. ``Giving up'' on direct attempts is a splitting rule.
-
-\begin{algorithm}[h]
-\caption{Particle search over a group of models (one theorem)}
+\begin{algorithm}[t]
+\caption{Particle search over a group of models (one theorem)}\label{alg:sampler}
 \begin{algorithmic}[1]
-\State Tree $\mathcal{T}\gets\{T\}$; proposal $q_0$; budget $B$
-\While{$T$ unresolved and cost $<B$}
-  \State \textbf{Propagate:} for each open node $u$ (the root or a lemma), draw particles from its proposal $q_t^{(u)}$, a mixture over models
-  \State \textbf{Weigh:} Lean verdicts on the particles; for each plan, $w_D=\prod_{\text{open }i}\hat p_i$ from pass counts
-  \State \textbf{Allocate (resample):} next draws go to nodes and plans in proportion to estimated gain per unit cost
-  \State \textbf{Split:} if node $u$ has $\hat p_u<\tau$, add new plans under $u$ (factorize); keep $u$'s direct attempts as an alternative
-  \State \textbf{Adapt:} condition (verified pieces and failures into contexts, including a full view of the tree for the planner); train (fine-tune trainable models on verified pieces); select (update $\alpha$ by successes)
-  \State Mark nodes resolved: a lemma by a verified proof; a plan when all its lemmas are resolved; $T$ when any plan resolves or a direct proof verifies
+\State Tree $\mathcal{T}\gets\{T\}$; proposal $q_0$; frontier budget $C$
+\While{$T$ unresolved and frontier cost $<C$}
+  \State \textbf{Propagate:} draw particles at each open node (root or lemma) from its mixture over models
+  \State \textbf{Weigh:} Lean verdicts; for each plan, $w_D=\prod_{\text{open }i}\hat p_i$ from pass counts
+  \State \textbf{Allocate:} next draws go to nodes and plans by estimated gain per unit cost
+  \State \textbf{Split:} if $\hat p_u<\tau$ at node $u$, add plans under $u$; keep direct attempts as an alternative
+  \State \textbf{Adapt:} condition (verified pieces, failures, a view of the tree for the planner); train (fine-tune local models on verified pieces); select (update $\alpha$)
+  \State Resolve: a lemma by a verified proof; a plan when all its lemmas resolve; $T$ when any plan resolves or a direct proof verifies
 \EndWhile
 \end{algorithmic}
 \end{algorithm}
 
 %======================================================================
-\section{What the framing predicts}
-
-\begin{enumerate}
-\item \textbf{The axis is $Z_0$.} The advantage over retrying $q_0$ grows as $Z_0$ falls. At moderate $Z_0$ retrying wins, because the cost of proposing plans dominates.
-\item \textbf{Each move pays only where its condition holds.}
-  \begin{itemize}
-  \item Select: some model already has mass on the piece.
-  \item Condition: an artifact that moves the distribution exists.
-  \item Train: no model has mass on the piece, but neighbouring pieces have verified successes to fit.
-  \item Factorize: a valid plan with easier pieces exists.
-  \end{itemize}
-\item \textbf{On the hardest items the plan is the bottleneck.} Failures should come mostly from invalid plans or from one unprovable piece, not from too few samples.
-\end{enumerate}
+\section{System}\label{sec:system}
+\begin{itemize}
+\item \textbf{Frontier model (frozen, API):} Claude Opus. It writes plans (lemma statements plus an assembly). Once per round it also acts as coach on the blocking lemmas: it proves a lemma itself, splits it into at most 4 smaller lemmas, skips it, or writes a new route that may reuse verified lemmas. Every arm sees the same library context: a same-region lemma search and a library-wide lemma list.
+\item \textbf{Small provers (local):} DeepSeek-Prover-V2-7B~\cite{dsp2} (released April 2025), and a second open prover for selection. In the main arms both start from their released weights. The train move fine-tunes a LoRA adapter on the theorem's own verified pieces during the search; its GPU time is counted.
+\item \textbf{Verifier:} Lean 4 (v4.35.0) with Mathlib. Every final proof passes a strict audit: the real file prefix, an unchanged statement, \texttt{\#print axioms} showing only the three standard axioms, and no banned tokens.
+\item \textbf{Allocation:} samples per piece grow with the plan's verified progress and shrink for plans with no progress. Sampling a piece stops as soon as it is proved.
+\end{itemize}
+\todo{Upgrades decided by Gate~0: per-round training, a full tree view with proofs for the coach, a lemma pool shared across plans, and disproof attempts on stuck lemmas, following Seed-Prover~1.5~\cite{seed15}.}
 
 %======================================================================
-\section{Evidence so far}
-Each move already has evidence. Some of it is at scale, some is a single instance. The system-level claim is not yet shown.
+\section{Experimental protocol}\label{sec:protocol}
 
-\begin{table}[h]
-\centering\small
-\begin{tabular}{p{2.0cm}p{1.6cm}p{10.6cm}}
+\subsection{Theorems and rarity strata}
+\paragraph{Source.} The theorems come from the distilled Lean certificate of the Riemann hypothesis for a family of L-functions (a public Lean 4 development, released 20 November 2026). That is after the frontier model's training cutoff and after the release of the small provers. The development has 1,127 distinct theorems in three areas: determinants, derivatives and congruences.
+
+\paragraph{Selection attempts and measurement attempts.} A theorem's stratum is fixed by earlier frontier-model attempts, the \emph{selection attempts}. Every arm is then measured on \emph{fresh} attempts. Because the stratum label and the measured cost come from independent runs, regression to the mean cannot manufacture an advantage, and the $x$-axis of the crossover plot (P1) is independent of its $y$-axis.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{0.9cm}p{5.6cm}p{2.4cm}p{0.8cm}p{3.2cm}}
 \toprule
-Move & Scale & Result \\
+Stratum & Selection rule (frontier model alone) & Implied $Z_0$ per attempt & Pool & Use \\
 \midrule
-Condition & many items & A library-wide lemma list in context: 7 of 11 theorems that had survived 8 frontier-model attempts without it fell within 4 attempts with it. Lean errors kept in context: first-try success, retry-in-context vs fresh, 37:8 over 406 paired steps. A lesson can be passed back in 4 lines with no loss. \\
-Train & 3,844 steps & Practised vs untrained prover on the same steps: 185:80 paired ($p=10^{-10}$). No gain on brand-new hard steps without new guidance. Training only on its own proofs narrowed the prover on old hard lemmas (7:0 for untrained, one run). \\
-Train & 1 lemma & Untrained 0 of 512 samples; practised 24 of 128. Practice raised the frequency of the one working proof form from 0 to 48 of 256. Strongly seed-dependent (8 of 256 for another seed). \\
-Select & first look & A population of 3 prover versions beat one long run on steps solved by only one (91:41; unconfirmed). On t28's winning route, the two hardest lemmas fell only to the untrained prover (1/16 each; practised 0/16). \\
-Factorize & 1 theorem & t28: whole-proof attempts about 2 in 36. Under a re-planned route, the hardest lemmas fell at 1 in 32 small-model samples on local GPUs; solved at 132k frontier tokens (\$1.36), earlier run 265k. \\
-Factorize & 38 theorems & At the earlier search's own frontier budget, retrying solved 3 (t11, t28, t31) and the earlier search 2 (t11, t28). No coverage advantage yet on the hardest set; the improved search is running. \\
-Axis $Z_0$ & all & Frontier success per attempt among unsolved theorems: 0.47, 0.20, $\approx$0.06 (attempts 3--8), $\approx$0.003 after 8 failures. On medium theorems retrying beat the search (10 solves for \$60 vs 5 for \$78), as the cost model predicts. \\
+S2 & first solved at attempt 2 & $\sim$0.2--0.5 & 118 & test, $n=30$ (random) \\
+S3 & first solved at attempts 3--8 & $\sim$0.03--0.15 & 31 & test, all \\
+S4 & unsolved in 8 attempts (4 with both lemma lists) & $\lesssim$0.003 (measured) & 81 & test, all \\
+Dev & the 48 theorems used to build the system (incl.\ 38 unsolved in 8) & -- & 48 & development only \\
+\bottomrule
+\end{tabular}
+\caption{Strata. The S4 rate is from fresh retries on the development theorems: 4 solves in about 1,270 attempts. No test theorem was used during development. 320 theorems that failed attempts 1--2 have not been screened further; they are a reserve for enlarging S3 and S4 (Tier 2).}
+\end{table}
+\internal{S4's 81 are the random-sample survivors of the 31~Dec screen (frozen with an md5 in the file \texttt{veryhard.json}). The 4 survivors from outside the random sample are excluded. The 38 and the 48 are development theorems.}
+
+\subsection{Arms}
+All arms receive the same library context. Each runs on a theorem until it is solved or its frontier-model spend reaches the cap $C$.
+\begin{itemize}
+\item \textbf{R, retries} (root level only): fresh sessions of 4 attempts with Lean's feedback, repeated. This is the ``light'' setting of Seed-Prover~\cite{seed2025}: independent samples, each refined on compiler feedback.
+\item \textbf{S, the sampler} (Algorithm~\ref{alg:sampler}): all four moves, with the frozen configuration from Gate~0.
+\item \textbf{D, decomposition by one model:} the same loop as S, with the frontier model also proving every piece. This isolates the value of the group.
+\item \textbf{H, a fixed cascade} in the style of Hilbert~\cite{hilbert2025}, built from the same models:
+  \begin{enumerate}
+  \item the prover tries the whole theorem;
+  \item the frontier model writes a sketch with subgoals;
+  \item the prover tries each subgoal (4 attempts);
+  \item the frontier model tries a failed subgoal itself, with up to 6 corrections;
+  \item failed subgoals are decomposed again, to depth 5.
+  \end{enumerate}
+  No training, no allocation. This isolates adaptivity and training from decomposition.
+\item \textbf{Ablations of S:} without train (no fine-tuning); without select (a single base prover); without condition (the coach sees no failure reports and no tree view; plans only).
+\end{itemize}
+
+\subsection{Cost accounting and the cap}
+\begin{itemize}
+\item \textbf{Frontier cost:} dollars at list price, over every billed token (context including cached reads, plus output), logged per call. The cap $C$ applies to this quantity.
+\item \textbf{Local cost:} GPU-hours of the small provers (including training) and CPU core-hours of Lean, logged per theorem. These are priced at \$2.50 per GPU-hour and \$0.05 per core-hour, with sensitivity at $\times0.5$ and $\times2$.
+\item \textbf{Why the cap is on frontier dollars.} The two currencies are different resources, and the claim we test is that cheap local compute can replace expensive frontier tokens. We therefore report all-in cost as a co-equal secondary result. If S wins only on frontier cost and loses all-in, the paper says so.
+\item \textbf{Choice of $C=\$5$.} At \$0.19 per attempt (measured mean over 1,273 retry attempts), \$5 buys R about 26 attempts. That gives a non-trivial solve chance in S4 ($\approx$8\% at the measured rate) and covers 3--8 times S's planning overhead (about \$1 for the first three plans). It is also the budget used on the development set (500k tokens), so Gate~0 carries over. Full cost-to-solve curves up to $C$ are reported, so no single budget point decides the result.
+\end{itemize}
+
+\subsection{Endpoints and statistics (pre-registered)}
+For theorem $i$ and arm $a$, let $X_{i,a}=\min(\text{frontier cost to solve},C)$ and let $s_{i,a}$ indicate a solve within $C$.
+\begin{itemize}
+\item \textbf{H1 (rare proofs, S4):} S solves more theorems than R within $C$. Exact one-sided McNemar test on the discordant pairs.
+\item \textbf{H2 (crossover and trend, S2--S4):} with $d_i=\log X_{i,R}-\log X_{i,S}$, the mean of $d$ increases from S2 to S3 to S4. One-sided Jonckheere--Terpstra test.
+\item \textbf{Holm correction} over H1 and H2 at $\alpha=0.05$.
+\item \textbf{Prediction P1, stated before the run:} mean $d<0$ in S2 (retrying is cheaper).
+\item \textbf{Secondary:}
+  \begin{itemize}
+  \item Kaplan--Meier curves of the fraction solved against frontier dollars, and against all-in dollars, per stratum;
+  \item paired cost ratios on theorems both arms solve;
+  \item S against D, H and the ablations (Tier 2), with Holm within this family;
+  \item kernel measurements (Section~\ref{sec:kernels}).
+  \end{itemize}
+\item \textbf{Validity of solves:} only proofs that pass the strict audit count. A run that ends on infrastructure failure is re-run, never counted as a failure.
+\end{itemize}
+
+\subsection{Power}
+We simulated the design, drawing retry costs from the measured per-attempt costs. Table~\ref{tab:power} gives the results.
+\begin{table}[h]\centering\small
+\begin{tabular}{lll}
+\toprule
+Stratum, endpoint & Assumption & Power ($\alpha=0.05$, one-sided) \\
+\midrule
+S4, McNemar, $n=81$ & R solves 8\%; S solves 15 / 20 / 25 / 30\% & 0.33 / 0.64 / 0.88 / 0.97 \\
+S4, McNemar, $n=120$ & same & 0.44 / 0.82 / 0.97 / 1.00 \\
+S3, paired cost, $n=30$ / 60 / 90 & S $4\times$ cheaper than R in expectation & 0.59 / 0.80 / 0.94 \\
+S3, paired cost, $n=30$ / 60 / 90 & S $2\times$ cheaper & 0.07 / 0.15 / 0.10 \\
+\bottomrule
+\end{tabular}
+\caption{Power by simulation (\texttt{scripts/analysis/power\_sim.py}). With $n=81$ in S4, the design detects S solving about 3 times as many theorems as R (25\% against 8\%). It cannot detect an advantage smaller than $\sim2\times$ in S4 or $\sim3$--$4\times$ in S3. Gate~0 exists so that we do not pay for an underpowered main run.}\label{tab:power}
+\end{table}
+
+\subsection{Gates and stopping rules}
+\begin{itemize}
+\item \textbf{Gate 0 (development set, before any test theorem is touched):}
+  \begin{itemize}
+  \item S's configuration is frozen on the development theorems.
+  \item The run on the 38 already pre-registered with a 500k-token budget per theorem counts as the first pilot. The main run proceeds only if S solves $\ge5$ of the 38, with discordant pairs against R $\ge4{:}\le1$. That is the effect size the power table needs.
+  \item If not, upgrades (per-round training, tree view, lemma pool, disproof) are added and Gate~0 is repeated on the 10 dev theorems not yet used for tuning.
+  \end{itemize}
+\item \textbf{Futility in S4:} S runs first on all 81 theorems. If S solves $\le10$ of 81 (12\%), R is not run on S4, because H1 cannot then be detected; the result is reported as negative.
+\item \textbf{No tuning on test theorems.} Item lists, $C$, endpoints and S's configuration are frozen (with md5s) before the first test call.
+\end{itemize}
+
+\subsection{Kernel measurements}\label{sec:kernels}
+These are cheap tests, one per move. They explain the main result and test P2.
+\begin{itemize}
+\item \textbf{K1, conditioning on failures (plan validity $\rho$):}
+  \begin{itemize}
+  \item From dev runs, take the first route request on 3--5 theorems.
+  \item Replay it 15 times with the failure report and 15 times without.
+  \item Outcome: the route is fully proved by the base provers within 256 samples per piece.
+  \item Test: Fisher's exact, per theorem and pooled.
+  \end{itemize}
+\item \textbf{K2, select:} per-piece success by model, from the logs of S. Measure how often the best model on a piece differs from the best model overall, and the cost saved by the per-piece choice.
+\item \textbf{K3, train:}
+  \begin{itemize}
+  \item On pieces still open after round $r$, compare the base prover with the prover fine-tuned on that theorem's verified pieces.
+  \item 128 samples each, paired by piece; Wilcoxon test.
+  \item Also report the narrowing check: pass rates on earlier, easier pieces.
+  \end{itemize}
+\item \textbf{K4, conditioning on artifacts:} on 20 dev theorems, compare the frontier model alone (4 attempts) with and without (a) verified pieces and (b) the tree view; McNemar.
+\end{itemize}
+
+\subsection{Threats to validity and how the design answers them}
+\begin{itemize}
+\item \textbf{Weak baseline.} R is sampling with compiler feedback and retrieval, the standard ``light'' setting. D and H test whether decomposition alone, or a fixed cascade, explains the result.
+\item \textbf{Unequal compute.} All local compute is logged and priced, all-in cost is a co-equal secondary result, and the claim is stated in two currencies.
+\item \textbf{Training leakage.} Earlier ``practised'' provers were trained on verified pieces of theorems from this same development, including test theorems. They are \emph{excluded} from the main arms. Small provers start from their public weights, and any training happens during the search on the theorem's own pieces, with its cost counted.
+\item \textbf{Selection on failure / regression to the mean.} Strata come from selection attempts; costs come from fresh measurement attempts.
+\item \textbf{Tuning on the test set.} Configuration is frozen on development theorems; test theorems were never used during development.
+\item \textbf{Information asymmetry.} Every arm sees the same library context. An earlier result in which 12 of 24 theorems resisted 8 retries did not survive giving the frontier model a library-wide lemma list. We therefore never compare arms with different context.
+\item \textbf{Contamination.} The development was released after the frontier model's cutoff. FATE~\cite{fate} statements (November 2025) predate the cutoff. The public formal proofs of FATE-X we found all appeared after it (December 2026), and no arm has web access. Informal textbook proofs are likely in the training data, so FATE results are reported separately.
+\item \textbf{Invalid proofs.} A strict audit is applied to every solve, in every arm.
+\item \textbf{Variance of single runs.} The paired design across theorems absorbs it. Two repeats of S and R on 20 theorems estimate the variability within a theorem.
+\end{itemize}
+
+\subsection{Budget (frontier model)}
+\begin{table}[h]\centering\small
+\begin{tabular}{llr}
+\toprule
+Tier & Experiment & Expected cost \\
+\midrule
+0 & Gate~0 on the development set (running; pre-registered cap \$175) & $\le$\$100 remaining \\
+1 & Main: S4 ($n=81$, R+S, $C=\$5$) & \$750 (\$385 if futility stops R) \\
+1 & S3 ($n=31$) and S2 ($n=30$), R+S & \$190 \\
+1 & Kernels K1, K4 & \$90 \\
+2 & D and H on S3 and 40 S4 theorems; ablations on 40 S4 theorems & $\sim$\$900 \\
+2 & Screening the 320 reserve theorems (enlarge S3 to $\sim$60--90) & $\le$\$300 \\
+3 & Outside benchmark FATE-H/X (194 of 200 statements compile unchanged in our Lean/Mathlib; 9 FATE-X statements reported false as formalized are excluded), stratified by fresh frontier attempts, then R+S & $\sim$\$500 \\
+3 & Second frontier model as $q_0$ (OpenAI key), R+S on 30 S4 theorems & $\le$\$200 (separate) \\
+\bottomrule
+\end{tabular}
+\caption{Tier~1 fits the current \$1,000 allowance. Tiers~2--3 run only if Gate~0 and H1 justify them.}
+\end{table}
+
+%======================================================================
+\section{Results}
+\todo{Filled only from frozen analyses. Planned figures:
+(1) fraction solved against frontier dollars, per stratum and arm;
+(2) mean log cost ratio against stratum (the crossover, P1);
+(3) one theorem's particle tree, with each piece coloured by the model that proved it;
+(4) kernel effects K1--K4.}
+
+\subsection{Development-set observations (not test evidence)}
+These came from building the system. They motivated the design and are not part of the test.
+\begin{table}[h]\centering\small
+\begin{tabular}{p{1.8cm}p{1.6cm}p{11cm}}
+\toprule
+Move & Scale & Observation \\
+\midrule
+Condition & many & A library-wide lemma list in context: 7 of 11 theorems that survived 8 frontier attempts without it fell within 4 attempts with it. Lean errors kept in context: 37:8 over 406 paired steps. \\
+Train & 3,844 steps & Practised vs untrained prover: 185:80 paired ($p=10^{-10}$). No gain on brand-new hard steps without new guidance; training only on its own proofs narrowed the prover (7:0 on old hard lemmas, one run). \\
+Train & 1 lemma & Untrained 0/512, practised 24/128; strongly seed-dependent. \\
+Select & first look & 3 prover versions beat one long run on steps solved by only one (91:41, unconfirmed); on one theorem the hardest pieces fell only to the untrained prover. \\
+Factorize & 1 theorem & Whole-proof attempts $\approx$2 in 36; under a re-planned route the hardest lemmas fell at 1 in 32 small-model samples; solved at 132k frontier tokens (\$1.36). \\
+Factorize & 38 dev & At the earlier search's own budget, retries solved 4 (all pass the strict audit) and the earlier search 2; no coverage advantage yet. \\
+Crossover & 48 dev & On medium theorems retrying won (10 solves for \$60 vs 5 for \$78), as P1 predicts. \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\emph{Correction carried into the design.} An earlier result (12 of 24 theorems beyond 8 frontier-model retries) was measured without the library list. Most of those theorems fell once the list was given, so every ``beyond retries'' label must be measured with the same context for all arms.
 
-%======================================================================
 \section{Related work}
 
 \paragraph{Particle methods for LLM inference.} Step-level particle filtering with reward models~\cite{puri2025}; SMC steering and twisted SMC~\cite{lew2023,zhao2024}; exact-checker weights in SMC~\cite{loula2025}; a planner model writing an SMC program for small follower models~\cite{grand2025}. All of these work with one flat sequence; none uses decomposition into separately checked parts or training during the search.
@@ -156,53 +313,13 @@ Axis $Z_0$ & all & Frontier success per attempt among unsolved theorems: 0.47, 0
 \paragraph{Position.} Each ingredient exists separately. We found no work that treats a heterogeneous group of models as one particle search, in which proposals adapt through weights for some models and through context for others, the parts are verified exactly, and the decomposition itself is sampled. Our search was not exhaustive.
 
 %======================================================================
-\section{Experiments (draft for discussion)}
-
-\paragraph{Claims to show.}
-\begin{enumerate}
-\item[C1] \textbf{Main.} Over theorems spread across $Z_0$, the group reaches proofs at lower cost than retrying $q_0$. The advantage grows as $Z_0$ falls, with a crossover at moderate $Z_0$.
-\item[C2] \textbf{Mechanism.} Each move lowers cost where its condition holds (ablations plus kernel-level measurements).
-\item[C3] \textbf{Beyond fixed decomposition.} At equal cost, the adaptive sampler beats a fixed decomposition cascade (Hilbert-style) built from the same models.
-\item[C4] \textbf{Generality.} The same holds on an outside benchmark (FATE-H/X) and, if affordable, with a second frontier model as $q_0$.
-\end{enumerate}
-
-\paragraph{Items, stratified by $Z_0$.} Strata are \emph{selected} on past frontier-model attempts and \emph{measured} on fresh attempts, which avoids regression to the mean. (i) First solved at attempts 2--4 ($Z_0\sim0.1$--$0.2$). (ii) First solved at attempts 5--8 ($\sim0.05$). (iii) Unsolved after 8 or more: the frozen set of 123. Target about 30 per stratum, with everyone seeing the same library context.
-
-\paragraph{Arms, at equal dollar budget per theorem.}
+\section{Limitations}
 \begin{itemize}
-\item R: retries of $q_0$ with Lean feedback (the root level alone).
-\item H: Hilbert-style fixed cascade: prover on the whole theorem, then a frontier sketch with subgoals, then the prover per subgoal, then the frontier model on the subgoal, then recursion. All models frozen.
-\item S: the full sampler: the four moves, allocation by verified progress, and a full view of the tree for the planner.
-\item Ablations on a subset: S without train, S without select (one prover), S without condition (no failure reports or tree view).
+\item One Lean development is the main source. FATE-H/X (abstract and commutative algebra, standalone problems with only Mathlib) is the outside check.
+\item One frontier model is the starting point $q_0$; a second is planned on a subset.
+\item The design detects only large effects (about 3$\times$ in solve rate on the rarest stratum).
+\item Local compute is priced at assumed rental rates.
 \end{itemize}
-Two repeats per theorem on a subset estimate the expected cost rather than one draw.
-
-\paragraph{Analysis.} Fraction solved against dollars (censored cost-to-solve curves) per stratum; paired comparisons per theorem (discordant solves, and cost ratios on co-solved theorems). Figure: advantage ratio against $Z_0$.
-
-\paragraph{Kernel measurements (cheap; they explain C1).}
-\begin{itemize}
-\item Plan validity $\rho$ with and without the failure report (replay the planner's request 20$\times$ each way).
-\item Per-piece success by model (already logged), which shows where selection pays.
-\item $\Delta p_i$ from one round of training on verified pieces, paired on the same open pieces.
-\item The frontier model's own $Z$ with and without each artifact (lemma list, verified pieces, tree view).
-\end{itemize}
-
-\paragraph{What we take from prior work.}
-\begin{itemize}
-\item \emph{Hilbert:} the cascade as arm H; a ``shallow solve'' step where the frontier model proves a subgoal itself with retrieved lemmas; a truth check of subgoals before samples are spent.
-\item \emph{Seed-Prover 1.0:} a lemma pool shared across plans and theorems, retrieved by name or statement and ranked by rarity (low proof rate marks crucial lemmas); conjecture proposing (broad properties rather than a plan) as a cheap condition move.
-\item \emph{Seed-Prover 1.5:} try to disprove a stuck lemma (the small prover attacks its negation) before re-planning; recursion with restart from proved lemmas; train only on ``marginally provable'' pieces; train the small prover with artifacts (proved lemmas, failures) in its prompt; the prover-alone vs workflow table by difficulty.
-\item \emph{DeepSeek-Prover-V2:} decomposition as offline training data. An extra contrast: train across the development offline vs train per problem during the search.
-\end{itemize}
-
-\paragraph{Order.}
-\begin{enumerate}
-\item Finish the running pre-registered test on the 38.
-\item Run the kernel measurements.
-\item Build H and the upgrades to S: training on, bounty, tree view, lemma pool, disproof.
-\item Pilot 10 theorems per stratum, then the main run.
-\end{enumerate}
-\emph{Open decisions:} budget; which frontier model serves as $q_0$ for the large sweep; whether to include FATE-X (Lean/Mathlib version check needed).
 
 \begin{thebibliography}{99}\small
 \bibitem{puri2025} I.~Puri, S.~Sudalairaj, G.~Xu, K.~Xu, A.~Srivastava. A probabilistic inference approach to inference-time scaling of LLMs using particle-based Monte Carlo methods. arXiv:2502.01618, 2025.
