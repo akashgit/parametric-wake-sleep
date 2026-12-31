@@ -611,6 +611,47 @@ if MODE == "omatch":
     sys.exit()
 
 
+# ---------------------------------------------------------------- set-level equal-token control on ALL 38 (PREREG_R38.md, 31 Dec)
+if MODE == "rmatch":
+    """PREREG_R38.md M1. Opus alone (the O procedure: fresh sessions of 4 attempts with Lean's feedback, BOTH lemma lists) on EVERY
+    target, solved by the protocol or not, with a FRESH budget equal to the protocol's whole Opus usage on that theorem (v2 + v3 coach
+    calls, its ladder, the earlier pipeline's sub-ladders; see protocol_use). Attempts 5-8 (the selection attempts) are NOT counted
+    against it, which can only favour Opus alone. Stops at the first success, or once the budget is reached in total tokens (context
+    read incl. cached + output, the agreed definition); output tokens and dollars are logged per attempt. Safety cap --max attempts."""
+    RM = B.arg("--max", 40); TG = targets(); Cc = jl(f"{D}/coach.jsonl"); dry = "--dry" in sys.argv
+    done = {y["tid"] for y in jl(f"{D}/rmatch.jsonl") if not y.get("infra")}
+    def one(x):
+        tid = x["tid"]; need, parts = protocol_use(x, Cc)
+        if dry: print("BUDGET", tid, x["run"], x["name"][:40], {k: round(v, 2) for k, v in need.items()}, parts, flush=True); return need
+        if tid in done: return need
+        Dd = run_data(x["run"]); t = Dd["TK"][x["key"]]; prefix, lib = B.context(t, Dd["tasks"], Dd["order"])
+        lib = T.libtext(Dd["I"], Dd["fb"][x["key"]]["top"]) + "\n" + lib
+        have = dict(out=0, tot=0, cost=0.0); att = 0
+        rec = dict(tid=tid, run=x["run"], name=x["name"], protocol=dict(out=need["out"], tot=need["tot"], cost=round(need["cost"], 2)),
+                   protocol_parts=parts, attempts=[], ok=False, use=[])
+        while have["tot"] < need["tot"] and att < RM:
+            B._ouse.all = []; m = B.opus_task(t, prefix, lib, 4); allu = list(B._ouse.all); per = [u for u in (m.get("use") or []) if u]
+            extra = dict(out=sum(u["out"] for u in allu) - sum(u["out"] for u in per), tot=sum(tot(u) for u in allu) - sum(tot(u) for u in per),
+                         cost=sum(u["cost"] for u in allu) - sum(u["cost"] for u in per))
+            for k_, u in enumerate(per):
+                have["out"] += u["out"]; have["tot"] += tot(u); have["cost"] += u["cost"]
+                if k_ == len(per) - 1: have = {k: have[k] + extra[k] for k in have}
+                att += 1; last = k_ == len(per) - 1
+                rec["attempts"].append(dict(n=att, ok=bool(m.get("ok")) and last, cum_out=have["out"], cum_tot=have["tot"], cum_usd=round(have["cost"], 3)))
+            rec["use"] += allu
+            if str(m.get("why", "")).startswith("INFRA"): rec["infra"] = True; break
+            if m.get("ok"): rec["ok"] = True; rec["proof"] = m.get("proof"); break
+        okat = next((a for a in rec["attempts"] if a["ok"]), None)
+        rec["solved_within_tokens"] = okat is not None and okat["cum_tot"] <= need["tot"]
+        rec["solved_within_dollars"] = okat is not None and okat["cum_usd"] <= need["cost"] + 1e-9
+        rec.update(o_total=dict(have, cost=round(have["cost"], 2)), new_attempts=att, matched=have["tot"] >= need["tot"] or okat is not None)
+        W("rmatch.jsonl", rec); print("RMATCH", tid, x["name"][:40], {k: v for k, v in rec.items() if k not in ("use", "proof", "attempts", "protocol_parts")}, flush=True)
+        return need
+    with cf.ThreadPoolExecutor(1 if dry else B.arg("--par", 8)) as ex: needs = list(ex.map(one, TG))
+    if dry: print("TOTAL budget: tokens %.2fM, output %.2fM, $%.2f" % (sum(n["tot"] for n in needs) / 1e6, sum(n["out"] for n in needs) / 1e6, sum(n["cost"] for n in needs)))
+    sys.exit()
+
+
 # ---------------------------------------------------------------- bar B: Opus proves every prover-found piece of the winning tree
 if MODE == "barb":
     tr = tree(); TG = {x["tid"]: x for x in targets()}; done = {y["tid"] for y in jl(f"{D}/barb.jsonl") if not y.get("infra")}
