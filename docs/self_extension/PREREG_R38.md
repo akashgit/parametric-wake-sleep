@@ -36,3 +36,6 @@ The paper: **verified decomposition is a way to spend test-time compute that dif
 - Anything about an improved search.
 - The loop's 2/38 is one run.
 - Stage 2 (factorized particle search vs retries vs Opus coaching itself at equal tokens, on the expanded very-hard set, with censored time-to-solve as the primary analysis) is pre-registered separately, after stage 1.
+
+## Deviations (recorded during the run)
+- **31 Dec 18:17Z, cost estimate.** Retry tokens cost $6.3/M in the first 78 calls (mean 25k tokens and 4.5k output per call), not the $3.4/M assumed from t28. Matching the loop's 34.8M tokens will therefore cost up to ~$218 (less with early solves), above the $180 "ceiling" written above. That ceiling was an estimate, not a design parameter. The design is unchanged: the budget is in total tokens, the agreed definition. The dollar reading is logged per attempt (`solved_within_dollars`). Retries reach dollar parity with the loop ($175) before token parity, so the dollar definition gives retries less.
