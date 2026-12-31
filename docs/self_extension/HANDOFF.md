@@ -341,6 +341,7 @@ Practice clearly beats equal-sample frozen at the step level (p = 1e-10). Whole 
 12. **minic rate limits** can empty the watcher's host list (it falls back to wsp wsp2 wsp3). The per-container memory % is misleading because the cap exceeds node RAM: watch node available memory and load.
 13. **Duplicates.** Several processes on the same run and cycle can attempt one step twice. Practice dedupes steps finished meanwhile, and analysis counts the first attempt.
 14. **Slow con1 steps.** Some candidates hit the 1180 s cap; per-candidate parallel re-checks keep a step under ~40 min.
+15. **`claude -p` loads the user's MCP servers unless told not to** (found 31 Dec 04:30 by Track B). Opus then sometimes asks for an MCP browser tool, is denied, and the follow-up request can hang until the 900 s kill. A killed call is billed but never reaches the ledger, so `opus_spend.py` under-counts. Fixed in `bpwake.opus` with `--strict-mcp-config` (31 Dec 04:40); any other `claude -p` caller needs the same flag.
 
 ## 7. Budget
 - Opus cap: `runs/opus_budget.json`, experiments since 27 Dec 03:17Z. The cap is $1438.55 after the user's additions (+$200 on 30 Dec morning, +$200 on 30 Dec 18:00). Spend: `python3 scripts/opus_spend.py`.
