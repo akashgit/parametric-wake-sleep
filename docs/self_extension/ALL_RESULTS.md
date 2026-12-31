@@ -134,15 +134,15 @@ The checker accepted `sorry` (bug 11), and expert iteration taught the prover to
 | — | Audit / bar B on the 3 solves | strict audit 7/7 arm-solves pass; bar B: Opus re-proves all pieces of t3 and t34 (pass). t27: Opus re-proved all 10 pieces, but the check itself had a bug (it compiled against the elided prefix and let Opus use pieces outside the winning tree; fixed 30 Dec 19:30), so t27 is undetermined. The bug could only produce false failures. | Not beyond B (t3, t34) |
 
 
+**Lesson (the user, 30 Dec 18:00).** Test ONLY on theorems already shown beyond Opus at the strongest bar measured (now: 8 attempts). Run the Opus filter first and the protocol second, never in parallel. v3 (`PREREG_ADAPT3.md`) runs on the 38 only.
+
+**Caveat on every bar-A result for det1 (found by the v3 review).** The coach and provers saw a library-wide lemma list (`T.libtext`, det1 only). Opus-alone attempts (baseline, E2, E8, v2 O) saw only same-region search. So for det1, "Opus alone fails" was measured with less lemma information than the protocol had. This affects E8 (#13: 11 of its 12 beyond-A8 theorems are det1) and the 10 det1 theorems in the 38. v3's matched-dollar control gives Opus alone both lists.
+
 ## 7c. Adaptive protocol v3 (30 Dec, pre-registered `PREREG_ADAPT3.md`): ONLY the 38 theorems Opus failed in 8 attempts. RUNNING (rounds 5–8)
 
 | # | measurement | numbers | reading |
 |---|---|---|---|
 | 31 | **t28 `star_sqrtNegDInE` (der1)**: the protocol's proof, assembled from v2's pieces at round 4 | strict audit passes. Pieces: 2 pre-existing, 3 prover-found in v2, 2 Opus's own proofs, 3 Opus assemblies. Protocol Opus usage 265k tokens (49k output, ~$1.38, incl. ladder estimates). **Opus alone at equal tokens: fails** (4 more attempts with both lemma lists; 12 in all; 540k tokens, 52k output, $1.86). **Bar B: passes**: given the protocol's plan, Opus proves each of the 5 prover-found pieces itself in 1 attempt ($0.74), and the tree compiles. | **Beyond Opus by the single definition (equal tokens): yes. Beyond bar B: no.** The capability came from the adaptive decomposition (Opus coaching on a plan). The small prover's 5 pieces saved Opus tokens but were not needed. |
-
-**Lesson (the user, 30 Dec 18:00).** Test ONLY on theorems already shown beyond Opus at the strongest bar measured (now: 8 attempts). Run the Opus filter first and the protocol second, never in parallel. v3 (`PREREG_ADAPT3.md`) runs on the 38 only.
-
-**Caveat on every bar-A result for det1 (found by the v3 review).** The coach and provers saw a library-wide lemma list (`T.libtext`, det1 only). Opus-alone attempts (baseline, E2, E8, v2 O) saw only same-region search. So for det1, "Opus alone fails" was measured with less lemma information than the protocol had. This affects E8 (#13: 11 of its 12 beyond-A8 theorems are det1) and the 10 det1 theorems in the 38. v3's matched-dollar control gives Opus alone both lists.
 
 ## 8. What all of this says together
 
