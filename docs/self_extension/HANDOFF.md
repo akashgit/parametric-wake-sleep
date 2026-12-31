@@ -12,7 +12,12 @@
   - M2 = very-hard screen of 103 (94 E2 survivors + E8 det1): `vh_screen.py`, output `runs/bp/vh/screen.jsonl`.
   - Watcher: `runs/bp/vh/watch_stage1.sh`.
   - When done: add the results to ALL_RESULTS (#39–40) FIRST, freeze `runs/bp/vh/veryhard.json` (md5), then pre-register stage 2.
-- **Correction made in the discussion:** t28 is still beyond every Opus-only route measured at equal tokens. Self-coaching needed 437k–847k and Opus's own first plan 410k, against the loop's 265k. "Opus with the plan" was Opus's own first plan only in the 24-theorem control, which was not token-matched.
+- **Stage 2a (launched 20:15Z, `PREREG_FPS_A.md`):** the improved factorized search (`scripts/analysis/fps.py`, built by a fork, piloted on development items only, see `runs/bp/fps/pilot/NOTES.md`) runs on the 38 at B = 500k tokens per theorem. Three processes, `runs/bp/fps/A/launch.sh`: det on wsp5, con on wsp6, der on rhbuild. Tag `fps_A`, cap $175. Watcher `runs/bp/fps/A/watch.sh`. Afterwards: `fps.py report A`; self-coaching on the loop's solves (tag `fps_A_self`, ≤ $40).
+- **Stage-1 interim (20:10Z, 23/38):** retries at the old loop's budget solved t11 (attempt 1, 23k) and **t28 (attempt 12, 168k tokens < the loop's 265k; $1.56 > $1.38)**, both passing the strict audit. **Read this as one draw from a search-cost distribution, not as "t28 is easy" (the user, 31 Dec: there is no bad luck in search, only cost).**
+- Pooled over every retry attempt on t28: 24 attempts, 20 of them logged at 708k tokens, 1 success. So retries cost **~0.7–0.8M tokens per solve** on t28.
+- The loop: 265k, but from one run. Opus coaching itself: 437k / 809k / 847k.
+- Compare methods by expected cost to solve, estimated from all attempts and with repeats of the loop, never by a single run of each. The screen: 18 of 100 fell at attempts 5–8, including 7 of the 11 det1 theorems from the 24-theorem control once Opus had the lemma list.
+- **Superseded correction from the discussion (kept for the record):** "t28 is still beyond every Opus-only route measured at equal tokens." Self-coaching needed 437k–847k and Opus's own first plan 410k, against the loop's 265k. "Opus with the plan" was Opus's own first plan only in the 24-theorem control, which was not token-matched.
 - A separate session in the iTerm pane "Weight-writing paper" drafts the weight-writing paper (`docs/weight_writing/`). Don't touch that folder.
 
 ## 0. START HERE (31 Dec 2026, morning)
