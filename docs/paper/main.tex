@@ -25,7 +25,7 @@
 For a frontier language model, a hard theorem is rarely impossible. More often its proof is a \emph{rare event}, reachable only by an expensive search.
 We study \emph{model graphs}: models are nodes, a proof checker grades every output, and a protocol decides what flows along the edges. A \emph{context edge} carries plans, verified lemmas or failures into any model. A \emph{weight edge} turns verified proofs into training, and exists only for models we can train.
 In the graph we study, a frozen frontier model and a small trainable prover move each other. The frontier model's decompositions become verified practice that moves the prover's weights. The prover's verified results become context that moves the frontier model's distribution.
-We test whether these \emph{round trips} reach proofs that neither model reaches alone at the same frontier-model cost. Each edge is switched off in a branched design that shares its starting state, and every solve is traced to the path through the graph that produced it. The test theorems come from a Lean development released after the frontier model's training cutoff.
+We test whether these \emph{round trips} reach proofs that neither model reaches alone at the same frontier-model cost. Each edge is switched off in a branched design that shares its starting state, and every solve is traced to the path through the graph that produced it. The test sets are a Lean development released after the frontier model's training cutoff and the FATE benchmark of graduate-level algebra; standard benchmarks serve as the regime where retrying should win.
 \tbd~Results.
 \end{abstract}
 
@@ -132,7 +132,7 @@ These observations come from building the system, on development theorems. They 
 Edge & Scale & Observation \\
 \midrule
 Frontier $\to$ prover (decomposition) & 1 theorem; 38 & Whole-proof attempts succeeded $\approx$2 in 36. Under a re-planned route, the hardest lemmas fell at 1 in 32 prover samples; solved at 132k frontier tokens (\$1.36). On 38 very hard theorems, an earlier loop without training or look-again solved 2, against 4 for retries at the same budget. \\
-Weight edge into prover & 3,844 steps & Practised vs untrained prover on the same steps: 185:80 paired ($p=10^{-10}$). Whole theorems: 23 vs 17 after three rounds (7:1 paired). \\
+Weight edge into prover & 3,844 steps & Practised vs untrained prover on the same steps: 185:80 paired ($p=10^{-10}$). Whole theorems: 23 vs 17 after three rounds (7:1 paired). On standard benchmarks, one round of training on its own 1,691 verified proofs let the prover solve 13 problems the untrained prover never did (e.g.\ 28/32 vs 0/64). \\
 Weight edge into prover & 1 lemma & A lemma the frontier model failed every time, also with the plan in view. Untrained prover 0/512; practised prover 24/128. Practice on \emph{other} steps had raised one proof idiom from 0\% to about 20\% of samples. Strongly dependent on the training seed. \\
 Weight edge: limits & -- & Per-file training did not crack brand-new hard steps without new guidance from the frontier model. Training only on its own proofs narrowed the prover on old hard lemmas (one run). So: keep the base model in the mixture, and pair training with new plans. \\
 Prover $\to$ frontier (context) & many & A library-wide lemma list made 7 of 11 theorems that had resisted 8 attempts fall within 4. Lean errors kept in context: 37:8 on 406 paired steps. A lesson can be passed back in 4 lines with no loss. \\
@@ -145,29 +145,62 @@ Prover $\to$ frontier (context) & many & A library-wide lemma list made 7 of 11 
 %======================================================================
 \section{Experiments}\label{sec:experiments}
 
+\subsection{Datasets}
+\begin{itemize}
+\item \textbf{RH-Lean (main, post-cutoff).} Theorems of a Lean 4 development released after the frontier model's training cutoff (1,127 theorems, three areas). Each theorem comes with a long file prefix and a large custom library.
+  \begin{itemize}
+  \item Strata, fixed by earlier frontier-model attempts and measured on fresh ones: \emph{hard} (81, unsolved in 8 attempts), \emph{medium} (31, first solved at attempts 3--8), \emph{easy} (118, first solved at attempt 2).
+  \item The 48 theorems used to build the system are \emph{development} theorems.
+  \item Test theorems saw earlier fixed-plan rounds, so test arms start from empty caches, fresh plans and public weights, and an automated check scans every prompt for old artifacts.
+  \end{itemize}
+\item \textbf{FATE-H/X (standard, hard)}~\cite{fate}. Graduate and PhD-level abstract and commutative algebra; standalone problems that use only Mathlib.
+  \begin{itemize}
+  \item 194 of 200 statements compile unchanged in our Lean/Mathlib. Statements reported false as formalized (9 in FATE-X) are excluded.
+  \item Published reference points: Seed-Prover~1.5 solves 80 (H) and 33 (X)~\cite{seed15}, at about 10 GPU-days per problem.
+  \item This set has no custom library and no hidden definitions. That removes the information limit of RH-Lean, where 18 of 85 frontier failures were requests for definitions it could not see.
+  \end{itemize}
+\item \textbf{PutnamBench / miniF2F (standard, easy for the frontier model).} On 225 such problems, the frontier model alone solved 200 in 8 attempts (150 at attempt 1). Every failure was a mis-formalized statement. These are the regime where the framework predicts that retrying wins.
+\end{itemize}
+
 \subsection{Setup common to all experiments}
 \begin{itemize}
-\item \textbf{Models.} Frontier: Claude Opus, frozen, through the API. Prover: DeepSeek-Prover-V2-7B~\cite{dsp2}, starting from its public weights. Training uses LoRA adapters. Optional extra nodes (Tier~2): a second frontier model, and a second open prover.
-\item \textbf{Theorems.} From a Lean 4 development released after the frontier model's training cutoff. Strata are fixed by earlier frontier-model attempts and measured on fresh ones.
+\item \textbf{Models.}
   \begin{itemize}
-  \item \emph{hard}: 81 theorems unsolved in 8 attempts;
-  \item \emph{medium}: 31 first solved at attempts 3--8;
-  \item \emph{easy}: 118 first solved at attempt 2.
+  \item Frontier: Claude Opus, frozen, through the API; the snapshot is pinned.
+  \item Prover: DeepSeek-Prover-V2-7B~\cite{dsp2}, starting from public weights. Training uses LoRA adapters, with the base model always kept in the sampling mixture (1:1).
   \end{itemize}
-  The 48 theorems used to build the system are \emph{development} theorems. Test theorems saw earlier fixed-plan rounds, so the test arms start from empty caches, fresh plans and public weights, and an automated check scans every prompt for old artifacts.
-\item \textbf{Information.} Every arm sees the same library context: a same-region lemma search and a library-wide lemma list.
-\item \textbf{Cost.} Frontier cost is dollars at list price over all billed tokens, with a solve counting only if total spend, including the solving call, is within the cap. Prover GPU-hours, including training, and Lean CPU-hours are logged and priced (\$2.50 per GPU-hour, \$0.05 per core-hour), with all-in cost reported next to frontier cost. A per-theorem GPU cap is fixed before each run.
-\item \textbf{Validity.} A strict audit is applied to every solve: the real file prefix, an unchanged statement, only the three standard axioms, no banned tokens, and an independent kernel re-check.
+\item \textbf{Information.} Every arm sees the same context. On RH-Lean that is a same-region lemma search and a library-wide lemma list; on FATE, the statement only.
+\item \textbf{Cost.}
+  \begin{itemize}
+  \item Frontier cost: dollars at list price over all billed tokens. A solve counts only if total spend, including the solving call, is within the cap.
+  \item Local cost: prover GPU-hours, including training, and Lean CPU-hours are logged and priced (\$2.50 per GPU-hour, \$0.05 per core-hour). All-in curves are reported next to frontier curves, and a GPU cap per theorem is fixed before each run.
+  \end{itemize}
+\item \textbf{Validity.} Every solve passes a strict audit: an unchanged statement, only the three standard axioms, no banned tokens, and an independent kernel re-check.
+\end{itemize}
+
+\subsection{Protocol additions taken from prior work}
+\begin{itemize}
+\item \textbf{Practice variants} (from AlphaProof~\cite{alphaproof} and Aristotle~\cite{aristotle}, and from our own finding that training does not crack brand-new hard steps \emph{without new guidance}). In a look-again call, the frontier model may propose up to 4 easier variants or special cases of a stuck lemma. The prover attacks them, and the verified ones join the training data. This is the round trip in its plainest form: frontier exploration becomes practice, and practice becomes a new capability that is checked on the stuck lemma.
+\item \textbf{Disproof} (from Seed-Prover~1.5~\cite{seed15}). For each lemma still open after a round, the base prover also attacks its negation, with 32 samples. A refuted lemma is marked false on the board, so the frontier model re-plans instead of spending more on it.
+\item \textbf{Subgoal check} (from Hilbert~\cite{hilbert2025}). Plans and routes must compile with every lemma admitted before any prover sample is spent. This is already in our loop.
+\end{itemize}
+
+\subsection{S0: Rarity screen on FATE (frontier model alone)}
+Every valid FATE-H and FATE-X problem gets one fresh session of 4 attempts.
+\begin{itemize}
+\item Solved at attempt 1 or 2: \emph{easy}. Solved at attempt 3 or 4: \emph{medium}. Unsolved: \emph{hard}.
+\item These are selection attempts only. Every later arm is measured on fresh attempts.
+\item Cost: $\approx$\$60--80. It can run while the current loop finishes.
 \end{itemize}
 
 \subsection{E0: Does training move the prover onto open lemmas? (GPU only)}
 \begin{itemize}
-\item \textbf{Input.} The boards left by the running loop on the 38 very hard development theorems. Each board has lemmas the prover verified and lemmas still open.
-\item \textbf{Arms.} Each open lemma is attacked by three provers, 128 samples each, paired by lemma:
+\item \textbf{Input.} The boards left by the current loop on the 38 very hard RH-Lean development theorems: lemmas the prover verified, and lemmas still open.
+\item \textbf{Arms.} Each open lemma gets 128 samples from each of three provers, paired by lemma:
   \begin{itemize}
   \item base;
-  \item base fine-tuned on all verified lemma proofs from the 38 boards, \emph{pooled};
-  \item base fine-tuned on that theorem's own verified lemmas only.
+  \item base fine-tuned on all verified lemma proofs pooled across the 38;
+  \item base fine-tuned on that theorem's own verified lemmas.
   \end{itemize}
 \item \textbf{Outcomes.}
   \begin{itemize}
@@ -175,30 +208,27 @@ Prover $\to$ frontier (context) & many & A library-wide lemma list made 7 of 11 
   \item Plans completed, and theorems solved after assembly and audit, at no extra frontier cost.
   \item Pass rates on already-verified lemmas, as a check that training does not narrow the prover.
   \end{itemize}
-\item \textbf{Tests.} Wilcoxon signed-rank on per-lemma pass rates (trained vs base); a sign test on newly verified lemmas.
-\item \textbf{Prior.} Per-file training alone did not crack brand-new hard steps before. E0 measures the weight edge in isolation; the loop's value is expected to come with E1.
-\item \textbf{Cost.} GPU only.
+\item \textbf{Tests.} Wilcoxon signed-rank on per-lemma pass rates; a sign test on newly verified lemmas.
 \end{itemize}
 
-\subsection{E1: Does the frontier model finish with what the prover verified? (context edge back)}
+\subsection{E1: Does the frontier model finish with what the prover verified?}
 \begin{itemize}
 \item \textbf{Input.} The same 38 boards, before and after E0.
-\item \textbf{Conditions.} Paired by theorem; each condition gets 2 frontier calls with Lean feedback.
+\item \textbf{Conditions.} Paired by theorem; each gets 2 frontier calls with Lean feedback.
   \begin{itemize}
   \item (i) look-again on the board \emph{before} training;
-  \item (ii) look-again on the board \emph{after} E0, with the trained prover's new lemmas and their proofs;
-  \item (iii) a control with no board: the frontier model alone, with the same number of calls.
+  \item (ii) look-again on the board \emph{after} E0;
+  \item (iii) the frontier model alone, with the same number of calls.
   \end{itemize}
-  The look-again call may prove the theorem from verified lemmas, write a route reusing them, or prove a missing lemma. Any new lemmas go to the prover once.
-\item \textbf{Outcomes.} Theorems solved, the path label (a)--(e), and frontier cost.
-\item \textbf{Tests.} Exact McNemar for (ii) vs (i), which isolates the trained prover's contribution through the context edge, and for (i) vs (iii), which isolates the look-again move.
-\item \textbf{Cost.} About 38 theorems $\times$ 3 conditions $\times$ 2 calls, $\approx$\$60.
+  Look-again outputs: a proof of the theorem from verified lemmas, a route reusing them, proofs of open lemmas, or practice variants. New lemmas and variants go to the prover once.
+\item \textbf{Tests.} Exact McNemar for (ii) vs (i), the trained prover's contribution through the context edge, and for (i) vs (iii), the look-again move itself. Each solve gets its path label (a)--(e).
+\item \textbf{Cost.} $\approx$\$60.
 \end{itemize}
 
 \subsection{E2: The round trip, edge by edge (main experiment)}
 \begin{itemize}
-\item \textbf{Theorems.} A random 40 of the 81 hard test theorems (seed and md5 frozen beforehand).
-\item \textbf{Shared trunk.} For each theorem, one exploration round: the frontier model writes 3 fresh plans, and the base prover attacks every lemma. All branches continue from this same state, so branch comparisons are paired, and differences come from the edges alone rather than from different first plans.
+\item \textbf{Theorems.} 25 random RH-Lean hard test theorems and 25 random FATE hard problems from S0. Seeds and md5s are frozen before the first call.
+\item \textbf{Shared trunk.} One exploration round per theorem: 3 fresh frontier plans, and the base prover attacks every lemma. All branches continue from this same state, so branch comparisons are paired.
 \item \textbf{Four branches} (train $\times$ look-again), each with the same remaining frontier budget:
 \begin{center}\small
 \begin{tabular}{lll}
@@ -211,47 +241,52 @@ train off & \textbf{C}: context only & \textbf{N}: neither \\
 \end{tabular}
 \end{center}
   \begin{itemize}
-  \item \emph{Train on}: after each round, fine-tune the prover on every verified lemma so far, pooled across the 40 theorems' boards of that branch; sample 1:1 from base and trained.
-  \item \emph{Look-again on}: the frontier model's later calls see the board (verified lemmas with proofs, failure summaries) and use the moves of Algorithm~\ref{alg:roundtrip}.
-  \item \emph{Look-again off}: those calls see only the theorem and the frontier model's own earlier plans, and write new independent plans.
+  \item \emph{Train on}: after each round, fine-tune the prover on every verified lemma and practice variant so far, pooled across the branch's theorems in that dataset.
+  \item \emph{Look-again on}: later frontier calls see the board and use the moves of Algorithm~\ref{alg:roundtrip}, plus practice variants.
+  \item \emph{Look-again off}: later frontier calls see only the theorem and the frontier model's own earlier plans, and write new independent plans.
+  \item N, with no feedback and no training, is a decomposition cascade in the style of Hilbert~\cite{hilbert2025} at equal budget. It is the prior-work baseline inside the design.
   \end{itemize}
-\item \textbf{Two unbranched baselines at the same total cap:}
+\item \textbf{Baselines at the same total cap.}
   \begin{itemize}
-  \item \textbf{R}: the frontier model retrying alone, in fresh 4-attempt sessions with Lean feedback;
+  \item \textbf{R}: the frontier model retrying alone, in fresh 4-attempt sessions with Lean feedback.
   \item \textbf{F}: the frontier model alone in the loop, decomposing and proving its own lemmas.
   \end{itemize}
-\item \textbf{Cap.} $C=\$5$ of frontier spend per arm per theorem, trunk included. At \$0.19 per retry attempt this buys R about 26 attempts.
-\item \textbf{Primary endpoint.} L vs R: theorems solved within $C$. Exact McNemar test, one-sided.
-\item \textbf{Edge contrasts} (Holm across the three):
+\item \textbf{Cap.} $C=\$4$ of frontier spend per arm per theorem, trunk included.
+\item \textbf{Primary endpoint.} L vs R, theorems solved within $C$, pooled over the two datasets with a stratified exact test (Mantel--Haenszel with exact conditional $p$). Per-dataset results are secondary.
+\item \textbf{Edge contrasts} (Holm across the four):
   \begin{itemize}
-  \item L vs C: the weight edge, given look-again;
-  \item L vs T: the context edge back, given training;
-  \item L vs F: the value of the small model at all.
+  \item L vs C: the weight edge;
+  \item L vs T: the context edge back;
+  \item L vs N: both edges together, against a Hilbert-style cascade;
+  \item L vs F: the small model at all.
   \end{itemize}
-  Also the interaction (L$-$C) vs (T$-$N): whether the edges help more together than apart.
+  The interaction (L$-$C)$-$(T$-$N) is reported as an estimate.
 \item \textbf{Descriptive.}
   \begin{itemize}
-  \item fraction solved against frontier dollars, and against all-in dollars, per arm;
-  \item the path label of every solve;
-  \item failure reasons: no valid plan, one lemma nobody proved, or out of budget.
+  \item fraction solved against frontier dollars and against all-in dollars;
+  \item path labels;
+  \item failure reasons: no valid plan, a lemma nobody proved, or budget;
+  \item lemmas refuted by disproof;
+  \item FATE pass rates next to published numbers, with a compute caveat.
   \end{itemize}
-\item \textbf{Sample size.} $n=40$ detects large effects only (for example, L solving about 30\% against R's 8--15\%). $n$ and $C$ are re-set from E0--E1 effect sizes with \texttt{power\_sim.py} \emph{before} E2 starts, and then frozen.
-\item \textbf{Cost.} Trunk $\approx\$1$, plus 4 branches at $\le\$4$, plus R and F at $\le\$5$ each: $\le\$27$ per theorem, so $\le\$1{,}080$ worst case for $n=40$. It is less in practice, because solved branches stop early.
+\item \textbf{Sample size.} $n=50$ detects large effects only. $n$ and $C$ are re-set from S0 and E0--E1 with \texttt{power\_sim.py} before E2 starts, then frozen.
+\item \textbf{Cost.} Trunk $\approx\$1$, plus 4 branches at $\le\$3$, plus R and F at $\le\$4$: $\le\$21$ per theorem, so $\le\$1{,}050$ at $n=50$ in the worst case. It is less in practice, because solved branches stop.
 \end{itemize}
 
-\subsection{E3: Rarity (does retrying win when proofs are not rare?)}
-L vs R on 20 easy and 20 medium test theorems at the same cap. The prediction, stated in advance, is that R is cheaper on easy theorems.
+\subsection{E3: Rarity and the crossover}
+L vs R at the same cap, on:
 \begin{itemize}
-\item \textbf{Test:} an intersection--union test. R is cheaper on easy theorems \emph{and} L is better on hard theorems (from E2), each one-sided at 0.05.
-\item \textbf{Scoring:} paired Gehan scores with a sign-flip permutation test, so that ties at the cap count as 0.
-\item \textbf{Cost:} $\approx$\$80.
+\item 20 easy PutnamBench/miniF2F problems (solved at attempt 1 before);
+\item 20 easy and medium FATE problems from S0;
+\item 20 easy and medium RH-Lean theorems.
 \end{itemize}
+\textbf{Prediction, stated in advance:} R is cheaper where proofs are not rare. This is tested with an intersection--union test (R cheaper on easy theorems \emph{and} L better on hard ones from E2), using paired Gehan scores with a sign-flip permutation test. Cost $\approx$\$100.
 
-\subsection{E4: Bigger graphs and another benchmark (Tier 2)}
+\subsection{E4: Bigger graphs (Tier 2, on approval)}
 \begin{itemize}
-\item \textbf{FATE-H/X}~\cite{fate}: abstract algebra problems that need only Mathlib; 194 of 200 statements compile in our setup unchanged. A cheap frontier screen for rarity, then L vs R.
-\item \textbf{A second frontier node} (OpenAI API, $\le$\$200): as a second explorer in the same graph, and as the frontier node of L and R on 20 hard theorems.
-\item \textbf{A second open prover} as a second trainable node (selection between provers).
+\item A second frontier node (OpenAI API, $\le$\$200): as a second explorer in L, and as the frontier node of L and R on 20 FATE hard problems.
+\item A second open prover as a second trainable node.
+\item An agentic frontier baseline (Lean REPL plus search).
 \end{itemize}
 
 \subsection{Order and budget}
@@ -260,25 +295,27 @@ L vs R on 20 easy and 20 medium test theorems at the same cap. The prediction, s
 \toprule
 Step & What & Frontier cost \\
 \midrule
-0 & Finish the running loop on the 38 (pre-registered) & $\le$\$100 \\
+0 & Finish the current loop on the 38 (pre-registered); S0 in parallel & $\le$\$100 + \$80 \\
 1 & E0 (GPU only) & \$0 \\
 2 & E1 & $\approx$\$60 \\
-3 & Re-power E2 from E0--E1; freeze theorems, $n$, $C$ and code & \$0 \\
-4 & E2 & $\le$\$1,080 at $n=40$ \\
-5 & E3 & $\approx$\$80 \\
-6 & E4 (Tier 2) & on approval (OpenAI $\le$\$200 separate) \\
+3 & Re-power E2 from S0 and E0--E1; freeze theorems, $n$, $C$, code; review with the user & \$0 \\
+4 & E2 & $\le$\$1,050 at $n=50$ (expected $\approx$\$750) \\
+5 & E3 & $\approx$\$100 \\
+6 & E4 & on approval \\
 \bottomrule
 \end{tabular}
 \end{center}
+\noindent About \$1,250 of the cap remains. The worst case of steps 0--5 exceeds it by roughly \$150, so we stop and ask before E3 if E2 runs at its worst case.
 
 \subsection{Threats to validity}
 \begin{itemize}
-\item \textbf{Exposure of test theorems.} Handled by fresh plans, empty caches, public weights and the prompt check.
-\item \textbf{Weak baseline.} R uses compiler feedback and retrieval. F tests whether frontier-only decomposition explains any gain. An agentic frontier baseline is Tier~2.
-\item \textbf{Unequal local compute.} Logged, priced and capped per theorem; all-in curves are reported.
-\item \textbf{Strata labelled under different contexts.} Only the stratum order is used, never an implied $Z_0$.
-\item \textbf{Seed dependence of training.} Two training seeds in the L branch on every theorem L solves.
-\item \textbf{Infrastructure failures.} Narrowly defined (no model output); resumed from logged state with spend kept; counted per arm.
+\item \textbf{Exposure of test theorems (RH-Lean):} fresh plans, empty caches, public weights, prompt check. FATE has no such history in our runs.
+\item \textbf{Contamination:} RH-Lean postdates the cutoff. The public FATE-X proofs we found postdate it too, and no arm has web access. Informal textbook proofs may be in the training data.
+\item \textbf{Weak baseline:} R uses compiler feedback and retrieval. F, N and C test simpler explanations. An agentic frontier baseline is Tier~2.
+\item \textbf{Unequal local compute:} logged, priced and capped; all-in curves are reported.
+\item \textbf{Strata labels:} only the order of strata is used, never an implied rate.
+\item \textbf{Training seed:} two seeds in L on every theorem that L solves.
+\item \textbf{Infrastructure failures:} narrowly defined (no model output); resumed from logged state with spend kept; counted per arm.
 \end{itemize}
 
 %======================================================================
@@ -305,9 +342,9 @@ Step & What & Frontier cost \\
 %======================================================================
 \section{Limitations}
 \begin{itemize}
-\item The main theorems come from one Lean development; FATE-H/X is the outside check.
+\item Two hard datasets (one post-cutoff development, FATE); standard easy benchmarks only for the crossover.
 \item One frontier model is the main frontier node; a second is Tier~2.
-\item $n=40$ in E2 detects only large effects; E0--E1 set the final $n$.
+\item $n=50$ in E2 detects only large effects; S0 and E0--E1 set the final $n$.
 \item Local compute is priced at assumed rental rates.
 \end{itemize}
 
@@ -382,18 +419,27 @@ Step & What & Frontier cost \\
 \item Record the path label of each solve.
 \end{itemize}
 
-\paragraph{E2 (only after step 3 of the order table).}
+\paragraph{S0 (FATE rarity screen; may run while the current loop finishes).}
 \begin{itemize}
-\item Extend \texttt{fps.py} with \texttt{--train \{0,1\}} and \texttt{--lookagain \{0,1\}}. Also add a trunk snapshot: run round 0 once, copy its state into four branch directories, then continue each branch.
-\item \texttt{--train 1} implements \texttt{train\_hook}: pool the branch's verified lemma proofs across theorems after each round, train an adapter from public base weights, serve it, and sample 1:1 base:trained.
-\item \texttt{--lookagain 0} replaces the coach's report with the theorem and the frontier model's own earlier plans only.
-\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}.
-\item The prover family is the public base only: no practised checkpoints.
-\item Freeze the 40 theorem keys (seed, md5), $C$, $n$ and the code commit in Appendix~\ref{app:runlog} \emph{before} the first call.
-\item Interleave arms per theorem in random order; pin the Opus model snapshot.
+\item Sources are in \texttt{runs/bp/fate/src/\{FATE-H,FATE-X\}}: untrusted third-party data, not in git. Compile notes and scripts are in \texttt{runs/bp/fate/} (194 of 200 compile with \texttt{sorry} in the \texttt{grh} project; X-9, X-38, X-41, H-51, H-89, H-93 and H-98 need fixes or exclusion).
+\item Exclude the FATE-X problems reported false as formalized (X-13, 23, 45, 60, 70, 74, 77, 82, 86; see the FATE issue tracker), plus any refuted later.
+\item Run one fresh 4-attempt session with Lean feedback per problem, using the same procedure as \texttt{vh\_screen.py}, adapted to standalone \texttt{import Mathlib} files. Tag \texttt{fate\_S0}, cap \$90.
+\item Audit every solve, and write \texttt{runs/bp/fate/S0.jsonl} with stratum labels.
 \end{itemize}
 
-\paragraph{E3.} As E2's L and R arms, on 20 easy and 20 medium test theorems (random, frozen).
+\paragraph{E2 (only after step 3 of the order table and a review with the user).}
+\begin{itemize}
+\item Extend \texttt{fps.py} with \texttt{--train \{0,1\}} and \texttt{--lookagain \{0,1\}}, and with a FATE item loader (standalone files).
+\item Add a trunk snapshot: run round 0 once, copy its state into four branch directories, then continue each branch.
+\item \texttt{--train 1} implements \texttt{train\_hook}: after each round, pool the branch's verified lemma proofs and verified practice variants within the dataset, train an adapter from public base weights, serve it, and sample 1:1 base:trained.
+\item \texttt{--lookagain 1} adds two moves to the coach. \emph{Finish}: prove $T$ from verified lemmas shown with their proofs. \emph{Practice variants}: up to 4 easier variants of a stuck lemma, attacked by the prover, with verified ones added to the training data.
+\item \texttt{--lookagain 0} replaces the coach's report with the theorem and the frontier model's own earlier plans only.
+\item \textbf{Disproof:} after each round, attack the negation of each open lemma with 32 base samples; mark refuted lemmas false.
+\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}. The prover family is the public base only, with no practised checkpoints.
+\item Freeze the theorem keys (seeds, md5s), $C$, $n$ and the code commit in Appendix~\ref{app:runlog} \emph{before} the first call. Interleave arms per theorem in random order, and pin the Opus snapshot.
+\end{itemize}
+
+\paragraph{E3.} As E2's L and R arms, on the frozen easy and medium items (PutnamBench/miniF2F from \texttt{runs/bp/hunt/B}, FATE from S0, RH-Lean easy and medium).
 
 %======================================================================
 \section{Run log (internal)}\label{app:runlog}

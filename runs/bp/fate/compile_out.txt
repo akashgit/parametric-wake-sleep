@@ -1,0 +1,252 @@
+/tmp/fatecheckGhOLf0.lean:9:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:23:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:37:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:50:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:63:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:77:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:88:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:108:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:129:19: error: Invalid field notation: Function `Subgroup.normalizer` does not have a usable parameter of type `Subgroup ...` for which to substitute `↑S ⊓
+  ↑T`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/tmp/fatecheckGhOLf0.lean:139:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:163:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:174:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:187:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:199:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:267:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:298:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:298:8: warning: Overlapping instance parameters in `normalClosure_isPExtension_of_isPExtension`:
+
+⚠️ `[IsGalois ↥K ↥L]` and `[IsPExtension (↥K) (↥L) p]` each imply `[IsGalois ↥K ↥L]`.
+💡️ Of these, `[IsGalois ↥K ↥L]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/tmp/fatecheckGhOLf0.lean:312:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:345:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:364:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:376:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:395:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:411:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:429:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:452:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:465:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:480:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:496:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:514:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:528:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:541:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:561:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:575:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:589:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:603:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:615:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:630:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:652:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:669:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasQuotient k[ε][X] (Ideal k[ε][X])
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/fatecheckGhOLf0.lean:674:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (S k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/fatecheckGhOLf0.lean:684:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (S k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/fatecheckGhOLf0.lean:684:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (S k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/tmp/fatecheckGhOLf0.lean:697:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:717:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:740:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.semiring', which is 'noncomputable'
+/tmp/fatecheckGhOLf0.lean:758:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:772:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:796:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:821:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:848:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:870:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:894:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:912:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:924:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:937:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:955:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:969:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1005:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1020:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1044:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1056:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1083:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1100:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1121:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1147:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1165:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1181:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1223:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1269:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1303:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1317:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1335:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1349:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1373:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1387:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1451:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1506:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1551:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1599:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1641:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1668:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1682:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1749:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1805:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1864:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1877:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1900:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1927:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1940:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1965:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1976:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:1988:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2005:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2017:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2030:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2052:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2074:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2089:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2112:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2136:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2152:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2172:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2187:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2202:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2219:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2233:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2243:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2252:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2261:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2272:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2282:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2294:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2306:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2316:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2325:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2334:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2345:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2357:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2369:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2379:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2388:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2400:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2411:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2420:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2431:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2441:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2449:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2457:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2466:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2477:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2488:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2498:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2512:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2525:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2545:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2559:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2572:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2586:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2600:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2615:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2628:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2642:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2660:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2674:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2689:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2703:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2721:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2737:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2751:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2766:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2779:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2795:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2805:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2813:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2825:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2840:59: error(lean.invalidField): Invalid field `toSet`: The environment does not contain `Finset.toSet`, so it is not possible to project the field `toSet` from an expression
+  (minpoly (↥L) θ).coeffs
+of type `Finset ↥L`
+/tmp/fatecheckGhOLf0.lean:2840:32: error: cannot coerce
+  x
+to type
+  K
+/tmp/fatecheckGhOLf0.lean:2851:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2861:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2872:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2887:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2901:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2911:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2922:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2933:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2944:60: warning: `IsSolvable` has been deprecated: Use `Group.IsSolvable` instead
+
+Hint: Replace the deprecated name:
+  G̲r̲o̲u̲p̲.̲IsSolvable
+/tmp/fatecheckGhOLf0.lean:2944:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2954:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2966:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2979:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:2990:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3001:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3012:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3023:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3038:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3050:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3061:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3072:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3083:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3094:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3103:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3115:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3125:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3137:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3150:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3161:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3176:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3195:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3205:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3215:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3226:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3243:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3261:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3276:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3291:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3308:6: error(lean.invalidField): Invalid field `primeHeight`: The environment does not contain `Submodule.primeHeight`, so it is not possible to project the field `primeHeight` from an expression
+  p
+of type
+  Submodule (MvPolynomial (Fin n) K) (MvPolynomial (Fin n) K)
+/tmp/fatecheckGhOLf0.lean:3308:22: error(lean.invalidField): Invalid field `primeHeight`: The environment does not contain `Submodule.primeHeight`, so it is not possible to project the field `primeHeight` from an expression
+  P
+of type
+  Submodule (MvPolynomial (Fin n) L) (MvPolynomial (Fin n) L)
+/tmp/fatecheckGhOLf0.lean:3318:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3331:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3349:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3365:22: error: unsolved goals
+O : Type
+inst✝¹ : CommRing O
+inst✝ : IsDomain O
+eif : ∀ (a : Ideal O), a ≠ ⊥ → ∃ f, (∀ b ∈ f, b.IsPrime) ∧ f.prod = a
+uif : ∀ (f g : Multiset (Ideal O)), (∀ x ∈ f, x.IsPrime) → (∀ x ∈ g, x.IsPrime) → f.prod ≠ ⊥ → f.prod = g.prod → f = g
+⊢ IsDedekindDomain O
+/tmp/fatecheckGhOLf0.lean:3366:0: error: unexpected token 'sorry'; expected command
+/tmp/fatecheckGhOLf0.lean:3375:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3388:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3408:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3421:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3433:28: error(lean.invalidField): Invalid field `primeHeight`: The environment does not contain `Submodule.primeHeight`, so it is not possible to project the field `primeHeight` from an expression
+  P
+of type `Submodule A A`
+/tmp/fatecheckGhOLf0.lean:3443:8: warning: declaration uses `sorry`
+/tmp/fatecheckGhOLf0.lean:3452:8: warning: declaration uses `sorry`
+rc=1 secs=12
