@@ -53,6 +53,60 @@ Report, for each method, the **cost-to-solve curve**: the fraction of theorems s
 - "Opus with the final plan" is the cost of the last stage, *given* that the plan particle was already found. That is why it never measured the cost of *finding* the plan (the user's point in #34).
 - Primary statistic: censored time-to-solve in tokens, paired per theorem across methods. Solved-vs-unsolved and faster-on-co-solved items then both count toward the evidence.
 
+### 1.6 The whole protocol as ONE sampler (user's framing, 31 Dec evening)
+§1.1 described three searches in one language. The user's point goes further: the whole protocol is a single Monte Carlo method. That covers Opus's first attempt, its retries, giving up, splitting (in many ways), training, and several models trying pieces. Retries are not a baseline outside the method; they are its root level.
+
+- **Target.** Proofs that Lean accepts, weighted by the proposal: π(x) ∝ q(x)·1[Lean accepts x]. The event is rare under Opus alone (probability *P* per attempt), so naive sampling costs ~1/*P*.
+- **State.** An AND–OR tree of proof obligations. The root is the theorem. An OR node collects alternatives: a direct proof, plan 1, plan 2, a route. An AND node is a plan: all its lemmas must be proved. Each obligation holds its population of attempts with Lean's verdicts. The state also contains the proposals: the trainable models' weights θ and Opus's context *c*.
+- **Kernels (moves).**
+  - Draw: an attempt at an obligation from one proposal. At the root this is an Opus retry.
+  - Conditional draw: an attempt conditioned on the previous attempt and Lean's errors. This is a Markov move: retry-with-feedback, or a coach repair.
+  - Split: add an AND child, i.e. a decomposition. The old obligation stays as an OR alternative, so splitting never removes options. Many ways to split = several AND children.
+  - Mixture: the proposal at an obligation is a mixture of models, always including the base model (defensive importance sampling, Hesterberg 1995). Mixture weights follow successes at that node and its neighbours: the "bounty".
+  - Weigh: exact 0/1 from Lean on finished attempts. On open AND nodes, an estimated completion probability, the product of the children's estimated pass rates. This is a twist or value function, grounded in counts rather than a reward model.
+  - Allocate (resample): spend the next draws where estimated success per unit cost is highest, in two currencies (Opus tokens, GPU and Lean).
+  - Adapt: refit proposals to the successful particles, through either of two channels. **Weights** for trainable nodes: fine-tune on verified attempts, which is the cross-entropy method (Rubinstein 1999) or population Monte Carlo. **Context** for frozen nodes: give Opus the verified pieces and failure summaries. Training and context are the same operation through different edges of the model graph.
+- **"Give up" is a level rule.** Split an obligation when its estimated pass rate under the current mixture falls below a level *p\**. This is adaptive multilevel splitting (Kahn–Harris 1951; Cérou–Guyader 2007), generalised from a chain of nested events to an AND–OR tree (divide-and-conquer SMC, Lindsten et al. 2017). The controller choosing the next kernel can be a rule or Opus itself; in our loop it is the coach.
+- **Cost theory.**
+  - Whole-proof sampling: ~1/*P* with *P* = ∏*pᵢ*.
+  - A valid split: ~Σ 1/*pᵢ*.
+  - With *k* balanced levels: *k·P^(−1/k)*, minimised at *k* = ln(1/*P*), giving **e·ln(1/*P*)**. Cost falls from exponential to logarithmic in 1/*P*, ideally.
+  - In reality a plan is valid (all lemmas true and provable) only with probability ρ: cost ≈ (plan cost + Σ cᵢ/pᵢ)/ρ.
+  - So each part has one job. Decomposition and context keep ρ high; exploration (the mixture) and training raise the *pᵢ*. Allocation spends the cheap currency first.
+- **Each experiment measures a kernel.**
+  - ρ, the quality of a split. The failure-report replay asks whether conditioning on failures raises ρ.
+  - *pᵢ* per model, which tells us whether the bounty pays.
+  - Δ*pᵢ* from training, paired as in #38.
+  - The system's cost-to-solve against root-only sampling (Opus retries) at equal tokens.
+- **Naming.** "Sequential Monte Carlo with splitting and adaptive proposals" (a weighted, resampled population with MCMC-style moves inside). Avoid "particle MCMC": that names a different method (Andrieu–Doucet–Holenstein 2010).
+- **Novelty, as far as checked.** Splitting, divide-and-conquer SMC and cross-entropy adaptation are classical. We found no work treating a heterogeneous model graph as one such sampler, where proposals adapt through weights at some nodes and through context at others, with exact verifier weights. The search was not exhaustive (agent check, 31 Dec).
+- **Where it breaks.** Lemmas interact through the assembly; ρ absorbs this. Early estimates of completion probability rest on few counts. Opus draws cost far more than small-model draws, so allocation must be cost-weighted. Failures cannot certify that a lemma is false.
+
+### 1.7 Framing v2: reaching rare proofs cheaply (31 Dec evening, after the user's refinement)
+- **Setting.** Each model *m* in context *c* defines a distribution over proofs. *P_m(c)* = its chance of a valid proof per draw; κ_m = cost per draw. Expected cost to reach a proof by sampling *m* = κ_m / *P_m(c)*. "Hard" means the proof is a **rare event under Opus**, not that it is impossible.
+- **Four ways to make it cheaper, by what they change.**
+  1. **Select** (change *who* samples). Use a model or mixture with more mass where the proof lies, or cheaper draws. No distribution moves.
+  2. **Condition** (change the *context*). Moves a frozen model's distribution: plans, library facts, verified pieces, failure reports. This is the only channel for Opus.
+  3. **Train** (change the *weights*). Moves a trainable model's distribution. This is the move of last resort: needed when no available model, in any affordable context, puts mass there.
+  4. **Factorize** (change the *event*). Replace one rare joint event with pieces that are each less rare. Costs that multiply become costs that add, and moves 1–3 become possible piece by piece.
+- **Couplings.**
+  - Training needs factorization. Fitting a proposal needs successes; the whole theorem has none, but the pieces do. This is the multilevel cross-entropy method.
+  - Factorization needs selection and context. Pieces are cheap only under the right model, and a plan is useless unless valid (ρ).
+- **Our results, each one move.**
+  - Select: t28's two hardest route pieces fell only to the untrained prover (1/16 each; each practised version 0/16); which model wins varies piece by piece.
+  - Condition: 7 of 11 det1 theorems that survived 8 attempts without the library list fell within 4 attempts with it (#40).
+  - Train: on #36's lemma, the untrained prover passed 0 of 512, the practised one 24 of 128 (#38).
+  - Factorize: t28, Opus whole-proof ≈ 2 per 36 attempts, against route pieces at 1/32 each from free GPU samples.
+- **What changes about the claim and the tests.**
+  - The axis is *P_O*, Opus's per-attempt chance, not solved vs unsolved.
+  - Prediction: the advantage over retries grows as *P_O* falls, with a crossover where retries win. The second run's 48 medium theorems fit this: retries 10 solves for $60, the loop 5 for $78.
+  - The natural test items are theorems Opus *can* solve, but only after many attempts (t31: attempt 32, 439k tokens; per-attempt success after 8 failures ≈ 0.3%). Both arms finish, so paired costs are real numbers rather than censored. Far more theorems qualify than at the "beyond Opus" extreme, and selection-on-failure is avoided.
+- **Open points to refine next.**
+  - How to tell cheaply which model has mass where: probes and per-piece counts.
+  - For Opus, conditioning is its only form of "training".
+  - Estimating ρ.
+  - A single cost unit across the two currencies.
+
 ---
 
 ## 2. My earlier suggestions, re-examined

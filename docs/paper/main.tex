@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\V}{\mathsf{V}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Reaching Rare Proofs: Decomposition as Particle Filtering\\ over a Group of Models\\[4pt]
+\large Working draft (framing), 31 December 2026}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hard proofs are rarely impossible for a frontier model. More often they are \emph{rare events} under its distribution, reachable only after an expensive search.
+We view inference-time search over a \emph{group} of models as one particle filter. The group mixes large and small models, frozen and trainable, behind an API and local.
+As in step-level particle filtering, a solution is broken into parts and each part is sampled many times. Here the parts are lemmas of a plan, and their weights are exact, because a proof checker verifies them.
+Four moves change where the group puts probability mass: \emph{select} which model samples, \emph{condition} a model on verified artifacts, \emph{train} a model on verified pieces, and \emph{factorize} the target into lemmas.
+The question becomes how cheaply the group reaches a proof that is rare under its starting distribution, not whether the frontier model can solve a problem at all.
+\end{abstract}
+
+%======================================================================
+\section{Setting}
+
+\paragraph{Problem.} A theorem $T$ and a verifier $\V$ (Lean): $\V(x)=1$ iff $x$ is a valid proof of $T$.
+
+\paragraph{A group of models.} The group is $G=\{1,\dots,M\}$. Model $m$ draws proofs from $q_m(x \mid c;\theta_m)$, where $c$ is its context and $\theta_m$ its parameters, at cost $\kappa_m$ per draw. Some models can be trained ($\theta_m$ can change); others cannot (an API model). For a frozen model, context is the only lever. This is a property of a node, not a limitation of the method.
+The group's proposal at time $t$ is the mixture
+\[
+q_t(x) \;=\; \sum_{m\in G} \alpha_{m,t}\, q_m(x \mid c_{m,t};\theta_{m,t}).
+\]
+The search starts from some point $q_0$ in this space. In our experiments $q_0$ is the frontier model alone, which is also the natural baseline.
+
+\paragraph{Rare events.} Let $Z_t=\Pr_{x\sim q_t}[\V(x)=1]$ be the group's chance per draw of a valid proof. Naive sampling from $q_t$ needs $\approx 1/Z_t$ draws in expectation, at cost $\approx \bar\kappa/Z_t$.
+We call a theorem \emph{hard for $q_0$} when $Z_0$ is small. This does not require $Z_0=0$. Problems the frontier model can solve, but only after many attempts, are in scope; they are where the search is expensive.
+The target of the search is the starting proposal restricted to valid proofs, $\pi(x)\propto q_0(x)\,\V(x)$. Any sample from it, i.e.\ any verified proof, solves the problem.
+
+\paragraph{Cost.} All draws are priced in one unit: dollars, with local GPU time at its rental price. Frontier-model tokens are reported separately, because they dominate the cost.
+
+%======================================================================
+\section{Decomposition as particle filtering}
+
+\paragraph{Step-level particle filtering.} In particle-based inference-time scaling~\cite{puri2025}, a solution is a sequence of steps $x_{1:S}$. At each step, particles (partial solutions) are extended by sampling, weighted by a reward model's estimate of eventual success, and resampled. Search effort concentrates on promising prefixes instead of whole solutions.
+
+\paragraph{Lemmas as steps.} Decomposition has the same structure. A \emph{plan} $D=(\ell_1,\dots,\ell_k;\,a)$ is a set of lemma statements $\ell_i$ plus an assembly $a$ that proves $T$ from them. Lean checks the assembly at once, with the lemmas admitted.
+If each $\ell_i$ gets a valid proof $y_i$, then $a(y_1,\dots,y_k)$ is a valid proof of $T$. So instead of sampling whole proofs, we sample each lemma many times. The particles for step $i$ are candidate proofs $y_i$, and each lemma is usually far easier than $T$.
+Three differences from step-level filtering matter:
+\begin{enumerate}
+\item \textbf{Exact weights.} A lemma particle has weight $\V_i(y_i)\in\{0,1\}$, checked by Lean, not a learned estimate. A verified lemma never needs resampling.
+\item \textbf{Conditionally independent steps.} Given the plan, the lemma statements are the interfaces, so the steps can be sampled in parallel and in any order. A failed step can be retried without discarding the others.
+\item \textbf{Adaptive, recursive steps.} The decomposition is itself sampled. Plans are particles at a higher level, proposed by models and weighted by verified progress. A lemma that stays unsolved can be split again, so the chain of steps becomes a tree, as in divide-and-conquer SMC~\cite{lindsten2017}.
+\end{enumerate}
+
+\paragraph{Why it helps.} Suppose a whole proof must get $k$ hard parts right, with chances $p_1,\dots,p_k$ per draw. Then roughly $Z\approx\prod_i p_i$: the chances \emph{multiply}. Sampling the parts separately under a plan that is valid with probability $\rho_D$ costs
+\[
+\E[\text{cost via } D] \;\approx\; \frac{1}{\rho_D}\Big(c_D + \sum_{i=1}^k \frac{\kappa_i}{p_i}\Big),
+\]
+where $c_D$ is the cost of proposing the plan. The costs now \emph{add}.
+
+\begin{proposition}[ideal splitting]
+If $Z$ can be split into $k$ valid levels of equal chance $Z^{1/k}$ at no proposal cost, the expected number of draws is $k\,Z^{-1/k}$. This is minimised at $k=\ln(1/Z)$, where it equals $e\ln(1/Z)$.
+\end{proposition}
+\noindent This is the classical result behind multilevel splitting for rare events~\cite{kahn1951,cerou2007}. In practice the gain is limited by plan validity $\rho_D$ and by the proposal cost $c_D$.
+
+%======================================================================
+\section{Four moves on the group's distribution}
+
+Every action of the system changes either the proposal $q_t$ or the event being targeted:
+\begin{enumerate}
+\item \textbf{Select} (change \emph{who} samples): change $\alpha_t$. If some model puts more mass where the proof lies, or draws more cheaply, sample from it directly. No distribution has to move. A defensive mixture ($\alpha_{m,t}\ge\epsilon$)~\cite{hesterberg1995} bounds the loss when the choice is wrong. Mixture weights can follow successes at each node: a bounty.
+\item \textbf{Condition} (change the \emph{context}): $c\to c'$. Add plans, library facts, verified pieces or failure reports. This moves a model's distribution without training it.
+\item \textbf{Train} (change the \emph{weights}): $\theta\to\theta'$, fitted to the verified particles. This is the cross-entropy method~\cite{rubinstein1999}: refit the proposal to the successes, then sample again. It is needed when no model, in any affordable context, puts enough mass where the proof lies.
+\item \textbf{Factorize} (change the \emph{event}): replace ``prove $T$'' by ``prove $\ell_1,\dots,\ell_k$'' for a plan $D$. Moves 1--3 can then act piece by piece.
+\end{enumerate}
+Not every move is used at every node or for every model. The moves are coupled:
+\begin{itemize}
+\item \emph{Training needs factorization.} Fitting a proposal needs successes. The whole theorem has none, but its pieces do; this is the multilevel version of the cross-entropy method.
+\item \emph{Factorization needs selection and conditioning.} A piece is cheap only under the right model, and a plan helps only if it is valid.
+\end{itemize}
+
+%======================================================================
+\section{The sampler}
+
+Retrying the frontier model is the root level of the same sampler, not a separate method. ``Giving up'' on direct attempts is a splitting rule.
+
+\begin{algorithm}[h]
+\caption{Particle search over a group of models (one theorem)}
+\begin{algorithmic}[1]
+\State Tree $\mathcal{T}\gets\{T\}$; proposal $q_0$; budget $B$
+\While{$T$ unresolved and cost $<B$}
+  \State \textbf{Propagate:} for each open node $u$ (the root or a lemma), draw particles from its proposal $q_t^{(u)}$, a mixture over models
+  \State \textbf{Weigh:} Lean verdicts on the particles; for each plan, $w_D=\prod_{\text{open }i}\hat p_i$ from pass counts
+  \State \textbf{Allocate (resample):} next draws go to nodes and plans in proportion to estimated gain per unit cost
+  \State \textbf{Split:} if node $u$ has $\hat p_u<\tau$, add new plans under $u$ (factorize); keep $u$'s direct attempts as an alternative
+  \State \textbf{Adapt:} condition (verified pieces and failures into contexts, including a full view of the tree for the planner); train (fine-tune trainable models on verified pieces); select (update $\alpha$ by successes)
+  \State Mark nodes resolved: a lemma by a verified proof; a plan when all its lemmas are resolved; $T$ when any plan resolves or a direct proof verifies
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+%======================================================================
+\section{What the framing predicts}
+
+\begin{enumerate}
+\item \textbf{The axis is $Z_0$.} The advantage over retrying $q_0$ grows as $Z_0$ falls. At moderate $Z_0$ retrying wins, because the cost of proposing plans dominates.
+\item \textbf{Each move pays only where its condition holds.}
+  \begin{itemize}
+  \item Select: some model already has mass on the piece.
+  \item Condition: an artifact that moves the distribution exists.
+  \item Train: no model has mass on the piece, but neighbouring pieces have verified successes to fit.
+  \item Factorize: a valid plan with easier pieces exists.
+  \end{itemize}
+\item \textbf{On the hardest items the plan is the bottleneck.} Failures should come mostly from invalid plans or from one unprovable piece, not from too few samples.
+\end{enumerate}
+
+%======================================================================
+\section{Evidence so far (single instances, to be tested at scale)}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{2.1cm}p{12.2cm}}
+\toprule
+Move & Instance \\
+\midrule
+Factorize & One theorem (t28). The frontier model writing whole proofs succeeded in about 2 of 36 attempts. Under a re-planned route, the two hardest lemmas each fell in 1 of 32 small-model samples on local GPUs. Solved at 132k frontier tokens (\$1.36); an earlier run of the search took 265k. \\
+Select & In that route, the two hardest lemmas fell only to the untrained small prover (1/16 each); both practised versions scored 0/16. Which model succeeds varies by piece. \\
+Condition & Of 11 theorems that survived 8 frontier-model attempts without a library-wide lemma list, 7 fell within 4 attempts with it. \\
+Train & One lemma: the untrained prover passed 0 of 512 samples; after practice on its own verified proofs, 24 of 128. Practice raised the frequency of the one proof form that works from 0 to 48 of 256 samples. \\
+Axis $Z_0$ & Frontier-model success per attempt among still-unsolved theorems: 0.47 (attempt 1), 0.20 (attempt 2), $\approx$0.06 (attempts 3--8), $\approx$0.003 after 8 failures. On medium theorems, retrying beat the search (10 solves for \$60 against 5 for \$78), as predicted. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Related work}
+
+\paragraph{Particle methods for LLM inference.} Step-level particle filtering with reward models~\cite{puri2025}; SMC steering and twisted SMC~\cite{lew2023,zhao2024}; exact-checker weights in SMC~\cite{loula2025}; a planner model writing an SMC program for small follower models~\cite{grand2025}. All of these work with one flat sequence; none uses decomposition into separately checked parts or training during the search.
+
+\paragraph{Decomposition in formal proving.} Hilbert~\cite{hilbert2025}: a frozen general reasoner and a frozen prover in a fixed recursive cascade. Seed-Prover~\cite{seed2025,seed15}: lemma-style proving and a decomposition workflow around models trained offline. DeepSeek-Prover-V2~\cite{dsp2}: decomposition used to synthesise training data offline. BFS-Prover-V2~\cite{bfs2}: a planner re-plans over subgoals proved by trained step-provers.
+
+\paragraph{Training during search.} AlphaProof~\cite{alphaproof} and Aristotle~\cite{aristotle}: test-time training of one in-house model. TTT-Discover~\cite{tttdiscover}; PACEvolve++~\cite{pacevolve}: a small model trained at test time with a frozen large model, without decomposition.
+
+\paragraph{Classical Monte Carlo.} Divide-and-conquer SMC~\cite{lindsten2017}; multilevel splitting~\cite{kahn1951,cerou2007}; the cross-entropy method~\cite{rubinstein1999}; defensive mixtures~\cite{hesterberg1995}.
+
+\paragraph{Position.} Each ingredient exists separately. We found no work that treats a heterogeneous group of models as one particle search, in which proposals adapt through weights for some models and through context for others, the parts are verified exactly, and the decomposition itself is sampled. Our search was not exhaustive.
+
+%======================================================================
+\section{Planned tests}
+\begin{itemize}
+\item \textbf{Items spread over $Z_0$.} Theorems the frontier model solves only after many attempts, where both methods finish and paired costs are exact, and theorems beyond its retries. Sources: a frozen set of 123 very hard theorems from a Lean development published after the frontier model's training cutoff; FATE-H/X~\cite{fate} as an outside set.
+\item \textbf{Primary comparison.} Cost-to-solve curves, paired per theorem, against retrying $q_0$ at equal cost.
+\item \textbf{Ablations.} Remove each move (select, condition, train, factorize) in turn; compare with a fixed cascade in the style of Hilbert.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{puri2025} I.~Puri, S.~Sudalairaj, G.~Xu, K.~Xu, A.~Srivastava. A probabilistic inference approach to inference-time scaling of LLMs using particle-based Monte Carlo methods. arXiv:2502.01618, 2025.
+\bibitem{lindsten2017} F.~Lindsten, A.~M.~Johansen, C.~A.~Naesseth, B.~Kirkpatrick, T.~B.~Sch\"on, J.~Aston, A.~Bouchard-C\^ot\'e. Divide-and-conquer with sequential Monte Carlo. \emph{JCGS}, 2017.
+\bibitem{kahn1951} H.~Kahn, T.~E.~Harris. Estimation of particle transmission by random sampling. \emph{NBS Applied Math Series}, 1951.
+\bibitem{cerou2007} F.~C\'erou, A.~Guyader. Adaptive multilevel splitting for rare event analysis. \emph{Stochastic Analysis and Applications}, 2007.
+\bibitem{rubinstein1999} R.~Rubinstein. The cross-entropy method for combinatorial and continuous optimization. \emph{Methodology and Computing in Applied Probability}, 1999.
+\bibitem{hesterberg1995} T.~Hesterberg. Weighted average importance sampling and defensive mixture distributions. \emph{Technometrics}, 1995.
+\bibitem{lew2023} A.~K.~Lew et al. Sequential Monte Carlo steering of large language models using probabilistic programs. arXiv:2306.03081, 2023.
+\bibitem{zhao2024} S.~Zhao et al. Probabilistic inference in language models via twisted sequential Monte Carlo. ICML, 2024.
+\bibitem{loula2025} J.~Loula et al. Syntactic and semantic control of large language models via sequential Monte Carlo. ICLR, 2025.
+\bibitem{grand2025} G.~Grand et al. Self-steering language models. arXiv:2504.07081, 2025.
+\bibitem{hilbert2025} Hilbert: recursively building formal proofs with informal reasoning. arXiv:2509.22819, ICLR 2026.
+\bibitem{seed2025} Seed-Prover: deep and broad reasoning for automated theorem proving. arXiv:2507.23726, 2025.
+\bibitem{seed15} Seed-Prover 1.5. arXiv:2512.17260, 2025.
+\bibitem{dsp2} DeepSeek-Prover-V2. arXiv:2504.21801, 2025.
+\bibitem{bfs2} BFS-Prover-V2. arXiv:2509.06493, 2025.
+\bibitem{alphaproof} AlphaProof. \emph{Nature}, 2025.
+\bibitem{aristotle} Aristotle. arXiv:2510.01346, 2025.
+\bibitem{tttdiscover} TTT-Discover. arXiv:2601.16175, 2026.
+\bibitem{pacevolve} PACEvolve++. arXiv:2605.07039, 2026.
+\bibitem{fate} FATE: a formal benchmark series for frontier algebra. arXiv:2511.02872, 2025.
+\end{thebibliography}
+
+\end{document}
