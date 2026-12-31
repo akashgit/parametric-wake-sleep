@@ -29,7 +29,7 @@
 For a frontier language model, a hard theorem is rarely impossible. More often its proof is a \emph{rare event}, reachable only by an expensive search.
 We study \emph{model graphs}: models are nodes, a proof checker grades every output, and a protocol decides what flows along the edges. A \emph{context edge} carries plans, verified lemmas or failures into any model. A \emph{weight edge} turns verified proofs into training, and exists only for models we can train.
 In the graph we study, a frozen frontier model and a small trainable prover move each other. The frontier model's decompositions become verified practice that moves the prover's weights. The prover's verified results become context that moves the frontier model's distribution.
-We test whether these \emph{round trips} reach proofs that neither model reaches alone at the same frontier-model cost. Each edge is switched off in a branched design that shares its starting state, and every solve is traced to the path through the graph that produced it. The test sets are a Lean development released after the frontier model's training cutoff and the FATE benchmark of graduate-level algebra; standard benchmarks serve as the regime where retrying should win.
+Our claim is about the system: the graph, its protocol and its models \emph{together} reach rare proofs more cheaply than the frontier model retrying, the frontier model decomposing alone, or the prover training alone, at the same frontier-model cost. Each edge is switched off in a branched design that shares its starting state, and every solve is traced to the path through the graph that produced it. The test sets are a Lean development released after the frontier model's training cutoff and the FATE benchmark of graduate-level algebra; standard benchmarks serve as the regime where retrying should win.
 \tbd~Results.
 \end{abstract}
 
@@ -55,10 +55,14 @@ The graph at the centre of this paper has two models joined in a loop:
 \item the frontier model looks again at what is now verified and finishes, re-plans, or proves a missing piece.
 \end{enumerate}
 
+\paragraph{The claim.} The system as a whole (graph, protocol and models) reaches rare proofs more cheaply than any of its parts used alone at the same cost. Where proofs are not rare, we predict, and test, that plain retries win.
+The weight edge is self-distillation on verified proofs, which is reinforcement learning with positives only~\cite{star,restem}. Because positive-only training can narrow a model~\cite{yue2025,negrl}, we choose the training objective by a coverage test against failure-aware, RL and pass@$k$ objectives before the main experiment.
+
 \paragraph{Contributions.}
 \begin{enumerate}
 \item \textbf{Model graphs} for inference-time search, with context edges, weight edges and a verifier. The round trip between a frozen and a trainable model is the basic motif. A particle-search reading follows in Section~\ref{sec:smc}.
 \item \textbf{Edge-level evidence} that each edge moves its target: decomposition makes pieces cheap; training moves the prover, including once onto a proof no node could produce; verified context moves the frontier model (Section~\ref{sec:evidence}).
+\item \textbf{A choice of weight-edge objective for the few-positive, test-time regime}, by held-out coverage (Section~\ref{sec:training}).
 \item \textbf{A branched, cost-matched evaluation of the full loop.} Training and look-again are switched off from a shared starting state, the loop is compared with frontier-model retries and with frontier-only decomposition, and each solve is traced to its path through the graph (Section~\ref{sec:experiments}).
 \item \tbd~Findings.
 \end{enumerate}
@@ -231,16 +235,39 @@ G4 & Claude Opus, an OpenAI frontier model & DeepSeek-Prover-V2-7B, Goedel-Prove
 \end{itemize}
 
 \subsection{The weight edge: training protocol}\label{sec:training}
-Our default is rejection-sampling fine-tuning, or expert iteration: supervised fine-tuning on the prover's own verified proofs. This is the cross-entropy update of Section~\ref{sec:smc}, and the standard recipe for open provers~\cite{dsp2}.
-Seed-Prover~\cite{seed2025,seed15} instead trains with reinforcement learning at scale, offline. We borrow its data choices, and we test a short RL variant in E0.
+\paragraph{What our default is.} Fine-tuning the prover on its own verified proofs goes by several names: rejection-sampling fine-tuning, expert iteration, self-distillation. It is policy-gradient reinforcement learning with Lean's 0/1 reward in which failed samples get zero gradient~\cite{star,restem,raftpp}. It is also the cross-entropy update of Section~\ref{sec:smc}, and the usual first stage of open provers~\cite{dsp2,goedel2}. The question is therefore not ``fine-tuning or RL'' but which RL objective suits our regime.
+
+\paragraph{Our regime.} It differs from offline prover training in three ways:
 \begin{itemize}
-\item \textbf{Data.} Verified (prompt, proof) pairs from the board: lemma proofs and verified practice variants. Near-duplicate statements are removed. Training never includes a pair whose statement matches an open lemma.
-\item \textbf{Marginal weighting} (Seed-Prover~1.5's ``marginally provable'' filter). Pairs from lemmas that pass rarely (pass rate $\le1/8$) are up-weighted $\times2$. Lemmas that pass at least half the time are subsampled to at most 2 pairs.
-\item \textbf{Context augmentation} (Seed-Prover~1.0's randomized hints). With probability $0.5$, the prompt includes 1--3 verified neighbouring lemmas from the board, so the prover learns to use the context the loop gives it.
-\item \textbf{Optimisation.} LoRA with $r=16$, $\alpha=32$, lr $10^{-4}$, 4 epochs, and at least 30 steps.
-\item \textbf{Rounds.} Each round restarts from the public base on all data so far, rather than continuing the previous adapter. Restarting avoids drift and narrowing; in our runs, retrained specialists beat accumulated ones.
-\item \textbf{Defensive mixture.} At inference, the base and trained provers are sampled 1:1.
-\item \textbf{RL variant, tested in E0.} GRPO with Lean's 0/1 reward on open lemmas and variants (group size 16), at the same GPU-hours as the default. It replaces the default in E2 only if it verifies more open lemmas in E0.
+\item positives are few: tens to hundreds per board, and many lemmas have none;
+\item training happens during the search, on one board at a time;
+\item what counts is \emph{coverage}: whether an open lemma gets at least one verified proof within its sample budget.
+\end{itemize}
+Training on positives only is known to raise pass@1 while lowering pass@$k$ at large $k$~\cite{yue2025,negrl,unlikely,goedel2}. That is the narrowing we saw once. Objectives that also learn from failures, reward rare correct proofs, or optimise pass@$k$ directly keep coverage~\cite{negrl,nft,unlikely,pkpo}. A matched-budget Lean study found expert iteration and GRPO tied at full budget~\cite{braun2026}.
+
+\paragraph{Objectives compared in E0.} All arms use the same data pool, LoRA $r=16$, restart from public weights each round, and get the same GPU-hour cap.
+\begin{itemize}
+\item[\textbf{A}] \textbf{Self-distillation} (current default): supervised fine-tuning on the prover's own verified proofs, with marginal weighting and context augmentation (below).
+\item[\textbf{B}] \textbf{A plus failures:} a supervised loss that also models failed samples (NFT~\cite{nft}). It needs no rollouts during training.
+\item[\textbf{C}] \textbf{GRPO:} groups of 16 with Lean's 0/1 reward; groups with no success dropped; an unlikeliness bonus for rare correct proofs~\cite{unlikely}; a small KL penalty to the base.
+\item[\textbf{D}] \textbf{A pass@$k$ objective:} PKPO~\cite{pkpo}, with $k$ annealed from 1 to 8.
+\item[\textbf{E}] \textbf{Frontier proofs into weights:} A, plus the frontier model's verified lemma proofs from the board, mixed in as off-policy positives~\cite{luffy}. This is a second weight edge, from the frozen node into the trainable one. True on-policy distillation~\cite{gkd} would need per-token log-probabilities, which the API does not give.
+\end{itemize}
+\textbf{Prediction, stated in advance:} A gives the best pass@1 near its training data; B, C and D keep more coverage at $k=128$; E helps most where the frontier model proved neighbouring lemmas. E2 uses the arm with the highest held-out coverage. If no arm beats A significantly, A stays, because it is the simplest.
+
+\paragraph{Data, shared by all arms.}
+\begin{itemize}
+\item \textbf{Pairs.} Verified (prompt, proof) pairs from the board: lemma proofs and verified practice variants. Near-duplicate statements are removed. Training never includes a pair whose statement matches an open lemma.
+\item \textbf{Marginal weighting} (Seed-Prover~1.5's ``marginally provable'' filter~\cite{seed15}; Goedel-Prover-V2 keeps RL problems with pass rate in $(0,0.75]$~\cite{goedel2}). Pairs from lemmas that pass rarely (pass rate $\le1/8$) are up-weighted $\times2$. Lemmas that pass at least half the time are subsampled to at most 2 pairs.
+\item \textbf{Context augmentation} (Seed-Prover~1.0's randomized hints~\cite{seed2025}). With probability $0.5$, the prompt includes 1--3 verified neighbouring lemmas from the board, so the prover learns to use the context the loop gives it.
+\end{itemize}
+
+\paragraph{Optimisation and safety net.}
+\begin{itemize}
+\item \textbf{Supervised arms (A, B, E):} $\alpha=32$, lr $10^{-4}$, 4 epochs, at least 30 steps.
+\item \textbf{RL arms (C, D):} the learning rate is picked from three values on the 4 set-aside boards; every arm gets the same small sweep.
+\item \textbf{Rounds:} each round restarts from the public base on all data so far, rather than continuing the previous adapter, as in ReST-EM~\cite{restem}. In our runs, retrained specialists beat accumulated ones.
+\item \textbf{Defensive mixture:} at inference, base and trained provers are sampled 1:1. Averaging the trained weights with the base~\cite{goedel2} is tested on E0's winner as an alternative.
 \end{itemize}
 
 \subsection{Protocol additions taken from prior work}
@@ -258,25 +285,21 @@ Every valid FATE-H and FATE-X problem gets one fresh session of 4 attempts.
 \item Cost: $\approx$\$60--80. It can run while the current loop finishes.
 \end{itemize}
 
-\subsection{E0: Does training move the prover onto open lemmas? (GPU only)}
+\subsection{E0: Which training moves the prover onto open lemmas? (GPU only)}
 \begin{itemize}
-\item \textbf{Input.} The boards left by the current loop on the 38 very hard RH-Lean development theorems: lemmas the prover verified, and lemmas still open.
-\item \textbf{Arms.} Each open lemma gets 128 samples from each prover, paired by lemma:
+\item \textbf{Input.} The boards left by the current loop on the 38 very hard RH-Lean development theorems: lemmas the prover verified, lemmas the frontier model verified, and lemmas still open. Four boards are set aside for the learning-rate sweep; E0 is measured on the other 34. On each board, 10\% of the verified lemmas are kept out of training for the narrowing check.
+\item \textbf{Held out by construction.} Supervised arms never see an open lemma, since open lemmas have no verified proof. RL arms do roll out on open lemmas. So the open lemmas of each theorem are split into two folds: each RL arm is trained twice, once per fold, and is evaluated only on the fold it did not touch.
+\item \textbf{Arms.} Base (public weights); A; two ablations of A (no marginal weighting or context augmentation; per-theorem instead of pooled data); B; C; D; E (Section~\ref{sec:training}). All arms have the same GPU-hour cap for training, rollouts included. Supervised arms use far less than the cap, which favours the RL arms, a conservative choice for our default.
+\item \textbf{Primary outcome: held-out coverage,} the fraction of open lemmas with a verified proof within the loop's real per-lemma budget, pass@128. It is estimated without bias from 256 samples per lemma, with no stopping at the first success.
+\item \textbf{Secondary outcomes.}
   \begin{itemize}
-  \item base (public weights);
-  \item SFT on that theorem's own verified lemmas;
-  \item SFT pooled over the 38;
-  \item SFT pooled, with marginal weighting;
-  \item SFT pooled, with marginal weighting and context augmentation;
-  \item GRPO at the same GPU-hours (Section~\ref{sec:training}).
-  \end{itemize}
-\item \textbf{Outcomes.}
-  \begin{itemize}
-  \item Pass rate per open lemma; newly verified lemmas.
+  \item Lemmas the base never proves (0/256) that become provable.
+  \item pass@1.
+  \item \emph{Narrowing:} pass@256 on the verified lemmas kept out of training, against the base and against the 1:1 mixture.
+  \item \emph{In-loop yield:} every distinct open lemma verified at equal GPU-hours, counting successes during RL rollouts. This is what the loop actually gains.
   \item Plans completed, and theorems solved after assembly and audit, at no extra frontier cost.
-  \item Pass rates on already-verified lemmas, as a check that training does not narrow the prover.
   \end{itemize}
-\item \textbf{Tests.} Wilcoxon signed-rank on per-lemma pass rates; a sign test on newly verified lemmas. The best protocol, chosen by newly verified lemmas, becomes E2's weight edge (Table~\ref{tab:e0}).
+\item \textbf{Tests.} Paired by lemma: Wilcoxon signed-rank on per-lemma pass@128 estimates, and a sign test on newly provable lemmas. Each arm is compared with A, with Holm correction over B--E. The winner becomes E2's weight edge (Table~\ref{tab:e0}).
 \end{itemize}
 
 \subsection{E1: Does the frontier model finish with what the prover verified?}
@@ -318,7 +341,7 @@ train off & \textbf{C}: context only & \textbf{N}: neither \\
   \begin{itemize}
   \item \textbf{R}: the frontier model retrying alone, in fresh 4-attempt sessions with Lean feedback.
   \item \textbf{F}: the frontier model alone in the loop, decomposing and proving its own lemmas.
-  \item \textbf{P}: the prover alone, with no frontier calls. It samples whole proofs and trains on its own verified attempts (expert iteration), with the same GPU-hours as L. Together, R and P define ``neither model alone''.
+  \item \textbf{P}: the prover alone, with no frontier calls. It samples whole proofs and trains on its own verified attempts with E0's chosen objective, with the same GPU-hours as L. Together, R and P define ``neither model alone''.
   \item \textbf{L2}: an extra branch from the same trunk. It is L with two prover nodes (graph G2).
   \item \textbf{R+} (a check on fairness in all-in dollars). On every theorem that L solves and R does not, R continues until its frontier spend equals L's all-in cost on that theorem.
   \end{itemize}
@@ -372,7 +395,7 @@ The frontier model with a Lean REPL and library search, on 20 hard theorems. Thi
 Step & What & Frontier cost (Opus) \\
 \midrule
 0 & Finish the current loop on the 38 (pre-registered); S0 in parallel & $\le$\$100 + \$80 \\
-1 & E0, including the comparison of training protocols (GPU only) & \$0 \\
+1 & E0, the comparison of training objectives (GPU only) & \$0 \\
 2 & E1 & $\approx$\$60 \\
 3 & Re-power E2 from S0 and E0--E1; freeze theorems, $n$, $C$, code; \textbf{review with the user} & \$0 \\
 4 & E2, including L2, P and R+ & $\le$\$1,250 at $n=50$ (expected $\approx$\$900) \\
@@ -447,19 +470,23 @@ L vs F & the small model at all & \tbd & \tbd & \tbd \\
 \end{figure}
 
 \begin{table}[h]\centering\small
-\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccc}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lcccccc}
 \toprule
-Prover on open lemmas (128 samples each) & mean pass rate & lemmas newly verified & theorems completed & pass rate on old verified lemmas \\
+Training objective & coverage@128 & newly provable & pass@1 & narrowing: & in-loop & GPU-h \\
+ & (held out) & (base 0/256) & & pass@256 old & yield & \\
 \midrule
-Base (public weights) & \tbd & -- & -- & \tbd \\
-SFT, per theorem & \tbd & \tbd & \tbd & \tbd \\
-SFT, pooled over 38 & \tbd & \tbd & \tbd & \tbd \\
-SFT, pooled, marginal weighting & \tbd & \tbd & \tbd & \tbd \\
-SFT, pooled, marginal + context augmentation & \tbd & \tbd & \tbd & \tbd \\
-GRPO, same GPU-hours & \tbd & \tbd & \tbd & \tbd \\
+Base (public weights) & \tbd & -- & \tbd & \tbd & -- & -- \\
+A: self-distillation (default) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad A without marginal weighting / context & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad A per theorem instead of pooled & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+B: A plus failures (NFT) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+C: GRPO, unlikeliness bonus & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+D: pass@$k$ objective (PKPO) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+E: A plus frontier proofs & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+Winner, weight-averaged instead of 1:1 mix & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{\textbf{E0: does training move the prover onto open lemmas?} Paired by lemma (Wilcoxon). The best protocol becomes E2's weight edge.}\label{tab:e0}
+\caption{\textbf{E0: which training moves the prover onto open lemmas?} Coverage is pass@128 on open lemmas the arm never trained on, estimated from 256 samples. Paired by lemma (Wilcoxon), each arm against A, Holm-corrected. The winner becomes E2's weight edge.}\label{tab:e0}
 \end{table}
 
 \begin{table}[h]\centering\small
@@ -503,6 +530,7 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \caption{\textbf{E5: scaling the graph.} Does adding nodes help at equal frontier cost?}\label{tab:e5}
 \end{table}
 
+\clearpage
 \section{Related work}
 
 \paragraph{Particle methods for LLM inference.} Step-level particle filtering with reward models~\cite{puri2025}; SMC steering and twisted SMC~\cite{lew2023,zhao2024}; exact-checker weights in SMC~\cite{loula2025}; a planner model writing an SMC program for small follower models~\cite{grand2025}. All of these work with one flat sequence; none uses decomposition into separately checked parts or training during the search.
@@ -510,6 +538,8 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \paragraph{Decomposition in formal proving.} Hilbert~\cite{hilbert2025}: a frozen general reasoner and a frozen prover in a fixed recursive cascade. Seed-Prover~\cite{seed2025,seed15}: lemma-style proving and a decomposition workflow around models trained offline. DeepSeek-Prover-V2~\cite{dsp2}: decomposition used to synthesise training data offline. BFS-Prover-V2~\cite{bfs2}: a planner re-plans over subgoals proved by trained step-provers.
 
 \paragraph{Training during search.} AlphaProof~\cite{alphaproof} and Aristotle~\cite{aristotle}: test-time training of one in-house model. TTT-Discover~\cite{tttdiscover}; PACEvolve++~\cite{pacevolve}: a small model trained at test time with a frozen large model, without decomposition.
+
+\paragraph{Self-distillation and RL with verifiable rewards.} Fine-tuning on one's own correct samples is policy-gradient RL with a 0/1 reward on positives only~\cite{star,restem,raftpp}. RL with verifiable rewards sharpens the distribution and can lose coverage at large $k$~\cite{yue2025}; remedies include learning from failures~\cite{negrl,nft}, rewarding rare correct proofs~\cite{unlikely}, optimising pass@$k$~\cite{pkpo}, and averaging with the base~\cite{goedel2}. Open provers combine expert iteration with GRPO-style RL offline~\cite{dsp2,goedel2,kimina}. Off-policy guidance mixes a stronger model's solutions into RL~\cite{luffy}. We bring these objectives into the test-time, few-positive regime and choose between them by coverage.
 
 \paragraph{Classical Monte Carlo.} Divide-and-conquer SMC~\cite{lindsten2017}; multilevel splitting~\cite{kahn1951,cerou2007}; the cross-entropy method~\cite{rubinstein1999}; defensive mixtures~\cite{hesterberg1995}.
 
@@ -544,6 +574,19 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \bibitem{aristotle} Aristotle. arXiv:2510.01346, 2025.
 \bibitem{tttdiscover} TTT-Discover. arXiv:2601.16175, 2026.
 \bibitem{pacevolve} PACEvolve++. arXiv:2605.07039, 2026.
+\bibitem{star} E.~Zelikman, Y.~Wu, J.~Mu, N.~D.~Goodman. STaR: bootstrapping reasoning with reasoning. NeurIPS 2022. arXiv:2203.14465.
+\bibitem{restem} A.~Singh et al. Beyond human data: scaling self-training for problem-solving with language models. TMLR 2024. arXiv:2312.06585.
+\bibitem{raftpp} W.~Xiong et al. A minimalist approach to LLM reasoning: from rejection sampling to Reinforce. arXiv:2504.11343, 2025.
+\bibitem{nft} H.~Chen et al. Bridging supervised learning and reinforcement learning in math reasoning. arXiv:2505.18116, 2025.
+\bibitem{yue2025} Y.~Yue et al. Does reinforcement learning really incentivize reasoning capacity in LLMs beyond the base model? NeurIPS 2025. arXiv:2504.13837.
+\bibitem{unlikely} A.~He, D.~Fried, S.~Welleck. Rewarding the unlikely: lifting GRPO beyond distribution sharpening. arXiv:2506.02355, 2025.
+\bibitem{negrl} X.~Zhu et al. The surprising effectiveness of negative reinforcement in LLM reasoning. NeurIPS 2025. arXiv:2506.01347.
+\bibitem{pkpo} C.~Walder, D.~Karkhanis. Pass@K policy optimization. arXiv:2505.15201, 2025.
+\bibitem{goedel2} Y.~Lin et al. Goedel-Prover-V2. arXiv:2508.03613, 2025.
+\bibitem{kimina} H.~Wang et al. Kimina-Prover preview. arXiv:2504.11354, 2025.
+\bibitem{luffy} J.~Yan et al. Learning to reason under off-policy guidance. arXiv:2504.14945, 2025.
+\bibitem{gkd} R.~Agarwal et al. On-policy distillation of language models: learning from self-generated mistakes. ICLR 2024. arXiv:2306.13649.
+\bibitem{braun2026} B.~Braun. Training a 4B Lean prover with search and reinforcement learning: a matched-budget comparison of expert iteration and GRPO. arXiv:2612.08936, 2026.
 \bibitem{fate} FATE: a formal benchmark series for frontier algebra. arXiv:2511.02872, 2025.
 \end{thebibliography}
 \appendix
@@ -578,10 +621,17 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
   \item Open lemmas are those of a theorem's plans that have no verified proof.
   \item Sampling stopped at the first verified proof, so \texttt{npass} is not a pass rate.
   \end{itemize}
-\item \textbf{Build the training pairs.} The prompt is exactly what \texttt{fps.py} sends to the prover (\texttt{T.step\_prompt(lib, c, n, st)} with \texttt{th.ctx(n, allowed)}). The response is the verified proof in the same \texttt{lean4} block format as \texttt{ttt\_data.py}. Two sets: pooled over the 38, and per theorem.
-\item \textbf{Train} the protocols of Table~\ref{tab:e0}. Marginal weighting and context augmentation need small additions to the data builder; GRPO needs a short trainer with Lean reward at equal GPU-hours, and is optional if time is short. Use \texttt{scripts/remote/train\_ttt.py} with BASE set to the public DeepSeek-Prover-V2-7B weights (not a practised checkpoint), $r=16$, 4 epochs, lr $10^{-4}$, \texttt{--min-steps 30}. Serve the adapters with vLLM \texttt{--enable-lora} (\texttt{scripts/remote/serve\_ttt.sh}).
-\item \textbf{Attack.} Give every open lemma 128 samples from base and from each trained protocol (Table~\ref{tab:e0}), without stopping at the first success, so that pass rates are real. Check with \texttt{B.check}.
-\item \textbf{Re-check verified lemmas.} Give 32 samples to each already-verified lemma from base and from trained (the narrowing check).
+\item \textbf{Build the training pairs.} The prompt is exactly what \texttt{fps.py} sends to the prover (\texttt{T.step\_prompt(lib, c, n, st)} with \texttt{th.ctx(n, allowed)}). The response is the verified proof in the same \texttt{lean4} block format as \texttt{ttt\_data.py}. Build the pooled set (34 boards) and the per-theorem sets. For B, keep failed attempts too (fresh base samples on verified lemmas if the logs lack them). For E, add the frontier model's verified lemma proofs from the board, in the same format.
+\item \textbf{Train} the arms of Table~\ref{tab:e0}.
+  \begin{itemize}
+  \item Supervised arms (A, its ablations, B, E): \texttt{scripts/remote/train\_ttt.py} with BASE set to the public DeepSeek-Prover-V2-7B weights (not a practised checkpoint), $r=16$, 4 epochs, lr $10^{-4}$, \texttt{--min-steps 30}. B needs an NFT loss term.
+  \item RL arms (C, D): a short LoRA trainer with Lean reward (an existing GRPO implementation, e.g.\ TRL, with a custom reward calling \texttt{B.check}). Learning rate from three values on the 4 set-aside boards. Two runs per arm, one per fold of open lemmas. Log every verified rollout, for in-loop yield.
+  \item Same GPU-hour cap for every arm, fixed before the run and logged.
+  \item If time is short, run A, B and E first, then C and D. Record the order in the run log.
+  \end{itemize}
+  Serve the adapters with vLLM \texttt{--enable-lora} (\texttt{scripts/remote/serve\_ttt.sh}).
+\item \textbf{Attack.} Give every held-out open lemma 256 samples from base and from each arm, without stopping at the first success. Check with \texttt{B.check}. Compute unbiased pass@1 and pass@128.
+\item \textbf{Re-check verified lemmas.} 256 samples on the verified lemmas kept out of training, from base, from each arm, and from the 1:1 mixture (the narrowing check).
 \item \textbf{Assemble.} If a plan's lemmas are now all verified, assemble the plan, compile the whole file, and audit.
 \item \textbf{Output and record.} Write \texttt{runs/bp/rt/E0/\{pairs,attack,assemble\}.jsonl}, with GPU-hours logged. Add a ledger row.
 \end{enumerate}
@@ -607,11 +657,11 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \begin{itemize}
 \item Extend \texttt{fps.py} with \texttt{--train \{0,1\}} and \texttt{--lookagain \{0,1\}}, and with a FATE item loader (standalone files).
 \item Add a trunk snapshot: run round 0 once, copy its state into four branch directories, then continue each branch.
-\item \texttt{--train 1} implements \texttt{train\_hook}: after each round, pool the branch's verified lemma proofs and verified practice variants within the dataset, train an adapter from public base weights, serve it, and sample 1:1 base:trained.
+\item \texttt{--train 1} implements \texttt{train\_hook}: after each round, pool the branch's verified lemma proofs and verified practice variants within the dataset, train an adapter from public base weights with E0's chosen objective, serve it, and sample as E0 decided (1:1 base:trained, or weight-averaged).
 \item \texttt{--lookagain 1} adds two moves to the coach. \emph{Finish}: prove $T$ from verified lemmas shown with their proofs. \emph{Practice variants}: up to 4 easier variants of a stuck lemma, attacked by the prover, with verified ones added to the training data.
 \item \texttt{--lookagain 0} replaces the coach's report with the theorem and the frontier model's own earlier plans only.
 \item \textbf{Disproof:} after each round, attack the negation of each open lemma with 32 base samples; mark refuted lemmas false.
-\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}. P is a new prover-only mode: whole-proof sampling plus expert iteration, GPU-matched to L. L2 adds Goedel-Prover-V2-8B (served before as \texttt{goedel128}, max 16k tokens) with per-lemma mixture weights. The prover family is the public base only, with no practised checkpoints.
+\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}. P is a new prover-only mode: whole-proof sampling plus training with E0's chosen objective, GPU-matched to L. L2 adds Goedel-Prover-V2-8B (served before as \texttt{goedel128}, max 16k tokens) with per-lemma mixture weights. The prover family is the public base only, with no practised checkpoints.
 \item Freeze the theorem keys (seeds, md5s), $C$, $n$ and the code commit in Appendix~\ref{app:runlog} \emph{before} the first call. Interleave arms per theorem in random order, and pin the Opus snapshot.
 \end{itemize}
 
