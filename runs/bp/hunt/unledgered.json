@@ -1,0 +1,186 @@
+{
+ "window_start": "2026-12-31T04:30:00Z",
+ "computed": "2026-12-31T09:43:23Z",
+ "method": "1. Sessions: every transcript in -private-tmp whose first record is at or after START - 20 min. Session usage = sum over its unique\n    assistant message ids (a streamed response is written as several records with the same id and usage).\n    Cost = usage * prices fitted by least squares on the hunt ledger rows (input $4/M, cache write $5/M, cache read $0.20/M,\n    output $20/M; the fit is exact, max relative error printed).\n 2. Matching: each ledger line (hunt tags, t >= START) is matched to the session with identical (output, cache-read, cache-write,\n    input) token counts whose last record is within 30 min before the ledger time. Matched sessions carry the ledger's tag.\n 3. Unmatched sessions (no ledger line = unledgered) get a tag by (a) the tag of matched sessions with the same prompt signature\n    (first 120 characters of the prompt) and the same theorem name, else (b) the tag of the matched session with the same\n    signature nearest in start time, else 'unknown'. Sessions outside the hunt tags are ignored (no hunt signature).\n 4. In flight (recorded nowhere): an unmatched session whose last record is a request still waiting for a response (an\n    `api-request` record, or a tool result) was killed while generating. Upper bound of what that request generated:\n    (start + timeout - last record) seconds * 116 output tokens/s (the measured rate) * $20/M; timeout 900 s (bpwake) or 1,800 s\n    (hunt_B_a8r). Sessions younger than their timeout are 'running' and not counted.",
+ "price_fit": {
+  "per_million": {
+   "input": 4.0,
+   "cache_write": 5.0,
+   "cache_read": 0.2,
+   "output": 20.0
+  },
+  "max_rel_error": 0.0
+ },
+ "sessions_in_window": 821,
+ "ledger_lines": 761,
+ "ledger_lines_without_transcript": 0,
+ "ledger_without_transcript_usd": 0,
+ "matched_transcript_minus_ledger_usd": 0.0,
+ "unledgered_tagging": {
+  "signature+nearest time": 34,
+  "signature+theorem": 22
+ },
+ "tags": {
+  "hunt_A_confirm8": {
+   "ledger_usd": 3.81,
+   "ledger_calls": 8,
+   "transcript_usd": 3.81,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 3.81,
+   "true_usd_high": 3.81
+  },
+  "hunt_A_opus8": {
+   "ledger_usd": 16.05,
+   "ledger_calls": 79,
+   "transcript_usd": 16.05,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 16.05,
+   "true_usd_high": 16.05
+  },
+  "hunt_A_opus8n": {
+   "ledger_usd": 6.31,
+   "ledger_calls": 30,
+   "transcript_usd": 6.31,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 1,
+   "true_usd_low": 6.31,
+   "true_usd_high": 6.31
+  },
+  "hunt_A_opus8r": {
+   "ledger_usd": 0.67,
+   "ledger_calls": 6,
+   "transcript_usd": 0.67,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 0.67,
+   "true_usd_high": 0.67
+  },
+  "hunt_A_planB8": {
+   "ledger_usd": 4.89,
+   "ledger_calls": 8,
+   "transcript_usd": 4.89,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 4.89,
+   "true_usd_high": 4.89
+  },
+  "hunt_A_t40opus8": {
+   "ledger_usd": 1.63,
+   "ledger_calls": 8,
+   "transcript_usd": 1.63,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 1.63,
+   "true_usd_high": 1.63
+  },
+  "hunt_B_a8": {
+   "ledger_usd": 112.73,
+   "ledger_calls": 530,
+   "transcript_usd": 150.38,
+   "unledgered_usd": 37.65,
+   "unledgered_sessions": 49,
+   "inflight_killed_ub_usd": 35.74,
+   "running_sessions": 6,
+   "true_usd_low": 150.38,
+   "true_usd_high": 186.12
+  },
+  "hunt_B_debug": {
+   "ledger_usd": 0.08,
+   "ledger_calls": 1,
+   "transcript_usd": 0.08,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 0.08,
+   "true_usd_high": 0.08
+  },
+  "hunt_B_plan": {
+   "ledger_usd": 2.0,
+   "ledger_calls": 30,
+   "transcript_usd": 2.0,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 2.0,
+   "true_usd_high": 2.0
+  },
+  "hunt_C_step0": {
+   "ledger_usd": 5.19,
+   "ledger_calls": 15,
+   "transcript_usd": 5.19,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 5.19,
+   "true_usd_high": 5.19
+  },
+  "hunt_C_step1_rep1": {
+   "ledger_usd": 1.25,
+   "ledger_calls": 10,
+   "transcript_usd": 1.25,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 1.25,
+   "true_usd_high": 1.25
+  },
+  "hunt_C_step1_rep2": {
+   "ledger_usd": 2.24,
+   "ledger_calls": 17,
+   "transcript_usd": 2.24,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 2.24,
+   "true_usd_high": 2.24
+  },
+  "hunt_C_step1_rep3": {
+   "ledger_usd": 2.55,
+   "ledger_calls": 18,
+   "transcript_usd": 2.55,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 2.55,
+   "true_usd_high": 2.55
+  },
+  "hunt_C_step2": {
+   "ledger_usd": 0.43,
+   "ledger_calls": 1,
+   "transcript_usd": 0.43,
+   "unledgered_usd": 0.0,
+   "unledgered_sessions": 0,
+   "inflight_killed_ub_usd": 0.0,
+   "running_sessions": 0,
+   "true_usd_low": 0.43,
+   "true_usd_high": 0.43
+  }
+ },
+ "total": {
+  "ledger_usd": 159.83,
+  "unledgered_usd": 37.65,
+  "inflight_killed_ub_usd": 35.74,
+  "true_usd_low": 197.48,
+  "true_usd_high": 233.22
+ }
+}
