@@ -1,0 +1,56 @@
+38 theorems, every one failed by Opus alone in 8 attempts (v2 O arm: 38/38 failed). Rounds [1, 2, 3, 4, 5, 6, 7, 8] (1-4 = v2, 5+ = v3).
+
+| round | protocol solves (cumulative) | P alone | S alone | coach $ (cumulative) | coach output tokens (cum.) | coach context tokens (cum.) |
+|---|---|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | 12.30 | 414k | 1961k |
+| 2 | 0 | 0 | 0 | 27.27 | 941k | 4622k |
+| 3 | 0 | 0 | 0 | 46.44 | 1557k | 7862k |
+| 4 | 1 | 0 | 0 | 65.79 | 2180k | 11474k |
+| 5 | 1 | 1 | 1 | 86.15 | 2817k | 15169k |
+| 6 | 1 | 1 | 1 | 105.84 | 3417k | 18755k |
+| 7 | 2 | 2 | 2 | 125.65 | 4008k | 22442k |
+| 8 | 2 | 2 | 2 | 147.10 | 4630k | 26559k |
+
+Opus alone, attempts 5-8 on these 38 theorems (0 solves by construction of the set): $42.36, 1255k output tokens.
+
+Protocol solves:
+  t11 Exchange.modTransposedLift_eq_sum: round 7 (U), via ladder, pieces by source {'opus': 2, 'asm': 2, 'pre': 3}; protocol coach $3.99; Opus alone SOLVED after 1 more attempts; Opus alone used 449k tokens (37k output, $1.27) vs protocol 1157k (143k output, $4.88)
+  t28 star_sqrtNegDInE: round 4 (U), via ladder, pieces by source {'pre': 2, 'prover': 3, 'opus': 2, 'asm': 3}; protocol coach $0.67; Opus alone failed after 4 more attempts; Opus alone used 540k tokens (51k output, $1.86) vs protocol 264k (48k output, $1.38)
+
+BEYOND OPUS at EQUAL OPUS TOKENS (primary: context + output): 1 ['t28 star_sqrtNegDInE']; unmatched []
+
+BEYOND OPUS at equal Opus output tokens: 1 ['t28 star_sqrtNegDInE']; unmatched []
+
+BEYOND OPUS at equal Opus dollars: 1 ['t28 star_sqrtNegDInE']; unmatched []
+  not yet decidable: unaudited [], control not run []
+  of which the prover found a piece in this run (source 'prover'): ['t28']
+
+coach outcomes by round: {1: {'split': 45, 'failed': 5, 'prove': 2}, 2: {'split': 56, 'failed': 13, 'prove': 4}, 3: {'split': 59, 'failed': 19, 'prove': 10}, 4: {'failed': 16, 'split': 60, 'prove': 16}, 5: {'split': 41, 'skip': 16, 'prove': 9, 'failed': 28, 'route_route': 5, 'route_failed': 1}, 6: {'split': 41, 'prove': 13, 'failed': 23, 'skip': 17, 'route_route': 5, 'route_failed': 2}, 7: {'split': 52, 'skip': 16, 'prove': 10, 'failed': 13, 'route_route': 7}, 8: {'failed': 21, 'split': 46, 'prove': 9, 'skip': 17, 'route_route': 6}}
+
+| prover | round | items | items proved | attempts |
+|---|---|---|---|---|
+| P | 1 | 148 | 19 | 4736 |
+| P | 2 | 214 | 25 | 6848 |
+| P | 3 | 239 | 24 | 7648 |
+| P | 4 | 253 | 35 | 8096 |
+| P | 5 | 295 | 18 | 9440 |
+| P | 6 | 295 | 20 | 9440 |
+| P | 7 | 304 | 23 | 9728 |
+| P | 8 | 311 | 28 | 9952 |
+| S | 1 | 148 | 20 | 4736 |
+| S | 2 | 213 | 22 | 6816 |
+| S | 3 | 239 | 25 | 7648 |
+| S | 4 | 253 | 37 | 8096 |
+| S | 5 | 295 | 20 | 9440 |
+| S | 6 | 295 | 19 | 9440 |
+| S | 7 | 304 | 22 | 9728 |
+| S | 8 | 311 | 34 | 9952 |
+
+specialist vs general prover (v3 rounds, same items and prompts, first time proved): only S 11, only P 5, both 84 (p = 0.210)
+small-prover tokens generated: v3 rounds 29.4M (measured; 381 per attempt); v2 rounds about 20.8M (estimated from attempts x that mean)
+infrastructure failures (retried once): 0
+strict audit (v3): 6/6 pass
+bar B t28 (U r4): Opus re-proves 5/5 prover-found pieces; tree compiles with them: True
+bar B t11 (U r7): Opus re-proves 3/3 prover-found pieces; tree compiles with them: True
+
+Opus spend: coach $147.10 (v3 rounds $81.30); omatch $1.20; bar B $1.01

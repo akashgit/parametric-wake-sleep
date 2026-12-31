@@ -667,13 +667,13 @@ if MODE == "report":
     AUD = collections.defaultdict(list)
     for a in jl(f"{D}/audit.jsonl"):
         if not a.get("infra"): AUD[a["tid"]].append(a["ok"])
-    aud_ok = {t for t, v in AUD.items() if any(v)}
+    aud_ok = {t for t, v in AUD.items() if any(v)}; BEY = {}
     for dfn, label in (("tokens", "EQUAL OPUS TOKENS (primary: context + output)"), ("output_tokens", "equal Opus output tokens"), ("dollars", "equal Opus dollars")):
-        bey = sorted(t for t in prot[last] if t in OM and t in aud_ok and OM[t][dfn]["matched"] and not OM[t][dfn]["opus_solved_within"])
+        bey = sorted(t for t in prot[last] if t in OM and t in aud_ok and OM[t][dfn]["matched"] and not OM[t][dfn]["opus_solved_within"]); BEY[dfn] = bey
         print(f"\nBEYOND OPUS at {label}: {len(bey)} {[f't{t} {NM[t]}' for t in bey]}"
               f"; unmatched {[f't{t}' for t in prot[last] if t in OM and not OM[t][dfn]['matched']]}")
     print(f"  not yet decidable: unaudited {[f't{t}' for t in prot[last] if t not in aud_ok]}, control not run {[f't{t}' for t in prot[last] if t not in OM]}")
-    print(f"  of which the prover found a piece in this run (source 'prover'): {[f't{t}' for t in beyond if any((y.get('sources') or {}).get('prover') for y in S_ if y['tid'] == t and y['solved'])]}")
+    print(f"  of which the prover found a piece in this run (source 'prover'): {[f't{t}' for t in BEY['tokens'] if any((y.get('sources') or {}).get('prover') for y in S_ if y['tid'] == t and y['solved'])]}")
     kinds = collections.Counter((c["round"], v["kind"]) for c in C for v in c["results"].values())
     routes = collections.Counter((c["round"], (c.get("route") or {}).get("kind", "none")) for c in C)
     print("\ncoach outcomes by round:", {r_: dict({k_: n_ for (rr, k_), n_ in kinds.items() if rr == r_}, **{"route_" + k_: n_ for (rr, k_), n_ in routes.items() if rr == r_ and k_ != "none"}) for r_ in rounds})
