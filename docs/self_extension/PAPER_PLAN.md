@@ -4,6 +4,10 @@
 
 **One-sentence claim.** Opus can't be trained by us. If Opus plans and a small open prover practises on Opus's plans and is trained on its own verified proofs, the pair proves theorems neither proves alone. We test whether the gain comes from the practice going into weights, rather than from more samples, from text retrieval, or from spending the same money on Opus.
 
+## Status 31 Dec 07:00 (supersedes the table below where they differ; ALL_RESULTS §8 update)
+- Capability beyond Opus *with practice being necessary*: one step-level instance (#36), thin margin; no whole theorem; none on outside benchmarks (#37).
+- Beyond Opus alone at equal tokens: t28 only (#31), and Opus coaching itself also solves it with 1.65–3.2× the tokens (#35) → the supported claim is **Opus-token efficiency** of the adaptive protocol, plus context offloading (#18–#20).
+
 ## Claims and the experiment behind each
 
 | # | claim | experiment | status |

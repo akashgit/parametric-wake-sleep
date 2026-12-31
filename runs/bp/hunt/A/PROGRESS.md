@@ -88,3 +88,76 @@
   Running now: Opus with the plan shown in the context (the whole sub-ladder of step 2 and its assembly, as a comment), 8 attempts
   (tag hunt_A_planB8), to make "Opus with the breakdown fails" explicit.
 - t40 theorem pieces: ladder step 2 directly and sub-steps 2/4/6/7: base 0/256 on those finished so far; bpc3 screen running.
+- 01:52 caveat found on candidate 1 (written into RESULTS.md): in Opus's 16th attempt it had found `formEnd_ext` by enumerating the
+  environment with a `run_tac` metaprogram (attempt 15 printed the candidate list) and tried `apply Subtype.ext; apply formEnd_ext`
+  inside a larger block that failed on an unrelated type mismatch. Criterion 1 is met (16 attempts, 1.25M vs ~63k tokens) but the item is
+  at the edge of Opus's reach. The plan-context run (third conversation) will show whether Opus gets it.
+- 01:52 widening 3: Lean-bound now (wsp5 56/56 slots, rhbuild shared with Track B). ~6 items/min -> ~4 h for all 1421. So far
+  57 screened: 4 trained cracks -> 3 untrained 0/256 -> Opus proved 2 at attempt 1 (1 pending). Spend hunt_A $21.
+- 02:10 candidate 1 lineage (fresh 128 each, same prompt): untrained 0/512, bpc2 3/128, bpc3 24/128, bpc3s1 (same data, other seed)
+  1/128. Plan-context Opus run at 6/8 attempts, no success yet. t40 pieces: sub-steps 4 and 6 fail both provers at 256 (base) / 256
+  (bpc3 for step 4); rest pending (Lean is the bottleneck on every host). Widening 3: 199/1421 screened.
+- 02:22 candidate 1: Opus WITH THE PLAN in context (third conversation) also FAILS 8/8 ($4.89). Opus total 24 attempts, 0 successes,
+  $12.72. Criteria 1-4 hold at the step level (with the closeness caveat). Spend hunt_A $25.7.
+- 02:42 t40 theorem level: sub-step 7 of step 2 fails Opus 8/8 ($1.63); sub-steps 2/4/6 fail the untrained prover at 256 (4 also bpc3).
+  Decision: theorem not assemblable from this plan; stopped the t40 screens (saves Lean on wsp2). Candidate 1 stays a step-level result.
+  Spend hunt_A $27.6. Widening 3 at ~460/1421.
+- 02:50 Note: widening 3 trained screen is bpc3 **64** fresh stop-first (the first 21 items got 128; changed to 64 for Lean throughput).
+  Lean was the bottleneck (vLLM queues near empty), wsp2 Lean was idle after stopping the t40 screens -> added a third tr3n worker
+  (wsp2, 24 slots, par 14). Relaunched bpc3 256 on the t40 pieces nobody screened with the trained prover (sub-steps 2, 6, 7 and
+  ladder step 2 directly; sub-step 7 first, since Opus already fails it 8/8). Widening 1: one new trained crack
+  (idOrConjInv_mem_inertiaAbove_step2_step2, bpc3 6/64, untrained 0/256) -> Opus 8 running (opus8r).
+
+## Session 2 (took over 03:58; the previous session stopped responding and was stopped at 03:57)
+- 04:05 state: orchestrator relaunched at 04:00 three tr3n workers (bpc3 64 fresh, stop-first; 265 of 1446 widening-3 items left), t40_tr
+  (bpc3 256 on t40 sub-step 6 and ladder step 2 directly; sub-steps 2 and 7 already 0/256 for bpc3) and follow_nev2.sh (untrained 256 ->
+  Opus 8 until 07:20). Widening 3 so far: 1181 trained-screened, 28 trained cracks, 20 untrained-screened (14 at 0/256), 9 given to Opus:
+  **9 proved by Opus** (7 at attempt 1, 2 at attempt 2). 5 survivors queued for Opus, 8 cracks in the untrained screen.
+  Spend hunt_A $28.68 (ledger: opus8 16.05, planB8 4.89, confirm8 3.81, t40opus8 1.63, opus8n 1.63, opus8r 0.67).
+- 04:05 prepared for new Opus-8 failures: `scripts/analysis/hunt_A_build_plan.py` (plan-context record in the same format as the one
+  built by hand for the first item; `--test` reproduces that record byte for byte) and `runs/bp/hunt/A/confirm2.sh IDS PLANIDS SUFFIX`
+  (fresh bpc3 128, bpc2 128, bpc3s1 128, untrained 256 fresh, Opus confirm8 and planB8, cap --max-usd 95). `hunt_A_strict.py --fill`
+  now also fills dependencies for nev/extra items (it did only clean ones).
+- 04:32 widening 3: trained screen 1392/1446 (31 cracks); untrained 256 on the cracks: 22 of 27 screened at 0/256; Opus 8: 20 screened,
+  **20 proved** (17 at attempt 1). 1 item still with Opus at attempt ~5: der1 `norm_pow_succ_div_mul_piPrimeInt_step6`
+  (`varpiValuation P.d p = 1 / (2 * p - 2)` at p = d; bpc3 1/64 via `rw [hd]; exact?`; untrained 0/256). If it fails 8, confirmations
+  start at once (confirm2.sh). Spend hunt_A ~$31.
+- 04:32 decision: when the widening-3 trained screen ends (~04:45), its 3 Lean hosts and 4 bpc3 GPUs go idle. I will use them to finish
+  widening 2 (225 steps Opus failed at 2 attempts and no prover ever proved; they had only 144-176 earlier prover tries each, not ~1,300 as
+  noted at 01:30; 4 screened so far): bpc3 64 fresh stop-first (tag tr3s, same as widening 3), then `follow_stuck.sh` (untrained 256 ->
+  Opus 8, tags base256s / opus8s, until 07:00). Reason: these steps are Opus-hard by selection, so a crack there is the likeliest kind of
+  new item; ~30-40 min of GPU, no Opus spend unless a crack survives the untrained screen.
+- 04:45 der1 `norm_pow_succ_div_mul_piPrimeInt_step6`: **Opus proved it at attempt 8** ($3.95). Dead. Widening 3 Opus screen: 21 of 21
+  proved (17 at attempt 1, 3 at attempt 2, 1 at attempt 8). Spend hunt_A $33.91.
+- 04:45 orchestrator note (MCP servers in `claude -p` calls; some calls hung to the 900 s kill, billed but missing from the ledger;
+  `--strict-mcp-config` added to bpwake.opus at 04:40): checked every Track A Opus record. All 24 attempts on item 1 (3 conversations)
+  and all 8 on t40 sub-step 7 are real answers (non-empty proof, output tokens > 0, a Lean error each; sub-step 7's attempt 6 was a
+  banned-token answer, the others use placeholder lemma names, i.e. Opus gave up). No Opus failure in Track A rests on a killed or empty
+  attempt. Two items that Opus eventually proved had an empty first attempt (opus8: `..._coneIntegrand_eq_smul_step2_r1_1_r2_1_r3_3_r4_1`,
+  `exists_isLeftPair_step2`); irrelevant to any claim. Ledger spend may undercount if any call was killed (none visible in Track A records).
+- 04:42 widening 2 launched: tr3s workers on wsp5 (par 30), rhbuild (par 30), wsp2 (par 10), bpc3 64 fresh stop-first on the 221
+  unscreened items; follow_stuck.sh running (base256s -> opus8s).
+- 05:04 **widening 3 COMPLETE**: 1446/1446 trained-screened (bpc3 64 fresh, first 21 items 128), **32 cracks**; untrained 256 on all 32:
+  23 at 0/256 (9 killed); Opus 8 on all 23: **23 proved** (19 at attempt 1, 3 at 2, 1 at 8). No new candidate. (One item,
+  `exists_mul_apply_eq_apply_matchedPoly_step9`, had been dropped by the 04:00 relaunch, no record and no claim holder; I ran it alone
+  at 04:57: 0/64.) The orchestrator's tr3n rhbuild worker (pid 11646) printed SCREEN DONE but lingers idle (0 CPU, no sockets); left alone.
+- 05:04 widening 2: 181/225 trained-screened at 64, 0 cracks so far. Decision: when it ends (~05:10), a second bpc3 pass of 128 more
+  fresh samples on its 0/64 items (tag tr3s2, `--prev tr3s`; 192 trained samples per item, still below the untrained control's 256),
+  with follow_stuck2.sh replacing follow_stuck.sh (both passes -> untrained 256 -> Opus 8). Rationale: the GPUs and Lean hosts are
+  otherwise idle; these steps are Opus-hard by selection. Caveat: a crack found after ~06:00 cannot be fully confirmed by 07:30; it
+  would be reported as pending.
+- Spend hunt_A $34.17.
+- 05:25 widening 2 first pass COMPLETE: 225/225 trained-screened (221 at bpc3 64 fresh, 4 at 256), **0 cracks**. Second pass (tr3s2,
+  +128 fresh) running on 3 hosts: 63/225 done, 0 cracks. t40 trained screen COMPLETE: bpc3 0/256 on sub-steps 2, 4, 6, 7 and on ladder
+  step 2 directly (untrained 0/256 on 2, 4, 6; Opus 0/8 on 7): the theorem stays unassembled. follow_nev2 has nothing left to do (its
+  loop idles until 07:20). Spend hunt_A $34.16.
+- 05:41 widening 2, second pass: first crack det2 `thetaLarge_mul_of_mem_stdLevel_step1` (bpc3 0/64 + 1/128; untrained 0/256 in the
+  screen). I started the free GPU confirmations in parallel with its Opus screen (Opus only after the untrained filter, as required):
+  **Opus proved it at attempt 4** ($0.72), and the fresh runs show it is noise anyway: untrained fresh 1/256, bpc3 fresh 0/256, bpc2
+  0/128, bpc3s1 1/128. Dead. Its plan record was pre-built (hit2_plan_ids.txt) but not used.
+- 05:41 tr3s2 at 151/225, 1 crack. Spend hunt_A $34.88.
+- 06:00 tr3s2 (widening 2, +128 fresh) at ~207/225, still 1 crack (dead, above). No candidate in the pipeline. Decision: no new screens
+  after tr3s2 (a crack found after ~06:00 could not be confirmed by 07:30). Writing RESULTS.md in final form now.
+- 06:26 RESULTS.md written in final form (06:05; numbers checked against hunt_A_report.py and the ledger). Only open item: widening 2's
+  second pass, 216/225 done (the last 9 are slow Lean items), still 1 crack (dead). Spend hunt_A $34.88 (opus8 16.05, opus8n 7.11,
+  planB8 4.89, confirm8 3.81, t40opus8 1.63, opus8s 0.72, opus8r 0.67). Confirmed items: still exactly 1 (item 1, con1).

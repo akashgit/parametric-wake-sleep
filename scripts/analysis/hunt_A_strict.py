@@ -25,7 +25,7 @@ def run_data(run):
 def fill_proofs(c):
     """name -> a verified proof from any source (prover arms of the clean rounds, Opus step attempts), for the item's dependencies."""
     P = {}
-    if c["src"] != "clean": return P
+    if c["src"] not in ("clean", "nev", "extra", "stuck", "retr", "plan"): return P
     rd = os.path.join(B.ROOT, "runs/bp", c["run"])
     for l in open(f"{rd}/steps.jsonl"):
         x = json.loads(l)

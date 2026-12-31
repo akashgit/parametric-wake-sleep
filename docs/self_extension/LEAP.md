@@ -293,3 +293,6 @@ Medium ladders are coarser but just as provable step by step, and as many end up
   - the coach reads the prover's exploration (pass counts, failed attempts with Lean's errors, nearby proofs). For each blocking item it either proves it itself, or splits it into ≤ 4 lemmas plus a proof;
   - Opus dollars and tokens are logged per call for the cost curve, and GPU time from the logs.
   The headline bar is fixed in advance: beyond Opus = O fails with 8 attempts. Bar B and an exploration control are secondary. Smoke tests: one round-1 coach call ($0.27, a 2-lemma split); one practice and solve pass of P, S and F on a copy, deleted afterwards.
+
+## 31 Dec 07:00: overnight hunt and breakdown control
+- v3 final 2/38 (t28 beyond Opus alone at equal tokens; t11 not). Opus self-coach solves t28 3/3 without the prover (#35). Hunt: 1 step-level lemma beyond Opus (0/24 incl. plan) that only the trained prover proves (0/512 vs 24/128) (#36); 0 of 1,538 outside statements (#37). MCP hang fixed; ledger corrected. Report: MORNING_2026-12-31.md.

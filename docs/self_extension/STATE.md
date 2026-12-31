@@ -3,7 +3,12 @@
 This is the single source of truth for the active work. The running log with every detail is `LEAP.md` (same folder).
 `docs/RESUME.md` and `scripts/resume.sh` describe the **older** experiments (H12/H13, skills models). **Do not run resume.sh**: it would relaunch obsolete jobs.
 
-## −1. RESUME HERE (30 Dec 2026, 12:35 EST)
+## −1. RESUME HERE (31 Dec 2026, 07:00 EST)
+- **Read `MORNING_2026-12-31.md` and ALL_RESULTS #33–#37 first.** Overnight: v3 finished (2/38 solved, only t28 beyond Opus alone at equal tokens); the Opus self-coach control solved t28 3/3 without the prover (#35); the hunt found one step-level lemma beyond Opus (0/24, also with the plan) that only the trained prover proves (0/512 untrained vs 24/128) (#36); nothing on 1,538 outside benchmark statements (#37).
+- Nothing is running (Track A's last screen and follow loops end by 07:20). Budget: experiments $1,488.55 of the $1,638.55 cap, including ledger corrections for calls killed by the MCP hang (fixed: `--strict-mcp-config` in `bpwake.opus`).
+- Next steps need the user's decision (MORNING §7): make Opus-token efficiency the paper's main claim; optionally test the learned search idiom with a fair Opus control; or a stronger small model.
+
+## −1-old. (30 Dec 2026, 12:35 EST)
 **New session? Read `HANDOFF.md` (same folder) first**: setup, minicloud, servers, watchers, gotchas, and the plan.
 
 **LIVE STATE (30 Dec, 12:35 EST; supersedes everything below).** Before any summary, re-read `ALL_RESULTS.md` (same folder; the cumulative results ledger).
