@@ -204,7 +204,7 @@ Prover $\to$ frontier (context) & many & A library-wide lemma list made 7 of 11 
 \item \textbf{Models.}
   \begin{itemize}
   \item Frontier: Claude Opus, frozen, through the API; the snapshot is pinned.
-  \item Prover: DeepSeek-Prover-V2-7B~\cite{dsp2}, starting from public weights. Training uses LoRA adapters, with the base model always kept in the sampling mixture (1:1).
+  \item Prover: DeepSeek-Prover-V2-7B~\cite{dsp2}, starting from public weights. Training uses LoRA adapters: a start adapter from development items, and per-theorem adapters during the search (Section~\ref{sec:training}).
   \end{itemize}
 \item \textbf{Information.} Every arm sees the same context. On RH-Lean that is a same-region lemma search and a library-wide lemma list; on FATE, the statement only.
 \item \textbf{Cost.}
@@ -231,7 +231,7 @@ G4 & Claude Opus, an OpenAI frontier model & DeepSeek-Prover-V2-7B, Goedel-Prove
 \begin{itemize}
 \item \textbf{Several provers.} Each lemma is sampled from a mixture over the provers, with mixture weights updated by verified successes on that lemma and its neighbours. Each prover has its own weight edge.
 \item \textbf{Several frontier nodes.} Plans and look-again calls alternate between the frontier nodes. Each node sees the shared board, so one node's plan can be finished by the other.
-\item \textbf{Fixed models.} The OpenAI model is pinned at run time. Both open provers start from public weights; we have served both before.
+\item \textbf{Fixed models.} The OpenAI model is pinned at run time. Both open provers start from public weights, plus a start adapter trained on development items only; we have served both before.
 \end{itemize}
 
 \subsection{The weight edge: training protocol}\label{sec:training}
@@ -262,18 +262,30 @@ Training on positives only is known to raise pass@1 while lowering pass@$k$ at l
 \item \textbf{Context augmentation} (Seed-Prover~1.0's randomized hints~\cite{seed2025}). With probability $0.5$, the prompt includes 1--3 verified neighbouring lemmas from the board, so the prover learns to use the context the loop gives it.
 \end{itemize}
 
-\paragraph{Scope: one prover per theorem.}
+\paragraph{What carries over between theorems.} Our runs say training transfers across problems:
 \begin{itemize}
-\item \textbf{Within a theorem, knowledge accumulates.} After each round, the theorem's adapter is re-fit from public weights on \emph{all} of that theorem's verified proofs so far. Re-fitting, rather than continuing the previous adapter, avoids drift, as in ReST-EM~\cite{restem}. Nothing is lost, because all the data is kept. In our runs, re-fit specialists beat accumulated ones.
-\item \textbf{Between theorems, the prover is reset} to public weights, and no data carries over. No test theorem helps another, and theorems are independent units, as the paired tests require.
-\item \textbf{Development pool} (an E0 ablation only). Verified proofs from development boards may be added to a theorem's data, since development boards are never test items.
+\item on standard benchmarks, one round of pooled training let the prover solve 13 problems it had never solved;
+\item a prover practised across many files beat the untrained one 185:80 on the same steps;
+\item practice on \emph{other} steps raised one proof idiom from 0\% to about 20\% of samples.
+\end{itemize}
+Training on one theorem's own pieces did not crack brand-new hard steps. So we carry knowledge both within and across problems, in a way that keeps test theorems independent:
+\begin{itemize}
+\item \textbf{Within a theorem, knowledge accumulates.} After each round, the theorem's adapter is re-fit on \emph{all} of that theorem's verified proofs so far. Re-fitting, rather than continuing the previous adapter, avoids drift, as in ReST-EM~\cite{restem}. Nothing is lost, because all the data is kept. In our runs, re-fit specialists beat accumulated ones.
+\item \textbf{Across problems, through a start prover.} Before the test, a start prover is trained once, from public weights, on verified proofs from \emph{development} items of the same dataset:
+  \begin{itemize}
+  \item RH-Lean: the development boards;
+  \item FATE: the base prover's verified proofs on FATE-M, which no experiment tests.
+  \end{itemize}
+  Every arm that uses a prover starts from it, so ``train on/off'' isolates training \emph{during} the search.
+\item \textbf{Test theorems do not train each other.} Each test theorem starts from the same start prover. This keeps theorems independent units for the paired tests and keeps the test set unexposed. A deployed system would also keep learning from one test theorem to the next; that couples the theorems, so it is not in the primary analysis.
+\item \textbf{E0 checks this choice.} It compares a per-theorem adapter started from public weights with one started from a start prover trained on boards of \emph{other} theorems (two halves, each used on the other). If the start prover neither raises coverage nor avoids narrowing, every arm starts from public weights.
 \end{itemize}
 
 \paragraph{Optimisation and safety net.}
 \begin{itemize}
 \item \textbf{Supervised arms (A, B, E):} $\alpha=32$, lr $10^{-4}$, 4 epochs, at least 30 steps.
 \item \textbf{RL arms (C, D):} the learning rate is picked from three values on the 4 set-aside boards; every arm gets the same small sweep.
-\item \textbf{Defensive mixture:} at inference, base and trained provers are sampled 1:1. Averaging the trained weights with the base~\cite{goedel2} is tested on E0's winner as an alternative.
+\item \textbf{Defensive mixture:} at inference, the start prover and the theorem's adapter are sampled 1:1. Averaging the trained weights with the base~\cite{goedel2} is tested on E0's winner as an alternative.
 \end{itemize}
 
 \subsection{Protocol additions taken from prior work}
@@ -295,7 +307,7 @@ Every valid FATE-H and FATE-X problem gets one fresh session of 4 attempts.
 \begin{itemize}
 \item \textbf{Input.} The boards left by the current loop on the 38 very hard RH-Lean development theorems: lemmas the prover verified, lemmas the frontier model verified, and lemmas still open. Four boards are set aside for the learning-rate sweep; E0 is measured on the other 34. On each board, 10\% of the verified lemmas are kept out of training for the narrowing check.
 \item \textbf{Held out by construction.} Supervised arms never see an open lemma, since open lemmas have no verified proof. RL arms do roll out on open lemmas. So the open lemmas of each theorem are split into two folds: each RL arm is trained twice, once per fold, and is evaluated only on the fold it did not touch.
-\item \textbf{Arms.} Base (public weights); A; two ablations of A (no marginal weighting or context augmentation; A plus the development pool from the other 33 boards); B; C; D; E (Section~\ref{sec:training}). All arms have the same GPU-hour cap for training, rollouts included. Supervised arms use far less than the cap, which favours the RL arms, a conservative choice for our default.
+\item \textbf{Arms.} Base (public weights); A; two ablations of A (no marginal weighting or context augmentation; A from a start prover trained on the other half of the boards); B; C; D; E (Section~\ref{sec:training}). All arms have the same GPU-hour cap for training, rollouts included. Supervised arms use far less than the cap, which favours the RL arms, a conservative choice for our default.
 \item \textbf{Primary outcome: held-out coverage,} the fraction of open lemmas with a verified proof within the loop's real per-lemma budget, pass@128. It is estimated without bias from 256 samples per lemma, with no stopping at the first success.
 \item \textbf{Secondary outcomes.}
   \begin{itemize}
@@ -484,7 +496,7 @@ Training objective & coverage@128 & newly provable & pass@1 & narrowing: & in-lo
 Base (public weights) & \tbd & -- & \tbd & \tbd & -- & -- \\
 A: self-distillation (default) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 \quad A without marginal weighting / context & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
-\quad A plus development pool (other boards) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+\quad A from a start prover (other half of boards) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 B: A plus failures (NFT) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 C: GRPO, unlikeliness bonus & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
 D: pass@$k$ objective (PKPO) & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
@@ -627,7 +639,7 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
   \item Open lemmas are those of a theorem's plans that have no verified proof.
   \item Sampling stopped at the first verified proof, so \texttt{npass} is not a pass rate.
   \end{itemize}
-\item \textbf{Build the training pairs.} The prompt is exactly what \texttt{fps.py} sends to the prover (\texttt{T.step\_prompt(lib, c, n, st)} with \texttt{th.ctx(n, allowed)}). The response is the verified proof in the same \texttt{lean4} block format as \texttt{ttt\_data.py}. Build one set per theorem (that theorem's own pairs only) and, for the ablation, the development pool (the other 33 boards). For B, keep failed attempts too (fresh base samples on verified lemmas if the logs lack them). For E, add the frontier model's verified lemma proofs from the board, in the same format.
+\item \textbf{Build the training pairs.} The prompt is exactly what \texttt{fps.py} sends to the prover (\texttt{T.step\_prompt(lib, c, n, st)} with \texttt{th.ctx(n, allowed)}). The response is the verified proof in the same \texttt{lean4} block format as \texttt{ttt\_data.py}. Build one set per theorem (that theorem's own pairs only) and, for the start-prover ablation, two start provers, each trained on half of the 34 boards and used on the other half. For B, keep failed attempts too (fresh base samples on verified lemmas if the logs lack them). For E, add the frontier model's verified lemma proofs from the board, in the same format.
 \item \textbf{Train} the arms of Table~\ref{tab:e0}.
   \begin{itemize}
   \item Supervised arms (A, its ablations, B, E): \texttt{scripts/remote/train\_ttt.py} with BASE set to the public DeepSeek-Prover-V2-7B weights (not a practised checkpoint), $r=16$, 4 epochs, lr $10^{-4}$, \texttt{--min-steps 30}. B needs an NFT loss term.
@@ -663,11 +675,11 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \begin{itemize}
 \item Extend \texttt{fps.py} with \texttt{--train \{0,1\}} and \texttt{--lookagain \{0,1\}}, and with a FATE item loader (standalone files).
 \item Add a trunk snapshot: run round 0 once, copy its state into four branch directories, then continue each branch.
-\item \texttt{--train 1} implements \texttt{train\_hook}: after each round, collect that theorem's verified lemma proofs and verified practice variants, re-fit that theorem's adapter from public base weights with E0's chosen objective (one adapter per theorem; reset between theorems; nothing pooled across test theorems), serve it, and sample as E0 decided (1:1 base:trained, or weight-averaged).
+\item \texttt{--train 1} implements \texttt{train\_hook}: after each round, collect that theorem's verified lemma proofs and verified practice variants, re-fit that theorem's adapter from the start prover with E0's chosen objective (one adapter per theorem; every test theorem starts from the same start prover; nothing pooled across test theorems), serve it, and sample as E0 decided (1:1 base:trained, or weight-averaged).
 \item \texttt{--lookagain 1} adds two moves to the coach. \emph{Finish}: prove $T$ from verified lemmas shown with their proofs. \emph{Practice variants}: up to 4 easier variants of a stuck lemma, attacked by the prover, with verified ones added to the training data.
 \item \texttt{--lookagain 0} replaces the coach's report with the theorem and the frontier model's own earlier plans only.
 \item \textbf{Disproof:} after each round, attack the negation of each open lemma with 32 base samples; mark refuted lemmas false.
-\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}. P is a new prover-only mode: whole-proof sampling plus training with E0's chosen objective, GPU-matched to L. L2 adds Goedel-Prover-V2-8B (served before as \texttt{goedel128}, max 16k tokens) with per-lemma mixture weights. The prover family is the public base only, with no practised checkpoints.
+\item R is \texttt{fps.py retry}; F is \texttt{fps.py self}. P is a new prover-only mode: whole-proof sampling plus training with E0's chosen objective, GPU-matched to L. L2 adds Goedel-Prover-V2-8B (served before as \texttt{goedel128}, max 16k tokens) with per-lemma mixture weights. Before E2, train the start provers from public weights (RH-Lean: verified proofs on all development boards; FATE: base-prover proofs on FATE-M, 64 samples per problem), unless E0 rejected them. Never use an earlier practised checkpoint: those saw test theorems.
 \item Freeze the theorem keys (seeds, md5s), $C$, $n$ and the code commit in Appendix~\ref{app:runlog} \emph{before} the first call. Interleave arms per theorem in random order, and pin the Opus snapshot.
 \end{itemize}
 
