@@ -127,8 +127,8 @@ The checker accepted `sorry` (bug 11), and expert iteration taught the prover to
 | # | measurement | numbers | reading |
 |---|---|---|---|
 | 26 | **Opus alone, 4 more attempts (bar A8)** | **10 of 48 solved** ($59.60, 1.94M output tokens; solves at attempts 6, 7, 8). The other 38 = `definitive38.json`. | "Survived 4" is not Opus-proof: a fifth fall to 4 more attempts. This matches E2 (18/160) and E8 (12/24). |
-| 27 | Protocol solves after round 3 | P 3, S 3, F 1. **All 3 are among O's 10.** P∪S vs O: only protocol 0, only O 7 (p = 0.016). Round 4: (pending) | On the 38 Opus-proof theorems: 0 after 3 rounds |
-| 28 | Cost | coach $55.75 for 3 solves (rounds 1–3) vs O $59.60 for 10 | Not cheaper per solve on this set |
+| 27 | Protocol solves (final, 4 rounds) | by round 1/2/3/4: P 3/3/3/4, S 3/3/3/5, F 1/1/1/1. Round 4 added t28 (P and S) and t35 (S only; O also solves t35). P∪S vs O: only protocol 1 (t28), only O 6, both 4 (p = 0.125). | On the 38 Opus-proof theorems: 1 solve (t28) after 4 rounds; see #31 |
+| 28 | Cost | coach $78.19, 2.58M output and 13.8M context tokens for 5 solves (4 rounds) vs O $59.60, 1.94M output and 13.6M context tokens for 10 | Not cheaper per solve on this mixed set |
 | 29 | Exploration control (25 items Opus proved after reading the prover's attempts) | Opus proves 23 of 25 again without the exploration | Reading the exploration rarely mattered at the item level |
 | 30 | Diagnosis on the 38 (after the round-4 coach) | 466 plan nodes, 71 proved by a prover; coach: 220 splits, 32 own proofs, 53 failures; 3 theorems never got a valid split; trees reach depth 4 | Plan steps were fixed (no re-route); a dependency-regex bug lost t5's round-1 split |
 | — | Audit / bar B on the 3 solves | strict audit 7/7 arm-solves pass; bar B: Opus re-proves all pieces of t3 and t34 (pass). t27: Opus re-proved all 10 pieces, but the check itself had a bug (it compiled against the elided prefix and let Opus use pieces outside the winning tree; fixed 30 Dec 19:30), so t27 is undetermined. The bug could only produce false failures. | Not beyond B (t3, t34) |
