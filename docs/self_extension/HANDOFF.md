@@ -6,9 +6,15 @@
 
 ## 0. START HERE (31 Dec 2026, morning)
 
-### 0.1 The task for the next session (the user, 31 Dec 08:20)
-1. **Take a fresh view of ALL results (23–31 Dec) and work out which paper we actually have.** Propose the paper's claim, its supporting evidence, and its honest limits. Discuss with the user before running anything.
-2. **Then, possibly, test the user's idea (A/B):** "practice can take solutions that sit in Opus's tail and make them the mode". This is not yet tested; design below (0.4). The user thinks it is very likely true.
+### 0.1 The task for the next session: START WITH A DISCUSSION (the user, 31 Dec 08:20–08:45)
+The user: "I think we're very close to some very big finding … I can see the result, but it's so fragmented." The next session **opens with a conversation, not with experiments**. Read the documents (no GPU jobs, no Opus calls, no launches), then lead this discussion in order, pausing for the user at each step:
+1. **What is done:** every result from 23–31 Dec in one connected story, from `ALL_RESULTS.md` (all of it, not just the latest). For each block: the claim, how it was measured, the numbers, and what is proven and what is not.
+2. **What is happening now:** live state (0.6). Nothing is running; GPU servers are still up; budget left.
+3. **The findings, discussed:** how the pieces fit together. Where do the fragments point to one finding? (Candidates: the user's "practice moves tail solutions to the mode" (test-time search), Opus-token efficiency, and the measurement paper, 0.3.) What would make each one convincing, and what is still missing?
+4. **Other open questions** the user raises, or that the review turns up: gaps, contradictions, results that should be re-checked.
+5. **Plan the experiment together:** probably the A/B test of the user's idea (0.4). Agree the design, controls, test items, Opus budget and pre-registration with the user **before** anything runs.
+
+Only after step 5 and the user's go: write the pre-registration, then run.
 
 ### 0.2 What we know (one line per block; numbers and status in ALL_RESULTS)
 - **Copying or looking things up adds nothing** (#1–4, 23–26 Dec): sleeping the prover on Opus's proofs made it worse; a lemma finder does not help Opus.
