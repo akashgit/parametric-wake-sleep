@@ -1,14 +1,77 @@
-# HANDOFF — teacher–apprentice practice project (rewritten 30 Dec 2026, 18:15 EST)
+# HANDOFF — teacher–apprentice practice project (rewritten 30 Dec 2026, 23:55 EST, for a CLEAN session)
 
-**A new session reads, in order:** this §0 → `ALL_RESULTS.md` (every result so far, with the fixed definitions of "beyond Opus") → `STATE.md` §−1 (live numbers) → the pre-registration of whatever is running (`PREREG_ADAPT3.md`, else `PREREG_ADAPT2.md`). Sections 1–2 below are HISTORY (29 Dec plans); sections 3–7 are the infrastructure reference and still hold.
-
-**Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`** (older H12/H13/skills experiments).
+**A new session reads, in order:** this §0 (it is complete on its own for tonight's goal) → `ALL_RESULTS.md` (every result so far, with the fixed definitions) → §3–7 below (infrastructure reference). Sections marked HISTORY are background only. **Do NOT run `scripts/resume.sh` or follow `docs/RESUME.md`.**
 
 ---
 
-## 0. START HERE
+## 0. START HERE — THE ONE GOAL FOR TONIGHT (the user, 30 Dec 23:40–23:55; results due the morning of 31 Dec)
 
-### 0.1 Priorities (the user, 29–30 Dec)
+### 0.1 The goal, in the user's words and then precisely
+> "Find problems where Opus cannot solve it, … but also cannot solve it using the breakdown itself … where you can conclusively show that the training, the practice, is able to solve it … You might have to evolve the practice, deliberately building smaller proofs … It can use the result of the breakdown and the exploration done by the small model … Look at other math problems … Don't just stay around in this theorem [set]."
+
+**Find a few problems X (any size, any source) that satisfy ALL FOUR, each measured fairly:**
+1. **Opus alone fails X.** At least 8 attempts with Lean feedback (`B.opus_task(..., rounds=8)`, high effort), AND at least as many Opus tokens (context read incl. cached + output, summed over calls) as the protocol spent on X. Opus sees at least the context the prover saw (same file prefix, same allowed facts, the same lemma list; Opus's prompt keeps the last 30,000 characters, the prover's the last 8,000).
+2. **Opus with the breakdown fails.** Given the plan (Opus's own decomposition of X into lemmas, i.e. the same tree the protocol used), Opus cannot prove the piece(s) the small prover supplied: each such piece fails ≥ 8 Opus attempts with the plan as context. (This is "bar B fails". At the step level, a ladder step is itself a piece of the breakdown.)
+3. **Training is what made the small prover able to do it.** The untrained prover (DeepSeek-Prover-V2-7B as downloaded) fails those pieces with at least as many fresh samples as the trained prover used, e.g. 0/256, measured fresh, same prompt. The trained prover (`bpc1–3`, a specialist, or a model you train tonight) proves them, and a fresh re-run shows its rate (e.g. k/128).
+4. **Together they solve X.** The combined proof (Opus's plan + the prover's pieces + Opus's own pieces, possibly after Opus reads the prover's exploration) passes the strict audit: real file prefix (or `import Mathlib` header for outside problems), statement unchanged, `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`, no banned tokens.
+
+A step-level X (one lemma) counts if it satisfies 1–3 and its proof passes the audit with its stated dependencies. A whole-theorem X is the headline. Report denominators: how many problems were screened at each stage.
+
+**Selection is post hoc, so confirm on fresh measurements:** a candidate found by screening gets fresh Opus attempts (8 more in a new conversation, or up to equal tokens), fresh base samples, and a fresh trained re-run before it is reported.
+
+### 0.2 Why this goal (what is already known; do not re-measure it)
+From `ALL_RESULTS.md`:
+- **Decomposition, not the prover, carried every earlier "beyond Opus" result.** Bar B (Opus proves the same plan's pieces itself) passed on almost everything: E8 21 of 24 theorems (#13); adaptive v1 7 of 7 (#23); v2 t3, t34 (#27); v3 t28 (#31, beyond Opus alone at equal tokens, but Opus re-proves its 5 prover pieces with the plan) and t11 (#32, not even beyond Opus alone).
+- **When the prover did something Opus could not, the untrained prover could do it too:** E8's one theorem beyond both bars (der1 `coe_sqrtNegDInE`), stuck steps `jet_columnDetProd_subst_step8` and `exists_rescale_theta_eq_pow_mul_aeval_step6` (beyond 6 Opus attempts; #16).
+- **Training clearly raises the prover's rate on items within reach** (185:80 steps, #6; lineage 0/128 → 117/128 on `forall_map_galOfPlaceInt_eq_pow_iff_step2`, #15), **but those items were Opus-solvable** (that step fell to 4 more Opus attempts).
+- So the missing result is the intersection: Opus-hard (alone and with the plan) ∩ untrained-hard ∩ trained-easy. Nobody has searched for it directly.
+
+**Do NOT:** rerun the v2/v3 adaptive protocol on the 38 theorems (v3 is finishing; another session owns it); report a negative from a small screen; spend Opus on items before the free (GPU) filters; mix this goal with v3's write-up.
+
+### 0.3 Two tracks (run both; they share the budget, see 0.5)
+
+**Track A — mine what we already have (fast, cheap; start first).**
+Facts measured 30 Dec 23:45 (script `scripts/analysis/hunt_pool.py`, output `runs/bp/hunt/pool_trained_only.json`):
+- Clean rounds (`runs/bp/{det1,det2,der1,con1}/steps.jsonl`; cycles: trained 1–99, untrained ("frozen") 101–199 and 0, retrieval 201–299): **186 steps proved by the trained arm and never by the untrained arm** (det1 78, der1 40, con1 35, det2 33). Only 38 have an Opus record (`opus_steps.jsonl`): Opus proved 35; failed 3 at 2 attempts, and all 3 then fell to 4 more attempts (`runs/bp/p2/step_controls.jsonl`). **148 have never been given to Opus.**
+- Stuck-step experiments (`runs/bp/p1/*.jsonl`, 128 tries per protocol; `retry128` = untrained): of 12 cracked stuck steps, every one cracked only by trained provers fell to Opus within 6 attempts (`python3 scripts/analysis/step_controls.py --report`).
+- v2/v3 trees on the 38 (`runs/bp/adapt3/main/res.jsonl`, which includes v2 records tagged `v2`): **207 pieces proved by a prover** (182 by both bpc3 and the specialists, 15 by specialists only, 10 by bpc3 only). No untrained-prover or Opus-alone measurement exists on them. Contexts: rebuild with `adaptive3.py`'s `node_ctx` (read the code; do not run v3 modes).
+Pipeline, cheapest filter first:
+1. Build the candidate list with each item's exact prompt context. Clean-round `steps.jsonl` records store the prover's `prompt`; the check context is the prefix plus the earlier steps as `sorry`. See `bpteach.py` around line 255 (practice) and line 410 (sub-steps, keys `KEY##STEP`).
+2. **Untrained screen (GPU, free):** 256 fresh samples per item from the base prover, same prompt. Keep items at 0/256.
+3. **Opus screen:** `B.opus_task(dict(name, stmt), ctx, lib, 8)` (stops at the first success) on the survivors only, with `lib` = the same lemma list the prover saw (`T.libtext(I, fb[root]["top"])`). Keep items Opus fails 8 times.
+4. Fresh trained re-run (k/128 with `bpc3`, or the checkpoint that proved it), strict check, then fresh Opus confirmation (0.1).
+5. For each survivor, check whether its whole theorem can now be assembled (all other steps proved by anyone, the assembly compiles), then run the theorem-level checks 0.1 (1) and (4).
+
+**Track B — outside problems (the user: "look at other math problems").**
+Standard Lean 4 benchmarks where a small prover trained on competition math may beat Opus at 8 attempts: miniF2F (test/valid), PutnamBench, ProofNet, and similar. The prover (DeepSeek-Prover-V2-7B) was trained for exactly this style (olympiad algebra, inequalities, number theory), so the intersection may be much larger than in our synthetic library.
+1. Get the statements (GitHub/Hugging Face from the Mac; copy to hosts via `~/data` if needed). Our Lean is **v4.35.0 with Mathlib rev `56a005855ea17e0b0958f73ec801ae140b0a1679`** (`/scratch/lean/grh` on every host). Keep only statements that compile with `sorry` unchanged; record how many were dropped and why. Never alter a statement's meaning.
+2. **Untrained prover first (GPU, free):** e.g. 64–256 samples per problem → the base solve set and the unsolved set.
+3. **Opus A8** on a sample of problems (stop at the first success) → the Opus-hard set. Prioritise problems the prover solves at a low rate (this is where training can matter) and problems neither solves.
+4. **Practice, the protocol:** on Opus-hard problems, Opus writes a breakdown (lemmas, easier variants); the prover practises on them; LoRA-train on the verified proofs (`/scratch/bp/train_ttt.py` on wsp6, from `bpc3` or from the base model); retry the pieces and the problem. Opus may read the prover's attempts and errors and re-plan. Untrained-prover control with the same total samples. This is "evolve the practice, deliberately building smaller proofs".
+5. Every success goes through 0.1 (1)–(4).
+
+### 0.4 Deliverable by morning
+- `ALL_RESULTS.md`: a new section "§9 Hunt for problems beyond Opus that practice solves (31 Dec)", added FIRST, with every candidate's numbers (Opus attempts/tokens/$, untrained k/N, trained k/N, audit) and the screening denominators.
+- Then a plain explanation for the user: claim → setup → method → numbers → proven / not proven → decision. No internal codes.
+- Commit and push to branch `teacher-apprentice` (end commit messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`).
+
+### 0.5 Resources and budget tonight
+- **Opus cap $1638.55** (`runs/opus_budget.json`; the user added $200 at 23:40 for this goal). Spend at handoff ~$1232 of it; v3's finish needs ~$10. **Track A ≤ $100, Track B ≤ $200, ~$90 reserve for confirmations.** Tags: `OPUS_TAG=hunt_A_*`, `hunt_B_*`. Check `python3 scripts/opus_spend.py`. `bpwake.opus()` exits the process (code 3) at the cap; the user is asleep, so do not exceed it.
+- **v3 owns until its driver logs `=== DONE`** (expected ~00:30–01:00): ports 8301 (wsp2), 8308 (wsp3), 8325 (wsp5), 8332/8336 (wsp6), 8340–8343 (wsp6 specialists), and Lean slots on wsp, wsp2, wsp3, wsp5, wsp6. Check with `tail -3 runs/bp/adapt3/main/logs/driver.log`. Do not touch them before that.
+- **Free now:** untrained prover on wsp5 :8320, :8321, :8322 (models `bpbase5g0/1/2`; Mac tunnels exist), `bpc2` :8326, `bpc3s1` :8324, `bpc3s2` :8327 (trained variants); wsp5 GPU 3 and wsp6 GPUs 5, 7 are idle (training/serving). **Lean: `rhbuild.minic`** (140 cores, 290 GB, idle): `LEAN_REMOTE=rhbuild.minic LEAN_THREADS=2 LEAN_MEM=16000`, Track A `BP_SLOTS=40`, Track B `BP_SLOTS=80` (the pool is global per host: slots 0–39 shared, 40–79 Track B only). After v3 is DONE, all hosts and ports are free; split them between the tracks explicitly.
+- Tunnels: `~/bin/tun.sh HOST PORT`; **never start a second tun.sh loop for a port that has one** (`pgrep -fl tun.sh`). Never edit a running bash script in place. Mac bash is 3.2. Heavy compute on minicloud, never on the Mac; `--dedicated`, never spot.
+- The orchestrating session (the one that wrote this) keeps `watch_minic.sh` and the v3 watchers running and checks on you; do not start duplicate watchers. Put long jobs under `nohup` with logs in `runs/bp/hunt/` and poll them; do not block on questions — the user is asleep and the orchestrator answers nothing interactively either. Decide, record the decision, continue.
+
+### 0.6 Standing rules (the user; also in memory)
+- Before any summary, re-read `ALL_RESULTS.md` and reconcile with ALL earlier results. Add new results there FIRST. One fixed definition per claim, scoped.
+- Paired tests on the same items for every comparison. Strict audit for every proof claimed.
+- Act without asking for research steps. Use high effort for Opus calls. Ask before exceeding the cap (the user is asleep: stay under it).
+- Clean up re-creatable data on hosts; big keepers go to `~/data`.
+- Keep STATE §−1, LEAP, PAPER_PLAN, `docs/research-log.md` and the vault note (`~/Library/Mobile Documents/iCloud~md~obsidian/Documents/memories/Ideas/Parametric Wake–Sleep — Models That Reason in Weight Space.md`) updated at milestones.
+
+## 0-H. HISTORY (30 Dec 18:15): priorities and v3 setup (background only)
+
+### 0-H.1 Priorities (the user, 29–30 Dec)
 1. **Main contribution = the adaptive practice protocol**: Opus coaches a small prover (DeepSeek-Prover-V2-7B; `bpc3` = the version practised in clean rounds 1–3), steering what it practises where it is stuck, so that together they prove theorems Opus cannot prove alone. Second theme: context offloading (Opus's context stays small because the prover does the retries).
 2. **The test is ONLY on theorems that Opus definitively cannot prove: it failed 8 attempts with Lean feedback.** That set exists: `runs/bp/adapt2/main/definitive38.json` (38 theorems; md5 of sorted keys 4a3ddb5f72fdb068529c59e68de20afa). Never run the protocol on items that only survived fewer attempts. Never re-measure Opus on items already beyond that bar. If a new set is ever needed, run the Opus filter FIRST, then the protocol only on its survivors (the user, 30 Dec 18:00: "I don't want to hear the same excuse again").
 3. **Fairness in every comparison.** Same theorems for every arm. Matched prover attempts between prover arms. Same information in prompts. Opus-alone gets at least the Opus dollars the protocol spent on that theorem before a solve counts as beyond Opus. Token and dollar accounting for every Opus call.
@@ -16,7 +79,7 @@
 5. **Specialists are reset, not accumulated.** A per-theorem LoRA, retrained from `bpc3` every round on that theorem's prover proofs only. The user does not accept "untrained beats trained" as a conclusion: narrowing comes from accumulating, so reset.
 6. **Opus reads the prover's exploration** (attempts, Lean errors, proved neighbours) and may prove a piece itself or re-route. This is part of the method.
 
-### 0.2 Standing rules (the user; also in the memory files)
+### 0-H.2 Standing rules (the user; also in the memory files)
 - Before any summary, re-read `ALL_RESULTS.md` and reconcile with ALL earlier results. Add new results there FIRST. Keep one fixed bar per claim and scope claims to it.
 - Explain results in full: claim → setup and history → method → numbers → proven / not proven → decision. No internal codes.
 - Paired tests on the same items for every comparison. Strict audit for every whole-theorem claim.
@@ -25,7 +88,7 @@
 - Monitoring is a duty. Keep `watch_minic.sh` running, plus a per-run watcher and the health watcher. Re-arm every watcher right after it fires. Check by hand every 30 min while runs are live.
 - Commit and push to `teacher-apprentice` at milestones. Keep STATE §−1, LEAP, PAPER_PLAN, `docs/research-log.md` and the vault note updated.
 
-### 0.3 Where things are
+### 0-H.3 Where things are
 | what | where |
 |---|---|
 | every result, bars A (Opus alone, N attempts) and B (Opus proves the same plan's pieces) | `docs/self_extension/ALL_RESULTS.md` |
@@ -37,7 +100,7 @@
 | Opus spend | `python3 scripts/opus_spend.py`; cap in `runs/opus_budget.json` |
 | v1 protocol (40 single steps, 29–30 Dec night) | `scripts/analysis/adaptive.py`, `runs/bp/adapt/tonight/`, `MORNING_2026-12-30.md` |
 
-### 0.4 Live state (30 Dec, 18:15 EST)
+### 0-H.4 Live state (30 Dec, 18:15 EST)
 - **v2 (pre-registered, `PREREG_ADAPT2.md`)** on 48 theorems that survived 4 Opus attempts. Round 4 of 4 is in practice and should end ~19:15.
   - After round 3: protocol 3/48 (general prover and specialist alike), fixed plan 1/48. Opus alone with 4 more attempts: **10/48**. All 3 protocol solves are among those 10, so v2's 48 were the wrong test set: 10 were not Opus-proof.
   - The 38 that survived all 8 Opus attempts = `definitive38.json`. On them the protocol has 0 after round 3; round 4 may add t28 (see below).
@@ -47,7 +110,7 @@
 - **Structural limit of v2:** ladder steps are fixed. The coach can split a stuck step but never replace it, so a false or wrong-route step blocks the theorem forever.
 - **Budget:** cap $1438.55 (the user added $200 at 18:00 for the run on the 38). Experiments $1147 at 18:10.
 
-### 0.5 Next: v3 on the 38 only (`PREREG_ADAPT3.md`, written before launch)
+### 0-H.5 Next: v3 on the 38 only (`PREREG_ADAPT3.md`, written before launch)
 See the pre-registration for the fixed design: test set `definitive38.json`, continuing from v2's trees, a re-route option for the coach, the dependency fix, fair arms, and the matched-dollar Opus control on every solve.
 
 ## 1. HISTORY (29 Dec): the research question and where we were

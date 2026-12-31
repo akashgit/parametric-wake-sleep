@@ -1,5 +1,5 @@
 {
  "since": "2026-12-27T03:17:00Z",
- "cap_usd": 1438.55,
- "note": "user granted $1000 more on 26 Dec 22:40 EST; $900 for experiments (this cap), ~$100 kept for the chat session | 29 Dec 21:40 EST: user granted $200 for tonight's experiments (adaptive practice protocol): cap 818.55 + 200 = 1018.55 | 30 Dec 08:15 EST: user approved ~$200 more for the pre-registered adaptive protocol v2 (PREREG_ADAPT2.md): cap 1018.55 + 220 = 1238.55 | 30 Dec ~18:00 EST: user approved ~$200 more for the run on the 38 theorems Opus failed in 8 attempts (cap 1238.55 -> 1438.55)."
+ "cap_usd": 1638.55,
+ "note": "user granted $1000 more on 26 Dec 22:40 EST; $900 for experiments (this cap), ~$100 kept for the chat session | 29 Dec 21:40 EST: user granted $200 for tonight's experiments (adaptive practice protocol): cap 818.55 + 200 = 1018.55 | 30 Dec 08:15 EST: user approved ~$200 more for the pre-registered adaptive protocol v2 (PREREG_ADAPT2.md): cap 1018.55 + 220 = 1238.55 | 30 Dec ~18:00 EST: user approved ~$200 more for the run on the 38 theorems Opus failed in 8 attempts (cap 1238.55 -> 1438.55). | 30 Dec ~23:40 EST: user approved $200 more for the hunt for items beyond Opus (also beyond Opus with the breakdown) that practice in weights solves (cap 1438.55 -> 1638.55)."
 }
