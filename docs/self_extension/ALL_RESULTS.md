@@ -131,7 +131,14 @@ The checker accepted `sorry` (bug 11), and expert iteration taught the prover to
 | 28 | Cost | coach $55.75 for 3 solves (rounds 1–3) vs O $59.60 for 10 | Not cheaper per solve on this set |
 | 29 | Exploration control (25 items Opus proved after reading the prover's attempts) | Opus proves 23 of 25 again without the exploration | Reading the exploration rarely mattered at the item level |
 | 30 | Diagnosis on the 38 (after the round-4 coach) | 466 plan nodes, 71 proved by a prover; coach: 220 splits, 32 own proofs, 53 failures; 3 theorems never got a valid split; trees reach depth 4 | Plan steps were fixed (no re-route); a dependency-regex bug lost t5's round-1 split |
-| — | Audit / bar B on the 3 solves | strict audit 7/7 arm-solves pass; bar B: Opus re-proves all pieces of t3 and t34 (pass); t27 re-proved pieces do not compile together | Not beyond B |
+| — | Audit / bar B on the 3 solves | strict audit 7/7 arm-solves pass; bar B: Opus re-proves all pieces of t3 and t34 (pass). t27: Opus re-proved all 10 pieces, but the check itself had a bug (it compiled against the elided prefix and let Opus use pieces outside the winning tree; fixed 30 Dec 19:30), so t27 is undetermined. The bug could only produce false failures. | Not beyond B (t3, t34) |
+
+
+## 7c. Adaptive protocol v3 (30 Dec, pre-registered `PREREG_ADAPT3.md`): ONLY the 38 theorems Opus failed in 8 attempts. RUNNING (rounds 5–8)
+
+| # | measurement | numbers | reading |
+|---|---|---|---|
+| 31 | **t28 `star_sqrtNegDInE` (der1)**: the protocol's proof, assembled from v2's pieces at round 4 | strict audit passes. Pieces: 2 pre-existing, 3 prover-found in v2, 2 Opus's own proofs, 3 Opus assemblies. Protocol Opus usage 265k tokens (49k output, ~$1.38, incl. ladder estimates). **Opus alone at equal tokens: fails** (4 more attempts with both lemma lists; 12 in all; 540k tokens, 52k output, $1.86). **Bar B: passes**: given the protocol's plan, Opus proves each of the 5 prover-found pieces itself in 1 attempt ($0.74), and the tree compiles. | **Beyond Opus by the single definition (equal tokens): yes. Beyond bar B: no.** The capability came from the adaptive decomposition (Opus coaching on a plan). The small prover's 5 pieces saved Opus tokens but were not needed. |
 
 **Lesson (the user, 30 Dec 18:00).** Test ONLY on theorems already shown beyond Opus at the strongest bar measured (now: 8 attempts). Run the Opus filter first and the protocol second, never in parallel. v3 (`PREREG_ADAPT3.md`) runs on the 38 only.
 

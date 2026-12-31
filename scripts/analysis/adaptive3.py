@@ -624,8 +624,9 @@ if MODE == "barb":
         dl = decls_of(y["src"]); rec = dict(tid=tid, arm=y["arm"], round=y["round"], pieces=[], use=[])
         found = [n_ for n_, d in dl[:-1] if d[2].strip() in [p.strip() for p in PP.get((tid, T.short(n_)), []) + pre.get(T.short(n_), [])]]
         rec["n_prover_pieces"] = len(found); prf = {}
+        inwin = {T.short(n_) for n_, _ in dl}           # Opus may use only pieces that are in the winning tree (as the prover did)
         for n_ in found:
-            st = stmt_of(x, tr, T.short(n_)); _, ctx = node_ctx(x, tr, T.short(n_))
+            st = stmt_of(x, tr, T.short(n_)); _, ctx = node_ctx(x, tr, T.short(n_), inwin)
             m = B.opus_task(dict(name=T.short(n_), stmt=st), ctx, lib, 2); rec["use"] += m.get("use") or []
             rec["pieces"].append(dict(name=n_, ok=bool(m.get("ok")), rounds=m.get("rounds")))
             if str(m.get("why", "")).startswith("INFRA"): rec["infra"] = True; break
@@ -634,7 +635,7 @@ if MODE == "barb":
         rec["opus_pieces"] = f"{len(prf)}/{len(found)}"
         if len(prf) == len(found) and not rec.get("infra"):
             src = "\n\n".join(d[0] + d[1] + " :=" + (prf[n_] if n_ in prf else d[2]).rstrip() for n_, d in dl) + "\n"
-            why = compile_check(tp + "\n\n", src, [n_ for n_, _ in dl]); rec["barB"] = not why; rec["why"] = why[:3]
+            why = compile_check(real_head(x), src, [n_ for n_, _ in dl]); rec["barB"] = not why; rec["why"] = why[:3]   # real prefix, as the audit
         else: rec["barB"] = False
         W("barb.jsonl", rec); print("BARB", tid, x["name"], rec["opus_pieces"], "passes bar B (Opus does it with the plan)" if rec["barB"] else "Opus cannot redo the prover's pieces", flush=True)
     with cf.ThreadPoolExecutor(B.arg("--par", 3)) as ex: list(ex.map(one, [v for _, v in win.values()]))
