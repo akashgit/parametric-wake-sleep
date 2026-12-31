@@ -1,7 +1,6 @@
 # Track A results: mining our own library for steps beyond Opus that only the trained prover proves (31 Dec 2026)
 
-STATUS: FINAL (written 06:05 EST; every screen is complete except the last ~19 items of widening 2's second pass, whose count is
-updated at the end of this file's funnel table when they finish).
+STATUS: FINAL (06:52 EST). Every screen is complete.
 
 ## In one paragraph
 We searched everything the project already had (2,133 candidate steps and pieces from the clean practice rounds and the v2/v3 trees)
@@ -93,7 +92,7 @@ the first success. All pools come from the clean rounds (`runs/bp/{det1,det2,der
 | Stage 1a: clean-round steps the trained arm proved and the untrained arm never did | 186 (38 excluded: already proved by Opus, 35 within 2 attempts and 3 with 4 more) | untrained 256: 148 screened, **42 at 0/256** (106 killed, 78 of them within the first 64 samples) | (the trained arm had proved all of them in the rounds) | 42 | **1** (item 1); 41 proved |
 | Stage 1b: v2/v3 tree pieces proved by a prover | 207 (3 excluded: Opus re-proved them in v3's bar-B check) | untrained 256: 204 screened, **13 at 0/256** (191 killed) | (prover-proved) | 13 | 0; 13 proved |
 | Widening 1: clean-round steps proved only by the retrieval arm (untrained prover + examples) | 69 | untrained 256, plain prompt: 69 screened, 37 at 0/256 (32 killed) | trained bpc3 up to 128: 37 screened, **7 proved** (1 excluded: Opus proved it in v3's bar-B check) | 6 | 0; 6 proved, all at attempt 1 |
-| Widening 2: clean-round steps Opus failed at 2 attempts that no prover ever proved (144-176 earlier prover tries each in the clean rounds) | 225 | trained bpc3 64 fresh (4 items 256): 225 screened, **0 proved**; second pass +128 fresh on all 225: W2B screened, **1 proved** | untrained 256: 1 screened, 1 at 0/256 | 1 | 0; proved at attempt 4 |
+| Widening 2: clean-round steps Opus failed at 2 attempts that no prover ever proved (144-176 earlier prover tries each in the clean rounds) | 225 | trained bpc3 64 fresh (4 items 256): 225 screened, **0 proved**; second pass +128 fresh: 225 screened, **1 proved** (1/128) | untrained 256: 1 screened, 1 at 0/256 | 1 | 0; proved at attempt 4 |
 | Widening 3: clean-round steps no prover ever proved and Opus was never given | 1,446 | trained bpc3 64 fresh (first 21 items 128): 1,446 screened, **32 proved** (21 at 1/64, 3 at 2/64, 5 at 3/64, one each at 4, 5, 6/64) | untrained 256: 32 screened, **23 at 0/256** (9 killed) | 23 | **0**; 23 proved (19 at attempt 1, 3 at 2, 1 at 8) |
 | t40 theorem pieces (to assemble item 1's theorem) | 5 | untrained 256 on 3, bpc3 256 on all 5: **0 proved** | - | 1 (sub-step 7) | 1 (sub-step 7; no prover proves it either, so it is not an item) |
 | **Total** | **2,133 candidates** (+5 t40 pieces); 2,092 screened | | | **85** | **1** |
@@ -117,7 +116,7 @@ Track A's records).
   and the few that survive are almost always easy for Opus (54 of 55 stage-1 survivors and all 30 widening survivors fell, 69 of the
   84 at the first attempt).
 - Steps Opus had failed at 2 attempts and no prover had proved (widening 2) stay out of the trained prover's reach: 1 crack in
-  225 x 192 fresh samples, and that one was noise and Opus proved it at attempt 4.
+  225 items x 192 or more fresh samples, and that one was noise and Opus proved it at attempt 4.
 - Limits of the screen: the widening-3 trained screen used 64 samples per item, so items the trained prover proves at below ~1/64 are
   mostly missed; widenings 1-3 depend on bpc3 only (no specialists); each Opus screen was a single 8-attempt conversation.
 

@@ -161,3 +161,8 @@
 - 06:26 RESULTS.md written in final form (06:05; numbers checked against hunt_A_report.py and the ledger). Only open item: widening 2's
   second pass, 216/225 done (the last 9 are slow Lean items), still 1 crack (dead). Spend hunt_A $34.88 (opus8 16.05, opus8n 7.11,
   planB8 4.89, confirm8 3.81, t40opus8 1.63, opus8s 0.72, opus8r 0.67). Confirmed items: still exactly 1 (item 1, con1).
+- 06:53 **ALL TRACK A SCREENS COMPLETE.** Widening 2 second pass: 225/225 (+128 fresh), 1 crack (dead, Opus attempt 4). Final funnel
+  and numbers in RESULTS.md (FINAL, 06:52). Confirmed items: exactly 1 (con1 `heckeAction_mul_norm_mul_eq_zero_step2_step1`); 85 items
+  reached Opus, 84 proved by Opus (69 at attempt 1). Spend hunt_A $34.88 of $100. I stopped my idle follow_stuck2.sh loop (nothing
+  left to feed it); the orchestrator's follow_nev2.sh is idle and ends itself at 07:20. GPUs (bpc3 :8320/:8321/:8325/:8327, base :8301,
+  bpc2 :8326, bpc3s1 :8324) and Lean on wsp5/rhbuild/wsp2 are free from now.
