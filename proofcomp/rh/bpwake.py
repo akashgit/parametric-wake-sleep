@@ -276,7 +276,8 @@ def opus(prompt, effort=None):
     spent, cap = opus_spent()
     if spent >= cap:
         print(f"OPUS BUDGET EXHAUSTED: ${spent:.2f} of ${cap:.0f}; stopping", flush=True); os._exit(3)
-    cmd = ["claude", "-p", prompt, "--model", "opus", "--tools", "", "--strict-mcp-config", "--output-format", "json"]   # --strict-mcp-config: no MCP servers from the user config (31 Dec: Opus asked for MCP browser tools, was denied, and calls hung past the 900 s kill, unledgered) + (["--effort", effort] if effort else [])
+    # --strict-mcp-config: no MCP servers from the user config (31 Dec: Opus asked for MCP browser tools, was denied, and calls hung past the 900 s kill, unledgered)
+    cmd = ["claude", "-p", prompt, "--model", "opus", "--tools", "", "--strict-mcp-config", "--output-format", "json"] + (["--effort", effort] if effort else [])
     for attempt in range(2):
         try: r = subprocess.run(cmd, capture_output=True, text=True, cwd="/tmp", stdin=subprocess.DEVNULL, timeout=900)
         except subprocess.TimeoutExpired: continue

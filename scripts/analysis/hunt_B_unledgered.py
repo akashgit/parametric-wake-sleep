@@ -17,8 +17,9 @@ Method:
     signature nearest in start time, else 'unknown'. Sessions outside the hunt tags are ignored (no hunt signature).
  4. In flight (recorded nowhere): an unmatched session whose last record is a request still waiting for a response (an
     `api-request` record, or a tool result) was killed while generating. Upper bound of what that request generated:
-    (start + timeout - last record) seconds * 116 output tokens/s (the measured rate) * $20/M; timeout 900 s (bpwake) or 1,800 s
-    (hunt_B_a8r). Sessions younger than their timeout are 'running' and not counted.
+    (kill time - last record) seconds * 116 output tokens/s (the measured rate) * $20/M, where kill time = the earliest of start +
+    timeout (900 s bpwake, 1,800 s hunt_B_a8r), a known manual kill, and the start of the next session on the same theorem with the
+    same prompt (bpwake's retry). Sessions younger than their timeout are 'running' and not counted.
 
     python3 scripts/analysis/hunt_B_unledgered.py   -> runs/bp/hunt/unledgered.json (+ a printed table)
 """
@@ -34,6 +35,8 @@ T0 = ts(START)
 
 L = [json.loads(l) for l in open(os.path.join(ROOT, "runs/opus_ledger.jsonl"))]
 L = [r for r in L if r["t"] >= START and r.get("tag", "").startswith("hunt_")]
+CORR = [r for r in L if r.get("note") or (r["cost"] > 0 and r["out"] + r["cw"] + r["cr"] + r["inp"] == 0)]   # manual correction lines (no call behind them)
+L = [r for r in L if r not in CORR]
 X = np.array([[r["inp"], r["cw"], r["cr"], r["out"]] for r in L if r["cost"] > 0], float); y = np.array([r["cost"] for r in L if r["cost"] > 0])
 coef = np.linalg.lstsq(X, y, rcond=None)[0]; maxrel = float(np.max(np.abs(X @ coef - y) / y))
 PR = dict(inp=4e-6, cw=5e-6, cr=0.2e-6, out=20e-6)
@@ -88,13 +91,24 @@ for s in un:
         near = min((m for m in matched if m["sig"] == s["sig"]), key=lambda m: abs(ts(m["start"]) - ts(s["start"])))
         s["utag"] = near["tag"]; s["how"] = "signature+nearest time"
 
+    # Track B's first A8 runs were all killed by 09:30:30Z; every later competition-style session is the approved re-run (hunt_B_a8r, 1,800 s)
+    if s["utag"] == "hunt_B_a8" and s["start"] >= "2026-12-31T09:41:30Z": s["utag"] = "hunt_B_a8r"; s["how"] += " (re-run window)"
+
 # 4. in flight
 now = time.time()
+KILLS = ["2026-12-31T05:43:00Z", "2026-12-31T09:30:25Z", "2026-12-31T10:14:06Z"]   # Track B manual kills: A8 batches 2-3 (00:43 EST); the 4 hung A8 problems; the 3 racing re-run attempts
 for s in un:
     to = 1800 if s["utag"] == "hunt_B_a8r" else 900
     if now - ts(s["start"]) < to + 60: s["inflight_ub"] = 0.0; s["running"] = True; continue
     s["running"] = False
-    s["inflight_ub"] = max(0.0, ts(s["start"]) + to - ts(s["end"])) * 116 * 20e-6 if s["last"] in ("request", "tool_result") else 0.0
+    # kill time = the earliest of: start + timeout; a known manual kill after the last record; the next session on the same theorem
+    # with the same prompt signature (bpwake's retry starts right after the kill)
+    kt = ts(s["start"]) + to
+    for k in KILLS:
+        if ts(s["end"]) <= ts(k) < kt: kt = ts(k)
+    for o in S:
+        if o is not s and o["sig"] == s["sig"] and o["name"] == s["name"] and ts(s["end"]) < ts(o["start"]) < kt: kt = ts(o["start"])
+    s["inflight_ub"] = max(0.0, kt - ts(s["end"])) * 116 * 20e-6 if s["last"] in ("request", "tool_result") else 0.0
 
 res = {}
 for r in L:
@@ -114,7 +128,9 @@ out = dict(window_start=START, computed=time.strftime("%Y-%m-%dT%H:%M:%SZ", time
            sessions_in_window=len(S), ledger_lines=len(L), ledger_lines_without_transcript=len(nomatch),
            ledger_without_transcript_usd=round(sum(r["cost"] for r in nomatch), 2),
            matched_transcript_minus_ledger_usd=round(sum(s["cost"] for s in matched) - (sum(r["cost"] for r in L) - sum(r["cost"] for r in nomatch)), 2),
-           unledgered_tagging=dict(collections.Counter(s["how"] for s in un)), tags=dict(sorted(res.items())), total=tot)
+           unledgered_tagging=dict(collections.Counter(s["how"] for s in un)), tags=dict(sorted(res.items())), total=tot,
+           corrections_already_in_ledger=[dict(t=r["t"], tag=r["tag"], cost=r["cost"], note=r.get("note", "")) for r in CORR],
+           note_on_corrections="ledger_usd above counts real calls only; the correction lines are listed separately and must not be added on top of true_usd")
 json.dump(out, open(OUT, "w"), indent=1)
 print(f"price fit per M: {out['price_fit']['per_million']} (max rel err {maxrel:.5f}); sessions {len(S)}, ledger lines {len(L)}, ledger lines without a transcript {len(nomatch)} (${out['ledger_without_transcript_usd']})")
 print(f"matched sessions: transcript - ledger = ${out['matched_transcript_minus_ledger_usd']} (should be ~0); unledgered tagged by {out['unledgered_tagging']}")
@@ -122,3 +138,4 @@ print(f"{'tag':22s} {'ledger':>8s} {'calls':>6s} {'unledg.':>8s} {'sess':>5s} {'
 for k, d in sorted(res.items()):
     print(f"{k:22s} {d['ledger_usd']:8.2f} {d['ledger_calls']:6d} {d['unledgered_usd']:8.2f} {d['unledgered_sessions']:5d} {d['inflight_killed_ub_usd']:9.2f} {d['true_usd_low']:9.2f} {d['true_usd_high']:9.2f} {d['running_sessions']}")
 print("TOTAL", tot)
+for r in CORR: print("correction line already in the ledger (excluded above):", r["tag"], r["cost"], r["t"])

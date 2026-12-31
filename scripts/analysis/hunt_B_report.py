@@ -91,31 +91,27 @@ if AU:
     elig = [r for k, r in AU.items() if k not in AXK]
     print(f"\n== Strict audit of Opus A8 proofs: {sum(r['ok'] for r in elig)}/{len(elig)} pass (excluding {len(AU) - len(elig)} axiom-header problems); failures: {[r['key'] for r in elig if not r['ok']]}")
 UND = ["putnam/putnam_2026_d3", "putnam/putnam_1979_b5", "putnam/putnam_1995_a6", "putnam/putnam_2011_a6"]
-print("\n== Opus A8 UNDETERMINED (infrastructure, killed 31 Dec 04:30; see PROGRESS 04:45): " + ", ".join(UND))
+print("\n== First A8 run void for 4 Putnam problems (infrastructure, killed 31 Dec 04:30; PROGRESS 04:35): " + ", ".join(UND))
 print("   zero completed Opus calls: every call asked for an MCP browser tool (denied) and the CLI's follow-up request hit the 900 s kill, or thought past 900 s")
+RR = {r["key"]: r for r in jl("opus_a8r.jsonl")}; RR2 = {r["key"]: r for r in jl("opus_a8r2.jsonl")}
+print("   RE-RUN (no MCP servers, one 1,800 s call per attempt, <= $25 true spend in all; hunt_B_a8r.py):")
+for k in UND:
+    r = RR.get(k)
+    if not r: print(f"    {k}: re-run not finished"); continue
+    st = "SOLVED at attempt %d" % r["rounds"] if r["ok"] else ("budget-stopped after %d attempts (A8 still undetermined)" % r["rounds"] if r.get("budget_stop") else "FAILED %d attempts" % r["rounds"])
+    print(f"    {k}: {st}; true cost upper bound ${r['cost_true_ub']:.2f}; statuses {[u['status'][:80] for u in r['use']]}")
+    if k in RR2: r2 = RR2[k]; print(f"      + one more attempt in a fresh conversation: {'SOLVED' if r2['ok'] else 'no answer (128k-token max_tokens response, continuation killed at 1,800 s)'}; true cost upper bound ${r2['cost_true_ub']:.2f}")
 print("\n== Opus spend by Track B tag")
 L = [json.loads(l) for l in open(os.path.expanduser("~/frontier-math/wake-sleep/runs/opus_ledger.jsonl")) if '"hunt_B' in l]
 t = collections.defaultdict(float)
 for r in L: t[r["tag"]] += r["cost"]
 print(" ", {k: round(v, 2) for k, v in t.items()}, "total $%.2f" % sum(t.values()))
 
-# reconciliation with Claude Code's own session transcripts (bpwake.opus runs `claude -p` with cwd=/tmp)
-try:
-    import time as _t
-    PR = dict(inp=4e-6, cw=5e-6, cr=0.2e-6, out=20e-6)          # fitted exactly (max rel. error 0.000) on the hunt_B ledger rows
-    tot = 0.0
-    for fn in glob.glob(os.path.expanduser("~/.claude/projects/-private-tmp/*.jsonl")):
-        if os.path.getmtime(fn) < _t.time() - 86400 * 3: continue
-        first = None; msgs = {}
-        for l in open(fn, errors="replace"):
-            try: r = json.loads(l)
-            except ValueError: continue
-            m = r.get("message") or {}
-            if not isinstance(m, dict): continue
-            if r.get("type") == "user" and first is None: c = m.get("content"); first = (c if isinstance(c, str) else json.dumps(c))[:200]
-            if r.get("type") == "assistant" and m.get("usage"): msgs[m.get("id")] = m["usage"]
-        if first and "competition-style" in first:
-            tot += sum(u.get("input_tokens", 0) * PR["inp"] + u.get("cache_creation_input_tokens", 0) * PR["cw"] + u.get("cache_read_input_tokens", 0) * PR["cr"] + u.get("output_tokens", 0) * PR["out"] for u in msgs.values())
-    print(f"  Track B A8 usage recorded in Claude Code transcripts: ${tot:.2f} vs ledger hunt_B_a8 ${t.get('hunt_B_a8', 0):.2f} -> unledgered ${tot - t.get('hunt_B_a8', 0):.2f}"
-          " (plus requests killed mid-flight, not recorded anywhere; upper bound ~$34 at 116 output tok/s)")
-except Exception as e: print("  transcript reconciliation failed:", repr(e)[:200])
+# true spend: see scripts/analysis/hunt_B_unledgered.py -> runs/bp/hunt/unledgered.json (ledger lines matched to Claude Code transcripts)
+U = json.load(open(os.path.expanduser("~/frontier-math/wake-sleep/runs/bp/hunt/unledgered.json")))
+print("  (the *_correction / *_upper_bound lines are manual ledger corrections for calls that were billed but never ledgered)")
+print(f"  true spend from unledgered.json (computed {U['computed']}):")
+lo = hi = 0.0
+for k, d in U["tags"].items():
+    if k.startswith("hunt_B"): print(f"    {k}: ledger ${d['ledger_usd']:.2f} + unledgered ${d['unledgered_usd']:.2f} (+ killed mid-flight <= ${d['inflight_killed_ub_usd']:.2f}) = ${d['true_usd_low']:.2f}-{d['true_usd_high']:.2f}"); lo += d["true_usd_low"]; hi += d["true_usd_high"]
+print(f"    Track B true spend: ${lo:.2f}-{hi:.2f}")

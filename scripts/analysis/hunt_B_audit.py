@@ -6,7 +6,7 @@ import hunt_B_common as HC
 B = HC.B
 P = {p["key"]: p for p in HC.load_problems()}
 flt = sys.argv[sys.argv.index("--filter") + 1].split(",") if "--filter" in sys.argv else None
-A = [json.loads(l) for l in open(os.path.join(HC.OUT, "opus_a8.jsonl"))]
+A = [json.loads(l) for l in open(os.path.join(HC.OUT, sys.argv[sys.argv.index("--src") + 1] if "--src" in sys.argv else "opus_a8.jsonl"))]
 A = [r for r in A if r["ok"] and (flt is None or any(f in r["key"] for f in flt))]
 def audit(r):
     p = P[r["key"]]
