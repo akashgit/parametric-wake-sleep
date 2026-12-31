@@ -147,7 +147,7 @@ S4 & unsolved in 8 attempts (4 with both lemma lists) & $\lesssim$0.003 (measure
 Dev & the 48 theorems used to build the system (incl.\ 38 unsolved in 8) & -- & 48 & development only \\
 \bottomrule
 \end{tabular}
-\caption{Strata. The S4 rate is from fresh retries on the development theorems: 4 solves in about 1,270 attempts. No test theorem was used during development. 320 theorems that failed attempts 1--2 have not been screened further; they are a reserve for enlarging S3 and S4 (Tier 2).}
+\caption{Strata. The S4 rate is from fresh retries on the development theorems: 4 solves in about 1,270 attempts. \textbf{Correction (independent review):} the test theorems were \emph{not} untouched. Earlier fixed-plan rounds wrote ladders for 80 of the 81 S4 theorems, and verified step proofs from those rounds are in the practised provers' training data. The split was not random either: the 48 dev theorems are the 12 per area with the fewest open ladder steps. The main arms therefore start from empty caches, with fresh plans at counted cost and public prover weights, and every prompt is checked automatically for earlier artifacts. 320 theorems that failed attempts 1--2 have not been screened further; they are a reserve for enlarging S3 and S4 (Tier 2).}
 \end{table}
 \internal{S4's 81 are the random-sample survivors of the 31~Dec screen (frozen with an md5 in the file \texttt{veryhard.json}). The 4 survivors from outside the random sample are excluded. The 38 and the 48 are development theorems.}
 
@@ -181,8 +181,8 @@ All arms receive the same library context. Each runs on a theorem until it is so
 For theorem $i$ and arm $a$, let $X_{i,a}=\min(\text{frontier cost to solve},C)$ and let $s_{i,a}$ indicate a solve within $C$.
 \begin{itemize}
 \item \textbf{H1 (rare proofs, S4):} S solves more theorems than R within $C$. Exact one-sided McNemar test on the discordant pairs.
-\item \textbf{H2 (crossover and trend, S2--S4):} with $d_i=\log X_{i,R}-\log X_{i,S}$, the mean of $d$ increases from S2 to S3 to S4. One-sided Jonckheere--Terpstra test.
-\item \textbf{Holm correction} over H1 and H2 at $\alpha=0.05$.
+\item \textbf{H2 (crossover):} an intersection--union test of two one-sided hypotheses, each at $\alpha=0.05$: R is cheaper in S2, \emph{and} S is better in S4. Each theorem pair gets a Gehan score: $+1$ if S solves and R does not, or both solve and S is cheaper; $0$ if both fail. The test is a paired sign-flip permutation test. A conjunction needs no multiplicity correction. The trend through S3 is reported as an estimate only. (A trend test on log cost ratios was dropped: ties at the cap push the ratios toward 0 as rarity grows, so it rejects even when S is worse everywhere.)
+\item \textbf{Primary:} H1. H2 is tested in a fixed sequence after H1, at full $\alpha$.
 \item \textbf{Prediction P1, stated before the run:} mean $d<0$ in S2 (retrying is cheaper).
 \item \textbf{Secondary:}
   \begin{itemize}
@@ -248,7 +248,7 @@ These are cheap tests, one per move. They explain the main result and test P2.
 \item \textbf{Unequal compute.} All local compute is logged and priced, all-in cost is a co-equal secondary result, and the claim is stated in two currencies.
 \item \textbf{Training leakage.} Earlier ``practised'' provers were trained on verified pieces of theorems from this same development, including test theorems. They are \emph{excluded} from the main arms. Small provers start from their public weights, and any training happens during the search on the theorem's own pieces, with its cost counted.
 \item \textbf{Selection on failure / regression to the mean.} Strata come from selection attempts; costs come from fresh measurement attempts.
-\item \textbf{Tuning on the test set.} Configuration is frozen on development theorems; test theorems were never used during development.
+\item \textbf{Tuning on the test set.} Configuration is frozen on development theorems. Test theorems were exposed to earlier fixed-plan rounds (see the strata caption); the main arms are run from empty caches with an automated prompt check.
 \item \textbf{Information asymmetry.} Every arm sees the same library context. An earlier result in which 12 of 24 theorems resisted 8 retries did not survive giving the frontier model a library-wide lemma list. We therefore never compare arms with different context.
 \item \textbf{Contamination.} The development was released after the frontier model's cutoff. FATE~\cite{fate} statements (November 2025) predate the cutoff. The public formal proofs of FATE-X we found all appeared after it (December 2026), and no arm has web access. Informal textbook proofs are likely in the training data, so FATE results are reported separately.
 \item \textbf{Invalid proofs.} A strict audit is applied to every solve, in every arm.
