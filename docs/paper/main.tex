@@ -440,6 +440,24 @@ Step & What & Frontier cost (Opus) \\
 \section{Results}
 \internal{Placeholders: each table and figure states what will be shown. They are filled only from frozen analyses.}
 
+\subsection{Inputs fixed before the main experiment}
+
+\paragraph{S0: how rare are proofs on FATE for the frontier model alone?} We gave each of the 185 valid FATE-H and FATE-X problems one fresh session of 4 attempts with Lean feedback. We excluded 6 statements that do not elaborate and 9 FATE-X problems reported false. \emph{Easy} means solved at attempt 1--2, \emph{medium} at attempt 3--4, and \emph{hard} unsolved (Table~\ref{tab:s0}). Every solve passes the strict audit and an independent kernel re-check. Proofs are rare on FATE-X: 46 of its 89 problems are hard, against 7 of 96 on FATE-H. Hard sessions were cheap, because the frontier model often gave up: 15 of the 53 hard problems had at least one attempt with no proof at all. The 53 hard problems are E2's FATE pool, and the 132 easy and medium ones are E3's. Hard here means unsolved in one session, not out of reach.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Dataset & easy & medium & hard & mean frontier \$ per problem (easy / medium / hard) \\
+\midrule
+FATE-H ($n=96$) & 68 & 21 & 7 & 0.65 / 1.67 / 0.71 \\
+FATE-X ($n=89$) & 35 & 8 & 46 & 1.06 / 2.39 / 0.71 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{S0: rarity screen on FATE.} One 4-attempt session of the frontier model per problem. Total \$185.78.}\label{tab:s0}
+\end{table}
+
+\paragraph{The loop that produced E0's boards.} The current loop has plans, a coach, and a mixture of base and earlier-practised provers, but no training and no look-again during the run. We ran it on the 38 very hard RH-Lean development theorems at 500k frontier tokens per theorem (about \$4.5), as pre-registered. It solved 2 theorems. One was solved within the budget, at 132k tokens, assembled from 5 lemmas the prover proved. The other was solved at 525k tokens, just past the budget, because the last call was already running. Both proofs pass the strict audit and a kernel re-check. The frontier model retrying alone at the same per-theorem budget solved 3 (exact McNemar 0:2, $p=0.5$). So, by the pre-registered rule, the loop without its two feedback edges is not better than retries on very hard theorems. The other 36 stopped at the budget (31) or on a lemma nobody proved (5). We also let the frontier model coach itself on both loop solves, proving its own pieces, with the same budget. It needed 408k tokens instead of 132k on the first theorem, and did not solve the second. This is the setting the two edges are meant to change. E0 and E1 measure each edge on these boards.
+
 \begin{table}[h]\centering\small
 \begin{adjustbox}{max width=\linewidth}\begin{tabular}{l|ccc|ccc}
 \toprule
@@ -690,6 +708,20 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 %======================================================================
 \section{Run log (internal)}\label{app:runlog}
 \internal{Frozen item lists, md5s, code commits, start and end times, spend per experiment. Filled by the experiment session.}
+
+\paragraph{The factorized loop on the 38 (input to E0 and E1).} Pre-registration \texttt{docs/self\_extension/PREREG\_FPS\_A.md}. Items \texttt{runs/bp/adapt2/main/definitive38.json} (md5 of sorted keys 4a3ddb5f\ldots). Ran 31 Dec 18:00 to 1 Jan 00:19 EST on three Lean hosts, tag \texttt{fps\_A}: \$172.35 of a \$175 cap, 18.63M tokens. Prover side: 249,248 samples and 213,482 Lean-checked candidates. Self-coaching on its 2 solves: tag \texttt{fps\_A\_self}, \$11.62 of \$40. Kernel re-check: \texttt{runs/bp/fps/A/loop/kernel\_recheck.log}. Ledger \#41.
+
+\paragraph{S0.} \texttt{scripts/analysis/fate\_s0.py}. Items \texttt{runs/bp/fate/items.json} (md5 76726fa2\ldots), output \texttt{runs/bp/fate/S0.jsonl} (md5 66294220\ldots), audit \texttt{S0\_audit.jsonl}. Ran 31 Dec 19:30 to 1 Jan 02:30 EST, tag \texttt{fate\_S0}: \$185.78.
+\begin{itemize}
+\item \textbf{Cap raises.} The cap went \$90 $\to$ \$170 $\to$ \$185 $\to$ \$192.
+  \begin{itemize}
+  \item \$170 (user, 31 Dec): sessions cost about \$0.9--1.0, not the planned \$0.5.
+  \item \$185 (discussion session for the user): complete denominators matter more than \$15.
+  \item \$192 (the same): 4 problems were left, and this was stated as the last raise.
+  \end{itemize}
+\item \textbf{Capped sessions.} At each cap, about 12 sessions were in flight. They were recorded as capped and re-run from scratch, so no partial session counts.
+\item \textbf{Exclusions and fixes.} 6 statements that do not elaborate (X-9, X-38, H-51, H-89, H-93, H-98) and 9 FATE-X problems reported false (X-13, 23, 45, 60, 70, 74, 77, 82, 86). X-41's two definitions were made \texttt{noncomputable}.
+\end{itemize}
 
 
 \end{document}

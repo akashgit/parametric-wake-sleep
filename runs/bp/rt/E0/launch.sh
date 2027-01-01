@@ -28,7 +28,7 @@ sftarms)   # wsp7 (8 dedicated H100, added 31 Dec 21:40 EST) GPUs 0-3: one super
            # non-set-aside boards; adapters that exist are skipped, so re-running after the last boards are final adds only those
   ssh wsp7.minic "cd /scratch/bp && mkdir -p e0/ad && g=0 && for a in A A0 B E; do bash e0_run.sh \$g e0/sft_\$a.log $PY e0_sft.py $M e0/data/\$a e0/ad/\$a --files $TIDS; g=\$((g+1)); done" ;;
 sftstart)  # once all 38 boards are final: the two start provers (merged, from public weights on one half's boards) and As adapters on top
-  ssh wsp7.minic "cd /scratch/bp/e0 && printf '%s\n' \
+  ssh ${SH:-wsp6}.minic "cd /scratch/bp/e0 && printf '%s\n' \
     '$PY e0_sft.py $M e0/data/S/half1.jsonl e0/start1 --merge && $PY e0_sft.py e0/start1 e0/data/A e0/ad/As --files $H2' > job_st1.sh && printf '%s\n' \
     '$PY e0_sft.py $M e0/data/S/half2.jsonl e0/start2 --merge && $PY e0_sft.py e0/start2 e0/data/A e0/ad/As --files $H1' > job_st2.sh && \
     cd /scratch/bp && bash e0_run.sh ${G1:-0} e0/sft_st1.log bash e0/job_st1.sh && bash e0_run.sh ${G2:-1} e0/sft_st2.log bash e0/job_st2.sh" ;;
@@ -48,6 +48,17 @@ sweep)     # RL learning-rate sweep: set-aside boards, fold 0, arms C/D x 3 LRs,
   done; done; done
   ssh wsp5.minic "cd /scratch/bp && for g in 0 1 2 3 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_sweep > /dev/null 2>&1 < /dev/null & done"
   ssh wsp6.minic "cd /scratch/bp && for g in 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_sweep > /dev/null 2>&1 < /dev/null & done" ;;
+servefull) # after the base attack: 11 GPUs, wsp7 (8361 8362 8365 8366 8371-8374) and wsp8 GPUs 1-3 (8376-8378), serve the public base
+           # (as e0base) + A/A0/B/E adapters of every final non-set-aside board; in-flight requests retry for 5 min across the restart.
+           # wsp8 GPU 0 (8375) stays base-only: E1's route lemmas and the late boards' base attack use it
+  AD=$(for a in A A0 B E; do for t in ${TIDS//,/ }; do echo -n "${a}_${t}=e0/ad/$a/$t "; done; done)
+  ssh wsp7.minic "cd /scratch/bp && bash stop_ports.sh 8361 8362 8365 8366 8371 8372 8373 8374; for c in \$(pgrep -f VLLM::EngineCore); do [ \$(ps -o ppid= -p \$c) -eq 1 ] && kill \$c; done; sleep 15; i=0; for p in 8361 8362 8365 8366 8371 8372 8373 8374; do bash e0_serve.sh \$i \$p $M e0base $AD; i=\$((i+1)); done"
+  ssh wsp8.minic "cd /scratch/bp && bash stop_ports.sh 8376 8377 8378; for c in \$(pgrep -f VLLM::EngineCore); do [ \$(ps -o ppid= -p \$c) -eq 1 ] && kill \$c; done; sleep 15; i=1; for p in 8376 8377 8378; do bash e0_serve.sh \$i \$p $M e0base $AD; i=\$((i+1)); done" ;;
+serveas)   # after sftstart: wsp6 GPUs 4 and 3 serve start prover 1 + As adapters of half-2 theorems (8363, 8379); GPU 6 serves start
+           # prover 2 + As adapters of half-1 theorems (8364). Half-2 theorems have more evaluation lemmas (342 vs 318), hence two servers.
+  S1=$(for t in ${H2//,/ }; do echo -n "As_${t}=e0/ad/As/$t "; done); S2=$(for t in ${H1//,/ }; do echo -n "As_${t}=e0/ad/As/$t "; done)
+  ssh wsp6.minic "cd /scratch/bp && bash e0_serve.sh 4 8363 e0/start1 e0start1 $S1 && bash e0_serve.sh 3 8379 e0/start1 e0start1 $S1 && bash e0_serve.sh 6 8364 e0/start2 e0start2 $S2"
+  for p in 8363 8379 8364; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp6.minic > /dev/null 2>&1 &); done ;;
 sweepserve) # after the sweep: wsp5's sweep adapters to wsp6, all 24 served on wsp6 GPUs 0-1 (8367, 8368) as {arm}_t{t}_lr{lr}
   ssh wsp5.minic "cd /scratch/bp/e0 && tar cf - sw/*/final" | ssh wsp6.minic "cd /scratch/bp/e0 && tar xf -"
   AD=$(for t in $SA; do for arm in C D; do for lr in 1e-5 3e-5 1e-4; do echo -n "${arm}_t${t}_lr${lr}=e0/sw/${arm}_t${t}_lr${lr}/final "; done; done; done)
@@ -81,5 +92,5 @@ serve)     # after sft: LoRA servers on wsp6 GPUs 0-3 (public base + A/A0/B/E ad
   for p in 8361 8362 8363 8364; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp6.minic > /dev/null 2>&1 &); done ;;
 attack)    # one attack process per arm (args: ARM...), Lean on the wsp node + rhbuild, single-threaded checks
   shift; for a in "$@"; do E0_LEAN_HOSTS=${E0_LEAN_HOSTS:-wsp.minic:130,rhbuild.minic:120} E0_LEAN_J=1 LEAN_MEM=16000 nohup python3 scripts/analysis/e0.py attack $a --n 256 --par ${PAR:-24} > $E/attack_$a.log 2>&1 & done ;;
-*) echo "phases: sweepserve sweepattack data sftarms sftstart servebase servearms stoploop sft serve sweep rl attack"; exit 2 ;;
+*) echo "phases: serveas servefull sweepserve sweepattack data sftarms sftstart servebase servearms stoploop sft serve sweep rl attack"; exit 2 ;;
 esac

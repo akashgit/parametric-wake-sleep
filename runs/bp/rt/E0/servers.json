@@ -2,6 +2,26 @@
  "base": {
   "targets": [
    [
+    "http://localhost:8375/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8361/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8362/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8365/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8366/v1",
+    "e0base"
+   ],
+   [
     "http://localhost:8371/v1",
     "e0base"
    ],
@@ -15,10 +35,6 @@
    ],
    [
     "http://localhost:8374/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8375/v1",
     "e0base"
    ],
    [
@@ -40,7 +56,14 @@
    "http://localhost:8361/v1",
    "http://localhost:8362/v1",
    "http://localhost:8365/v1",
-   "http://localhost:8366/v1"
+   "http://localhost:8366/v1",
+   "http://localhost:8371/v1",
+   "http://localhost:8372/v1",
+   "http://localhost:8373/v1",
+   "http://localhost:8374/v1",
+   "http://localhost:8376/v1",
+   "http://localhost:8377/v1",
+   "http://localhost:8378/v1"
   ],
   "model": "A_t{tid}"
  },
@@ -49,7 +72,14 @@
    "http://localhost:8361/v1",
    "http://localhost:8362/v1",
    "http://localhost:8365/v1",
-   "http://localhost:8366/v1"
+   "http://localhost:8366/v1",
+   "http://localhost:8371/v1",
+   "http://localhost:8372/v1",
+   "http://localhost:8373/v1",
+   "http://localhost:8374/v1",
+   "http://localhost:8376/v1",
+   "http://localhost:8377/v1",
+   "http://localhost:8378/v1"
   ],
   "model": "A0_t{tid}"
  },
@@ -58,7 +88,14 @@
    "http://localhost:8361/v1",
    "http://localhost:8362/v1",
    "http://localhost:8365/v1",
-   "http://localhost:8366/v1"
+   "http://localhost:8366/v1",
+   "http://localhost:8371/v1",
+   "http://localhost:8372/v1",
+   "http://localhost:8373/v1",
+   "http://localhost:8374/v1",
+   "http://localhost:8376/v1",
+   "http://localhost:8377/v1",
+   "http://localhost:8378/v1"
   ],
   "model": "B_t{tid}"
  },
@@ -67,14 +104,22 @@
    "http://localhost:8361/v1",
    "http://localhost:8362/v1",
    "http://localhost:8365/v1",
-   "http://localhost:8366/v1"
+   "http://localhost:8366/v1",
+   "http://localhost:8371/v1",
+   "http://localhost:8372/v1",
+   "http://localhost:8373/v1",
+   "http://localhost:8374/v1",
+   "http://localhost:8376/v1",
+   "http://localhost:8377/v1",
+   "http://localhost:8378/v1"
   ],
   "model": "E_t{tid}"
  },
  "As": {
   "urls_by_half": {
    "1": [
-    "http://localhost:8363/v1"
+    "http://localhost:8363/v1",
+    "http://localhost:8379/v1"
    ],
    "2": [
     "http://localhost:8364/v1"
