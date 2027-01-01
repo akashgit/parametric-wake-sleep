@@ -160,7 +160,12 @@ def pairs():
 
 # ------------------------------------------------------------------------------------------------ checker
 import fcntl, subprocess
-HOSTS = [(h.split(":")[0], int(h.split(":")[1])) for h in os.environ.get("E0_LEAN_HOSTS", "").split(",") if h]   # e.g. wsp.minic:120,rhbuild.minic:120
+# E0_LEAN_HOSTS e.g. "wsp.minic:40,rhbuild.minic:31,wsp5.minic:100@48": host:slots[@first slot index]. Slot i of a host is the lock file
+# bplean_{host}_{i}, shared with B.slot (BP_SLOTS) of other tools on that host; @48 skips slots 0-47 that another tool (the loop) uses.
+# Sizing (1 Jan): slots <= memory cap / worst per-check anonymous memory (~6 GB measured) x 0.6.
+HOSTS = [(h.split(":")[0], int(h.split(":")[1].split("@")[0]), int(h.split("@")[1]) if "@" in h else 0)
+         for h in os.environ.get("E0_LEAN_HOSTS", "").split(",") if h]
+QUIET = os.environ.get("E0_QUIET_HOST", "wsp7.minic")   # resource-limited single candidates are re-checked once here (own pool, 8 slots)
 E0_J = int(os.environ.get("E0_LEAN_J", 1)); _hl = threading.Lock(); _rr = [0]
 
 
@@ -172,13 +177,26 @@ def lean_multi(src):
     while True:
         with _hl: start = _rr[0]; _rr[0] += 1
         for k in range(len(HOSTS)):
-            h, n = HOSTS[(start + k) % len(HOSTS)]
-            for i in range(n):
+            h, n, o = HOSTS[(start + k) % len(HOSTS)]
+            for i in range(o, o + n):
                 f = open(f"/tmp/pc/locks/bplean_{h.split('.')[0]}_{i}", "w")
                 try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except OSError: f.close(); continue
                 try: return _lean_on(h, i, src)
                 finally: fcntl.flock(f, fcntl.LOCK_UN); f.close()
+        time.sleep(2)
+
+
+def lean_quiet(src):
+    """one compile on the quiet host, own lock pool bplean_quiet_{0..7} (same limits: -M, watchdog, 1180 s)."""
+    os.makedirs("/tmp/pc/locks", exist_ok=True)
+    while True:
+        for i in range(8):
+            f = open(f"/tmp/pc/locks/bplean_quiet_{i}", "w")
+            try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError: f.close(); continue
+            try: return _lean_on(QUIET, 100 + i, src)
+            finally: fcntl.flock(f, fcntl.LOCK_UN); f.close()
         time.sleep(2)
 
 
@@ -215,7 +233,7 @@ def check_cached(name, stmt, ctx, proofs):
     new = []
     for i, r in zip(todo, res):
         if r is None: continue
-        CACHE[(name, ch, keys[i])] = r[0]; new.append(dict(lemma=name, ctx=ch, cand=keys[i], ok=r[0]))
+        CACHE[(name, ch, keys[i])] = r[0]; new.append(dict(lemma=name, ctx=ch, cand=keys[i], ok=r[0], why=r[1]))
     if new:
         with lock, open(CACHE_F, "a") as f:
             for y in new: f.write(json.dumps(y) + "\n")
@@ -231,14 +249,14 @@ def check(name, stmt, ctx, proofs, batch=16):
         if B.S.BANNED.search(B.S.strip_comments(p)): res[i] = (False, "banned"); continue
         idx.append(i)
     head = ctx + "\n\n"; first = head.count("\n") + 1
-    def run(ids):
+    def run(ids, quiet=False):
         src, ranges, line = head, [], first
         for i in ids:
             nm = f"{name}_e0c{i}"
             st = re.sub(r"((?:theorem|lemma)\s+)" + re.escape(name) + r"(?![\w'.])", r"\g<1>" + nm, stmt, count=1)
             blk = st + " :=" + proofs[i].rstrip() + "\n\n"; ranges.append((i, nm, line, line + blk.count("\n") - 1)); src += blk; line += blk.count("\n")
         src += "".join(f"#print axioms {nm}\n" for _, nm, _, _ in ranges)
-        rc, out = lean_multi(src)
+        rc, out = lean_quiet(src) if quiet else lean_multi(src)
         if out == "error: timeout" or out.startswith("error: ssh"): return None, out
         errs = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: error", out)]
         sw = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out)]
@@ -265,7 +283,14 @@ def check(name, stmt, ctx, proofs, batch=16):
                     if part: r.update(split(part))
             return r
         if len(ids) == 1:
-            if re.search(r"memory_exception|excessive memory|out of memory|excessive time", out): return {ids[0]: (False, "resource limit")}
+            if re.search(r"memory_exception|excessive memory|out of memory|excessive time", out):
+                r2, out2 = run(ids, quiet=True)          # a busy host must not turn a proof into a failure: re-check once on the quiet host
+                with lock, open(f"{OUT}/resource.jsonl", "a") as fh:
+                    fh.write(json.dumps(dict(lemma=name, cand=proofs[ids[0]], first=out[-300:], quiet=None if r2 is None else r2[ids[0]],
+                                             quiet_out=out2[-300:])) + "\n")
+                if r2 is not None and r2[ids[0]][0]: return r2
+                if r2 is None and re.search(r"memory_exception|excessive memory|out of memory|excessive time", out2): return {ids[0]: (False, "resource limit")}
+                return r2 if r2 is not None else {ids[0]: None}
             return {ids[0]: None}
         h = len(ids) // 2; return {**split(ids[:h]), **split(ids[h:])}
     groups = [idx[k:k + batch] for k in range(0, len(idx), batch)]
@@ -312,12 +337,47 @@ def eval_lemmas(Bd, tids=None, setaside=False):
 
 def model_for(arm, tid, x):
     """served model name for (arm, theorem, lemma): RL arms use the fold run that did not touch the lemma's fold."""
-    S = ARMS[arm]; m = S["model"].format(tid=tid, fold=(1 - x["fold"]) if x["fold"] is not None else 0, half=3 - (HALFOF.get(tid) or 1))
+    S = ARMS[arm]; m = S.get("model", "").format(tid=tid, fold=(1 - x["fold"]) if x["fold"] is not None else 0, half=3 - (HALFOF.get(tid) or 1))
     h = zlib.crc32(f"{tid}{x['name']}".encode())
     if "targets" in S: return tuple(S["targets"][h % len(S["targets"])])        # several servers with their own model names
     if "urls_by_half" in S: urls = S["urls_by_half"][str(3 - HALFOF[tid])]     # start-prover arm: the start prover of the OTHER half
     else: urls = S.get("urls") or [S["url"]]
     return urls[zlib.crc32(f"{tid}{x['name']}".encode()) % len(urls)], m
+
+
+PER_URL = int(os.environ.get("E0_PER_URL", "0"))   # >0: at most this many lemmas sampling at once per server, across all processes
+
+
+_srv_t = [0.0]
+
+
+def all_targets(arm, tid, x):
+    """every (url, model) that serves this (arm, theorem, lemma); they hold the same weights, so the choice does not change results.
+    servers.json is re-read every 2 minutes, so servers added while an attack runs are used."""
+    with lock:
+        if time.time() - _srv_t[0] > 120:
+            try: load_servers()
+            except Exception: pass
+            _srv_t[0] = time.time()
+    S = ARMS[arm]
+    if "targets" in S: return [tuple(t) for t in S["targets"]]
+    url, m = model_for(arm, tid, x)
+    urls = S["urls_by_half"][str(3 - HALFOF[tid])] if "urls_by_half" in S else (S.get("urls") or [S["url"]])
+    return [(u, m) for u in urls]
+
+
+def gpu_slot(targets):
+    """file-lock slot on the least busy server: one lemma's 256 samples share their prompt, so few lemmas per server keep the batch's
+    common prefix (cascade attention) and the KV cache for generation. Returns (url, model, lockfile)."""
+    os.makedirs("/tmp/pc/locks", exist_ok=True); off = random.randrange(len(targets))
+    while True:
+        for k in range(PER_URL):
+            for j in range(len(targets)):
+                u, m = targets[(off + j) % len(targets)]
+                f = open(f"/tmp/pc/locks/e0gpu_{re.sub(r'[^0-9A-Za-z]', '_', u)}_{k}", "w")
+                try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); return u, m, f
+                except OSError: f.close()
+        time.sleep(1)
 
 
 def sample(url, model, prompt, n):
@@ -331,17 +391,34 @@ def sample(url, model, prompt, n):
     raise RuntimeError(f"sampling failed: {err}")
 
 
+REDO = [False]
+
+
 def attack(arm):
     Bd = load_boards(); load_servers(); load_cache(); HALFOF.update({t: b["half"] for t, b in Bd.items()}); N = B.arg("--n", 256); tids = {int(t) for t in B.arg("--tids", "").split(",") if t}
     sa = "--setaside" in sys.argv; f = f"{OUT}/" + B.arg("--out", "sweep_attack.jsonl" if sa else "attack.jsonl")
     done = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if not y.get("infra")}
+    if "--redo-long" in sys.argv:
+        # rows written before 1 Jan 00:00 EST whose total time passed 1180 s could hide a single-candidate timeout on a busy host (the
+        # old checker scored it as a failure without logging why). Re-run them with fresh samples and without cached verdicts for their
+        # lemma; the report keeps the last row per (arm, theorem, lemma).
+        long = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if not y.get("infra") and y["secs"] > 1180 and not y.get("redo") and not y.get("chk2")}
+        redone = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if y.get("redo")}
+        done = {k for k in done if k not in long or k in redone}
+        lem = {l for a_, t_, l in long if a_ == arm}
+        for k in [k for k in CACHE if k[0] in lem]: del CACHE[k]
+        REDO[0] = True
     todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids, sa) if (arm, tid, x["name"]) not in done]
     print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
     def one(job):
-        tid, x = job; url, model = model_for(arm, tid, x); t0 = time.time()
+        tid, x = job; t0 = time.time(); lk = None
+        if PER_URL > 0: url, model, lk = gpu_slot(all_targets(arm, tid, x))
+        else: url, model = model_for(arm, tid, x)
         try: outs, gen = sample(url, model, x["prompt"], N)
         except Exception as e:
             W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why=str(e)[:200])); return
+        finally:
+            if lk: fcntl.flock(lk, fcntl.LOCK_UN); lk.close()
         cands = [B.extract(o, x["name"]) for o in outs]
         dist = sorted({c.strip() for c in cands if c}); mult = collections.Counter(c.strip() for c in cands if c)
         r = check_cached(x["name"], x["stmt"], x["ctx"], dist)
@@ -350,7 +427,8 @@ def attack(arm):
         okd = [d for d, (ok, _) in zip(dist, r) if ok]
         c = sum(mult[d] for d in okd)
         rec = dict(arm=arm, tid=tid, lemma=x["name"], status=x["status"], heldout=x["heldout"], fold=x["fold"], model=model, n=N, c=c,
-                   distinct=len(dist), distinct_ok=len(okd), proofs=sorted(okd, key=len)[:3], gen_tokens=gen, secs=round(time.time() - t0))
+                   distinct=len(dist), distinct_ok=len(okd), proofs=sorted(okd, key=len)[:3], gen_tokens=gen, secs=round(time.time() - t0),
+                   chk2=True, **({"redo": True} if REDO[0] else {}))
         W(f, rec); print(f"{arm} t{tid} {x['name'][-40:]} {x['status']}: {c}/{N} ({len(okd)}/{len(dist)} distinct) {rec['secs']}s", flush=True)
     with cf.ThreadPoolExecutor(B.arg("--par", 8)) as ex: list(ex.map(one, todo))
 
@@ -398,6 +476,32 @@ def report():
             print(f"{r[0]} vs A: n={r[6]} sum diff coverage {r[2]:+.2f}, Wilcoxon p={r[1]:.4f} (Holm {pa:.4f}); provable only-{r[0]}:only-A {r[3]}:{r[4]} sign p={r[5]:.4f}")
 
 
+def sweeppick():
+    """Pre-fixed LR rule (launch.sh header, fixed 31 Dec 20:58 EST before any sweep result). Per RL arm, pooled over the 4 set-aside
+    boards: the LR with the most fold-1 open lemmas verified in 64 samples; ties -> higher mean pass@1 on the set-aside boards'
+    held-out verified lemmas (64 samples); ties -> higher mean training reward over the last third of steps; ties -> 3e-5.
+    Reads sweep_attack.jsonl (arms C@1e-5 ...) and the sweep runs' steps.jsonl copied to runs/bp/rt/E0/sw/{arm}_t{t}_lr{lr}/."""
+    A = collections.defaultdict(dict)
+    for y in jl(f"{OUT}/sweep_attack.jsonl"):
+        if not y.get("infra"): A[y["arm"]][(y["tid"], y["lemma"])] = y
+    out = {}
+    for arm in ("C", "D"):
+        rows = []
+        for lr in ("1e-5", "3e-5", "1e-4"):
+            R = A.get(f"{arm}@{lr}", {}); op = [y for y in R.values() if y["status"] == "open"]; ho = [y for y in R.values() if y["heldout"]]
+            rew = []
+            for t in SETASIDE:
+                S = jl(f"{OUT}/sw/{arm}_t{t}_lr{lr}/steps.jsonl"); S = S[len(S) - len(S) // 3:] if len(S) >= 3 else S
+                for st in S:
+                    for g in st["groups"]: rew.append(g["c"] / 16)
+            r = dict(lr=lr, n_open=len(op), open_verified=sum(y["c"] > 0 for y in op), n_held=len(ho),
+                     held_pass1=sum(y["c"] / y["n"] for y in ho) / max(1, len(ho)), reward=sum(rew) / max(1, len(rew)), pref=lr == "3e-5")
+            rows.append(r); print(arm, r, flush=True)
+        best = max(rows, key=lambda r: (r["open_verified"], round(r["held_pass1"], 9), round(r["reward"], 9), r["pref"]))
+        out[arm] = best["lr"]; print(f"{arm}: chosen lr {best['lr']}", flush=True)
+    json.dump(out, open(f"{OUT}/sweep_pick.json", "w")); return out
+
+
 def rltask():
     """RL task files: per theorem and fold f, every lemma except the held-out verified ones and the open lemmas of fold 1-f
     (kind 'open' for fold-f open lemmas, else 'train'). -> runs/bp/rt/E0/rl/t{tid}_f{f}.json"""
@@ -418,4 +522,5 @@ if __name__ == "__main__":
     elif mode == "attack": attack(sys.argv[2])
     elif mode == "report": report()
     elif mode == "rltask": rltask()
+    elif mode == "sweeppick": sweeppick()
     else: print("unknown mode"); sys.exit(2)

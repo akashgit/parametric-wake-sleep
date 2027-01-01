@@ -16,7 +16,7 @@ SA=$(python3 -c "import json; B=json.load(open('$E/boards.json')); print(' '.joi
 case $1 in
 data)      # boards -> pairs -> RL tasks; ship to both GPU hosts
   python3 scripts/analysis/e0.py boards && python3 scripts/analysis/e0.py pairs && python3 scripts/analysis/e0.py rltask
-  for h in wsp5 wsp6; do (cd $E && COPYFILE_DISABLE=1 tar czf - data rl boards.json) | ssh $h.minic "mkdir -p /scratch/bp/e0 && cd /scratch/bp/e0 && rm -rf data rl && tar xzf - 2>/dev/null"; done ;;
+  for h in wsp5 wsp6 wsp7; do (cd $E && COPYFILE_DISABLE=1 tar czf - data rl boards.json) | ssh $h.minic "mkdir -p /scratch/bp/e0 && cd /scratch/bp/e0 && rm -rf data rl && tar xzf - 2>/dev/null"; done ;;
 sft)       # wsp6 GPUs 0-3: A, A0 | B, E | start prover 1 + As on half-2 theorems | start prover 2 + As on half-1 theorems
   ssh wsp6.minic "cd /scratch/bp/e0 && mkdir -p ad && printf '%s\n' \
     '$PY e0_sft.py $M e0/data/A e0/ad/A --files $TIDS && $PY e0_sft.py $M e0/data/A0 e0/ad/A0 --files $TIDS' > job_sft0.sh && printf '%s\n' \
@@ -24,6 +24,21 @@ sft)       # wsp6 GPUs 0-3: A, A0 | B, E | start prover 1 + As on half-2 theorem
     '$PY e0_sft.py $M e0/data/S/half1.jsonl e0/start1 --merge && $PY e0_sft.py e0/start1 e0/data/A e0/ad/As --files $H2' > job_sft2.sh && printf '%s\n' \
     '$PY e0_sft.py $M e0/data/S/half2.jsonl e0/start2 --merge && $PY e0_sft.py e0/start2 e0/data/A e0/ad/As --files $H1' > job_sft3.sh && \
     cd /scratch/bp && for g in 0 1 2 3; do bash e0_run.sh \$g e0/sft_\$g.log bash e0/job_sft\$g.sh; done" ;;
+sftarms)   # wsp7 (8 dedicated H100, added 31 Dec 21:40 EST) GPUs 0-3: one supervised arm per GPU (A | A0 | B | E) over the final
+           # non-set-aside boards; adapters that exist are skipped, so re-running after the last boards are final adds only those
+  ssh wsp7.minic "cd /scratch/bp && mkdir -p e0/ad && g=0 && for a in A A0 B E; do bash e0_run.sh \$g e0/sft_\$a.log $PY e0_sft.py $M e0/data/\$a e0/ad/\$a --files $TIDS; g=\$((g+1)); done" ;;
+sftstart)  # once all 38 boards are final: the two start provers (merged, from public weights on one half's boards) and As adapters on top
+  ssh wsp7.minic "cd /scratch/bp/e0 && printf '%s\n' \
+    '$PY e0_sft.py $M e0/data/S/half1.jsonl e0/start1 --merge && $PY e0_sft.py e0/start1 e0/data/A e0/ad/As --files $H2' > job_st1.sh && printf '%s\n' \
+    '$PY e0_sft.py $M e0/data/S/half2.jsonl e0/start2 --merge && $PY e0_sft.py e0/start2 e0/data/A e0/ad/As --files $H1' > job_st2.sh && \
+    cd /scratch/bp && bash e0_run.sh ${G1:-0} e0/sft_st1.log bash e0/job_st1.sh && bash e0_run.sh ${G2:-1} e0/sft_st2.log bash e0/job_st2.sh" ;;
+servebase) # wsp7 GPUs 4-7: public base (no adapters) as e0base on 8371-8374 for the base arm, so E0 stays off the loop's servers
+  ssh wsp7.minic "cd /scratch/bp && for g in 4 5 6 7; do bash e0_serve.sh \$g 837\$((g-3)) $M e0base; done"
+  for p in 8371 8372 8373 8374; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp7.minic > /dev/null 2>&1 &); done ;;
+servearms) # wsp7 GPUs 0-3 after sftarms: public base + A/A0/B/E adapters of the final non-set-aside boards on 8361, 8362, 8365, 8366
+  AD=$(for a in A A0 B E; do for t in ${TIDS//,/ }; do echo -n "${a}_${t}=e0/ad/$a/$t "; done; done)
+  ssh wsp7.minic "cd /scratch/bp && bash e0_serve.sh 0 8361 $M e0base $AD && bash e0_serve.sh 1 8362 $M e0base $AD && bash e0_serve.sh 2 8365 $M e0base $AD && bash e0_serve.sh 3 8366 $M e0base $AD"
+  for p in 8361 8362 8365 8366; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp7.minic > /dev/null 2>&1 &); done ;;
 sweep)     # RL learning-rate sweep: set-aside boards, fold 0, arms C/D x 3 LRs, 0.5 GPU-h each; queue on wsp5 (8 GPUs) + wsp6 GPUs 4-7
   for h in wsp5 wsp6; do ssh $h.minic "rm -f /scratch/bp/e0/q_sweep /scratch/bp/e0/q_sweep.done"; done
   i=0
@@ -33,16 +48,29 @@ sweep)     # RL learning-rate sweep: set-aside boards, fold 0, arms C/D x 3 LRs,
   done; done; done
   ssh wsp5.minic "cd /scratch/bp && for g in 0 1 2 3 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_sweep > /dev/null 2>&1 < /dev/null & done"
   ssh wsp6.minic "cd /scratch/bp && for g in 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_sweep > /dev/null 2>&1 < /dev/null & done" ;;
-rl)        # main RL: 34 theorems x 2 folds x {C, D} at the chosen LRs (args: LR_C LR_D); same queue layout
-  LRC=$2; LRD=$3; [ -z "$LRD" ] && { echo "usage: rl LR_C LR_D"; exit 2; }
-  for h in wsp5 wsp6; do ssh $h.minic "rm -f /scratch/bp/e0/q_rl /scratch/bp/e0/q_rl.done; mkdir -p /scratch/bp/e0/rlrun"; done
+sweepserve) # after the sweep: wsp5's sweep adapters to wsp6, all 24 served on wsp6 GPUs 0-1 (8367, 8368) as {arm}_t{t}_lr{lr}
+  ssh wsp5.minic "cd /scratch/bp/e0 && tar cf - sw/*/final" | ssh wsp6.minic "cd /scratch/bp/e0 && tar xf -"
+  AD=$(for t in $SA; do for arm in C D; do for lr in 1e-5 3e-5 1e-4; do echo -n "${arm}_t${t}_lr${lr}=e0/sw/${arm}_t${t}_lr${lr}/final "; done; done; done)
+  ssh wsp6.minic "cd /scratch/bp && bash e0_serve.sh 0 8367 $M e0base $AD && bash e0_serve.sh 1 8368 $M e0base $AD"
+  for p in 8367 8368; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp6.minic > /dev/null 2>&1 &); done ;;
+sweepattack) # 64 samples on the set-aside boards' fold-1 open + held-out verified lemmas for each (arm, LR); then e0.py sweeppick
+  for h in wsp5 wsp6; do mkdir -p $E/sw; ssh $h.minic "cd /scratch/bp/e0 && tar cf - sw/*/steps.jsonl" | (cd $E && tar xf -); done
+  for arm in C D; do for lr in 1e-5 3e-5 1e-4; do E0_LEAN_HOSTS=${E0_LEAN_HOSTS:-wsp.minic:130,rhbuild.minic:120} E0_LEAN_J=1 LEAN_MEM=16000 \
+    nohup python3 scripts/analysis/e0.py attack "$arm@$lr" --setaside --n 64 --par 8 > $E/sweepattack_${arm}_$lr.log 2>&1 & done; done ;;
+rl)        # main RL: final non-set-aside theorems x 2 folds x {C, D} at the chosen LRs (args: LR_C LR_D). RL_GPUS="host:g,g host:g..."
+           # lists the free GPUs; jobs are dealt to per-host queues in proportion to their GPUs (rlworkers adds workers later)
+  LRC=$2; LRD=$3; [ -z "$LRD" ] && { echo "usage: rl LR_C LR_D"; exit 2; }; RG=${RL_GPUS:-"wsp5:6 wsp6:0,1,2,5,7"}
+  SLOTS=(); for hg in $RG; do h=${hg%%:*}; gs=${hg#*:}; for g in ${gs//,/ }; do SLOTS+=($h); done; done
+  for h in $(printf '%s\n' "${SLOTS[@]}" | sort -u); do ssh $h.minic "mkdir -p /scratch/bp/e0/rlrun; touch /scratch/bp/e0/q_rl"; done
   i=0
   for t in ${TIDS//,/ }; do t=${t#t}; for f in 0 1; do for arm in C D; do
-    lr=$([ $arm = C ] && echo $LRC || echo $LRD); h=$([ $((i % 3)) -eq 2 ] && echo wsp6 || echo wsp5); i=$((i+1))
+    lr=$([ $arm = C ] && echo $LRC || echo $LRD); h=${SLOTS[$((i % ${#SLOTS[@]}))]}; i=$((i+1))
+    [ -e $E/rlqueued/${arm}_t${t}_f${f} ] && continue; mkdir -p $E/rlqueued; touch $E/rlqueued/${arm}_t${t}_f${f}
     ssh $h.minic "printf 'e0/rlrun/%s.log\t%s\n' ${arm}_t${t}_f${f} 'env LEAN_THREADS=1 $PY e0_rl.py e0/rl/t${t}_f${f}.json e0/rlrun/${arm}_t${t}_f${f} --arm $arm --lr $lr --gpu-hours 0.5 --lean-par 2' >> /scratch/bp/e0/q_rl"
   done; done; done
-  ssh wsp5.minic "cd /scratch/bp && for g in 0 1 2 3 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done"
-  ssh wsp6.minic "cd /scratch/bp && for g in 4 5 6 7; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ;;
+  for hg in $RG; do h=${hg%%:*}; gs=${hg#*:}; ssh $h.minic "cd /scratch/bp && for g in ${gs//,/ }; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ; done ;;
+rlworkers) # add RL queue workers: rlworkers HOST G,G,...   (e.g. after the loop frees its GPUs)
+  ssh $2.minic "cd /scratch/bp && for g in ${3//,/ }; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ;;
 stoploop)  # after the loop: stop its practised/base servers on wsp5 and wsp6 (the public-base servers 8301 on wsp2 and 8307 on wsp3 stay)
   ssh wsp5.minic "bash /scratch/bp/stop_ports.sh 8320 8321 8322 8323 8324 8325 8327"; ssh wsp6.minic "bash /scratch/bp/stop_ports.sh 8332 8336 8343 8360" ;;
 serve)     # after sft: LoRA servers on wsp6 GPUs 0-3 (public base + A/A0/B/E adapters on 8361, 8362; start provers + As on 8363, 8364)
@@ -53,5 +81,5 @@ serve)     # after sft: LoRA servers on wsp6 GPUs 0-3 (public base + A/A0/B/E ad
   for p in 8361 8362 8363 8364; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $p:localhost:$p wsp6.minic > /dev/null 2>&1 &); done ;;
 attack)    # one attack process per arm (args: ARM...), Lean on the wsp node + rhbuild, single-threaded checks
   shift; for a in "$@"; do E0_LEAN_HOSTS=${E0_LEAN_HOSTS:-wsp.minic:130,rhbuild.minic:120} E0_LEAN_J=1 LEAN_MEM=16000 nohup python3 scripts/analysis/e0.py attack $a --n 256 --par ${PAR:-24} > $E/attack_$a.log 2>&1 & done ;;
-*) echo "phases: data stoploop sft serve sweep rl attack"; exit 2 ;;
+*) echo "phases: sweepserve sweepattack data sftarms sftstart servebase servearms stoploop sft serve sweep rl attack"; exit 2 ;;
 esac

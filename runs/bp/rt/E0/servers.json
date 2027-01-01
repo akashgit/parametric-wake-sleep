@@ -1,6 +1,145 @@
-{"base": {"targets": [["http://localhost:8301/v1", "bpbase2w"], ["http://localhost:8307/v1", "bpb3g0"]]},
- "A":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "A_t{tid}"},
- "A0": {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "A0_t{tid}"},
- "B":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "B_t{tid}"},
- "E":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "E_t{tid}"},
- "As": {"urls_by_half": {"1": ["http://localhost:8363/v1"], "2": ["http://localhost:8364/v1"]}, "model": "As_t{tid}"}}
+{
+ "base": {
+  "targets": [
+   [
+    "http://localhost:8371/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8372/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8373/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8374/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8375/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8376/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8377/v1",
+    "e0base"
+   ],
+   [
+    "http://localhost:8378/v1",
+    "e0base"
+   ]
+  ]
+ },
+ "A": {
+  "urls": [
+   "http://localhost:8361/v1",
+   "http://localhost:8362/v1",
+   "http://localhost:8365/v1",
+   "http://localhost:8366/v1"
+  ],
+  "model": "A_t{tid}"
+ },
+ "A0": {
+  "urls": [
+   "http://localhost:8361/v1",
+   "http://localhost:8362/v1",
+   "http://localhost:8365/v1",
+   "http://localhost:8366/v1"
+  ],
+  "model": "A0_t{tid}"
+ },
+ "B": {
+  "urls": [
+   "http://localhost:8361/v1",
+   "http://localhost:8362/v1",
+   "http://localhost:8365/v1",
+   "http://localhost:8366/v1"
+  ],
+  "model": "B_t{tid}"
+ },
+ "E": {
+  "urls": [
+   "http://localhost:8361/v1",
+   "http://localhost:8362/v1",
+   "http://localhost:8365/v1",
+   "http://localhost:8366/v1"
+  ],
+  "model": "E_t{tid}"
+ },
+ "As": {
+  "urls_by_half": {
+   "1": [
+    "http://localhost:8363/v1"
+   ],
+   "2": [
+    "http://localhost:8364/v1"
+   ]
+  },
+  "model": "As_t{tid}"
+ },
+ "C@1e-5": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "C_t{tid}_lr1e-5"
+ },
+ "C@3e-5": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "C_t{tid}_lr3e-5"
+ },
+ "C@1e-4": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "C_t{tid}_lr1e-4"
+ },
+ "D@1e-5": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "D_t{tid}_lr1e-5"
+ },
+ "D@3e-5": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "D_t{tid}_lr3e-5"
+ },
+ "D@1e-4": {
+  "urls": [
+   "http://localhost:8367/v1",
+   "http://localhost:8368/v1",
+   "http://localhost:8369/v1",
+   "http://localhost:8370/v1",
+   "http://localhost:8380/v1"
+  ],
+  "model": "D_t{tid}_lr1e-4"
+ }
+}
