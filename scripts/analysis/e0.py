@@ -488,7 +488,11 @@ def report():
     from scipy.stats import wilcoxon, binomtest
     A = collections.defaultdict(dict)
     for y in jl(f"{OUT}/attack.jsonl"):
-        if not y.get("infra"): A[y["arm"]][(y["tid"], y["lemma"])] = y
+        if y.get("infra"): continue
+        k = (y["tid"], y["lemma"]); old = A[y["arm"]].get(k)
+        if old is not None and "--pool" in sys.argv:        # all rows count: a verified proof from a first pass stays verified after a redo
+            y = dict(y, c=old["c"] + y["c"], n=old["n"] + y["n"], proofs=(old.get("proofs") or []) + (y.get("proofs") or []))
+        A[y["arm"]][k] = y
     arms = [a for a in ("base", "A", "A0", "As", "B", "C", "D", "E", "Aw") if a in A]
     def stat(arm, sel):
         R = [y for k, y in A[arm].items() if sel(y)]
@@ -501,7 +505,7 @@ def report():
         so = stat(a, isopen); sh = stat(a, isheld)
         newp = sum(1 for k, y in A[a].items() if isopen(y) and y["c"] > 0 and k in base and base[k]["c"] == 0)
         nar = [passk(y["n"], y["c"], 256) for k, y in A[a].items() if isheld(y)]
-        mix = [1 - (math.comb(256 - base[k]["c"], 128) / math.comb(256, 128)) * (math.comb(256 - y["c"], 128) / math.comb(256, 128))
+        mix = [1 - (math.comb(base[k]["n"] - base[k]["c"], 128) / math.comb(base[k]["n"], 128)) * (math.comb(y["n"] - y["c"], 128) / math.comb(y["n"], 128))
                for k, y in A[a].items() if isheld(y) and k in base]
         rows.append((a, so, sh, newp, sum(nar) / max(1, len(nar)), sum(mix) / max(1, len(mix))))
         print(f"{a:5s} open n={so['n']:4d} coverage@128 {so['cov']:.3f} pass@1 {so['p1']:.4f} any {so['any']:3d} newly-provable {newp:3d} | "
