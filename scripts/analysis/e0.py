@@ -1,0 +1,348 @@
+"""E0 of the paper (docs/paper/main.tex, Sec. 'E0' and Appendix A): which training objective moves the prover onto open lemmas?
+Mac-side driver: boards -> pairs -> (train on GPU hosts: scripts/remote/e0_sft.py, e0_rl.py) -> attack -> report.
+
+  boards   read the factorized loop's final boards (runs/bp/fps/A/loop): every lemma of every plan with its exact prover prompt
+           (T.step_prompt(lib, c, n, st) with th.ctx(n, allowed), allowed = the final board's verified pieces), its status
+           (open / prover-verified / frontier-verified / pending = prover proof that uses an unproved piece), the verified proofs
+           (<= 3 per lemma), logged failed attempts (<= 2 per round) and a rate estimate npass/n (NOT a pass rate: sampling stopped at
+           the first verified chunk; used only for marginal weighting and NFT's r).
+           Fixed splits (seeded, chosen before any E0 outcome): 4 set-aside boards (learning-rate sweep), the other 34 in two halves
+           (start-prover ablation), open lemmas in two folds per board (RL arms), 10% of prover-verified lemmas held out (narrowing).
+           -> runs/bp/rt/E0/boards.json
+  pairs    training data, one set per theorem and arm -> runs/bp/rt/E0/data/{arm}/t{tid}.jsonl ({prompt, response[, neg, r]}):
+             A   the theorem's own prover-verified pairs (held-out lemmas excluded; near-duplicate statements removed; no pair whose
+                 statement matches an open lemma), marginal weighting (rate <= 1/8: x2; rate >= 1/2: at most 2 pairs) and context
+                 augmentation (p = 0.5: 1-3 verified neighbouring lemmas added to the prompt as facts);
+             A0  A without marginal weighting and context augmentation;
+             E   A + the frontier model's verified lemma proofs on the board (direct proofs, no sub-lemmas), same format;
+             B   A + failed attempts on the training lemmas (neg=1, r = rate estimate), for the NFT loss;
+             S1, S2  start-prover data: the A pairs of every board of half 1 / half 2 (pooled); the ablation 'A from a start prover'
+                 trains theorem t's A adapter on top of the start prover of the OTHER half.
+           -> also runs/bp/rt/E0/pairs.jsonl (one summary row per theorem and arm)
+  check    self-test of the checker on a few verified proofs and failures.
+  attack ARM [--n 256]  256 samples per evaluation lemma (held-out open lemmas + held-out verified lemmas) from ARM's model for that
+           theorem, no stopping at the first success; every distinct candidate checked; -> runs/bp/rt/E0/attack.jsonl
+  report   unbiased pass@1 / pass@128 / coverage, newly provable, narrowing; paired Wilcoxon + sign test vs A, Holm over B-E.
+Checker (stricter than B.check, no confirm-alone step needed): each batch of candidates is compiled once with `#print axioms` for
+every candidate appended at the end of the file; a candidate passes only if its range has no error and no sorry warning AND its
+axioms line exists and lists only propext / Classical.choice / Quot.sound (a candidate that swallows the rest of the file, e.g. by an
+unterminated comment, also swallows the axioms lines, so nothing after it can pass)."""
+import zlib, collections, concurrent.futures as cf, hashlib, json, math, os, random, re, sys, threading, time
+HERE = os.path.dirname(os.path.abspath(__file__))
+_argv = sys.argv; sys.argv = ["fps.py", "e0", "A", "--items", os.path.expanduser("~/frontier-math/wake-sleep/runs/bp/adapt2/main/definitive38.json")]
+import importlib.util
+_spec = importlib.util.spec_from_file_location("fps", os.path.join(HERE, "fps.py")); F = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(F)
+sys.argv = _argv
+B, T = F.B, F.T
+OUT = os.path.join(B.ROOT, "runs/bp/rt/E0"); os.makedirs(f"{OUT}/data", exist_ok=True)
+LOOP = os.path.join(B.ROOT, "runs/bp/fps/A/loop")
+jl = lambda p: [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+lock = threading.Lock()
+STD = {"propext", "Classical.choice", "Quot.sound"}
+ITEMS = {x["tid"]: x for x in json.load(open(os.path.join(B.ROOT, "runs/bp/adapt2/main/definitive38.json")))}
+SEED = 20261231
+SETASIDE = sorted(random.Random(SEED).sample(sorted(ITEMS), 4))
+_rest = [t for t in sorted(ITEMS) if t not in SETASIDE]; random.Random(SEED + 1).shuffle(_rest)
+HALF = {t: (1 if i < len(_rest) // 2 else 2) for i, t in enumerate(_rest)}
+norm = lambda s: re.sub(r"\s+", " ", s).strip()
+body = lambda s: re.sub(r"^.*?\b(lemma|theorem)\s+\S+\s*", "", norm(re.sub(r"/--.*?-/", "", s, flags=re.S)))   # statement without its name
+
+
+def response(stmt, proof): return f"```lean4\n{stmt} :={proof.rstrip()}\n```"
+
+
+# ------------------------------------------------------------------------------------------------ boards
+def boards(final_only=True):
+    st = {y["tid"]: y for y in jl(f"{LOOP}/status.jsonl") if y.get("final")}
+    out = {}
+    for tid in sorted(ITEMS):
+        if final_only and tid not in st: continue
+        if not os.path.exists(f"{LOOP}/trees/{tid}.json"): continue
+        th = F.Theorem("loop", ITEMS[tid]); RS = th.resolve(); allowed = set(RS); lib, tp, t, r = F.tinfo(ITEMS[tid])
+        L = []
+        for n in th.all_nodes():
+            stmt = th.stmt(n); _, c = th.ctx(n, allowed); recs = th.REC.get(n, [])
+            ns, nps = sum(y["n"] for y in recs), sum(y["npass"] for y in recs)
+            opus = [a["proof"] for a in th.tt["asm"].get(n, []) if not a["deps"]]
+            if th.PP.get(n): status = "prover"
+            elif n in RS: status = "frontier" if RS[n][0] == "opus" else "assembled"
+            else: status = "open"
+            fails = []
+            for y in recs:
+                for p, e in y.get("fails", []):
+                    if p and p.strip() not in [f[0].strip() for f in fails]: fails.append((p, e[:300]))
+            L.append(dict(name=n, stmt=stmt, ctx=c, prompt=T.step_prompt(lib, c, n, stmt), status=status, proofs=th.PP.get(n, [])[:3],
+                          opus=opus[:3], fails=fails, n=ns, npass=nps, rate=(nps / ns if ns else None), plan=th.plan_of(n)))
+        rng = random.Random(SEED + tid)
+        pv = [x["name"] for x in L if x["status"] == "prover"]; k = max(1, round(0.1 * len(pv))) if len(pv) >= 5 else 0
+        held = set(rng.sample(sorted(pv), k)) if k else set()
+        op = sorted(x["name"] for x in L if x["status"] == "open"); rng.shuffle(op); fold = {n: i % 2 for i, n in enumerate(op)}
+        for x in L:
+            x["heldout"] = x["name"] in held; x["fold"] = fold.get(x["name"])
+        out[tid] = dict(tid=tid, name=ITEMS[tid]["name"], solved=bool(st.get(tid, {}).get("solved")), setaside=tid in SETASIDE,
+                        half=HALF.get(tid), lemmas=L)
+    json.dump(out, open(f"{OUT}/boards.json", "w"))
+    n = lambda s: sum(x["status"] == s for b in out.values() for x in b["lemmas"])
+    print(f"boards {len(out)} (set aside {SETASIDE}); lemmas {sum(len(b['lemmas']) for b in out.values())}: open {n('open')}, "
+          f"prover {n('prover')} (held out {sum(x['heldout'] for b in out.values() for x in b['lemmas'])}), frontier {n('frontier')}, "
+          f"assembled {n('assembled')}")
+    return out
+
+
+def load_boards(): return {int(k): v for k, v in json.load(open(f"{OUT}/boards.json")).items()}
+
+
+# ------------------------------------------------------------------------------------------------ pairs
+def augment(x, L, rng):
+    """context augmentation: 1-3 verified neighbouring lemmas (not already in the context) added as facts before the target."""
+    nb = [y for y in L if y["status"] in ("prover", "frontier") and not y["heldout"] and y["name"] != x["name"]
+          and not re.search(r"(?<![\w'.])" + re.escape(y["name"]) + r"(?![\w'])", x["ctx"])]
+    if not nb: return None
+    pick = rng.sample(nb, min(len(nb), rng.randint(1, 3)))
+    return x["ctx"] + "\n\n" + "\n\n".join(y["stmt"] + " := by\n  sorry" for y in pick)
+
+
+def theorem_pairs(b, arm, rng):
+    L = b["lemmas"]; lib = F.tinfo(ITEMS[b["tid"]])[0]
+    open_bodies = {body(x["stmt"]) for x in L if x["status"] == "open"}
+    seen, P = set(), []
+    for x in L:
+        if x["heldout"] or body(x["stmt"]) in open_bodies or body(x["stmt"]) in seen: continue
+        srcs = []
+        if x["status"] == "prover": srcs = [("prover", p) for p in x["proofs"]]
+        if arm == "E" and x["opus"] and x["status"] in ("frontier", "assembled", "prover"): srcs += [("frontier", p) for p in x["opus"][:1]]
+        if not srcs: continue
+        seen.add(body(x["stmt"]))
+        own = [s for s in srcs if s[0] == "prover"]; fr = [s for s in srcs if s[0] == "frontier"]
+        reps = 1
+        if arm != "A0" and x["rate"] is not None and own:
+            if x["rate"] >= 0.5: own = own[:2]
+            elif x["rate"] <= 1 / 8: reps = 2
+        for _ in range(reps):
+            for src, p in own + fr:
+                prompt = x["prompt"]
+                if arm != "A0" and rng.random() < 0.5:
+                    c = augment(x, L, rng)
+                    if c: prompt = T.step_prompt(lib, c, x["name"], x["stmt"])
+                P.append(dict(prompt=prompt, response=response(x["stmt"], p), lemma=x["name"], src=src))
+        if arm == "B" and x["status"] == "prover" and x["rate"] is not None:
+            r = min(max(x["rate"], 0.02), 0.98)
+            for p, e in x["fails"]:
+                P.append(dict(prompt=x["prompt"], response=response(x["stmt"], p), lemma=x["name"], src="fail", neg=1, r=r))
+    return P
+
+
+def pairs():
+    Bd = load_boards(); summ = []
+    for arm in ("A", "A0", "B", "E"):
+        os.makedirs(f"{OUT}/data/{arm}", exist_ok=True)
+        for tid, b in Bd.items():
+            P = theorem_pairs(b, arm, random.Random(SEED + 7 * tid + zlib.crc32(arm.encode()) % 1000))
+            with open(f"{OUT}/data/{arm}/t{tid}.jsonl", "w") as f:
+                for p in P: f.write(json.dumps(p) + "\n")
+            summ.append(dict(arm=arm, tid=tid, pairs=len(P), lemmas=len({p["lemma"] for p in P}), neg=sum(p.get("neg", 0) for p in P),
+                             frontier=sum(p["src"] == "frontier" for p in P)))
+    os.makedirs(f"{OUT}/data/S", exist_ok=True)
+    for h in (1, 2):
+        P = [p for tid, b in Bd.items() if b["half"] == h for p in jl(f"{OUT}/data/A/t{tid}.jsonl")]
+        with open(f"{OUT}/data/S/half{h}.jsonl", "w") as f:
+            for p in P: f.write(json.dumps(p) + "\n")
+        summ.append(dict(arm=f"S{h}", tid=None, pairs=len(P), boards=sorted(t for t, b in Bd.items() if b["half"] == h)))
+    with open(f"{OUT}/pairs.jsonl", "w") as f:
+        for s in summ: f.write(json.dumps(s) + "\n")
+    for arm in ("A", "A0", "B", "E"):
+        S = [s for s in summ if s["arm"] == arm]
+        print(f"{arm}: {sum(s['pairs'] for s in S)} pairs over {len(S)} theorems (min {min(s['pairs'] for s in S)}, "
+              f"max {max(s['pairs'] for s in S)}); neg {sum(s['neg'] for s in S)}; frontier {sum(s['frontier'] for s in S)}")
+    for s in summ:
+        if s["arm"] in ("S1", "S2"): print(s["arm"], s["pairs"], "pairs from boards", s["boards"])
+
+
+# ------------------------------------------------------------------------------------------------ checker
+def check(name, stmt, ctx, proofs, batch=16):
+    """-> list of (ok, why) per proof (None = unchecked). Batches compiled once with #print axioms per candidate."""
+    res = [(False, "none")] * len(proofs); idx = []
+    for i, p in enumerate(proofs):
+        if p is None: continue
+        if B.S.BANNED.search(B.S.strip_comments(p)): res[i] = (False, "banned"); continue
+        idx.append(i)
+    head = ctx + "\n\n"; first = head.count("\n") + 1
+    def run(ids):
+        src, ranges, line = head, [], first
+        for i in ids:
+            nm = f"{name}_e0c{i}"
+            st = re.sub(r"((?:theorem|lemma)\s+)" + re.escape(name) + r"(?![\w'.])", r"\g<1>" + nm, stmt, count=1)
+            blk = st + " :=" + proofs[i].rstrip() + "\n\n"; ranges.append((i, nm, line, line + blk.count("\n") - 1)); src += blk; line += blk.count("\n")
+        src += "".join(f"#print axioms {nm}\n" for _, nm, _, _ in ranges)
+        rc, out = B.lean(src)
+        if out == "error: timeout" or out.startswith("error: ssh"): return None, out
+        errs = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: error", out)]
+        sw = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out)]
+        ax = {}
+        for n_, a_ in re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", out):
+            ax[n_.split(".")[-1]] = {a.strip() for a in (a_ or "").split(",") if a.strip()}
+        if rc != 0 and not errs: return None, f"lean exited {rc} without errors: " + out[-200:]
+        r = {}
+        for i, nm, a, b in ranges:
+            e = [l for l in errs if a <= l <= b]; s = [l for l in sw if a <= l <= b]
+            if e: r[i] = (False, "error")
+            elif s: r[i] = (False, "sorry")
+            elif nm not in ax: r[i] = (False, "no axioms line")
+            elif ax[nm] - STD: r[i] = (False, f"axioms {sorted(ax[nm] - STD)}")
+            else: r[i] = (True, "")
+        return r, out
+    def split(ids):
+        r, out = run(ids)
+        if r is not None:
+            miss = [i for i in ids if r[i] == (False, "no axioms line")]     # possibly swallowed by an earlier candidate: re-check apart
+            if miss and len(ids) > 1:
+                h = max(1, len(miss) // 2) if len(miss) == len(ids) else len(miss)
+                for part in ([miss[:h], miss[h:]] if h < len(miss) else [miss]):
+                    if part: r.update(split(part))
+            return r
+        if len(ids) == 1:
+            if re.search(r"memory_exception|excessive memory|out of memory|excessive time", out): return {ids[0]: (False, "resource limit")}
+            return {ids[0]: None}
+        h = len(ids) // 2; return {**split(ids[:h]), **split(ids[h:])}
+    groups = [idx[k:k + batch] for k in range(0, len(idx), batch)]
+    if groups:
+        with cf.ThreadPoolExecutor(min(4, len(groups))) as ex:
+            for r in ex.map(split, groups):
+                for i, v in r.items(): res[i] = v
+    return res
+
+
+def selftest():
+    Bd = load_boards(); n = 0
+    for tid, b in Bd.items():
+        for x in b["lemmas"]:
+            if x["status"] == "prover" and x["fails"] and n < 3:
+                n += 1; ps = [x["proofs"][0].rstrip() + "\n\n/-"] + x["proofs"][:2] + [f[0] for f in x["fails"][:2]] + [" by\n  sorry"]
+                r = check(x["name"], x["stmt"], x["ctx"], ps)
+                print(tid, x["name"][-40:], [ok for ok, _ in r], "(expect F, T,T/F.., F,F, F)")
+
+
+# ------------------------------------------------------------------------------------------------ attack
+def passk(n, c, k):
+    if n - c < k: return 1.0
+    return 1.0 - math.comb(n - c, k) / math.comb(n, k)
+
+
+ARMS = {}   # arm -> function(tid, lemma) -> (served model name, url): filled from runs/bp/rt/E0/servers.json
+def load_servers():
+    S = json.load(open(f"{OUT}/servers.json"))
+    for k, v in S.items(): ARMS[k] = v
+    return S
+
+
+def eval_lemmas(Bd, tids=None):
+    for tid, b in Bd.items():
+        if b["setaside"] or (tids and tid not in tids): continue
+        for x in b["lemmas"]:
+            if x["status"] == "open" or x["heldout"]: yield tid, x
+
+
+def model_for(arm, tid, x):
+    """served model name for (arm, theorem, lemma): RL arms use the fold run that did not touch the lemma's fold."""
+    S = ARMS[arm]; m = S["model"].format(tid=tid, fold=(1 - x["fold"]) if x["fold"] is not None else 0)
+    return S["url"], m
+
+
+def sample(url, model, prompt, n):
+    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=6000)).encode()
+    import urllib.request
+    for a in range(10):
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(url + "/chat/completions", body, {"Content-Type": "application/json"}), timeout=3600))
+            return [c["message"]["content"] or "" for c in r["choices"]], (r.get("usage") or {}).get("completion_tokens", 0)
+        except Exception as e: err = e; time.sleep(30)
+    raise RuntimeError(f"sampling failed: {err}")
+
+
+def attack(arm):
+    Bd = load_boards(); load_servers(); N = B.arg("--n", 256); tids = {int(t) for t in B.arg("--tids", "").split(",") if t}
+    f = f"{OUT}/attack.jsonl"; done = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if not y.get("infra")}
+    todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids) if (arm, tid, x["name"]) not in done]
+    print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
+    def one(job):
+        tid, x = job; url, model = model_for(arm, tid, x); t0 = time.time()
+        try: outs, gen = sample(url, model, x["prompt"], N)
+        except Exception as e:
+            W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why=str(e)[:200])); return
+        cands = [B.extract(o, x["name"]) for o in outs]
+        dist = sorted({c.strip() for c in cands if c}); mult = collections.Counter(c.strip() for c in cands if c)
+        r = check(x["name"], x["stmt"], x["ctx"], dist)
+        if any(v is None for v in r):
+            W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why="lean unavailable")); return
+        okd = [d for d, (ok, _) in zip(dist, r) if ok]
+        c = sum(mult[d] for d in okd)
+        rec = dict(arm=arm, tid=tid, lemma=x["name"], status=x["status"], heldout=x["heldout"], fold=x["fold"], model=model, n=N, c=c,
+                   distinct=len(dist), distinct_ok=len(okd), proofs=sorted(okd, key=len)[:3], gen_tokens=gen, secs=round(time.time() - t0))
+        W(f, rec); print(f"{arm} t{tid} {x['name'][-40:]} {x['status']}: {c}/{N} ({len(okd)}/{len(dist)} distinct) {rec['secs']}s", flush=True)
+    with cf.ThreadPoolExecutor(B.arg("--par", 8)) as ex: list(ex.map(one, todo))
+
+
+def W(path, rec):
+    with lock, open(path, "a") as f: f.write(json.dumps(rec) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ report
+def report():
+    from scipy.stats import wilcoxon, binomtest
+    A = collections.defaultdict(dict)
+    for y in jl(f"{OUT}/attack.jsonl"):
+        if not y.get("infra"): A[y["arm"]][(y["tid"], y["lemma"])] = y
+    arms = [a for a in ("base", "A", "A0", "As", "B", "C", "D", "E", "Aw") if a in A]
+    def stat(arm, sel):
+        R = [y for k, y in A[arm].items() if sel(y)]
+        return dict(n=len(R), cov=sum(passk(y["n"], y["c"], 128) for y in R) / max(1, len(R)), p1=sum(y["c"] / y["n"] for y in R) / max(1, len(R)),
+                    any=sum(y["c"] > 0 for y in R))
+    isopen = lambda y: y["status"] == "open"; isheld = lambda y: y["heldout"]
+    base = A.get("base", {})
+    rows = []
+    for a in arms:
+        so = stat(a, isopen); sh = stat(a, isheld)
+        newp = sum(1 for k, y in A[a].items() if isopen(y) and y["c"] > 0 and k in base and base[k]["c"] == 0)
+        nar = [passk(y["n"], y["c"], 256) for k, y in A[a].items() if isheld(y)]
+        mix = [1 - (math.comb(256 - base[k]["c"], 128) / math.comb(256, 128)) * (math.comb(256 - y["c"], 128) / math.comb(256, 128))
+               for k, y in A[a].items() if isheld(y) and k in base]
+        rows.append((a, so, sh, newp, sum(nar) / max(1, len(nar)), sum(mix) / max(1, len(mix))))
+        print(f"{a:5s} open n={so['n']:4d} coverage@128 {so['cov']:.3f} pass@1 {so['p1']:.4f} any {so['any']:3d} newly-provable {newp:3d} | "
+              f"held-out verified n={sh['n']} pass@256 {sum(nar) / max(1, len(nar)):.3f} 1:1 mix {sum(mix) / max(1, len(mix)):.3f}")
+    if "A" in A:
+        ps = []
+        for a in [a for a in ("B", "C", "D", "E") if a in A]:
+            keys = [k for k, y in A[a].items() if isopen(y) and k in A["A"]]
+            x = [passk(256, A[a][k]["c"], 128) for k in keys]; z = [passk(256, A["A"][k]["c"], 128) for k in keys]
+            d = [u - v for u, v in zip(x, z) if abs(u - v) > 1e-12]
+            p = wilcoxon(d).pvalue if len(d) >= 1 else 1.0
+            na = sum(1 for k in keys if A[a][k]["c"] > 0 and A["A"][k]["c"] == 0); nb = sum(1 for k in keys if A[a][k]["c"] == 0 and A["A"][k]["c"] > 0)
+            ps.append((a, p, sum(x) - sum(z), na, nb, binomtest(na, na + nb).pvalue if na + nb else 1.0, len(keys)))
+        ps.sort(key=lambda r: r[1]); m = len(ps); adj = []; run = 0
+        for i, r in enumerate(ps):
+            run = max(run, min(1.0, (m - i) * r[1])); adj.append(run)
+        for r, pa in zip(ps, adj):
+            print(f"{r[0]} vs A: n={r[6]} sum diff coverage {r[2]:+.2f}, Wilcoxon p={r[1]:.4f} (Holm {pa:.4f}); provable only-{r[0]}:only-A {r[3]}:{r[4]} sign p={r[5]:.4f}")
+
+
+def rltask():
+    """RL task files: per theorem and fold f, every lemma except the held-out verified ones and the open lemmas of fold 1-f
+    (kind 'open' for fold-f open lemmas, else 'train'). -> runs/bp/rt/E0/rl/t{tid}_f{f}.json"""
+    Bd = load_boards(); os.makedirs(f"{OUT}/rl", exist_ok=True)
+    for tid, b in Bd.items():
+        for f in (0, 1):
+            L = [dict(name=x["name"], stmt=x["stmt"], ctx=x["ctx"], prompt=x["prompt"], kind="open" if x["status"] == "open" else "train")
+                 for x in b["lemmas"] if not x["heldout"] and not (x["status"] == "open" and x["fold"] != f)]
+            json.dump(dict(tid=tid, fold=f, lemmas=L), open(f"{OUT}/rl/t{tid}_f{f}.json", "w"))
+    print("rl tasks", len(Bd) * 2)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1]
+    if mode == "boards": boards(final_only="--all" not in sys.argv)
+    elif mode == "pairs": pairs()
+    elif mode == "check": selftest()
+    elif mode == "attack": attack(sys.argv[2])
+    elif mode == "report": report()
+    elif mode == "rltask": rltask()
+    else: print("unknown mode"); sys.exit(2)

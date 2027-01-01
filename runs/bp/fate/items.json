@@ -1,0 +1,1297 @@
+[
+{
+"id": "H-1",
+"ds": "H",
+"i": 1,
+"name": "subgroup_normal_index_le_factorial",
+"md5": "5b01132458cc393c55d44622970b3532"
+},
+{
+"id": "H-2",
+"ds": "H",
+"i": 2,
+"name": "not_isSimpleGroup_of_card_eq_56",
+"md5": "889da0fb9c6aeb2f6a1b0530cf9cccdb"
+},
+{
+"id": "H-3",
+"ds": "H",
+"i": 3,
+"name": "not_isSimpleGroup_of_card_eq_3393",
+"md5": "9a851a26e7fb1388241ca923868c1adb"
+},
+{
+"id": "H-4",
+"ds": "H",
+"i": 4,
+"name": "nonempty_mulEquiv_zMod_prod_zMod",
+"md5": "b9d62e0c90b598984227dffb3de5375c"
+},
+{
+"id": "H-5",
+"ds": "H",
+"i": 5,
+"name": "isUnit_one_sub_mul",
+"md5": "67e83aa871f995479834ee4e6ef9aef5"
+},
+{
+"id": "H-6",
+"ds": "H",
+"i": 6,
+"name": "exists_sum_two_squares_iff_mod_three_eq_one",
+"md5": "6d10a46e31cb776a3856fb0d5e4bf6ff"
+},
+{
+"id": "H-7",
+"ds": "H",
+"i": 7,
+"name": "le_centralizer_centralizer_of_centralizer_eq_bot",
+"md5": "3edc7ccce34a01103e17b496f4747946"
+},
+{
+"id": "H-8",
+"ds": "H",
+"i": 8,
+"name": "exists_index_two_of_sylow_two_isCyclic",
+"md5": "816912b043355bd65f342bce08516d81"
+},
+{
+"id": "H-9",
+"ds": "H",
+"i": 9,
+"name": "DihedralGroup.centralizer_eq_bot",
+"md5": "e9fbb50c29f9d59377d600b5f7330e65"
+},
+{
+"id": "H-10",
+"ds": "H",
+"i": 10,
+"name": "three_pow_three_pow_mod_100",
+"md5": "20da3fdf698583bb5b4529c44681d6d9"
+},
+{
+"id": "H-11",
+"ds": "H",
+"i": 11,
+"name": "le_center_of_card_eq_17_of_card_eq_3825",
+"md5": "f28988ff67af6c1551e479dbd1016adf"
+},
+{
+"id": "H-12",
+"ds": "H",
+"i": 12,
+"name": "exists_sl_quot_center_monoidHom_alternatingGroup",
+"md5": "e2c08f1cf70080a61ffcbfc7932582aa"
+},
+{
+"id": "H-13",
+"ds": "H",
+"i": 13,
+"name": "card_sylow_gl_two_eq_add_one",
+"md5": "1e0fe183e48db12d76d3b1906ceec807"
+},
+{
+"id": "H-14",
+"ds": "H",
+"i": 14,
+"name": "pow_eq_zero_of_strictly_upper_triangle",
+"md5": "d0a41c1671ac4353185727d476b4cc75"
+},
+{
+"id": "H-15",
+"ds": "H",
+"i": 15,
+"name": "not_isPrincipalIdealRing_Zsqrtd_neg_five",
+"md5": "8b668e685d949672d32708bd47dd0ff5"
+},
+{
+"id": "H-16",
+"ds": "H",
+"i": 16,
+"name": "span_pow_sub_pow_isPrime_of_coprime",
+"md5": "fb9a73856aa07635db89d24e4c1aeaa8"
+},
+{
+"id": "H-17",
+"ds": "H",
+"i": 17,
+"name": "irreducible_X_pow_p_sub_one_div_X_sub_one",
+"md5": "cc7c955224fe697b256dddaf143c4569"
+},
+{
+"id": "H-18",
+"ds": "H",
+"i": 18,
+"name": "irreducible_pow_two_add_pow_two_sub_one",
+"md5": "eb5f16b24a6d248a4142f2ed371a718c"
+},
+{
+"id": "H-19",
+"ds": "H",
+"i": 19,
+"name": "exists_subgroup_alternatingGroup_mulEquiv",
+"md5": "b7faaece7e9f77a64c790e86fc9dca21"
+},
+{
+"id": "H-20",
+"ds": "H",
+"i": 20,
+"name": "center_eq_commutator_of_pow_three_eq_card",
+"md5": "daf0809e3c877161d2cfa07726eda998"
+},
+{
+"id": "H-21",
+"ds": "H",
+"i": 21,
+"name": "card_addAut_eq_108",
+"md5": "6122d55fe58e14d364f8884476941173"
+},
+{
+"id": "H-22",
+"ds": "H",
+"i": 22,
+"name": "nonempty_mulAut_dihedralGroup_four",
+"md5": "91e9e737ec5ab267154d30a188acba1f"
+},
+{
+"id": "H-23",
+"ds": "H",
+"i": 23,
+"name": "not_isSimpleGroup_of_card_eq_1053",
+"md5": "ef49ebafc23f87bd82afd79727f2d54f"
+},
+{
+"id": "H-24",
+"ds": "H",
+"i": 24,
+"name": "eq_top_of_finiteIndex",
+"md5": "deba3b01f3d671e28bbd140499208476"
+},
+{
+"id": "H-25",
+"ds": "H",
+"i": 25,
+"name": "not_uniqueFactorizationMonoid_adjoin_int",
+"md5": "6624bdcd2f1e2f3b357effae6ccbc567"
+},
+{
+"id": "H-26",
+"ds": "H",
+"i": 26,
+"name": "center_le_or_commutator_le_of_isCoatom",
+"md5": "724b7d46f1e0c0df5732fde956b0fa12"
+},
+{
+"id": "H-27",
+"ds": "H",
+"i": 27,
+"name": "rank_le_of_subalgebra_matrix",
+"md5": "3d56feec39e428a665e34dd48671d2c8"
+},
+{
+"id": "H-28",
+"ds": "H",
+"i": 28,
+"name": "exists_ratFunc_adjoin_eq_top",
+"md5": "d5e0cb616fd2a53d9e3cab3349bb2a3f"
+},
+{
+"id": "H-29",
+"ds": "H",
+"i": 29,
+"name": "exists_nonempty_adjoin_root_X_pow_p_sub_X_sub_C",
+"md5": "befef56b272a8fe3bfef5affce040f7b"
+},
+{
+"id": "H-30",
+"ds": "H",
+"i": 30,
+"name": "nonempty_ringEquiv_adjoin_pow_two_add_seven",
+"md5": "ab7844f7763d103cc7b4a6a776d50bd5"
+},
+{
+"id": "H-31",
+"ds": "H",
+"i": 31,
+"name": "exists_basis_primitiveRoots_iff_squarefree",
+"md5": "2963502a9aebe1fd6e8f86408450e55b"
+},
+{
+"id": "H-32",
+"ds": "H",
+"i": 32,
+"name": "nonempty_galois_mulEquiv_dihedralGroup_four",
+"md5": "f95d889bf1afb36ab2bf401d13e21b69"
+},
+{
+"id": "H-33",
+"ds": "H",
+"i": 33,
+"name": "card_gal_map_eq_eq_factorial",
+"md5": "f22a11fc62b5979810dd8ba4702bcb02"
+},
+{
+"id": "H-34",
+"ds": "H",
+"i": 34,
+"name": "not_irreducible_iff_finrank_lt",
+"md5": "0ce4786fa583ca0270a2ab0004a3a702"
+},
+{
+"id": "H-35",
+"ds": "H",
+"i": 35,
+"name": "isEmpty_adjoinRoot_zMod_four",
+"md5": "53f320f3cd15c6c3f2672a9103aa7ce5"
+},
+{
+"id": "H-36",
+"ds": "H",
+"i": 36,
+"name": "card_intermediateField_splittingField_eq_ten",
+"md5": "adf7b53e501263e78b273167b3d67016"
+},
+{
+"id": "H-37",
+"ds": "H",
+"i": 37,
+"name": "adjoin_add_eq_top_of_fixedField_zpowers",
+"md5": "bcd2c96429922318edf95585e27c9942"
+},
+{
+"id": "H-38",
+"ds": "H",
+"i": 38,
+"name": "exists_pow_p_mem_algebraMap_and_adjoin_eq_top",
+"md5": "995c93a717b93e3cb2e086ee28cc3726"
+},
+{
+"id": "H-39",
+"ds": "H",
+"i": 39,
+"name": "exists_isPrimitiveRoot_and_adjoin_eq_top",
+"md5": "e258b3985a3dbaa83a4a720e32bc35e1"
+},
+{
+"id": "H-40",
+"ds": "H",
+"i": 40,
+"name": "nonempty_gal_mulEquiv_perm_fin_five",
+"md5": "03b06b6300e46f55110bc1ecb9e86bc4"
+},
+{
+"id": "H-41",
+"ds": "H",
+"i": 41,
+"name": "exists_finrank_eq_pow_of_dvd_finrank",
+"md5": "7ce4601bd27a17af396d4b7bf39ffde4"
+},
+{
+"id": "H-42",
+"ds": "H",
+"i": 42,
+"name": "isGalois_adjoin_iff_isSquare",
+"md5": "4e4f1671a65c5857ad04d5ca1d733b45"
+},
+{
+"id": "H-43",
+"ds": "H",
+"i": 43,
+"name": "norm_eq_one_of_mem_rootSet",
+"md5": "eddf9d5888c433179dea04860f2b5fc0"
+},
+{
+"id": "H-44",
+"ds": "H",
+"i": 44,
+"name": "card_monic_and_irreducible_and_natDegree_eq_19",
+"md5": "7a7ffae25d1be1f127545db949e2e03a"
+},
+{
+"id": "H-45",
+"ds": "H",
+"i": 45,
+"name": "finrank_adjoin_dvd_eq_max_natDegree",
+"md5": "b26630624db7bee7d097981ca2025dd7"
+},
+{
+"id": "H-46",
+"ds": "H",
+"i": 46,
+"name": "finrank_dvd_eight_of_add_inv_eq_algebraMap",
+"md5": "2c78f079e0f9f703386b9a6f90e3f95a"
+},
+{
+"id": "H-47",
+"ds": "H",
+"i": 47,
+"name": "not_exists_eq_pow_three_of_pow_three_eq_three",
+"md5": "e5ec6f3dd1a4fbbb1ac89395b20d0025"
+},
+{
+"id": "H-48",
+"ds": "H",
+"i": 48,
+"name": "infinite_complex_algEquiv",
+"md5": "4672070c10f867bec9392f391baa1891"
+},
+{
+"id": "H-49",
+"ds": "H",
+"i": 49,
+"name": "exists_algHom_complex_injective",
+"md5": "e4e857721f4dfbf7f7025090f717f0eb"
+},
+{
+"id": "H-50",
+"ds": "H",
+"i": 50,
+"name": "not_charZero_mvPolynomial_quot",
+"md5": "3d8fba8b1d8877733d0d8c939c4d3478"
+},
+{
+"id": "H-52",
+"ds": "H",
+"i": 52,
+"name": "isGalois_galoisField_X_pow_iff_modEq_one",
+"md5": "c8d232421541535fe633823588ca36f6"
+},
+{
+"id": "H-53",
+"ds": "H",
+"i": 53,
+"name": "real_algEquiv_eq_one",
+"md5": "10c515d57da719b73ce7cb27dcfe843e"
+},
+{
+"id": "H-54",
+"ds": "H",
+"i": 54,
+"name": "isGalois_galoisField_adjoin_X_pow_four_add_X",
+"md5": "42b93c2f0547f8b319854167514f8fb0"
+},
+{
+"id": "H-55",
+"ds": "H",
+"i": 55,
+"name": "exists_pow_two_eq_algebraMap_and_adjoin_eq_top",
+"md5": "bccfebd6c48c5d0532643346e938015e"
+},
+{
+"id": "H-56",
+"ds": "H",
+"i": 56,
+"name": "cyclotomic_two_mul_eq_cyclotomic_comp_neg",
+"md5": "0818561f433457657ed2ec49417ac21b"
+},
+{
+"id": "H-57",
+"ds": "H",
+"i": 57,
+"name": "exists_isPurelyInseparable_and_bot_lt",
+"md5": "efca522fdfd9380b1729de9b20bb7659"
+},
+{
+"id": "H-58",
+"ds": "H",
+"i": 58,
+"name": "exists_eq_adjoin_and_pow_four_mem_bot_and_not_pow_two_mem_bot",
+"md5": "b1d16a706e720ff742d18911666e6c5b"
+},
+{
+"id": "H-59",
+"ds": "H",
+"i": 59,
+"name": "rootSet_isEmpty_in_splittingField",
+"md5": "97a59073486f22ada863921254612921"
+},
+{
+"id": "H-60",
+"ds": "H",
+"i": 60,
+"name": "isSolvable_X_pow_six_add_gal",
+"md5": "c9532e64c5883b00e619ebf262c084a0"
+},
+{
+"id": "H-61",
+"ds": "H",
+"i": 61,
+"name": "not_irreducible_X_pow_four_add_one",
+"md5": "ecdbd30adcd4f319839c656ce09a1a7a"
+},
+{
+"id": "H-62",
+"ds": "H",
+"i": 62,
+"name": "primitiveRoots_not_empty",
+"md5": "96be2f2ab1ee3f846aee6fa03192d8fa"
+},
+{
+"id": "H-63",
+"ds": "H",
+"i": 63,
+"name": "eval\u2082_algebraMap_ne_two_pow_one_dvd_four",
+"md5": "02ea503e28a00d0fec92343c580570ce"
+},
+{
+"id": "H-64",
+"ds": "H",
+"i": 64,
+"name": "exists_mul_eq_map_algebraMap",
+"md5": "5153083fb859c49960d7dfc7dc0d1131"
+},
+{
+"id": "H-65",
+"ds": "H",
+"i": 65,
+"name": "isSquare_discriminant_of_irreducible",
+"md5": "faacb079e30f82456019a8c2a3ebbd8b"
+},
+{
+"id": "H-66",
+"ds": "H",
+"i": 66,
+"name": "not_irreducible_X_pow_two_pow_add_X_add_C_one",
+"md5": "2bf8dcd0430d63fedfa23b9ad003b5db"
+},
+{
+"id": "H-67",
+"ds": "H",
+"i": 67,
+"name": "isPrincipal_of_ideal_tensor_zMod_seven",
+"md5": "083c4839c8d11a4e0f6aaadd91d70aeb"
+},
+{
+"id": "H-68",
+"ds": "H",
+"i": 68,
+"name": "associatedPrimes_quot_span_eq_quot_span_pow",
+"md5": "11c7ab536d2662c7344e57ab973adf53"
+},
+{
+"id": "H-69",
+"ds": "H",
+"i": 69,
+"name": "int_adjoin_range_ne_top",
+"md5": "285ca8002db8043658bb46c956cea876"
+},
+{
+"id": "H-70",
+"ds": "H",
+"i": 70,
+"name": "not_isIntegrallyClosed_adjoinRoot_pow_two_add_four",
+"md5": "6d2fb01594bf6bee64b22c311d193cc2"
+},
+{
+"id": "H-71",
+"ds": "H",
+"i": 71,
+"name": "not_isDedekindRing_mvPolynomial_fin_two",
+"md5": "0760713b8d1d8d0b62b6c9fa709d1417"
+},
+{
+"id": "H-72",
+"ds": "H",
+"i": 72,
+"name": "isNoetherianRing_of_finite_isMaximal_and_mem",
+"md5": "02471cac532d0b942657bfa056c39664"
+},
+{
+"id": "H-73",
+"ds": "H",
+"i": 73,
+"name": "flat_of_noZeroSMulDivisor",
+"md5": "b5a5d18db9c901998eda8ff640a82dfc"
+},
+{
+"id": "H-74",
+"ds": "H",
+"i": 74,
+"name": "noZeroSMulDivisors_of_flat",
+"md5": "c44b657ecf35871fd411dbbeb72ddbee"
+},
+{
+"id": "H-75",
+"ds": "H",
+"i": 75,
+"name": "comap_isMaximal_of_finiteType",
+"md5": "1ab4d41b4bd45597f85801ef782ab272"
+},
+{
+"id": "H-76",
+"ds": "H",
+"i": 76,
+"name": "projective_of_noZeroSMulDivisor",
+"md5": "8bb2ca3b46aaa88f00d03399819d8acb"
+},
+{
+"id": "H-77",
+"ds": "H",
+"i": 77,
+"name": "exists_isMaximal_atPrime_of_bijective",
+"md5": "91eb8102a0e6740a2adcfee2d7f784cd"
+},
+{
+"id": "H-78",
+"ds": "H",
+"i": 78,
+"name": "nilpotent_eq_contraction_nilpotent_of_integral",
+"md5": "cb86cac550ba4c9c742c6822a0abdb74"
+},
+{
+"id": "H-79",
+"ds": "H",
+"i": 79,
+"name": "isPrincipalIdealRing_of_forall_free",
+"md5": "027f6bf702e584b836bc0341011fc45d"
+},
+{
+"id": "H-80",
+"ds": "H",
+"i": 80,
+"name": "mem_polynomial_integral_closure_of_prod_mem_polynomial",
+"md5": "dd9d4285f7eca637df9ff3e30955c03b"
+},
+{
+"id": "H-81",
+"ds": "H",
+"i": 81,
+"name": "not_UFD_of_3_or_4",
+"md5": "874c1bcb34606abe3901dc7b0fc2a529"
+},
+{
+"id": "H-82",
+"ds": "H",
+"i": 82,
+"name": "isPrincipalIdealRing_of_isPrime_ne_bot_isMaximal",
+"md5": "bc47ec1857a23d4291993ccb6dee84e4"
+},
+{
+"id": "H-83",
+"ds": "H",
+"i": 83,
+"name": "flat_iff_noZeroSMulDivisor",
+"md5": "9325d56f8f6396ba065d75b026ee4af1"
+},
+{
+"id": "H-84",
+"ds": "H",
+"i": 84,
+"name": "isPrincipalIdealRing_quot_of_isDedekind",
+"md5": "572d09c9bf89cf0fc4adbdbb368f90b4"
+},
+{
+"id": "H-85",
+"ds": "H",
+"i": 85,
+"name": "nonempty_adicCompletion_adicCompletion_linearEquiv",
+"md5": "d837b0da1b4983631561a39569024faf"
+},
+{
+"id": "H-86",
+"ds": "H",
+"i": 86,
+"name": "finite_iff_surjective_linearMap",
+"md5": "1cdfd046ed8ad956e8b76ec5c9630f82"
+},
+{
+"id": "H-87",
+"ds": "H",
+"i": 87,
+"name": "eq_bot_or_eq_top_of_ringKrullDim_eq_one",
+"md5": "8aa62e1b31ace096a5dd5b4e0defea0f"
+},
+{
+"id": "H-88",
+"ds": "H",
+"i": 88,
+"name": "not_exists_pow_sub_one_mul_pow_sub_one_eq",
+"md5": "132aad23d65c73c253ef860ff47d55ce"
+},
+{
+"id": "H-90",
+"ds": "H",
+"i": 90,
+"name": "not_hasProjectiveDimensionLT_finrank_cotangentSpace",
+"md5": "3bf220da3dd5f047b298cffdb8bef7c8"
+},
+{
+"id": "H-91",
+"ds": "H",
+"i": 91,
+"name": "exists_toSubring_eq_and_ringKrullDim_eq_one",
+"md5": "e01294866f87caf60d7e349ed931d234"
+},
+{
+"id": "H-92",
+"ds": "H",
+"i": 92,
+"name": "exists_factor_principal_ideal",
+"md5": "a12449fa6d9a864f09221e20e831f637"
+},
+{
+"id": "H-94",
+"ds": "H",
+"i": 94,
+"name": "ringKrullDim_quot_annihilator_eq",
+"md5": "8773a8b8be79c15138890cfa34615358"
+},
+{
+"id": "H-95",
+"ds": "H",
+"i": 95,
+"name": "isRegular_ofFn_pow",
+"md5": "b96767750f637b770cd98d936e52454f"
+},
+{
+"id": "H-96",
+"ds": "H",
+"i": 96,
+"name": "inf_eq_span_X_smul_sup_one_sub_X_smul_comap_C",
+"md5": "5a0fe1ce9ad051b4f7cc0f08726f4638"
+},
+{
+"id": "H-97",
+"ds": "H",
+"i": 97,
+"name": "isAlgebraic_sin_pi_div_180",
+"md5": "35924f6adfd0fe6fa5198d1fd60bb790"
+},
+{
+"id": "H-99",
+"ds": "H",
+"i": 99,
+"name": "determinant_eq_zero",
+"md5": "8782fb1305ef5111c6c0f8114688f0db"
+},
+{
+"id": "H-100",
+"ds": "H",
+"i": 100,
+"name": "exists_finite_primeSpectrum_not_isNoetherianRing",
+"md5": "26acb684a18e1ba8dae3d50b8e164039"
+},
+{
+"id": "X-1",
+"ds": "X",
+"i": 1,
+"name": "isPrincipalIdealRing_of_associated_or_associated",
+"md5": "48f71330bdf3cca41177990178424a29"
+},
+{
+"id": "X-2",
+"ds": "X",
+"i": 2,
+"name": "card_minimal_normal_subgroup_le_2",
+"md5": "5c7d6b9915efd2374b1d084fc3cc4b22"
+},
+{
+"id": "X-3",
+"ds": "X",
+"i": 3,
+"name": "exists_leftCoset_rightCoset_representative",
+"md5": "7e93f6f2eda3c7ec6a9d1a71f62181e3"
+},
+{
+"id": "X-4",
+"ds": "X",
+"i": 4,
+"name": "add_one_eq_two_pow_of_sylow_subgroup_not_normal",
+"md5": "7e6cfe44fef77d2192f0b82f9eb79f89"
+},
+{
+"id": "X-5",
+"ds": "X",
+"i": 5,
+"name": "maximal_abelian_normal_subgroup_of_p_group_is_maximal_abelian_subgroup",
+"md5": "10fea68528a7d19b0374c58ad4df4f8c"
+},
+{
+"id": "X-6",
+"ds": "X",
+"i": 6,
+"name": "not_isSimpleGroup_of_card_eq_396",
+"md5": "78f3cbb0229fb7f35fbcf2aa8f9efb68"
+},
+{
+"id": "X-7",
+"ds": "X",
+"i": 7,
+"name": "not_isSimpleGroup_of_card_eq_1785",
+"md5": "df9cf1f98f2bbd7ff52a7481121038c7"
+},
+{
+"id": "X-8",
+"ds": "X",
+"i": 8,
+"name": "quaternionAlgebra_isomorphic_to_matrix_ring_or_quaternion_ring",
+"md5": "d3dbc0e206e042a757e4a2b0413c142d"
+},
+{
+"id": "X-10",
+"ds": "X",
+"i": 10,
+"name": "isPrincipalIdealRing_quot_X_pow_two_plus_Y_pow_two_plus_one",
+"md5": "257b09040f0fd4f9af0ddec09de301de"
+},
+{
+"id": "X-11",
+"ds": "X",
+"i": 11,
+"name": "not_isomorphic_euclideanDomain",
+"md5": "169d99a2b9ff39d080f98cb8e8fb9d01"
+},
+{
+"id": "X-12",
+"ds": "X",
+"i": 12,
+"name": "isPrincipalIdealRing_of_quadratic_integer_19",
+"md5": "a2c1d3fd4af03b36bdd522719d776c04"
+},
+{
+"id": "X-14",
+"ds": "X",
+"i": 14,
+"name": "isomorphic_real_of_fractionRing_isomorphic_real_of_UFD",
+"md5": "f46af960c22d32873326b627e9fc3444"
+},
+{
+"id": "X-15",
+"ds": "X",
+"i": 15,
+"name": "exists_swap_stepwiseQuotient",
+"md5": "f30bb602cc75b2a580d49d23c2a4f7ca"
+},
+{
+"id": "X-16",
+"ds": "X",
+"i": 16,
+"name": "normalClosure_isPExtension_of_isPExtension",
+"md5": "1869caf7cd3abff87842aab598b07fc4"
+},
+{
+"id": "X-17",
+"ds": "X",
+"i": 17,
+"name": "countable_index_of_maximal_subfield_sqrt_2_nmem",
+"md5": "9f684aea5dba8cad73bd4bf0d57d512e"
+},
+{
+"id": "X-18",
+"ds": "X",
+"i": 18,
+"name": "isEmpty_embedding_intermediateField_of_odd_degree_galois",
+"md5": "576e39c0bcd042b25dba1b029979545d"
+},
+{
+"id": "X-19",
+"ds": "X",
+"i": 19,
+"name": "galoisGroup_iso_quaternion_group",
+"md5": "f9604b4eaf9b5344e5650935ec5f3eb1"
+},
+{
+"id": "X-20",
+"ds": "X",
+"i": 20,
+"name": "generated_single_elem_of_degree_le_p",
+"md5": "39fafe2d07d7d43f65b44a734b89c911"
+},
+{
+"id": "X-21",
+"ds": "X",
+"i": 21,
+"name": "intermediateField_rank_eq_ringChar",
+"md5": "47399ed15e2c27de99caab6a6e2da5c6"
+},
+{
+"id": "X-22",
+"ds": "X",
+"i": 22,
+"name": "finite_algebraic_integers_of_finite_module",
+"md5": "1c5319a9dd9316452344c0ca5203fd2f"
+},
+{
+"id": "X-24",
+"ds": "X",
+"i": 24,
+"name": "galoisGroup_iso_of_distinct_primes",
+"md5": "57b3311e8b8ce0636f618f57f3126981"
+},
+{
+"id": "X-25",
+"ds": "X",
+"i": 25,
+"name": "fixedField_eq_algebra_adjoin",
+"md5": "0d35e0041a4b898eef6647940f25bbd7"
+},
+{
+"id": "X-26",
+"ds": "X",
+"i": 26,
+"name": "card_one_or_two_of_finite_closed_subgroup_of_absoluteGaloisGroup",
+"md5": "e84138412d044dc24fe8d275ad79af55"
+},
+{
+"id": "X-27",
+"ds": "X",
+"i": 27,
+"name": "isGalois_and_rank_eq_of_isPrimitiveRoot_sq",
+"md5": "42890dc299dc427b8b87e3666ba4cc57"
+},
+{
+"id": "X-28",
+"ds": "X",
+"i": 28,
+"name": "infinite_conj_of_ne_1_absoluteGaloisGroup",
+"md5": "a18afb34434668a447721c5fbc3db0cc"
+},
+{
+"id": "X-29",
+"ds": "X",
+"i": 29,
+"name": "isClosed_zpowers_iff_isOfFinOrder",
+"md5": "cc134959b7d1dd3d22a102a6404fc124"
+},
+{
+"id": "X-30",
+"ds": "X",
+"i": 30,
+"name": "integrallyClosedIn_of_complement_multiplicatively_closed",
+"md5": "607f6be079170dcdb07bf9805204e073"
+},
+{
+"id": "X-31",
+"ds": "X",
+"i": 31,
+"name": "UFD_of_ge_5",
+"md5": "c6e13fcf3391f1a2e660b7ec1dd1251e"
+},
+{
+"id": "X-32",
+"ds": "X",
+"i": 32,
+"name": "UFD_of_adicCompletion_UFD",
+"md5": "d1a5c4e9394c3202cdac6e4cdfc46e3d"
+},
+{
+"id": "X-33",
+"ds": "X",
+"i": 33,
+"name": "isNoetherianRing_of_fg_of_isNoetherianRing",
+"md5": "be11b777ff4d01c19b334614ec12c440"
+},
+{
+"id": "X-34",
+"ds": "X",
+"i": 34,
+"name": "powerSeries_not_integrallyClosed_of_two_lt_ringKrullDim",
+"md5": "5ba629dedfe51b4b638e4cc371593671"
+},
+{
+"id": "X-35",
+"ds": "X",
+"i": 35,
+"name": "noetherian_of_prime_ideals_fg",
+"md5": "baf580d66609abbf4481f41178962af5"
+},
+{
+"id": "X-36",
+"ds": "X",
+"i": 36,
+"name": "associatedPrimes_hom_eq_support_inter_associatedPrimes",
+"md5": "d5fa5fb8a9283b5bf398c88fe2538c2d"
+},
+{
+"id": "X-37",
+"ds": "X",
+"i": 37,
+"name": "ufd_quotDetSubOne",
+"md5": "09e84b33aa60c7512e43c52d3ccd54c5"
+},
+{
+"id": "X-39",
+"ds": "X",
+"i": 39,
+"name": "finite_primes_lies_over_of_finite_extension",
+"md5": "e8eb5d667f4af6d257d3c86db8ec8d5a"
+},
+{
+"id": "X-40",
+"ds": "X",
+"i": 40,
+"name": "free_of_rank_iff",
+"md5": "2dd46619e3502ff9e02c8ef921d20e6a"
+},
+{
+"id": "X-41",
+"ds": "X",
+"i": 41,
+"name": "isNoetherianRing_and_krullDim_eq_top",
+"md5": "7dc6f5016115f12fd6c800a58e2c299d"
+},
+{
+"id": "X-42",
+"ds": "X",
+"i": 42,
+"name": "nonEmpty_ringEquiv_of_sub_in_cube",
+"md5": "3eda272c17b1b75a8d9fb789bfed0a9d"
+},
+{
+"id": "X-43",
+"ds": "X",
+"i": 43,
+"name": "IsRegularLocalRing.frobenius_flat",
+"md5": "2723bdbed3506458ac14cc826a5f8785"
+},
+{
+"id": "X-44",
+"ds": "X",
+"i": 44,
+"name": "quot_x2_sub_y2_y2_sub_z2_xy_yz_zx_not_global_complete_intersection",
+"md5": "30bae38edd000a5c5fff97dd4f15f69a"
+},
+{
+"id": "X-46",
+"ds": "X",
+"i": 46,
+"name": "module_flat_iff",
+"md5": "77509e54d061f6bfaf3cad276e1c4f98"
+},
+{
+"id": "X-47",
+"ds": "X",
+"i": 47,
+"name": "isEmpty_isomorphism_UFD_of_quotient",
+"md5": "3f1a6652c39d9efa1bb7ca2dbfa0bdf7"
+},
+{
+"id": "X-48",
+"ds": "X",
+"i": 48,
+"name": "isAbsolutelyFlat_iff_principal_ideal_idempotent",
+"md5": "36a3cab60a9fd3f6f8175e3a6a4ab490"
+},
+{
+"id": "X-49",
+"ds": "X",
+"i": 49,
+"name": "principal_ideal_idempotent_iff_fg_ideal_is_direct_summand",
+"md5": "95b8b2623a1643631685714445278ab4"
+},
+{
+"id": "X-50",
+"ds": "X",
+"i": 50,
+"name": "isNoetherianRing_of_isLocalRing_of_field_inj_of_adicComplete_of_maximalIdeal_finite",
+"md5": "18175b5daf4a532f702f727e5a2beb0e"
+},
+{
+"id": "X-51",
+"ds": "X",
+"i": 51,
+"name": "adicCompletion_faithfullyFlat_iff",
+"md5": "b7ac160089bb6deb7908c1bcf746f7c9"
+},
+{
+"id": "X-52",
+"ds": "X",
+"i": 52,
+"name": "generate_unit_ideal_of_quotient",
+"md5": "e3f8c8dd0f9133640ae2a8e5daa43b96"
+},
+{
+"id": "X-53",
+"ds": "X",
+"i": 53,
+"name": "isGorensteinRing_quot_x2_sub_y2_y2_sub_z2_xy_yz_zx",
+"md5": "faf3140092e17b67d63b8fd57a384dc4"
+},
+{
+"id": "X-54",
+"ds": "X",
+"i": 54,
+"name": "not_zero_divisor_of_hausdorff_of_der_eq_one",
+"md5": "96b0c860492c81d2a55d72af93d2f96c"
+},
+{
+"id": "X-55",
+"ds": "X",
+"i": 55,
+"name": "stablyFree_iff_free_of_not_fg",
+"md5": "f04efb9c6422160bd7b478e519d5f632"
+},
+{
+"id": "X-56",
+"ds": "X",
+"i": 56,
+"name": "projective_of_faithfullyFlat_base_change",
+"md5": "7daf626e7d2178b1948db24009cccc30"
+},
+{
+"id": "X-57",
+"ds": "X",
+"i": 57,
+"name": "completely_integrally_closed_polynomial_ring",
+"md5": "f4163221099a7c4ecc12d77e55f23f5b"
+},
+{
+"id": "X-58",
+"ds": "X",
+"i": 58,
+"name": "flat_of_flat_over_quotient",
+"md5": "668850f3556c8c8421a75ba9cb4261f0"
+},
+{
+"id": "X-59",
+"ds": "X",
+"i": 59,
+"name": "exists_unique_valuation_eq",
+"md5": "33e2291855a4cdef966440f5ce7d3580"
+},
+{
+"id": "X-61",
+"ds": "X",
+"i": 61,
+"name": "formallySmooth_of_formallySmooth_quotient",
+"md5": "5a0ceac3ecb20b85c2a0115317cbdca1"
+},
+{
+"id": "X-62",
+"ds": "X",
+"i": 62,
+"name": "adicCompletion_equiv_of_smooth",
+"md5": "0503b9de86bfcafae7ca87ac73b6161e"
+},
+{
+"id": "X-63",
+"ds": "X",
+"i": 63,
+"name": "surjection_of_formally_unramified",
+"md5": "e5df25c623e17cf7652731df700c4c2f"
+},
+{
+"id": "X-64",
+"ds": "X",
+"i": 64,
+"name": "homogeneous_coordinate_ring_not_isCohenMacaulayRing",
+"md5": "e2e74535309eb9487f87fcd0fecd450b"
+},
+{
+"id": "X-65",
+"ds": "X",
+"i": 65,
+"name": "Polynomial.isGorensteinRing",
+"md5": "d367f5d41c60a2442f0d267fff08b6e1"
+},
+{
+"id": "X-66",
+"ds": "X",
+"i": 66,
+"name": "exists_eq_ofList_and_isRegular_of_perm",
+"md5": "62d1962fb294aca98240f53c7e4965b7"
+},
+{
+"id": "X-67",
+"ds": "X",
+"i": 67,
+"name": "isEmpty_mvPowerSeries_tensor_mvPowerSeries_algEquiv",
+"md5": "5becb43777f79c71efc1fec130973404"
+},
+{
+"id": "X-68",
+"ds": "X",
+"i": 68,
+"name": "localization_jacobson_of_one_lt_ringKrullDim",
+"md5": "a9d39bb5160502c39fae8dd81d54f18b"
+},
+{
+"id": "X-69",
+"ds": "X",
+"i": 69,
+"name": "IsRegularLocalRing.regularAtPrime",
+"md5": "ba85034541dcaf7df9a5b8920c6080e2"
+},
+{
+"id": "X-71",
+"ds": "X",
+"i": 71,
+"name": "fixedPoints_isCohenMacaulayRing",
+"md5": "519c8ba7447fc0c9c99a56a6a4052999"
+},
+{
+"id": "X-72",
+"ds": "X",
+"i": 72,
+"name": "isCohenMacaulay_extendScalars_over_mvPolynomial_of_isCohenMacaulay",
+"md5": "dfbfd5a5366d8b03c1a74b18c5ea2a9f"
+},
+{
+"id": "X-73",
+"ds": "X",
+"i": 73,
+"name": "mvPolynomial_quotient_isCohenMacaulayRing_iff",
+"md5": "2e4f8fcd39d731b1bc9a1ad84bf6ad30"
+},
+{
+"id": "X-75",
+"ds": "X",
+"i": 75,
+"name": "gradedAlgebra_isCohenMacaulay_iff_homogeneously_localize",
+"md5": "8ff8e520ce09b0ea7b50e67cf0578ef8"
+},
+{
+"id": "X-76",
+"ds": "X",
+"i": 76,
+"name": "IsCatenary.of_noetherian_ufd_of_dim_le_three",
+"md5": "73b323d7f7ad3db632c3c1b78fe4bb87"
+},
+{
+"id": "X-78",
+"ds": "X",
+"i": 78,
+"name": "IsCohenMacaulayLocalRing.isGorensteinRing_of_ufd",
+"md5": "be9eec048e0e95b64e126fbe7f359987"
+},
+{
+"id": "X-79",
+"ds": "X",
+"i": 79,
+"name": "IsLocalRing.not_isCompleteIntersection.height_not_zero_and_not_one",
+"md5": "7010e0575d468b454f63631b201e47e4"
+},
+{
+"id": "X-80",
+"ds": "X",
+"i": 80,
+"name": "isCohenMacaulayRing_of_dimension_three",
+"md5": "dffce84342c10a88f889597da094083d"
+},
+{
+"id": "X-81",
+"ds": "X",
+"i": 81,
+"name": "generated_by_regular_sequence_iff",
+"md5": "733a395be8e95202a4f63d160e60d74f"
+},
+{
+"id": "X-83",
+"ds": "X",
+"i": 83,
+"name": "IsRegularLocalRing.flat_local_of_regular",
+"md5": "dc9bd3b5c3c1dd53855eedf832dd3b3f"
+},
+{
+"id": "X-84",
+"ds": "X",
+"i": 84,
+"name": "exists_directSum_free_free_of_projective",
+"md5": "b8719f61865aee1932aa247e802266a3"
+},
+{
+"id": "X-85",
+"ds": "X",
+"i": 85,
+"name": "exist_euclideanDomain_not_norm_nat",
+"md5": "a9ada8868288ed4ed92a3ce13cbdb849"
+},
+{
+"id": "X-87",
+"ds": "X",
+"i": 87,
+"name": "exists_polynomial_ringEquiv_isEmpty_ringEquiv",
+"md5": "d09572c81450f6eeedf757038b1c5b5e"
+},
+{
+"id": "X-88",
+"ds": "X",
+"i": 88,
+"name": "quotient_not_UFD",
+"md5": "8fed96cab103317009af788f826b676b"
+},
+{
+"id": "X-89",
+"ds": "X",
+"i": 89,
+"name": "not_isSimpleGroup_of_card_eq_336",
+"md5": "4fee096af0105d1bdaf6576eb6168d28"
+},
+{
+"id": "X-90",
+"ds": "X",
+"i": 90,
+"name": "not_finiteType_inf_algebraMap_range",
+"md5": "460a4e5a27096fcad83094cc4228587f"
+},
+{
+"id": "X-91",
+"ds": "X",
+"i": 91,
+"name": "pic_three_lines",
+"md5": "a522f85659b39e148abd2dcb715caa0f"
+},
+{
+"id": "X-92",
+"ds": "X",
+"i": 92,
+"name": "dimension_sequences_of_one_dimensional_rings",
+"md5": "37650d2b3eea98de8818d58c792a3790"
+},
+{
+"id": "X-93",
+"ds": "X",
+"i": 93,
+"name": "exists_integral_finiteType_not_finiteDimensional",
+"md5": "db57e87e0ab45dedd14adaed265c45da"
+},
+{
+"id": "X-94",
+"ds": "X",
+"i": 94,
+"name": "zeroSet_finite_or_contain_arithmetic_progression",
+"md5": "93e0556c5375fb3bae96d59f360edd18"
+},
+{
+"id": "X-95",
+"ds": "X",
+"i": 95,
+"name": "p_map_ne_p",
+"md5": "d68ede528734d33d3a3ab1001a491010"
+},
+{
+"id": "X-96",
+"ds": "X",
+"i": 96,
+"name": "ratFunc_square_is_poly_of_orbit_contain_infinite_integer",
+"md5": "d1294eeb0a2dda7ba21ce56f391c15b2"
+},
+{
+"id": "X-97",
+"ds": "X",
+"i": 97,
+"name": "exists_point_not_in_zero_set",
+"md5": "d0fbcaa585ee71e75d4c2075c0656509"
+},
+{
+"id": "X-98",
+"ds": "X",
+"i": 98,
+"name": "exists_maximal_ideal_not_in_finite_order",
+"md5": "ecef1f5430d3efdac97c7c50bab7c9a1"
+},
+{
+"id": "X-99",
+"ds": "X",
+"i": 99,
+"name": "equiv_of_aut_equiv",
+"md5": "a16f35beca00ce314a2c1d45a0982401"
+},
+{
+"id": "X-100",
+"ds": "X",
+"i": 100,
+"name": "free_of_countably_generated_projective_of_local_infinite_rank",
+"md5": "b7b62f3644d20855c3f8c0ba4ef8b387"
+}
+]

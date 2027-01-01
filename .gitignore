@@ -82,3 +82,4 @@ runs/bp/ttt/*/data/
 runs/bp/adapt/*/data/
 runs/bp/adapt/*/res.pre_*.jsonl
 runs/bp/adapt/*/opusctrl.pre_*.jsonl
+runs/bp/fate/src/
