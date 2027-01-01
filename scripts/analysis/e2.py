@@ -50,9 +50,9 @@ sys.path.insert(0, HERE); import leanpool
 leanpool.install(B)
 
 D = os.path.join(B.ROOT, "runs/bp/e2", NAME); os.makedirs(D, exist_ok=True); F.D = D
-jl = F.jl; lock = F.lock; W = F.W; log = F.log; THM = F.THM; BudgetStop = F.BudgetStop
+uses = F.uses; jl = F.jl; lock = F.lock; W = F.W; log = F.log; THM = F.THM; BudgetStop = F.BudgetStop
 BUDGET_USD = B.arg("--budget-usd", 8.0); ROUNDS = B.arg("--rounds", 20); N = F.N; CH = F.CH; GPU_CAP = B.arg("--gpu-cap", 6.0)
-PROVER = json.load(open(B.arg("--prover", os.path.join(B.ROOT, "runs/bp/e2/prover.json")))) if MODE in ("L", "trip") else {}
+PROVER = json.load(open(B.arg("--prover", os.path.join(B.ROOT, "runs/bp/e2/prover.json")))) if MODE in ("L", "trip", "fin") else {}
 PDESC = PROVER.get("desc", "a small automated prover (a 7B model)")
 PY = PROVER.get("python", "$HOME/wsp/.venv/bin/python")
 F.over = lambda arm, tid: F.SPENT[(arm, tid)]["cost"] >= BUDGET_USD          # the cap is in frontier dollars
@@ -310,9 +310,46 @@ def families(th):
     return [("base", BASEFAM)] + [(k, ad[k]["keys"]) for k in ("sft", "grpo", "pkpo") if ad.get(k, {}).get("keys")]
 
 
+WIDE = "--narrow" not in sys.argv     # 1 Jan 2027: the prover's prompt is no longer cut to its last 8,000 characters (ledger #46)
+_tok_cache = {}
+
+
+def ntok(prompt):
+    """prompt tokens as the serving vLLM counts them (chat template included)."""
+    h, lst = next(iter(PROVER["serve"].items())); port = lst[0][1]
+    body = json.dumps(dict(model=PROVER.get("served", "e2base"), messages=[{"role": "user", "content": prompt}])).encode()
+    for k in range(5):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(f"http://localhost:{port}/tokenize", body, {"Content-Type": "application/json"}), timeout=60))["count"]
+        except Exception: time.sleep(10)
+    return len(prompt) // 2                                   # conservative fallback (about 3 characters per token in practice)
+
+
+def pprompt(lib, ctx, name, stmt):
+    """the prover's prompt: with WIDE, the full lemma list and the statement always, and as much of the context (file prefix + earlier
+    pieces) as the server's window leaves (max_model_len - max_tokens - 64 tokens), cut from the front; otherwise bpteach's last 8,000 chars."""
+    if not WIDE: return T.step_prompt(lib, ctx, name, stmt)
+    key = hash((lib, ctx, name, stmt))
+    if key in _tok_cache: return _tok_cache[key]
+    tail = "\n\n" + stmt + " := by\n  sorry"; mk = lambda c, l=lib: B.NOCOT.format(name=name, code=l + c + tail)
+    limit = PROVER.get("max_model_len", 16384) - PROVER.get("max_tokens", 6000) - 64
+    if ntok(mk(ctx)) <= limit: out = mk(ctx)
+    else:
+        lo, hi = 0, len(ctx)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if ntok(mk(ctx[-mid:])) <= limit: lo = mid
+            else: hi = mid - 1
+        out = mk(ctx[-lo:] if lo else "")
+        if lo == 0 and ntok(out) > limit:                     # the list alone is too long: cut the list from the front (never the statement)
+            l2 = lib
+            while l2 and ntok(mk("", l2)) > limit: l2 = l2[len(l2) // 8:]
+            out = mk("", l2)
+    _tok_cache[key] = out; return out
+
+
 def attack_one(th, R, name, stmt, ctx, nsamp, halt=None, phase="attack"):
     """sample the mixture in 16-sample chunks until a proof is verified or nsamp samples are used (fps.py's practice_piece)."""
-    lib = tinfo(th.x)[0]; prompt = T.step_prompt(lib, ctx, name, stmt); fams = families(th); t0 = time.time()
+    lib = tinfo(th.x)[0]; prompt = pprompt(lib, ctx, name, stmt); fams = families(th); t0 = time.time()
     with lock: k = _start[0]; _start[0] += 1
     seen, good, fails, used, gen, checks, extra = set(), [], [], 0, 0, 0, 0; by = collections.Counter(); byok = collections.Counter()
     while used < nsamp and not good and not (halt and halt.is_set()):
@@ -401,7 +438,7 @@ def disprove_round(th, R):
         rc, o = B.lean(c + "\n\n" + st + " := by\n  sorry\n")
         if o.startswith("error:"): return n, None                                     # infra: try again next round
         if T.errors_after(o, (c + "\n\n").count("\n") + 1): return n, "bad"          # the negation does not elaborate: skip
-        outs = B.prover(BASEFAM[hash(n) % len(BASEFAM)], T.step_prompt(tinfo(th.x)[0], c, nn, st), 32)
+        outs = B.prover(BASEFAM[hash(n) % len(BASEFAM)], pprompt(tinfo(th.x)[0], c, nn, st), 32)
         gen = (B._puse.last or {}).get("gen", 0); gpu_add(th.arm, th.tid, "sample", gen / GEN_RATE)
         cands = sorted({p.strip() for p in (B.extract(o_, nn) for o_ in outs if o_.strip()) if p})
         if not cands: return n, None
@@ -438,7 +475,8 @@ def plan_code(th, RS):
             for m in tt["order"].get(st_name, []): s.append(line(m))
             s.append(line(st_name))
         s.append(f"-- the theorem via {p['id']}:\n{t['stmt']} :={p['asm'].rstrip()[:1200]}")
-    return lib[-3000:] + tp[-8000:] + "\n\n" + "\n\n".join(s)
+    if "--narrow" in sys.argv: return lib[-3000:] + tp[-8000:] + "\n\n" + "\n\n".join(s)
+    return lib + tp + "\n\n" + "\n\n".join(s)          # 1 Jan 2027: full lists and file prefix (ledger #46)
 
 
 def check_variants(th, n, block, R):
@@ -479,7 +517,7 @@ def last_verdicts(th, R):
 
 def look_again(th, R):
     arm, tid, x = th.arm, th.tid, th.x; thm = T.short(tinfo(x)[2]["name"])
-    RS = th.resolve(); items_ = th.blocking(RS, F.MAXW)
+    RS = th.resolve(); items_ = work_items(th, RS, F.MAXW) if "--narrow" not in sys.argv else th.blocking(RS, F.MAXW)
     head = brief(F.COACH, x).replace("{n}", str(N)).replace("{R}", str(R)).replace("{thm}", thm) + LOOK.replace("{thm}", thm).replace("{R}", str(R))
     prompt = head + "\n\n```lean4\n" + plan_code(th, RS) + "\n```\n\nWORK ITEMS:\n" + ("\n\n".join(f"{k + 1}. `{n}`\n" + F.report_item(th, n, RS) for k, n in enumerate(items_)) or "(none)")
     fb = last_verdicts(th, R)
@@ -727,6 +765,233 @@ def run_trip(x, from_dir, e0_files):
     log(f"=== {arm} t{tid} {x['name'][:40]}: {status['stop']} solved={status['solved']} ${status['spent']['cost']:.2f} GPU {status['gpu_h']} h")
 
 
+# ---------------------------------------------------------------- route closures and work items (1 Jan 2027)
+def leaves(th, RS, p):
+    """the open leaves of plan p's full closure: every unproved piece its assembly needs (p['deps'], including other plans' lemmas),
+    followed down through checked proofs-from-lemmas to the deepest unproved pieces."""
+    out = []
+    def deepest(n, seen):
+        if n in seen or n in RS: return []
+        seen.add(n)
+        if n in th.pend: return [m for d in th.pend[n] for m in deepest(d, seen)]
+        ent = th.tt["asm"].get(n, [])
+        if not ent: return [n]
+        unres = [d for d in ent[-1]["deps"] if d not in RS]
+        return [n] if not unres else [m for d in unres for m in deepest(d, seen)]
+    for s_ in p["deps"]:
+        for m in deepest(s_, set()):
+            if m not in out: out.append(m)
+    return out
+
+
+def nearest_routes(th, RS, k=3):
+    """plans and routes ranked by fewest open leaves over the full closure (ties: more steps proved, then older)."""
+    rk = sorted(((len(leaves(th, RS, p)), -th.progress(p, RS), p["round"], i, p) for i, p in enumerate(th.plans())), key=lambda z: z[:4])
+    return [(p["id"], leaves(th, RS, p)) for *_, p in rk[:k]]
+
+
+def work_items(th, RS, cap):
+    """the look's work items: the nearest route's open leaves first (all of them, even beyond cap), then round-robin as before."""
+    if THM in RS: return []
+    near = nearest_routes(th, RS, 1); first = [n for n in (near[0][1] if near else []) if n not in th.tt.get("refuted", {})]
+    rest = [n for n in th.blocking(RS, cap + len(first)) if n not in first]
+    return first + rest[:max(0, cap - len(first))]
+
+
+# ---------------------------------------------------------------- fin: "finish from the trained lemmas" (approved 1 Jan 2027)
+FIN_FROM = os.path.join(B.ROOT, "runs/bp/e2/trip/T")
+RF = 40      # fin rounds: 41 = first pass, 42 = split, 43 = second pass (names `_r42_k` never meet the trip's rounds 21-32)
+DIRECT = """You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma is an open piece of a plan for the theorem `{thm}`. Below: the lists of statements from the development (available by name), the file up to the theorem, and the whole board of plans (every piece marked PROVED with its proof, or NOT PROVED).
+
+Prove the NOT PROVED lemma `{n}`. In its proof you may use Mathlib, the file's earlier statements, the listed statements, and ONLY these board pieces (they come right before the lemma in the checked file): {avail}. Other board pieces are NOT available when your proof is checked.
+
+Output a line `### ITEM {n}` followed by exactly one ```lean4 code block containing the lemma with its statement unchanged and a complete proof. No `sorry`, `admit`, `native_decide` or new axioms."""
+SPLIT1 = """
+
+This lemma has resisted both the prover (256 samples) and two direct proofs. SPLIT it: write at most 4 NEW smaller lemmas named `{n}_r{R}_1`, `{n}_r{R}_2`, ..., each followed by `:= by sorry`, then `{n}` with its statement unchanged and a complete proof that uses them (and the available pieces). Each new lemma must be TRUE, stated with every hypothesis it needs, and clearly easier than `{n}`; aim for lemmas a 7B prover can do in a few lines. Output `### ITEM {n}` followed by exactly one ```lean4 code block with the new lemmas and `{n}`."""
+FINISH1 = """
+
+Every piece of plan `{pid}` is now PROVED, but its assembly does not compile: {err}
+Write the theorem `{thm}` with its statement unchanged and a complete proof that uses PROVED pieces by name and Mathlib. Output a line `### FINISH` followed by exactly one ```lean4 code block."""
+
+
+def avail(th, n):
+    """names of the board pieces the checker puts before n (fps.Theorem.ctx)."""
+    nd = th.tt["nodes"][n]; p = th.P(nd["plan"]); g = nd["step"]; lst = th.tt["order"].get(g, [])
+    pre = lst if n == g else lst[:lst.index(n)]; facts = p["steps"][:p["steps"].index(g)]
+    if p["kind"] == "route": facts = [m for q in th.plans() if q["id"] != p["id"] for m in q["steps"]] + facts
+    return facts + pre
+
+
+def who(th, n):
+    """which node supplied the proof the board uses for n."""
+    RS = th.resolve()
+    if n not in RS: return "open"
+    src, pf, _ = RS[n]
+    if src != "prover":
+        a = next((a for a in th.tt["asm"].get(n, []) if a["proof"] == pf), {})
+        w = "frontier proof" if a.get("kind") == "prove" else "frontier split, assembled from sub-lemmas" if a.get("kind") == "split" else "assembled"
+        return w + (" (fin)" if a.get("by") == "fin_opus" else f" (round {a.get('round')})")
+    for y in th.REC.get(n, []):
+        if pf in (y.get("proofs") or []):
+            if y.get("carried") == "e0": return "trained E0 prover"
+            if y.get("carried") == "trip": return "trip prover (mixture)"
+            if y.get("carried"): return "loop prover"
+            return "fin prover " + ",".join(f"{k}:{v}" for k, v in (y.get("byok") or {}).items())
+    return "prover"
+
+
+def fin_init(th):
+    if th.tt is not None: return
+    tr = json.load(open(f"{FIN_FROM}/trees/{th.tid}.json")); th.tt = tr; th.tt["fin_from"] = FIN_FROM; th.save()
+    for y in jl(f"{FIN_FROM}/res.jsonl"):
+        if y["tid"] == th.tid: W(f"{th.A}/res.jsonl", dict(y, arm=th.arm, carried=y.get("carried") or "trip"))
+    th.__init__(th.arm, th.x)
+
+
+def fin_direct(th, R, n, k):
+    """one fresh frontier call proving open lemma n directly (uncut board); checked by the trip's item rule (fps.check_item)."""
+    RS = th.resolve(); thm = T.short(tinfo(th.x)[2]["name"]); av = [m for m in avail(th, n)]
+    prompt = (DIRECT.replace("{thm}", thm).replace("{n}", n).replace("{avail}", ", ".join(f"`{m}`" + ("" if m in RS else " (not proved yet: may be used, but then it must be proved too)") for m in av) or "none")
+              + "\n\n```lean4\n" + plan_code(th, RS) + "\n```")
+    o = F.ocall(th.arm, th.tid, "fin_direct", prompt)
+    os.makedirs(f"{th.A}/answers", exist_ok=True); open(f"{th.A}/answers/d{R}_{th.tid}_{T.short(n)}_{k}.txt", "w").write(o)
+    m = re.search(r"###\s*ITEM[^\n]*\n(.*?)(?=###|\Z)", o, re.S); cbs = re.findall(r"```lean4?\n(.*?)```", m.group(1) if m else o, re.S)
+    if not cbs: return dict(ok=False, err="no lean block")
+    kind, proof, lem, deps, err = F.check_item(th, n, cbs[-1], f"{T.short(n)}_r{R}_")
+    if err or lem: return dict(ok=False, err=(err or "introduced new lemmas")[:300])
+    return dict(ok=True, proof=proof, deps=deps)
+
+
+def fin_pass(th, R, todo, label):
+    """(a) the trained mixture, 256 samples (wide window), and (b) 2 fresh direct frontier calls, on every lemma in todo, in parallel."""
+    RS0 = th.resolve(); log_ = []
+    def prov(n):
+        _, c = th.ctx(n); r = attack_one(th, R, n, th.stmt(n), c, 256, phase="fin")
+        if not r.get("infra"): W(f"{th.A}/res.jsonl", dict(arm=th.arm, round=R, tid=th.tid, item=n, alloc=256, **r))
+        return n, "prover", r
+    def opus(nk):
+        n, k = nk
+        try: return n, f"opus{k}", fin_direct(th, R, n, k)
+        except BudgetStop as e: return n, f"opus{k}", dict(ok=False, err="budget: " + str(e)[:100], budget=True)
+    jobs = [n for n in todo if n not in RS0]
+    with cf.ThreadPoolExecutor(max(1, len(jobs))) as ex, cf.ThreadPoolExecutor(4) as eo:   # frontier calls 4 at a time, nearest route first,
+        fs = [ex.submit(prov, n) for n in jobs] + [eo.submit(opus, (n, k)) for n in jobs for k in (1, 2)]   # so the $ cap binds early
+        out = [f.result() for f in fs]
+    th.__init__(th.arm, th.x)
+    for n, src, r in out:
+        if src.startswith("opus") and r.get("ok"):
+            th.tt["asm"].setdefault(n, []).append(dict(round=R, proof=r["proof"], deps=r["deps"], kind="prove", by="fin_opus")); th.save()
+    th.__init__(th.arm, th.x); RS = th.resolve()
+    for n in jobs:
+        pr = next(r for m, s_, r in out if m == n and s_ == "prover"); op = [r for m, s_, r in out if m == n and s_.startswith("opus")]
+        rec = dict(tid=th.tid, round=R, label=label, lemma=n, prover=f"{pr.get('npass')}/{pr.get('n')}", prover_byok=pr.get("byok"),
+                   opus=f"{sum(r.get('ok', False) for r in op)}/{len(op)}", opus_err=[r.get("err") for r in op if not r.get("ok")],
+                   proved_by=("both" if pr.get("npass") and any(r.get("ok") for r in op) else "trained prover" if pr.get("npass") else "frontier" if any(r.get("ok") for r in op) else "none"),
+                   verified_on_board=n in RS)
+        W(f"{th.A}/fin_lemmas.jsonl", rec); log_.append(rec)
+        log(f"FIN t{th.tid} r{R} {label} {n[-45:]}: prover {rec['prover']} {rec['prover_byok'] or ''}, frontier {rec['opus']} -> {rec['proved_by']}")
+    return log_
+
+
+def fin_finish(th, R, routes):
+    """a route whose pieces are all proved but whose assembly does not compile gets one FINISH call."""
+    RS = th.resolve()
+    for pid, _ in routes:
+        p = th.P(pid)
+        if leaves(th, RS, p) or THM in RS and RS[THM][0] == pid: continue
+        head, src, ranges = th.build_src(dict(RS, **{THM: (pid, None, list(p["deps"]))}))
+        rc, o = B.lean(src); errs = T.errors_after(o, head.count("\n") + 1)
+        if not errs: continue
+        thm = T.short(tinfo(th.x)[2]["name"])
+        prompt = brief(F.COACH, th.x).replace("{n}", str(N)).replace("{R}", str(R)).replace("{thm}", thm) + FINISH1.replace("{pid}", pid).replace("{thm}", thm).replace("{err}", errs[0][1][:600]) + \
+                 "\n\n```lean4\n" + plan_code(th, RS) + "\n```"
+        o = F.ocall(th.arm, th.tid, "fin_finish", prompt)
+        cbs = re.findall(r"```lean4?\n(.*?)```", (re.search(r"###\s*FINISH[^\n]*\n(.*?)(?=###|\Z)", o, re.S) or re.match(r"(.*)", o, re.S)).group(1), re.S)
+        if not cbs: continue
+        rt, err = F.check_route(th, cbs[-1], R)
+        if err or rt["lem"]: log(f"FIN t{th.tid} r{R} FINISH on {pid} failed: {(err or 'new lemmas')[:200]}"); continue
+        fid = f"f{R}"
+        while any(q["id"] == fid for q in th.plans()): fid += "b"
+        th.add_plan(fid, "finish", [], rt["proof"], R, deps=rt["deps"]); th.save(); log(f"FIN t{th.tid} r{R} FINISH on {pid} compiled as {fid}")
+
+
+def fin_split(th, R, n):
+    RS = th.resolve(); thm = T.short(tinfo(th.x)[2]["name"]); av = avail(th, n)
+    prompt = (DIRECT.replace("{thm}", thm).replace("{n}", n).replace("{avail}", ", ".join(f"`{m}`" for m in av) or "none") + SPLIT1.replace("{n}", n).replace("{R}", str(R))
+              + "\n\n```lean4\n" + plan_code(th, RS) + "\n```")
+    o = F.ocall(th.arm, th.tid, "fin_split", prompt)
+    open(f"{th.A}/answers/s{R}_{th.tid}_{T.short(n)}.txt", "w").write(o)
+    m = re.search(r"###\s*ITEM[^\n]*\n(.*?)(?=###|\Z)", o, re.S); cbs = re.findall(r"```lean4?\n(.*?)```", m.group(1) if m else o, re.S)
+    if not cbs: return []
+    kind, proof, lem, deps, err = F.check_item(th, n, cbs[-1], f"{T.short(n)}_r{R}_")
+    if err: log(f"FIN t{th.tid} r{R} split of {n[-40:]} failed: {err[:200]}"); return []
+    nd = th.tt["nodes"][n]; g = nd["step"]; lst = th.tt["order"].setdefault(g, [])
+    for l in lem:
+        th.tt["nodes"][l["name"]] = dict(stmt=l["stmt"], plan=nd["plan"], step=g, parent=n, round=R, depth=nd["depth"] + 1)
+        lst.insert(len(lst) if n == g else lst.index(n), l["name"])
+    th.tt["asm"].setdefault(n, []).append(dict(round=R, proof=proof, deps=deps, kind=kind, by="fin_opus")); th.save()
+    log(f"FIN t{th.tid} r{R} split {n[-40:]} into {len(lem)}: {[l['name'][-20:] for l in lem]}")
+    return [l["name"] for l in lem]
+
+
+def run_fin(x):
+    arm = "FIN"; th = F.Theorem(arm, x); tid = x["tid"]
+    if any(y["tid"] == tid and y.get("final") for y in jl(f"{th.A}/status.jsonl")): return
+    status = dict(arm=arm, tid=tid, final=True, solved=False, stop="done")
+    ph = lambda: {(y["round"], y["phase"]) for y in jl(f"{th.A}/phases.jsonl") if y["tid"] == tid}
+    def step(R, phase, fn):
+        if (R, phase + "@done") in ph(): return False
+        fn(); W(f"{th.A}/phases.jsonl", dict(tid=tid, round=R, phase=phase + "@done")); th.__init__(arm, x)
+        return solve_check(th, R, "fin_" + phase)
+    try:
+        fin_init(th); fams = load_fams(th); RS = th.resolve()
+        routes = th.tt.setdefault("fin_routes", nearest_routes(th, RS, 3)); th.save()
+        todo = []
+        for _, L in routes: todo += [n for n in L if n not in todo]
+        log(f"FIN t{tid} start: adapters {fams}; routes {[(p, len(L)) for p, L in routes]}; {len(todo)} open lemmas: {[n[-30:] for n in todo]}")
+        if solve_check(th, RF, "fin_start"): raise StopIteration
+        if step(RF + 1, "pass1", lambda: fin_pass(th, RF + 1, todo, "pass1")): raise StopIteration
+        if step(RF + 1, "finish", lambda: fin_finish(th, RF + 1, routes)): raise StopIteration
+        RS = th.resolve(); still = [n for n in todo if n not in RS]; new = []
+        def splits():
+            with cf.ThreadPoolExecutor(max(1, len(still))) as ex: new.extend(m for L in ex.map(lambda n: fin_split(th, RF + 2, n), still) for m in L)
+            th.tt["fin_new"] = new; th.save()
+        if step(RF + 2, "split", splits): raise StopIteration
+        th.__init__(arm, x); RS = th.resolve(); new = th.tt.get("fin_new", [])
+        routes2 = [(pid, leaves(th, RS, th.P(pid))) for pid, _ in routes]; todo2 = []
+        for _, L in routes2: todo2 += [n for n in L if n not in todo2]
+        if step(RF + 3, "pass2", lambda: fin_pass(th, RF + 3, todo2, "pass2")): raise StopIteration
+        if step(RF + 3, "finish", lambda: fin_finish(th, RF + 3, routes2)): raise StopIteration
+    except StopIteration: status.update(solved=True, stop="solved")
+    except BudgetStop as e:
+        status.update(stop="budget", why=str(e)[:200])
+        if solve_check(th, -1, "fin_final"): status.update(solved=True, stop="solved")
+    th.__init__(arm, x)
+    sol = [y for y in jl(f"{th.A}/solved.jsonl") if y["tid"] == tid and y.get("audit_ok")]
+    if sol:                                                  # which node supplied which piece of the solve
+        RS = th.resolve(); pieces = [n for n in th.all_nodes() if n in RS and uses(n, sol[-1]["src"])]
+        status["pieces"] = {n: who(th, n) for n in pieces}
+    status.update(spent=dict(F.SPENT[(arm, tid)]), gpu_h=round(GPU[(arm, tid)] / 3600, 3)); W(f"{th.A}/status.jsonl", status)
+    log(f"=== FIN t{tid}: {status['stop']} solved={status['solved']} ${status['spent']['cost']:.2f} GPU {status['gpu_h']} h")
+
+
+def fin_queue(I_):
+    """run theorems in the given order as soon as their trip has ended (final status in the trip's T)."""
+    order = [int(t) for t in B.arg("--order", "").split(",") if t] or [x["tid"] for x in I_]; X = {x["tid"]: x for x in I_}
+    q = [t for t in order if t in X]; qlock = threading.Lock()
+    def ended(t): return any(y["tid"] == t and y.get("final") for y in jl(f"{FIN_FROM}/status.jsonl"))
+    def worker():
+        while True:
+            with qlock:
+                if not q: return
+                t = next((t for t in q if ended(t)), None)
+                if t is not None: q.remove(t)
+            if t is None: time.sleep(60); continue
+            run_fin(X[t])
+    with cf.ThreadPoolExecutor(B.arg("--par", 5)) as ex: [f.result() for f in [ex.submit(worker) for _ in range(B.arg("--par", 5))]]
+
+
 # ---------------------------------------------------------------- R: the frontier model alone
 def run_R(x):
     if x.get("kind") != "fate": return F.run_retry(x)
@@ -801,6 +1066,10 @@ if __name__ == "__main__":
         log(f"=== trip on {len(I_)} items, cap ${BUDGET_USD} per theorem, {ROUNDS} rounds, N={N}, prover {PROVER.get('model')}")
         with cf.ThreadPoolExecutor(B.arg("--par", 13)) as ex: list(ex.map(lambda x: run_trip(x, frm, e0f), I_))
         log("=== trip DONE"); sys.exit()
+    if MODE == "fin":
+        setup_servers()
+        log(f"=== fin on {len(I_)} items, cap ${BUDGET_USD} per theorem, order {B.arg('--order', '')}, prover window {'wide' if WIDE else '8,000 chars'}")
+        fin_queue(I_); log("=== fin DONE"); sys.exit()
     if MODE == "R":
         os.makedirs(f"{D}/R", exist_ok=True); done = {y["tid"] for y in jl(f"{D}/R/retry.jsonl")}
         with cf.ThreadPoolExecutor(B.arg("--par", 4)) as ex: list(ex.map(run_R, [x for x in I_ if x["tid"] not in done]))

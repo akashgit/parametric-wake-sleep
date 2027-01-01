@@ -98,24 +98,25 @@ def run():
 
 
 def head_check():
-    """secondary verdict (the look-again rule): the answer compiled after the board's verified pieces WITH their proofs (E1's verified
-    head), no sorry, standard axioms only. The primary verdict uses the prover's own context, where lemmas verified in OTHER plans or
-    routes are not available, although the look-again prompt tells the frontier model that every verified lemma is."""
-    done = {(y["tid"], y["lemma"], y["k"]) for y in E1.jl(HEAD_F)}; heads = {}
+    """secondary verdict for answers that failed the primary check (the look-again prompt's promise that every VERIFIED lemma on the board
+    is available): the answer compiled after the REAL file prefix, preceded by the board's verified lemmas it uses (and their verified
+    dependencies) with their proofs; strict rule (no sorry, no banned token, #print axioms standard only). The primary verdict uses the
+    prover's own context, where lemmas verified in OTHER plans are not available."""
+    done = {(y["tid"], y["lemma"], y["k"]) for y in E1.jl(HEAD_F)}; boards = {}
     for y in E1.jl(RES_F):
-        if y.get("capped") or not y.get("proof") or (y["tid"], y["lemma"], y["k"]) in done: continue
-        if y["tid"] not in heads:
-            th = E1.board(y["tid"]); heads[y["tid"]] = (th, E1.verified_head(th, th.resolve())[0])
-        th, head = heads[y["tid"]]; n = y["lemma"]; nm = n + "_olh"
-        st = re.sub(r"((?:theorem|lemma)\s+)" + re.escape(n) + r"(?![\w'.])", r"\g<1>" + nm, th.stmt(n), count=1)
-        src = head + st + " :=" + y["proof"].rstrip() + "\n\n#print axioms " + nm + "\n"
-        rc, out = B.lean(src); first = head.count("\n") + 1
-        errs = T.errors_after(out, first); sor = re.search(r"declaration uses [`']sorry", out)
-        ax = re.search(r"depends on axioms: \[([^\]]*)\]", out); axs = {a_.strip() for a_ in (ax.group(1).split(",") if ax else []) if a_.strip()}
-        ok = rc == 0 and not errs and not sor and axs <= E1.STD
-        rec = dict(tid=y["tid"], lemma=n, k=y["k"], ok_head=ok, why=("; ".join(e for _, e in errs[:2]) or ("sorry" if sor else "") or (str(sorted(axs - E1.STD)) if axs - E1.STD else ""))[:300])
+        if y.get("capped") or y.get("ok") or not y.get("proof") or (y["tid"], y["lemma"], y["k"]) in done: continue
+        if y["tid"] not in boards: th = E1.board(y["tid"]); boards[y["tid"]] = (th, th.resolve())
+        th, RS = boards[y["tid"]]; n = y["lemma"]; need = [m for m in RS if m != n and E1.uses(m, y["proof"])]; seen = set()
+        while need:
+            m = need.pop()
+            if m in seen or m not in RS: continue
+            seen.add(m); need += [d for d in RS[m][2] if d not in seen]
+        order = [m for m in th.all_nodes() if m in seen]
+        src = "".join(th.stmt(m) + " :=" + RS[m][1].rstrip() + "\n\n" for m in order) + th.stmt(n) + " :=" + y["proof"].rstrip() + "\n"
+        why = ["banned token"] if B.S.BANNED.search(B.S.strip_comments(y["proof"])) else F.compile_check(F.real_head(E1.ITEMS[y["tid"]]), src, [n])
+        rec = dict(tid=y["tid"], lemma=n, k=y["k"], ok_head=not why, uses_verified=order, why="; ".join(why)[:300])
         with open(HEAD_F, "a") as f: f.write(json.dumps(rec) + "\n")
-        print(rec["tid"], n[-40:], y["k"], "head:", ok, rec["why"][:120], flush=True)
+        print(rec["tid"], n[-40:], y["k"], "uses", [m[-25:] for m in order], "head:", rec["ok_head"], rec["why"][:150], flush=True)
 
 
 def all_rows(meta):

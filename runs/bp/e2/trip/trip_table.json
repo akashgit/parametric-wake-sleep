@@ -1,0 +1,562 @@
+{
+ "0": {
+  "trained": [
+   "lastPathKernel_omega_lastPathEdgeDatum_p1_step2_r1_2_r2_2",
+   "lastPathKernel_omega_lastPathEdgeDatum_p2_step2_r1_1_r2_2"
+  ],
+  "trained_proved_on_board": [
+   "lastPathKernel_omega_lastPathEdgeDatum_p1_step2_r1_2_r2_2",
+   "lastPathKernel_omega_lastPathEdgeDatum_p2_step2_r1_1_r2_2"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "e1",
+  "nearest_kind": "route",
+  "nearest_round": 20,
+  "open_leaves": [
+   "lastPathKernel_omega_lastPathEdgeDatum_route20_1"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "lastPathKernel_omega_lastPathEdgeDatum_route20_1": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "2": {
+  "trained": [
+   "exists_conj_modKernel_leftPair_eq_p2_step1"
+  ],
+  "trained_proved_on_board": [
+   "exists_conj_modKernel_leftPair_eq_p2_step1"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "e1",
+  "nearest_kind": "route",
+  "nearest_round": 20,
+  "open_leaves": [
+   "exists_conj_modKernel_leftPair_eq_route20_1",
+   "exists_conj_modKernel_leftPair_eq_route20_2",
+   "exists_conj_modKernel_leftPair_eq_route20_3"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "exists_conj_modKernel_leftPair_eq_route20_1": [
+    "never a work item"
+   ],
+   "exists_conj_modKernel_leftPair_eq_route20_2": [
+    "never a work item"
+   ],
+   "exists_conj_modKernel_leftPair_eq_route20_3": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "budget",
+  "spent": 8.3249,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "4": {
+  "trained": [
+   "exists_equalRankThetaRatio_add_plane_p1_step1_r1_2_r2_2",
+   "exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2"
+  ],
+  "trained_proved_on_board": [
+   "exists_equalRankThetaRatio_add_plane_p1_step1_r1_2_r2_2",
+   "exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "e1",
+  "nearest_kind": "route",
+  "nearest_round": 20,
+  "open_leaves": [
+   "exists_equalRankThetaRatio_add_plane_route20_1"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "exists_equalRankThetaRatio_add_plane_route20_1": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "rounds",
+  "spent": 7.1057,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "14": {
+  "trained": [
+   "apply_eq_zero_of_areMatched_p2_step2_r1_2_r3_1_r4_1"
+  ],
+  "trained_proved_on_board": [
+   "apply_eq_zero_of_areMatched_p2_step2_r1_2_r3_1_r4_1"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "r5",
+  "nearest_kind": "route",
+  "nearest_round": 5,
+  "open_leaves": [
+   "apply_eq_zero_of_areMatched_step3_r1_3"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "apply_eq_zero_of_areMatched_step3_r1_3": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "budget",
+  "spent": 8.0476,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "17": {
+  "trained": [
+   "isPeriodIdentity_p2_step2",
+   "isPeriodIdentity_route4_1"
+  ],
+  "trained_proved_on_board": [
+   "isPeriodIdentity_p2_step2",
+   "isPeriodIdentity_route4_1"
+  ],
+  "used_in_trip_plans": [
+   [
+    "r21",
+    [
+     "isPeriodIdentity_p2_step2"
+    ]
+   ],
+   [
+    "r24",
+    [
+     "isPeriodIdentity_p2_step2"
+    ]
+   ],
+   [
+    "r25",
+    [
+     "isPeriodIdentity_p2_step2"
+    ]
+   ],
+   [
+    "r27",
+    [
+     "isPeriodIdentity_p2_step2"
+    ]
+   ],
+   [
+    "r28",
+    [
+     "isPeriodIdentity_p2_step2"
+    ]
+   ]
+  ],
+  "used_in_trip_asm": [
+   "isPeriodIdentity_p2_step2"
+  ],
+  "in_finish_or_route_text": [
+   "isPeriodIdentity_p2_step2"
+  ],
+  "nearest": "p0",
+  "nearest_kind": "ladder",
+  "nearest_round": 0,
+  "open_leaves": [
+   "isPeriodIdentity_step6"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "isPeriodIdentity_step6": [
+    "r21:skip",
+    "r22:no answer",
+    "r23:skip",
+    "r24:skip",
+    "r25:skip",
+    "r26:skip",
+    "r27:skip",
+    "r28:skip",
+    "r29:skip"
+   ]
+  },
+  "refuted": [],
+  "stop": "budget",
+  "spent": 8.8754,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "18": {
+  "trained": [
+   "gridSpace_subdiag_p1_step3_r3_3",
+   "gridSpace_subdiag_p2_step2_r3_3"
+  ],
+  "trained_proved_on_board": [
+   "gridSpace_subdiag_p1_step3_r3_3",
+   "gridSpace_subdiag_p2_step2_r3_3"
+  ],
+  "used_in_trip_plans": [
+   [
+    "e1",
+    [
+     "gridSpace_subdiag_p2_step2_r3_3"
+    ]
+   ]
+  ],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "p1",
+  "nearest_kind": "plan",
+  "nearest_round": 0,
+  "open_leaves": [
+   "gridSpace_subdiag_p1_step3_r3_1_r4_1",
+   "gridSpace_subdiag_p1_step3_r3_1_r4_2",
+   "gridSpace_subdiag_p1_step3_r3_2"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "gridSpace_subdiag_p1_step3_r3_1_r4_1": [
+    "r21:failed proof",
+    "r22:failed proof",
+    "r23:failed proof",
+    "r24:failed proof",
+    "r25:failed proof",
+    "r26:failed proof",
+    "r27:failed proof",
+    "r28:failed proof",
+    "r29:failed proof",
+    "r30:failed proof",
+    "r31:failed proof",
+    "r32:failed proof"
+   ],
+   "gridSpace_subdiag_p1_step3_r3_1_r4_2": [
+    "never a work item"
+   ],
+   "gridSpace_subdiag_p1_step3_r3_2": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "rounds",
+  "spent": 6.677699999999999,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "19": {
+  "trained": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_p2_step4_r2_1_r3_2_r5_1_r6_2"
+  ],
+  "trained_proved_on_board": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_p2_step4_r2_1_r3_2_r5_1_r6_2"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "r25",
+  "nearest_kind": "route",
+  "nearest_round": 25,
+  "open_leaves": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route20_2",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route20_4",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route25_1",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route25_2"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route20_2": [
+    "never a work item"
+   ],
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route20_4": [
+    "never a work item"
+   ],
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route25_1": [
+    "never a work item"
+   ],
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_route25_2": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "20": {
+  "trained": [
+   "exists_coneIntegrand_eq_smul_p1_step2"
+  ],
+  "trained_proved_on_board": [
+   "exists_coneIntegrand_eq_smul_p1_step2"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "p0",
+  "nearest_kind": "ladder",
+  "nearest_round": 0,
+  "open_leaves": [
+   "exists_coneIntegrand_eq_smul_step1_r1_1_r2_4_r3_3_r5_1_r6_1_r21_1",
+   "exists_coneIntegrand_eq_smul_step2"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "exists_coneIntegrand_eq_smul_step1_r1_1_r2_4_r3_3_r5_1_r6_1_r21_1": [
+    "r22:skip",
+    "r23:failed proof",
+    "r24:failed proof",
+    "r25:failed proof"
+   ],
+   "exists_coneIntegrand_eq_smul_step2": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "24": {
+  "trained": [
+   "pderiv_mem_multiSeriesRing_p2_step4"
+  ],
+  "trained_proved_on_board": [
+   "pderiv_mem_multiSeriesRing_p2_step4"
+  ],
+  "used_in_trip_plans": [
+   [
+    "r24",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r25",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r26",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r27",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r28",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r29",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r30",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ],
+   [
+    "r32",
+    [
+     "pderiv_mem_multiSeriesRing_p2_step4"
+    ]
+   ]
+  ],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [
+   "pderiv_mem_multiSeriesRing_p2_step4"
+  ],
+  "nearest": "r24",
+  "nearest_kind": "route",
+  "nearest_round": 24,
+  "open_leaves": [
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_4"
+  ],
+  "trained_in_nearest_closure": [
+   "pderiv_mem_multiSeriesRing_p2_step4"
+  ],
+  "opus_did": {
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_4": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "rounds",
+  "spent": 8.2923,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "26": {
+  "trained": [
+   "exists_negLogTheta_frobenius_congruence_p1_step4_r2_1_r3_2_r4_1_r6_2_r7_1",
+   "exists_negLogTheta_frobenius_congruence_p2_step3_r2_1_r3_2_r4_1_r6_2_r7_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_1"
+  ],
+  "trained_proved_on_board": [
+   "exists_negLogTheta_frobenius_congruence_p1_step4_r2_1_r3_2_r4_1_r6_2_r7_1",
+   "exists_negLogTheta_frobenius_congruence_p2_step3_r2_1_r3_2_r4_1_r6_2_r7_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_1"
+  ],
+  "used_in_trip_plans": [
+   [
+    "e1",
+    [
+     "exists_negLogTheta_frobenius_congruence_p2_step3_r2_1_r3_2_r4_1_r6_2_r7_1"
+    ]
+   ]
+  ],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "p0",
+  "nearest_kind": "ladder",
+  "nearest_round": 0,
+  "open_leaves": [
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_2_r22_1_r23_1_r25_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_4"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_2_r22_1_r23_1_r25_1": [
+    "r26:failed proof",
+    "r27:failed proof",
+    "r28:failed proof",
+    "r29:failed proof"
+   ],
+   "exists_negLogTheta_frobenius_congruence_step5_r1_4": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "32": {
+  "trained": [
+   "norm_iota_apply_le_one_step1_r2_1_r3_1_r4_2"
+  ],
+  "trained_proved_on_board": [
+   "norm_iota_apply_le_one_step1_r2_1_r3_1_r4_2"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "e1",
+  "nearest_kind": "route",
+  "nearest_round": 20,
+  "open_leaves": [
+   "norm_iota_apply_le_one_route20_1",
+   "norm_iota_apply_le_one_route20_2",
+   "norm_iota_apply_le_one_route20_3"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "norm_iota_apply_le_one_route20_1": [
+    "never a work item"
+   ],
+   "norm_iota_apply_le_one_route20_2": [
+    "never a work item"
+   ],
+   "norm_iota_apply_le_one_route20_3": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "40": {
+  "trained": [
+   "heckeAction_mul_norm_mul_eq_zero_route6_3"
+  ],
+  "trained_proved_on_board": [
+   "heckeAction_mul_norm_mul_eq_zero_route6_3"
+  ],
+  "used_in_trip_plans": [
+   [
+    "r22",
+    [
+     "heckeAction_mul_norm_mul_eq_zero_route6_3"
+    ]
+   ],
+   [
+    "r23",
+    [
+     "heckeAction_mul_norm_mul_eq_zero_route6_3"
+    ]
+   ]
+  ],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [
+   "heckeAction_mul_norm_mul_eq_zero_route6_3"
+  ],
+  "nearest": "p0",
+  "nearest_kind": "ladder",
+  "nearest_round": 0,
+  "open_leaves": [
+   "heckeAction_mul_norm_mul_eq_zero_step2",
+   "heckeAction_mul_norm_mul_eq_zero_step3"
+  ],
+  "trained_in_nearest_closure": [],
+  "opus_did": {
+   "heckeAction_mul_norm_mul_eq_zero_step2": [
+    "never a work item"
+   ],
+   "heckeAction_mul_norm_mul_eq_zero_step3": [
+    "never a work item"
+   ]
+  },
+  "refuted": [],
+  "stop": "running",
+  "spent": null,
+  "solved": false,
+  "in_final_proof": null
+ },
+ "47": {
+  "trained": [
+   "eq_of_complexEmbeddingOf_localChart_eq_p1_step3"
+  ],
+  "trained_proved_on_board": [
+   "eq_of_complexEmbeddingOf_localChart_eq_p1_step3"
+  ],
+  "used_in_trip_plans": [],
+  "used_in_trip_asm": [],
+  "in_finish_or_route_text": [],
+  "nearest": "p1",
+  "nearest_kind": "plan",
+  "nearest_round": 0,
+  "open_leaves": [],
+  "trained_in_nearest_closure": [],
+  "opus_did": {},
+  "refuted": [],
+  "stop": "solved",
+  "spent": 1.6838,
+  "solved": true,
+  "in_final_proof": []
+ }
+}
