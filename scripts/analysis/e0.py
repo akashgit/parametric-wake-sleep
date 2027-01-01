@@ -165,6 +165,20 @@ import fcntl, subprocess
 # Sizing (1 Jan): slots <= memory cap / worst per-check anonymous memory (~6 GB measured) x 0.6.
 HOSTS = [(h.split(":")[0], int(h.split(":")[1].split("@")[0]), int(h.split("@")[1]) if "@" in h else 0)
          for h in os.environ.get("E0_LEAN_HOSTS", "").split(",") if h]
+HOSTS_FILE = os.environ.get("E0_LEAN_HOSTS_FILE", "")   # if set: the same syntax as E0_LEAN_HOSTS in a file, re-read every 60 s
+_hosts_t = [0.0]
+
+
+def _refresh_hosts():
+    if not HOSTS_FILE or time.time() - _hosts_t[0] < 60: return
+    _hosts_t[0] = time.time()
+    try:
+        txt = open(HOSTS_FILE).read().strip()
+        new = [(h.split(":")[0], int(h.split(":")[1].split("@")[0]), int(h.split("@")[1]) if "@" in h else 0) for h in txt.split(",") if h]
+        if new: HOSTS[:] = new
+    except Exception: pass
+
+
 QUIET = os.environ.get("E0_QUIET_HOST", "wsp7.minic")   # resource-limited single candidates are re-checked once here (own pool, 8 slots)
 E0_J = int(os.environ.get("E0_LEAN_J", 1)); _hl = threading.Lock(); _rr = [0]
 
@@ -172,10 +186,11 @@ E0_J = int(os.environ.get("E0_LEAN_J", 1)); _hl = threading.Lock(); _rr = [0]
 def lean_multi(src):
     """B.lean over several Lean hosts (E0_LEAN_HOSTS): take a free slot on any host (own lock pool per host, same files as B.slot),
     compile there with `lean -j E0_LEAN_J`. Falls back to B.lean when E0_LEAN_HOSTS is unset."""
+    with _hl: _refresh_hosts()
     if not HOSTS: return B.lean(src)
     os.makedirs("/tmp/pc/locks", exist_ok=True)
     while True:
-        with _hl: start = _rr[0]; _rr[0] += 1
+        with _hl: _refresh_hosts(); start = _rr[0]; _rr[0] += 1
         for k in range(len(HOSTS)):
             h, n, o = HOSTS[(start + k) % len(HOSTS)]
             for i in range(o, o + n):
@@ -295,7 +310,7 @@ def check(name, stmt, ctx, proofs, batch=16):
         h = len(ids) // 2; return {**split(ids[:h]), **split(ids[h:])}
     groups = [idx[k:k + batch] for k in range(0, len(idx), batch)]
     if groups:
-        with cf.ThreadPoolExecutor(min(4, len(groups))) as ex:
+        with cf.ThreadPoolExecutor(min(int(os.environ.get("E0_GROUPS", 8)), len(groups))) as ex:
             for r in ex.map(split, groups):
                 for i, v in r.items(): res[i] = v
     return res
@@ -362,6 +377,7 @@ def all_targets(arm, tid, x):
     S = ARMS[arm]
     if "targets" in S: return [tuple(t) for t in S["targets"]]
     url, m = model_for(arm, tid, x)
+    if "where" in S: return [(u, m) for u in S["where"][m]]        # adapters served only where they were trained (RL arms)
     urls = S["urls_by_half"][str(3 - HALFOF[tid])] if "urls_by_half" in S else (S.get("urls") or [S["url"]])
     return [(u, m) for u in urls]
 
@@ -409,6 +425,7 @@ def attack(arm):
         for k in [k for k in CACHE if k[0] in lem]: del CACHE[k]
         REDO[0] = True
     todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids, sa) if (arm, tid, x["name"]) not in done]
+    random.Random(f"{arm}{len(todo)}").shuffle(todo)      # interleave theorems, so servers that hold only some adapters stay busy
     print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
     def one(job):
         tid, x = job; t0 = time.time(); lk = None
@@ -460,7 +477,27 @@ def report():
         rows.append((a, so, sh, newp, sum(nar) / max(1, len(nar)), sum(mix) / max(1, len(mix))))
         print(f"{a:5s} open n={so['n']:4d} coverage@128 {so['cov']:.3f} pass@1 {so['p1']:.4f} any {so['any']:3d} newly-provable {newp:3d} | "
               f"held-out verified n={sh['n']} pass@256 {sum(nar) / max(1, len(nar)):.3f} 1:1 mix {sum(mix) / max(1, len(mix)):.3f}")
+    # in-loop yield: distinct open lemmas verified by the arm, in its 256-sample attack or (RL arms) in training rollouts on its own
+    # fold; GPU-hours: training (SFT gpu_log / RL done.json, copied to runs/bp/rt/E0/gpu/) — the attack is equal for every arm
+    Bd = load_boards(); isopen_k = {(t, x["name"]) for t, b in Bd.items() if not b["setaside"] for x in b["lemmas"] if x["status"] == "open"}
+    roll = collections.defaultdict(set)
+    for y in jl(f"{OUT}/rollouts_all.jsonl"):
+        if y.get("kind") == "open" and (y["tid"], y["lemma"]) in isopen_k: roll[y["arm"]].add((y["tid"], y["lemma"]))
+    gpu = collections.defaultdict(float)
+    for y in jl(f"{OUT}/gpu/sft.jsonl"): gpu[y["arm"]] += y.get("gpu_secs", 0) + y.get("merge_secs", 0) / 2
+    for y in jl(f"{OUT}/gpu/rl.jsonl"): gpu[y["arm"]] += y.get("gpu_secs", 0)
+    print("\narm    in-loop yield (distinct open lemmas: attack | rollouts | union)   training GPU-h")
+    for a in arms:
+        att = {k for k, y in A[a].items() if y["status"] == "open" and y["c"] > 0}
+        print(f"{a:5s}  {len(att):3d} | {len(roll.get(a, set())):3d} | {len(att | roll.get(a, set())):3d}   {gpu.get(a, 0) / 3600:.2f}")
     if "A" in A:
+        for a in [a for a in ("A0", "As", "Aw") if a in A]:          # ablations of A / the averaged winner: reported, not in the Holm family
+            keys = [k for k, y in A[a].items() if y["status"] == "open" and k in A["A"]]
+            x = [passk(256, A[a][k]["c"], 128) for k in keys]; z = [passk(256, A["A"][k]["c"], 128) for k in keys]
+            d = [u - v for u, v in zip(x, z) if abs(u - v) > 1e-12]
+            na = sum(1 for k in keys if A[a][k]["c"] > 0 and A["A"][k]["c"] == 0); nb = sum(1 for k in keys if A[a][k]["c"] == 0 and A["A"][k]["c"] > 0)
+            print(f"{a} vs A (ablation): n={len(keys)} sum diff coverage {sum(x) - sum(z):+.2f}, Wilcoxon p={wilcoxon(d).pvalue if d else 1.0:.4f}; "
+                  f"provable only-{a}:only-A {na}:{nb} sign p={binomtest(na, na + nb).pvalue if na + nb else 1.0:.4f}")
         ps = []
         for a in [a for a in ("B", "C", "D", "E") if a in A]:
             keys = [k for k, y in A[a].items() if isopen(y) and k in A["A"]]

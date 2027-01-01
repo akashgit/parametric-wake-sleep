@@ -62,6 +62,54 @@ def power(stratum, N, A, C=5.0, sig=1.0, over=0.4, reps=300):
     return hit / reps, hit_m / reps, solv[0] / reps / N, solv[1] / reps / N
 
 
+# ------------------------------------------------------------------------------------------------ E2 re-power (1 Jan 2027)
+# E2 primary: L vs R, theorems solved within C, pooled over RH-Lean hard and FATE hard, stratified exact test. For paired binary
+# outcomes the Mantel-Haenszel exact conditional test is the exact sign test on all discordant pairs pooled over strata.
+# Per stratum: P(R solves) = pR, P(L solves) = pL, phi = correlation of the two outcomes on the same theorem (shared difficulty).
+def exact_two_sided(x, d):
+    if d == 0: return 1.0
+    lo = sum(math.comb(d, k) for k in range(0, x + 1)) / 2 ** d; hi = sum(math.comb(d, k) for k in range(x, d + 1)) / 2 ** d
+    return min(1.0, 2 * min(lo, hi))
+
+
+def e2_cells(pR, pL, phi):
+    both = pR * pL + phi * math.sqrt(max(pR * (1 - pR) * pL * (1 - pL), 0)); both = min(max(both, max(0.0, pR + pL - 1)), min(pR, pL))
+    return pL - both, pR - both          # P(L only), P(R only)
+
+
+def e2_power(strata, reps=20000, alpha=0.05, seed=0):
+    """strata: list of (n, pR, pL, phi). Power = P(two-sided exact p < alpha and L-only > R-only). Exact over the discordant counts."""
+    rng = random.Random(seed); hit = 0
+    cells = [(n, *e2_cells(pR, pL, phi)) for n, pR, pL, phi in strata]
+    for _ in range(reps):
+        x = y = 0
+        for n, a, b in cells:
+            for _ in range(n):
+                u = rng.random(); x += u < a; y += a <= u < a + b
+        hit += x > y and exact_two_sided(x, x + y) < alpha
+    return hit / reps
+
+
+def e2_main():
+    import itertools, sys
+    S = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None     # optional scenario file written from S0/E0/E1 estimates
+    print("E2 power: L vs R pooled exact test, two-sided alpha 0.05; phi = within-theorem correlation of L and R outcomes")
+    scen = S or {"grid": True}
+    if scen.get("grid"):
+        for pR_rh, pR_f in ((0.08, 0.2), (0.08, 0.4)):
+            for d in (0.0, 0.08, 0.16, 0.24):
+                for n in (25, 50, 75, 100):
+                    pw = e2_power([(n, pR_rh, min(1, pR_rh + d), 0.3), (n, pR_f, min(1, pR_f + d), 0.3)], reps=4000)
+                    print(f"pR RH {pR_rh:.2f} FATE {pR_f:.2f}  L adds {d:+.2f} in both  n per dataset {n:3d}  power {pw:.2f}")
+    for name, st in (S or {}).get("scenarios", {}).items():
+        for n in (25, 50, 75, 100, 150):
+            pw = e2_power([(n, *x) for x in st], reps=4000)
+            print(f"{name:40s} n per dataset {n:3d}  power {pw:.2f}")
+
+
+if __name__ == "__main__" and len(__import__("sys").argv) > 1 and __import__("sys").argv[1] == "e2":
+    e2_main(); raise SystemExit
+
 if __name__ == "__main__":
     random.seed(0)
     print(f"retry attempt cost: mean ${sum(COSTS)/len(COSTS):.3f}, n={len(COSTS)}")

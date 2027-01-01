@@ -2,10 +2,6 @@
  "base": {
   "targets": [
    [
-    "http://localhost:8375/v1",
-    "e0base"
-   ],
-   [
     "http://localhost:8361/v1",
     "e0base"
    ],

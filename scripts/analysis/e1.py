@@ -143,8 +143,8 @@ def prover_attack(lib, c, n, stmt, k=64):
     for j in range(0, k, 16): outs += B.prover(PROVER, prompt, 16)
     cands = sorted({p.strip() for p in (B.extract(o, n) for o in outs) if p})
     if not cands: return None
-    res = []
-    for g in range(0, len(cands), 8): res += B.check(dict(name=n, stmt=stmt), c, cands[g:g + 8])
+    groups = [cands[g:g + 8] for g in range(0, len(cands), 8)]      # groups checked in parallel (same verdicts, less wall time)
+    with cf.ThreadPoolExecutor(len(groups)) as ex: res = [r for rr in ex.map(lambda gr: B.check(dict(name=n, stmt=stmt), c, gr), groups) for r in rr]
     ok = [p for p, (g, _) in zip(cands, res) if g]
     return min(ok, key=len) if ok else None
 
@@ -158,7 +158,7 @@ def look_again(tid, cond, extra):
         y = th.try_solve()
         if y.get("solved"):
             why = audit(th, y["src"], t["name"])
-            rec.update(solved=not why, path="a", audit=why, src=y["src"][:20000]); return rec
+            rec.update(solved=not why, path="a", audit=why, src=y["src"]); return rec
     prompt = LOOKAGAIN.replace("{thm}", thm) + "\n\n```lean4\n" + lib[-8000:] + tp[-12000:] + "\n\n" + render(th, RS, kept)[-30000:] + "\n```"
     hist = ""
     for k in range(2):
@@ -179,7 +179,7 @@ def look_again(tid, cond, extra):
                 if not err:
                     body = head[len(tp) + 1:] + t["stmt"] + " :=" + proof.rstrip() + "\n"; why = audit(th, body, t["name"])
                     used = [n for n in kept if uses(n, proof)]
-                    rec.update(solved=not why, path=("b" if used else "direct"), used=used, audit=why, src=body[:20000], at_call=k + 1)
+                    rec.update(solved=not why, path=("b" if used else "direct"), used=used, audit=why, src=body, at_call=k + 1)
                     if not why: break
                 else: fb.append(f"PROOF did not compile: {err[:1500]}")
         # (C) lemma proofs
@@ -199,7 +199,7 @@ def look_again(tid, cond, extra):
             if F.THM in RS:
                 y = th.try_solve()
                 if y.get("solved"):
-                    why = audit(th, y["src"], t["name"]); rec.update(solved=not why, path="d", audit=why, src=y["src"][:20000], at_call=k + 1)
+                    why = audit(th, y["src"], t["name"]); rec.update(solved=not why, path="d", audit=why, src=y["src"], at_call=k + 1)
                     if not why: break
             head, kept = verified_head(th, RS)
         # (B) route
@@ -218,7 +218,7 @@ def look_again(tid, cond, extra):
                     rec.setdefault("routes", []).append(dict(n=len(lem), proved=sum(bool(v) for v in got.values())))
                     if all(got.values()):
                         body = c[len(tp) + 1:] + t["stmt"] + " :=" + proof.rstrip() + "\n"; why = audit(th, body, t["name"])
-                        rec.update(solved=not why, path="c", audit=why, src=body[:20000], at_call=k + 1)
+                        rec.update(solved=not why, path="c", audit=why, src=body, at_call=k + 1)
                         if not why: break
                     else: fb.append("ROUTE compiled, but the prover did not prove: " + ", ".join(n for n, v in got.items() if not v))
         rec.setdefault("feedback", []).append(fb)
@@ -280,5 +280,36 @@ def report():
         print(f"McNemar ({a}) vs ({b}): n={len(both)} discordant {x}:{y}, exact p={binomtest(x, x + y).pvalue if x + y else 1.0:.4f}")
 
 
+def e0asm():
+    """E0 secondary 'plans completed, theorems solved after assembly and audit': per E0 arm, add that arm's verified open-lemma proofs
+    (attack rows, --e0 files; RL rollout successes, --rollouts FILE) to each of the 34 boards, and assemble any plan that is then
+    complete; audit as every solve. No frontier call. -> runs/bp/rt/E0/assemble.jsonl"""
+    Bd = json.load(open(os.path.join(B.ROOT, "runs/bp/rt/E0/boards.json"))); out = os.path.join(B.ROOT, "runs/bp/rt/E0/assemble.jsonl")
+    rows = [y for f in B.arg("--e0", "runs/bp/rt/E0/attack.jsonl").split(",") for y in jl(os.path.join(B.ROOT, f)) if not y.get("infra")]
+    for f in [f for f in B.arg("--rollouts", "").split(",") if f]:
+        for y in jl(os.path.join(B.ROOT, f)): rows.append(dict(y, proofs=[y["proof"]] if y.get("proof") else []))
+    arms = sorted({y["arm"] for y in rows if y.get("arm") not in (None, "base")}) + ["base"]
+    for arm in arms:
+        P = collections.defaultdict(list)
+        for y in rows:
+            if y.get("arm") != arm: continue
+            for q in y.get("proofs") or []:
+                if q and q not in P[(y["tid"], y["lemma"])]: P[(y["tid"], y["lemma"])].append(q)
+        for tid in sorted(int(t) for t, b in Bd.items() if not b["setaside"]):
+            st = {y["tid"]: y for y in jl(f"{LOOP}/status.jsonl") if y.get("final")}
+            th0 = board(tid); RS0 = th0.resolve(); th = board(tid, P); RS = th.resolve()
+            plans0 = sum(1 for pl in th0.plans() if pl["steps"] and all(n in RS0 for n in pl["steps"]))
+            plans1 = sum(1 for pl in th.plans() if pl["steps"] and all(n in RS for n in pl["steps"]))
+            rec = dict(arm=arm, tid=tid, new_verified=sum(1 for n in RS if n not in RS0), plans_before=plans0, plans_after=plans1,
+                       solved_before=bool(st.get(tid, {}).get("solved")), solved=False)
+            if F.THM in RS and not rec["solved_before"]:
+                y = th.try_solve()
+                if y.get("solved"):
+                    lib, tp, t, r = F.tinfo(th.x); why = audit(th, y["src"], t["name"]); rec.update(solved=not why, audit=why, src=y["src"])
+            with open(out, "a") as f: f.write(json.dumps(rec) + "\n")
+        print("E0 assemble", arm, "new verified", sum(1 for y in jl(out) if y["arm"] == arm and y["new_verified"]),
+              "solved", [y["tid"] for y in jl(out) if y["arm"] == arm and y["solved"]], flush=True)
+
+
 if __name__ == "__main__":
-    {"run": run, "report": report}[sys.argv[1]]()
+    {"run": run, "report": report, "e0asm": e0asm}[sys.argv[1]]()

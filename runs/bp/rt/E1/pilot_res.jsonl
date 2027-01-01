@@ -1,0 +1,1 @@
+{"tid": 5, "cond": "i", "solved": false, "path": null, "calls": 2, "verified": 4, "open": 9, "routes": [{"n": 2, "proved": 0}, {"n": 1, "proved": 0}], "use": [{"ctx": 21183, "out": 7138, "cost": 0.2381}, {"ctx": 22547, "out": 5637, "cost": 0.2149}], "usd": 0.453, "tot": 56505}

@@ -80,6 +80,25 @@ rl)        # main RL: final non-set-aside theorems x 2 folds x {C, D} at the cho
     ssh $h.minic "printf 'e0/rlrun/%s.log\t%s\n' ${arm}_t${t}_f${f} 'env LEAN_THREADS=1 $PY e0_rl.py e0/rl/t${t}_f${f}.json e0/rlrun/${arm}_t${t}_f${f} --arm $arm --lr $lr --gpu-hours 0.5 --lean-par 2' >> /scratch/bp/e0/q_rl"
   done; done; done
   for hg in $RG; do h=${hg%%:*}; gs=${hg#*:}; ssh $h.minic "cd /scratch/bp && for g in ${gs//,/ }; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ; done ;;
+serverl)   # after RL: each RL host serves the public base (e0base) + the C/D adapters it trained (e0/rlrun/{arm}_t{t}_f{f}/final, served as
+           # C_t{t}_f{f}) on the GPUs in RL_SERVE ("host:g,g ..."); port 838g/839g/840g/841g on wsp5/6/7/8; then servers.json gets C/D with
+           # "where" (adapter -> the urls of its host). Adapters stay where they were trained (no copies).
+  WH=/tmp/e0_rlwhere.txt; : > $WH
+  for hg in ${RL_SERVE:-"wsp5:0,1,2,3,4,5,6,7 wsp6:0,1,2,3,4,5,6,7"}; do h=${hg%%:*}; gs=${hg#*:}; pb=$((833 + ${h#wsp}))
+    AD=$(ssh $h.minic "cd /scratch/bp && for d in e0/rlrun/*/final; do n=\${d#e0/rlrun/}; echo -n \"\${n%/final}=\$d \"; done")
+    NA=$(echo $AD | wc -w); echo "$h: $NA adapters on GPUs $gs"
+    ssh $h.minic "cd /scratch/bp && for g in ${gs//,/ }; do MAX_CPU_LORAS=$((NA + 4)) bash e0_serve.sh \$g $pb\$g $M e0base $AD; done"
+    for g in ${gs//,/ }; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $pb$g:localhost:$pb$g $h.minic > /dev/null 2>&1 &)
+      for a in $AD; do echo "${a%%=*} http://localhost:$pb$g/v1" >> $WH; done; done
+  done
+  python3 - $E/servers.json $WH <<'EOF'
+import json, sys, collections
+S = json.load(open(sys.argv[1])); W = collections.defaultdict(list)
+for l in open(sys.argv[2]): a, u = l.split(); W[a].append(u)
+for arm in "CD": S[arm] = {"model": arm + "_t{tid}_f{fold}", "where": {a: u for a, u in W.items() if a.startswith(arm + "_")}}
+json.dump(S, open(sys.argv[1], "w"), indent=1); print({arm: len(S[arm]["where"]) for arm in "CD"})
+EOF
+  ;;
 rlworkers) # add RL queue workers: rlworkers HOST G,G,...   (e.g. after the loop frees its GPUs)
   ssh $2.minic "cd /scratch/bp && for g in ${3//,/ }; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ;;
 stoploop)  # after the loop: stop its practised/base servers on wsp5 and wsp6 (the public-base servers 8301 on wsp2 and 8307 on wsp3 stay)
