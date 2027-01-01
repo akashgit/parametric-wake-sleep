@@ -26,6 +26,9 @@ LOOP = os.path.join(B.ROOT, "runs/bp/fps/A/loop")
 jl = lambda p: [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 ITEMS = {x["tid"]: x for x in json.load(open(os.path.join(B.ROOT, "runs/bp/adapt2/main/definitive38.json")))}
 CAP = B.arg("--cap-usd", 80.0); lock = threading.Lock(); STD = {"propext", "Classical.choice", "Quot.sound"}
+# --uncut (1 Jan 2027): the first run cut the look-again prompt to lib[-8000:] + tp[-12000:] + board[-30000:], and the board lists the
+# best plans first, so on 31 of 36 boards the best plans were dropped. --uncut shows all of it; results go to res_uncut.jsonl.
+UNCUT = "--uncut" in sys.argv; RESF = os.path.join(OUT, "res_uncut.jsonl" if UNCUT else "res.jsonl")
 uses = F.uses
 
 LOOKAGAIN = """You are proving one theorem of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. A team (a planner and a small automated prover) has built a BOARD of partial proofs for it: PLANS, each a list of stepping-stone lemmas plus a proof of the theorem from them. Every lemma on the board is marked VERIFIED (Lean checked a complete proof, shown) or OPEN (no proof found yet; up to 2 failed attempts with Lean's errors are shown).
@@ -159,8 +162,9 @@ def look_again(tid, cond, extra):
         if y.get("solved"):
             why = audit(th, y["src"], t["name"])
             rec.update(solved=not why, path="a", audit=why, src=y["src"]); return rec
-    prompt = LOOKAGAIN.replace("{thm}", thm) + "\n\n```lean4\n" + lib[-8000:] + tp[-12000:] + "\n\n" + render(th, RS, kept)[-30000:] + "\n```"
-    hist = ""
+    if UNCUT: prompt = LOOKAGAIN.replace("{thm}", thm) + "\n\n```lean4\n" + lib + tp + "\n\n" + render(th, RS, kept) + "\n```"
+    else: prompt = LOOKAGAIN.replace("{thm}", thm) + "\n\n```lean4\n" + lib[-8000:] + tp[-12000:] + "\n\n" + render(th, RS, kept)[-30000:] + "\n```"
+    rec["prompt_chars"] = len(prompt); hist = ""
     for k in range(2):
         try: o = call(prompt + hist, use)
         except Capped as e: rec["capped"] = str(e); break
@@ -251,14 +255,14 @@ def run():
     st = {y["tid"]: y for y in jl(f"{LOOP}/status.jsonl") if y.get("final")}
     tids = [int(x) for x in B.arg("--tids", "").split(",") if x] or sorted(t for t, y in st.items() if not y.get("solved"))
     conds = B.arg("--conds", "i,ii,iii").split(","); extra = e0_proofs(B.arg("--e0", "").split(",")) if "ii" in conds else {}
-    done = {(y["tid"], y["cond"]) for y in jl(f"{OUT}/res.jsonl") if not y.get("capped") and not y.get("error")}
+    done = {(y["tid"], y["cond"]) for y in jl(RESF) if not y.get("capped") and not y.get("error")}
     jobs = [(t, c) for t in tids for c in conds if (t, c) not in done]; random.Random(20270101).shuffle(jobs)
     print(f"E1: {len(jobs)} jobs ({len(tids)} theorems x {conds}); tag spent ${tag_spent():.2f} of cap ${CAP}", flush=True)
     def one(job):
         t, c = job
         try: rec = alone(t) if c == "iii" else look_again(t, c, extra)
         except Exception as e: rec = dict(tid=t, cond=c, error=f"{type(e).__name__}: {e}"[:300])
-        with lock, open(f"{OUT}/res.jsonl", "a") as f: f.write(json.dumps(rec) + "\n")
+        with lock, open(RESF, "a") as f: f.write(json.dumps(rec) + "\n")
         print("E1", t, c, "SOLVED " + str(rec.get("path")) if rec.get("solved") else ("CAPPED" if rec.get("capped") else ("ERROR " + rec["error"] if rec.get("error") else "fail")),
               f"calls {rec.get('calls')} ${rec.get('usd')}", flush=True)
     with cf.ThreadPoolExecutor(B.arg("--par", 6)) as ex: list(ex.map(one, jobs))
@@ -267,8 +271,11 @@ def run():
 def report():
     from scipy.stats import binomtest
     R = {}
-    for y in jl(f"{OUT}/res.jsonl"):
+    for y in jl(RESF):
         if not y.get("capped") and not y.get("error"): R[(y["tid"], y["cond"])] = y
+    if UNCUT:                                                # (iii) has no board: its first-run rows are reused
+        for y in jl(f"{OUT}/res.jsonl"):
+            if y["cond"] == "iii" and not y.get("capped") and not y.get("error"): R[(y["tid"], "iii")] = y
     tids = sorted({t for t, _ in R})
     for c in ("iii", "i", "ii"):
         S = [R[(t, c)] for t in tids if (t, c) in R]

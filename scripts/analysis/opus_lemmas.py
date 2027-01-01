@@ -9,13 +9,19 @@ Usage: OPUS_TAG=rt_opus_lemmas LEAN_REMOTE=rhbuild.minic BP_SLOTS=31 E0_LEAN_HOS
        python3 scripts/analysis/opus_lemmas.py report"""
 import concurrent.futures as cf, json, os, re, sys, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-MODE = sys.argv[1]; sys.argv = [sys.argv[0], "report"]
+MODE = sys.argv[1]; FULL = "--full" in sys.argv; sys.argv = [sys.argv[0], "report"]
 import e1 as E1
 import e0 as E0
 F, B, T = E1.F, E1.B, E1.T
 OUT = os.path.join(B.ROOT, "runs/bp/rt/E0/opus_lemmas"); os.makedirs(OUT, exist_ok=True)
 ITEMS_F, RES_F = f"{OUT}/items.json", f"{OUT}/res.jsonl"
-CAP = 12.0; K = 4; lock = threading.Lock()
+CAP = 17.0; K = 4; lock = threading.Lock()   # $12, raised to $17 (discussion session, 1 Jan ~18:10) for the uncut re-run of 3 lemmas
+# --full: the first 44 calls used E1's look-again prompt, which cut the board to its last 30,000 characters (and the lemma list and file
+# prefix to their last 8,000 / 12,000); the statements of 7 of the 11 target lemmas were cut off. The re-run shows everything.
+RERUN = [(25, "map_differentIdeal_eq_span_sqrtNegDInE_route5_3"), (40, "heckeAction_mul_norm_mul_eq_zero_route6_3"),
+         (19, "hasIntegrableTerms_localDatum_of_eq_stdDatum_p2_step4_r2_1_r3_2_r5_1_r6_2")]
+HEAD_F = f"{OUT}/res_head.jsonl"
+if FULL: RES_F, HEAD_F = f"{OUT}/res_full.jsonl", f"{OUT}/res_head_full.jsonl"
 LISTED = {(2, "exists_conj_modKernel_leftPair_eq_p2_step1"), (18, "gridSpace_subdiag_p1_step3_r3_3"), (24, "pderiv_mem_multiSeriesRing_p2_step4"),
           (25, "map_differentIdeal_eq_span_sqrtNegDInE_route5_3"), (26, "exists_negLogTheta_frobenius_congruence_p1_step4_r2_1_r3_2_r4_1_r6_2_r7_1"),
           (26, "exists_negLogTheta_frobenius_congruence_p2_step3_r2_1_r3_2_r4_1_r6_2_r7_1"),
@@ -51,6 +57,7 @@ def spent():
 def prompt_for(it):
     th = E1.board(it["tid"]); lib, tp, t, r = F.tinfo(th.x); RS = th.resolve(); head, kept = E1.verified_head(th, RS)
     assert it["lemma"] not in RS, "lemma is not open on the loop's board"
+    if FULL: return E1.LOOKAGAIN.replace("{thm}", T.short(t["name"])) + ASK.format(n=it["lemma"]) + "\n\n```lean4\n" + lib + tp + "\n\n" + E1.render(th, RS, kept) + "\n```"
     return (E1.LOOKAGAIN.replace("{thm}", T.short(t["name"])) + ASK.format(n=it["lemma"]) + "\n\n```lean4\n" + lib[-8000:] + tp[-12000:] + "\n\n" +
             E1.render(th, RS, kept)[-30000:] + "\n```")
 
@@ -73,12 +80,15 @@ def one(it, k, prompt, x):
 
 def run():
     I = json.load(open(ITEMS_F))["items"] if os.path.exists(ITEMS_F) else freeze()
+    if FULL: I = [it for k in RERUN for it in I if (it["tid"], it["lemma"]) == k]; assert len(I) == 3
     Bd = E0.load_boards(); done = {(y["tid"], y["lemma"], y["k"]) for y in E1.jl(RES_F) if not y.get("capped")}
     print(f"{len(I)} lemmas; tag spent ${spent():.2f} of ${CAP}", flush=True)
     for j in range(0, len(I), 2):                       # two lemmas at a time, all 4 calls each (complete sets in priority order)
         jobs = []
         for it in I[j:j + 2]:
             x = next(x for x in Bd[it["tid"]]["lemmas"] if x["name"] == it["lemma"]); pr = prompt_for(it)
+            shown = E1.board(it["tid"]).stmt(it["lemma"]) in pr; print(f"t{it['tid']} prompt {len(pr)} chars; statement shown: {shown}", flush=True)
+            assert shown or not FULL, "statement missing from the full prompt"
             jobs += [(it, k, pr, x) for k in range(1, K + 1) if (it["tid"], it["lemma"], k) not in done]
         with cf.ThreadPoolExecutor(8) as ex:
             for rec in ex.map(lambda a: one(*a), jobs):
@@ -87,16 +97,54 @@ def run():
         if spent() >= CAP: print("cap reached", flush=True); break
 
 
+def head_check():
+    """secondary verdict (the look-again rule): the answer compiled after the board's verified pieces WITH their proofs (E1's verified
+    head), no sorry, standard axioms only. The primary verdict uses the prover's own context, where lemmas verified in OTHER plans or
+    routes are not available, although the look-again prompt tells the frontier model that every verified lemma is."""
+    done = {(y["tid"], y["lemma"], y["k"]) for y in E1.jl(HEAD_F)}; heads = {}
+    for y in E1.jl(RES_F):
+        if y.get("capped") or not y.get("proof") or (y["tid"], y["lemma"], y["k"]) in done: continue
+        if y["tid"] not in heads:
+            th = E1.board(y["tid"]); heads[y["tid"]] = (th, E1.verified_head(th, th.resolve())[0])
+        th, head = heads[y["tid"]]; n = y["lemma"]; nm = n + "_olh"
+        st = re.sub(r"((?:theorem|lemma)\s+)" + re.escape(n) + r"(?![\w'.])", r"\g<1>" + nm, th.stmt(n), count=1)
+        src = head + st + " :=" + y["proof"].rstrip() + "\n\n#print axioms " + nm + "\n"
+        rc, out = B.lean(src); first = head.count("\n") + 1
+        errs = T.errors_after(out, first); sor = re.search(r"declaration uses [`']sorry", out)
+        ax = re.search(r"depends on axioms: \[([^\]]*)\]", out); axs = {a_.strip() for a_ in (ax.group(1).split(",") if ax else []) if a_.strip()}
+        ok = rc == 0 and not errs and not sor and axs <= E1.STD
+        rec = dict(tid=y["tid"], lemma=n, k=y["k"], ok_head=ok, why=("; ".join(e for _, e in errs[:2]) or ("sorry" if sor else "") or (str(sorted(axs - E1.STD)) if axs - E1.STD else ""))[:300])
+        with open(HEAD_F, "a") as f: f.write(json.dumps(rec) + "\n")
+        print(rec["tid"], n[-40:], y["k"], "head:", ok, rec["why"][:120], flush=True)
+
+
+def all_rows(meta):
+    """counts over ALL rows per (arm, lemma) (first passes and redos alike), base = base + base2 + base3, using the base2/base3 rows
+    present at the freeze (1 Jan label fix: the last-row rule had hidden a first-pass base proof of t18 p2_step2_r3_3)."""
+    rows = [y for y in E1.jl(f"{E0.OUT}/attack.jsonl") if not y.get("infra")]
+    for f, a in (("attack_base2.jsonl", "base2"), ("attack_base3.jsonl", "base3")):
+        rows += [y for y in E1.jl(f"{E0.OUT}/{f}") if not y.get("infra")][:meta[a + "_rows"]]
+    base, tr = {}, {}
+    for y in rows:
+        k = (y["tid"], y["lemma"])
+        if y["arm"] in ("base", "base2", "base3"): b = base.setdefault(k, [0, 0]); b[0] += y["c"]; b[1] += y["n"]
+        else: t = tr.setdefault(k, {}).setdefault(y["arm"], [0, 0]); t[0] += y["c"]; t[1] += y["n"]
+    return base, tr
+
+
 def report():
-    meta = json.load(open(ITEMS_F)); R = [y for y in E1.jl(RES_F) if not y.get("capped")]
-    print(f"frozen {meta['t']} (base2 rows {meta['base2_rows']}, base3 rows {meta['base3_rows']})")
-    for it in meta["items"]:
+    meta = json.load(open(ITEMS_F)); R = [y for y in E1.jl(RES_F) if not y.get("capped")]; AB, AT = all_rows(meta)
+    print(f"frozen {meta['t']} (base2 rows {meta['base2_rows']}, base3 rows {meta['base3_rows']}); base and trained counts over ALL rows")
+    for it in sorted(meta["items"], key=lambda it: AB.get((it["tid"], it["lemma"]), [0, 0])[0] > 0):
+        it = dict(it, base=AB[(it["tid"], it["lemma"])], trained=AT[(it["tid"], it["lemma"])])
         rs = [y for y in R if y["tid"] == it["tid"] and y["lemma"] == it["lemma"]]
         tr = ", ".join(f"{a} {c}/{n}" for a, (c, n) in it["trained"].items() if c > 0)
+        hh = [h for h in E1.jl(HEAD_F) if h["tid"] == it["tid"] and h["lemma"] == it["lemma"]]
+        tr += f" | look-again rule {sum(y['ok'] or any(h['ok_head'] for h in hh if h['k'] == y['k']) for y in rs)}/{len(rs)}"
         print(f"t{it['tid']:2d} {it['lemma'][-44:]:44s} Opus {sum(y['ok'] for y in rs)}/{len(rs)} ${sum(y['usd'] for y in rs):.2f} | base {it['base'][0]}/{it['base'][1]} | "
-              f"trained {tr}{' (extra)' if it['extra'] else ''}")
+              f"trained {tr}{' (base proved rarely)' if it['base'][0] else ' (base never proved)'}")
     print(f"total ${sum(y['usd'] for y in R):.2f}, {len(R)} calls")
 
 
 if __name__ == "__main__":
-    {"run": run, "report": report, "freeze": lambda: print(json.dumps(freeze(), indent=0)[:3000])}[MODE]()
+    {"run": run, "report": report, "head": head_check, "freeze": lambda: print(json.dumps(freeze(), indent=0)[:3000])}[MODE]()

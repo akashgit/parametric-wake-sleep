@@ -450,7 +450,7 @@ No new lemma completes a plan of an unsolved theorem yet. On two theorems, a tra
 
 \paragraph{Decision for E2, made after E0 and before E2.} By the rule stated in advance, self-distillation stays the weight edge, since no objective beat it after correction. Because GRPO reached the most open lemmas, E2 also runs one GRPO round on the lemmas still open before each look-again call.
 
-\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.38). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none. On the boards after training, the same call solved t31 again and no other theorem: the extra lemmas did not change any outcome within two calls. In (ii), the frontier model wrote 53 routes that compiled; the base prover proved 28 of their 134 new lemmas but completed none.
+\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} \textbf{Caveat: this run showed the frontier model a board cut to its last 30,000 characters.} The board lists the most advanced plans first, so on 31 of the 36 boards the cut dropped the best plans, and with them up to 28 open-lemma statements (Appendix~\ref{app:runlog}, prompt cuts). An uncut re-run of (i) and (ii) is under way; (iii) has no board. The round trip below builds its own prompt and was not affected. On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.38). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none. On the boards after training, the same call solved t31 again and no other theorem: the extra lemmas did not change any outcome within two calls. In (ii), the frontier model wrote 53 routes that compiled; the base prover proved 28 of their 134 new lemmas but completed none.
 
 \paragraph{What is shown so far, and what is not.}
 \begin{itemize}
@@ -542,7 +542,7 @@ Condition (at most 2 frontier calls each; 36 unsolved theorems) & solved & path 
 (ii) look-again, board after training & 1 (t31) & (b) & 24.58 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{\textbf{E1: does the frontier model finish with what the prover verified?} (i) vs (iii): 1:0 (exact McNemar $p=1$); (ii) vs (i): 0:0 ($p=1$). In (i), the t31 solve took one call (\$0.38): the frontier model proved the theorem from 7 lemmas the prover had verified. In (ii), it solved t31 again in one call (\$0.34), from 6 verified lemmas, and nothing else. Both full proofs pass the strict audit and a kernel re-check.}\label{tab:e1}
+\caption{\textbf{E1: does the frontier model finish with what the prover verified?} (i) vs (iii): 1:0 (exact McNemar $p=1$); (ii) vs (i): 0:0 ($p=1$). In (i), the t31 solve took one call (\$0.38): the frontier model proved the theorem from 7 lemmas the prover had verified. In (ii), it solved t31 again in one call (\$0.34), from 6 verified lemmas, and nothing else. Both full proofs pass the strict audit and a kernel re-check. \textbf{Run with the board cut to its last 30,000 characters}, which dropped the best plans on 31 of the 36 boards; (i) and (ii) are being re-run uncut.}\label{tab:e1}
 \end{table}
 
 \begin{table}[h]\centering\small
@@ -756,4 +756,12 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \end{itemize}
 
 
+\paragraph{Prompt cuts (found 1 January 2027; ledger \#46).} E1's look-again prompt kept only the last 30,000 characters of the board, and the last 8,000 of the lemma list and 12,000 of the file prefix. The board lists the most advanced plans first, so on 31 of the 36 boards (up to 106k characters) the best plans were dropped. We then audited every prompt behind a reported result (\texttt{scripts/analysis/cut\_audit.py}). Every cut keeps the end of the text, and the statement is always last. So only the E1 board cut can hide a statement; it also hit the check ``frontier model alone on lemmas only the trained prover proved'', which reused E1's prompt. Other cuts can drop the lemma list, which comes first:
+\begin{itemize}
+\item \textbf{Frontier model alone} (the screen that defined the 38, retries, E1~(iii), the very-hard screen, the hunt): the last 30,000 characters. On the 38, 6 of the 10 theorems with a non-empty library-wide list lost some or all of it.
+\item \textbf{The loop's coach and the round trip's looks}: the last 3,000 characters of the lemma list and 8,000 of the file prefix. The board itself is shown whole.
+\item \textbf{The prover}: the last 8,000 characters of list, context and statement, for base and trained arms alike. Paired comparisons are unaffected.
+\item \textbf{S0}: nothing was cut.
+\end{itemize}
+The library-wide list is empty for 28 of the 38 theorems. Re-runs without any cut: E1~(i) and (ii) on all 36 (tag \texttt{rt\_E1\_uncut}, cap \$70); the lemma check's 3 lemmas whose statements had been cut (cap raised from \$12 to \$17); and \#36's lemma with both lemma lists (tag \texttt{hunt36\_lists}, cap \$10). The first E1 rows are kept as run.
 \end{document}
