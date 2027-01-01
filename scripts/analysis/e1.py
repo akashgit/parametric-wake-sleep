@@ -311,5 +311,27 @@ def e0asm():
               "solved", [y["tid"] for y in jl(out) if y["arm"] == arm and y["solved"]], flush=True)
 
 
+def e0scan():
+    """every plan on every board with E0's new proofs pooled over arms (all trained arms; trained + base), including the set-aside
+    boards' sweep rows and RL rollout successes on open lemmas: new verified lemmas, complete plans, theorem resolved, closest plan."""
+    R = B.ROOT
+    rows = [y for f in ("runs/bp/rt/E0/attack.jsonl", "runs/bp/rt/E0/sweep_attack.jsonl") for y in jl(os.path.join(R, f)) if not y.get("infra")]
+    rows += [dict(y, proofs=[y["proof"]]) for y in jl(os.path.join(R, "runs/bp/rt/E0/rollouts_all.jsonl")) if y.get("kind") == "open"]
+    def P_of(sel):
+        P = collections.defaultdict(list)
+        for y in rows:
+            if sel(y.get("arm", "")):
+                for q in y.get("proofs") or []:
+                    if q not in P[(y["tid"], y["lemma"])]: P[(y["tid"], y["lemma"])].append(q)
+        return P
+    for g, P in {"trained": P_of(lambda a: a != "base"), "trained+base": P_of(lambda a: True)}.items():
+        for tid in sorted({y["tid"] for y in rows}):
+            th0 = board(tid); RS0 = th0.resolve(); th = board(tid, P); RS = th.resolve(); new = [n for n in RS if n not in RS0]
+            if not new: continue
+            near = min(((pl["id"], [d for d in pl["deps"] if d not in RS]) for pl in th.plans()), key=lambda x: len(x[1]))
+            print(json.dumps(dict(pool=g, tid=tid, new=new, complete=[pl["id"] for pl in th.plans() if all(d in RS for d in pl["deps"])],
+                                  thm_before=F.THM in RS0, thm_after=F.THM in RS, closest=near[0], closest_missing=near[1])), flush=True)
+
+
 if __name__ == "__main__":
-    {"run": run, "report": report, "e0asm": e0asm}[sys.argv[1]]()
+    {"run": run, "report": report, "e0asm": e0asm, "e0scan": e0scan}[sys.argv[1]]()

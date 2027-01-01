@@ -83,3 +83,5 @@ runs/bp/adapt/*/data/
 runs/bp/adapt/*/res.pre_*.jsonl
 runs/bp/adapt/*/opusctrl.pre_*.jsonl
 runs/bp/fate/src/
+runs/bp/e2/fate_hard53.json
+runs/bp/e2/fate_easy_pilot.json

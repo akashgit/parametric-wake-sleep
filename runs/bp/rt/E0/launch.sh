@@ -87,8 +87,9 @@ serverl)   # after RL: each RL host serves the public base (e0base) + the C/D ad
   for hg in ${RL_SERVE:-"wsp5:0,1,2,3,4,5,6,7 wsp6:0,1,2,3,4,5,6,7"}; do h=${hg%%:*}; gs=${hg#*:}; pb=$((833 + ${h#wsp}))
     AD=$(ssh $h.minic "cd /scratch/bp && for d in e0/rlrun/*/final; do n=\${d#e0/rlrun/}; echo -n \"\${n%/final}=\$d \"; done")
     NA=$(echo $AD | wc -w); echo "$h: $NA adapters on GPUs $gs"
-    ssh $h.minic "cd /scratch/bp && for g in ${gs//,/ }; do MAX_CPU_LORAS=$((NA + 4)) bash e0_serve.sh \$g $pb\$g $M e0base $AD; done"
-    for g in ${gs//,/ }; do (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $pb$g:localhost:$pb$g $h.minic > /dev/null 2>&1 &)
+    ssh $h.minic "cd /scratch/bp && for g in ${gs//,/ }; do MAX_CPU_LORAS=$((NA + 4 > 16 ? NA + 4 : 16)) bash e0_serve.sh \$g $pb\$g $M e0base $AD; done"
+    for g in ${gs//,/ }; do lsof -tiTCP:$pb$g -sTCP:LISTEN | xargs kill 2>/dev/null   # a stale tunnel to another host would hold the port
+      (ssh -N -o ServerAliveInterval=15 -o ServerAliveCountMax=4 -o ExitOnForwardFailure=yes -L $pb$g:localhost:$pb$g $h.minic > /dev/null 2>&1 &)
       for a in $AD; do echo "${a%%=*} http://localhost:$pb$g/v1" >> $WH; done; done
   done
   python3 - $E/servers.json $WH <<'EOF'
@@ -99,6 +100,12 @@ for arm in "CD": S[arm] = {"model": arm + "_t{tid}_f{fold}", "where": {a: u for 
 json.dump(S, open(sys.argv[1], "w"), indent=1); print({arm: len(S[arm]["where"]) for arm in "CD"})
 EOF
   ;;
+serveaw)   # weight-averaged arm: adapters e0/ad/Aw/t{t} = the winner's adapters with lora_alpha 32 -> 16 (W + dW/2, i.e. the average of
+           # base and fine-tuned weights); built on wsp7/wsp8 from A (1 Jan 06:35 EST, before C/D were attacked; if C or D beats A, these rows
+           # are renamed AwA and Aw is rebuilt from the winner). Served on wsp7 GPUs 1-3 (8362 8365 8366) and wsp8 GPUs 1-3 (8376-8378).
+  AD=$(for t in ${TIDS//,/ }; do echo -n "Aw_${t}=e0/ad/Aw/$t "; done)
+  ssh wsp7.minic "cd /scratch/bp && bash stop_ports.sh 8362 8365 8366 > /dev/null; i=1; for p in 8362 8365 8366; do bash e0_serve.sh \$i \$p $M e0base $AD; i=\$((i+1)); done"
+  ssh wsp8.minic "cd /scratch/bp && bash stop_ports.sh 8376 8377 8378 > /dev/null; i=1; for p in 8376 8377 8378; do bash e0_serve.sh \$i \$p $M e0base $AD; i=\$((i+1)); done" ;;
 rlworkers) # add RL queue workers: rlworkers HOST G,G,...   (e.g. after the loop frees its GPUs)
   ssh $2.minic "cd /scratch/bp && for g in ${3//,/ }; do setsid nohup bash e0_queue.sh \$g e0/q_rl > /dev/null 2>&1 < /dev/null & done" ;;
 stoploop)  # after the loop: stop its practised/base servers on wsp5 and wsp6 (the public-base servers 8301 on wsp2 and 8307 on wsp3 stay)

@@ -292,7 +292,10 @@ def check(name, stmt, ctx, proofs, batch=16):
         r, out = run(ids)
         if r is not None:
             miss = [i for i in ids if r[i] == (False, "no axioms line")]     # possibly swallowed by an earlier candidate: re-check apart
-            if miss and len(ids) > 1:
+            if len(miss) > 1 and re.search(r"memory_exception|excessive memory|out of memory|excessive time", out):
+                with cf.ThreadPoolExecutor(len(miss)) as ex:          # killed mid-batch: the rest one at a time, all at once (as below)
+                    for p in ex.map(lambda i: split([i]), miss): r.update(p)
+            elif miss and len(ids) > 1:
                 h = max(1, len(miss) // 2) if len(miss) == len(ids) else len(miss)
                 for part in ([miss[:h], miss[h:]] if h < len(miss) else [miss]):
                     if part: r.update(split(part))
@@ -307,6 +310,11 @@ def check(name, stmt, ctx, proofs, batch=16):
                 if r2 is None and re.search(r"memory_exception|excessive memory|out of memory|excessive time", out2): return {ids[0]: (False, "resource limit")}
                 return r2 if r2 is not None else {ids[0]: None}
             return {ids[0]: None}
+        if re.search(r"memory_exception|excessive memory|out of memory|excessive time|^error: timeout", out):
+            # (from the RL arms on, 1 Jan 06:40 EST) a batch that hit a resource limit is re-checked one candidate at a time, all at once,
+            # instead of by sequential halving (up to 5 x 1180 s per lemma). Same verdict rule: each candidate alone, same limits.
+            with cf.ThreadPoolExecutor(len(ids)) as ex: parts = list(ex.map(lambda i: split([i]), ids))
+            return {k: v for p in parts for k, v in p.items()}
         h = len(ids) // 2; return {**split(ids[:h]), **split(ids[h:])}
     groups = [idx[k:k + batch] for k in range(0, len(idx), batch)]
     if groups:
@@ -356,6 +364,7 @@ def model_for(arm, tid, x):
     h = zlib.crc32(f"{tid}{x['name']}".encode())
     if "targets" in S: return tuple(S["targets"][h % len(S["targets"])])        # several servers with their own model names
     if "urls_by_half" in S: urls = S["urls_by_half"][str(3 - HALFOF[tid])]     # start-prover arm: the start prover of the OTHER half
+    elif "where" in S: urls = S["where"].get(m) or [None]                        # RL arms: the host that trained the adapter
     else: urls = S.get("urls") or [S["url"]]
     return urls[zlib.crc32(f"{tid}{x['name']}".encode()) % len(urls)], m
 
@@ -377,7 +386,11 @@ def all_targets(arm, tid, x):
     S = ARMS[arm]
     if "targets" in S: return [tuple(t) for t in S["targets"]]
     url, m = model_for(arm, tid, x)
-    if "where" in S: return [(u, m) for u in S["where"][m]]        # adapters served only where they were trained (RL arms)
+    if "where" in S:                                                # adapters served only where they were trained (RL arms)
+        while m not in ARMS[arm]["where"]:                          # not served yet (e.g. a re-run still training): wait for servers.json
+            time.sleep(60)
+            with lock: load_servers()
+        return [(u, m) for u in ARMS[arm]["where"][m]]
     urls = S["urls_by_half"][str(3 - HALFOF[tid])] if "urls_by_half" in S else (S.get("urls") or [S["url"]])
     return [(u, m) for u in urls]
 
@@ -425,6 +438,7 @@ def attack(arm):
         for k in [k for k in CACHE if k[0] in lem]: del CACHE[k]
         REDO[0] = True
     todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids, sa) if (arm, tid, x["name"]) not in done]
+    if REDO[0]: todo = [(tid, x) for tid, x in todo if (arm, tid, x["name"]) in long]     # only the long rows (a normal run may still be going)
     random.Random(f"{arm}{len(todo)}").shuffle(todo)      # interleave theorems, so servers that hold only some adapters stay busy
     print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
     def one(job):
@@ -477,6 +491,17 @@ def report():
         rows.append((a, so, sh, newp, sum(nar) / max(1, len(nar)), sum(mix) / max(1, len(mix))))
         print(f"{a:5s} open n={so['n']:4d} coverage@128 {so['cov']:.3f} pass@1 {so['p1']:.4f} any {so['any']:3d} newly-provable {newp:3d} | "
               f"held-out verified n={sh['n']} pass@256 {sum(nar) / max(1, len(nar)):.3f} 1:1 mix {sum(mix) / max(1, len(mix)):.3f}")
+    # held-out verified lemmas: per-try rate (mean c/n) and a sign test of each arm against base (lemmas up : down)
+    print("\nheld-out verified lemmas: per-try rate, and vs base (lemmas up : down, sign test)")
+    for a in arms:
+        keys = [k for k, y in A[a].items() if isheld(y) and k in base]
+        pr = sum(A[a][k]["c"] / A[a][k]["n"] for k in keys) / max(1, len(keys))
+        up = sum(1 for k in keys if A[a][k]["c"] > base[k]["c"]); dn = sum(1 for k in keys if A[a][k]["c"] < base[k]["c"])
+        print(f"{a:5s} n={len(keys)} per-try {pr:.3f}  up:down {up}:{dn}  sign p={binomtest(up, up + dn).pvalue if up + dn else 1.0:.2g}")
+    # all trained provers together vs base on open lemmas (reached by any trained arm and never by base, and the reverse)
+    tr = [a for a in arms if a != "base"]; okeys = [k for k, y in base.items() if isopen(y)]
+    any_t = {k for k in okeys if any(k in A[a] and A[a][k]["c"] > 0 for a in tr)}; any_b = {k for k in okeys if base[k]["c"] > 0}
+    print(f"open lemmas reached: by some trained arm {len(any_t)}, by base {len(any_b)}; trained-only {len(any_t - any_b)}, base-only {len(any_b - any_t)}")
     # in-loop yield: distinct open lemmas verified by the arm, in its 256-sample attack or (RL arms) in training rollouts on its own
     # fold; GPU-hours: training (SFT gpu_log / RL done.json, copied to runs/bp/rt/E0/gpu/) — the attack is equal for every arm
     Bd = load_boards(); isopen_k = {(t, x["name"]) for t, b in Bd.items() if not b["setaside"] for x in b["lemmas"] if x["status"] == "open"}

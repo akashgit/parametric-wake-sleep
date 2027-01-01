@@ -729,5 +729,30 @@ G4: Opus + OpenAI model + 2 provers & 4 & \tbd & \tbd \\
 \item \textbf{Exclusions and fixes.} 6 statements that do not elaborate (X-9, X-38, H-51, H-89, H-93, H-98) and 9 FATE-X problems reported false (X-13, 23, 45, 60, 70, 74, 77, 82, 86). X-41's two definitions were made \texttt{noncomputable}.
 \end{itemize}
 
+\paragraph{E2 pool, frozen 1 January 2027 (not run; on hold).} All 53 S0-hard FATE problems: H-32, 36, 49, 60, 78, 85, 90; X-17, 18, 19, 24, 25, 26, 27, 28, 31, 36, 37, 41, 42, 43, 44, 47, 53, 56, 62, 64, 65, 66, 71, 72, 73, 75, 76, 78, 79, 80, 81, 85, 87--100. Lists \texttt{runs/bp/e2/fate\_hard53\_ids.json} (md5 of the sorted ids bd0eb3af\ldots) and \texttt{fate\_hard53.json} (md5 929231a6\ldots; md5 of the concatenated source md5s 16a8b1a6\ldots). Power from \texttt{scripts/analysis/power\_sim.py e2}, scenarios in \texttt{runs/bp/rt/E2\_power\_scenarios.json}.
+
+\paragraph{Round trip on the trained boards (after E0; approved 1 January 2027, listed before the first call).} This runs the full system, with both edges, on E0's boards. Code: \texttt{scripts/analysis/e2.py trip}. Prover configuration: \texttt{runs/bp/e2/trip\_prover.json}. Tag \texttt{rt\_trip}, cap \$110.
+\begin{itemize}
+\item \textbf{Items.} \texttt{runs/bp/e2/trip\_items13.json} (md5 of the sorted ids d69fbad0\ldots). These are the 13 of the 38 where a trained E0 arm proved an open lemma and the loop had not solved the theorem: t0, t2, t4, t14, t17, t18, t19, t20, t24, t26, t32, t40, t47. The trained arms are A, A0, As, B, C, D, E, Aw, the RL rollouts and the learning-rate sweep. t0 and t20 qualify only through the sweep. t25 and t28 also gained lemmas, but the loop had already solved them.
+\item \textbf{Start state.} The loop's board, plus every verified proof from the trained arms, plus E1~(ii)'s look where it ran: its re-checked lemma proofs and its last route that compiles. That call is charged to E1.
+\item \textbf{Prover.} Each theorem uses its own E0 adapters, in equal parts per 16-sample chunk:
+  \begin{itemize}
+  \item the public base;
+  \item self-distilled (arm A);
+  \item GRPO (arm C, both folds);
+  \item PKPO (arm D, both folds).
+  \end{itemize}
+  t0 and t20 have no arm-A adapter, so recipe A is fitted at the start. Their GRPO and PKPO adapters are the sweep's, at the chosen rates $10^{-4}$ and $3\times10^{-5}$. Each new lemma or variant gets 128 samples, stopping at the first verified proof.
+\item \textbf{One round.}
+  \begin{enumerate}
+  \item Disproof: 32 base samples on the negation of every open lemma. A refuted lemma is shown as REFUTED in later looks.
+  \item Look-again: FINISH, prove, split, route, or PRACTICE (up to 4 easier variants of a stuck lemma). Lean's verdicts on the previous answer are shown.
+  \item Attack the new lemmas and variants.
+  \item If new pieces were verified, re-fit the self-distilled adapter: recipe A, from public weights, on all verified pieces.
+  \end{enumerate}
+\item \textbf{Stopping and counting.} A theorem stops at a solve, at \$8 of frontier spend, or after 12 rounds. A solve counts only if the spend including the solving call is within \$8. Every solve gets the strict audit and a kernel re-check, and its path label is recorded.
+\item \textbf{Hardware.} wsp5 and wsp6, each with 6 GPUs serving and 2 training. The Lean pool is E0's.
+\end{itemize}
+
 
 \end{document}

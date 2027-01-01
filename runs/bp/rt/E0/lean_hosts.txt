@@ -1,1 +1,1 @@
-wsp.minic:40,wsp7.minic:120,wsp8.minic:90,wsp5.minic:110@48,wsp6.minic:100@48,leanx.minic:58,leany.minic:58,rhbuild.minic:27@4
+wsp.minic:40,wsp7.minic:120,wsp8.minic:90,wsp5.minic:110@48,wsp6.minic:100@48,leanx.minic:58,leany.minic:58

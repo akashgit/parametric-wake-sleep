@@ -1,0 +1,159 @@
+[
+ {
+  "tid": 0,
+  "run": "det1",
+  "key": "New/Determinant/AuxiliaryForms/LastPath.lean::lastPathKernel_omega_lastPathEdgeDatum",
+  "name": "lastPathKernel_omega_lastPathEdgeDatum",
+  "steps": [
+   "lastPathKernel_omega_lastPathEdgeDatum_step1",
+   "lastPathKernel_omega_lastPathEdgeDatum_step2",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3",
+   "lastPathKernel_omega_lastPathEdgeDatum_step4"
+  ]
+ },
+ {
+  "tid": 2,
+  "run": "det1",
+  "key": "New/Determinant/Chain/ChainNorms.lean::exists_conj_modKernel_leftPair_eq",
+  "name": "exists_conj_modKernel_leftPair_eq",
+  "steps": [
+   "exists_conj_modKernel_leftPair_eq_step1",
+   "exists_conj_modKernel_leftPair_eq_step2",
+   "exists_conj_modKernel_leftPair_eq_step3",
+   "exists_conj_modKernel_leftPair_eq_step4"
+  ]
+ },
+ {
+  "tid": 4,
+  "run": "det1",
+  "key": "New/Determinant/Exchange/TheoremForPartners.lean::exists_equalRankThetaRatio_add_plane",
+  "name": "exists_equalRankThetaRatio_add_plane",
+  "steps": [
+   "exists_equalRankThetaRatio_add_plane_step1",
+   "exists_equalRankThetaRatio_add_plane_step2",
+   "exists_equalRankThetaRatio_add_plane_step3",
+   "exists_equalRankThetaRatio_add_plane_step4",
+   "exists_equalRankThetaRatio_add_plane_step5"
+  ]
+ },
+ {
+  "tid": 14,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/StableSpacesStandardData.lean::New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+  "name": "New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched",
+  "steps": [
+   "apply_eq_zero_of_areMatched_step1",
+   "apply_eq_zero_of_areMatched_step2",
+   "apply_eq_zero_of_areMatched_step3"
+  ]
+ },
+ {
+  "tid": 17,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/RealVectors.lean::IsWittBump.isPeriodIdentity",
+  "name": "IsWittBump.isPeriodIdentity",
+  "steps": [
+   "isPeriodIdentity_step1",
+   "isPeriodIdentity_step2",
+   "isPeriodIdentity_step3",
+   "isPeriodIdentity_step4",
+   "isPeriodIdentity_step5",
+   "isPeriodIdentity_step6"
+  ]
+ },
+ {
+  "tid": 18,
+  "run": "det2",
+  "key": "New/Determinant/AuxiliaryForms/PathData.lean::gridSpace_subdiag",
+  "name": "gridSpace_subdiag",
+  "steps": [
+   "gridSpace_subdiag_step1",
+   "gridSpace_subdiag_step2",
+   "gridSpace_subdiag_step3",
+   "gridSpace_subdiag_step4"
+  ]
+ },
+ {
+  "tid": 19,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/LargeTriple.lean::hasIntegrableTerms_localDatum_of_eq_stdDatum",
+  "name": "hasIntegrableTerms_localDatum_of_eq_stdDatum",
+  "steps": [
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step1",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step2",
+   "hasIntegrableTerms_localDatum_of_eq_stdDatum_step3"
+  ]
+ },
+ {
+  "tid": 20,
+  "run": "det2",
+  "key": "New/Determinant/Exchange/ConeImage.lean::exists_coneIntegrand_eq_smul",
+  "name": "exists_coneIntegrand_eq_smul",
+  "steps": [
+   "exists_coneIntegrand_eq_smul_step1",
+   "exists_coneIntegrand_eq_smul_step2",
+   "exists_coneIntegrand_eq_smul_step3",
+   "exists_coneIntegrand_eq_smul_step4"
+  ]
+ },
+ {
+  "tid": 24,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/Resolution.lean::pderiv_mem_multiSeriesRing",
+  "name": "pderiv_mem_multiSeriesRing",
+  "steps": [
+   "pderiv_mem_multiSeriesRing_step1",
+   "pderiv_mem_multiSeriesRing_step2",
+   "pderiv_mem_multiSeriesRing_step3",
+   "pderiv_mem_multiSeriesRing_step4"
+  ]
+ },
+ {
+  "tid": 26,
+  "run": "der1",
+  "key": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean::exists_negLogTheta_frobenius_congruence",
+  "name": "exists_negLogTheta_frobenius_congruence",
+  "steps": [
+   "exists_negLogTheta_frobenius_congruence_step1",
+   "exists_negLogTheta_frobenius_congruence_step2",
+   "exists_negLogTheta_frobenius_congruence_step3",
+   "exists_negLogTheta_frobenius_congruence_step4",
+   "exists_negLogTheta_frobenius_congruence_step5"
+  ]
+ },
+ {
+  "tid": 32,
+  "run": "der1",
+  "key": "New/Derivatives/Vacuum/TightFrames.lean::IsResolutionProduct.norm_iota_apply_le_one",
+  "name": "IsResolutionProduct.norm_iota_apply_le_one",
+  "steps": [
+   "norm_iota_apply_le_one_step1",
+   "norm_iota_apply_le_one_step2",
+   "norm_iota_apply_le_one_step3"
+  ]
+ },
+ {
+  "tid": 40,
+  "run": "con1",
+  "key": "New/Congruences/FirstOrder/TiedTraces.lean::heckeAction_mul_norm_mul_eq_zero",
+  "name": "heckeAction_mul_norm_mul_eq_zero",
+  "steps": [
+   "heckeAction_mul_norm_mul_eq_zero_step1",
+   "heckeAction_mul_norm_mul_eq_zero_step2",
+   "heckeAction_mul_norm_mul_eq_zero_step3"
+  ]
+ },
+ {
+  "tid": 47,
+  "run": "con1",
+  "key": "New/Congruences/LocalLoss/Basic.lean::eq_of_complexEmbeddingOf_localChart_eq",
+  "name": "eq_of_complexEmbeddingOf_localChart_eq",
+  "steps": [
+   "eq_of_complexEmbeddingOf_localChart_eq_step1",
+   "eq_of_complexEmbeddingOf_localChart_eq_step2",
+   "eq_of_complexEmbeddingOf_localChart_eq_step3",
+   "eq_of_complexEmbeddingOf_localChart_eq_step4",
+   "eq_of_complexEmbeddingOf_localChart_eq_step5"
+  ]
+ }
+]

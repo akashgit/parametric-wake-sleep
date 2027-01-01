@@ -4,110 +4,30 @@
    [
     "http://localhost:8361/v1",
     "e0base"
-   ],
-   [
-    "http://localhost:8362/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8365/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8366/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8371/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8372/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8373/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8374/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8376/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8377/v1",
-    "e0base"
-   ],
-   [
-    "http://localhost:8378/v1",
-    "e0base"
    ]
   ]
  },
  "A": {
   "urls": [
-   "http://localhost:8361/v1",
-   "http://localhost:8362/v1",
-   "http://localhost:8365/v1",
-   "http://localhost:8366/v1",
-   "http://localhost:8371/v1",
-   "http://localhost:8372/v1",
-   "http://localhost:8373/v1",
-   "http://localhost:8374/v1",
-   "http://localhost:8376/v1",
-   "http://localhost:8377/v1",
-   "http://localhost:8378/v1"
+   "http://localhost:8361/v1"
   ],
   "model": "A_t{tid}"
  },
  "A0": {
   "urls": [
-   "http://localhost:8361/v1",
-   "http://localhost:8362/v1",
-   "http://localhost:8365/v1",
-   "http://localhost:8366/v1",
-   "http://localhost:8371/v1",
-   "http://localhost:8372/v1",
-   "http://localhost:8373/v1",
-   "http://localhost:8374/v1",
-   "http://localhost:8376/v1",
-   "http://localhost:8377/v1",
-   "http://localhost:8378/v1"
+   "http://localhost:8361/v1"
   ],
   "model": "A0_t{tid}"
  },
  "B": {
   "urls": [
-   "http://localhost:8361/v1",
-   "http://localhost:8362/v1",
-   "http://localhost:8365/v1",
-   "http://localhost:8366/v1",
-   "http://localhost:8371/v1",
-   "http://localhost:8372/v1",
-   "http://localhost:8373/v1",
-   "http://localhost:8374/v1",
-   "http://localhost:8376/v1",
-   "http://localhost:8377/v1",
-   "http://localhost:8378/v1"
+   "http://localhost:8361/v1"
   ],
   "model": "B_t{tid}"
  },
  "E": {
   "urls": [
-   "http://localhost:8361/v1",
-   "http://localhost:8362/v1",
-   "http://localhost:8365/v1",
-   "http://localhost:8366/v1",
-   "http://localhost:8371/v1",
-   "http://localhost:8372/v1",
-   "http://localhost:8373/v1",
-   "http://localhost:8374/v1",
-   "http://localhost:8376/v1",
-   "http://localhost:8377/v1",
-   "http://localhost:8378/v1"
+   "http://localhost:8361/v1"
   ],
   "model": "E_t{tid}"
  },
@@ -182,5 +102,1180 @@
    "http://localhost:8380/v1"
   ],
   "model": "D_t{tid}_lr1e-4"
+ },
+ "Aw": {
+  "urls": [
+   "http://localhost:8362/v1",
+   "http://localhost:8365/v1",
+   "http://localhost:8366/v1",
+   "http://localhost:8376/v1",
+   "http://localhost:8377/v1",
+   "http://localhost:8378/v1"
+  ],
+  "model": "Aw_t{tid}"
+ },
+ "C": {
+  "model": "C_t{tid}_f{fold}",
+  "where": {
+   "C_t11_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t15_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t18_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t23_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t23_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t24_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t24_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t25_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t25_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t26_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t26_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t28_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t28_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t29_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t29_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t2_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t30_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t30_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t31_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t31_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t32_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t32_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t37_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t37_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t39_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t39_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t40_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t40_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t41_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t42_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t46_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t46_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t47_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t5_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t8_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "C_t10_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t10_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t11_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t12_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t12_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t14_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t14_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t15_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t17_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t17_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t18_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t19_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t19_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t1_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t1_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t22_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t22_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t2_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t43_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t43_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t44_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t44_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t4_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t4_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t5_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t6_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t6_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t7_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t7_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t8_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "C_t42_f0": [
+    "http://localhost:8404/v1"
+   ],
+   "C_t47_f1": [
+    "http://localhost:8404/v1"
+   ],
+   "C_t41_f0": [
+    "http://localhost:8380/v1"
+   ]
+  }
+ },
+ "D": {
+  "model": "D_t{tid}_f{fold}",
+  "where": {
+   "D_t10_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t12_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t17_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t19_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t23_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t24_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t24_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t25_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t25_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t26_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t26_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t28_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t28_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t29_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t29_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t30_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t30_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t31_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t31_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t32_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t32_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t37_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t37_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t39_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t39_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t40_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t40_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t41_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t43_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t46_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t46_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t4_f0": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t6_f1": [
+    "http://localhost:8381/v1",
+    "http://localhost:8382/v1",
+    "http://localhost:8383/v1",
+    "http://localhost:8384/v1",
+    "http://localhost:8385/v1",
+    "http://localhost:8386/v1",
+    "http://localhost:8387/v1",
+    "http://localhost:8380/v1"
+   ],
+   "D_t10_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t11_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t11_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t12_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t14_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t14_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t15_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t15_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t17_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t18_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t18_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t19_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t1_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t1_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t22_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t22_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t23_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t2_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t2_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t42_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t42_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t43_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t44_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t44_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t4_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t5_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t5_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t6_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t7_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t7_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t8_f0": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t8_f1": [
+    "http://localhost:8390/v1",
+    "http://localhost:8391/v1",
+    "http://localhost:8392/v1",
+    "http://localhost:8395/v1",
+    "http://localhost:8397/v1"
+   ],
+   "D_t41_f1": [
+    "http://localhost:8404/v1"
+   ],
+   "D_t47_f0": [
+    "http://localhost:8404/v1"
+   ],
+   "D_t47_f1": [
+    "http://localhost:8404/v1"
+   ]
+  }
+ },
+ "base2": {
+  "targets": [
+   [
+    "http://localhost:8301/v1",
+    "bpbase2w"
+   ],
+   [
+    "http://localhost:8307/v1",
+    "bpb3g0"
+   ]
+  ],
+  "note": "extra base tries on wsp2/wsp3 (1 Jan, discussion session): equal-tries check for trained-arm union; keeps idle GPUs in real use"
+ },
+ "base3": {
+  "targets": [
+   [
+    "http://localhost:8308/v1",
+    "bpb3g1"
+   ]
+  ],
+  "note": "more base tries on wsp3 GPU 3 (1 Jan, discussion session)"
  }
 }
