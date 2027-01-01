@@ -1,0 +1,6 @@
+{"base": {"targets": [["http://localhost:8301/v1", "bpbase2w"], ["http://localhost:8307/v1", "bpb3g0"]]},
+ "A":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "A_t{tid}"},
+ "A0": {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "A0_t{tid}"},
+ "B":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "B_t{tid}"},
+ "E":  {"urls": ["http://localhost:8361/v1", "http://localhost:8362/v1"], "model": "E_t{tid}"},
+ "As": {"urls_by_half": {"1": ["http://localhost:8363/v1"], "2": ["http://localhost:8364/v1"]}, "model": "As_t{tid}"}}

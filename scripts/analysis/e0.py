@@ -159,6 +159,70 @@ def pairs():
 
 
 # ------------------------------------------------------------------------------------------------ checker
+import fcntl, subprocess
+HOSTS = [(h.split(":")[0], int(h.split(":")[1])) for h in os.environ.get("E0_LEAN_HOSTS", "").split(",") if h]   # e.g. wsp.minic:120,rhbuild.minic:120
+E0_J = int(os.environ.get("E0_LEAN_J", 1)); _hl = threading.Lock(); _rr = [0]
+
+
+def lean_multi(src):
+    """B.lean over several Lean hosts (E0_LEAN_HOSTS): take a free slot on any host (own lock pool per host, same files as B.slot),
+    compile there with `lean -j E0_LEAN_J`. Falls back to B.lean when E0_LEAN_HOSTS is unset."""
+    if not HOSTS: return B.lean(src)
+    os.makedirs("/tmp/pc/locks", exist_ok=True)
+    while True:
+        with _hl: start = _rr[0]; _rr[0] += 1
+        for k in range(len(HOSTS)):
+            h, n = HOSTS[(start + k) % len(HOSTS)]
+            for i in range(n):
+                f = open(f"/tmp/pc/locks/bplean_{h.split('.')[0]}_{i}", "w")
+                try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError: f.close(); continue
+                try: return _lean_on(h, i, src)
+                finally: fcntl.flock(f, fcntl.LOCK_UN); f.close()
+        time.sleep(2)
+
+
+def _lean_on(h, i, src):
+    ssh = [f"ControlPath=/tmp/pc/ssh-%C-h{i // 8}" if x.startswith("ControlPath=") else x for x in B.S.SSH]
+    cmd = (f'cd {B.S.RBASE}/grh && f=$(mktemp /tmp/bpXXXXXX.lean) && cat > $f && timeout -s KILL 1180 lake env lean -M {B.LEAN_MEM} -j {E0_J} $f; '
+           f'rc=$?; [ -f $f.memkill ] && echo "excessive memory (watchdog killed this check)"; rm -f $f $f.memkill; exit $rc')
+    for attempt in range(6):
+        t0 = time.time()
+        try:
+            r = subprocess.run(ssh + [h, B.S.RENV + cmd], input=src.encode(), capture_output=True, timeout=1200)
+            out = (r.stdout + r.stderr).decode(errors="replace"); rc = r.returncode
+            if rc == 255 and attempt < 5 and not re.search(r":\d+:\d+: (error|warning)", out):
+                time.sleep(random.uniform(10, 30) * (attempt + 1)); continue
+            if rc == 137 and time.time() - t0 > 1150: out += "\nexcessive time (remote timeout, 1180 s)"
+            if rc == 0 and B.CRASH.search(out): rc = 99
+            return rc, out
+        except subprocess.TimeoutExpired: return 1, "error: timeout"
+        except Exception as e: err = str(e); time.sleep(10)
+    return 1, f"error: ssh {err}"
+
+
+CACHE = {}; CACHE_F = f"{OUT}/check_cache.jsonl"
+_cnorm = lambda p: re.sub(r"\s+", " ", B.S.strip_comments(p)).strip()
+def load_cache():
+    for y in jl(CACHE_F): CACHE[(y["lemma"], y["ctx"], y["cand"])] = y["ok"]
+
+
+def check_cached(name, stmt, ctx, proofs):
+    """check() with a verdict cache shared by all arms, keyed by (lemma, context hash, candidate without comments/whitespace)."""
+    ch = hashlib.md5(ctx.encode()).hexdigest()[:12]; keys = [_cnorm(p) if p else None for p in proofs]
+    todo = [i for i, k in enumerate(keys) if k is not None and (name, ch, k) not in CACHE]
+    res = check(name, stmt, ctx, [proofs[i] for i in todo]) if todo else []
+    new = []
+    for i, r in zip(todo, res):
+        if r is None: continue
+        CACHE[(name, ch, keys[i])] = r[0]; new.append(dict(lemma=name, ctx=ch, cand=keys[i], ok=r[0]))
+    if new:
+        with lock, open(CACHE_F, "a") as f:
+            for y in new: f.write(json.dumps(y) + "\n")
+    if any(r is None for r in res): return [None] * len(proofs)
+    return [(CACHE[(name, ch, k)], "") if k is not None else (False, "none") for k in keys]
+
+
 def check(name, stmt, ctx, proofs, batch=16):
     """-> list of (ok, why) per proof (None = unchecked). Batches compiled once with #print axioms per candidate."""
     res = [(False, "none")] * len(proofs); idx = []
@@ -174,7 +238,7 @@ def check(name, stmt, ctx, proofs, batch=16):
             st = re.sub(r"((?:theorem|lemma)\s+)" + re.escape(name) + r"(?![\w'.])", r"\g<1>" + nm, stmt, count=1)
             blk = st + " :=" + proofs[i].rstrip() + "\n\n"; ranges.append((i, nm, line, line + blk.count("\n") - 1)); src += blk; line += blk.count("\n")
         src += "".join(f"#print axioms {nm}\n" for _, nm, _, _ in ranges)
-        rc, out = B.lean(src)
+        rc, out = lean_multi(src)
         if out == "error: timeout" or out.startswith("error: ssh"): return None, out
         errs = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: error", out)]
         sw = [int(m.group(1)) for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", out)]
@@ -228,6 +292,7 @@ def passk(n, c, k):
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
+HALFOF = {}
 ARMS = {}   # arm -> function(tid, lemma) -> (served model name, url): filled from runs/bp/rt/E0/servers.json
 def load_servers():
     S = json.load(open(f"{OUT}/servers.json"))
@@ -235,17 +300,24 @@ def load_servers():
     return S
 
 
-def eval_lemmas(Bd, tids=None):
+def eval_lemmas(Bd, tids=None, setaside=False):
+    """E0's evaluation lemmas: open + held-out verified lemmas of the 34 boards. setaside=True (learning-rate sweep, RL runs trained
+    on fold 0): the 4 set-aside boards' fold-1 open lemmas + held-out verified lemmas."""
     for tid, b in Bd.items():
-        if b["setaside"] or (tids and tid not in tids): continue
+        if b["setaside"] != setaside or (tids and tid not in tids): continue
         for x in b["lemmas"]:
+            if setaside and x["fold"] == 0: continue
             if x["status"] == "open" or x["heldout"]: yield tid, x
 
 
 def model_for(arm, tid, x):
     """served model name for (arm, theorem, lemma): RL arms use the fold run that did not touch the lemma's fold."""
-    S = ARMS[arm]; m = S["model"].format(tid=tid, fold=(1 - x["fold"]) if x["fold"] is not None else 0)
-    return S["url"], m
+    S = ARMS[arm]; m = S["model"].format(tid=tid, fold=(1 - x["fold"]) if x["fold"] is not None else 0, half=3 - (HALFOF.get(tid) or 1))
+    h = zlib.crc32(f"{tid}{x['name']}".encode())
+    if "targets" in S: return tuple(S["targets"][h % len(S["targets"])])        # several servers with their own model names
+    if "urls_by_half" in S: urls = S["urls_by_half"][str(3 - HALFOF[tid])]     # start-prover arm: the start prover of the OTHER half
+    else: urls = S.get("urls") or [S["url"]]
+    return urls[zlib.crc32(f"{tid}{x['name']}".encode()) % len(urls)], m
 
 
 def sample(url, model, prompt, n):
@@ -260,9 +332,10 @@ def sample(url, model, prompt, n):
 
 
 def attack(arm):
-    Bd = load_boards(); load_servers(); N = B.arg("--n", 256); tids = {int(t) for t in B.arg("--tids", "").split(",") if t}
-    f = f"{OUT}/attack.jsonl"; done = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if not y.get("infra")}
-    todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids) if (arm, tid, x["name"]) not in done]
+    Bd = load_boards(); load_servers(); load_cache(); HALFOF.update({t: b["half"] for t, b in Bd.items()}); N = B.arg("--n", 256); tids = {int(t) for t in B.arg("--tids", "").split(",") if t}
+    sa = "--setaside" in sys.argv; f = f"{OUT}/" + B.arg("--out", "sweep_attack.jsonl" if sa else "attack.jsonl")
+    done = {(y["arm"], y["tid"], y["lemma"]) for y in jl(f) if not y.get("infra")}
+    todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids, sa) if (arm, tid, x["name"]) not in done]
     print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
     def one(job):
         tid, x = job; url, model = model_for(arm, tid, x); t0 = time.time()
@@ -271,7 +344,7 @@ def attack(arm):
             W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why=str(e)[:200])); return
         cands = [B.extract(o, x["name"]) for o in outs]
         dist = sorted({c.strip() for c in cands if c}); mult = collections.Counter(c.strip() for c in cands if c)
-        r = check(x["name"], x["stmt"], x["ctx"], dist)
+        r = check_cached(x["name"], x["stmt"], x["ctx"], dist)
         if any(v is None for v in r):
             W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why="lean unavailable")); return
         okd = [d for d, (ok, _) in zip(dist, r) if ok]
