@@ -1,1 +1,2 @@
 {"tid": 31, "cond": "i", "arm": null, "kernel_ok": true, "tail": "KC_RC 0\n"}
+{"tid": 31, "cond": "ii", "arm": null, "kernel_ok": true, "tail": "KC_RC 0\n"}

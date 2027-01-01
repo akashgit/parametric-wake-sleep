@@ -440,7 +440,7 @@ FATE-X ($n=89$) & 35 & 8 & 46 & 1.06 / 2.39 / 0.71 \\
 
 \paragraph{The loop that produced E0's boards.} The current loop has plans, a coach, and a mixture of base and earlier-practised provers, but no training and no look-again during the run. We ran it on the 38 very hard RH-Lean development theorems at 500k frontier tokens per theorem (about \$4.5), as pre-registered. It solved 2 theorems. One was solved within the budget, at 132k tokens, assembled from 5 lemmas the prover proved. The other was solved at 525k tokens, just past the budget, because the last call was already running. Both proofs pass the strict audit and a kernel re-check. The frontier model retrying alone at the same per-theorem budget solved 3 (exact McNemar 0:2, $p=0.5$). So, by the pre-registered rule, the loop without its two feedback edges is not better than retries on very hard theorems. The other 36 stopped at the budget (31) or on a lemma nobody proved (5). We also let the frontier model coach itself on both loop solves, proving its own pieces, with the same budget. It needed 408k tokens instead of 132k on the first theorem, and did not solve the second. This is the setting the two edges are meant to change. E0 and E1 measure each edge on these boards.
 
-\paragraph{E0: training on the boards of the 38 (interim, Table~\ref{tab:e0}).} The loop left 607 lemmas open on the 34 evaluation boards. With 256 tries each, the base prover proves 7 of them. Three findings:
+\paragraph{E0: training on the boards of the 38 (Table~\ref{tab:e0}).} The loop left 607 lemmas open on the 34 evaluation boards. With 256 tries each, the base prover proves 7 of them. Three findings:
 \begin{itemize}
 \item \textbf{Training moves the prover on lemmas like those it trained on.} On held-out verified lemmas, self-distillation doubles the per-try success rate, from 0.29 to 0.60 (41 lemmas up, 7 down; sign test $p=6\times10^{-7}$). Every supervised variant does the same. There is no narrowing: every trained prover covers at least as many held-out lemmas as the base.
 \item \textbf{RL reaches the rarest lemmas best.} The supervised objectives reach 4--6 open lemmas, no better than the base. GRPO reaches 11, six of which the base never proves (against A: 7:1 on lemmas only one of them reaches, Holm-corrected $p=0.065$). It costs about 48 GPU-hours, against under one for supervised training. Across all trained provers, 14 open lemmas were proved that the base never proved, against 1 the other way; they had more tries in total.
@@ -450,7 +450,7 @@ No new lemma completes a plan of an unsolved theorem yet. On two theorems, a tra
 
 \paragraph{Decision for E2, made after E0 and before E2.} By the rule stated in advance, self-distillation stays the weight edge, since no objective beat it after correction. Because GRPO reached the most open lemmas, E2 also runs one GRPO round on the lemmas still open before each look-again call.
 
-\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.38). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none.
+\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.38). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none. On the boards after training, the same call solved t31 again and no other theorem: the extra lemmas did not change any outcome within two calls. In (ii), the frontier model wrote 53 routes that compiled; the base prover proved 28 of their 134 new lemmas but completed none.
 
 \paragraph{What is shown so far, and what is not.}
 \begin{itemize}
@@ -529,7 +529,7 @@ E: A plus frontier proofs & 5 & 0.006 & 4 & 0.59 & 0.91 & 0.7 \\
 A, weight-averaged with base & 5 & 0.005 & 4 & 0.49 & 0.92 & 0.7 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{\textbf{E0: which training moves the prover onto open lemmas?} \emph{Interim:} GRPO and PKPO at 604--606 of 607 open lemmas. \emph{Reached}: open lemmas with at least one verified proof in 256 tries. \emph{Coverage@128}: unbiased estimate from 256 samples. \emph{Newly provable}: reached by the arm, 0/256 for base. Held-out verified lemmas were never trained on; the per-try rate is the mean fraction of the 256 tries that verify. Against A (Wilcoxon on per-lemma coverage, Holm over B--E): B $p=0.66$; C $p=0.016$ (Holm 0.065), only-C : only-A $=7{:}1$; D $p=0.055$ (Holm 0.16); E $p=0.95$. Ablations against A: $p\ge0.45$. GRPO's in-loop yield adds 1 lemma from its rollouts, PKPO's 2.}\label{tab:e0}
+\caption{\textbf{E0: which training moves the prover onto open lemmas?} \emph{Reached}: open lemmas with at least one verified proof in 256 tries. \emph{Coverage@128}: unbiased estimate from 256 samples. \emph{Newly provable}: reached by the arm, 0/256 for base. Held-out verified lemmas were never trained on; the per-try rate is the mean fraction of the 256 tries that verify. Against A (Wilcoxon on per-lemma coverage, Holm over B--E): B $p=0.66$; C $p=0.016$ (Holm 0.065), only-C : only-A $=7{:}1$; D $p=0.055$ (Holm 0.16); E $p=0.95$. Ablations against A: $p\ge0.45$. GRPO's training rollouts add no open lemma beyond its attack, and PKPO's add 1.}\label{tab:e0}
 \end{table}
 
 \begin{table}[h]\centering\small
@@ -539,10 +539,10 @@ Condition (at most 2 frontier calls each; 36 unsolved theorems) & solved & path 
 \midrule
 (iii) frontier model alone & 0 & -- & 11.78 \\
 (i) look-again, board before training & 1 (t31) & (b) & 25.91 \\
-(ii) look-again, board after training & \tbd & \tbd & \tbd \\
+(ii) look-again, board after training & 1 (t31) & (b) & 24.58 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{\textbf{E1: does the frontier model finish with what the prover verified?} (i) vs (iii): 1:0 (exact McNemar $p=1$). The t31 solve took one call (\$0.38): the frontier model proved the theorem from 7 lemmas the prover had verified. Its full proof passes the strict audit and a kernel re-check. (ii) runs when E0 finishes.}\label{tab:e1}
+\caption{\textbf{E1: does the frontier model finish with what the prover verified?} (i) vs (iii): 1:0 (exact McNemar $p=1$); (ii) vs (i): 0:0 ($p=1$). In (i), the t31 solve took one call (\$0.38): the frontier model proved the theorem from 7 lemmas the prover had verified. In (ii), it solved t31 again in one call (\$0.34), from 6 verified lemmas, and nothing else. Both full proofs pass the strict audit and a kernel re-check.}\label{tab:e1}
 \end{table}
 
 \begin{table}[h]\centering\small
