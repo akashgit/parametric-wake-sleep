@@ -354,7 +354,7 @@ def eval_lemmas(Bd, tids=None, setaside=False):
     for tid, b in Bd.items():
         if b["setaside"] != setaside or (tids and tid not in tids): continue
         for x in b["lemmas"]:
-            if setaside and x["fold"] == 0: continue
+            if setaside and x["fold"] == 0 and "--all-folds" not in sys.argv: continue
             if x["status"] == "open" or x["heldout"]: yield tid, x
 
 
@@ -409,8 +409,22 @@ def gpu_slot(targets):
         time.sleep(1)
 
 
-def sample(url, model, prompt, n):
-    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=6000)).encode()
+GOEDEL = ("Complete the following Lean 4 code. The earlier declarations are given facts (their proofs are elided with `sorry`); "
+          "prove only the final theorem `{name}`.\n\n```lean4\n{code}\n```\n\n"
+          "Before producing the Lean 4 code to formally prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\n"
+          "The plan should highlight key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.")
+
+
+def arm_prompt(arm, x):
+    """the lemma's prompt for this arm: E0's NOCOT prompt, or (servers.json "prompt": "goedel") the same code in Goedel-Prover-V2's own
+    prompt (it plans in a thinking block before the final code block)."""
+    if ARMS.get(arm, {}).get("prompt") == "goedel":
+        return GOEDEL.format(name=x["name"], code=re.search(r"```lean4\n(.*)\n```", x["prompt"], re.S).group(1))
+    return x["prompt"]
+
+
+def sample(url, model, prompt, n, max_tokens=6000):
+    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=max_tokens)).encode()
     import urllib.request
     for a in range(10):
         try:
@@ -439,13 +453,14 @@ def attack(arm):
         REDO[0] = True
     todo = [(tid, x) for tid, x in eval_lemmas(Bd, tids, sa) if (arm, tid, x["name"]) not in done]
     if REDO[0]: todo = [(tid, x) for tid, x in todo if (arm, tid, x["name"]) in long]     # only the long rows (a normal run may still be going)
+    if "--open-only" in sys.argv: todo = [(tid, x) for tid, x in todo if x["status"] == "open"]
     random.Random(f"{arm}{len(todo)}").shuffle(todo)      # interleave theorems, so servers that hold only some adapters stay busy
     print(f"attack {arm}: {len(todo)} lemmas x {N} samples", flush=True)
     def one(job):
         tid, x = job; t0 = time.time(); lk = None
         if PER_URL > 0: url, model, lk = gpu_slot(all_targets(arm, tid, x))
         else: url, model = model_for(arm, tid, x)
-        try: outs, gen = sample(url, model, x["prompt"], N)
+        try: outs, gen = sample(url, model, arm_prompt(arm, x), N, ARMS[arm].get("max_tokens", 6000))
         except Exception as e:
             W(f, dict(arm=arm, tid=tid, lemma=x["name"], infra=True, why=str(e)[:200])); return
         finally:

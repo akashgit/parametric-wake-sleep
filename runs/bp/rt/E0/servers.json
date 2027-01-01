@@ -1277,5 +1277,16 @@
    ]
   ],
   "note": "more base tries on wsp3 GPU 3 (1 Jan, discussion session)"
+ },
+ "G32": {
+  "urls": [
+   "http://localhost:8451/v1",
+   "http://localhost:8452/v1",
+   "http://localhost:8453/v1",
+   "http://localhost:8461/v1"
+  ],
+  "model": "goedel32",
+  "prompt": "goedel",
+  "max_tokens": 32768
  }
 }

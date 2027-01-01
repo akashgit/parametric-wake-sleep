@@ -1,0 +1,1 @@
+wsp7.minic:120,wsp8.minic:90
