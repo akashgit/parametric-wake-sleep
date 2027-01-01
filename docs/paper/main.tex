@@ -457,6 +457,7 @@ No new lemma completes a plan of an unsolved theorem yet. On two theorems, a tra
 \item \textbf{Shown:}
   \begin{itemize}
   \item the weight edge moves the prover: it doubles success on lemmas like its training data, with no narrowing;
+  \item at the level of lemmas, the trained prover reaches proofs the frontier model does not: one lemma inside a very hard theorem failed all 16 frontier attempts in two fresh sessions, and the untrained prover failed 512 times, but the trained prover proved it 24 times in 128, because practice had raised one proof strategy from 0\% to 20\% of its samples (Section~\ref{sec:evidence});
   \item RL is the objective that reaches the rarest lemmas;
   \item the context edge back can finish a theorem from prover-verified lemmas, once;
   \item on both loop solves the prover mattered: the frontier model coaching itself needed $3\times$ the tokens on one and failed the other.
