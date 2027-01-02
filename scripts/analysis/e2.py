@@ -769,15 +769,19 @@ def run_trip(x, from_dir, e0_files):
 def leaves(th, RS, p):
     """the open leaves of plan p's full closure: every unproved piece its assembly needs (p['deps'], including other plans' lemmas),
     followed down through checked proofs-from-lemmas to the deepest unproved pieces."""
-    out = []
+    out = []; memo = {}
     def deepest(n, seen):
         if n in seen or n in RS: return []
-        seen.add(n)
-        if n in th.pend: return [m for d in th.pend[n] for m in deepest(d, seen)]
-        ent = th.tt["asm"].get(n, [])
-        if not ent: return [n]
-        unres = [d for d in ent[-1]["deps"] if d not in RS]
-        return [n] if not unres else [m for d in unres for m in deepest(d, seen)]
+        if n in memo: return memo[n]
+        memo[n] = deepest_(n, seen | {n}); return memo[n]
+    def deepest_(n, seen):
+        alts = ([th.pend[n]] if n in th.pend else []) + [[d for d in a["deps"] if d not in RS] for a in th.tt["asm"].get(n, [])]
+        if not alts: return [n]
+        best = None
+        for unres in alts:                                   # a piece proved from lemmas: follow the alternative with the fewest open leaves
+            L = [] if not unres else list(dict.fromkeys(m for d in unres for m in deepest(d, seen)))
+            if best is None or len(L) < len(best): best = L
+        return best or [n]
     for s_ in p["deps"]:
         for m in deepest(s_, set()):
             if m not in out: out.append(m)
@@ -849,24 +853,68 @@ def fin_init(th):
     th.__init__(th.arm, th.x)
 
 
+FIN_INFL = collections.Counter(); FIN_MEAN = [0.3, 1]      # in-flight frontier calls per theorem; running mean $ per call
+FIN_CAP = {17: 5.3376 + 3, 2: 4.7328 + 3, 4: 5.0876 + 3}    # 1 Jan ~19:10: $5 per theorem with prompt (B); these 3 had spent their $4 on pass 1
+def fin_cap(tid): return FIN_CAP.get(tid, BUDGET_USD)
+if MODE == "fin": F.over = lambda arm, tid: F.SPENT[(arm, tid)]["cost"] >= fin_cap(tid)
+
+
+def fin_gate(th):
+    """start a frontier call only if spent + (in flight + 1) x mean call cost stays within the theorem's $ cap (no overshoot by parallel calls)."""
+    while True:
+        with lock:
+            cap = fin_cap(th.tid)
+            if F.SPENT[(th.arm, th.tid)]["cost"] >= cap: raise BudgetStop(f"t{th.tid} ${cap:.2f} reached")
+            if F.SPENT[(th.arm, th.tid)]["cost"] + (FIN_INFL[th.tid] + 1) * FIN_MEAN[0] / FIN_MEAN[1] <= cap or not FIN_INFL[th.tid]:
+                FIN_INFL[th.tid] += 1; return
+        time.sleep(5)
+
+
+def fin_call(th, kind, prompt):
+    fin_gate(th)
+    try: o = F.ocall(th.arm, th.tid, kind, prompt)
+    finally:
+        with lock: FIN_INFL[th.tid] -= 1
+    with lock: FIN_MEAN[0] += sum(u["cost"] for u in (getattr(B._ouse, "all", None) or [])); FIN_MEAN[1] += 1   # this thread's call only
+    return o
+
+
+DIRECT_B = """You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma is an open piece of a plan for the theorem `{thm}`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the lemma in the checked file (each marked PROVED or NOT PROVED), and the lemma; then a progress report on the lemma.
+
+Prove `{n}`. In its proof you may use Mathlib, the file's earlier statements, the listed statements, and the board pieces shown (a NOT PROVED piece may be used, but then it must be proved too). No other board piece is available.
+
+Output a line `### ITEM {n}` followed by exactly one ```lean4 code block containing the lemma with its statement unchanged and a complete proof. No `sorry`, `admit`, `native_decide` or new axioms."""
+
+
+def direct_prompt(th, RS, n, extra=""):
+    """prompt form (B), 1 Jan ~19:10: lists + file prefix + only the board pieces the checker allows + the lemma + its progress report."""
+    lib, tp, t, r = tinfo(th.x); thm = T.short(t["name"])
+    pieces = "\n\n".join(f"{th.stmt(m)} := by\n  sorry  -- {'PROVED' if m in RS else 'NOT PROVED'}" for m in avail(th, n))
+    return (DIRECT_B.replace("{thm}", thm).replace("{n}", n) + extra + "\n\n```lean4\n" + lib + tp + ("\n\n" + pieces if pieces else "") +
+            "\n\n" + th.stmt(n) + " := by\n  sorry  -- the lemma to prove\n```\n\n" + F.report_item(th, n, RS))
+
+
 def fin_direct(th, R, n, k):
-    """one fresh frontier call proving open lemma n directly (uncut board); checked by the trip's item rule (fps.check_item)."""
-    RS = th.resolve(); thm = T.short(tinfo(th.x)[2]["name"]); av = [m for m in avail(th, n)]
-    prompt = (DIRECT.replace("{thm}", thm).replace("{n}", n).replace("{avail}", ", ".join(f"`{m}`" + ("" if m in RS else " (not proved yet: may be used, but then it must be proved too)") for m in av) or "none")
-              + "\n\n```lean4\n" + plan_code(th, RS) + "\n```")
-    o = F.ocall(th.arm, th.tid, "fin_direct", prompt)
-    os.makedirs(f"{th.A}/answers", exist_ok=True); open(f"{th.A}/answers/d{R}_{th.tid}_{T.short(n)}_{k}.txt", "w").write(o)
+    """one fresh frontier call proving open lemma n directly; checked by the trip's item rule (fps.check_item). Answers are kept; a
+    resume reuses them. Form 'A' = the whole uncut board (the first calls), 'B' = direct_prompt."""
+    RS = th.resolve(); os.makedirs(f"{th.A}/answers", exist_ok=True)
+    afA = f"{th.A}/answers/d{R}_{th.tid}_{T.short(n)}_{k}.txt"; afB = afA[:-4] + "_B.txt"
+    if os.path.exists(afA) and os.path.getsize(afA): o, form = open(afA).read(), "A"
+    elif os.path.exists(afB) and os.path.getsize(afB): o, form = open(afB).read(), "B"
+    else: o = fin_call(th, "fin_direct", direct_prompt(th, RS, n)); form = "B"; open(afB, "w").write(o)
     m = re.search(r"###\s*ITEM[^\n]*\n(.*?)(?=###|\Z)", o, re.S); cbs = re.findall(r"```lean4?\n(.*?)```", m.group(1) if m else o, re.S)
-    if not cbs: return dict(ok=False, err="no lean block")
+    if not cbs: return dict(ok=False, err="no lean block", form=form)
     kind, proof, lem, deps, err = F.check_item(th, n, cbs[-1], f"{T.short(n)}_r{R}_")
-    if err or lem: return dict(ok=False, err=(err or "introduced new lemmas")[:300])
-    return dict(ok=True, proof=proof, deps=deps)
+    if err or lem: return dict(ok=False, err=(err or "introduced new lemmas")[:300], form=form)
+    return dict(ok=True, proof=proof, deps=deps, form=form)
 
 
 def fin_pass(th, R, todo, label):
     """(a) the trained mixture, 256 samples (wide window), and (b) 2 fresh direct frontier calls, on every lemma in todo, in parallel."""
     RS0 = th.resolve(); log_ = []
     def prov(n):
+        old = [y for y in jl(f"{th.A}/res.jsonl") if y["tid"] == th.tid and y.get("round") == R and y["item"] == n and y.get("phase") == "fin"]
+        if old: return n, "prover", old[-1]                                           # resume: this attack finished before
         _, c = th.ctx(n); r = attack_one(th, R, n, th.stmt(n), c, 256, phase="fin")
         if not r.get("infra"): W(f"{th.A}/res.jsonl", dict(arm=th.arm, round=R, tid=th.tid, item=n, alloc=256, **r))
         return n, "prover", r
@@ -887,6 +935,7 @@ def fin_pass(th, R, todo, label):
         pr = next(r for m, s_, r in out if m == n and s_ == "prover"); op = [r for m, s_, r in out if m == n and s_.startswith("opus")]
         rec = dict(tid=th.tid, round=R, label=label, lemma=n, prover=f"{pr.get('npass')}/{pr.get('n')}", prover_byok=pr.get("byok"),
                    opus=f"{sum(r.get('ok', False) for r in op)}/{len(op)}", opus_err=[r.get("err") for r in op if not r.get("ok")],
+                   opus_calls=[dict(form=r.get("form"), ok=bool(r.get("ok")), deps=r.get("deps")) for r in op],
                    proved_by=("both" if pr.get("npass") and any(r.get("ok") for r in op) else "trained prover" if pr.get("npass") else "frontier" if any(r.get("ok") for r in op) else "none"),
                    verified_on_board=n in RS)
         W(f"{th.A}/fin_lemmas.jsonl", rec); log_.append(rec)
@@ -906,7 +955,7 @@ def fin_finish(th, R, routes):
         thm = T.short(tinfo(th.x)[2]["name"])
         prompt = brief(F.COACH, th.x).replace("{n}", str(N)).replace("{R}", str(R)).replace("{thm}", thm) + FINISH1.replace("{pid}", pid).replace("{thm}", thm).replace("{err}", errs[0][1][:600]) + \
                  "\n\n```lean4\n" + plan_code(th, RS) + "\n```"
-        o = F.ocall(th.arm, th.tid, "fin_finish", prompt)
+        o = fin_call(th, "fin_finish", prompt)
         cbs = re.findall(r"```lean4?\n(.*?)```", (re.search(r"###\s*FINISH[^\n]*\n(.*?)(?=###|\Z)", o, re.S) or re.match(r"(.*)", o, re.S)).group(1), re.S)
         if not cbs: continue
         rt, err = F.check_route(th, cbs[-1], R)
@@ -917,21 +966,23 @@ def fin_finish(th, R, routes):
 
 
 def fin_split(th, R, n):
-    RS = th.resolve(); thm = T.short(tinfo(th.x)[2]["name"]); av = avail(th, n)
-    prompt = (DIRECT.replace("{thm}", thm).replace("{n}", n).replace("{avail}", ", ".join(f"`{m}`" for m in av) or "none") + SPLIT1.replace("{n}", n).replace("{R}", str(R))
-              + "\n\n```lean4\n" + plan_code(th, RS) + "\n```")
-    o = F.ocall(th.arm, th.tid, "fin_split", prompt)
-    open(f"{th.A}/answers/s{R}_{th.tid}_{T.short(n)}.txt", "w").write(o)
+    RS = th.resolve()
+    afA = f"{th.A}/answers/s{R}_{th.tid}_{T.short(n)}.txt"; afB = afA[:-4] + "_B.txt"
+    if os.path.exists(afA) and os.path.getsize(afA): o, form = open(afA).read(), "A"
+    elif os.path.exists(afB) and os.path.getsize(afB): o, form = open(afB).read(), "B"
+    else: o = fin_call(th, "fin_split", direct_prompt(th, RS, n, SPLIT1.replace("{n}", n).replace("{R}", str(R)))); form = "B"; open(afB, "w").write(o)
     m = re.search(r"###\s*ITEM[^\n]*\n(.*?)(?=###|\Z)", o, re.S); cbs = re.findall(r"```lean4?\n(.*?)```", m.group(1) if m else o, re.S)
-    if not cbs: return []
+    rec = dict(tid=th.tid, round=R, label="split", lemma=n, form=form, ok=False)
+    if not cbs: W(f"{th.A}/fin_lemmas.jsonl", dict(rec, err="no lean block")); return []
     kind, proof, lem, deps, err = F.check_item(th, n, cbs[-1], f"{T.short(n)}_r{R}_")
-    if err: log(f"FIN t{th.tid} r{R} split of {n[-40:]} failed: {err[:200]}"); return []
+    if err: log(f"FIN t{th.tid} r{R} split of {n[-40:]} failed ({form}): {err[:200]}"); W(f"{th.A}/fin_lemmas.jsonl", dict(rec, err=err[:300])); return []
     nd = th.tt["nodes"][n]; g = nd["step"]; lst = th.tt["order"].setdefault(g, [])
     for l in lem:
         th.tt["nodes"][l["name"]] = dict(stmt=l["stmt"], plan=nd["plan"], step=g, parent=n, round=R, depth=nd["depth"] + 1)
         lst.insert(len(lst) if n == g else lst.index(n), l["name"])
     th.tt["asm"].setdefault(n, []).append(dict(round=R, proof=proof, deps=deps, kind=kind, by="fin_opus")); th.save()
-    log(f"FIN t{th.tid} r{R} split {n[-40:]} into {len(lem)}: {[l['name'][-20:] for l in lem]}")
+    W(f"{th.A}/fin_lemmas.jsonl", dict(rec, ok=True, kind=kind, new=[l["name"] for l in lem]))
+    log(f"FIN t{th.tid} r{R} split {n[-40:]} ({form}) into {len(lem)}: {[l['name'][-20:] for l in lem]}")
     return [l["name"] for l in lem]
 
 
@@ -953,7 +1004,8 @@ def run_fin(x):
         if solve_check(th, RF, "fin_start"): raise StopIteration
         if step(RF + 1, "pass1", lambda: fin_pass(th, RF + 1, todo, "pass1")): raise StopIteration
         if step(RF + 1, "finish", lambda: fin_finish(th, RF + 1, routes)): raise StopIteration
-        RS = th.resolve(); still = [n for n in todo if n not in RS]; new = []
+        RS = th.resolve(); still = []; new = []
+        for pid, _ in routes: still += [n for n in leaves(th, RS, th.P(pid)) if n not in still]
         def splits():
             with cf.ThreadPoolExecutor(max(1, len(still))) as ex: new.extend(m for L in ex.map(lambda n: fin_split(th, RF + 2, n), still) for m in L)
             th.tt["fin_new"] = new; th.save()
