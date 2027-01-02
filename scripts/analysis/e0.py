@@ -515,7 +515,8 @@ def report():
     for a in arms:
         keys = [k for k, y in A[a].items() if isheld(y) and k in base]
         pr = sum(A[a][k]["c"] / A[a][k]["n"] for k in keys) / max(1, len(keys))
-        up = sum(1 for k in keys if A[a][k]["c"] > base[k]["c"]); dn = sum(1 for k in keys if A[a][k]["c"] < base[k]["c"])
+        r_ = lambda y: y["c"] / y["n"]                # 1 Jan ~23:10: compare per-try RATES; pooled counts had compared unequal n (base has n=512 on some lemmas)
+        up = sum(1 for k in keys if r_(A[a][k]) > r_(base[k])); dn = sum(1 for k in keys if r_(A[a][k]) < r_(base[k]))
         print(f"{a:5s} n={len(keys)} per-try {pr:.3f}  up:down {up}:{dn}  sign p={binomtest(up, up + dn).pvalue if up + dn else 1.0:.2g}")
     # all trained provers together vs base on open lemmas (reached by any trained arm and never by base, and the reverse)
     tr = [a for a in arms if a != "base"]; okeys = [k for k, y in base.items() if isopen(y)]
