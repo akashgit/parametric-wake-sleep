@@ -254,7 +254,32 @@ class Theorem:
 
     # -- resolution
     def resolve(self, bad=frozenset()):
-        """name -> (source, proof, deps) for every proved piece; THM -> (plan id, None, deps) when some plan's pieces are all proved."""
+        """name -> (source, proof, deps) for every proved piece; THM -> (plan id, None, deps) when some plan's pieces are all proved.
+        Order-free (1 Jan 2027): a fixed point, so a piece may depend on pieces of plans created after its own; a prover proof depends on
+        every board piece it names. The old single pass in plan order (resolve_ordered) could never verify a piece whose proof uses a
+        LATER plan's lemma (ledger #49)."""
+        nodes = self.all_nodes(); RS = {}; self.pend = {}; opts = {}
+        for n in nodes:
+            o = [("prover", p, [m for m in nodes if m != n and uses(m, p)]) for p in self.PP.get(n, [])]
+            o += [("opus" if not a["deps"] else "asm", a["proof"], a["deps"]) for a in reversed(self.tt["asm"].get(n, []))]
+            opts[n] = [z for z in o if (n, z[1]) not in bad]
+        changed = True
+        while changed:
+            changed = False
+            for n in nodes:
+                if n in RS: continue
+                for src, p, deps in opts[n]:
+                    if all(d in RS for d in deps): RS[n] = (src, p, deps); changed = True; break
+        for n in nodes:
+            if n not in RS:
+                miss = [[d for d in deps if d not in RS] for src, p, deps in opts[n] if src == "prover"]
+                if miss: self.pend[n] = min(miss, key=len)
+        for p in self.plans():
+            if (THM, p["id"]) not in bad and all(d in RS for d in p["deps"]): RS[THM] = (p["id"], None, list(p["deps"])); break
+        return RS
+
+    def resolve_ordered(self, bad=frozenset()):
+        """the single pass in plan order used by every run before 1 Jan 2027 ~19:45 (kept to compare)."""
         RS, seen = {}, []; self.pend = {}
         for n in self.all_nodes():
             dd = lambda p: [m for m in seen if uses(m, p)]
@@ -319,9 +344,16 @@ class Theorem:
             need.add(n)
             for d in RS[n][2]: mark(d)
         for d in RS[THM][2]: mark(d)
-        head = tp + "\n\n"; line = head.count("\n") + 1; src = head; ranges = []
+        order, vis = [], set()                    # dependencies first (topological), so a piece may use a later plan's lemma
+        def topo(n):
+            if n in vis: return
+            vis.add(n)
+            for d in RS[n][2]: topo(d)
+            order.append(n)
         for n in self.all_nodes():
-            if n not in need: continue
+            if n in need: topo(n)
+        head = tp + "\n\n"; line = head.count("\n") + 1; src = head; ranges = []
+        for n in order:
             blk = self.stmt(n) + " :=" + RS[n][1].rstrip() + "\n\n"; ranges.append((n, RS[n][1], line, line + blk.count("\n") - 1)); src += blk; line += blk.count("\n")
         src += t["stmt"] + " :=" + self.P(RS[THM][0])["asm"].rstrip() + "\n"
         return head, src, ranges
