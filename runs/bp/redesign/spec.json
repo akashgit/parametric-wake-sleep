@@ -403,7 +403,7 @@
  "files": {
   "original59.json": "d9884366bf39474a3d83b236b1791a7db9fc129a787ae28ee8882abd0f94241d",
   "expected.json": "69b35a78b7db5bc2fb6eca357234cc21b3a898322ba1f0d8ab3353dc7e41252c",
-  "redesign.py": "e896e37419541d3da3a0f742eb4ae67402f01b2e70d9422196317e622d75040e"
+  "redesign.py": "dcf8eccaef8b10c0cd280785a055031a1ac28f117f9445db2e341f779acf0a48"
  },
  "tree_sha256": {
   "0": "ea6b7467f3db76494bf6ae01085d6dd304842ff977bcc71e4bb2bd8bd24c3802",
@@ -685,5 +685,14 @@
   "rules_v1": "The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.",
   "rules": "The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block."
  },
- "locked_at": "2027-01-02 13:03:26"
+ "locked_at": "2027-01-02 13:03:26",
+ "scorer_changes": [
+  {
+   "date": "2027-01-02 13:23:34",
+   "reason": "t30 (CONFIRMATION first pair) showed a latent gap: an answer with several exact? calls inside `first | ...` branches had no suggestion at any position; the original rule then fails the answer even when the answer section compiles clean (calls in unused branches never run). On t30 itself both files had errors (exact? could not close the goal): verdicts unchanged.",
+   "rule": "v2: if the answer section does not compile with its search calls, no substitution (fails as it stands); if it compiles clean, calls with a suggestion are substituted from that single file and calls with none never ran and stay (the E0 audit's convention); a partial suggestion fails; the connector file gets the same search handling, helpers included (before: helpers unsubstituted in the connector path).",
+   "primary": "PRIMARY counts only solves that also pass the ORIGINAL rule (every search position substituted; recorded per verdict as original_rule_pass); solves accepted only under v2 are reported as a separate sensitivity. Pre-fix verdicts (pilot, dev1, conf1) kept raw in verdicts_v1.jsonl; re-scored under v2 into verdicts_rescored.jsonl (Lean only, no new model calls).",
+   "applies_from": "dev2 (new process); pilot/dev1/conf1 re-scored at the end"
+  }
+ ]
 }

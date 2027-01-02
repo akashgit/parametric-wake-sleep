@@ -471,7 +471,11 @@ def substitute(blocks, src, meta, out):
                 ls = [x.strip() for x in m.group(1).split("\n") if x.strip()]; s_ = re.sub(r"^\[apply\]\s*", "", ls[0]) if ls else ""; k = 1
                 while k < len(ls) and not ls[k].startswith("[apply]"): s_ += " " + ls[k]; k += 1
                 sug[(l, c)] = s_
-    if any(p not in sug or "?_" in sug[p] for p in pos): return None, [sug.get(p) for p in pos]
+    # (fix, 2 Jan, during CONFIRMATION; applied uniformly by re-scoring): in a file whose answer section compiles clean, a search call with no
+    # suggestion never ran (e.g. an unused `first` branch; the E0 audit's convention): it stays as written. A partial suggestion fails.
+    if any(p in sug and "?_" in sug[p] for p in pos): return None, [sug.get(p) for p in pos]
+    if not any(p in sug for p in pos): return blocks, [None for p in pos]
+    pos = [p for p in pos if p in sug]
     L = src.split("\n"); repl = collections.defaultdict(list)
     for (l, c) in pos:
         m = F.SEARCH_TAC.match(L[l - 1], c); repl[l].append((c, c + len(m.group(0)), sug[(l, c)]))
@@ -517,16 +521,34 @@ def score(tid, seed, routes, arm, text, tag=""):
             b2.append(("piece", m, sd[2])); row["pieces_proved"].append(dict(name=m, stmt_same=F.nz(sd[0] + sd[1]) == F.nz(th.stmt(m))))
         else: b2.append((k, n, t))
     blocks = b2
-    runs = []; helper_rows = []; solved = False; composable = False; conn = None
+    def run_file(pid, bl):
+        """one assembled root file for these answer blocks: compile; search calls in the answer substituted from this single file (a call
+        with no suggestion in a clean answer section never ran and stays; a partial suggestion fails), then re-assembled and re-checked;
+        kernel re-check if WIN. original_rule_pass: every search position got a suggestion (the rule before the 2 Jan fix)."""
+        src, meta = assemble(tid, seed, pid, bl); rc, out = lean(src); notes = []; used = bl
+        stotal = len(search_positions(src, meta["gap_start"], meta["gap_end"])); ssub = 0
+        if stotal:
+            v0 = verdict(src, meta, rc, out)
+            if v0["errors_before"] or v0["errors_gap"] or v0["killed"] or not v0["gap_composable"]:
+                notes = ["answer section does not compile with its search calls; no substitution"]
+            else:
+                b2, notes = substitute(bl, src, meta, out)
+                if b2 is None:
+                    return dict(route=pid, cls="SEARCH_UNSUBSTITUTED", notes=notes, gap_composable=False, killed=False, blocks=[],
+                                search_total=stotal, search_substituted_n=0, original_rule_pass=False), bl
+                ssub = sum(1 for x in notes if x)
+                if b2 is not bl: used = b2; src, meta = assemble(tid, seed, pid, b2); rc, out = lean(src)
+        v = verdict(src, meta, rc, out); v.update(route=pid, search_substituted=notes, search_total=stotal, search_substituted_n=ssub,
+                                                  original_rule_pass=(ssub == stotal))
+        if v["cls"] == "WIN":
+            krc, kout = lean(src, kernel=True); v["kernel_ok"] = "KC_RC 0" in kout; v["kernel_tail"] = kout[-300:]
+            if v["kernel_ok"]: v["src"] = src[len(meta["head"]):]
+        return v, used
+    CONN = lambda hs: " by\n  first\n" + "".join(f"  | exact {h}\n  | (apply {h} <;> (first | rfl | assumption))\n" for h in hs) + '  | fail "CONNECTOR_MISS"'
+    runs = []; helper_rows = []; solved = False; composable = False; conn = None; orig_ok = None
     for pid in routes:
-        src, meta = assemble(tid, seed, pid, blocks); rc, out = lean(src)
-        notes = []
-        if search_positions(src, meta["gap_start"], meta["gap_end"]):
-            b2, notes = substitute(blocks, src, meta, out)
-            if b2 is None:
-                runs.append(dict(route=pid, cls="SEARCH_UNSUBSTITUTED", notes=notes)); continue
-            src, meta = assemble(tid, seed, pid, b2); rc, out = lean(src)
-        v = verdict(src, meta, rc, out); v["route"] = pid; v["search_substituted"] = notes
+        v, used = run_file(pid, blocks)
+        if v["cls"] == "SEARCH_UNSUBSTITUTED": runs.append(v); continue
         if not helper_rows:
             for g in v["blocks"]:
                 if g["kind"] == "piece":
@@ -539,25 +561,22 @@ def score(tid, seed, routes, arm, text, tag=""):
                                             proof=(sd[2] if sd else ""), deps=sorted(m for m in known if F.uses(m, sd[2] if sd else txt)),
                                             lean_ok=g["ok"], first_error=g["first_error"], route=pid))
         composable = composable or v["gap_composable"]
-        if v["cls"] == "WIN":
-            krc, kout = lean(src, kernel=True); v["kernel_ok"] = "KC_RC 0" in kout; v["kernel_tail"] = kout[-300:]
-            if v["kernel_ok"]: solved = True; v["src"] = src[len(meta["head"]):]
+        if v["cls"] == "WIN" and v.get("kernel_ok"): solved = True; orig_ok = v["original_rule_pass"]
         runs.append({k: x for k, x in v.items() if k != "blocks"} | dict(blocks=[{k: x for k, x in g.items() if k in ("kind", "name", "ok", "first_error")} for g in v["blocks"]]))
         if solved: break
-        # G's connector: a helper checks but the target proof fails
+        # G's connector: a helper checks but the target proof fails; the connector file gets the same search handling (helpers included)
         tg = next((g for g in v["blocks"] if g["kind"] == "target"), None)
         okh = [g["name"] for g in v["blocks"] if g["kind"] == "helper" and g["ok"]]
         if arm == "G" and okh and tg and not tg["ok"] and not v["killed"]:
-            src2, meta2 = assemble(tid, seed, pid, blocks, connector=okh); rc2, out2 = lean(src2)
-            v2 = verdict(src2, meta2, rc2, out2)
-            if v2["cls"] == "WIN":
-                krc, kout = lean(src2, kernel=True); v2["kernel_ok"] = "KC_RC 0" in kout; v2["kernel_tail"] = kout[-300:]
-                if v2["kernel_ok"]: v2["src"] = src2[len(meta2["head"]):]
-            conn = dict(route=pid, helpers=okh, cls=v2["cls"], kernel_ok=v2.get("kernel_ok"), first_error=v2["first_error"], src=v2.get("src"),
-                        gap_composable=v2["gap_composable"])
-            if v2["cls"] == "WIN" and v2.get("kernel_ok"): break
+            bc = [b for b in used if b[0] != "target"] + [("target", seed, CONN(okh))]
+            v2, _ = run_file(pid, bc)
+            ok2 = v2["cls"] == "WIN" and bool(v2.get("kernel_ok"))
+            conn = dict(route=pid, helpers=okh, cls=v2["cls"], kernel_ok=v2.get("kernel_ok"), first_error=v2.get("first_error", ""), src=v2.get("src"),
+                        gap_composable=v2["gap_composable"], original_rule_pass=bool(v["original_rule_pass"] and v2["original_rule_pass"]))
+            if ok2: orig_ok = conn["original_rule_pass"]; break
     conn_solved = bool(conn and conn["cls"] == "WIN" and conn.get("kernel_ok"))
     return dict(row, solved=solved or conn_solved, solved_without_connector=solved, connector=conn, connector_solved=conn_solved and not solved,
+                original_rule_pass=orig_ok if (solved or conn_solved) else None, scorer="v2 (search fix, 2 Jan)",
                 gap_composable=composable or bool(conn and conn["gap_composable"]), gap_composable_without_connector=composable, runs=runs), helper_rows
 
 
@@ -806,6 +825,9 @@ def mcnemar(b, c):
 def report():
     S = spec(); V = {}
     for v in jl(os.path.join(OUT, "verdicts.jsonl")): V[(v["tid"], v["arm"], v["k"])] = v
+    for v in jl(os.path.join(OUT, "verdicts_rescored.jsonl")): V[(v["tid"], v["arm"], v["k"])] = v    # pre-fix calls re-scored (v1 kept raw)
+    sens = sorted((t, a, k) for (t, a, k), v in V.items() if v["solved"] and v.get("original_rule_pass") is False)
+    for key in sens: V[key] = dict(V[key], solved=False, sensitivity_only=True)      # PRIMARY counts only solves that pass the original rule
     C = [c for c in jl(os.path.join(OUT, "calls.jsonl")) if c.get("answer_file")]
     cost = collections.defaultdict(float)
     for c in C: cost[c["arm"]] += c.get("cost") or 0
@@ -838,6 +860,7 @@ def report():
     bc = sum(g["composable"] and not d["composable"] for t, d, g in pairs); cc = sum(d["composable"] and not g["composable"] for t, d, g in pairs)
     L.append(f"SECONDARY gap composable: D {sum(d['composable'] for _, d, _ in pairs)}, G {sum(g['composable'] for _, _, g in pairs)} "
              f"(G-only {bc}, D-only {cc}, p = {mcnemar(bc, cc):.3f}); G without the connector {sum(g['noconn'] for _, _, g in pairs)}")
+    L.append(f"SENSITIVITY (solved only under the corrected search rule, not counted above): {sens or 'none'}")
     H = jl(os.path.join(OUT, "helpers.jsonl"))
     L.append(f"helpers extracted: {len(H)} ({sum(h['lean_ok'] for h in H)} check in the assembled file); by arm " +
              str(dict(collections.Counter((h["arm"], h["lean_ok"]) for h in H))))
