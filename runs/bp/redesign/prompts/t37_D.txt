@@ -1,0 +1,581 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `notMem_bPlaces_of_short_arc`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+import Lib.GaloisRep.Main.LocalConditions
+import Lib.General.NumberTheory.PadicLimitsValuation
+import New.Reduction.Data.AdmissibleData
+
+/-!
+# Local loss above ℓ: main summand weights, b-places, crystalline relations and crystalline colength
+
+This file provides the data for the bound on the loss of a lift at the places of `E` above `ℓ`
+(`New.Selmer.eventually_exists_inClass_sum_dualDefect_le`). It defines the conditions on the weights
+of a main summand and the unit of that bound, and studies the signs of the embeddings in a Galois
+orbit that define b-places. Fix `ι : ℂ ≃ ℚ̄_ℓ` through `New.PadicIso`. For `e : E → ℚ̄_ℓ` and `g` in
+`New.Gp ℓ`,
+`New.Selmer.complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`. `New.Selmer.cmSign σ` is `1` if `σ` belongs to
+the CM type and `-1` if not.
+
+## Main definitions and results
+
+* `New.Selmer.crystallineLoss`, `New.Selmer.defectBound`: the crystalline loss, and the unit of the
+  bound on the total loss of a lift.
+* `New.Selmer.ribetCocycles.exists_graph_subrepresentation`: for an element `a` of a noetherian ring
+  `O` and finitely many matrix representations `u x` of a group, a cocycle with values in `(O/aO)^d`
+  that obeys every linear relation among the families `(u x g - 1)_x` comes from an equivariant map
+  on a subrepresentation, given by its graph. Its domain contains the families `(u x g - 1)_x` and
+  all multiples of a power of `a` (Artin–Rees).
+* `New.Selmer.SummandCoordIndex`, `New.Selmer.summandRep`: the summands of a lift, namely the main
+  summand and `t` powers of the inverse cyclotomic character (`New.Selmer.tateTwist`).
+* `New.Selmer.crysCocyclesAt`, `New.Selmer.crysRelations`: the crystalline cocycles at `v`, and the
+  union over the places `v` above `ℓ` of the linear relations that hold on them, read as relations
+  on functions on the global Galois group.
+* `New.Selmer.crystallineColength`: the length by which cocycles in `New.Selmer.ribetCocycles`, with
+  values in `(O/ℓ^M O)^n`, can miss these relations.
+
+Notions from other files:
+* `New.Parameters`: The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a
+  prime `d` with `d ≡ q₀/2 - 1 mod q₀`. For these, `P.E s = K(ζ)`, where `K = ℚ(√-d)` and `P.ζ s` is
+  a root of unity of order `P.q₁ s = 3^c 2^s q₀`, `c = ⌊log₃ s⌋ + 5`. The group `P.Φ s` of infinite
+  places of `P.E s` is identified with `(ℤ/q₁)ˣ`, and `P.placeClass` reduces it modulo a divisor of
+  `q₁`.
+* `New.Data`: The admissible data `D`. Among them are the ranks `m`, `r`, `k = r + 1 - m`, the
+  length `t = 5r`, the weight `natB` and the set `D.bPlaces` of b-places of `D.E = P.E D.towerExp`,
+  which lies in the cyclotomic field of order `D.cyclotomicConductor = q₁ d`.
+* `New.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
+* `New.Period.crysCocycles`: Z_f(T), the module of maps c: Γ → T such that some y in B⊗T, B = B_max,
+  has 1⊗c(g) = gy − y for all g.
+* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`.
+
+## Relation to the literature
+
+See `Lib.PadicHodge.BlochKato` and `Lib.ClassField.Places.LocalFields` for sources.
+-/
+
+noncomputable section
+
+namespace New.Selmer
+
+/-!
+## Signs of embeddings, jump conditions of a main summand and the defect bound
+
+* `New.Selmer.IsMainSummandWeights`: where the jumps of a main summand lie and how many are small or
+  negative.
+
+The numbers `D.k = D.r + 1 - D.m`, `D.halfGap = D.r ^ 8` (half the gap) and `D.natB` are read off
+the data.
+-/
+
+section MainSummandWeights
+
+variable {E : Type*} [Field E] {P : Parameters} (D : Data P)
+
+open scoped Classical in
+/-- The sign of a complex embedding σ of E: 1 if σ is the embedding the CM type chooses at its
+place, and −1 otherwise. -/
+def cmSign [c : PlaceEmbedding E] (σ : E →+* ℂ) : ℤˣ :=
+  if σ = c.Φ (NumberField.InfinitePlace.mk σ) then 1 else -1
+
+/-- The complex embedding ι⁻¹ ∘ g⁻¹ ∘ e of E, for e: E → ℚ̄_ℓ and g in G_ℓ. -/
+def complexEmbeddingOf {ℓ : ℕ} [Fact ℓ.Prime] [PadicIso ℓ] (e : E →+* PadicAlgCl ℓ) (g : Gp ℓ) :
+    E →+* ℂ :=
+  ιℓ.symm.toRingHom.comp (g⁻¹.toRingHom.comp (α := E) e)
+
+/-- The conditions on the jumps `J σ` (a multiset of integers for each complex embedding `σ`) of a
+main summand of rank `r` with a string of length `t`, for admissible data `D`: each jump is low or
+near `∓w_j(σ)`, where `w_j = D.liftWeight j` is the weight of the `j`-th lift, `j ≤ D.m`; few jumps
+have `|u| ≤ 2 halfGap²`, and at most `r` jumps at `σ` and `σ̄` together are negative. -/
+structure IsMainSummandWeights (r t : ℕ) (J : (D.E →+* ℂ) → Multiset ℤ) where
+  /-- The rank `r` lies between `1` and `D.r`. -/
+  rank_mem : r ∈ Set.Icc 1 D.r
+  /-- The length `t` of the string is at most `D.t`. -/
+  t_le : t ≤ D.t
+  /-- For one `j ≤ m`, each jump `u` at an embedding `σ` is low, `Δ / 4 ≤ |u| ≤ 2 m Δ` with
+  `Δ = D.gap = 2 halfGap`, or high: within `D.t` of `-w_j(σ)` if `σ` is in the CM type, of `w_j(σ)`
+  otherwise. -/
+  low_or_high : ∃ j ≤ D.m, ∀ σ : D.E →+* ℂ, ∀ u ∈ J σ,
+    D.gap ≤ 4 * u.natAbs ∧ u.natAbs ≤ 2 * D.m * D.gap ∨
+    |cmSign σ * u + D.liftWeight j (NumberField.InfinitePlace.mk σ)| ≤ D.t
+  /-- At most `r m / k` jumps `u` at `σ` are small: `|u| ≤ 2 halfGap²`. -/
+  card_small_le (σ : D.E →+* ℂ) : (J σ).countP (·.natAbs ≤ 2 * D.halfGap ^ 2) * D.k ≤ r * D.m
+  /-- At most `r` jumps at `σ` and `σ̄` together are negative. -/
+  card_neg_le (σ : D.E →+* ℂ) : (J σ).countP (· < 0) + (J (star σ)).countP (· < 0) ≤ r
+
+/-- Let `σ` be a complex embedding of the field `E` of the admissible data `D`, with sign
+`cmSign σ` equal to `1` if `σ` belongs to the CM type and `-1` if not. Let `w` be the weight
+`D.liftWeight j` of the character of the `j`-th lift at the infinite place of `σ`, and let
+`D.t = 5 * D.r`. If an integer `u` lies within `D.t` of `-cmSign σ * w`, then `|u|` exceeds every
+`B` with `B + D.t < w`. -/
+lemma lt_natAbs_of_abs_add_liftWeight_le {D : Data P} {j B : ℕ} {σ : D.E →+* ℂ} {u : ℤ}
+    (hB : B + D.t < D.liftWeight j (NumberField.InfinitePlace.mk σ))
+    (h_near : |cmSign σ * u + D.liftWeight j (NumberField.InfinitePlace.mk σ)| ≤ D.t) :
+    B < u.natAbs := by
+  rw [abs_le] at h_near
+  obtain hσ | hσ := Int.units_eq_one_or (cmSign σ) <;>
+    simp only [hσ, Units.val_neg, Units.val_one] at h_near <;> omega
+
+/-- The crystalline loss of three natural numbers h, b, l: the l-adic valuation of the product of
+(2b)! and P^(h³), where P is the product of the natural numbers k with
+max(b − 30h³, 0) < k ≤ b + 30h³. -/
+@[irreducible]
+def crystallineLoss (h b l : ℕ) : ℕ :=
+  padicValNat l
+    ((2 * b).factorial * (∏ k ∈ Finset.Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3)
+
+/-- The unit at `l` of the bound on the loss of a lift, for the data `D`:
+`10⁶ (m/k) (natB v_l(M) + crystallineLoss halfGap natB l)`, where `v_l` is the `l`-adic valuation
+and `M = D.M` is the product of the two level primes. -/
+def defectBound (l : ℕ) : NNReal :=
+  10 ^ 6 * (D.m / D.k * (D.natB * padicValNat l D.M + crystallineLoss D.halfGap D.natB l))
+
+end MainSummandWeights
+
+/-!
+## Spacing and signs of the b-places in a Galois orbit
+
+For `e : E → ℚ̄_ℓ`, each `g` gives a complex embedding `New.Selmer.complexEmbeddingOf e g`, and so
+an infinite place. The infinite places of `E` form a group identified with `(ℤ/q₁)ˣ` through the
+action on the root of unity `New.Parameters.ζ`.
+
+The results use two properties of the set `D.bPlaces` of b-places: its members have class `-1`
+modulo `q₀` (`New.Data.placeClass_of_mem_bPlaces`) and it is sparse (`New.Data.sparse`).
+-/
+
+section BPlaceSpacing
+
+open Fact Int ZMod IsCyclotomicExtension Parameters IsAlgClosed
+
+variable {P : Parameters} {D : Data P} {ℓ : ℕ} [hp : Fact ℓ.Prime]
+
+/-- The field `D.E` of the data `D` lies in the cyclotomic field of order
+`D.cyclotomicConductor = q₁ d`. So an element `g` of `Gp ℓ = Gal(ℚ̄_ℓ/ℚ_ℓ)` that fixes every `ζ` in
+`ℚ̄_ℓ` with `ζ ^ D.cyclotomicConductor = 1` has `g (e x) = e x` for every embedding `e : D.E → ℚ̄_ℓ`
+and every `x`. -/
+lemma fixes_emb_of_fixes_rootsOfUnity {e : D.E →+* PadicAlgCl ℓ} {g : Gp ℓ}
+    (h_roots : ∀ ζ : PadicAlgCl ℓ, ζ ^ D.cyclotomicConductor = 1 → g ζ = ζ) (x : D.E) :
+    g (e x) = e x := by
+  -- `e` extends to an embedding `ψ` of the cyclotomic field, which a root of unity generates
+  let _ : Algebra (P.E D.towerExp) (cycloField (P.q₁ D.towerExp * P.d)) := toCycloField.toAlgebra
+  obtain ⟨ψ, hψ⟩ : ∃ ψ : cycloField D.cyclotomicConductor →ₐ[ℚ] PadicAlgCl ℓ,
+      ψ.domRestrict D.E = e.toRatAlgHom :=
+    surjective_domRestrict_of_isAlgebraic (E := cycloField D.cyclotomicConductor) e.toRatAlgHom
+  have h_zeta : g (ψ (zeta D.cyclotomicConductor ℚ _)) = ψ (zeta D.cyclotomicConductor ℚ _) :=
+    h_roots _ (by rw [← map_pow, zeta_pow, map_one])
+  have h_fix : (g.restrictScalars ℚ : PadicAlgCl ℓ →ₐ[ℚ] PadicAlgCl ℓ).comp ψ = ψ :=
+    ((zeta_spec D.cyclotomicConductor ℚ _).powerBasis ℚ).algHom_ext h_zeta
+  have hx : ψ (algebraMap D.E (cycloField D.cyclotomicConductor) x) = e x := DFunLike.congr_fun hψ x
+  rw [← hx]
+  exact DFunLike.congr_fun h_fix _
+
+/-- A complex embedding `σ` sends `√-d` to `cmSign σ` times the chosen square root of `-d`. -/
+lemma map_sqrtNegDInE_eq_cmSign_mul (σ : D.E →+* ℂ) :
+    σ (P.sqrtNegDInE D.towerExp) = cmSign σ * QuadField.sqrtNegD P.d := by
+  -- `σ` or its conjugate is chosen by the CM type at its place, and conjugation negates `√-d`
+  obtain hσ | hσ := Φ_mk_eq_or_star_eq σ <;> rw [← hσ] <;> simp [cmSign, ← RCLike.star_def]
+
+/-- Let `E = K(ζ)` with `K = ℚ(√-d)` and `ζ = P.ζ D.towerExp` a root of unity. For an infinite place
+`w` of `E`, `Φ w` is the embedding at `w` that belongs to the CM type, the one that sends `√-d` to
+the chosen complex root. For a complex embedding `σ` with place `w`, `Φ w` sends `ζ` to
+`σ ζ ^ cmSign σ`. -/
+lemma map_zeta_eq_zpow_cmSign (σ : D.E →+* ℂ) :
+    Φ (NumberField.InfinitePlace.mk σ) (P.ζ D.towerExp) = σ (P.ζ D.towerExp) ^ (cmSign σ).val := by
+  obtain hσ | hσ := Φ_mk_eq_or_star_eq σ
+  · -- `σ` is the embedding chosen by the CM type at its place: sign `1`
+    rw [← hσ]
+    simp [cmSign]
+  · -- `σ` is its conjugate: sign `-1`, and conjugation inverts `P.ζ`
+    rw [← hσ]
+    simp [cmSign, ← RCLike.star_def, ← map_star_complex]
+
+variable [PadicIso ℓ]
+
+/-- Let `P` be the parameters of the data `D`, `ζ = P.ζ D.towerExp` the root of unity of order `q₁`
+in `E`, `e : E → ℚ̄_ℓ`, and `g`, `g'` in `Gp ℓ = Gal(ℚ̄_ℓ/ℚ_ℓ)`, with complex embeddings
+`σ = complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e` and `σ' = ι⁻¹ ∘ g'⁻¹ ∘ e` for the fixed `ι : ℂ ≃ ℚ̄_ℓ`.
+Suppose `g' * g⁻¹` raises `e ζ ^ ℓ ^ a` to the power `ℓ ^ n`. Let `y` be the ratio of the places of
+`σ` and `σ'` in the group `P.Φ D.towerExp ≃ (ℤ/q₁)ˣ` of infinite places of `E`. For `m ∣ q₁` prime
+to `ℓ ^ a`, the reduction `P.placeClass hm y` of `y` modulo `m` is
+`cmSign σ * cmSign σ' * ℓ ^ n`. -/
+lemma placeClass_eq_cmSign_mul_pow (e : D.E →+* PadicAlgCl ℓ) (g g' : Gp ℓ) (a n : ℕ)
+    (h_act : (g' * g⁻¹) (e (P.ζ D.towerExp) ^ ℓ ^ a) = (e (P.ζ D.towerExp) ^ ℓ ^ a) ^ ℓ ^ n)
+    {y : P.Φ D.towerExp} (m : ℕ) (hm : m ∣ P.q₁ D.towerExp) (h_coprime : (ℓ ^ a).Coprime m)
+    (hy : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') * y =
+      NumberField.InfinitePlace.mk (complexEmbeddingOf e g)) :
+    (P.placeClass hm y).val =
+      (cmSign (complexEmbeddingOf e g) * cmSign (complexEmbeddingOf e g') : ℤ) * ℓ ^ n := by
+  -- A place sends `P.ζ` to the value of its embedding or to the inverse, according to `cmSign`, and
+  -- `y` acts on `P.ζ` as the power `k`, its class mod `q₁`. Comparing the two places on `P.ζ`
+  -- gives an equation between powers of the primitive root `z`, hence a congruence of exponents.
+  set z : PadicAlgCl ℓ := e (P.ζ D.towerExp)
+  set k : ℕ := (P.placeMulEquiv D.towerExp y : ZMod (P.q₁ D.towerExp)).val
+  have z_prim : IsPrimitiveRoot z (P.q₁ D.towerExp) :=
+    isPrimitiveRoot_zeta.map_of_injective e.injective
+  have h_places :
+      complexEmbeddingOf e g (P.ζ D.towerExp) ^ (cmSign (complexEmbeddingOf e g)).val =
+        (complexEmbeddingOf e g' (P.ζ D.towerExp) ^ (cmSign (complexEmbeddingOf e g')).val) ^
+          k := by
+    rw [← map_zeta_eq_zpow_cmSign, ← map_zeta_eq_zpow_cmSign, ← hy, phi_mul, galOfPlace_zeta,
+      map_pow]
+  generalize cmSign (complexEmbeddingOf e g) = s,
+    cmSign (complexEmbeddingOf e g') = s' at h_places ⊢
+  -- carry the equation over to `PadicAlgCl ℓ` by `ιℓ`, then apply `g'`
+  have h_padic : (g' * g⁻¹) z ^ s.val = (z ^ s'.val) ^ k := by
+    simpa [complexEmbeddingOf] using congrArg (fun w : ℂ ↦ g' (ιℓ w)) h_places
+  -- raise to the power `ℓ ^ a`, where `h_act` applies
+  have h_pow : z ^ ((ℓ : ℤ) ^ n * s * ℓ ^ a) = z ^ ((s' : ℤ) * k * ℓ ^ a) :=
+    calc
+      z ^ ((ℓ : ℤ) ^ n * s * ℓ ^ a) = ((z ^ ℓ ^ a) ^ ℓ ^ n) ^ s.val := by
+        simp only [← zpow_natCast, ← zpow_mul, Nat.cast_pow, mul_rotate ((ℓ : ℤ) ^ a)]
+      _ = ((g' * g⁻¹) z ^ s.val) ^ ℓ ^ a := by
+        rw [← h_act, map_pow, ← zpow_natCast, ← zpow_natCast, zpow_comm]
+      _ = z ^ ((s' : ℤ) * k * ℓ ^ a) := by
+        simp only [h_padic, ← zpow_natCast, ← zpow_mul, Nat.cast_pow]
+  have h_dvd : (P.q₁ D.towerExp : ℤ) ∣ (ℓ ^ n * s - s' * k) * ℓ ^ a := by
+    have z_ne : z ≠ 0 := z_prim.ne_zero (NeZero.ne _)
+    rw [← z_prim.zpow_eq_one_iff_dvd, sub_mul, zpow_sub₀ z_ne, h_pow,
+      div_self (zpow_ne_zero _ z_ne)]
+  -- modulo `m` the factor `ℓ ^ a` cancels
+  have h_dvd_sub : (m : ℤ) ∣ ℓ ^ n * s - s' * k :=
+    h_coprime.symm.cast.dvd_of_dvd_mul_right (mod_cast hm.natCast.trans h_dvd)
+  have h_mod : ((s' : ℤ) * k : ZMod m) = ℓ ^ n * (s : ℤ) :=
+    mod_cast (intCast_eq_intCast_iff_dvd_sub (s' * k) (ℓ ^ n * s) m).2 h_dvd_sub
+  -- multiply by the sign `s'`, whose square is `1`
+  calc
+    (P.placeClass hm y).val = (s' : ℤ) * ((s' : ℤ) * k) := by
+      simp [k, placeClass, unitsMap, ← mul_assoc, ← Int.cast_mul]
+    _ = (s * s' : ℤ) * ℓ ^ n := by simp [h_mod, mul_comm, mul_left_comm, mul_assoc]
+
+lemma notMem_bPlaces_of_short_arc_step1 (σ σ' : D.E →+* ℂ) :
+    ∃ y : P.Φ D.towerExp,
+      NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step2 (e : D.E →+* PadicAlgCl ℓ) (g g' : Gp ℓ) (a n : ℕ)
+    (h_act : (g' * g⁻¹) (e (P.ζ D.towerExp) ^ ℓ ^ a) = (e (P.ζ D.towerExp) ^ ℓ ^ a) ^ ℓ ^ n)
+    {y : P.Φ D.towerExp}
+    (hy : NumberField.InfinitePlace.mk (complexEmbeddingOf e g') * y =
+      NumberField.InfinitePlace.mk (complexEmbeddingOf e g)) :
+    ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val =
+        (cmSign (complexEmbeddingOf e g) * cmSign (complexEmbeddingOf e g') : ℤ) * ℓ ^ n := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_1_r3_1 {σ σ' σ₁ : D.E →+* ℂ}
+    {y y₁ z : P.Φ D.towerExp}
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (hz : NumberField.InfinitePlace.mk σ₁ * z = NumberField.InfinitePlace.mk σ) :
+    y = y₁ * z := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_1_r3_2 (w z : P.Φ D.towerExp)
+    (m : ℕ) (hm : m ∣ P.q₁ D.towerExp) :
+    (P.placeClass hm (w * z)).val = (P.placeClass hm w).val * (P.placeClass hm z).val := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_1 {σ σ' σ₁ : D.E →+* ℂ}
+    {y y₁ z : P.Φ D.towerExp}
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (hz : NumberField.InfinitePlace.mk σ₁ * z = NumberField.InfinitePlace.mk σ)
+    (m : ℕ) (hm : m ∣ P.q₁ D.towerExp) :
+    (P.placeClass hm y₁).val * (P.placeClass hm z).val = (P.placeClass hm y).val := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_2 {σ σ' σ₁ : D.E →+* ℂ} {i n : ℕ}
+    {y y₁ z : P.Φ D.towerExp} (m : ℕ) (hm : m ∣ P.q₁ D.towerExp)
+    (hprod : (P.placeClass hm y₁).val * (P.placeClass hm z).val = (P.placeClass hm y).val)
+    (h_cls : (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hin : i ≤ n) :
+    (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ (n - i) := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_3_r5_1_r6_1 {σ σ' : D.E →+* ℂ}
+    (hsign : cmSign σ = cmSign σ') :
+    (cmSign σ * cmSign σ' : ℤ) = 1 := by
+  sorry  -- PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_3_r5_1_r6_2 {σ σ' : D.E →+* ℂ} {a i : ℕ}
+    {w : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (hw : NumberField.InfinitePlace.mk σ' * w = NumberField.InfinitePlace.mk σ)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < l₀ D.towerExp) :
+    ∃ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m ∧
+      (P.placeClass hm w).val ≠ (1 : ℤ) * ℓ ^ i := by
+  sorry  -- NOT PROVED
+
+/-- Core sparseness fact, positive-sign case: two b-places whose ratio has class `+ℓ ^ i`
+(the two CM signs agree) with `0 < i < l₀` cannot both occur. -/
+lemma notMem_bPlaces_of_short_arc_step3_r2_3_r5_1 {σ σ' : D.E →+* ℂ} {a i : ℕ}
+    {w : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (hw : NumberField.InfinitePlace.mk σ' * w = NumberField.InfinitePlace.mk σ)
+    (hsign : cmSign σ = cmSign σ')
+    (hw_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm w).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < l₀ D.towerExp) :
+    False := by
+  sorry  -- NOT PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3_r2_3 {σ σ' σ₁ : D.E →+* ℂ} {a i j n : ℕ}
+    {y y₁ z : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (hz : NumberField.InfinitePlace.mk σ₁ * z = NumberField.InfinitePlace.mk σ)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hz_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ j)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hj_pos : 0 < j)
+    (hijn : i + j = n) (hn_lt : n < l₀ D.towerExp) :
+    False := by
+  sorry  -- NOT PROVED
+
+lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}
+    {y y₁ : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
+    False := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Data: New/Reduction/Data/AdmissibleData.lean, lines 71-165
+/-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
+the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
+determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
+conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+structure New.Data (P : Parameters) where
+  /-- The length `x` of the prime sum, an integer. -/
+  natX : ℕ
+  /-- The second cut-off `x₁`, an integer. -/
+  natX₁ : ℕ
+  /-- The weight `b` at the `b`-places, an integer. -/
+  natB : ℕ
+  /-- The logarithm of `x`. -/
+  logX : ℝ
+  /-- The logarithm of `x₁`. -/
+  logX₁ : ℝ
+  /-- The logarithm of `b`. -/
+  logB : ℝ
+  /-- `logX = log x`. -/
+  exp_logX : exp logX = natX
+  /-- `logX₁ = log x₁`. -/
+  exp_logX₁ : exp logX₁ = natX₁
+  /-- `logB = log b`. -/
+  exp_logB : exp logB = natB
+  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`
+  only. -/
+  constantBound_le : 1e12 * P.constantBound ≤ log logB
+  /-- `(log b) ^ 100 ≤ x`. -/
+  mul_log_logB_le_logX : 100 * log logB ≤ logX
+  /-- `x ^ 10⁶ ≤ x₁`. -/
+  logX_le_logX₁ : 1e6 * logX ≤ logX₁
+  /-- `x₁ ^ 10⁶ ≤ b`. -/
+  logX₁_le_logB : 1e6 * logX₁ ≤ logB
+  /-- `(log x₁) ^ 6 ≤ log b`. -/
+  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
+  /-- The number `m` of lifts in the chain. -/
+  m : ℕ
+  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  r : ℕ
+  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
+  towerExp : ℕ
+  /-- `m` lies in `[√x, 2 √x]`. -/
+  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
+  /-- `r` lies in `[x⁵, 3 x⁵]`. -/
+  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
+  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22
+  /-- `r` is a power of `3` with positive exponent. -/
+  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
+  /-- `s ≤ 32 log x`. -/
+  towerExp_le : towerExp ≤ 32 * logX
+  /-- `b` is a multiple of `q₁ x₁`. -/
+  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB
+  /-- The set `Φ_b` of `b`-places. -/
+  bPlaces : Finset (P.Φ towerExp)
+  /-- The `b`-places are `≡ -1` modulo `q₀`. -/
+  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,
+    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1
+  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`
+  modulo `q₀`. -/
+  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB
+  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/
+  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces
+  /-- The weight `κ(τ)` of a place. -/
+  weight : P.Φ towerExp → ℕ
+  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/
+  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁
+  /-- The two primes `p₀`, `p₁` of the principal level. -/
+  levelPrime : Fin 2 → ℕ
+  /-- `p₀` and `p₁` are prime. -/
+  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime
+  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/
+  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `p₀ ≠ p₁`. -/
+  levelPrime_injective : levelPrime.Injective
+  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/
+  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)
+  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/
+  piMBar : 𝓞 P.K
+  /-- `piMBar` times its conjugate is `p₀ p₁`. -/
+  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1
+  /-- The level `N`. -/
+  N : ℕ
+  /-- `N` is prime. -/
+  N_prime : N.Prime
+  /-- `N ≡ 1` modulo `q₂²`. -/
+  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
+    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
+  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
+  piN : 𝓞 (P.E towerExp)
+  /-- `π_N` times its conjugate is `N`. -/
+  piN_mul_star : piN * star piN = N
+
+-- New.PadicIso: Lib/General/Algebra/AdicCompletion.lean, lines 68-71
+/-- For a prime ℓ, a choice of ring isomorphism ιℓ from ℂ to the algebraic closure of Q_ℓ. -/
+class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
+  /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
+  ιℓ : ℂ ≃+* PadicAlgCl ℓ
+
+-- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
+/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
+Gal(E/K) (`New.Parameters.galOfPlace`). -/
+protected abbrev Φ : Type := InfinitePlace (P.E s)
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.Parameters.instCommGroupΦ: New/Reduction/Data/FieldsAndPlaces.lean, lines 262-274
+/-- The infinite places of E form a commutative group. The law is transported from Gal(E/K) along
+the bijection that sends g to the place of a fixed embedding of E over K composed with g. -/
+instance : CommGroup (P.Φ s) :=
+  (Equiv.ofBijective (fun g : Gal(P.E s/P.K) ↦ InfinitePlace.mk (lift.comp g.toAlgHom).toRingHom)
+    (by
+      refine ⟨fun g g' h ↦ AlgEquiv.ext fun x ↦ ?_, fun w ↦ ?_⟩
+      · exact lift.injective (AlgHom.congr_fun (P.algHom_eq_of_mk_eq s h) x)
+      · -- All infinite places of `E` lie above the one infinite place of `K`, so they are
+        -- conjugate, and `g` sends the place of an embedding `φ` to that of `φ ∘ g⁻¹`.
+        obtain ⟨g, hg⟩ : ∃ g : Gal(P.E s/P.K),
+            g • InfinitePlace.mk (lift : P.E s →ₐ[P.K] ℂ).toRingHom = w :=
+          exists_smul_eq_of_comap_eq (k := P.K) (by subsingleton)
+        exact ⟨g⁻¹, hg⟩)).symm.commGroup
+
+-- New.Parameters.q₁: New/Reduction/Data/FieldsAndPlaces.lean, lines 109-110
+/-- The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. -/
+abbrev q₁ : ℕ := P.q₀ * towerDeg s
+
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+```
+
+Progress report for `notMem_bPlaces_of_short_arc_step3`: 0/672 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h_sign_eq : (cmSign σ * cmSign σ' : ℤ) = 1 := by
+    have h₁ : cmSign σ = cmSign σ' := by
+      exact?
+    have h₂ : (cmSign σ * cmSign σ' : ℤ) = 1 := by
+      simp_all [mul_comm]
+      <;> ring_nf
+      <;> aesop
+    exact h₂
+  
+  have h_prod_z_eq : (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ (n - i) := by
+    have h_cls_prod : (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n := by
+      exact h_cls hm (by aesop) (by aesop)
+    have h_cls_prod₁ : (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i := by
+      exact h_cls₁ hm (by aesop) (by aesop)
+    have h_rel_y_y₁_z : (P.placeClass hm y).val = (P.placeClass hm y₁).val * (P.placeClass hm z).val := by
+      sorry
+    rw [h_cls_prod, h_cls_prod₁] at h_rel_y_y₁_z
+    -- Simplify the equation to find the value of (P.placeClass hm z).val
+    simp_all [mul_assoc, mul_comm, mul_left_comm, pow_sub, pow_add, pow_mul, mul_pow]
+    <;> ring_nf at * <;>
+    (try omega) <;>
+    (try
+      {
+       
+```
+Lean: banned/none
+A failed attempt:
+```lean4
+ by
+  have h1 : y₁ * z = y := by
+    sorry
+  have h2 : (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ (n - i) := by
+    sorry
+  have h3 : False := by
+    sorry
+  exact h3
+
+```
+Lean: banned/none
+Proved nearby: `notMem_bPlaces_of_short_arc_step3_r2_1_r3_2` with:
+```lean4
+by
+  simp [placeClass, mul_comm]
+  <;>
+  exact?
+```
+Proved nearby: `notMem_bPlaces_of_short_arc_step3_r2_3_r5_1_r6_1` with:
+```lean4
+by
+  have h : (cmSign σ : ℤ) = cmSign σ' := by simp_all
+  simp_all [mul_comm]
+  <;> ring_nf at * <;> nlinarith
+```
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `notMem_bPlaces_of_short_arc_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

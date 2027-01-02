@@ -1,0 +1,85 @@
+{
+ "tid": 47,
+ "gap": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Selmer.localChart"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.ThePrime",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   58,
+   59,
+   212
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311
+  ],
+  [
+   "New.CMFieldWithRoot5040",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   58,
+   61,
+   390
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204
+  ],
+  [
+   "New.placesDividing",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   77,
+   78,
+   248
+  ],
+  [
+   "New.\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   38,
+   41,
+   268
+  ],
+  [
+   "New.instField\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   41,
+   41,
+   110
+  ],
+  [
+   "New.GaloisRep.PadicPlaceEmbedding",
+   "Lib/GaloisRep/Main/LocalConditions.lean",
+   62,
+   71,
+   769
+  ],
+  [
+   "New.EmbeddedNumberField",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   290,
+   292,
+   312
+  ],
+  [
+   "New.placeOver",
+   "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+   450,
+   453,
+   382
+  ]
+ ],
+ "skipped": [],
+ "chars": 3216,
+ "probe_ok": true
+}

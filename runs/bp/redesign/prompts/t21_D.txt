@@ -1,0 +1,722 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `thetaOnRealData_boxProd_eq_mul`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma New.Exchange.centreCoeff_eq_zero_of_not_representedBy {r : m → ℤˣ} {ν : AutChar E}
+    {X : Space E m r} {s : n → ℤˣ} {Y : Space E n s} {t : a → ℤˣ} {Z : Space E a t}
+    {D : X.Splitting Z b} {μ : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    {δ : AutChar E} {f : 𝒮 (X.hom Y)} {g : G E r} {T : Matrix b b E} [AutChar.HasWeight ν μ ψ]
+    (i : n) (hμ : ∀ τ : InfinitePlace E, μ τ < negCount (-t)) (hs_pos : s i = 1)
+    (h_negCount : Fintype.card b + negCount t = negCount s)
+    (hδ : δ = ν * H.upsilonU1 ^ Fintype.card b) (hT_unit : IsUnit T)
+    (hT_not_neg : ¬RepresentedBy (-1) (T.map toAdele)) (h_int : D.HasIntegrableTerms Y δ δ f g) :
+    D.centreCoeff (H.j • T) (thetaIntegral X Y δ δ f) g = 0
+
+lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ)
+    (h_coeff : ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0) :
+    𝒟 Ψ = 0
+
+lemma ReadsAt.pairWeil_localDatum_of_mem_supportedOn {F : Type} [SemilocalField F]
+    {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π) (α β : AutChar E)
+    (v : PairFock E s t) {U : Set (Matrix a n F)} {φ : Matrix a n F → ℂ}
+    (hφ : φ ∈ schwartzBruhat U) {g : Gf E n} {h : Gf E a} (hg : g ∈ Gf.supportedOn n A)
+    (hh : h ∈ Gf.supportedOn a A) :
+    pairWeil W V α β ((1, g), 1, h) (localDatum W V v φ hπ) =
+      ((α.spaceChar (card n)).val (detOn A h.val) / (β.spaceChar (card a)).val (detOn A g.val) *
+          √(ideleAbs (detOn A g.val)) ^ card a / √(ideleAbs (detOn A h.val)) ^ card n : ℂ) •
+        localDatum W V v
+        (fun x : Matrix a n F ↦ φ (h⁻¹.val.val.map π * x * g.val.val.map π)) hπ
+
+lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] {V : Space E n s} [HasPrimitiveRoot5040 E]
+    {F : G E s → ℂ} {S : ℝ} {a : NumberField.RingOfIntegers E} {R : ℝ} {A : ℕ} {d : ℝ}
+    (hF : V.IsAutomorphic F) (hS : ∀ g : G E s, ‖F g‖ ≤ S) (ha : a ≠ 0)
+    {l : NumberField.InfinitePlace E → HCParam (s ⊕ᵥ (1 : Unit → ℤˣ))}
+    (hF_level : HasLevel F (principalLevel n a))
+    (hR_le : ∀ w : NumberField.InfinitePlace E, R ≤ ‖Φ w (a : E)‖)
+    (hA : 2 * Core.numInfPlaces E * (card n + 1) + 2 ≤ A) (hA_sq : 8 * (card n + 1) ^ 2 < A)
+    (h_gap : ∀ w : NumberField.InfinitePlace E, (l w).HasLargeGap (2 * A)) (hR_nonneg : 0 ≤ R)
+    (x : G E s) (h_sep : d ^ 2 ≤ R * (V.move x).firstMinimum) (hd : Core.numInfPlaces E ≤ d)
+    (hd_ten_le : 10 ≤ d) (ω α : GInf E (s ⊕ᵥ (1 : Unit → ℤˣ))) :
+    Integrable (fun r : GInf E s ↦ translatedCoeff l α ω (inl s 1 ∘ r)) ∧
+    ‖∫ h : G E s, ∑' γ : (V.sum (signedSpace (n := Unit) E 1)).Γ,
+          poincareKernel (translatedCoeff l α ω) (principalLevel (n ⊕ Unit) a)
+            ((inlLine E s x)⁻¹ * γ * inlLine E s h) * F h ∂V.quotMeasure -
+        volume.real (principalLevel n a : Set (Gf E n)) •
+          realConv (fun r : GInf E s ↦ translatedCoeff l α ω (inl s 1 ∘ r)) F x‖ ≤
+      volume.real (principalLevel n a : Set (Gf E n)) * sliceConst A α ω * S * (10 / d)
+
+lemma New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero {s : n → ℤˣ} {t : a → ℤˣ}
+    {Y : Space E n s} {Z : Space E a t} {μ : InfinitePlace E → ℤ}
+    {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} (ν δ : AutChar E) [AutChar.HasWeight ν μ ψ]
+    {x' : Matrix n b (𝔸 E)} {τ : InfinitePlace E} {u : U (signMatrix s)}
+    (h_no_invariant_functional : ∀ l : PairFock E t s →L[ℂ] ℂ, (∀ c ∈ maxCompactU s,
+      c.val.val * (u.val.val * atRealPlace x' τ) = u.val.val * atRealPlace x' τ →
+        ∀ v : PairFock E t s, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) → l = 0)
+    (κ : Measure ((ConjAct.toConjAct ((mulSingle τ u⁻¹, 1) : G E s) • maxCompact E s).subgroupOf
+      (stabilizer (G E s) x')))
+    [IsProbabilityMeasure κ] [κ.IsMulRightInvariant] (k : stabilizer (G E s) x') (φ : 𝒮 (Z.hom Y)) :
+    ∫ c, θ (Z.hom Y) (pairWeil Z Y ν δ (1, (k : G E s) *
+      (((c : stabilizer (G E s) x') : G E s) * ((mulSingle τ u⁻¹, 1) : G E s))) φ) ∂κ = 0
+
+lemma New.Exchange.homSlice_pairWeil_stabilizer_mul {r : m → ℤˣ} {s : n → ℤˣ} {t : a → ℤˣ}
+    {X : Space E m r} {Y : Space E n s} {Z : Space E a t} (D : X.Splitting Z b) {ν δ : AutChar E}
+    (hδ : δ = ν * H.upsilonU1 ^ Fintype.card b) {x' : Matrix n b (𝔸 E)}
+    (k : stabilizer (G E s) x') (g : G E r) (h : G E s) (f : 𝒮 (X.hom Y)) :
+    D.homSlice Y x' (pairWeil X Y δ δ (g, k * h) f) =
+      pairWeil Z Y ν δ (1, k) (D.homSlice Y x' (pairWeil X Y δ δ (g, h) f))
+
+theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n a b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : a → ℤˣ} {r : m → ℤˣ}
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s} {W : Space E a t}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)
+    [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')
+    (h_van : D.VanishesAtSelfDual V'
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ) :
+    𝒟 Ψ = 0
+
+lemma exists_isEquivariantLift_eq_thetaLarge_sub_smul (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n)
+    {v : PairFock E s t}
+    {v' : PairFock E s t'} (hv : IsSchwartzVector v) (hv' : IsSchwartzVector v') (c : ℂ) :
+    ∃ (M : Submodule ℂ (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ))
+      (𝒟 : (Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E s → ℂ),
+      -- (a) `𝒟` is an equivariant map from `M` to automorphic functions
+      IsEquivariantLift 𝔠 W M 𝒟 ∧
+      -- (b) on the second member of a pair of matched functions it is the difference of the two
+      -- sides
+      ∀ {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ}
+        {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ},
+        IsLocallyConstant Ψ → AreMatched O σ 𝔠.semilocalChar Φ Ψ →
+          Ψ ∈ M ∧ 𝒟 Ψ = thetaLarge W V 𝔠 v Φ - c • thetaSmall W V' 𝔠 v' Ψ
+
+lemma gridChar_det {ϑ : D.MFoldTwist} (c : Bool) (l : ℕ) (n : Type) [Fintype n]
+    {n' : Type} [Fintype n'] [DecidableEq n'] (s : n' → ℤˣ) (k : stdLevel D.E n') :
+    (gridChar ϑ c l n).val (G.det (s := s) (1, k.val)) =
+      (gridModulus ϑ).charOfTamePart (gridTamePart ϑ c l)
+        ((gridModulus ϑ).reductionGL k).val.det
+
+lemma SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum {R : Type} [CommRing R] [Fintype R]
+    [DecidableEq R]
+    (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T] {χ : MulChar R ℂ}
+    {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive) (hχ : IsPrimitiveMulChar χ) :
+    ∃ γ : ℂ,
+      -- (a) the modulus of the constant
+      ‖γ‖ ^ 2 * card R ^ (card T * (card T + card N * 2)) = 1 ∧
+      -- (b) the identity between the two sums
+      ∀ {c : ℂ} {L : Matrix (N ⊕ T) (N ⊕ (N ⊕ T) ⊕ T) R → ℂ}
+        {L' : Matrix (N ⊕ (N ⊕ T) ⊕ T) (N ⊕ T) R → ℂ} (p : Matrix (N ⊕ T) N R → ℂ),
+        SquareLaw χ (swapFirstTwo (a := N ⊕ T) (b := T) (n := N)) c L L' →
+        ∑ y : Matrix N (N ⊕ T) R,
+            matrixFourier ψ (star p) y * L' (fromRows y (inclMatrix R Sum.inl)) =
+          γ * c * ∑ x : Matrix (N ⊕ T) ((N ⊕ T) ⊕ T) R,
+            matrixFourier ψ (star (nextDatum p)) x * L (fromCols (inclMatrix R Sum.inl) x)
+
+lemma thetaLarge_translate_mul (σ : b ⊕ a ≃ n) (hn : 2 ∣ card n) (v : PairFock E s t)
+    {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ} {Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    (hp : (Φ, Ψ) ∈ sameSectionPairs (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)) σ)
+    {g : Gf E n} (hg : g ∈ Gf.supportedOn n 𝔠.ramifiedPlaces) (x : G E s) :
+    thetaLarge W V 𝔠 v
+        (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)
+          (atPlaces 𝔠.ramifiedPlaces g⁻¹).val.det •
+          fun y : Matrix a n (LocProd 𝔠.ramifiedPlaces) ↦
+            Φ (y * (atPlaces 𝔠.ramifiedPlaces g⁻¹).val)) (x * (1, g)) =
+      thetaLarge W V 𝔠 v Φ x / localChar 𝔠.ramifiedPlaces υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det
+        ^ card b
+
+lemma pairWeil_inv_localDatum (hn : 2 ∣ card n) (v : PairFock E s t)
+    {Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ} (hΦ : Φ ∈ schwartzBruhat fun x ↦ HasLeftInv xᵀ)
+    {k : Gf E a} (hk : k ∈ Gf.supportedOn a 𝔠.ramifiedPlaces) :
+    pairWeil W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n) ((1, 1), 1, k⁻¹)
+        (localDatum W V v Φ 𝔠.readsAt) =
+      localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange (card n)
+        (atPlaces 𝔠.ramifiedPlaces k).val.det •
+        localDatum W V v (fun x ↦ Φ ((atPlaces 𝔠.ramifiedPlaces k).val * x)) 𝔠.readsAt
+-/
+
+import Lib.SiegelWeil.Formula.StrongApproximation
+import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+import New.Determinant.Exchange.EquivariantDifference
+import New.Determinant.Exchange.NegativeIndices
+import New.Determinant.Exchange.StableSpacesStandardData
+
+/-!
+# Parabolic theta terms, equal ranks, and the exchange identity for the large triple
+
+The theta kernel of the dual pair (U(X), U(V)) is unfolded along a splitting of X over W₁ with an
+isotropic frame. It becomes a sum of terms `New.Space.Splitting.thetaTerm` indexed by rational
+matrices. Take a standard datum v ⊗ Φ, with v real and Φ an explicit function at the finite places
+A. Its terms are computed at points n(c, z) m(q, g) of the parabolic subgroup. They are expressed
+through the theta functional `New.Exchange.thetaOnRealData` of the smaller pair (W₁, V). For
+V = V' ⊕ W₁ this functional factors as a product. Let `𝔠` be a tamely ramified character,
+`V = V' ⊕ W₁`, and `X` equal to `W₁` plus a hyperbolic space. Then the identity between the theta
+integrals `New.Exchange.thetaLarge` and `New.Exchange.thetaSmall` for standard data follows from an
+identity of periods over `[U W₁]`, under conditions on the rank of `W₁`, the signs and the data,
+when `W₁` splits off a hyperbolic plane.
+
+## Main definitions and results
+
+* `New.Exchange.thetaTerm_eq_and_centreCoeff_eq_zero`: the terms are integrable
+  (`hasIntegrableTerms_localDatum_of_eq_stdDatum`), each is an explicit factor times a value of
+  `New.Exchange.thetaOnRealData` (`thetaTerm_localDatum_of_eq_stdDatum`), and the Fourier
+  coefficient of the theta integral at `j • T` (`j` the purely imaginary element of the Weil data)
+  vanishes if some signs represent the Gram matrices of all points with non-zero real slice but do
+  not represent the matrix T (`centreCoeff_thetaIntegral_localDatum_eq_zero`).
+* `New.Exchange.thetaOnRealData_boxProd_eq_mul`: on a product of real data, the functional of the
+  datum built from a vector for (W₁, V') and a vector for (W₁, W₁) is the one for (W₁, V') times the
+  theta kernel `New.pairTheta` of the pair (W₁, W₁).
+* `New.Exchange.thetaLarge_eq_apply_one_of_even_rank`: if `W₁` has even rank and splits off a
+  hyperbolic plane, the theta integral of `(W₁, W₁)` on the datum `χ⁻¹ ∘ det` is constant.
+* `New.Exchange.RowColExchangeIdentity`: the two theta integrals are proportional on the standard
+  data `New.stdRowDatum` and `New.stdColDatum`, with a condition on the size of the factor.
+* `New.Exchange.IsPeriodIdentity`: the identity of periods over `[U W₁]` between real slices.
+* `New.Exchange.exists_thetaLarge_eq_smul_of_isPeriodIdentity`,
+  `New.Exchange.rowColExchangeIdentity_of_periods`: the identity for `V = V' ⊕ W₁`, where `X` is
+  `W₁` plus a hyperbolic space, follows from an identity of periods over `[U W₁]`, for one character
+  and for all characters, when `W₁` splits off a hyperbolic plane.
+
+Notions from other files:
+* `New.Space.integrated`: the bounded bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy, for v in the
+  Fock space, f in 𝒮(V), y over real vectors in Fock coordinates.
+* `New.Exchange.IntegralFrame.stdDatum`: for a frame with blocks K, I, L and a function G, the
+  function y ↦ G(y (K|I)) on integral y, and 0 elsewhere.
+
+## Relation to the literature
+
+See `New.Determinant.Exchange.TheoremForPartners` for related work.
+-/
+
+/-!
+## Terms of a standard datum at a point of the parabolic subgroup
+
+`New.Exchange.namedVector` is the vector given by a function at the places A, read through π
+(`New.Exchange.ReadsAt`), and the vacuum elsewhere. `New.Exchange.realSlice` is the slice of a real
+datum for (X, V) at a point of Hom(isotropic frame, V), a real datum for (W₁, V).
+-/
+
+namespace New.Exchange
+
+open Matrix WeilData MeasureTheory Space Splitting Fintype Prod SemilocalField
+
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n a b m : Type} [Fintype n] [DecidableEq n]
+  [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m] {s : n → ℤˣ}
+  {t : a → ℤˣ} {r : m → ℤˣ} {X : Space E m r} (W₁ : Space E n s) (D : X.Splitting W₁ b)
+  (V : Space E a t)
+
+/-- The functional v ↦ θ(ϱ(x) ω_{α,γ}(p) (v ⊗ F)) on real data v of the pair (W₁, V): the value of
+the theta distribution θ at the Schwartz vector with real part v and
+finite part given by a vector F, moved first by the Weil representation ω_{α,γ} = `pairWeil` with
+characters α, γ at a point p of U(W₁) × U(V) and then by the Heisenberg translation ϱ by an adelic
+matrix x. -/
+noncomputable def thetaOnRealData (α γ : AutChar E) (F : 𝒮 (W₁.hom V)) (x : Matrix a n (𝔸 E))
+    (p : G E s × G E t) :
+    Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns s t))) →L[ℂ] ℂ :=
+  θ (W₁.hom V) ∘L ϱ (W₁.hom V) (matrixToVec x) ∘L pairWeil W₁ V α γ p ∘L
+    (integrated (W₁.hom V)).flip F
+
+omit [WeilData E] in
+/-- If at every infinite place `qᴴ T q` has the form `yᴴ diag(t') y` for some matrix `y`
+(`RepresentedBy`), with `q` invertible, then so has `T`. -/
+lemma RepresentedBy.of_conjTranspose_mul_mul {t' : b → ℤˣ} {T : Matrix b b (𝔸 E)} (q : GL b (𝔸 E))
+    (h_rep : RepresentedBy t' (q.valᴴ * T * q.val)) : RepresentedBy t' T := by
+  intro u
+  obtain ⟨y, hy⟩ : ∃ y : Matrix b b ℂ,
+      yᴴ * signMatrix t' * y = atRealPlace (q.valᴴ * T * q.val) u := h_rep u
+  have h_inv : q⁻¹.valᴴ * (q.valᴴ * T * q.val) * q⁻¹.val = T := gram_inv_of_gram_eq rfl
+  refine ⟨y * atRealPlace q⁻¹.val u, ?_⟩
+  calc (y * atRealPlace q⁻¹.val u)ᴴ * signMatrix t' * (y * atRealPlace q⁻¹.val u)
+      = (atRealPlace q⁻¹.val u)ᴴ * atRealPlace (q.valᴴ * T * q.val) u * atRealPlace q⁻¹.val u := by
+        rw [gram_mul, hy]
+    _ = (q⁻¹.valᴴ * (q.valᴴ * T * q.val) * q⁻¹.val).map (evalInf u) := by
+        rw [Matrix.map_mul, Matrix.map_mul]
+        rfl
+    _ = atRealPlace T u := by
+        rw [h_inv]
+        rfl
+
+variable {W₁} in
+/-- The real slice of `v` along `D` vanishes at every adelic matrix `x` whose Gram matrix for the
+standard form with signs `t` is not represented by the signs `t'` at the infinite places. -/
+def SlicesVanishOutside [IsBaseAdapted D] (t' : b → ℤˣ) (v : PairFock E r t) : Prop :=
+  ∀ x : Matrix a b (𝔸 E), realSlice D V x v ≠ 0 → RepresentedBy t' (xᴴ * stdForm E t * x)
+
+/-- Let the splitting `D` write `X` as `W₁` plus the spans of two dual isotropic frames; `D.k` is
+one of the frames and `D.i` the embedding of `W₁`, as matrices over `E`, and `D.kAdelic`,
+`D.iAdelic` are the same in the standard coordinates over the adeles. The point
+`p = n(c, z) m(q, g)` of the parabolic subgroup of `D` maps the span of `(k | i)` to itself: the
+coordinates `p⁻¹ X.x⁻¹ (k | i)` at `p`, times a block triangular matrix, give
+`(D.kAdelic | D.iAdelic)`. Here `X.x` and `W₁.x` carry the forms of `X` and `W₁` to the standard
+forms. -/
+lemma coordMatrix_mul_fromBlocks_eq_fromCols (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E))
+    (q : GL b (𝔸 E)) (g : G E s) :
+    X.coordMatrix (D.radicalElement c z * D.levi (q, g)) (D.k.fromCols D.i) *
+        fromBlocks q.val (cᴴ * stdForm E s * g.adeleMatrix) 0 (W₁.x.val * g.adeleMatrix) =
+      D.kAdelic.fromCols D.iAdelic := by
+  set p : G E r := D.radicalElement c z * D.levi (q, g)
+  -- the frame times the triangular matrix is the image of the frame under `p`
+  have h_image : X.x⁻¹.val * (D.k.fromCols D.i).map toAdele *
+      fromBlocks q.val (cᴴ * stdForm E s * g.adeleMatrix) 0 (W₁.x.val * g.adeleMatrix) =
+        p.adeleMatrix * D.kAdelic.fromCols D.iAdelic := by
+    trans fromCols (D.kAdelic * q.val)
+      (D.iAdelic * g.adeleMatrix + D.kAdelic * (cᴴ * stdForm E s * g.adeleMatrix))
+    · simp [kAdelic, iAdelic, Space.ratMap, fromCols_map, fromCols_mul_fromBlocks,
+        Matrix.mul_assoc, add_comm]
+    · simp [p, G.adeleMatrix, G.ofMatrix, radicalElement, Splitting.levi, ↓mul_fromCols,
+        Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul]
+  rw [coordMatrix, Matrix.mul_assoc, h_image, ← Matrix.mul_assoc]
+  simp [G.adeleMatrix]
+
+section StandardDatum
+
+variable {P : Finset (FinPlace E)} {A : Set (FinPlace E)} {π : 𝔸f E →+* LocProd P}
+  [Nontrivial (LocProd P)] [IsBaseAdapted D] {Φ : Matrix a m (LocProd P) → ℂ}
+  {Ω : Set (Matrix a m (LocProd P))} {v : PairFock E r t} {χ : MulChar (LocProd P) ℂ} {ε : ℂ}
+  {N : Matrix (b ⊕ n) a (LocProd P)}
+
+/-- Let D split X as W₁ plus a hyperbolic space with isotropic frame of size b. Let π map the finite
+adeles onto the product `LocProd P` of the fields at a finite set P of places, reading the
+components at the places A (`ReadsAt`), with O its subring of integral elements, and let (K I L) be
+the image of the frame of D. Let v be a real Schwartz vector and
+Φ(y) = ε 1_O(y) χ⁻¹(det (y (K|I) N)), for a number ε, a character χ and a fixed matrix N, be
+Schwartz–Bruhat with support in a set Ω; here χ⁻¹ is `invOnUnits χ`, zero off the units of O. Then,
+for any characters β, γ of the norm-one ideles in the Weil representation, the terms of the theta
+kernel of v ⊗ Φ (vacuum at the other finite places) at n(c, z) m(q, g) are integrable over
+[U(V)]. -/
+lemma hasIntegrableTerms_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) (β γ : AutChar E)
+    (hΦ : Φ ∈ schwartzBruhat Ω)
+    (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
+      ε * invOnUnits χ (y * N).det)
+    (hv : IsSchwartzVector v) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
+    (g : G E s) :
+    D.HasIntegrableTerms V β γ (localDatum X V v Φ hπ)
+      (D.radicalElement c z * D.levi (q, g)) := by
+  -- `hasIntegrableTerms_integrated_schrodingerOp` asks that `y` times the frame `(k | i)` moved by
+  -- the inverse of the point be right invertible (after `π`) where `Φ` is non-zero; there
+  -- `det (y (K | I) N)` is a unit
+  refine D.hasIntegrableTerms_integrated_schrodingerOp V β γ hπ.disjoint_star
+    (hπ.isSchwartzBruhat hΦ) π hv fun y hy ↦ ?_
+  let M : Matrix a a (LocProd P) :=
+    (vecToMatrix y).map π * (D.kAdelic.fromCols D.iAdelic).map (π.comp (RingHom.snd _ _)) * N
+  obtain ⟨-, d, -, h_det⟩ : IsIntegralUnit M.det := by
+    refine by_contra fun h_not ↦ hy ?_
+    simp only [M, fromCols_map] at h_not
+    simp only [hΦ_std, IntegralFrame.stdDatum, invOnUnits, adaptedFrame, ite_eq_right h_not,
+      mul_zero, ite_self]
+  have h_inv : M * M⁻¹ = 1 := mul_nonsing_inv M (.of_mul_eq_one_right d h_det)
+  -- the frame at the point enters `M`, so the right inverse is a triangular matrix times `N M⁻¹`
+  simp only [M, ← coordMatrix_mul_fromBlocks_eq_fromCols W₁ D c z q g, Matrix.map_mul] at h_inv
+  exact ⟨_, by simpa [← Matrix.mul_assoc, fromBlocks_map] using congrArg transpose h_inv⟩
+
+open scoped Classical in
+omit [Nontrivial (LocProd P)] in
+/-- Let π read the components at the places A, with O the integral elements of its target, let (K I
+L) be the local frame adapted to D, and let Φ(y) = ε 1_O(y) χ⁻¹(det (y (K|I) N)), for a number ε, a
+character χ and a fixed matrix N, be Schwartz–Bruhat with support in a set Ω; here χ⁻¹ is
+`invOnUnits χ`, zero off the units of O. Let x' be the standard coordinates of a rational matrix x,
+and x' q = `scaleIdele E` • Y, with `scaleIdele E` the normalising idele of the Weil data. Let υ be
+the splitting Hecke character of the Weil data and `upsilonU1` its restriction to the norm-one
+ideles, and put β' = β `upsilonU1`^b, where b is the size of the isotropic frame. At the point
+(`D.radicalElement c z * D.levi (q, g)`, k), the term of x in the theta kernel of v ⊗ Φ with
+characters β' and γ is the product of ψ(½ tr(z xᴴJx)) χ_V(det q)⁻¹ |det q|^(a/2), where J = `V.J` is
+the form of V, a is the rank of V and χ_V = `γ.spaceChar a` is the Hecke character u ↦ γ(u/ū)
+υ(u)^(-a);
+* `vacuumFactor`, the non-zero constant in the formula for the slices of the vacuum, if y, the
+finite part of k⁻¹Y, is integral, and 0 otherwise;
+* `thetaOnRealData`, the theta functional θ(ϱ(translation) ω_{β,γ}(g, k) (· ⊗ finite vector)) of the
+pair (W₁, V), at the translation x' cᴴ J_s (J_s the standard form of W₁), for the finite vector that
+is the slice of Φ at y at the places A and the vacuum elsewhere (`namedVector`), evaluated at the
+real slice of v at k⁻¹Y (`realSlice`: v restricted to the maps sending the isotropic frame `D.k` to
+k⁻¹Y). -/
+lemma thetaTerm_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) {β β' : AutChar E} (γ : AutChar E)
+    (hΦ : Φ ∈ schwartzBruhat Ω)
+    (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
+      ε * invOnUnits χ (y * N).det)
+    (hβ' : β' = β * upsilonU1 ^ card b) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E))
+    {q : GL b (𝔸 E)} (g : G E s) {x : Matrix a b E} {x' Y : Matrix a b (𝔸 E)}
+    (hx : V.x⁻¹.val * x.map toAdele = x') (hY : x' * q.val = scaleIdele E • Y) (k : G E t) :
+    let y : Matrix a b (𝔸f E) := (k⁻¹.adeleMatrix * Y).map Prod.snd
+    D.thetaTerm V β' γ (localDatum X V v Φ hπ) (D.radicalElement c z * D.levi (q, g)) x k =
+      stdAddChar E (toAdele 2⁻¹ * (z * (xᴴ * V.J * x).map toAdele).trace) *
+        (((γ.spaceChar (card a)).val q.det : ℂ)⁻¹ * √(ideleAbs q.det) ^ card a *
+          ((if IsIntMatrix (Ô E) y then (vacuumFactor (isAdapted_homSource D V)).val else 0) *
+            thetaOnRealData W₁ V β γ
+              (namedVector W₁ V (fun y' : Matrix a n (LocProd P) ↦ if IsIntMatrix O y'
+                then ε * invOnUnits χ (fromCols (y.map π) y' * N).det else 0) hπ)
+              (x' * cᴴ * stdForm E s) (g, k) (realSlice D V (k⁻¹.adeleMatrix * Y) v))) := by
+  -- The point is `(D.radicalElement c z, 1) * (D.levi (q, g), k)` and acts in two steps.
+  have h_split : ((D.radicalElement c z * D.levi (q, g), k) : G E r × G E t) =
+      (D.radicalElement c z, 1) * (D.levi (q, g), k) := by simp
+  -- the radical gives the factor `stdAddChar` and the Heisenberg operator at `x' cᴴ (stdForm E s)`
+  rw [Splitting.thetaTerm, hβ', h_split, ← rep_apply_apply, homSlice_radicalElement,
+    gram_at_point_eq_map, hx]
+  -- the Levi element gives the character, the modulus and the value at `k⁻¹ x' q`
+  rw [homSlice_levi, k⁻¹.adeleMatrix.mul_assoc, hY, Matrix.mul_smul]
+  -- the value of `v ⊗ Φ` there splits into the real slice of `v` and the finite slice of `Φ`
+  rw [hπ.homSlice_localDatum D V hΦ _ _ fun w _ ↦ congrFun hΦ_std w]
+  simp_rw [map_smul]
+  rfl
+
+/-- Let `π` read the components at the places `A` (`ReadsAt`), with O the integral elements of its
+target, let (K I L) be the local frame `adaptedFrame hπ D`, let `v` be a Schwartz vector, and let
+`Φ(y) = ε 1_O(y) χ⁻¹(det (y (K|I) N))`, for a number `ε`, a character `χ` and a fixed matrix `N`, be
+Schwartz–Bruhat with support in a set `Ω`. Suppose that the signs `t'` represent, at the real
+places, the Gram matrix of every `x` with non-zero real slice of `v`, but do not represent `T`. Then
+the Fourier coefficient at `j • T` of the theta integral of `v ⊗ Φ` vanishes at
+`D.radicalElement c z * D.levi (q, g)`. Here `j` is the purely imaginary element of the Weil data,
+and `centreCoeff T F p` is the mean of ψ(tr TM) F(z(M) p) over adelic matrices M modulo rational
+ones, with z(M) in the centre of the unipotent radical. -/
+lemma centreCoeff_thetaIntegral_localDatum_eq_zero (hπ : ReadsAt A π) (β γ : AutChar E)
+    (hΦ : Φ ∈ schwartzBruhat Ω)
+    (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
+      ε * invOnUnits χ (y * N).det)
+    (hv : IsSchwartzVector v) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E))
+    (g : G E s) {t' : b → ℤˣ} {T : Matrix b b E} (hT : ¬RepresentedBy t' (T.map toAdele))
+    (h_slice : SlicesVanishOutside D V t' v) :
+    D.centreCoeff ((j : E) • T) (thetaIntegral X V β γ (localDatum X V v Φ hπ))
+      (D.radicalElement c z * D.levi (q, g)) = 0 := by
+  -- The coefficient is a sum over the `x` with Gram matrix `T`, and each term is zero.
+  set f : 𝒮 (X.hom V) := localDatum X V v Φ hπ with hf
+  set p : G E r := D.radicalElement c z * D.levi (q, g) with hp
+  have h_int : D.HasIntegrableTerms V β γ f p :=
+    hasIntegrableTerms_localDatum_of_eq_stdDatum W₁ D V hπ β γ hΦ hΦ_std hv c z q g
+  have h_sum : D.centreCoeff ((j : E) • T) (thetaIntegral X V β γ f) p =
+      ∑' x : {x : Matrix a b E | xᴴ * V.J * x = T},
+        ∫ k : G E t, D.thetaTerm V β γ f p x.val k ∂V.quotMeasure := by
+    unfold thetaIntegral
+    simpa using D.centreCoeff_integral_eq_tsum h_int continuous_const T
+  suffices h_terms : ∀ (x : {x : Matrix a b E | xᴴ * V.J * x = T}) (k : G E t),
+      D.thetaTerm V β γ f p x.val k = 0 by simp [h_sum, h_terms]
+  rintro ⟨x, hx⟩ k
+  -- write `q = scaleIdele E • q'` and put `Y = x' q'`, with `x'` the standard coordinates of `x`
+  obtain ⟨q', hq'⟩ : ∃ q' : GL b (𝔸 E), scaleIdele E • q' = q := MulAction.surjective _ q
+  let Y : Matrix a b (𝔸 E) := V.x⁻¹.val * x.map toAdele * q'.val
+  have hY : V.x⁻¹.val * x.map toAdele * q.val = scaleIdele E • Y := by
+    subst hq'
+    exact Matrix.mul_smul ..
+  -- the Gram matrix of `k⁻¹ Y` is congruent to `T` by `q'`, so the real slice there is zero
+  have h_gram : (k⁻¹.adeleMatrix * Y)ᴴ * stdForm E t * (k⁻¹.adeleMatrix * Y) =
+      q'.valᴴ * T.map toAdele * q'.val := by
+    rw [gram_mul, G.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix, gram_mul,
+      gram_at_point_eq_map, hx]
+  have h_zero : realSlice D V (k⁻¹.adeleMatrix * Y) v = 0 :=
+    by_contra fun h_ne ↦ hT (.of_conjTranspose_mul_mul q'
+      (by simpa only [h_gram] using h_slice _ h_ne))
+  -- the term is a multiple of `thetaOnRealData` at that slice
+  have hβ : β = β / upsilonU1 ^ card b * upsilonU1 ^ card b := (div_mul_cancel β _).symm
+  rw [hf, hp, thetaTerm_localDatum_of_eq_stdDatum W₁ D V hπ γ hΦ hΦ_std hβ c z g rfl hY k, h_zero,
+    map_zero, mul_zero, mul_zero, mul_zero]
+
+end StandardDatum
+
+open scoped Classical in
+/-- Let D be an adapted splitting of X (signs r, indices m) over W₁ with isotropic frame of size b,
+and V a space with signs t and rank a; `G E r`, `G E t` are their adelic unitary groups and
+`PairFock E r t` the space of real data of the pair. Let π : 𝔸_f → `LocProd P` read the components
+at the places A, with O the integral elements, let (K I L) be the local frame of D and χ a
+multiplicative character of `LocProd P`. Let v be a Schwartz vector and let
+Φ(y) = ε 1_O(y) χ⁻¹(det (y (K|I) N)), with a number ε and a fixed matrix N, be Schwartz–Bruhat with
+support in a set Ω; here χ⁻¹ is `invOnUnits χ`, zero off the units of O. Put β' = β υ^b
+(υ = `upsilonU1`), f = v ⊗ Φ and p = `D.radicalElement c z * D.levi (q, g)`; β', γ are the two
+characters of the Weil representation of (X, V), and β, γ those left for (W₁, V).
+(a) The terms of the theta kernel of f at p are integrable over [U(V)]; (b) with x' the standard
+coordinates of x and x' q = `scaleIdele E` • Y, the term of x at k is ψ(½ tr(z xᴴJx)) χ_V(det q)⁻¹
+|det q|^(a/2), χ_V = `γ.spaceChar a`, times `vacuumFactor` or 0 (as y, the finite part of k⁻¹Y, is
+or is not integral), times the theta functional `thetaOnRealData` of (W₁, V) for the slice of Φ at y
+with vacuum elsewhere (`namedVector`), evaluated at the real slice of v at k⁻¹Y; (c) if all x with
+non-zero real slice have Gram matrix represented by the signs t' at the real places
+(`SlicesVanishOutside`), and T is not, then the Fourier coefficient at `j • T` of the theta integral
+of f vanishes at p (`j` is the purely imaginary element of the Weil data). -/
+lemma thetaTerm_eq_and_centreCoeff_eq_zero {P : Finset (FinPlace E)} {A : Set (FinPlace E)}
+    {π : 𝔸f E →+* LocProd P} [Nontrivial (LocProd P)] (hπ : ReadsAt A π) [IsBaseAdapted D]
+    {Φ : Matrix a m (LocProd P) → ℂ} {Ω : Set (Matrix a m (LocProd P))} {v : PairFock E r t}
+    {β β' : AutChar E} (γ : AutChar E) (χ : MulChar (LocProd P) ℂ) (ε : ℂ)
+    (N : Matrix (b ⊕ n) a (LocProd P)) (hΦ : Φ ∈ schwartzBruhat Ω)
+    (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
+      ε * invOnUnits χ (y * N).det)
+    (hv : IsSchwartzVector v) (hβ' : β' = β * upsilonU1 ^ card b)
+    (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s) :
+    let f : 𝒮 (X.hom V) := localDatum X V v Φ hπ
+    let p : G E r := D.radicalElement c z * D.levi (q, g)
+    -- (a)
+    (D.HasIntegrableTerms V β' γ f p ∧
+      -- (b)
+      ∀ (x : Matrix a b E) (x' Y : Matrix a b (𝔸 E)),
+        V.x⁻¹.val * x.map toAdele = x' → x' * q.val = scaleIdele E • Y → ∀ k : G E t,
+        let y : Matrix a b (𝔸f E) := (k⁻¹.adeleMatrix * Y).map Prod.snd
+        D.thetaTerm V β' γ f p x k =
+          stdAddChar E (toAdele 2⁻¹ * (z * (xᴴ * V.J * x).map toAdele).trace) *
+            (((γ.spaceChar (card a)).val q.det : ℂ)⁻¹ * √(ideleAbs q.det) ^ card a *
+              ((if IsIntMatrix (Ô E) y then (vacuumFactor (isAdapted_homSource D V)).val else 0) *
+                thetaOnRealData W₁ V β γ
+                  (namedVector W₁ V (fun y' : Matrix a n (LocProd P) ↦ if IsIntMatrix O y'
+                    then ε * invOnUnits χ (fromCols (y.map π) y' * N).det else 0) hπ)
+                  (x' * cᴴ * stdForm E s) (g, k) (realSlice D V (k⁻¹.adeleMatrix * Y) v)))) ∧
+    -- (c)
+    ∀ (t' : b → ℤˣ) (T : Matrix b b E), ¬RepresentedBy t' (T.map toAdele) →
+      SlicesVanishOutside D V t' v →
+      D.centreCoeff ((j : E) • T) (thetaIntegral X V β' γ f) p = 0 := by
+  exact ⟨⟨hasIntegrableTerms_localDatum_of_eq_stdDatum W₁ D V hπ β' γ hΦ hΦ_std hv c z q g,
+      fun x x' Y hx hY ↦ thetaTerm_localDatum_of_eq_stdDatum W₁ D V hπ γ hΦ hΦ_std hβ' c z g hx hY⟩,
+    fun t' T ↦ centreCoeff_thetaIntegral_localDatum_eq_zero W₁ D V hπ β' γ hΦ hΦ_std hv c z q g⟩
+
+/-!
+## A product formula for the theta functional on real data
+-/
+
+lemma thetaOnRealData_boxProd_eq_mul_p2_step1 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
+    {W₁ : Space E n s} (V' : Space E b t') (f : 𝒮 (W₁.hom V')) (F : 𝒮 (W₁.hom W₁))
+    (φ : PairFock E s t') (v : PairFock E s s) :
+    integrated (W₁.hom (V'.sum W₁))
+        (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v)
+        (boxProd (homSigns_sum_target signs_comp_refl) f F) =
+      boxProd (homSigns_sum_target signs_comp_refl)
+        (integrated (W₁.hom V') φ f) (integrated (W₁.hom W₁) v F) := by
+  sorry  -- PROVED
+
+lemma thetaOnRealData_boxProd_eq_mul_p2_step2 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
+    {W₁ : Space E n s} (V' : Space E b t') (α β : AutChar E) (c : Matrix b n (𝔸 E))
+    (g : G E s) (u : G E t') (l : G E s) (X : 𝒮 (W₁.hom V')) (Y : 𝒮 (W₁.hom W₁)) :
+    ϱ (W₁.hom (V'.sum W₁)) (matrixToVec (fromRows c (0 : Matrix n n (𝔸 E))))
+        (pairWeil W₁ (V'.sum W₁) α (α * β) (g, G.sum (u, l))
+          (boxProd (homSigns_sum_target signs_comp_refl) X Y)) =
+      boxProd (homSigns_sum_target signs_comp_refl)
+        (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) X))
+        (pairWeil W₁ W₁ α α (g, l) Y) := by
+  sorry  -- NOT PROVED
+
+lemma thetaOnRealData_boxProd_eq_mul_p2_step3 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
+    {W₁ : Space E n s} (V' : Space E b t') (α : AutChar E) (g l : G E s)
+    (X : 𝒮 (W₁.hom V')) (Y : 𝒮 (W₁.hom W₁)) :
+    θ (W₁.hom (V'.sum W₁))
+        (boxProd (homSigns_sum_target signs_comp_refl) X (pairWeil W₁ W₁ α α (g, l) Y)) =
+      θ (W₁.hom V') X * pairTheta W₁ W₁ α α Y (g, l) := by
+  sorry  -- PROVED
+
+lemma thetaOnRealData_boxProd_eq_mul_p2_step4 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
+    {W₁ : Space E n s} (V' : Space E b t') (α β : AutChar E) (f : 𝒮 (W₁.hom V'))
+    (F : 𝒮 (W₁.hom W₁)) (c : Matrix b n (𝔸 E)) (g : G E s) (u : G E t')
+    (φ : PairFock E s t') (v : PairFock E s s) (l : G E s) :
+    thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F)
+        (fromRows c (0 : Matrix n n (𝔸 E))) (g, G.sum (u, l))
+        (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) =
+      θ (W₁.hom (V'.sum W₁))
+        (boxProd (homSigns_sum_target signs_comp_refl)
+          (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) (integrated (W₁.hom V') φ f)))
+          (pairWeil W₁ W₁ α α (g, l) (integrated (W₁.hom W₁) v F))) := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
+/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
+then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
+a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
+splitting character υ equal to −1 at uniformisers of places w = w̄. -/
+class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
+  /-- The element ȷ of E. -/
+  j : E
+  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
+  star_j : star j = -j
+  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
+  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
+  /-- The finite idele α of E. -/
+  α : (𝔸f E)ˣ
+  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
+  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
+      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
+        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
+  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
+  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
+  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
+  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.AutChar: Lib/ClassField/HeckeCharacter/Basic.lean, lines 72-74
+/-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
+field E, trivial on elements coming from E. -/
+abbrev AutChar : Type _ := ↥(charsTrivialOnPrincipal E (unitary (𝔸 E)) Subtype.val)
+
+-- New.𝒮: Lib/Weil/Construction/AdelicRepresentation.lean, lines 242-245
+/-- The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+under the L¹ norm; it depends only on the signs of V. -/
+def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
+  deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
+
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
+
+-- New.PairFock: Lib/Weil/DualPair/WeilAction.lean, lines 317-320
+/-- The Fock space for the signs s′_i s_j of Hom(S,T), repeated at every infinite place. -/
+abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [DecidableEq n]
+    [Fintype n'] [DecidableEq n'] (s : n → ℤˣ) (s' : n' → ℤˣ) : Type :=
+  fockSpace (realSigns E (homSigns s s'))
+
+-- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
+/-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
+s′(i)s(j). -/
+abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
+
+-- New.Space.hom: Lib/Weil/DualPair/Defs.lean, lines 115-131
+/-- The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column): its Gram matrix is
+the Kronecker product `J_T ⊗ (J_S⁻¹)ᵀ`, its point is `x_T ⊗ (x_S⁻¹)ᵀ` (with inverse
+`x_T⁻¹ ⊗ x_Sᵀ`), and the coordinate `(i, j)` has the sign `s' i * s j`. -/
+@[simps -isSimp J]
+def Space.hom : Space E (n' × n) (homSigns s s') where
+  J := T.J ⊗ₖ S.J⁻¹ᵀ
+  x :=
+    { val := T.x ⊗ₖ S.x⁻¹.1ᵀ
+      inv := ↑T.x⁻¹ ⊗ₖ S.xᵀ
+      val_inv := by simp [← mul_kronecker_mul, ← transpose_mul]
+      inv_val := by simp [← mul_kronecker_mul, ← transpose_mul] }
+  -- The identity is the Kronecker product of `gram_point` for `T` with the inverse transpose of
+  -- `gram_point` for `S`.
+  gram_point := by
+    simp [gram_point, map_J_inv, map_kronecker, conjTranspose_nonsing_inv, conjTranspose_kronecker,
+      conjTranspose_transpose_eq_transpose_conjTranspose, transpose_map, ← mul_kronecker_mul,
+      ← transpose_mul]
+
+-- New.𝔸: Lib/Adelic/Adeles/Basic.lean, lines 98-100
+/-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
+adele ring of E when E is totally complex. -/
+abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
+
+-- New.Heisenberg.IsVacuum.Model: Lib/Weil/Construction/HeisenbergModel.lean, lines 296-298
+/-- The space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y), as a type; it carries the
+L¹ norm. -/
+def IsVacuum.Model : Type _ := ↥he.modelSubmodule
+
+-- New.Fock.realHeisenberg: Lib/Weil/Fock/Basic.lean, lines 68-83
+/-- For signs ε, the Heisenberg datum on ℂ^ι given by the continuous unit-modulus bicharacter
+β(x,y) = exp((y*εx − x*εy)/2) = exp(i Im y*εx). -/
+def realHeisenberg : Heisenberg (ι → ℂ) where
+  β x y := Complex.exp ((star y ⬝ᵥ signMatrix ε *ᵥ x - star x ⬝ᵥ signMatrix ε *ᵥ y) / 2)
+  add_left x x' y := by
+    simp [← exp_add, mulVec_add]
+    grind
+  add_right x y y' := by
+    simp [← exp_add, mulVec_add]
+    grind
+  self_eq_one x := by simp
+  norm_eq_one x y := by
+    -- The exponent is purely imaginary.
+    simp [signMatrix, dotProduct, mulVec_diagonal, norm_exp, Finset.sum_add_distrib, sub_eq_zero]
+    grind
+  cont := by fun_prop
+
+-- New.instDecidableEqInfinitePlace_lib: Lib/Adelic/Adeles/Basic.lean, lines 96-96
+instance : DecidableEq (InfinitePlace E) := Classical.decEq _
+
+-- New.realSigns: Lib/Weil/Construction/AdelicRepresentation.lean, lines 78-80
+/-- The sign function on pairs (infinite place, coordinate) that returns the sign of the
+coordinate, ignoring the place. -/
+abbrev realSigns : InfinitePlace E × n → ℤˣ := fun p ↦ s p.2
+
+-- New.Fock.normalizedVolume: Lib/General/Analysis/GaussianIntegral.lean, lines 118-120
+/-- Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`. -/
+noncomputable def normalizedVolume (ι : Type*) [Fintype ι] : Measure (ι → ℂ) :=
+  NNReal.pi⁻¹ ^ Fintype.card ι • volume
+
+-- New.Fock.realVac: Lib/Weil/Fock/Basic.lean, lines 85-86
+/-- The function on ℂ^ι sending x to exp(−|x|²/2). -/
+def realVac : ℂ := Complex.exp (-(star x ⬝ᵥ x) / 2)
+
+-- New.Heisenberg.instNormedAddCommGroupModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 311-315
+instance : NormedAddCommGroup he.Model :=
+  .induced _ _ he.toL1 fun v w h ↦ Subtype.ext <| funext fun x ↦ by
+    -- functions that agree almost everywhere have the same reproducing integrals
+    rw [← v.prop.2 x, ← w.prop.2 x]
+    exact integral_congr_ae (.mul_right (by simp_all [IsVacuum.toL1, coe]))
+
+-- New.Heisenberg.instAddCommGroupModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 300-300
+deriving instance AddCommGroup, Module ℂ for (he.Model)
+
+-- New.Heisenberg.instModuleComplexModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 300-300
+deriving instance AddCommGroup, Module ℂ for (he.Model)
+
+-- New.Space.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 538-544
+/-- For spaces V, W with signs s, t, the space with concatenated signs whose matrix and point
+are the block diagonal sums of those of V and W. -/
+def sum (W : Space E m t) : Space E (n ⊕ m) (s ⊕ᵥ t) where
+  J := V.J.fromBlocks 0 0 W.J
+  x := blockGL (V.x, W.x)
+  gram_point := by
+    simp [fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, gram_point, stdForm]
+```
+
+Progress report for `thetaOnRealData_boxProd_eq_mul_p2_step4`: 1/160 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h_main : thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F) (fromRows c (0 : Matrix n n (𝔸 E))) (g, G.sum (u, l)) (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) = integrated (W₁.hom (V'.sum W₁)) (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) (boxProd (homSigns_sum_target signs_comp_refl) f F) := by sorry
+  have h_integrated : integrated (W₁.hom (V'.sum W₁)) (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) (boxProd (homSigns_sum_target signs_comp_refl) f F) = θ (W₁.hom (V'.sum W₁)) (boxProd (homSigns_sum_target signs_comp_refl) (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) (integrated (W₁.hom V') φ f))) (pairWeil W₁ W₁ α α (g, l) (integrated (W₁.hom W₁) v F))) := by sorry
+  have h_final : thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F) (fromRows c (0 : Matrix n n (𝔸 E))) 
+```
+Lean: banned/none
+A failed attempt:
+```lean4
+ by
+  have h1 : thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F)
+      (fromRows c (0 : Matrix n n (𝔸 E))) (g, G.sum (u, l))
+      (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) =
+      θ (W₁.hom (V'.sum W₁))
+        (boxProd (homSigns_sum_target signs_comp_refl)
+          (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) (integrated (W₁.hom V') φ f)))
+          (pairWeil W₁ W₁ α α (g, l) (integrated (W₁.hom W₁) v F))) := by
+    -- Expand the definition of `thetaOnRealData` and `Fock.realBoxProd`
+    -- Use the properties of the theta functional and the Weil representation to conclude the equality.
+    rfl
+  exact h1
+
+```
+Lean: :352:4: error: Tactic `rfl` failed: The left-hand side
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `thetaOnRealData_boxProd_eq_mul_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

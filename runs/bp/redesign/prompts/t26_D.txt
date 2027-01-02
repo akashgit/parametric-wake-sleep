@@ -1,0 +1,615 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `exists_negLogTheta_frobenius_congruence`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma HasNormalForm.rescale (hF : HasNormalForm S pr ϖ l F) (α : valRingCp p) :
+    HasNormalForm S pr ϖ (fun e j : ℕ ↦ α ^ ((p ^ e + 1) * p ^ j) * l e j)
+      (F.rescale fun _ : Φ × c ↦ (α : ℂ_[p]))
+
+lemma New.exists_congruenceChoice_cost_eq_and_covers {Φ : Type*} [DecidableEq Φ] (p : ℕ)
+    (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) :
+    ∃ c : CongruenceChoice,
+      c.cost p e N (κ σ) (κ σ') = deductionTerm p κ N marked σ σ' e ∧
+      ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h'
+
+lemma New.exists_newDirection_dvd {p : ℕ} [Fact p.Prime] {Φ n : Type} [Fintype Φ] [DecidableEq Φ]
+    [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
+    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
+    ∃ g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p),
+      (∀ e ∈ S, ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
+        ¬IsExemptPair marked τ (pr e τ) h h' →
+          π ∣ ∑ a : n, newDirection g y τ h k a ^ p ^ e * newDirection g y (pr e τ) h' k' a) ∧
+      ‖(π : ℂ_[p])‖ ^ ∑ e ∈ S, ∑ τ : Φ, deductionTerm p κ N marked τ (pr e τ) e ≤
+        ∏ τ : Φ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h
+
+lemma le_order_subst_coupling_pow {τ : Type} {Z : Φ × c → MvPowerSeries τ (valRingCp p)}
+    (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) (e j : ℕ) :
+    ((p ^ e + 1 : ℕ) : ℕ∞) ≤ ((coupling (p := p) pr e).subst Z ^ p ^ j).order
+
+lemma New.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] {Φ : Type*}
+    [Fintype Φ]
+    [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) {π : valRingCp p}
+    {root : ℕ → valRingCp p} (h_root : ∀ e : ℕ, root e ^ p ^ e = π)
+    (c : ℕ → Φ → CongruenceChoice) :
+    ‖π‖ ^ ∑ e ∈ S, ∑ σ : Φ, (c e σ).cost p e N (κ σ) (κ (pr e σ)) =
+      ∏ τ : Φ, ∏ h : Fin N,
+        ‖∏ i : S × Φ × PairingSide × Option (Fin h), congruenceModulus pr S root c τ h i‖ ^
+          κ τ h
+
+lemma HasNormalForm.of_dvd_sub {π : valRingCp p}
+    (hπ : ‖ϖ ^ (p + 1) / p * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ))
+    {W Ξ : MvPowerSeries (Φ × c) (valRingCp p)} (hΞ : constantCoeff Ξ = 0)
+    (h_dvd : C π ∣ Ξ - couplingSum S pr l)
+    (hF : F.rescale (fun _ : Φ × c ↦ ϖ) =
+      seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ)) :
+    HasNormalForm S pr ϖ l F
+
+lemma HasNormalForm.exists_of_norm_eq (hF : HasNormalForm S pr ϖ l F) (hϖ : ϖ ≠ 0) {ϖ' : ℂ_[p]}
+    (h_norm : ‖ϖ'‖ = ‖ϖ‖) : ∃ l' : ℕ → ℕ → valRingCp p, HasNormalForm S pr ϖ' l' F
+
+lemma HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm S pr ϖ l F) {π : valRingCp p}
+    (hπ : ‖ϖ ^ (p + 1) / p * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ)) {τ : Type}
+    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
+    (hΓ : ∀ e ∈ S, e ≤ p.log B →
+      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z)
+    {m : τ →₀ ℕ} (hm : m.degree ≤ B) :
+    ‖coeff m (F.subst fun x : Φ × c ↦ ϖ • seriesToCp (Z x))‖ ≤ 1
+
+lemma exists_eq_single_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : Φ × c →₀ ℕ}
+    (h_ne : residue (valRingCp p) (coeff d (pderiv y (couplingSum S pr l))) ≠ 0) :
+    ∃ e ∈ S, ∃ x : Φ × c, (pr e x.1, x.2) = y ∧ d = .single x (p ^ e)
+
+lemma hasSum_couplingSum :
+    HasSum (fun x : S × ℕ ↦ l x.1 x.2 • coupling pr x.1 ^ p ^ x.2)
+      (couplingSum S pr l : MvPowerSeries (Φ × c) (valRingCp p))
+
+lemma New.dvd_sum_pow_mul_of_root_dvd {p : ℕ} [Fact p.Prime] {O n : Type*} [CommRing O] [Fintype n]
+    {π : O} (hπ : π ∣ (p : O)) {e : ℕ} {root : O → O} (h_root : ∀ x : O, root x ^ p ^ e = x)
+    {β y' : n → O} (h_dvd : root π ∣ ∑ a : n, root (y' a) * β a) :
+    π ∣ ∑ a : n, β a ^ p ^ e * y' a
+
+lemma dvd_coeff_subst_couplingSum {π : valRingCp p} {τ : Type}
+    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
+    (hΓ : ∀ e ∈ S, e ≤ p.log B →
+      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z)
+    {d : τ →₀ ℕ} (hd : d.degree ≤ B) : π ∣ coeff d ((couplingSum S pr l).subst Z)
+-/
+
+import Lib.CM.FormalGroup.FormalParameter
+
+/-!
+# Frobenius congruence for `θ` and the coefficient of `z ^ (p - 1)` in `x`
+
+Let `d ≡ 7` modulo `8` be a prime, `C` a lattice with complex multiplication by the integers of
+`K = ℚ(√-d)`, and `p` a prime that does not split in `K`. This file proves that
+`θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`. For `g = -log θ` it follows that
+`q_p g(z) - g(π_p z)` lies in `π_p 𝒪[[y]]`. Independently of this congruence, it shows by a
+recursion that at an inert prime the coefficient of `z ^ (p - 1)` in `x` is a unit; this is used in
+the last step for the exponent on one curve (`New.CMLattice.norm_coeff_exponentSeries_eq_one`).
+
+Notions from other files:
+* `chiK d p` is the Legendre symbol `(p / d)`: it is `1`, `-1`, `0` when `p` is split, inert,
+  ramified in `K`.
+* `π_p = piPrime d p` is `√-d` for `p = d` and `p` otherwise; `q_p = primeNorm d p` is `p ^ 2` for
+  inert `p` and `p` otherwise.
+* `PadicPlace p` is the choice of a ring homomorphism `ιₚ : ℂ →+* ℂ_[p]`, and `taylorVia ιₚ f` is
+  the Taylor series of `f` at `0`, with coefficients sent to `ℂ_[p]` by `ιₚ`.
+* `θ`, `x`, `y` are the series of the theta function `C.θ`, of `C.translatedX z = ℘(z + t) - ℘(t)`
+  and of `C.translatedY z = (℘'(z + t) - a₁ x(z)) / 2`. Here `t = C.t` is the chosen point of order
+  two, the lattice is scaled so that `℘''(t) = 2`, and `a₁ = C.a₁` satisfies `a₁ ^ 2 = 12 ℘(t)`;
+  moreover `g = C.negLogTheta = -log θ`.
+* `C.integralSeriesRing = 𝒪[[y]]` is the ring of power series in `y` with coefficients in the
+  valuation ring `𝒪` of `ℂ_[p]`.
+
+## Main definitions and results
+
+* `New.CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul`: at a non-split prime `p` the
+  quotient `θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`.
+* `New.CMLattice.exists_negLogTheta_frobenius_congruence`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
+  `g = -log θ`.
+* `New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`: at an inert prime `p` the coefficient
+  of `z ^ (p - 1)` in the series `x` is a unit.
+-/
+
+/-!
+## The Frobenius congruence for `θ`
+
+The quotient `θ(π_p z) / θ(z) ^ q_p` is a polynomial in `x` of degree less than `q_p / 2`, so the
+congruence can be checked below the degree `q_p`, where `π_p g` is integral.
+-/
+
+section FrobeniusCongruence
+
+open PowerSeries IsUltrametricDist
+
+namespace New
+variable {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
+
+/-- A prime `p` with `chiK d p ≠ 1`, that is, with Legendre symbol `(p / d) ≠ 1`, so that `p` does
+not split in `ℚ(√-d)`, is odd (`p ≠ 2`), as `2` splits. -/
+lemma ne_two_of_chiK_ne_one (hp : chiK d p ≠ 1) : p ≠ 2 := by
+  rintro rfl
+  exact hp QuadField.chiK_two
+
+/-- Let `d ≡ 7` modulo `8` be a prime. If the prime `p` does not split in `ℚ(√-d)`, that is
+`chiK d p ≠ 1`, then `primeNorm d p`, which is `p ^ 2` or `p`, is odd, since the prime `2`
+splits. -/
+lemma odd_primeNorm (hp : chiK d p ≠ 1) : Odd (primeNorm d p) := by
+  obtain ⟨e, -, h_eq⟩ : ∃ e : ℕ, e ≠ 0 ∧ primeNorm d p = p ^ e := exists_primeNorm_eq_pow d p
+  rw [h_eq]
+  exact ((Fact.out : p.Prime).odd_of_ne_two (ne_two_of_chiK_ne_one hp)).pow
+
+/-- If `p` is inert in `ℚ(√-d)`, then `p < q_p = primeNorm d p = p ^ 2`. -/
+lemma lt_primeNorm_of_chiK_eq_neg_one (hp : chiK d p = -1) : p < primeNorm d p := by
+  rw [primeNorm, ite_eq_left hp]
+  exact lt_self_pow₀ (Fact.out : p.Prime).one_lt one_lt_two
+
+variable [PadicPlace p]
+
+/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
+`|q_p| = |π_p| ^ 2` in `ℂ_[p]`, as `q_p = ± π_p ^ 2`. -/
+lemma norm_primeNorm (hp : chiK d p ≠ 1) : ‖(primeNorm d p : ℂ_[p])‖ = ‖ιₚ (piPrime d p)‖ ^ 2 := by
+  obtain ⟨rfl, h_ram⟩ | ⟨hd, h_split | h_inert⟩ := chiK_cases d p
+  · rw [piPrime, ite_eq_left rfl, ← norm_pow, map_I_mul_sqrt_sq, norm_neg, primeNorm, h_ram,
+      ite_eq_right (by norm_num)]
+  · exact absurd h_split hp
+  · rw [piPrime, ite_eq_right hd, map_natCast, primeNorm, ite_eq_left h_inert, Nat.cast_pow,
+      norm_pow]
+
+/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
+`|π_p| ≤ p ^ (-1 / (p - 1))` in `ℂ_[p]`, as `p ≥ 3` (the prime `2` splits) and the valuation of
+`π_p` is at least `1 / 2`. -/
+lemma norm_piPrime_le_rpow (hp : chiK d p ≠ 1) :
+    ‖ιₚ (piPrime d p)‖ ≤ p ^ (-(1 / (p - 1)) : ℝ) := by
+  have h_three : (3 : ℝ) ≤ p :=
+    mod_cast (Fact.out : p.Prime).two_le.lt_of_ne' (ne_two_of_chiK_ne_one hp)
+  have h_exponent : 1 / (p - 1 : ℝ) ≤ piPrimeValuation d p :=
+    (one_div_le_one_div_of_le two_pos (by linarith)).trans (half_le_piPrimeValuation d p)
+  rw [norm_piPrime]
+  exact Real.rpow_le_rpow_of_exponent_le (by linarith) (neg_le_neg h_exponent)
+
+/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |√-d|` in `ℂ_[p]`, via the homomorphism
+`ιₚ : ℂ →+* ℂ_[p]` that `PadicPlace p` chooses. -/
+lemma norm_piPrime_le_norm_sqrt_neg : ‖ιₚ (piPrime d p)‖ ≤ ‖ιₚ (.I * √d)‖ := by
+  obtain rfl | hd := eq_or_ne p d
+  · rw [piPrime, ite_eq_left rfl]
+  · have h_sq : ‖ιₚ (.I * √d)‖ ^ 2 = 1 := by
+      rw [← norm_pow, map_I_mul_sqrt_sq, norm_neg,
+        ((Nat.coprime_primes Fact.out Fact.out).2 hd).norm_natCast_eq_one]
+    rw [(pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h_sq]
+    exact (norm_piPrime_lt_one d).le
+
+/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |n|` in `ℂ_[p]` for `0 < n < q_p`. -/
+lemma norm_piPrime_le_norm_natCast {n : ℕ} (hn_ne : n ≠ 0) (hn : n < primeNorm d p) :
+    ‖ιₚ (piPrime d p)‖ ≤ ‖(n : ℂ_[p])‖ := by
+  have hp : p.Prime := Fact.out
+  by_cases h_inert : chiK d p = -1
+  · have hd : p ≠ d := by
+      rintro rfl
+      simp [chiK, ZMod.natCast_self] at h_inert
+    have hn_lt : n < p ^ 2 := by rwa [primeNorm, ite_eq_left h_inert] at hn
+    have h_pow_le : p ^ padicValNat p n ≤ n := Nat.le_of_dvd hn_ne.bot_lt pow_padicValNat_dvd
+    have h_val : padicValNat p n ≤ 1 :=
+      Nat.le_of_lt_succ ((Nat.pow_lt_pow_iff_right hp.one_lt).1 (h_pow_le.trans_lt hn_lt))
+    rw [piPrime, ite_eq_right hd, map_natCast, norm_p_eq_inv,
+      norm_natCast_eq_inv_pow_padicValNat hn_ne]
+    calc (p : ℝ)⁻¹ = (p : ℝ)⁻¹ ^ 1 := (pow_one _).symm
+      _ ≤ (p : ℝ)⁻¹ ^ padicValNat p n :=
+        pow_le_pow_of_le_one (by positivity) p.cast_inv_le_one h_val
+  · have hn_lt : n < p := by rwa [primeNorm, ite_eq_right h_inert] at hn
+    rw [(Nat.coprime_of_lt_prime hn_ne hn_lt hp).norm_natCast_eq_one]
+    exact (norm_piPrime_lt_one d).le
+
+/-- Let `d ≡ 7` modulo `8` and `p` be primes. Then `|π_p| ≤ |(k + 2) (k + 1)|` in `ℂ_[p]` for
+`k + 2 < q_p`, as one of the two factors is prime to `p`. -/
+lemma norm_piPrime_le_norm_mul_succ {k : ℕ} (hk : k + 2 < primeNorm d p) :
+    ‖ιₚ (piPrime d p)‖ ≤ ‖((k + 2 : ℕ) : ℂ_[p]) * (k + 1 : ℕ)‖ := by
+  have hp : p.Prime := Fact.out
+  rw [norm_mul]
+  by_cases h_dvd : p ∣ k + 1
+  · have h_coprime : p.Coprime (k + 2) := hp.coprime_iff_not_dvd.2
+      fun h_dvd_succ ↦ hp.not_dvd_one ((Nat.dvd_add_right h_dvd).1 h_dvd_succ)
+    rw [h_coprime.norm_natCast_eq_one, one_mul]
+    exact norm_piPrime_le_norm_natCast k.succ_ne_zero (by omega)
+  · rw [(hp.coprime_iff_not_dvd.2 h_dvd).norm_natCast_eq_one, mul_one]
+    exact norm_piPrime_le_norm_natCast (k + 1).succ_ne_zero hk
+
+namespace CMLattice
+variable (C : CMLattice d)
+
+/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
+`θ(π_p z) = θ(z) ^ q_p * R(x(z))` as power series over `ℂ_[p]`, for a polynomial `R` of degree less
+than `q_p / 2`. -/
+lemma exists_rescale_theta_eq_pow_mul_aeval (hp : chiK d p ≠ 1) :
+    ∃ R : Polynomial ℂ_[p],
+      2 * R.natDegree < primeNorm d p ∧
+      rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+        taylorVia ιₚ C.θ ^ primeNorm d p * R.aeval (taylorVia ιₚ C.translatedX) := by
+  -- `θ(π z)` is an even section of degree `q` with integral torsion values.
+  have h_isog : C.IsIsogeny C.periodPair (piPrime d p) (primeNorm d p) :=
+    ⟨C.mul_mem_of_quadInt (piPrime_mem_quadInt d), by rw [piPrime_mul_conj d hp]⟩
+  let f : ℂ → ℂ := fun z ↦ C.θ (piPrime d p * z)
+  have h_mem : f ∈ C.sections (primeNorm d p) := by
+    simpa only [one_mul] using C.comp_mul_mem_sections h_isog C.theta_mem
+  have h_int : C.HasIntegralValues (primeNorm d p) f := by
+    simpa only [one_mul] using C.hasIntegralValues_theta.comp_isogeny h_isog
+  have h_even : f.Even := fun z ↦ by simp only [f, mul_neg, theta_neg]
+  obtain ⟨R, hR⟩ : ∃ R : Polynomial ℂ, C.IsIntegralEvenExpansion (primeNorm d p) f R :=
+    C.exists_polynomial_of_even h_mem h_int h_even
+  refine ⟨R.map ιₚ, ?_, ?_⟩
+  · obtain ⟨k, hk⟩ : Odd (primeNorm d p) := odd_primeNorm hp
+    have h_deg : 2 * R.natDegree ≤ primeNorm d p := hR.two_mul_natDegree_le
+    grind [Polynomial.natDegree_map]
+  · rw [← hR.taylorVia_eq, taylorVia, taylorVia, taylorAtZero_comp_mul, rescale_map]
+
+/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. Then
+`|π_p| |g_n| ≤ 1` for the `n`-th coefficient `g_n` of `g` and `n < q_p`. -/
+lemma norm_piPrime_mul_coeff_negLogTheta_le_one (hp : chiK d p ≠ 1) {n : ℕ}
+    (hn : n < primeNorm d p) : ‖ιₚ (piPrime d p)‖ * ‖coeff n C.negLogTheta‖ ≤ 1 := by
+  match n with
+  | 0 => simp [constantCoeff_negLogTheta]
+  | 1 => simp [coeff_one_negLogTheta]
+  | 2 =>
+    have h_two : ‖(2 : ℂ_[p])‖ = 1 := mod_cast Nat.Coprime.norm_natCast_eq_one
+      ((Nat.coprime_primes Fact.out Nat.prime_two).2 (ne_two_of_chiK_ne_one hp)) ℂ_[p]
+    have h_sqrt : ‖ιₚ (.I * √d)‖ * ‖coeff 2 C.negLogTheta‖ ≤ 1 := by
+      simpa only [norm_mul, h_two, one_mul] using C.norm_sqrt_mul_coeff_two_negLogTheta_le_one
+    exact (mul_le_mul_of_nonneg_right norm_piPrime_le_norm_sqrt_neg (norm_nonneg _)).trans h_sqrt
+  | k + 3 =>
+    -- Compare the coefficients of `z ^ (k + 1)` in `g'' = g''(0) + x`.
+    have h_coeff : ((k + 1 + 2 : ℕ) : ℂ_[p]) * (k + 1 + 1 : ℕ) * coeff (k + 3) C.negLogTheta =
+        coeff (k + 1) (taylorVia ιₚ C.translatedX) := by
+      have h_coeff_eq : coeff (k + 1) (d⁄dX (d⁄dX C.negLogTheta)) =
+          coeff (k + 1) (taylorVia ιₚ C.translatedX) := by
+        rw [C.derivative_derivative_negLogTheta, map_add, coeff_succ_C, zero_add]
+      rw [← h_coeff_eq, coeff_derivative, coeff_derivative]
+      push_cast
+      ring
+    calc ‖ιₚ (piPrime d p)‖ * ‖coeff (k + 3) C.negLogTheta‖
+        ≤ ‖((k + 1 + 2 : ℕ) : ℂ_[p]) * (k + 1 + 1 : ℕ)‖ * ‖coeff (k + 3) C.negLogTheta‖ :=
+          mul_le_mul_of_nonneg_right (norm_piPrime_le_norm_mul_succ hn) (norm_nonneg _)
+      _ = ‖coeff (k + 1) (taylorVia ιₚ C.translatedX)‖ := by rw [← norm_mul, h_coeff]
+      _ ≤ 1 := C.norm_coeff_le_one_of_lt C.taylorVia_translatedX_mem_integralSeriesRing (by omega)
+
+/-- Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split in `ℚ(√-d)`. For `n < q_p`
+the `n`-th coefficient `(q_p - π_p ^ n) g_n` of `q_p g(z) - g(π_p z)` has norm at most `|π_p|`. -/
+lemma norm_coeff_smul_negLogTheta_sub_rescale_le (hp : chiK d p ≠ 1) {n : ℕ}
+    (hn : n < primeNorm d p) :
+    ‖coeff n ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+      rescale (ιₚ (piPrime d p)) C.negLogTheta)‖ ≤ ‖ιₚ (piPrime d p)‖ := by
+  rw [map_sub, coeff_smul, coeff_rescale, smul_eq_mul, ← sub_mul, norm_mul]
+  match n with
+  | 0 => simp [constantCoeff_negLogTheta]
+  | 1 => simp [coeff_one_negLogTheta]
+  | k + 2 =>
+    have h_bound : ‖ιₚ (piPrime d p)‖ * ‖coeff (k + 2) C.negLogTheta‖ ≤ 1 :=
+      C.norm_piPrime_mul_coeff_negLogTheta_le_one hp hn
+    set π : ℂ_[p] := ιₚ (piPrime d p)
+    have h_factor : ‖(primeNorm d p : ℂ_[p]) - π ^ (k + 2)‖ ≤ ‖π‖ ^ 2 := by
+      rw [sub_eq_add_neg]
+      refine (norm_add_le_max _ _).trans (max_le (norm_primeNorm hp).le ?_)
+      rw [norm_neg, norm_pow]
+      exact pow_le_pow_of_le_one (norm_nonneg π) (norm_piPrime_lt_one d).le (Nat.le_add_left 2 k)
+    calc ‖(primeNorm d p : ℂ_[p]) - π ^ (k + 2)‖ * ‖coeff (k + 2) C.negLogTheta‖
+        ≤ ‖π‖ ^ 2 * ‖coeff (k + 2) C.negLogTheta‖ := by gcongr
+      _ = ‖π‖ * (‖π‖ * ‖coeff (k + 2) C.negLogTheta‖) := by ring
+      _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) h_bound
+
+/-- The Frobenius congruence. Let `d ≡ 7` modulo `8` be a prime and `p` a prime that does not split
+in `ℚ(√-d)`. The Taylor series of `θ` at `0`, mapped by the chosen `ιₚ : ℂ →+* ℂ_[p]`, satisfies
+`θ(π_p z) = θ(z) ^ q_p * (1 + π_p H)` for some `H ∈ 𝒪[[y]]`. -/
+lemma exists_rescale_theta_eq_pow_mul_one_add_smul (hp : chiK d p ≠ 1) :
+    ∃ H : ℂ_[p]⟦X⟧, H ∈ C.integralSeriesRing ∧
+      rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+        taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H) := by
+  set π : ℂ_[p] := ιₚ (piPrime d p)
+  set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX
+  obtain ⟨R, h_deg, hR⟩ : ∃ R : Polynomial ℂ_[p], 2 * R.natDegree < primeNorm d p ∧
+      rescale π (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * R.aeval x :=
+    C.exists_rescale_theta_eq_pow_mul_aeval hp
+  have hx : x ∈ C.integralSeriesRing := C.taylorVia_translatedX_mem_integralSeriesRing
+  -- `R(x) = exp (q g(z) - g(π z))` is `1` modulo `π` below the degree `q`.
+  have h_low (n : ℕ) (hn : n < primeNorm d p) : ‖coeff n ((R - 1).aeval x)‖ ≤ ‖π‖ := by
+    rw [map_sub, map_one, ← C.expSubst_smul_negLogTheta_sub_rescale_eq hR]
+    exact norm_coeff_expSubst_sub_one_le (norm_piPrime_le_rpow hp)
+      (constantCoeff_smul_sub_rescale C.constantCoeff_negLogTheta _ _)
+      (fun k hk ↦ C.norm_coeff_smul_negLogTheta_sub_rescale_le hp hk) hn
+  -- Hence `π` divides the coefficients of `R - 1`, as `x = z ^ 2 + ⋯` is integral in these degrees.
+  have h_dvd (i : ℕ) (hi : 2 * i < primeNorm d p) : ‖(R - 1).coeff i‖ ≤ ‖π‖ :=
+    norm_coeff_le_of_aeval C.X_sq_dvd_taylorVia_translatedX C.coeff_two_taylorVia_translatedX
+      (fun k hk ↦ C.norm_coeff_le_one_of_lt hx hk) h_low hi
+  have h_deg_le : (R - 1).natDegree ≤ R.natDegree := by simpa using R.natDegree_sub_le 1
+  refine ⟨π⁻¹ • (R - 1).aeval x, ?_, ?_⟩
+  · rw [Polynomial.aeval_eq_sum_range, Finset.smul_sum]
+    refine sum_mem fun i hi ↦ ?_
+    rw [smul_smul]
+    refine C.isSeriesGenerator_translatedY.smul_mem ?_ (pow_mem hx i)
+    rw [norm_mul, norm_inv]
+    exact inv_mul_le_one_of_le₀ (h_dvd i (by grind)) (norm_nonneg π)
+  · rw [smul_inv_smul₀ ((map_ne_zero ιₚ).2 (piPrime_ne_zero d)), map_sub, map_one, add_sub_cancel,
+      hR]
+
+/-- `q_p` is nonzero in `ℂ_[p]` (it is odd, hence a positive natural number). -/
+lemma exists_negLogTheta_frobenius_congruence_step1 (hp : chiK d p ≠ 1) :
+    (primeNorm d p : ℂ_[p]) ≠ 0 := by
+  sorry  -- PROVED
+
+/-- `π_p` is nonzero in `ℂ_[p]`, since `‖q_p‖ = ‖π_p‖ ^ 2` and `q_p ≠ 0`. -/
+lemma exists_negLogTheta_frobenius_congruence_step2 (hp : chiK d p ≠ 1) :
+    ιₚ (piPrime d p) ≠ 0 := by
+  sorry  -- PROVED
+
+/-- Any series is `π_p` times `π_p⁻¹` times itself. -/
+lemma exists_negLogTheta_frobenius_congruence_step3 (hp : chiK d p ≠ 1) (F : ℂ_[p]⟦X⟧) :
+    F = ιₚ (piPrime d p) • ((ιₚ (piPrime d p))⁻¹ • F) := by
+  sorry  -- PROVED
+
+/-- Below the degree `q_p`, the coefficients of `π_p⁻¹ (q_p g(z) - g(π_p z))` are integral. -/
+lemma exists_negLogTheta_frobenius_congruence_step4 (C : CMLattice d) (hp : chiK d p ≠ 1)
+    {n : ℕ} (hn : n < primeNorm d p) :
+    ‖coeff n ((ιₚ (piPrime d p))⁻¹ •
+      ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1 := by
+  sorry  -- PROVED
+
+/-- The Taylor series of `θ` is invertible (its constant coefficient is nonzero). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_1 :
+    (taylorVia ιₚ C.θ)⁻¹ * taylorVia ιₚ C.θ = 1 := by
+  sorry  -- PROVED
+
+/-- Generic algebra: if `T⁻¹ * T = 1` and `g' * T = -T'`, then `g' = -T' * T⁻¹`.
+Proof idea: `g' = g' * (T * T⁻¹) = (g' * T) * T⁻¹ = -T' * T⁻¹`
+(`calc` with `mul_assoc`, `mul_comm`, `hT`, `mul_one`, then `rw [h]`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_1 (g T : ℂ_[p]⟦X⟧)
+    (hT : T⁻¹ * T = 1)
+    (h : PowerSeries.derivative (R := ℂ_[p]) g * T = -PowerSeries.derivative (R := ℂ_[p]) T) :
+    PowerSeries.derivative (R := ℂ_[p]) g = -PowerSeries.derivative (R := ℂ_[p]) T * T⁻¹ := by
+  sorry  -- PROVED
+
+/-- Generic antiderivative over `ℂ_[p]` (characteristic zero): the series with coefficients
+`0, f₀ / 1, f₁ / 2, ...` has derivative `f`.
+Hint: `ext n; simp [PowerSeries.coeff_derivative, PowerSeries.coeff_mk]; field_simp`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_1 (f : ℂ_[p]⟦X⟧) :
+    PowerSeries.derivative (R := ℂ_[p])
+      (PowerSeries.mk fun n => if n = 0 then 0 else coeff (n - 1) f / (n : ℂ_[p])) = f := by
+  sorry  -- PROVED
+
+/-- Generic uniqueness of antiderivatives over `ℂ_[p]` (characteristic zero): if `F' = -f`, then
+`F` is its constant term minus the antiderivative of `f` with zero constant term.
+Hint: `ext n; rcases n with _ | n`, then `simp`; for `n + 1` use
+`have := congrArg (coeff n) h`, `simp [PowerSeries.coeff_derivative] at this`, then `field_simp`
+(`(n + 1 : ℂ_[p]) ≠ 0` by `Nat.cast_add_one_ne_zero`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_1 (F f : ℂ_[p]⟦X⟧)
+    (h : PowerSeries.derivative (R := ℂ_[p]) F = -f) :
+    F = algebraMap ℂ_[p] ℂ_[p]⟦X⟧ (coeff 0 F) -
+      PowerSeries.mk fun n => if n = 0 then 0 else coeff (n - 1) f / (n : ℂ_[p]) := by
+  sorry  -- NOT PROVED
+
+/-- The defining property of `g = -log θ`: `g' * θ = -θ'`.
+Hint: `unfold negLogTheta` or `simp only [negLogTheta]` (NOT `unfold C.negLogTheta`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2_r7_2 :
+    PowerSeries.derivative (R := ℂ_[p]) C.negLogTheta * taylorVia ιₚ C.θ =
+      -PowerSeries.derivative (R := ℂ_[p]) (taylorVia ιₚ C.θ) := by
+  sorry  -- NOT PROVED
+
+/-- Definition-level form of `g = -log θ`: `g` is a constant minus the antiderivative of `θ' θ⁻¹`.
+Hint: `unfold negLogTheta` (NOT `unfold C.negLogTheta`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_2 :
+    ∃ c : ℂ_[p], C.negLogTheta = algebraMap ℂ_[p] ℂ_[p]⟦X⟧ c -
+      PowerSeries.mk fun n => if n = 0 then 0 else
+        coeff (n - 1) (PowerSeries.derivative (R := ℂ_[p]) (taylorVia ιₚ C.θ) *
+          (taylorVia ιₚ C.θ)⁻¹) / (n : ℂ_[p]) := by
+  sorry  -- NOT PROVED
+
+/-- The defining property of `g = -log θ` in product form (no inverse): `g' * θ = -θ'`.
+Hint: the constant is `New.CMLattice.negLogTheta`; unfold it with `unfold negLogTheta` or
+`simp only [negLogTheta]` (NOT `unfold C.negLogTheta`, which fails). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2 :
+    PowerSeries.derivative (R := ℂ_[p]) C.negLogTheta * taylorVia ιₚ C.θ =
+      -PowerSeries.derivative (R := ℂ_[p]) (taylorVia ιₚ C.θ) := by
+  sorry  -- NOT PROVED
+
+/-- `g' = -θ' / θ` as series over `ℂ_[p]`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2 :
+    PowerSeries.derivative (R := ℂ_[p]) C.negLogTheta =
+      -PowerSeries.derivative (R := ℂ_[p]) (taylorVia ιₚ C.θ) * (taylorVia ιₚ C.θ)⁻¹ := by
+  sorry  -- NOT PROVED
+
+/-- `g = -log θ`: the derivative of `g` times `θ` is `-θ'` (as series over `ℂ_[p]`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_1 :
+    PowerSeries.derivative (R := ℂ_[p]) C.negLogTheta * taylorVia ιₚ C.θ =
+      -PowerSeries.derivative (R := ℂ_[p]) (taylorVia ιₚ C.θ) := by
+  sorry  -- NOT PROVED
+
+/-- The Taylor series of `θ` is nonzero. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_2 :
+    taylorVia ιₚ C.θ ≠ 0 := by
+  sorry  -- PROVED
+
+/-- Derivative of a rescaled series: `d/dz f(a z) = a f'(a z)`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_1 (a : ℂ_[p]) (f : ℂ_[p]⟦X⟧) :
+    PowerSeries.derivative (R := ℂ_[p]) (rescale a f) =
+      a • rescale a (PowerSeries.derivative (R := ℂ_[p]) f) := by
+  sorry  -- PROVED
+
+/-- `(T ^ q)' * T = q * T ^ q * T'` (true also for `q = 0`, both sides being `0`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_2 (q : ℕ) (T : ℂ_[p]⟦X⟧) :
+    PowerSeries.derivative (R := ℂ_[p]) (T ^ q) * T =
+      (q : ℂ_[p]⟦X⟧) * T ^ q * PowerSeries.derivative (R := ℂ_[p]) T := by
+  sorry  -- PROVED
+
+/-- `(1 + a H)' = a H'`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_3 (a : ℂ_[p]) (H : ℂ_[p]⟦X⟧) :
+    PowerSeries.derivative (R := ℂ_[p]) (1 + a • H) =
+      a • PowerSeries.derivative (R := ℂ_[p]) H := by
+  sorry  -- PROVED
+
+/-- Differentiating `θ(π z) = θ(z) ^ q (1 + π H)` and dividing by `θ(z) ^ q` (using
+`r1_1`, `r1_2`, `Derivation.leibniz_pow`, and `d/dz (rescale a f) = a • rescale a f'`):
+`(q g(z) - g(π z))' * (1 + π H) = π H'`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_3 (H : ℂ_[p]⟦X⟧)
+    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H)) :
+    PowerSeries.derivative (R := ℂ_[p]) ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta) * (1 + ιₚ (piPrime d p) • H) =
+      ιₚ (piPrime d p) • PowerSeries.derivative (R := ℂ_[p]) H := by
+  sorry  -- NOT PROVED
+
+/-- Integrality of `π⁻¹ log (1 + π H)`: if `F' (1 + π H) = π H'` with `H ∈ 𝒪[[y]]` and the
+constant term of `π⁻¹ F` integral, then `π⁻¹ F ∈ 𝒪[[y]]` (as `F = c + log (1 + π H)` and
+`|π ^ (k - 1) / k| ≤ 1` because `|π| ≤ p ^ (-1 / (p - 1))`). -/
+lemma exists_negLogTheta_frobenius_congruence_step5_r1_4 (hp : chiK d p ≠ 1) (F H : ℂ_[p]⟦X⟧)
+    (hH : H ∈ C.integralSeriesRing)
+    (h0 : ‖coeff 0 ((ιₚ (piPrime d p))⁻¹ • F)‖ ≤ 1)
+    (hder : PowerSeries.derivative (R := ℂ_[p]) F * (1 + ιₚ (piPrime d p) • H) =
+      ιₚ (piPrime d p) • PowerSeries.derivative (R := ℂ_[p]) H) :
+    (ιₚ (piPrime d p))⁻¹ • F ∈ C.integralSeriesRing := by
+  sorry  -- NOT PROVED
+
+/-- Given the Frobenius congruence for `θ`, integrality of the coefficients below `q_p`
+suffices for `π_p⁻¹ (q_p g(z) - g(π_p z))` to lie in `𝒪[[y]]`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5 (C : CMLattice d) (hp : chiK d p ≠ 1)
+    (H : ℂ_[p]⟦X⟧) (hH : H ∈ C.integralSeriesRing)
+    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H))
+    (hcoeff : ∀ n, n < primeNorm d p →
+      ‖coeff n ((ιₚ (piPrime d p))⁻¹ •
+        ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+          rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1) :
+    (ιₚ (piPrime d p))⁻¹ •
+      ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.PrimeSevenModEight: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 91-94
+/-- The natural number d is a prime congruent to 7 modulo 8. -/
+class PrimeSevenModEight extends Fact d.Prime where
+  /-- `d ≡ 7` modulo `8`. -/
+  mod_eight : d % 8 = 7
+
+-- New.PadicPlace: Lib/General/Algebra/AdicCompletion.lean, lines 75-78
+/-- A p-adic place of ℂ: a choice of ring homomorphism ιₚ from ℂ to C_p. -/
+class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
+  /-- A ring homomorphism from ℂ to ℂ_p. -/
+  ιₚ : ℂ →+* ℂ_[p]
+
+-- New.CMLattice: Lib/CM/Sigma/Basic.lean, lines 690-713
+/-- A lattice `Λ` with a point `t` of order two modulo `Λ`, scaled so that `℘''(t) = 2`, and a
+square root `a₁` of `12 ℘(t)`. If `d ≠ 0`, then moreover `Λ` is stable under the ring of integers of
+`ℚ(√-d)`, and neither `ω t` nor `ω̄ t` lies in `Λ`, where `ω = (1 + √-d) / 2`. For `d = 0` these two
+conditions are void. -/
+structure CMLattice (d : ℕ) extends periodPair : PeriodPair where
+  /-- The point `t`, of order two modulo the lattice. -/
+  t : ℂ
+  /-- A square root of `12 ℘(t)`. -/
+  a₁ : ℂ
+  /-- The scaling of the lattice: `g₂ = 12 ℘(t)² - 4`, which says `℘''(t) = 2` because
+  `℘'' = 6 ℘² - g₂ / 2` off the lattice. -/
+  g₂_eq : periodPair.g₂ = 12 * ℘[periodPair] t ^ 2 - 4
+  /-- If `d ≠ 0`, the lattice is stable under the ring of integers of `ℚ(√-d)`. -/
+  mul_mem_of_quadInt [NeZero d] {a : ℂ} :
+      a ∈ quadInt d → ∀ ⦃x : ℂ⦄, x ∈ periodPair.lattice → a * x ∈ periodPair.lattice
+  /-- `2 t` lies in the lattice. -/
+  two_t_mem : t + t ∈ periodPair.lattice
+  /-- `t` does not lie in the lattice. -/
+  t_notMem : t ∉ periodPair.lattice
+  /-- If `d ≠ 0`, neither `ω t` nor `ω̄ t` lies in the lattice, where `ω = (1 + √-d) / 2`. -/
+  quadGen_mul_t_notMem [NeZero d] :
+      quadGen d * t ∉ periodPair.lattice ∧ conj (quadGen d) * t ∉ periodPair.lattice
+  /-- `a₁² = 12 ℘(t)`. -/
+  a₁_sq : a₁ ^ 2 = 12 * ℘[periodPair] t
+
+-- New.chiK: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 56-58
+/-- For a prime d, the Legendre symbol (·/d) as an integer-valued Dirichlet character modulo d; for
+d ≡ 3 mod 4 it is the character χ_K of K = ℚ(√−d). -/
+def chiK : DirichletCharacter ℤ d := quadraticChar (ZMod d)
+
+-- New.CMLattice.integralSeriesRing: Lib/CM/FormalGroup/IntegralParameter.lean, lines 250-254
+/-- The subring `𝔬[[y]]` of `ℂ_[p]⟦X⟧` of integral power series in the Taylor series of the
+coordinate `y = C.translatedY`, with the `p`-adic place `ιₚ` applied to its coefficients. -/
+noncomputable def integralSeriesRing : Subring ℂ_[p]⟦X⟧ :=
+  ((substAlgHom (a := taylorVia ιₚ C.translatedY)
+    (.of_constantCoeff_zero' (by simp))).toRingHom.comp (seriesToCp (p := p))).range
+
+-- New.piPrime: Lib/CM/FormalGroup/PrimeNotation.lean, lines 48-49
+/-- The number `π_p`, as a complex number: `√-d = I * √d` if `p = d`, and `p` otherwise. -/
+noncomputable def piPrime (d p : ℕ) : ℂ := if p = d then .I * √d else p
+
+-- New.taylorVia: Lib/CM/Sigma/Basic.lean, lines 672-675
+/-- The Taylor series of f at 0 with the ring homomorphism ι : ℂ → K applied to its
+coefficients. -/
+abbrev taylorVia {K : Type*} [Semiring K] (ι : ℂ →+* K) (f : ℂ → ℂ) : PowerSeries K :=
+  (taylorAtZero f).map ι
+
+-- New.CMLattice.θ: Lib/CM/Sigma/Basic.lean, lines 736-738
+/-- The function z ↦ (T_tσ)(z)/(T_tσ)(0): the twisted translate of the sigma function by the
+2-torsion point t, normalised to 1 at 0. -/
+def θ (z : ℂ) : ℂ := C.twistedTranslate 1 C.t C.σ z / C.twistedTranslate 1 C.t C.σ 0
+
+-- New.primeNorm: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 423-425
+/-- The number q: p² if (p/d) = −1, and p otherwise. For primes p and d ≡ 7 mod 8 it is the norm of
+a prime of ℚ(√−d) above p. -/
+abbrev primeNorm : ℕ := if chiK d p = -1 then p ^ 2 else p
+
+-- New.CMLattice.negLogTheta: Lib/CM/Integrality/LogTheta.lean, lines 150-152
+/-- The power series `g = -log θ` with `g(0) = 0`: the negative logarithm of the Taylor series of
+`θ`, read in `ℂ_p`. -/
+noncomputable def negLogTheta : ℂ_[p]⟦X⟧ := -logOf (taylorVia ιₚ C.θ)
+```
+
+Progress report for `exists_negLogTheta_frobenius_congruence_step5`: 0/704 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h1 : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+    have h2 : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H) := hEq
+    have h3 : ∀ n, n < primeNorm d p → ‖coeff n ((ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1 := hcoeff
+    have h4 : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+      -- Use the properties of the integral series ring and the given conditions to prove the statement.
+      have h5 : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H) := hEq
+      have h6 : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+ 
+```
+Lean: failed when checked alone: 
+A failed attempt:
+```lean4
+by
+  have h₁ : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+    have h₂ : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H) := hEq
+    have h₃ : ∀ n, n < primeNorm d p → ‖coeff n ((ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1 := hcoeff
+    -- Use the given conditions and the properties of the series to show that the scaled difference is integral
+    have h₄ : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+      -- Use the fact that the coefficients of the scaled difference are bounded by 1 to show integrality
+      have h₅ : (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta) = (ιₚ (piPrime d p))⁻¹ • ((primeNorm d p : ℂ_[p]) •
+```
+Lean: uses sorry
+Proved nearby: `exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_2` with:
+```lean4
+by
+  induction q with
+  | zero =>
+    -- Base case: q = 0
+    simp [mul_zero, zero_mul, sub_zero, zero_sub, sub_neg_eq_add, add_zero]
+    <;> ring_nf
+    <;> aesop
+  | succ q ih =>
+    -- Inductive step: assume the statement holds for q, prove for q + 1
+    simp_all [mul_add, mul_comm, mul_left_comm, mul_assoc, pow_succ, Nat.cast_add, Nat.cast_one, Nat.cast_zero, Nat.cast_succ]
+    <;> ring_nf at *
+    <;> aesop
+```
+Proved nearby: `exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_3` with:
+```lean4
+by
+  simp [add_comm]
+  <;>
+  exact?
+```
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `exists_negLogTheta_frobenius_congruence_step5`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

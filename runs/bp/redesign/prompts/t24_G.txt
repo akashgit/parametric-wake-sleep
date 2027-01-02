@@ -1,0 +1,624 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `pderiv_mem_multiSeriesRing`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+theorem CMLattice.exists_exponent_tsum (hp : chiK d p ≠ 1) :
+    ∃ (ϖ : ℂ_[p]) (Ξ W : (valRingCp p)⟦X⟧) (l : ℕ → ℕ → valRingCp p),
+      ‖ϖ‖ = p ^ (-varpiValuation d p) ∧
+      constantCoeff Ξ = 0 ∧
+      rescale ϖ (taylorVia ιₚ C.θ) = seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ) ∧
+      PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : partnerExponents d p × ℕ,
+        l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
+      (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0))
+
+lemma CMLattice.norm_coeff_exponentSeries_eq_one {p : ℕ} [Fact p.Prime] {d : ℕ}
+    [PrimeSevenModEight d] (C : CMLattice d) [PadicPlace p] {ϖ : ℂ_[p]}
+    (h_inert : chiK d p = -1) (hϖ0 : ϖ ≠ 0) :
+    ‖coeff (p + 1) (C.exponentSeries ϖ)‖ = 1
+
+lemma expSubst_negLogThetaPart_sub_mem :
+    expSubst (C.negLogThetaPart - C.negLogTheta : ℂ_[p]⟦X⟧) ∈ C.integralSeriesRing
+
+lemma exists_congruencePart_eq_smul_formalParam_pow_add {i : ℕ} (hi : i < primeNorm d p - 1)
+    {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) :
+    ∃ l : valRingCp p, ∃ H' ∈ C.integralSeriesRing,
+      congruencePart (primeNorm d p - 1) i H =
+        (l : ℂ_[p]) • C.formalParam ^ i + C.formalParam ^ (i + (primeNorm d p - 1)) * H'
+
+lemma exists_smul_negLogThetaPart_sub_rescale_eq (hp : chiK d p ≠ 1) :
+    ∃ l : valRingCp p, ∃ H ∈ C.integralSeriesRing,
+      (primeNorm d p : ℂ_[p]) • C.negLogThetaPart - rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
+        ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
+          C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H)
+
+lemma New.exists_det_dvd_prod_and_dvd_mulVec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
+    (t : Finset ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
+    ∃ g : Matrix (Fin m) (Fin m) (valRingCp p),
+      g.det ∣ ∏ i ∈ t, α i ∧ ∀ i ∈ t, ∀ k : Fin m, α i ∣ (g *ᵥ A i) k
+
+lemma HasNormalForm.norm_coeff_subst_le_one (hF : HasNormalForm S pr ϖ l F) {π : valRingCp p}
+    (hπ : ‖ϖ ^ (p + 1) / p * π‖ ≤ p ^ (-(1 / (p - 1)) : ℝ)) {τ : Type}
+    {Z : Φ × c → MvPowerSeries τ (valRingCp p)} (hZ : ∀ x : Φ × c, constantCoeff (Z x) = 0) {B : ℕ}
+    (hΓ : ∀ e ∈ S, e ≤ p.log B →
+      C π ∣ (coupling pr e : MvPowerSeries (Φ × c) (valRingCp p)).subst Z)
+    {m : τ →₀ ℕ} (hm : m.degree ≤ B) :
+    ‖coeff m (F.subst fun x : Φ × c ↦ ϖ • seriesToCp (Z x))‖ ≤ 1
+
+lemma exists_seriesToCp_eq_and_C_dvd_sub {p : ℕ} [Fact p.Prime] {π : valRingCp p} {F : ℂ_[p]⟦X⟧}
+    {G : (valRingCp p)⟦X⟧} (h : ∀ n : ℕ, ‖coeff n F - (coeff n G).val‖ ≤ ‖π.val‖) :
+    ∃ Ξ : (valRingCp p)⟦X⟧, seriesToCp Ξ = F ∧ C π ∣ Ξ - G
+
+lemma New.exists_congruenceChoice_cost_eq_and_covers {Φ : Type*} [DecidableEq Φ] (p : ℕ)
+    (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) :
+    ∃ c : CongruenceChoice,
+      c.cost p e N (κ σ) (κ σ') = deductionTerm p κ N marked σ σ' e ∧
+      ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h'
+
+lemma New.exists_newDirection_dvd {p : ℕ} [Fact p.Prime] {Φ n : Type} [Fintype Φ] [DecidableEq Φ]
+    [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
+    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
+    ∃ g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p),
+      (∀ e ∈ S, ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
+        ¬IsExemptPair marked τ (pr e τ) h h' →
+          π ∣ ∑ a : n, newDirection g y τ h k a ^ p ^ e * newDirection g y (pr e τ) h' k' a) ∧
+      ‖(π : ℂ_[p])‖ ^ ∑ e ∈ S, ∑ τ : Φ, deductionTerm p κ N marked τ (pr e τ) e ≤
+        ∏ τ : Φ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h
+
+lemma dvd_pderiv_coupling_sub {e : ℕ} (he : e ≠ 0) (y : Φ × c) :
+    C (p : valRingCp p) ∣ pderiv y (coupling pr e) - partnerPowerSum pr e y
+
+lemma dvd_pderiv_couplingSum_sub (hS : 0 ∉ S) (y : Φ × c) :
+    C (p : valRingCp p) ∣
+      pderiv y (couplingSum S pr l) - ∑' e : S, l e 0 • partnerPowerSum pr e y
+-/
+
+import Lib.CM.Integrality.LogTheta
+import Lib.Weil.Construction.ThetaJets
+
+/-!
+# Resolutions of the identity and power series in the compositions `y(μ_i z)`
+
+This file is about families of vectors `u j` in `Eⁿ`, taken `m j` times, with
+`z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by `InfinitePlace E × n`, where `u j`
+is read as such a vector through the CM type, and about power series composed with linear forms
+`μ_i z`: products of the series `θ(μ_i z)`, for the theta function `θ` of a lattice `C`, and
+integral series in the `y(μ_i z)`, for the parameter `y` of the elliptic curve of `C`.
+
+The following imported notions occur in the statements.
+
+* `Φ w` is the complex embedding of the CM type at the infinite place `w` of `E`.
+* `ιₚ` is a fixed embedding of `ℂ` into `ℂ_p`, and `valRingCp p` is the closed unit ball of `ℂ_p`.
+* `C.multiSeriesRing μ` is the ring of power series with integral coefficients in the series
+  `y(μ_i z)`, where `y` is the Taylor series of the parameter `C.translatedY` of the curve.
+
+## Main definitions and results
+
+* `New.dagger`: the coefficients of the linear form `y† z` of a vector `y` in `Eⁿ`;
+  `New.daggerForms`: the same for a family of vectors, read in `ℂ_p`.
+* `New.IsResolution`: families of vectors `u j`, taken `m j` times, with
+  `z = ∑ m j (u j† z) u j` (Parseval frames).
+* `New.IsIntegralAbove`: elements of `E` that are integral at all places above `p`; they are
+  quotients of elements of `𝓞 E` by natural numbers prime to `p`
+  (`New.IsIntegralAbove.exists_mul_eq`).
+* `New.CMLattice.thetaProd`: the product of copies of `θ` along linear forms.
+* `New.CMLattice.rescale_thetaProd`, `New.CMLattice.rescale_mem_multiSeriesRing`: scaling the
+  variables scales the linear forms in a product of copies of `θ` and in an integral series in
+  copies of the parameter.
+* `New.CMLattice.pderiv_mem_multiSeriesRing`: for integral linear forms, partial derivatives
+  preserve the ring of such series.
+
+## Relation to the literature
+
+A resolution of the identity is a Parseval frame.
+-/
+
+/-! ## Resolutions of the identity, integrality above a prime, and products of theta series -/
+
+section Resolution
+
+open NumberField ComplexConjugate IsDedekindDomain
+
+namespace New
+variable {E n J : Type} [DecidableEq n] [Field E] [CMType E] [Fintype J]
+
+/-- The coefficient at the coordinate `x = (w, c)` of the linear form
+`y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite
+place `w` and the sum is over all pairs `(w, c)`. -/
+def dagger (y : n → E) (x : InfinitePlace E × n) : ℂ := conj (Φ x.1 (y x.2))
+
+/-- The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity:
+`z = ∑ m j (u j† z) u j` for all complex vectors `z` indexed by the pairs `(w, c)`, written in
+coordinates. Here `u j` is read as the vector with coordinates `Φ w (u j c)`, where `Φ w` is the
+embedding of the CM type at the infinite place `w`, and `dagger (u j)` gives the coefficients of
+the linear form `u j† z`. -/
+def IsResolution (u : J → n → E) (m : J → ℕ) : Prop :=
+  ∀ x y : InfinitePlace E × n,
+    ∑ j : J, m j * (Φ x.1 (u j x.2) * dagger (u j) y) = if x = y then 1 else 0
+
+/-- Parseval's identity. If `∑ m_j u_j u_j† = 1` (`IsResolution u m`), then
+`∑ m_j conj (u_j† z') (u_j† z) = ∑ conj z'_x z_x` for all complex vectors `z` and `z'`. -/
+lemma IsResolution.sum_conj_mul [Fintype n] {u : J → n → E} {m : J → ℕ}
+    (hu : IsResolution u m) (z z' : InfinitePlace E × n → ℂ) :
+    ∑ j : J, m j * (conj (∑ x : InfinitePlace E × n, dagger (u j) x * z' x) *
+        ∑ y : InfinitePlace E × n, dagger (u j) y * z y) =
+      ∑ x : InfinitePlace E × n, conj (z' x) * z x := by
+  calc ∑ j, m j * (conj (∑ x, dagger (u j) x * z' x) * ∑ y, dagger (u j) y * z y)
+      = ∑ j, ∑ x, ∑ y, m j * (Φ x.1 (u j x.2) * dagger (u j) y) * (conj (z' x) * z y) := by
+        simp only [map_sum, map_mul, dagger, Complex.conj_conj, Finset.sum_mul_sum]
+        simp only [Finset.mul_sum]
+        congr! 3
+        ring
+    _ = ∑ x, ∑ y, ∑ j, m j * (Φ x.1 (u j x.2) * dagger (u j) y) * (conj (z' x) * z y) :=
+      Finset.sum_comm.trans (Finset.sum_congr rfl fun _ _ ↦ Finset.sum_comm)
+    _ = ∑ x, conj (z' x) * z x := by simp [← Finset.sum_mul, hu _ _]
+
+/-- The element `y` of the number field `E` is integral at all places above `p`. A finite place
+`w : FinPlace E` is a nonzero prime of `𝓞 E` (a point of `HeightOneSpectrum (𝓞 E)`), `w.asIdeal` is
+its underlying ideal and `w.valuation E` is its adic valuation on `E`. -/
+def IsIntegralAbove (p : ℕ) (y : E) : Prop :=
+  ∀ w : FinPlace E, ↑p ∈ w.asIdeal → w.valuation E y ≤ 1
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- Let `E` be a CM number field with a CM type (`CMType E`) and `p` a prime number. An element `y`
+of `E` that is integral at all primes of `𝓞 E` above `p` is the quotient of an integer `α` of `E`
+by a natural number `N` prime to `p`. -/
+lemma IsIntegralAbove.exists_mul_eq {p : ℕ} [Fact p.Prime] {y : E} (hy : IsIntegralAbove p y) :
+    ∃ (N : ℕ) (α : 𝓞 E), p.Coprime N ∧ (N : E) * y = (α : E) := by
+  have hp : p.Prime := Fact.out
+  -- Write a denominator of `y` as `p ^ k * N` with `N` prime to `p`.
+  obtain ⟨D, β, hD, hβ⟩ : ∃ (D : ℕ) (β : 𝓞 E), D ≠ 0 ∧ D • y = (β : E) :=
+    ((IsFractionRing.isAlgebraic_iff ℤ ℚ E).2
+      (Algebra.IsAlgebraic.isAlgebraic y)).exists_nsmul_eq (𝓞 E)
+  obtain ⟨k, N, hN, rfl⟩ : ∃ k N : ℕ, ¬p ∣ N ∧ D = p ^ k * N :=
+    Nat.exists_eq_pow_mul_and_not_dvd hD p hp.ne_one
+  have h_mul_denom (w : FinPlace E) : w.valuation E ((p : E) ^ k * (N * y)) ≤ 1 := by
+    rw [← mul_assoc, ← Nat.cast_pow, ← Nat.cast_mul, ← nsmul_eq_mul, hβ]
+    exact w.valuation_le_one β
+  -- `N y` is integral above `p` because `y` is, and elsewhere because `p ^ k N y` is and `p` is a
+  -- unit there.
+  have h_val (w : FinPlace E) : w.valuation E (N * y) ≤ 1 := by
+    by_cases hw : ↑p ∈ w.asIdeal
+    · simpa only [map_mul] using
+        mul_le_one' (by simpa using w.valuation_le_one (N : 𝓞 E)) (hy w hw)
+    · have h_unit : w.valuation E (p : E) = 1 := (w.valuation_eq_one_iff_notMem (K := E)).2 hw
+      simpa only [map_mul, map_pow, h_unit, one_pow, one_mul] using h_mul_denom w
+  obtain ⟨α, hα⟩ : ∃ α : 𝓞 E, (α : E) = N * y :=
+    HeightOneSpectrum.mem_integers_of_valuation_le_one E (N * y : E) h_val
+  exact ⟨N, α, hp.coprime_iff_not_dvd.2 hN, hα.symm⟩
+
+/-- An element integral above `p` is integral under every embedding into `ℂ_p`. -/
+lemma IsIntegralAbove.norm_le_one {y : E} (hy : IsIntegralAbove p y) (σ : E →+* ℂ_[p]) :
+    ‖σ y‖ ≤ 1 :=
+  (isEquiv_placeOfEmb σ).le_one_iff_le_one.2 (hy _ (natCast_mem_placeOfEmb σ))
+
+/-- If `y` is integral above `p`, then the complex conjugate of its image under any complex
+embedding `τ` has norm at most one in `ℂ_p`, read there by `ιₚ`. -/
+lemma IsIntegralAbove.norm_conj_le_one [PadicPlace p] {y : E} (hy : IsIntegralAbove p y)
+    (τ : E →+* ℂ) : ‖ιₚ (conj (τ y))‖ ≤ 1 :=
+  hy.norm_le_one (ιₚ.comp ((starRingEnd ℂ).comp τ))
+
+/-- The coefficients of the linear forms `u_j† z` of a family of vectors, read in `ℂ_p` by `ιₚ`. -/
+noncomputable def daggerForms [PadicPlace p] (u : J → n → E) (j : J) (x : InfinitePlace E × n) :
+    ℂ_[p] :=
+  ιₚ (dagger (u j) x)
+
+/-- Let `∑ m_j u_j u_j† = 1` (`IsResolution u m`), where `u j` in `Eⁿ` is read as the complex vector
+with coordinates `Φ w (u j c)`, and fix `x = (w, c)`. Suppose the integral elements `ν j` of `ℂ_p`
+are the images of `Φ w (u j c)` under the embedding `ιₚ` of `ℂ`, and the integral vectors `μ j` are
+the coefficients `daggerForms u j` of the forms `u_j† z`, read in `ℂ_p` by `ιₚ`. Then
+`∑ m_j ν_j (μ_j z) = z_x` as power series over the valuation ring `valRingCp p` of `ℂ_p`. -/
+lemma IsResolution.sum_smul_linearSeries [PadicPlace p] [Fintype n] {u : J → n → E} {m : J → ℕ}
+    (hu : IsResolution u m) (x : InfinitePlace E × n) {ν : J → valRingCp p}
+    {μ : J → InfinitePlace E × n → valRingCp p}
+    (hν : ∀ j : J, (ν j : ℂ_[p]) = ιₚ (Φ x.1 (u j x.2)))
+    (hμ : ∀ (j : J) (y : InfinitePlace E × n), (μ j y : ℂ_[p]) = daggerForms u j y) :
+    ∑ j : J, (m j * ν j) • linearSeries (μ j) = MvPowerSeries.X x := by
+  have h_entry (y : InfinitePlace E × n) : ∑ j, m j * ν j * μ j y = if x = y then 1 else 0 := by
+    ext
+    simpa [hν, hμ, daggerForms, mul_assoc, apply_ite] using congrArg ιₚ (hu x y)
+  simp [linearSeries, Finset.smul_sum, smul_smul, Finset.sum_comm (γ := J), ← Finset.sum_smul,
+    h_entry]
+
+/-- The product `∏ θ(μ_j z) ^ m j` of copies of the theta function `C.θ` along linear forms `μ_j`,
+as a power series with coefficients in `ℂ_p`. Here `C` is a lattice in `ℂ` with a point `t` of
+order two, stable under the ring of integers of `ℚ(√-d)` if `d ≠ 0`; `C.θ` is the twisted
+translate by `t` of its sigma function, normalized by `θ(0) = 1`; `taylorVia ιₚ f` is the Taylor
+series of `f` at `0`, its coefficients read in `ℂ_p` by the embedding `ιₚ` of `ℂ`; and
+`linearSeries (μ j)` is the linear form `μ_j z = ∑ μ j x * z x`. -/
+noncomputable def CMLattice.thetaProd [PadicPlace p] {d : ℕ} (C : CMLattice d) {X : Type}
+    [Fintype X] (μ : J → X → ℂ_[p]) (m : J → ℕ) : MvPowerSeries X ℂ_[p] :=
+  ∏ j : J, (taylorVia ιₚ C.θ).subst (linearSeries (μ j)) ^ m j
+
+end New
+
+end Resolution
+
+/-! ## Scaling and derivatives of series composed with linear forms -/
+
+section ThetaRing
+
+open MvPowerSeries
+
+namespace New
+
+section LinearForms
+variable {R X : Type} [CommRing R]
+
+/-- Scaling every variable by `a` in the power series `g.subst (linearSeries c)`, i.e. `g` evaluated
+at the linear form `∑ c_i z_i`, gives `g.subst (linearSeries (a • c))`. -/
+lemma rescale_subst_linearSeries_eq_subst_smul [Fintype X] (a : R) (c : X → R) (g : PowerSeries R) :
+    rescale (fun _ : X ↦ a) (g.subst (linearSeries c)) = g.subst (linearSeries (a • c)) := by
+  rw [rescale_subst_linearSeries_eq_mul]
+  rfl
+
+/-- Applying a ring homomorphism `φ` to the coefficients turns a scaling of the variables by `a`
+into a scaling by `φ a`. -/
+lemma map_rescale {S : Type} [CommRing S] (φ : R →+* S) (a : R) (F : MvPowerSeries X R) :
+    map φ (rescale (fun _ : X ↦ a) F) = rescale (fun _ : X ↦ φ a) (map φ F) := by
+  ext α
+  simp [Finsupp.prod]
+
+end LinearForms
+
+/-- Multiplying the scale `b` of the series `V.jetSeries b f` by `a` scales its variables by `a`.
+The coefficient of `z ^ α` in `V.jetSeries b f` is `b ^ |α| / α!` times the theta functional of
+`v ⊗ f`, where `v` is the Fock vector of `z ^ α`. -/
+lemma Space.jetSeries_mul_eq_rescale {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+    [DecidableEq n] {ε : n → ℤˣ} (V : Space E n ε) (a b : ℂ) (f : 𝒮 V) :
+    V.jetSeries (a * b) f =
+      rescale (fun _ : NumberField.InfinitePlace E × n ↦ a) (V.jetSeries b f) := by
+  ext α
+  rw [coeff_rescale, Finsupp.prod, Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_apply]
+  simp only [coeff_apply, jetSeries_apply]
+  ring
+
+namespace CMLattice
+
+/-- Scaling all variables of the product by `a` multiplies each linear form `μ_i` by `a`. -/
+lemma rescale_thetaProd {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
+    {I X : Type} [Fintype I] [Fintype X] (a : ℂ_[p]) (μ : I → X → ℂ_[p]) (m : I → ℕ) :
+    rescale (fun _ : X ↦ a) (C.thetaProd μ m) = C.thetaProd (a • μ) m := by
+  simp only [thetaProd, map_prod, map_pow, rescale_subst_linearSeries_eq_subst_smul, Pi.smul_apply]
+
+variable {d : ℕ} (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
+  {I X : Type} [Fintype I] [Fintype X]
+
+/-- Let `d` be any natural number and `C` a lattice in `ℂ` that is stable under the ring of integers
+of `ℚ(√-d)`, with a point `t` of order two. Let `y` be the Taylor series at `0`, read in `ℂ_p`, of
+the function `C.translatedY z = (℘'(z + t) - a₁ (℘(z + t) - ℘(t))) / 2`, where `a₁ ^ 2 = 12 ℘(t)`,
+so that `C.multiSeriesRing μ` is the ring of power series with integral coefficients in the
+`y(μ_i z)`. If `H(z)` is such a series in the `y(μ_i z)`, then `H(a z)` is such a series in the
+`y((a μ_i) z)`. -/
+lemma rescale_mem_multiSeriesRing {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]} (a : ℂ_[p])
+    (hH : H ∈ C.multiSeriesRing μ) :
+    rescale (fun _ : X ↦ a) H ∈ C.multiSeriesRing (a • μ) := by
+  -- Write `H` as `G(y(μ_i z))`; then `H(a z)` is `G(y((a μ_i) z))`.
+  obtain ⟨G, rfl⟩ := C.mem_multiSeriesRing_iff.1 hH
+  refine C.mem_multiSeriesRing_iff.2 ⟨G, ?_⟩
+  have h_rescale (i : I) : rescale (fun _ : X ↦ a)
+      ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
+        (taylorVia ιₚ C.translatedY).subst (linearSeries ((a • μ) i)) := by
+    rw [rescale_subst_linearSeries_eq_subst_smul, Pi.smul_apply]
+  rw [rescale_eq_subst, subst_comp_subst_apply (C.hasSubst_translatedY_subst μ) (.smul_X _)]
+  simp only [← rescale_eq_subst, h_rescale]
+
+lemma pderiv_mem_multiSeriesRing_p1_step1 {μ : I → X → ℂ_[p]} {c : ℂ_[p]} (hc : ‖c‖ ≤ 1)
+    {D : MvPowerSeries X ℂ_[p]} (hD : D ∈ C.multiSeriesRing μ) :
+    c • D ∈ C.multiSeriesRing μ := by
+  sorry  -- PROVED
+
+lemma pderiv_mem_multiSeriesRing_p1_step2 {μ : I → X → ℂ_[p]} (s : Finset I)
+    (f : I → MvPowerSeries X ℂ_[p]) (hf : ∀ i ∈ s, f i ∈ C.multiSeriesRing μ) :
+    ∑ i ∈ s, f i ∈ C.multiSeriesRing μ := by
+  sorry  -- PROVED
+
+/-- Unpacking membership directly from the definition (same as a piece proved elsewhere:
+`obtain ⟨G₀, _, rfl⟩ := hH`, then use `G₀.map (algebraMap (valRingCp p) ℂ_[p])`). -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_1_r3_1 {μ : I → X → ℂ_[p]}
+    {H : MvPowerSeries X ℂ_[p]} (hH : H ∈ C.multiSeriesRing μ) :
+    ∃ (G₀ : MvPowerSeries I (valRingCp p)) (G : MvPowerSeries I ℂ_[p]),
+      (∀ m : I →₀ ℕ, MvPowerSeries.coeff m G =
+        ((MvPowerSeries.coeff m G₀ : valRingCp p) : ℂ_[p])) ∧
+      H = G.subst (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- PROVED
+
+/-- Elements of the valuation ring have norm at most one. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_1_r3_2 (a : valRingCp p) :
+    ‖(a : ℂ_[p])‖ ≤ 1 := by
+  sorry  -- PROVED
+
+/-- Unpacking membership: an element of the ring is an integral series `G` in the generators
+`Y i = y(μ_i z)`. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_1 {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]}
+    (hH : H ∈ C.multiSeriesRing μ) :
+    ∃ G : MvPowerSeries I ℂ_[p], (∀ m : I →₀ ℕ, ‖MvPowerSeries.coeff m G‖ ≤ 1) ∧
+      H = G.subst (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- PROVED
+
+/-- Substituting into a constant polynomial gives the constant series. (Hint: the substitution of a
+polynomial is its evaluation, `MvPolynomial.eval₂_C`; or `MvPolynomial.coe_C` and the fact that
+substitution is an algebra map.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_1 (μ : I → X → ℂ_[p]) (a : ℂ_[p]) :
+    ((MvPolynomial.C a : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
+      algebraMap ℂ_[p] (MvPowerSeries X ℂ_[p]) a := by
+  sorry  -- PROVED
+
+/-- The partial derivative of a constant is zero. (Suggested proof: `simp [pderiv_C]`.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_2 (j : I) (a : ℂ_[p]) :
+    pderiv j ((MvPolynomial.C a : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]) = 0 := by
+  sorry  -- PROVED
+
+/-- The partial derivative of a constant is zero. (Suggested proof: `simp [pderiv]`.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_3 (x : X) (a : ℂ_[p]) :
+    pderiv x (algebraMap ℂ_[p] (MvPowerSeries X ℂ_[p]) a) = 0 := by
+  sorry  -- PROVED
+
+/-- Constant case: substituting into a constant gives a constant, whose derivative is zero; on the
+right every `pderiv i` of a constant is zero. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1 (μ : I → X → ℂ_[p]) (a : ℂ_[p])
+    (x : X) :
+    pderiv x (((MvPolynomial.C a : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i ((MvPolynomial.C a : MvPolynomial I ℂ_[p]) :
+          MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- PROVED
+
+/-- Substituting into a sum of polynomials is additive. (Hint: the substitution of a polynomial is
+its polynomial evaluation, `MvPowerSeries.subst`, `MvPowerSeries.eval₂_coe`; then
+`MvPolynomial.coe_add`, `MvPolynomial.eval₂_add`.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_1 (μ : I → X → ℂ_[p])
+    (P Q : MvPolynomial I ℂ_[p]) :
+    ((P + Q : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
+      (P : MvPowerSeries I ℂ_[p]).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) +
+        (Q : MvPowerSeries I ℂ_[p]).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- PROVED
+
+/-- The partial derivative is additive. (Hint: `map_add`, or `simp [pderiv]`.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_2 (x : X)
+    (A B : MvPowerSeries X ℂ_[p]) :
+    pderiv x (A + B) = pderiv x A + pderiv x B := by
+  sorry  -- PROVED
+
+/-- Partial derivative then substitution is additive on polynomials. (Hint:
+`MvPolynomial.coe_add`, `map_add` for `pderiv`; the partial derivative of a polynomial is a
+polynomial, and substituting into polynomials is polynomial evaluation, which is additive.) -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_3 (μ : I → X → ℂ_[p])
+    (P Q : MvPolynomial I ℂ_[p]) (i : I) :
+    (pderiv i ((P + Q : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p])).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
+      (pderiv i (P : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) +
+        (pderiv i (Q : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- NOT PROVED
+
+/-- Additive case: both sides are additive in the polynomial. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2 (μ : I → X → ℂ_[p])
+    (P Q : MvPolynomial I ℂ_[p]) (x : X)
+    (hP : pderiv x ((P : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i (P : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))))
+    (hQ : pderiv x ((Q : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i (Q : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) :
+    pderiv x (((P + Q : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i ((P + Q : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- NOT PROVED
+
+/-- Right side for `P * X n`: product rule `∂_i (P X_n) = (∂_i P) X_n + P δ_{in}`, then substitute
+(substitution is multiplicative and sends `X n` to the generator `n`). -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_3 (μ : I → X → ℂ_[p])
+    (P : MvPolynomial I ℂ_[p]) (n : I) (x : X) :
+    ∑ i : I, (pderiv i ((P * MvPolynomial.X n : MvPolynomial I ℂ_[p]) :
+          MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) =
+      (∑ i : I, (pderiv i (P : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) *
+          (taylorVia ιₚ C.translatedY).subst (linearSeries (μ n)) +
+        (P : MvPowerSeries I ℂ_[p]).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+          pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ n))) := by
+  sorry  -- NOT PROVED
+
+/-- Left side for `P * X n`: substitution is multiplicative and sends `X n` to the generator `n`,
+then the product rule for `pderiv x`. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_4 (μ : I → X → ℂ_[p])
+    (P : MvPolynomial I ℂ_[p]) (n : I) (x : X) :
+    pderiv x (((P * MvPolynomial.X n : MvPolynomial I ℂ_[p]) : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      pderiv x ((P : MvPowerSeries I ℂ_[p]).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) *
+          (taylorVia ιₚ C.translatedY).subst (linearSeries (μ n)) +
+        (P : MvPowerSeries I ℂ_[p]).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+          pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ n))) := by
+  sorry  -- NOT PROVED
+
+/-- Chain rule for series that come from polynomials (a finite computation, by induction on `P`). -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1 (μ : I → X → ℂ_[p])
+    (P : MvPolynomial I ℂ_[p]) (x : X) :
+    pderiv x ((P : MvPowerSeries I ℂ_[p]).subst
+        (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i (P : MvPowerSeries I ℂ_[p])).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- NOT PROVED
+
+/-- Low-degree coefficients of the left side only depend on low-degree coefficients of `G`
+(the generators have zero constant term). -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_2 (μ : I → X → ℂ_[p]) (x : X)
+    (G G' : MvPowerSeries I ℂ_[p]) (n : ℕ)
+    (h : ∀ m : I →₀ ℕ, m.degree ≤ n + 1 → MvPowerSeries.coeff m G = MvPowerSeries.coeff m G') :
+    ∀ m : X →₀ ℕ, m.degree ≤ n →
+      MvPowerSeries.coeff m (pderiv x (G.subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))))) =
+        MvPowerSeries.coeff m (pderiv x (G'.subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))))) := by
+  sorry  -- NOT PROVED
+
+/-- Low-degree coefficients of the right side only depend on low-degree coefficients of `G`. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_3 (μ : I → X → ℂ_[p]) (x : X)
+    (G G' : MvPowerSeries I ℂ_[p]) (n : ℕ)
+    (h : ∀ m : I →₀ ℕ, m.degree ≤ n + 1 → MvPowerSeries.coeff m G = MvPowerSeries.coeff m G') :
+    ∀ m : X →₀ ℕ, m.degree ≤ n →
+      MvPowerSeries.coeff m (∑ i : I, (pderiv i G).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      MvPowerSeries.coeff m (∑ i : I, (pderiv i G').subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) := by
+  sorry  -- NOT PROVED
+
+/-- In finitely many variables, a power series agrees with a polynomial up to any degree. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_4 (G : MvPowerSeries I ℂ_[p]) (n : ℕ) :
+    ∃ P : MvPolynomial I ℂ_[p], ∀ m : I →₀ ℕ, m.degree ≤ n →
+      MvPowerSeries.coeff m (P : MvPowerSeries I ℂ_[p]) = MvPowerSeries.coeff m G := by
+  sorry  -- NOT PROVED
+
+/-- Chain rule for substitution into the generators `y(μ_i z)` (zero constant term). -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_2 (μ : I → X → ℂ_[p]) (G : MvPowerSeries I ℂ_[p])
+    (x : X) :
+    pderiv x (G.subst (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))) =
+      ∑ i : I, (pderiv i G).subst
+          (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) := by
+  sorry  -- NOT PROVED
+
+/-- A partial derivative of an integral series is integral, so substituting the generators into it
+gives an element of the ring. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_3 {μ : I → X → ℂ_[p]} {G : MvPowerSeries I ℂ_[p]}
+    (hG : ∀ m : I →₀ ℕ, ‖MvPowerSeries.coeff m G‖ ≤ 1) (i : I) :
+    (pderiv i G).subst (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i)))
+      ∈ C.multiSeriesRing μ := by
+  sorry  -- NOT PROVED
+
+/-- Key analytic input: `∂_x y(μ_i z) = μ_i x * y'(μ_i z)` with `y'(μ_i z)` in the ring, which is
+closed under products, so `A * ∂_x y(μ_i z) = μ_i x • D` with `D = A * y'(μ_i z)` in the ring. -/
+lemma pderiv_mem_multiSeriesRing_p1_step3_r1_4 [PrimeSevenModEight d] {μ : I → X → ℂ_[p]}
+    (hμ : ∀ (i : I) (x : X), ‖μ i x‖ ≤ 1) {A : MvPowerSeries X ℂ_[p]}
+    (hA : A ∈ C.multiSeriesRing μ) (x : X) (i : I) :
+    ∃ D : MvPowerSeries X ℂ_[p], D ∈ C.multiSeriesRing μ ∧
+      A * pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) = μ i x • D := by
+  sorry  -- NOT PROVED
+
+lemma pderiv_mem_multiSeriesRing_p1_step3 [PrimeSevenModEight d]
+    {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]}
+    (hμ : ∀ (i : I) (x : X), ‖μ i x‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) (x : X) :
+    ∃ D : I → MvPowerSeries X ℂ_[p],
+      (∀ i : I, D i ∈ C.multiSeriesRing μ) ∧ pderiv x H = ∑ i : I, μ i x • D i := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.CMLattice: Lib/CM/Sigma/Basic.lean, lines 690-713
+/-- A lattice `Λ` with a point `t` of order two modulo `Λ`, scaled so that `℘''(t) = 2`, and a
+square root `a₁` of `12 ℘(t)`. If `d ≠ 0`, then moreover `Λ` is stable under the ring of integers of
+`ℚ(√-d)`, and neither `ω t` nor `ω̄ t` lies in `Λ`, where `ω = (1 + √-d) / 2`. For `d = 0` these two
+conditions are void. -/
+structure CMLattice (d : ℕ) extends periodPair : PeriodPair where
+  /-- The point `t`, of order two modulo the lattice. -/
+  t : ℂ
+  /-- A square root of `12 ℘(t)`. -/
+  a₁ : ℂ
+  /-- The scaling of the lattice: `g₂ = 12 ℘(t)² - 4`, which says `℘''(t) = 2` because
+  `℘'' = 6 ℘² - g₂ / 2` off the lattice. -/
+  g₂_eq : periodPair.g₂ = 12 * ℘[periodPair] t ^ 2 - 4
+  /-- If `d ≠ 0`, the lattice is stable under the ring of integers of `ℚ(√-d)`. -/
+  mul_mem_of_quadInt [NeZero d] {a : ℂ} :
+      a ∈ quadInt d → ∀ ⦃x : ℂ⦄, x ∈ periodPair.lattice → a * x ∈ periodPair.lattice
+  /-- `2 t` lies in the lattice. -/
+  two_t_mem : t + t ∈ periodPair.lattice
+  /-- `t` does not lie in the lattice. -/
+  t_notMem : t ∉ periodPair.lattice
+  /-- If `d ≠ 0`, neither `ω t` nor `ω̄ t` lies in the lattice, where `ω = (1 + √-d) / 2`. -/
+  quadGen_mul_t_notMem [NeZero d] :
+      quadGen d * t ∉ periodPair.lattice ∧ conj (quadGen d) * t ∉ periodPair.lattice
+  /-- `a₁² = 12 ℘(t)`. -/
+  a₁_sq : a₁ ^ 2 = 12 * ℘[periodPair] t
+
+-- New.PadicPlace: Lib/General/Algebra/AdicCompletion.lean, lines 75-78
+/-- A p-adic place of ℂ: a choice of ring homomorphism ιₚ from ℂ to C_p. -/
+class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
+  /-- A ring homomorphism from ℂ to ℂ_p. -/
+  ιₚ : ℂ →+* ℂ_[p]
+
+-- New.PrimeSevenModEight: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 91-94
+/-- The natural number d is a prime congruent to 7 modulo 8. -/
+class PrimeSevenModEight extends Fact d.Prime where
+  /-- `d ≡ 7` modulo `8`. -/
+  mod_eight : d % 8 = 7
+
+-- New.CMLattice.multiSeriesRing: Lib/CM/Integrality/LogTheta.lean, lines 501-506
+/-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
+linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
+`ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
+noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
+  ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
+    (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range
+```
+
+Progress report for `pderiv_mem_multiSeriesRing_p1_step3`: 0/32 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  classical
+  have h1 : ∃ D : I → MvPowerSeries X ℂ_[p], (∀ i : I, D i ∈ C.multiSeriesRing μ) ∧ pderiv x H = ∑ i : I, μ i x • D i := by
+    classical
+    -- Use the hypothesis `hH` to find the required `D i` for each `i`.
+    have h2 : pderiv x H ∈ C.multiSeriesRing μ := by
+      apply?
+    -- Use the fact that `pderiv x H` is in the multiSeriesRing μ to find the `D i` such that `pderiv x H = ∑ i : I, μ i x • D i`.
+    exact?
+  exact h1
+
+```
+Lean: uses sorry
+A failed attempt:
+```lean4
+ by
+  have h1 := C.rescale_thetaProd (a := 1) (μ := fun i x ↦ μ i x) (m := fun i ↦ 1)
+  have h2 := C.rescale_thetaProd (a := 0) (μ := fun i x ↦ μ i x) (m := fun i ↦ 1)
+  have h3 := C.rescale_thetaProd (a := 1) (μ := fun i x ↦ μ i x) (m := fun i ↦ 0)
+  have h4 := C.rescale_thetaProd (a := 0) (μ := fun i x ↦ μ i x) (m := fun i ↦ 0)
+  have h5 := C.rescale_mem_multiSeriesRing (a := 1) (μ := fun i x ↦ μ i x) (H := H)
+  have h6 := C.rescale_mem_multiSeriesRing (a := 0) (μ := fun i x ↦ μ i x) (H := H)
+  have h7 := C.pderiv_mem_multiSeriesRing_p1_step1 (c := 1) (hc := by simp) (D := H) (hD := hH)
+  have h8 := C.pderiv_mem_multiSeriesRing_p1_step2 (s := ∅) (f := fun i ↦ H)
+  simp_all [MvPowerSeries.pderiv_eq_zero]
+  <;> aesop
+
+```
+Lean: :288:13: error: typeclass instance problem is stuck
+Proved nearby: `pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_3` with:
+```lean4
+by
+  simp [pderiv]
+  <;> aesop
+```
+Proved nearby: `pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_2` with:
+```lean4
+by
+  exact Derivation.map_add (pderiv x) A B
+```
+
+First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
+
+The target lemma is `pderiv_mem_multiSeriesRing_p1_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

@@ -1,0 +1,642 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `tamePart_eq_one_of_isChosen`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma tameTrace_smul_eq_diamond_sub_one (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    {N : Isotypic V κ → GalRep ℓ E n} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers}
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    {j : J} (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) (g : Gal(Ω/E))
+    {x : D.Eigensystem Q.place} (ψ : AddChar (ZMod (ℓ ^ ν)) ℂ) {y : D.formsOfLevel Q.place}
+    (hx : (y : V.forms κ) ∈ (x : Isotypic V κ).val)
+    (hy : ∀ k : GL (Fin (card n)) (ResField (Q.place j)),
+      (D.placeRep Q j k).val y = ψ (P.indDet k).toAdd • y) :
+    ιℓ.symm ((tameTrace Q hN j p g).val x) • (y : V.forms κ) =
+      ιℓ.symm ((traceElement hN p (Q.frobData j).frob g : D.heckeAlgebra Q.place).val x) •
+        ((D.placeRep Q j P.diamond - 1).val y : V.forms κ)
+
+lemma lt_natAbs_of_abs_add_liftWeight_le {D : Data P} {j B : ℕ} {σ : D.E →+* ℂ} {u : ℤ}
+    (hB : B + D.t < D.liftWeight j (NumberField.InfinitePlace.mk σ))
+    (h_near : |cmSign σ * u + D.liftWeight j (NumberField.InfinitePlace.mk σ)| ≤ D.t) :
+    B < u.natAbs
+
+lemma weightedSum_indDet_mul_tameTrace (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) (g : Gal(Ω/E)) (f : ZMod (ℓ ^ ν) → ℤ) :
+    weightedSum (D.placeRep Q j) P.indDet f * heckeAction (tameTrace Q hN j p g) =
+      (D.placeRep Q j P.diamond - 1) * weightedSum (D.placeRep Q j) P.indDet f *
+        heckeAction (traceElement hN p (Q.frobData j).frob g)
+
+lemma norm_mul_traceElement_tameGenerator_eq_zero (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (i : J) (g : Gal(Ω/E)) :
+    (∑ k : GL (Fin (card n)) (ResField (Q.place i)), D.residueRep Q (mulSingle i k)) *
+      heckeAction (traceElement hN (X - 1) (Q.frobData i).isPlaceOver.tameGenerator g) = 0
+
+lemma map_aevalHecke_valMinAbs_mul_tameTrace (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (hB : ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
+      aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y))
+    {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (card n)!)) (g : Gal(Ω/E)) :
+    σ (B ZMod.valMinAbs * heckeAction (tameTrace Q hN j 1 g)) =
+      σ (weightedSum (D.lineRep Q j) P.indLine ZMod.valMinAbs *
+        heckeAction (tameTrace Q hN j p g))
+
+theorem exists_mul_traceElement_tameGenerator_eq_frob (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (j : J) {H : EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ : D.heckeAlgebra Q.place)
+    (h_chain : ∀ x : D.Eigensystem Q.place, x.val ∈ D.Eigensystem ![] → δ.val x ≠ 0 →
+      HasRootChain (x.val.heckePolyAt (Q.place j)) (H.map (algebraMap EllAdicIntegers ℂ))
+        (Q.place j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t)
+    {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (card n)!)) :
+    ∃ der ∈ D.localOperators Q j,
+      (∀ g : Gal(Ω/E),
+        (∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) *
+          heckeAction (traceElement hN (X - 1) (Q.frobData j).isPlaceOver.tameGenerator g) = 0) ∧
+      (∀ g : Gal(Ω/E), σ (der * heckeAction
+          (traceElement hN (X - 1) (Q.frobData j).isPlaceOver.tameGenerator g)) =
+        σ ((∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) *
+          heckeAction (traceElement hN ((X - 1) * H) (Q.frobData j).frob g))) ∧
+      ∀ g : GL (Fin (card n)) (ResField (Q.place j)),
+        ∃ Z : D.integralEnd Q.place, σ (c • (der * (D.residueRep Q (mulSingle j g) - 1))) =
+          σ ((∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) * Z) ∧
+        heckeAction δ *
+          (∑ k : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q k) * Z = 0
+
+lemma obeying_crysRelations (u : Gal(Ω/E) →* Matrix n n O) {a : ↑O} :
+    obeying (crysRelations u) (QuotSpan a) =
+      ⨅ v : placesDividing E ℓ, (obeying (relationsOn (crysCocyclesAt v u)) (QuotSpan a)).comap
+        (LinearMap.funLeft O (n → QuotSpan a) (↑))
+
+lemma tameTrace_smul_eq_aevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) (g : Gal(Ω/E))
+    {x : D.Eigensystem Q.place} {ψ : AddChar (ZMod (ℓ ^ ν)) ℂ} (hψ : ψ (card n)! ≠ 1)
+    {y : D.formsOfLevel Q.place} (hx : (y : V.forms κ) ∈ (x : Isotypic V κ).val)
+    (hy : ∀ k : residueLineStabilizer (ResField (Q.place j)) (card n),
+      (D.lineRep Q j k).val y = ψ (P.indLine k).toAdd • y) :
+    ιℓ.symm ((tameTrace Q hN j p g).val x) • (y : V.forms κ) =
+      ιℓ.symm ((tameTrace Q hN j 1 g).val x) • aevalHecke V κ P a p (y : V.forms κ)
+
+lemma exists_mul_prod_X_mem_fittingIdeal [DecidableEq G] [Finite J] {z : G → n → O}
+    {N : Submodule (MvPolynomial J O) (s → MvPolynomial J O)} {p : O} {τ τ' φ φ' : J → G}
+    {C : O} {I : Finset J} {b : ℕ∞} (hp : p ≠ 0)
+    (h_cost : HasTriangleCost (formsMod Φ z N p) τ τ' φ φ' I C b)
+    (hN_smul_p : ∀ v : n → O, Φ (p • v) ∈ N)
+    (h_basis : ∀ g : s, Φ (z g) - Pi.single g (1 : MvPolynomial J O) ∈ N)
+    (hτ : ∀ j : J, Φ (z (τ j)) - X (R := O) j • Φ (z (φ j)) ∈ N)
+    (hτ' : ∀ j : J, Φ (z (τ' j)) - X (R := O) j • Φ (z (φ' j)) ∈ N)
+    (hI : ∀ j ∈ I, ∀ i < j, i ∈ I ∨ ∀ v : s → MvPolynomial J O, X (R := O) i • v ∈ N) :
+    ∃ F : MvPolynomial J O,
+      addVal O (constantCoeff F) ≤ b + (#I + #s) * addVal O C ∧
+      F * ∏ j ∈ I, X j ∈ fittingIdeal N
+
+lemma map_zeta_eq_zpow_cmSign (σ : D.E →+* ℂ) :
+    Φ (NumberField.InfinitePlace.mk σ) (P.ζ D.towerExp) = σ (P.ζ D.towerExp) ^ (cmSign σ).val
+
+lemma isCharacterCocycle_of_mem_formsMod [DVR O] {n ι R : Type} [CommRing R] [Algebra O R]
+    (Φ : (n → O) →ₗ[O] ι → R) (z : G → n → O) (N : Submodule R (ι → R)) {p : O} (ξ : G →* O)
+    (δ : W → G) (a γ : G) (c₁ : O) (h_cocycle : ∀ g h : G, Φ (z (g * h) - z g - ξ g • z h) ∈ N)
+    (h_δ : ∀ w : W, Φ (z (δ w)) ∈ N)
+    (h_rel : ∀ θ : G →₀ O, linearCombination O (fun (g : G) (x : Y) ↦ u x g - 1) θ = 0 →
+      Φ (linearCombination O z θ) ∈ N)
+    (h_fix : ∀ g : G, Φ ((ξ g - 1) • (c₁ • z γ + z a)) ∈ N) :
+    ∀ c ∈ formsMod Φ z N p, IsCharacterCocycle u ξ δ γ a c
+
+lemma map_toGL_transvection_eq_one {n : Type*} [Fintype n] [DecidableEq n] (τ : GL n F →* Fˣ)
+    (t : TransvectionStruct n F) : τ (toGL t.toSpecialLinearGroup) = 1
+-/
+
+import Lib.GaloisRep.LocalGlobal.LabelCompatibility
+import Lib.GaloisRep.Main.DivisibleSelmerModules
+import New.Congruences.LocalLoss.Basic
+import New.OneLift.TestedForms
+import New.UpperBound.Objects.Rows
+
+/-!
+# Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations
+
+Fix data `D`, a prime `ℓ` and a descent pair `O` (`New.DescentPair`) with chosen places
+`O.chosenPlace`. This file introduces the bad places and the `ℓ`-adic avatars of characters of
+`U(1)`. It states the hypotheses on conjugate self-dual `ℓ`-adic representations `R` of the
+absolute Galois group of the CM field `D.E` under which Selmer groups are bounded: conjugate
+self-dual representations of given level, main summands and representations of a type. It also
+defines lift settings and the idempotents of tuples of types acting on forms. The two primes
+`p₀`, `p₁` of the data are `D.levelPrime 0` and `D.levelPrime 1`.
+
+## Main definitions and results
+
+* `New.Selmer.IsConjSelfDual`: `R` is continuous, has a non-degenerate trace form on the span of its
+  image, and is conjugate self-dual up to a twist.
+* `New.Selmer.IsConjSelfDualOfLevel`: moreover `R` has given jumps and is of finite type at the
+  places off a set `S` and at those above `ℓ p₀ p₁`, and has good reduction at those of them prime
+  to `p₀ p₁`.
+* `New.Selmer.IsMainSummandLike`: the case `S = ∅`, with conditions on the jumps, the ramification
+  above `p₀ p₁` and the size of the image.
+* `New.Selmer.IsLiftSetting`, `New.Selmer.typeProjection`: descent pairs with type polynomials
+  suited to a twist, and the idempotents of tuples of types acting on forms.
+
+Notions from other files:
+* `New.DescentPair`: A descent pair: places M and Q, a space W of rank r with numbered basis
+  vectors, an embedding of its r indices into a set of n > r indices, weights k⁺ and k⁻, and a
+  character μ whose tame part is trivial off these places.
+* `New.DescentPair.FormV`: the algebraic forms on the definite space `V = I_n` with the weight and
+  level of `O`; the product of the groups `GL_r(k_w)` at the chosen places acts on them.
+* `New.conjGal`: The map `g ↦ g^c = c g c`, with `c` complex conjugation.
+
+## Relation to the literature
+
+See `Lib.ClassField.Avatar.LocalGlobalCompatibility` for sources.
+-/
+
+noncomputable section
+
+/-!
+## Bad places and ℓ-adic avatars of characters of U(1)
+
+For the data `D`, an embedding of `D.E` in `ℚ̄` (`New.Ω`) is fixed.
+
+* `New.Selmer.avatar_conjGal_mul_avatar`: `μ(g^c) μ(g) = cyc(g)^{2j - k}`.
+-/
+
+namespace New.Selmer
+
+open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData AutChar.HasWeight
+
+variable {P : Parameters} (D : Data P) (ℓ : ℕ) [ThePrime ℓ]
+
+/-- `D.E` is a `New.CMFieldWithRoot5040`. Its embedding in `Ω` factors through the cyclotomic field
+of conductor `D.cyclotomicConductor`. -/
+noncomputable instance : CMFieldWithRoot5040 D.E :=
+  {((cycloField _).val.comp P.toCycloField).toAlgebra with}
+
+lemma _root_.New.Data.algebraMap_mem_cycloField (x : D.E) :
+    algebraMap D.E Ω x ∈ cycloField D.cyclotomicConductor :=
+  Subtype.prop (P.toCycloField x)
+
+/-! ### The Galois group and the bad places -/
+
+/-- The absolute Galois group of the field E of the data D: automorphisms of an algebraic
+closure of E fixing E. -/
+abbrev AbsGal : Type := Gal(Ω/D.E)
+
+/-- The set of finite places of E above one of the two primes p₀, p₁ of the data. -/
+def placesAboveM : Set (FinPlace D.E) :=
+  {v : FinPlace D.E | ∃ i : Fin 2, ↑(D.levelPrime i) ∈ v.asIdeal}
+
+/-- The finite set of places of E dividing `ℓ p₀ p₁ N`, with `N` the level of the data; these are
+the bad places. -/
+noncomputable def badPlaces : Finset (FinPlace D.E) :=
+  (finite_natCast_mem (K := D.E) (ℓ * (D.M * D.N))).toFinset
+
+/-- The places dividing `ℓ` and the places above `p₀` or `p₁` are bad places. -/
+lemma placesDividing_union_subset_badPlaces :
+    placesDividing D.E ℓ ∪ placesAboveM D ⊆ badPlaces D ℓ := by
+  intro w hw
+  -- A prime ideal contains `ℓ p₀ p₁ N` as soon as it contains one of the factors.
+  suffices h_mem : ↑(ℓ * (D.M * D.N)) ∈ w.asIdeal by simpa [badPlaces] using h_mem
+  obtain hℓ | ⟨i, hi⟩ := hw
+  · simpa using w.asIdeal.mul_mem_right _ hℓ
+  · have h_dvd : D.levelPrime i ∣ D.M := by fin_cases i <;> simp [Data.M]
+    exact w.asIdeal.mem_of_dvd (Nat.cast_dvd_cast ((h_dvd.mul_right D.N).mul_left ℓ)) hi
+
+variable {D ℓ}
+
+/-- A chosen place (`New.Data.IsChosen`) lies above `p₀` or `p₁`. -/
+lemma _root_.New.Data.IsChosen.mem_placesAboveM {v : FinPlace D.E} (hv : D.IsChosen v) :
+    v ∈ placesAboveM D :=
+  let ⟨i, _, h_above⟩ := D.isChosen_iff.1 hv
+  ⟨i, h_above⟩
+
+@[simp, grind =]
+lemma star_mem_placesAboveM {v : FinPlace D.E} : star v ∈ placesAboveM D ↔ v ∈ placesAboveM D := by
+  simp [placesAboveM]
+
+/-- Two distinct `N`-th roots of unity in `ℚ̄_ℓ` have distance at least `‖N‖`. -/
+lemma norm_natCast_le_norm_sub_of_pow_eq_one {x y : PadicAlgCl ℓ} {N : ℕ} :
+    x ^ N = 1 → y ^ N = 1 → x ≠ y → ‖(N : PadicAlgCl ℓ)‖ ≤ ‖x - y‖ := by
+  intro hx hy hxy
+  by_contra! h_lt
+  -- Roots of unity closer than `N` in the valuation are equal.
+  have h_val : intQpBar ℓ (x - y) < intQpBar ℓ N :=
+    lt_of_not_ge fun h_le ↦ h_lt.not_ge ((valuation_intQpBar_le_iff _ _).1 h_le)
+  exact hxy (eq_of_pow_eq_one_of_val_sub_lt hx hy h_val)
+
+@[fun_prop]
+lemma continuous_cyclotomicInv : Continuous (cyclotomicInv ℓ D.E (PadicAlgCl ℓ)) :=
+  continuous_coe_inv.comp continuous_cyclotomicCharIn
+
+/-- For a Frobenius datum `x` whose place `x.place` does not divide `ℓ`, the inverse cyclotomic
+character `cyclotomicInv ℓ D.E (PadicAlgCl ℓ)` takes the value `x.place.q`, the norm of `x.place`,
+at `x.frob`, a geometric Frobenius at `x.place`. -/
+lemma cyclotomicInv_frob (x : FrobeniusDatum D.E) (hℓ : ↑ℓ ∉ x.place.asIdeal) :
+    cyclotomicInv ℓ D.E (PadicAlgCl ℓ) x.frob = x.place.q := by
+  have h_unit : x.valuationSubring.valuation (ℓ : Ω) = 1 :=
+    x.isPlaceOver.valuation_natCast_eq_one_iff.2 hℓ
+  simp [cyclotomicInv, ← map_inv, x.isFrob_inv.cyclotomicChar_eq ℓ h_unit]
+
+variable [PadicIso ℓ]
+
+/-! ### Avatars and the cyclotomic character -/
+
+/-- The ℓ-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute
+Galois group of E with values in ℚ̄_ℓ. Here ι is the isomorphism of ℂ with ℚ̄_ℓ that the instance
+`New.PadicIso ℓ` fixes. -/
+noncomputable def _root_.New.Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ :=
+  (coeHom (PadicAlgCl ℓ)).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
+
+/-- Let `x` be a Frobenius datum whose place does not divide `ℓ`, with the tame part `ψ` of `a`
+trivial at the place and at its conjugate, and let `μ` be the avatar of the algebraic Hecke
+character `y ↦ a(y / ȳ) υ(y)^{-k} |y|^{j - k/2}`, with `υ` the fixed splitting character. At the
+element `g` of the datum, `μ(g^c) μ(g) = cyc(g)^{2j - k}`. -/
+lemma avatar_conjGal_mul_frob {a : AutChar D.E} {e : NumberField.InfinitePlace D.E → ℤ}
+    {ψ : (w : FinPlace D.E) → MulChar (ResField w) ℂ} (ha : a.HasWeight e ψ) (k j : ℤ)
+    (x : FrobeniusDatum D.E) (hψ : ψ x.place = 1) (hψ_star : ψ (star x.place) = 1)
+    (hℓ : ↑ℓ ∉ x.place.asIdeal) :
+    (ha.toAlgebraic k j).avatar (conjGal x.frob) * (ha.toAlgebraic k j).avatar x.frob =
+      cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ x.frob ^ (2 * j - k) := by
+  -- `conjGal x.frob` is a Frobenius at `star x.place`. The avatar at a Frobenius is `ιℓ` of the
+  -- value of the Hecke character at the uniformiser.
+  let coeff : FinPlace D.E → ℂ := heckeCoeff (ha.toAlgebraic k j).val.1 ∅
+  -- In the product of the values at `star x.place` and `x.place` the factors from `a.baseChange`
+  -- and `υ` cancel.
+  have value_mul : coeff (star x.place) * coeff x.place = (x.place.q : ℂ) ^ (k - 2 * j) := by
+    have bc_star : a.baseChange.atUniformizer (star x.place) =
+      (a.baseChange.atUniformizer x.place)⁻¹ := atUniformizer_star hψ hψ_star
+    have value (v : FinPlace D.E) :
+        coeff v = a.baseChange.atUniformizer v * (υ.atUniformizer v ^ k)⁻¹ *
+          (√v.q : ℂ) ^ (k - 2 * j) := by
+      simp [coeff, HeckeChar.atUniformizer, heckeCoeff, toAlgebraic]
+    have bc_ne : a.baseChange.atUniformizer x.place ≠ 0 := Units.ne_zero _
+    have υ_cancel : υ.atUniformizer (star x.place) * υ.atUniformizer x.place = 1 := by
+      rw [mul_comm, upsilon_atUniformizer_mul_star]
+    simp [value, bc_star, υ_cancel, field, sq, ← mul_zpow, ← Complex.ofReal_mul]
+  have cyc_eq : (cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ x.frob).val =
+      (x.place.q : PadicAlgCl ℓ)⁻¹ := by
+    simp [← cyclotomicInv_frob x hℓ, cyclotomicInv]
+  have avatar_at : ((ha.toAlgebraic k j).avatar x.frob).val = ιℓ (coeff x.place) :=
+    avatar_frob _ x.isPlaceOver hℓ (charUnramifiedAt_toAlgebraic hψ hψ_star k j) x.isFrob_inv
+  have avatar_at_star :
+      ((ha.toAlgebraic k j).avatar (conjGal x.frob)).val = ιℓ (coeff (star x.place)) :=
+    avatar_frob _ x.isPlaceOver.conjPlace_star (by simpa)
+      (charUnramifiedAt_toAlgebraic hψ_star (by rwa [star_star]) k j)
+      (by simpa using x.isFrob_inv.conjPlace_conjGal)
+  ext
+  rw [val_mul, avatar_at, avatar_at_star, ← map_mul, value_mul, val_zpow_eq_zpow_val, cyc_eq]
+  simp
+
+/-- The ℓ-adic avatar μ of the algebraic Hecke character `a(x / x̄) υ(x)^{-k} |x|^{j - k/2}`
+satisfies `μ(g^c) μ(g) = cyc(g)^{2j - k}` for all g. Here `a` is a character of `U(1)` of weight
+`e` and tame part `ψ`, `υ` is the fixed splitting character, `cyc` is the cyclotomic character and
+`g^c` is `New.conjGal g`. -/
+lemma avatar_conjGal_mul_avatar {a : AutChar D.E} {e : NumberField.InfinitePlace D.E → ℤ}
+    {ψ : (w : FinPlace D.E) → MulChar (ResField w) ℂ} (ha : a.HasWeight e ψ) (k j : ℤ)
+    (g : Gal(Ω/D.E)) :
+    (ha.toAlgebraic k j).avatar (conjGal g) * (ha.toAlgebraic k j).avatar g =
+      cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ g ^ (2 * j - k) := by
+  -- Both sides are continuous, so by density it suffices to check most Frobenius elements.
+  have h_frob : ∀ᶠ x in mostFrobenii D.E,
+      (ha.toAlgebraic k j).avatar (conjGal x.frob) * (ha.toAlgebraic k j).avatar x.frob =
+        cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ x.frob ^ (2 * j - k) := by
+    refine eventually_mostFrobenii
+      (eventually_notMem_star_notMem ℓ ha.finite_ramification.toFinset) ?_
+    intro x ⟨hw, hw_star, hℓ⟩
+    have hψ : ψ x.place = 1 := by simpa using hw
+    have hψ_star : ψ (star x.place) = 1 := by simpa using hw_star
+    exact avatar_conjGal_mul_frob ha k j x hψ hψ_star hℓ
+  exact (dense_of_mostFrobenii h_frob).induction (fun _ hg ↦ hg)
+    (isClosed_eq (by fun_prop) (by fun_prop)) g
+
+/-- Let `w` be a split place, `A` a place of `Ω`, and `a` a character of `U(1)` whose tame part `ψ`
+is trivial at `w̄`. Let `μ` be the avatar of `y ↦ a(y / ȳ) υ(y)^{-k} |y|^{j - k/2}`, with `υ` the
+fixed splitting character. Then inertia at `A` acts on `μ` through the label of `ψ w`, the element
+of the residue field that names this character (`New.charName`) through
+`T = faithfulChar (ResField w)`: an element with tame exponent `i` of level `f` at `A` over `w` is
+killed by `X - ι (T^i label)`. -/
+lemma isLabelledAt_avatar {a : AutChar D.E} {e : NumberField.InfinitePlace D.E → ℤ}
+    {ψ : (w : FinPlace D.E) → MulChar (ResField w) ℂ} (ha : a.HasWeight e ψ) (k j : ℤ)
+    {w : FinPlace D.E} {A : ClosurePlace} {f : ℕ} (hψ_star : ψ (star w) = 1) (hw : w.IsSplit) :
+    let T : MulChar (AlgebraicClosure (ResField w)) ℂ := faithfulChar (ResField w)
+    IsLabelledAt A T f (PolyKillsAt ((scalar (Fin 1)).comp (ha.toAlgebraic k j).avatar) A)
+      (X - C (charName T (ψ w)).val) := by
+  -- Let `s` have tame exponent `y`; it lies in inertia. By
+  -- `avatarCompatAt_of_hasPrimitiveRoot5040`, `s` is the Artin image of a local unit `x` and is
+  -- killed by `X - C (ιℓ c)`, with `c` the value of the character at `x`. This value is `ψ w` at
+  -- the residue of `x`, which `IsTameExponent.pow_apply_charName` expresses by the label.
+  intro T s y hy
+  have ⟨hA, _, hs, _⟩ := hy
+  obtain ⟨-, -, weil⟩ := avatarCompatAt_of_hasPrimitiveRoot5040 (ha.toAlgebraic k j) hA
+  obtain ⟨x, hx : Valued.v x.1 = 1, hxs,
+      (kills : PolyKillsAt ((scalar (Fin 1)).comp (ha.toAlgebraic k j).avatar) A s
+        (X - C (ιℓ ((ha.toAlgebraic k j).val.1 (locIdele w x) : ℂ))))⟩ :=
+    weil s 0 bot_le (inv_mem hs)
+  have value : ((ha.toAlgebraic k j).val.1 (locIdele w x) : ℂ) =
+      (T ^ y) (algebraMap _ (AlgebraicClosure (ResField w)) (charName T (ψ w)).val) := by
+    rw [hy.pow_apply_charName _ hx hxs (ψ w)]
+    simp [toAlgebraic, ha.baseChange_finPart_locIdele hw hψ_star hx,
+      charUnramifiedAt_upsilon w x hx, hx]
+  -- The only root of `X - C (charName T (ψ w))` is that name.
+  simpa [T, value] using kills
+
+end New.Selmer
+
+/-!
+## The chosen places of the level places
+
+For the level places L = `D.levelPlaces ϑ`, the chosen places of L are chosen in the sense of
+`New.Data.IsChosen`, lie above p₀ or p₁ and are outside the modulus of ϑ.
+-/
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step1 {P : Parameters} {D : Data P}
+    {v : FinPlace D.E} (hv : D.IsChosen v) : v ∈ placesAboveM D := by
+  sorry  -- PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step2 {P : Parameters} {D : Data P}
+    {v : FinPlace D.E} (hv : D.IsChosen v) : star v ∈ placesAboveM D := by
+  sorry  -- PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_1_r2_1 {P : Parameters} {D : Data P}
+    {v : FinPlace D.E} (hv : D.IsChosen v) : D.piM ∈ v.asIdeal := by
+  sorry  -- PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_1_r2_2_r3_1 {P : Parameters} {D : Data P}
+    {v : FinPlace D.E} (hpi : D.piM ∈ v.asIdeal) : (star v : FinPlace D.E) = v := by
+  sorry  -- NOT PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_1_r2_2_r3_2 {P : Parameters} {D : Data P}
+    (ϑ : D.TameChar) {v : FinPlace D.E} (hpi : D.piM ∈ v.asIdeal) (hM : v ∈ placesAboveM D)
+    (hstar : (star v : FinPlace D.E) = v) (a : (ResField v)ˣ) :
+    ϑ.tamePart v a = 1 := by
+  sorry  -- NOT PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_1_r2_2 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (hpi : D.piM ∈ v.asIdeal) (hM : v ∈ placesAboveM D) (a : (ResField v)ˣ) :
+    ϑ.tamePart v a = 1 := by
+  sorry  -- NOT PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_1 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (hv : D.IsChosen v) (hM : v ∈ placesAboveM D) (a : (ResField v)ˣ) :
+    ϑ.tamePart v a = 1 := by
+  sorry  -- NOT PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3_r1_2 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (h : ∀ a : (ResField v)ˣ, ϑ.tamePart v a = 1) :
+    ϑ.tamePart v = 1 := by
+  sorry  -- PROVED
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (hv : D.IsChosen v) (hM : v ∈ placesAboveM D) :
+    ϑ.tamePart v = 1 := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Data: New/Reduction/Data/AdmissibleData.lean, lines 71-165
+/-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
+the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
+determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
+conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+structure New.Data (P : Parameters) where
+  /-- The length `x` of the prime sum, an integer. -/
+  natX : ℕ
+  /-- The second cut-off `x₁`, an integer. -/
+  natX₁ : ℕ
+  /-- The weight `b` at the `b`-places, an integer. -/
+  natB : ℕ
+  /-- The logarithm of `x`. -/
+  logX : ℝ
+  /-- The logarithm of `x₁`. -/
+  logX₁ : ℝ
+  /-- The logarithm of `b`. -/
+  logB : ℝ
+  /-- `logX = log x`. -/
+  exp_logX : exp logX = natX
+  /-- `logX₁ = log x₁`. -/
+  exp_logX₁ : exp logX₁ = natX₁
+  /-- `logB = log b`. -/
+  exp_logB : exp logB = natB
+  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`
+  only. -/
+  constantBound_le : 1e12 * P.constantBound ≤ log logB
+  /-- `(log b) ^ 100 ≤ x`. -/
+  mul_log_logB_le_logX : 100 * log logB ≤ logX
+  /-- `x ^ 10⁶ ≤ x₁`. -/
+  logX_le_logX₁ : 1e6 * logX ≤ logX₁
+  /-- `x₁ ^ 10⁶ ≤ b`. -/
+  logX₁_le_logB : 1e6 * logX₁ ≤ logB
+  /-- `(log x₁) ^ 6 ≤ log b`. -/
+  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
+  /-- The number `m` of lifts in the chain. -/
+  m : ℕ
+  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  r : ℕ
+  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
+  towerExp : ℕ
+  /-- `m` lies in `[√x, 2 √x]`. -/
+  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
+  /-- `r` lies in `[x⁵, 3 x⁵]`. -/
+  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
+  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22
+  /-- `r` is a power of `3` with positive exponent. -/
+  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
+  /-- `s ≤ 32 log x`. -/
+  towerExp_le : towerExp ≤ 32 * logX
+  /-- `b` is a multiple of `q₁ x₁`. -/
+  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB
+  /-- The set `Φ_b` of `b`-places. -/
+  bPlaces : Finset (P.Φ towerExp)
+  /-- The `b`-places are `≡ -1` modulo `q₀`. -/
+  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,
+    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1
+  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`
+  modulo `q₀`. -/
+  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB
+  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/
+  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces
+  /-- The weight `κ(τ)` of a place. -/
+  weight : P.Φ towerExp → ℕ
+  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/
+  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁
+  /-- The two primes `p₀`, `p₁` of the principal level. -/
+  levelPrime : Fin 2 → ℕ
+  /-- `p₀` and `p₁` are prime. -/
+  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime
+  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/
+  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `p₀ ≠ p₁`. -/
+  levelPrime_injective : levelPrime.Injective
+  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/
+  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)
+  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/
+  piMBar : 𝓞 P.K
+  /-- `piMBar` times its conjugate is `p₀ p₁`. -/
+  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1
+  /-- The level `N`. -/
+  N : ℕ
+  /-- `N` is prime. -/
+  N_prime : N.Prime
+  /-- `N ≡ 1` modulo `q₂²`. -/
+  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
+    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
+  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
+  piN : 𝓞 (P.E towerExp)
+  /-- `π_N` times its conjugate is `N`. -/
+  piN_mul_star : piN * star piN = N
+
+-- New.Data.TameChar: New/Reduction/Data/LevelAndTwists.lean, lines 257-274
+/-- A character of U(1)(𝔸) of weight 0 whose tame part is supported on a finite set Q of places. The
+places of Q have norm prime to M N, with M = `D.M` and N the level, and Q is disjoint from its
+conjugate. -/
+structure TameChar where
+  /-- The automorphic character `ϑ` of `U(1)(𝔸)`. -/
+  toAutChar : AutChar D.E
+  /-- The modulus: a finite set of finite places of `E`. -/
+  Q : Finset (New.FinPlace D.E)
+  /-- The tame part: one character of the residue field at each finite place. -/
+  tamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ
+  /-- The character has weight `0` and tame part `tamePart`. -/
+  hasWeight : toAutChar.HasWeight 0 tamePart
+  /-- The tame part is trivial outside `Q`. -/
+  tamePart_eq_one : ∀ w ∉ Q, tamePart w = 1
+  /-- `Q` is disjoint from its complex conjugate. -/
+  star_notMem : ∀ w ∈ Q, star w ∉ Q
+  /-- The places of `Q` have norm prime to `M N`, where `M = D.M` and `N` is the level. -/
+  coprime : (D.M * D.N).Coprime (∏ w ∈ Q, w.q)
+
+-- New.FinPlace: Lib/Adelic/Adeles/Basic.lean, lines 90-91
+/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
+abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
+
+-- New.Data.IsChosen: New/Derivatives/Field/ChosenPlaces.lean, lines 66-68
+/-- The finite place w of E is chosen: it divides the complex conjugate of the integer `D.piMBar` of
+K, of norm p₀p₁. -/
+def IsChosen (w : FinPlace D.E) : Prop := D.piM ∈ w.asIdeal
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.ResField: Lib/Adelic/Adeles/Basic.lean, lines 125-128
+/-- The residue field of the completion E_w of E at the finite place w. -/
+@[instance_reducible]
+def ResField : Type _ := IsLocalRing.ResidueField (LocInt w)
+  deriving Field, Algebra (𝓞 E)
+
+-- New.Data.instNumberFieldE: New/Reduction/Data/AdmissibleData.lean, lines 181-181
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.instFieldResField: Lib/Adelic/Adeles/Basic.lean, lines 128-128
+  deriving Field, Algebra (𝓞 E)
+```
+
+Progress report for `tamePart_eq_one_of_isChosen_step3`: 0/448 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h := hv
+  cases h with
+  | intro i hi =>
+    have h₁ := hi
+    simp only [placesAboveM, Set.mem_setOf_eq] at hM
+    have h₂ := hM
+    simp only [Set.mem_union, Set.mem_singleton_iff, Set.mem_setOf_eq] at h₂
+    cases h₂ with
+    | inl h₂ =>
+      have h₃ := h₂
+      simp only [Set.mem_setOf_eq, Fin.exists_fin_two] at h₃
+      cases h₃ with
+      | inl h₃ =>
+        have h₄ := h₃
+        simp_all [D.levelPrime, D.M, D.N]
+        <;> aesop
+      | inr h₃ =>
+        have h₄ := h₃
+        simp_all [D.levelPrime, D.M, D.N]
+        <;> aesop
+    | inr h₂ =>
+      have h₃ := h₂
+      simp only [Set.mem_setOf_eq, Fin.exists_fin_two] at h₃
+      cases h₃ with
+      | inl h₃ =>
+        have h₄ := h₃
+        simp_all [D.levelPrime, D.M, D.N]
+        <;> aesop
+      | inr h₃ =>
+        have h₄ := h₃
+        simp_all [D.levelPrime, D.M, D.N]
+        <;> aesop
+
+```
+Lean: :214:2: error: Tactic `cases` failed: major premise type is not an inductive type
+A failed attempt:
+```lean4
+by
+  have h := hv
+  have h₁ := hM
+  have h₂ := hv
+  have h₃ := hM
+  -- The above lines are placeholders for the actual proof steps, which would depend on the definitions and lemmas used.
+  -- The proof would involve using the properties of `IsChosen` and `placesAboveM` to show that the tame part of ϑ at v is 1.
+  -- This would likely involve detailed case analysis and the use of various lemmas about the data D and the tame character ϑ.
+  -- The actual proof would be quite involved and would require a deep understanding of the relationships between the various objects in the problem.
+  -- For the purpose of this example, we are providing a placeholder proof that assumes the necessary steps are already justified by the definitions and previous lemmas.
+  exact?
+
+```
+Lean: failed when checked alone: :209:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Proved nearby: `tamePart_eq_one_of_isChosen_step3_r1_1_r2_1` with:
+```lean4
+by
+  have h := hv
+  exact mem_star_place.mp hv
+```
+Proved nearby: `tamePart_eq_one_of_isChosen_step3_r1_2` with:
+```lean4
+by
+  have h₁ := h
+  have h₂ := h
+  exact MulChar.eq_one_iff.mpr h
+```
+
+First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
+
+The target lemma is `tamePart_eq_one_of_isChosen_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

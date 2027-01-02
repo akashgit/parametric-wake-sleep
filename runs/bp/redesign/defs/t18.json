@@ -1,0 +1,41 @@
+{
+ "tid": 18,
+ "gap": "gridSpace_subdiag_step3",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616
+  ],
+  [
+   "New.Data.GridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   49,
+   55,
+   517
+  ],
+  [
+   "New.Data.gridSigns",
+   "New/UpperBound/Objects/Parameters.lean",
+   85,
+   90,
+   473
+  ]
+ ],
+ "skipped": [],
+ "chars": 6537,
+ "probe_ok": true
+}

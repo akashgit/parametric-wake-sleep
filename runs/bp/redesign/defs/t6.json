@@ -1,0 +1,90 @@
+{
+ "tid": 6,
+ "gap": "neg_mem_flipSpace_Gamma_iff_step2",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578
+  ],
+  [
+   "New.G",
+   "Lib/Adelic/Unitary/Defs.lean",
+   236,
+   238,
+   220
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161
+  ],
+  [
+   "New.Space.\u0393",
+   "Lib/Adelic/Unitary/Defs.lean",
+   520,
+   522,
+   206
+  ],
+  [
+   "New.Seesaw.flipSpace",
+   "Lib/Weil/DualPair/Flip.lean",
+   172,
+   184,
+   806
+  ],
+  [
+   "New.Space.neg",
+   "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
+   555,
+   565,
+   690
+  ]
+ ],
+ "skipped": [],
+ "chars": 5200,
+ "probe_ok": true
+}

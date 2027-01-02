@@ -1,0 +1,1929 @@
+[
+ {
+  "tid": 0,
+  "role": "novel",
+  "gap": "lastPathKernel_omega_lastPathEdgeDatum_step3",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "lemma lastPathKernel_omega_lastPathEdgeDatum_step3 {g : NodeFamily ϑ} {z : Bool} {j : ℕ}\n    {u : stdLevel D.E (D.LastPathIndex z j)} {u' : stdLevel D.E (D.LastPathIndex z (j + 1))}\n    (hu : g (z, j, D.m) = (gridModulus ϑ).reductionGL u)\n    (hu' : g (z, j + 1, D.m) = (gridModulus ϑ).reductionGL u') (S : EdgeTuple ϑ) :\n    (lastPathKernel ϑ z j).ω (u.val, u'.val)\n        (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))\n          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)\n          (Pi.single (tupleAction g S (rowEdge z j D.m)) 1)) =\n      edgeCharProd g {rowEdge z j D.m} •\n        vacuumDatum (stdSpace D.E (D.LastPathIndex z j))\n          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)\n          (Pi.single (S (rowEdge z j D.m)) 1)",
+  "available": [
+   "lastPathKernel_omega_lastPathEdgeDatum_step1",
+   "lastPathKernel_omega_lastPathEdgeDatum_step2",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1_r3_1_r4_1_r5_1",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1_r3_1_r4_1_r5_2_r6_1",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1_r3_1_r4_1_r5_2",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1_r3_1_r4_1_r5_3_r8_4",
+   "lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_2"
+  ],
+  "chosen_hash": "66cadee6e94383fe4074f169aae559ce6c9210d2f6df60930e2600f092e17787",
+  "candidates": [
+   {
+    "seed": "lastPathKernel_omega_lastPathEdgeDatum_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "66cadee6e94383fe4074f169aae559ce6c9210d2f6df60930e2600f092e17787"
+   },
+   {
+    "seed": "lastPathKernel_omega_lastPathEdgeDatum_p1_step2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "ce84e8a4ba92c6340380b056eda2669f4c90091563653b0b7691018b6dde5d22"
+   },
+   {
+    "seed": "lastPathKernel_omega_lastPathEdgeDatum_p2_step2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "db63c2af7c21aed5ffad7470d008ab093b16349636374c35855749f8404e93bb"
+   }
+  ],
+  "tree_sha256": "ea6b7467f3db76494bf6ae01085d6dd304842ff977bcc71e4bb2bd8bd24c3802"
+ },
+ {
+  "tid": 1,
+  "role": "novel",
+  "gap": "dualHook_mul_exp_le_p2_step6",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "lemma dualHook_mul_exp_le_p2_step6 :\n    Real.log (D.dualHook : ℝ) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤\n      D.x ^ 201 * D.b ^ 2",
+  "available": [
+   "dualHook_mul_exp_le_p2_step1",
+   "dualHook_mul_exp_le_p2_step4",
+   "dualHook_mul_exp_le_p2_step5"
+  ],
+  "chosen_hash": "89ed1caf25798c617a31c405bb55cd1723eea9ccd00de39c7d94b2065e67d870",
+  "candidates": [
+   {
+    "seed": "dualHook_mul_exp_le_p2_step6",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "89ed1caf25798c617a31c405bb55cd1723eea9ccd00de39c7d94b2065e67d870"
+   }
+  ],
+  "tree_sha256": "cadcb125528fb989afb5dff24ead97732ee20bf01a8e45521df9f272f748da1a"
+ },
+ {
+  "tid": 2,
+  "role": "novel",
+  "gap": "exists_conj_modKernel_leftPair_eq_p2_step6",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "/-- The reversal of the theta kernel of a left pair, with the constant split into a phase\n`u : Circle` and the Fourier normalisation `(√(card R)) ^ (-k)` for a fixed `k`. -/\nlemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :\n    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,\n      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))\n          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))\n          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),\n        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))\n            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))\n            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))\n            (triangleModulus false ϑ) Ψ Φ g h) =\n          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *\n            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)\n            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))\n            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)\n            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)\n              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h\n                (g * (1, D.reversalScalar false ϑ n))",
+  "available": [
+   "exists_conj_modKernel_leftPair_eq_p2_step2",
+   "exists_conj_modKernel_leftPair_eq_p2_step3",
+   "exists_conj_modKernel_leftPair_eq_p2_step4",
+   "exists_conj_modKernel_leftPair_eq_p2_step5"
+  ],
+  "chosen_hash": "a52d67f47372416602be27a786e2285249f144a5f48a5f5bf8efc7930e1d3529",
+  "candidates": [
+   {
+    "seed": "exists_conj_modKernel_leftPair_eq_p2_step6",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "a52d67f47372416602be27a786e2285249f144a5f48a5f5bf8efc7930e1d3529"
+   },
+   {
+    "seed": "exists_conj_modKernel_leftPair_eq_p1_step3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "d54dd46f008197c541954eaa0ae2cd8247ddc03a081a8a40e7611c241da182af"
+   },
+   {
+    "seed": "exists_conj_modKernel_leftPair_eq_step4",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "fccc6bc034fdc883490655ad367239125d8fee86198b50f226888a5d0c2d7918"
+   }
+  ],
+  "tree_sha256": "5e40de6b555cb39e7b603fbc6b2cbfc1af846e294373ce096cac21f364dd84d6"
+ },
+ {
+  "tid": 4,
+  "role": "novel",
+  "gap": "exists_equalRankThetaRatio_add_plane_step5_r1_2",
+  "routes": [
+   "p0"
+  ],
+  "direct": [],
+  "stmt": "/-- The core, with squared norms only: the lifted vector has squared theta integral\n`C L_*(d + 1) / L_*(d)` times that of `v`, where `rk W = 2 d`. -/\nlemma exists_equalRankThetaRatio_add_plane_step5_r1_2 {W : Space E n s} (μ : InfinitePlace E → ℤ)\n    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}\n    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)\n    {v : PairFock E s s} (hv : IsSchwartzVector v) :\n    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,\n      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =\n        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *\n          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2",
+  "available": [
+   "exists_equalRankThetaRatio_add_plane_step1",
+   "exists_equalRankThetaRatio_add_plane_step2",
+   "exists_equalRankThetaRatio_add_plane_step3",
+   "exists_equalRankThetaRatio_add_plane_step4",
+   "exists_equalRankThetaRatio_add_plane_step5_r1_1"
+  ],
+  "chosen_hash": "2246120ba4ccde8109a88b8ede77fa0dce268592ad4ec7dcb4c5c58dd17f8df4",
+  "candidates": [
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_step5_r1_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "2246120ba4ccde8109a88b8ede77fa0dce268592ad4ec7dcb4c5c58dd17f8df4"
+   },
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_p1_step1_r1_2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "5c9824406a837f327437257ff9c55a8f20ad5dcc21e4a673cbb916c76ed47c60"
+   },
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_p2_step2_r1_2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "6ba0e1353149d66563876c545fab325ab867943a6686a315cf876587700a7331"
+   },
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_step5",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "8b4d59b6a657bf578e1421033ea7d892a2e5850a67607e2e0641dfd5d786c3c0"
+   },
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_p2_step2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "c9cffa839d94de2e1e4822801ae6ddab3f95b6e5972d4da6715f13937f9691d8"
+   },
+   {
+    "seed": "exists_equalRankThetaRatio_add_plane_p1_step1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "e439ce06cd961e93d07ec337336bc5befba6bf1c13a0d7db63ff2cdc41bcb62d"
+   }
+  ],
+  "tree_sha256": "15e91be74e933099efbdf43c4afaf650370b2549517b82ab0beea8f1a2954fab"
+ },
+ {
+  "tid": 5,
+  "role": "novel",
+  "gap": "map_transposedChain_le_gridLevelForms_p2_step4",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "lemma map_transposedChain_le_gridLevelForms_p2_step4 (ϑ : D.MFoldTwist) (hpos : 0 < D.m) :\n    LinearMap.range (D.transposedChain 1 true 0) ≤ D.gridLevelForms 0",
+  "available": [
+   "map_transposedChain_le_gridLevelForms_p2_step1"
+  ],
+  "chosen_hash": "0b094191922c81dd07090206a4eb115f159dd9a058d219a0fc36350a820b6c18",
+  "candidates": [
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_p2_step4",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "0b094191922c81dd07090206a4eb115f159dd9a058d219a0fc36350a820b6c18"
+   },
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_p1_step5",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "1b50826cbfd9f3542ce5e06ec8830c90d5dffb0a4a6b5084f4b6eb06c62538c4"
+   },
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_p1_step2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "2b18ce3f5adf862be5753e851b5b97ecd83ad81153b53acdb1542de0e527ff32"
+   },
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_p2_step3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "8585f40a4d94390bc2f4bff811c85c73f88ac0765d705340b130c6749fddb773"
+   },
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_p1_step3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "9c04b0db10fa13b92b0e69ce3b83ef9e0e626c8b262291cec722cbf6703a1136"
+   },
+   {
+    "seed": "map_transposedChain_le_gridLevelForms_step1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "b331c3e5c35287d524c65860fcf75968c3bfb5231e1f34705d8bd80f16e50b0f"
+   }
+  ],
+  "tree_sha256": "7b52eb8a95fd30a94f4708c431db6f680b524cce8d9fabc5fcd087ad5722dc2c"
+ },
+ {
+  "tid": 6,
+  "role": "calibration",
+  "gap": "neg_mem_flipSpace_Gamma_iff_step2",
+  "routes": [
+   "p0"
+  ],
+  "direct": [],
+  "stmt": "/-- Membership in the rational points of `flipSpace U` is the same as membership in those of\n`U.neg`. -/\nlemma neg_mem_flipSpace_Gamma_iff_step2 (U : Space E b u) (h : G E (-u)) :\n    h ∈ (flipSpace U).Γ ↔ h ∈ U.neg.Γ",
+  "available": [
+   "neg_mem_flipSpace_Gamma_iff_step1",
+   "neg_mem_flipSpace_Gamma_iff_step2_r1_1",
+   "neg_mem_flipSpace_Gamma_iff_step2_r1_2",
+   "neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1",
+   "neg_mem_flipSpace_Gamma_iff_step2_r1_4"
+  ],
+  "chosen_hash": "0883f7b5269bdba7d1ccc95745f2b273f669f2e0ca6810d06bf7806a5dbd47c4",
+  "candidates": [
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_step2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "0883f7b5269bdba7d1ccc95745f2b273f669f2e0ca6810d06bf7806a5dbd47c4"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_2_r5_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "19895b01f3f78fdaac54e5dd07abeba9496f5214411d556d887c087a7672b399"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p1_step5",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "2062fa29ef5c34fbfdea539343d2b1c2886bedc2a6e1dfa9e0818b16645c4374"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p1_step4",
+    "routes": [
+     "p1",
+     "r1"
+    ],
+    "direct": [
+     "r1"
+    ],
+    "hash": "29a581d7c7a5a9a0a28e7fe5e8cf4a28c2eb3991fe2c04cab912306a500b1d51"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p2_step3_r3_3_r5_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "376787d3a6b92293c21449951b30afc5825e60721e76d06e8b2b663a53e53be1"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "38a73fa265fc3e0061465c3ad65676011be16b0003bd663427a79ececca797ba"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p1_step4_r1_1_r3_2",
+    "routes": [
+     "p1",
+     "r1",
+     "r8"
+    ],
+    "direct": [
+     "r8"
+    ],
+    "hash": "422751b836eb495ba2ef2c3d0a6b35989328e54a3f3dce4809dc0c2fd0a92ca3"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p1_step4_r1_1_r3_2_r8_1",
+    "routes": [
+     "p1",
+     "r1",
+     "r8"
+    ],
+    "direct": [],
+    "hash": "47d5cee87337ddca629476b39642aaefb93208a29e2ab474dc0cef018e3e1db6"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p2_step3_r3_3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "47ed258d599135e43056ac1de462f0c37ced1354e3733f3c1c712a6a79bcfd38"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p2_step4",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "59a5d6033cefda7f0e1695b47f3c266da09eaa5b9fe0a4f3b79c234a7499c113"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_step2_r1_3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "a36241412dbed2e0c70dd5345d7abc0ccb9a06e413e88f1873ed719c384afdbf"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_route9_1",
+    "routes": [
+     "r9"
+    ],
+    "direct": [
+     "r9"
+    ],
+    "hash": "c1d21488ca67816ade2996390870ed56018b164cc89867f50266e75e2c88975a"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p1_step4_r1_1",
+    "routes": [
+     "p1",
+     "r1"
+    ],
+    "direct": [],
+    "hash": "c73d2714a7b74f2e8a7d404b6a55749b73a08476dbd62ff77f80e5fa820e7e2a"
+   },
+   {
+    "seed": "neg_mem_flipSpace_Gamma_iff_p2_step3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "ede92d075234c5488c40a682678d8ef79d825663563943b3af9def7ccd12417c"
+   }
+  ],
+  "tree_sha256": "f1b9e7ea91d985204ad17c50c27ef248ac9b977541d5bd0bc34669a5d1735b74"
+ },
+ {
+  "tid": 7,
+  "role": "novel",
+  "gap": "integral_thetaOnRealData_eq_zero_step4",
+  "routes": [
+   "p0",
+   "r1"
+  ],
+  "direct": [
+   "p0",
+   "r1"
+  ],
+  "stmt": "/-- Density: for fixed `g`, `y`, the `l`-integral of the theta series with finite datum\n`f ⊗ χ⁻¹(det)` is a continuous linear functional of the Schwartz vector `w` for `(W, V ⊕ W)`\n(the zero terms of `stdColDatum` vanish, so the integrand decays rapidly), and box products of\nSchwartz vectors span a dense subspace; so vanishing on box products gives vanishing at `w`. -/\nlemma integral_thetaOnRealData_eq_zero_step4 (W : Space E n s) {μ : InfinitePlace E → ℤ}\n    (𝔠 : SplitTameChar E μ) {r : Type} [Fintype r] [DecidableEq r] {t : r → ℤˣ}\n    (V : Space E r t) (β : AutChar E) (f : 𝒮 (W.hom V)) (x : Matrix r n (𝔸 E)) (g : G E s)\n    (y : G E t)\n    (h_box : ∀ φ : PairFock E s t, IsSchwartzVector φ → ∀ v : PairFock E s s,\n      IsSchwartzVector v →\n      ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)\n          (rankTwist 𝔠.character⁻¹ n * β)\n          (boxProd (homSigns_sum_target signs_comp_refl) f\n            (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))\n          (Matrix.fromRows x 0) (g, G.sum (y, l))\n          (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v)\n          ∂W.quotMeasure = 0)\n    {w : PairFock E s (Sum.elim t s)} (hw : IsSchwartzVector w) :\n    ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)\n        (rankTwist 𝔠.character⁻¹ n * β)\n        (boxProd (homSigns_sum_target signs_comp_refl) f\n          (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))\n        (Matrix.fromRows x 0) (g, G.sum (y, l)) w ∂W.quotMeasure = 0",
+  "available": [
+   "integral_thetaOnRealData_eq_zero_step1",
+   "integral_thetaOnRealData_eq_zero_step2",
+   "integral_thetaOnRealData_eq_zero_step3",
+   "integral_thetaOnRealData_eq_zero_step4_r3_1_r4_1_r5_1",
+   "integral_thetaOnRealData_eq_zero_step4_r3_1_r4_3"
+  ],
+  "chosen_hash": "2c5e0f1dca3869f95d816ab16c00e5c649b36668cc2f2de77aababb8845fb036",
+  "candidates": [
+   {
+    "seed": "integral_thetaOnRealData_eq_zero_step4",
+    "routes": [
+     "p0",
+     "r1"
+    ],
+    "direct": [
+     "p0",
+     "r1"
+    ],
+    "hash": "2c5e0f1dca3869f95d816ab16c00e5c649b36668cc2f2de77aababb8845fb036"
+   },
+   {
+    "seed": "integral_thetaOnRealData_eq_zero_route7_1",
+    "routes": [
+     "r7"
+    ],
+    "direct": [
+     "r7"
+    ],
+    "hash": "9bf9f7b9fdfa19f40d09dde0ec44f9603947ec3d7ef3dfac0aa7af8e2c3438cd"
+   },
+   {
+    "seed": "integral_thetaOnRealData_eq_zero_route2_1",
+    "routes": [
+     "r2"
+    ],
+    "direct": [
+     "r2"
+    ],
+    "hash": "b682d88673d1782626e7ff06044d90b844371d66927d5b69753bf0acf2e13934"
+   },
+   {
+    "seed": "integral_thetaOnRealData_eq_zero_route6_1",
+    "routes": [
+     "r6"
+    ],
+    "direct": [
+     "r6"
+    ],
+    "hash": "effc236e964789cb469687e9b4afab59a4e20ae8d700121a9cd68843aec1ac7f"
+   }
+  ],
+  "tree_sha256": "3e1fe731e79368be1a1381a04ac7e96e6d7f6336c37a3d45d72d61ae8f663008"
+ },
+ {
+  "tid": 8,
+  "role": "novel",
+  "gap": "exchange_of_matches_p2_step5",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "lemma exchange_of_matches_p2_step5 (W : Space E n s) (V : Space E r t) (h_even : 2 ∣ card n)\n    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (v : PairFock E s t)\n    (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ) (g : G E s) :\n    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) 1 (localDatum W V v Φ 𝔠.readsAt) g =\n      (rankTwist 𝔠.character⁻¹ n).val g.det * thetaLarge W V 𝔠 v Φ g",
+  "available": [
+   "exchange_of_matches_p2_step1",
+   "exchange_of_matches_p2_step2",
+   "exchange_of_matches_p2_step3",
+   "exchange_of_matches_p2_step4"
+  ],
+  "chosen_hash": "08e96385f2f0758af2045df5e9ddcdbc280ba23e01ca0da0a442329ef62e57dd",
+  "candidates": [
+   {
+    "seed": "exchange_of_matches_p2_step5",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "08e96385f2f0758af2045df5e9ddcdbc280ba23e01ca0da0a442329ef62e57dd"
+   },
+   {
+    "seed": "exchange_of_matches_p1_step4",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "46f7f7b40ecf6b37802f0fddb9a152cc18175efa6f536156511b51a430ee59b7"
+   },
+   {
+    "seed": "exchange_of_matches_step5",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "7b19d4ce5cdd3db912db7761248a0dce112a107cbfe82ac2a4ae65f243eb8459"
+   },
+   {
+    "seed": "exchange_of_matches_p1_step4_r5_2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "816e512320ced2b6e5ccbc4485aac8d27933c125c23d2b27089b18385ca3bd7d"
+   }
+  ],
+  "tree_sha256": "82efac16939e52a8963f45c09a1a3f2a56b5c382dcf278d5c29509ed4d1f2c06"
+ },
+ {
+  "tid": 10,
+  "role": "novel",
+  "gap": "weylNormSq_lastPathConjDelta_le_p2_step4",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "/-- Dichotomy for the values of the delta form: off the class of `x` the value vanishes; on the\nclass of `x` (the level being small, the stabiliser is trivial) the value is a single rational\ntranslate of `v`, whose conjugates have the same squared Weyl norm as those of `v`. -/\nlemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)) :\n    (lastPathDelta ϑ x v).val.val g = 0 ∨\n      weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v)",
+  "available": [
+   "weylNormSq_lastPathConjDelta_le_p2_step1",
+   "weylNormSq_lastPathConjDelta_le_p2_step2",
+   "weylNormSq_lastPathConjDelta_le_p2_step3",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_1_r3_1",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_1",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_1_r5_1",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_1_r5_3",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_2_r5_1",
+   "weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_2_r5_3"
+  ],
+  "chosen_hash": "ab38b977c3a7fe2e80599206f9e12d834d05c4775c574fff0b0a7d083868c606",
+  "candidates": [
+   {
+    "seed": "weylNormSq_lastPathConjDelta_le_p2_step4",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "ab38b977c3a7fe2e80599206f9e12d834d05c4775c574fff0b0a7d083868c606"
+   }
+  ],
+  "tree_sha256": "b2cb9feb2311389c0d18d3ba68d789240d4e8f2d0824cd80dad001403ff4b30c"
+ },
+ {
+  "tid": 11,
+  "role": "exploratory",
+  "gap": "modTransposedLift_eq_sum_p1_step2",
+  "routes": [
+   "p1"
+  ],
+  "direct": [
+   "p1"
+  ],
+  "stmt": "/-- Evaluating at a fixed form `y`: the transposed lift of `y` is the value of a linear map\nin the datum `Ψ` (compose step 1 with `LinearMap.applyₗ y`). -/\nlemma modTransposedLift_eq_sum_p1_step2 (α : ∀ (M : Type) [Fintype M], AutChar E)\n    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)\n    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') :\n    ∃ L : (Matrix N' N 𝔪.ResidueRing → ℂ) →ₗ[ℂ] S.Form e,\n      ∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ, L Ψ = modTransposedLift S T α Φ Ψ e' e y",
+  "available": [],
+  "chosen_hash": "4ea16a291bc2501b236fe94301db0e6090b885fd71dcec6ffccdc366d2eed41a",
+  "candidates": [
+   {
+    "seed": "modTransposedLift_eq_sum_p1_step2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "4ea16a291bc2501b236fe94301db0e6090b885fd71dcec6ffccdc366d2eed41a"
+   },
+   {
+    "seed": "modTransposedLift_eq_sum_p2_step1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "71b8c01b1853f6ff3eb37e37904df36b5c706b3479f2dd3a7cc7300e50d33a9e"
+   }
+  ],
+  "tree_sha256": "ca4552caea3ca9cf6420ebda214e0d94283d9d717b9497227e6bac5069b6fece"
+ },
+ {
+  "tid": 12,
+  "role": "novel",
+  "gap": "thetaLarge_realPairWeil_p1_step1_r1_1_r4_2",
+  "routes": [
+   "p1"
+  ],
+  "direct": [],
+  "stmt": "lemma thetaLarge_realPairWeil_p1_step1_r1_1_r4_2 (μ : InfinitePlace E → ℤ)\n    (𝔠 : SplitTameChar E μ) (h : GInf E t) (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)\n    (g : G E s) (v : PairFock E s t) :\n    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)\n        (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) g =\n      thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)\n        (localDatum W V v Φ 𝔠.readsAt) g",
+  "available": [
+   "thetaLarge_realPairWeil_p1_step1_r1_1_r4_1",
+   "thetaLarge_realPairWeil_p1_step1_r1_1_r4_2_r6_2"
+  ],
+  "chosen_hash": "1b8520ac700cdc1b8d517f4fca734d65bdd1b273574db17e8d6b2458427e5543",
+  "candidates": [
+   {
+    "seed": "thetaLarge_realPairWeil_p1_step1_r1_1_r4_2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "1b8520ac700cdc1b8d517f4fca734d65bdd1b273574db17e8d6b2458427e5543"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_step1_r1_1_r4_2_r6_1_r7_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "27c30247208a03bfe45a1eefc168eb5ae6c87ce13d830b98bac1e08a2bbfb852"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_step1_r1_1_r4_2_r6_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "463e5baa81e682fd4480f6c7ae9a56cba6003edecd73e531c8ee8818c8ca606d"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_p1_step1_r1_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "550a25cb2cc10914cffd6e305bf9a71e6747061b3a47a1d53a7735c13016202b"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_p1_step1_r1_1_r4_2_r6_1_r7_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "58e216dbecb809037c7df7592528d5cb52dc3f99c6d5676988a53534005c05f5"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_step1_r1_1_r4_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "6ed008fc8147a649cd4ea87ddbd5c4a571a9300f8b20fd34f819b328069a62c3"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_step1_r1_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "86b6b251b1b4587277a7606d976db7186f529cc3eb8e4a094171641b1db93019"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_p1_step1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "c54f87a6e13a68a0157a85c99a856bc59c596e1b3ff0ddfe0221b8544a689009"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_p1_step1_r1_1_r4_2_r6_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "fc7f2216f13f55070b5c0eb16f0aa061103421066600b59d4423de3e3314a85f"
+   },
+   {
+    "seed": "thetaLarge_realPairWeil_step1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "fd55bda61f4c0ca5744225e24a5a9912c26eabe47bd3eec027b31f764e88c367"
+   }
+  ],
+  "tree_sha256": "467b1cf981fd5b3233519fbb120d75036eb86df87f07b659c1ceb94de127a0d8"
+ },
+ {
+  "tid": 14,
+  "role": "novel",
+  "gap": "apply_eq_zero_of_areMatched_p1_step4",
+  "routes": [
+   "p1"
+  ],
+  "direct": [
+   "p1"
+  ],
+  "stmt": "lemma apply_eq_zero_of_areMatched_p1_step4\n    {E : Type} [Field E] [CMType E] [H : WeilData E] {n a b m : Type}\n    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : a → ℤˣ} {r : m → ℤˣ}\n    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}\n    {X : Space E m r} {W₁ : Space E n s} {W : Space E a t}\n    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}\n    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}\n    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)\n    [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')\n    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)\n    (h_aut : IsAutFunction X\n      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))\n    (h_a : ∀ (Y : GL b (𝔸 E)) (k : GL b (𝔸f E)), k ∈ intGL b (Ô E) →\n      Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) * k ∈ U 1 →\n      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s),\n        D.centreCoeff (H.j • V'.J)\n          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))\n          (D.radicalElement c z * D.levi ((scaleIdele E • V'.x * Y : GL b (𝔸 E)), g)) = 0)\n    (h_b : ∀ T : Matrix b b E, IsUnit T → ¬RepresentedBy t' (T.map toAdele) →\n      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s),\n        D.centreCoeff (H.j • T)\n          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))\n          (D.radicalElement c z * D.levi (q, g)) = 0) :\n    ∀ T : Matrix b b E, Tᴴ = -T →\n      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →\n      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,\n        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =\n          0",
+  "available": [
+   "apply_eq_zero_of_areMatched_p1_step1",
+   "apply_eq_zero_of_areMatched_p1_step2",
+   "apply_eq_zero_of_areMatched_p1_step3",
+   "apply_eq_zero_of_areMatched_p1_step4_r6_2"
+  ],
+  "chosen_hash": "59f316a10947852b1c7afae4ce75cd3354ed184885e0f9bce966620b20efb9f2",
+  "candidates": [
+   {
+    "seed": "apply_eq_zero_of_areMatched_p1_step4",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "59f316a10947852b1c7afae4ce75cd3354ed184885e0f9bce966620b20efb9f2"
+   },
+   {
+    "seed": "apply_eq_zero_of_areMatched_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "b361905ad80d495328a8e38445aa607dd62cde76ea90388fe08bdbe4417775cd"
+   }
+  ],
+  "tree_sha256": "19b831a6da54dc529558eeece8b3e7d9c61198c8a453636a40a7d8d5986f8a03"
+ },
+ {
+  "tid": 15,
+  "role": "novel",
+  "gap": "thetaOnRealData_mul_real_p2_step3",
+  "routes": [
+   "p2",
+   "r2"
+  ],
+  "direct": [
+   "p2",
+   "r2"
+  ],
+  "stmt": "lemma thetaOnRealData_mul_real_p2_step3 (γ : AutChar E) (F : 𝒮 (W₁.hom V))\n    (x : Matrix a n (𝔸 E)) (g : G E s) (h : GInf E t) (u : Gf E a) (φ : PairFock E s t) :\n    thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((h, u) : G E t)) φ =\n      thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((1, u) : G E t))\n        (realPairWeil (fun τ : NumberField.InfinitePlace E ↦ card n / 2 - μ τ) 0 (1, h) φ)",
+  "available": [
+   "thetaOnRealData_mul_real_p2_step1",
+   "thetaOnRealData_mul_real_p2_step2",
+   "thetaOnRealData_mul_real_p2_step3_r6_1"
+  ],
+  "chosen_hash": "6e90934d5d30134dba7c4ba28092653ee70c94941069cdfb534b4989621866f8",
+  "candidates": [
+   {
+    "seed": "thetaOnRealData_mul_real_p2_step3",
+    "routes": [
+     "p2",
+     "r2"
+    ],
+    "direct": [
+     "p2",
+     "r2"
+    ],
+    "hash": "6e90934d5d30134dba7c4ba28092653ee70c94941069cdfb534b4989621866f8"
+   },
+   {
+    "seed": "thetaOnRealData_mul_real_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "8b2e2cb4f1f98e5161651f25d6bb1afe0073ffcd1f27ed4f6d4c0af6244c1c3d"
+   },
+   {
+    "seed": "thetaOnRealData_mul_real_p2_step3_r6_2",
+    "routes": [
+     "p2",
+     "r2",
+     "r7"
+    ],
+    "direct": [
+     "r7"
+    ],
+    "hash": "8d0b4861e1de10646a5576f73ff67964bf8470eea93c9505d68cad81d00633de"
+   },
+   {
+    "seed": "thetaOnRealData_mul_real_step3_r3_3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "914e2f00d42df077b64f17caa47963a457067313f34124be75b2cc8645e0cd10"
+   },
+   {
+    "seed": "thetaOnRealData_mul_real_step3_r3_3_r6_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "e3272501c999287dbad53a95d10bb5a62ebd88fc5e4f91ef3aaee53b96aceac7"
+   }
+  ],
+  "tree_sha256": "18f12d03b1f8689bae93becc96b302b55b293739dd8ffc94accb5280cdf9d126"
+ },
+ {
+  "tid": 17,
+  "role": "novel",
+  "gap": "isPeriodIdentity_step6",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "lemma isPeriodIdentity_step6 {t' : b → ℤˣ} {γ : Matrix b b ℂ → Matrix b b ℂ}\n    {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}\n    {σ : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}\n    (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}\n    (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁] (V' : Space E b t') {j : ℕ}\n    (hj : Fintype.card n = 2 * j) {μ : InfinitePlace E → ℕ}\n    (𝔠 : SplitTameChar E fun w : InfinitePlace E ↦ (μ w : ℤ)) {κ : ℂ} {v : PairFock E s t'}\n    {v₁ : PairFock E s s} (hv₁ : IsSchwartzVector v₁) {Φ : PairFock E r (t' ⊕ᵥ s)}\n    {Λ : PairFock E r t'}\n    (hγ₀ : γ (signMatrix t' : Matrix b b ℂ) = (signMatrix t' : Matrix b b ℂ)⁻¹)\n    (h_ev : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1,\n      σ (frameProjection (t' := t') (s := s) γ ∘ fun w : InfinitePlace E ↦\n        (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) ≠ 0)\n    (h_frame : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ,\n      σ (frameProjection (t' := t') (s := s) γ ∘ x) ≠ 0 → ∀ w : InfinitePlace E,\n      ∃ c : Matrix b b ℂ,\n        (k (frameProjection (t' := t') (s := s) γ (x w)) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *\n          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c = x w ∧\n        cᴴ * signMatrix t' * c = (x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w)\n    (hγ_supp : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,\n      γ ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w) = ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w)⁻¹)\n    (hdet : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,\n      ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w).det ≠ 0)\n    (hσ₀ : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ, 0 ≤ σ x)\n    (hσ₁ : σ (fun _ : InfinitePlace E ↦ (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) = 1)\n    (hΦ : ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ = exchangeSection σ k j μ κ v v₁\n      (frameProjection (t' := t') (s := s) γ ∘ atRealPlace x) (atRealPlace x))\n    (hΛ : ∀ x : Matrix b b (𝔸 E), realSlice D V' x Λ =\n      ((σ (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *\n        ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ (j + μ w)‖ ^ 2) • κ) • v) :\n    IsPeriodIdentity X D V' 𝔠 Φ Λ\n      (fun h : GInf E (t' ⊕ᵥ s) ↦ σ (frameProjection (t' := t') (s := s) γ ∘\n        fun w : InfinitePlace E ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *\n          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)))\n      (thetaLarge W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1)",
+  "available": [
+   "isPeriodIdentity_step1",
+   "isPeriodIdentity_step2",
+   "isPeriodIdentity_step3",
+   "isPeriodIdentity_step4",
+   "isPeriodIdentity_step5"
+  ],
+  "chosen_hash": "b03c5e93ca2a17ab265ad9a7d4fe5cc659d2cdeece3d4d9a31417f0df81517ca",
+  "candidates": [
+   {
+    "seed": "isPeriodIdentity_step6",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "b03c5e93ca2a17ab265ad9a7d4fe5cc659d2cdeece3d4d9a31417f0df81517ca"
+   },
+   {
+    "seed": "isPeriodIdentity_p1_step6",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "cdadaa3c15134e9c56de2fe174de92d4425291f6a992367780ed83580542f751"
+   }
+  ],
+  "tree_sha256": "7b80530e555861224dd955a7bfec3f8e2238d72ee0b52b61190c28940d05ec0f"
+ },
+ {
+  "tid": 18,
+  "role": "novel",
+  "gap": "gridSpace_subdiag_step3",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :\n    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,\n      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1)",
+  "available": [
+   "gridSpace_subdiag_step1",
+   "gridSpace_subdiag_step2",
+   "gridSpace_subdiag_step3_r2_1",
+   "gridSpace_subdiag_step3_r2_2_r4_4"
+  ],
+  "chosen_hash": "6411587a29893605343448031d723cca9dfb35c971b8a8f57dd237150b3fe45d",
+  "candidates": [
+   {
+    "seed": "gridSpace_subdiag_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "6411587a29893605343448031d723cca9dfb35c971b8a8f57dd237150b3fe45d"
+   },
+   {
+    "seed": "gridSpace_subdiag_p1_step3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "c6216b7740b51eb1abedea0e27125831e7abe189910c9b4b65dc9afe2286e1a0"
+   }
+  ],
+  "tree_sha256": "6bdfeaa66005d6b07ed0a832fb938e4ef8d7dec6e535d9e095ef7e24c03350ae"
+ },
+ {
+  "tid": 21,
+  "role": "novel",
+  "gap": "thetaOnRealData_boxProd_eq_mul_p2_step4",
+  "routes": [
+   "p2"
+  ],
+  "direct": [
+   "p2"
+  ],
+  "stmt": "lemma thetaOnRealData_boxProd_eq_mul_p2_step4 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}\n    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]\n    {W₁ : Space E n s} (V' : Space E b t') (α β : AutChar E) (f : 𝒮 (W₁.hom V'))\n    (F : 𝒮 (W₁.hom W₁)) (c : Matrix b n (𝔸 E)) (g : G E s) (u : G E t')\n    (φ : PairFock E s t') (v : PairFock E s s) (l : G E s) :\n    thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F)\n        (fromRows c (0 : Matrix n n (𝔸 E))) (g, G.sum (u, l))\n        (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) =\n      θ (W₁.hom (V'.sum W₁))\n        (boxProd (homSigns_sum_target signs_comp_refl)\n          (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) (integrated (W₁.hom V') φ f)))\n          (pairWeil W₁ W₁ α α (g, l) (integrated (W₁.hom W₁) v F)))",
+  "available": [
+   "thetaOnRealData_boxProd_eq_mul_p2_step1",
+   "thetaOnRealData_boxProd_eq_mul_p2_step3"
+  ],
+  "chosen_hash": "2834f76a83951e8c397c792db986c20245707091a4bfa04a2de4252d69b44ed9",
+  "candidates": [
+   {
+    "seed": "thetaOnRealData_boxProd_eq_mul_p2_step4",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "2834f76a83951e8c397c792db986c20245707091a4bfa04a2de4252d69b44ed9"
+   },
+   {
+    "seed": "thetaOnRealData_boxProd_eq_mul_p2_step2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "9b1415930de9281e527808d4c45bdb79cebc1748388e2e836da695e83325d55a"
+   }
+  ],
+  "tree_sha256": "abef76f943a65d377d09334d89e73c62464e10d19e0e6adf4481b4556150fc7f"
+ },
+ {
+  "tid": 22,
+  "role": "novel",
+  "gap": "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "/-- The local datum built from the row datum of an integral `z₀` is fixed by the finite point\n`(1, u)` for `u` in `stdLevel`, for the characters `rankTwist 𝔠.character⁻¹ m` and `γ`. -/\nlemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3 {σ : b ⊕ a ≃ m} {v : PairFock E r t}\n    {γ : AutChar E} {z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz₀ : IsIntMatrix O z₀)\n    {u : Gf E a} (hu : u ∈ stdLevel E a) :\n    pairWeil X V (rankTwist 𝔠.character⁻¹ m) γ (1, (1, u))\n        (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) =\n      localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt",
+  "available": [
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step2",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1_r5_1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1_r5_2_r6_1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1_r5_2_r6_2",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1_r5_2_r6_3",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1_r5_2",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_1",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_2",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_3",
+   "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1"
+  ],
+  "chosen_hash": "0ae707dc8cd258d6e2b65ad715f2218b31317f8ad1b4fd5a9f228bfcc17eee95",
+  "candidates": [
+   {
+    "seed": "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "0ae707dc8cd258d6e2b65ad715f2218b31317f8ad1b4fd5a9f228bfcc17eee95"
+   }
+  ],
+  "tree_sha256": "d2444470673b62ae95ba8b25bc2ce51153019bd328ec4af7679d09b4f07fea78"
+ },
+ {
+  "tid": 24,
+  "role": "novel",
+  "gap": "pderiv_mem_multiSeriesRing_p1_step3",
+  "routes": [
+   "p1"
+  ],
+  "direct": [
+   "p1"
+  ],
+  "stmt": "lemma pderiv_mem_multiSeriesRing_p1_step3 [PrimeSevenModEight d]\n    {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]}\n    (hμ : ∀ (i : I) (x : X), ‖μ i x‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) (x : X) :\n    ∃ D : I → MvPowerSeries X ℂ_[p],\n      (∀ i : I, D i ∈ C.multiSeriesRing μ) ∧ pderiv x H = ∑ i : I, μ i x • D i",
+  "available": [
+   "pderiv_mem_multiSeriesRing_p1_step1",
+   "pderiv_mem_multiSeriesRing_p1_step2",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_1_r3_1",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_1_r3_2",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_1",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_1",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_2",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1_r6_3",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_1",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_1",
+   "pderiv_mem_multiSeriesRing_p1_step3_r1_2_r4_1_r5_2_r7_2"
+  ],
+  "chosen_hash": "3b9c03d12756b12e4a94fdda2770b2dc6d02137b7ccef11db9e1c495d37b56a5",
+  "candidates": [
+   {
+    "seed": "pderiv_mem_multiSeriesRing_p1_step3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "3b9c03d12756b12e4a94fdda2770b2dc6d02137b7ccef11db9e1c495d37b56a5"
+   },
+   {
+    "seed": "pderiv_mem_multiSeriesRing_step4",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "b09061bce5f7ee628161292d0f914c4fefc1d245e319d5a0b773e2c224c61e1c"
+   }
+  ],
+  "tree_sha256": "411e8e73e7210b1d22fdbb622d8a93eec1c55114af70d6e01ade77fcb04b5c0c"
+ },
+ {
+  "tid": 26,
+  "role": "novel",
+  "gap": "exists_negLogTheta_frobenius_congruence_step5",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "/-- Given the Frobenius congruence for `θ`, integrality of the coefficients below `q_p`\nsuffices for `π_p⁻¹ (q_p g(z) - g(π_p z))` to lie in `𝒪[[y]]`. -/\nlemma exists_negLogTheta_frobenius_congruence_step5 (C : CMLattice d) (hp : chiK d p ≠ 1)\n    (H : ℂ_[p]⟦X⟧) (hH : H ∈ C.integralSeriesRing)\n    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =\n      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H))\n    (hcoeff : ∀ n, n < primeNorm d p →\n      ‖coeff n ((ιₚ (piPrime d p))⁻¹ •\n        ((primeNorm d p : ℂ_[p]) • C.negLogTheta -\n          rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1) :\n    (ιₚ (piPrime d p))⁻¹ •\n      ((primeNorm d p : ℂ_[p]) • C.negLogTheta -\n        rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing",
+  "available": [
+   "exists_negLogTheta_frobenius_congruence_step1",
+   "exists_negLogTheta_frobenius_congruence_step2",
+   "exists_negLogTheta_frobenius_congruence_step3",
+   "exists_negLogTheta_frobenius_congruence_step4",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_1_r3_2_r4_2_r6_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_2",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_1",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_2",
+   "exists_negLogTheta_frobenius_congruence_step5_r1_3_r2_3"
+  ],
+  "chosen_hash": "5d8c073ca1f43e22e600ac80445dc7517db84455cba543bf740a49d91008bb0b",
+  "candidates": [
+   {
+    "seed": "exists_negLogTheta_frobenius_congruence_step5",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "5d8c073ca1f43e22e600ac80445dc7517db84455cba543bf740a49d91008bb0b"
+   },
+   {
+    "seed": "exists_negLogTheta_frobenius_congruence_p1_step4",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "ad72944706e5b31b2afc027b4820e70583d39caf8cd7829195444b799f61517e"
+   },
+   {
+    "seed": "exists_negLogTheta_frobenius_congruence_p2_step3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "afa77dab888a0ad065102b7ba64b07b90bba5529d80ae6967533dc41348d1e24"
+   }
+  ],
+  "tree_sha256": "aa44e40e4ce11682d984379d1b52ee00fadb3a599c3be5feb4fdbadf70dfbd2d"
+ },
+ {
+  "tid": 29,
+  "role": "novel",
+  "gap": "resolutionLinearForm_realImage_p2_step2",
+  "routes": [
+   "p2"
+  ],
+  "direct": [],
+  "stmt": "/-- The entry of `realImage γ` at `(τ, k)`, divided by the scale `areaScale`, is `Φ τ (γ k)`. -/\nlemma resolutionLinearForm_realImage_p2_step2 {P : Parameters} {s : ℕ} {n : Type}\n    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :\n    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) / (P.areaScale : ℂ) = Φ τ (γ k)",
+  "available": [
+   "resolutionLinearForm_realImage_p2_step1"
+  ],
+  "chosen_hash": "0459636ac0577bb8e40fbb08c70e7a860558ed16650fe0a079f352a602555994",
+  "candidates": [
+   {
+    "seed": "resolutionLinearForm_realImage_p2_step2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "0459636ac0577bb8e40fbb08c70e7a860558ed16650fe0a079f352a602555994"
+   },
+   {
+    "seed": "resolutionLinearForm_realImage_p1_step1_r1_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "3e47d33df5304d1652be0e990658ad4fe4f70a07d9afd22dd3fa47a6e3030fff"
+   },
+   {
+    "seed": "resolutionLinearForm_realImage_p2_step3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "6c71379a595de5491b920283e1fd90ab5fc8957c3495e7472848bce5ef09a703"
+   },
+   {
+    "seed": "resolutionLinearForm_realImage_p1_step1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "99a672dc5e80f64476b005fdb6c7c3f011bda6560c9e604f9175795e9c92db44"
+   },
+   {
+    "seed": "resolutionLinearForm_realImage_step2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "d617a8a33198d05e73bb6334be5d3b9b0f62165d0b67b0f6d23ef041e94625d9"
+   },
+   {
+    "seed": "resolutionLinearForm_realImage_p2_step2_r1_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "e1264474abfb7414a7a6ad8c1c06c3b70fed96341c66bb26b10d64186e4d54df"
+   }
+  ],
+  "tree_sha256": "7a54689924ec38746c5841568268997bcd9d117af9eaf589234a1c1c0858cbc9"
+ },
+ {
+  "tid": 30,
+  "role": "novel",
+  "gap": "norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3",
+  "routes": [
+   "r7"
+  ],
+  "direct": [
+   "r7"
+  ],
+  "stmt": "lemma norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3 (hp : chiK d p ≠ 1) {k : ℕ}\n    (hk : k + 2 < primeNorm d p) :\n    ‖coeff k (derivativeFun (derivativeFun C.negLogTheta))‖ ≤ 1",
+  "available": [
+   "norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step2"
+  ],
+  "chosen_hash": "2d8b3e910a83186e70c1315eb66f0106ec4579c6fd23dc35f04664a17fc649ee",
+  "candidates": [
+   {
+    "seed": "norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3",
+    "routes": [
+     "r7"
+    ],
+    "direct": [
+     "r7"
+    ],
+    "hash": "2d8b3e910a83186e70c1315eb66f0106ec4579c6fd23dc35f04664a17fc649ee"
+   },
+   {
+    "seed": "norm_piPrime_mul_coeff_negLogTheta_le_one_step3",
+    "routes": [
+     "p0",
+     "r6"
+    ],
+    "direct": [
+     "p0",
+     "r6"
+    ],
+    "hash": "5daec14f3056c38eb7a249c050ee3b5c1bae85225f585966c39b0b1454c25384"
+   }
+  ],
+  "tree_sha256": "5dbdf51fdee6208c7e8a1193717d30ea1386c1ef654f3dec123f792fb034330a"
+ },
+ {
+  "tid": 31,
+  "role": "exploratory",
+  "gap": "apply_Phi_eq_Phi_placePerm_route5_1",
+  "routes": [
+   "r5"
+  ],
+  "direct": [
+   "r5"
+  ],
+  "stmt": "/-- The group law on places: the place of `Φ w ∘ τ` is `w * v` when `Φ v = Φ 1 ∘ τ`. -/\nlemma apply_Phi_eq_Phi_placePerm_route5_1 {P : Parameters} {s : ℕ} (w v : P.Φ s)\n    (τ : P.E s →ₐ[P.K] P.E s) (hτ : Φ v = (Φ (1 : P.Φ s)).comp (τ : P.E s →+* P.E s)) :\n    (NumberField.InfinitePlace.mk ((Φ w).comp (τ : P.E s →+* P.E s)) : P.Φ s) = w * v",
+  "available": [
+   "apply_Phi_eq_Phi_placePerm_step1",
+   "apply_Phi_eq_Phi_placePerm_step2",
+   "apply_Phi_eq_Phi_placePerm_step3",
+   "apply_Phi_eq_Phi_placePerm_step4",
+   "apply_Phi_eq_Phi_placePerm_step6",
+   "apply_Phi_eq_Phi_placePerm_p1_step1",
+   "apply_Phi_eq_Phi_placePerm_p1_step2",
+   "apply_Phi_eq_Phi_placePerm_p1_step3",
+   "apply_Phi_eq_Phi_placePerm_p1_step4",
+   "apply_Phi_eq_Phi_placePerm_p1_step5",
+   "apply_Phi_eq_Phi_placePerm_p2_step1",
+   "apply_Phi_eq_Phi_placePerm_p2_step2",
+   "apply_Phi_eq_Phi_placePerm_p2_step3",
+   "apply_Phi_eq_Phi_placePerm_p2_step5"
+  ],
+  "chosen_hash": "240150df43999a5d8e938bf117471ce8c3b10e6b543039ae763904f95af4bf55",
+  "candidates": [
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_route5_1",
+    "routes": [
+     "r5"
+    ],
+    "direct": [
+     "r5"
+    ],
+    "hash": "240150df43999a5d8e938bf117471ce8c3b10e6b543039ae763904f95af4bf55"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_route6_1",
+    "routes": [
+     "r6"
+    ],
+    "direct": [
+     "r6"
+    ],
+    "hash": "25ed791dbb7df54d6a04ad38a856f0dc6bc5cf057480e0892cae2fffab8ee494"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_step5",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "2fb8c8d2446ec09e710777661cd986aabbfdf9cdd12f25918907faaabe6ebda0"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6_r2_2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "4cc81b8240d72e03d6ff30c7a571b66048ecddcf6165c625cc0bd614f8122a31"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6_r2_2_r5_1_r6_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "80968ead05fbb6c084ea8840d112c6d24dc893dd28649e22ba0d7294d09b60ff"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6_r2_2_r5_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "8573af6614d6ada172386217995ab1fd0374b36ee76ac3b4e4ce3858b589cd3f"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "b766895bbf03c66ebb0944c8b0aa1b8043f8110bdd9ed55155a9e3b9f9e51070"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_step5_r8_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "ca121b37cfeea8a6194e8d5d575799be14e4372c4aa1bb3942ef7769c306bf29"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6_r2_2_r5_1_r6_1_r7_1_r8_2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "ca94895a26df533edb1ce951948bbe4636d17484627cb3dc584d351915acf083"
+   },
+   {
+    "seed": "apply_Phi_eq_Phi_placePerm_p2_step6_r2_2_r5_1_r6_1_r7_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "e4b624ffcfdc42da850647a5e2e4b5f2be5d47f781ee0e28def443ab73aa343d"
+   }
+  ],
+  "tree_sha256": "7192057857c7a02d51020c6c20d78a4634298990028c3921d90b345d45db0679"
+ },
+ {
+  "tid": 36,
+  "role": "novel",
+  "gap": "normalizingAvatar_eq_of_isFrob_inv_p1_step2",
+  "routes": [
+   "p1",
+   "r1"
+  ],
+  "direct": [
+   "r1"
+  ],
+  "stmt": "lemma normalizingAvatar_eq_of_isFrob_inv_p1_step2 {O : DescentPair D.E r n} {w : FinPlace D.E}\n    {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal) (d : ℕ) {s : AbsGal D}\n    (hs : IsFrob A (w.q ^ d) s⁻¹) :\n    (normalizingAvatar (ℓ := ℓ) O s⁻¹ : PadicAlgCl ℓ) =\n      (ιℓ (O.charW.frobValue r w) ^ d : PadicAlgCl ℓ)",
+  "available": [
+   "normalizingAvatar_eq_of_isFrob_inv_p1_step1",
+   "normalizingAvatar_eq_of_isFrob_inv_p1_step2_r1_2_r3_1_r4_1_r5_1_r6_1",
+   "normalizingAvatar_eq_of_isFrob_inv_p1_step2_r1_2_r3_1_r4_1_r5_2"
+  ],
+  "chosen_hash": "0effc316b458c7ab669cdddf31cb2674e5507585f708483f072158f2d705a154",
+  "candidates": [
+   {
+    "seed": "normalizingAvatar_eq_of_isFrob_inv_p1_step2",
+    "routes": [
+     "p1",
+     "r1"
+    ],
+    "direct": [
+     "r1"
+    ],
+    "hash": "0effc316b458c7ab669cdddf31cb2674e5507585f708483f072158f2d705a154"
+   },
+   {
+    "seed": "normalizingAvatar_eq_of_isFrob_inv_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "2017751be533534827348b11ac3860ca7b1c269af4bc7cea495d270016bfc68c"
+   },
+   {
+    "seed": "normalizingAvatar_eq_of_isFrob_inv_p2_step3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "3fac9ee3c2ff4f7360a5a08d20b5191bbc775ee76c4c67eb77e85752c7f76edd"
+   },
+   {
+    "seed": "normalizingAvatar_eq_of_isFrob_inv_p1_step4",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "935b2517e9d70d0da31de1c6306816f53892e378839f89f914964d40fce6d353"
+   }
+  ],
+  "tree_sha256": "17d9f5ec1708bba0a69fa1a0c5d8842fd1fc512f26916f9b2e7264bad3b035b8"
+ },
+ {
+  "tid": 37,
+  "role": "novel",
+  "gap": "notMem_bPlaces_of_short_arc_step3",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}\n    {y y₁ : P.Φ D.towerExp}\n    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)\n    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)\n    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)\n    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)\n    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)\n    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →\n      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)\n    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →\n      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)\n    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :\n    False",
+  "available": [
+   "notMem_bPlaces_of_short_arc_step1",
+   "notMem_bPlaces_of_short_arc_step2",
+   "notMem_bPlaces_of_short_arc_step3_r2_1_r3_1",
+   "notMem_bPlaces_of_short_arc_step3_r2_1_r3_2",
+   "notMem_bPlaces_of_short_arc_step3_r2_1",
+   "notMem_bPlaces_of_short_arc_step3_r2_2",
+   "notMem_bPlaces_of_short_arc_step3_r2_3_r5_1_r6_1"
+  ],
+  "chosen_hash": "005d2b2c1e1596ae276da76edd46dbefc6ccabb6aad662a2d93d44a0ef6d6d2c",
+  "candidates": [
+   {
+    "seed": "notMem_bPlaces_of_short_arc_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "005d2b2c1e1596ae276da76edd46dbefc6ccabb6aad662a2d93d44a0ef6d6d2c"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_step3_r2_3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "13ecbcea5f8d4d35dee2a084d82407c19d9a2c2674400af38085587c577ef2b8"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p2_step6_r2_3_r5_1",
+    "routes": [
+     "p2",
+     "r7",
+     "r8",
+     "r9"
+    ],
+    "direct": [
+     "r7",
+     "r8",
+     "r9"
+    ],
+    "hash": "1eb72748d1602d0e2a49c775b65496211891aa11f902ce2250da944018dcdccc"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_step3_r2_3_r5_1_r6_2",
+    "routes": [
+     "p0",
+     "r5",
+     "r6"
+    ],
+    "direct": [],
+    "hash": "24442c451fc0929dcfeaf1e6ca45884337cbcd77e474f5c4d20a1999b479f9d8"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p2_step6",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "4dad2913acc9bc484192aa07b52e5784fc007cdfa7d7bc78d6790a5d21790744"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p2_step6_r2_3",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "65a589aaa97dda18ea2e9d918541c423b5762cf3201ff7f52943220d995323bf"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p2_step6_r2_3_r5_1_r6_2_r7_4",
+    "routes": [
+     "p2",
+     "r7",
+     "r8",
+     "r9"
+    ],
+    "direct": [],
+    "hash": "67ac09322183c967ce0a7a4db22327ac14982a730687234afaad7bebfc2daae3"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p1_step6_r2_3_r4_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "a2135544fda0e5161c6b8049b8c3002cc6543000198720c67b7bc15aee8699a8"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_step3_r2_3_r5_1",
+    "routes": [
+     "p0",
+     "r5",
+     "r6"
+    ],
+    "direct": [
+     "r5",
+     "r6"
+    ],
+    "hash": "a804de1fc419125d37080444db2cb21c4c86f215aa9e919e3d676381c7536ac8"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p1_step6_r2_3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "ba87df1d783d677a204130fc06c6fb633f1c13d87cf12d21d43cef5a6ad3a5ab"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p1_step6",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "e214d25890138ff6aa82749038e8e164e5c756e176549c9f32cecad23fa9951e"
+   },
+   {
+    "seed": "notMem_bPlaces_of_short_arc_p2_step6_r2_3_r5_1_r6_2",
+    "routes": [
+     "p2",
+     "r7",
+     "r8",
+     "r9"
+    ],
+    "direct": [],
+    "hash": "f56f064d946fabaf27ba1d94ca9e44ef97bad4fe7d1a5a8a0d6751064c279cd9"
+   }
+  ],
+  "tree_sha256": "503d3494ceed2ef33be12502f8ee5b56debf7f332654dfd869d0564da4721aa8"
+ },
+ {
+  "tid": 39,
+  "role": "novel",
+  "gap": "tamePart_eq_one_of_isChosen_step3",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "open New New.Selmer in\nlemma tamePart_eq_one_of_isChosen_step3 {P : Parameters} {D : Data P} (ϑ : D.TameChar)\n    {v : FinPlace D.E} (hv : D.IsChosen v) (hM : v ∈ placesAboveM D) :\n    ϑ.tamePart v = 1",
+  "available": [
+   "tamePart_eq_one_of_isChosen_step1",
+   "tamePart_eq_one_of_isChosen_step2",
+   "tamePart_eq_one_of_isChosen_step3_r1_1_r2_1",
+   "tamePart_eq_one_of_isChosen_step3_r1_2"
+  ],
+  "chosen_hash": "341ef2766bdbaa3bf9e8ad20d3394a8a78984e4a651acf524e9ee3c63eefbd04",
+  "candidates": [
+   {
+    "seed": "tamePart_eq_one_of_isChosen_step3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "341ef2766bdbaa3bf9e8ad20d3394a8a78984e4a651acf524e9ee3c63eefbd04"
+   },
+   {
+    "seed": "tamePart_eq_one_of_isChosen_route2_2",
+    "routes": [
+     "r2"
+    ],
+    "direct": [
+     "r2"
+    ],
+    "hash": "3b06b4525f4c16979b6fe2bd4f2ce4f43ed6de04d98e3bb382cb4d07dea737f0"
+   },
+   {
+    "seed": "tamePart_eq_one_of_isChosen_p2_step2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "72bde7da1893b370c55b030b0f0579f7816cf6fd23c3d1071843e4ab6dddbc40"
+   },
+   {
+    "seed": "tamePart_eq_one_of_isChosen_step3_r1_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "c9b68e5324d98a1ae3a4710f4a505cd288e1ed7bba4ca8fc897a9a150382f168"
+   },
+   {
+    "seed": "tamePart_eq_one_of_isChosen_step3_r1_1_r2_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "d7ce5b6933467d7952bc9f46b99b7cc3fc318e807299f6a0e1c80a6b67dfdd5b"
+   }
+  ],
+  "tree_sha256": "2f0588d890379204eccd79c8f76f3c711dc9bf551e0566ac50800b6e5797f7aa"
+ },
+ {
+  "tid": 41,
+  "role": "novel",
+  "gap": "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2",
+  "routes": [
+   "p0"
+  ],
+  "direct": [],
+  "stmt": "lemma avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2 (M : IntermediateField D.E Ω)\n    (hM : FiniteDimensional D.E M) (hG : IsGalois D.E M) (g : Gal(Ω/D.E)) :\n    {v : FinPlace D.E | ∃ x : FrobeniusDatum D.E, x.place = v ∧\n      g⁻¹ * x.frob ∈ M.fixingSubgroup}.Infinite",
+  "available": [
+   "avatar_conjGal_mul_avatar_step1",
+   "avatar_conjGal_mul_avatar_step2",
+   "avatar_conjGal_mul_avatar_step3",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_1",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_2",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_3_r6_1",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_3_r6_2",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_3_r6_3",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1_r4_3",
+   "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_1"
+  ],
+  "chosen_hash": "11fc2b4ab16dc4a192d0d56f2b3c759715f2e25db469010b7af55f42da567bc9",
+  "candidates": [
+   {
+    "seed": "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "11fc2b4ab16dc4a192d0d56f2b3c759715f2e25db469010b7af55f42da567bc9"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_step4",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "1ecd6185a20f87fbcf4b055f9fea92399f81a0f118ef018f4226f209d1a7540b"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_p1_step10",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "25dc404981c9ad607df0402a91f245b1676e871e39b003cd01e4769b38bad15a"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_p1_step10_r2_1",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "3f46d6f6ba913f4e4ca32b774fe7d7be024d4d1fd63fd1f0453af74c4f7d89e4"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_step4_r1_1_r2_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "72f0ebbf2c42bcdccea8980d34b9bd3ef04874885f089be58d074581609cc737"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_p1_step10_r2_1_r3_2",
+    "routes": [
+     "p1"
+    ],
+    "direct": [],
+    "hash": "b658da2c05bb66e4886f4d26b21eae5b3366e0cd96ebdfcb08814e42dede46a6"
+   },
+   {
+    "seed": "avatar_conjGal_mul_avatar_step4_r1_1",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "c2071d49722faca756e5e4f6b04dace50e6fcde5db9010e0c82fe9607388b168"
+   }
+  ],
+  "tree_sha256": "69023353cfb0630316f29df8292dffdbf9fbf5299298f341ed34cb324a719948"
+ },
+ {
+  "tid": 42,
+  "role": "novel",
+  "gap": "exists_norm_apply_eq_smul_p1_step3",
+  "routes": [
+   "p1"
+  ],
+  "direct": [
+   "p1"
+  ],
+  "stmt": "/-- Core, in distributed form: some integral operator `Ψ` has the sum of the translates of `Ψ y`\nequal to `c • y` for every form `y` of base level. -/\nlemma exists_norm_apply_eq_smul_p1_step3 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :\n    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →\n      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),\n        (D.residueRep Q g).val (Ψ.val y) = c • y",
+  "available": [
+   "exists_norm_apply_eq_smul_p1_step1",
+   "exists_norm_apply_eq_smul_p1_step2",
+   "exists_norm_apply_eq_smul_p1_step3_r1_1_r2_1",
+   "exists_norm_apply_eq_smul_p1_step3_r1_1_r2_2",
+   "exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3_r3_1_r5_1"
+  ],
+  "chosen_hash": "01cafbf414c25624ed222512a6ac494c259377c345f401481a1dd07916702709",
+  "candidates": [
+   {
+    "seed": "exists_norm_apply_eq_smul_p1_step3",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "01cafbf414c25624ed222512a6ac494c259377c345f401481a1dd07916702709"
+   },
+   {
+    "seed": "exists_norm_apply_eq_smul_p2_step3",
+    "routes": [
+     "p2",
+     "r4"
+    ],
+    "direct": [
+     "p2",
+     "r4"
+    ],
+    "hash": "14e849b7924b195b67914d07b0f44105d9c03e2aeef4d7ea8e442447d43fe9cb"
+   },
+   {
+    "seed": "exists_norm_apply_eq_smul_step2",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "6d742677f6b606d100c6bf578b960a023081a4d0959a24d168b78651d2d724fc"
+   }
+  ],
+  "tree_sha256": "0d47c58d6acefb591b8cc0eb9e6ec2f2bacff48b98cad62266c80523e0a0fae3"
+ },
+ {
+  "tid": 43,
+  "role": "novel",
+  "gap": "isRepOfType_of_hasProductLabel_step6",
+  "routes": [
+   "p0"
+  ],
+  "direct": [
+   "p0"
+  ],
+  "stmt": "lemma isRepOfType_of_hasProductLabel_step6 {O : DescentPair D.E r n} {ϑ : D.Twist}\n    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m}\n    {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}\n    (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}\n    {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}\n    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)\n    (h_spherical : ∀ v ∉ S \\ (placesDividing D.E ℓ ∪ placesAboveM D),\n      v ∉ (Set.range O.chosenPlace).conjClosure →\n        f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)\n    {t : Fin s → ℕ}\n    (h_prod : ∀ i : O.ChosenIndex,\n      HasProductLabel f (O.isConjApart_chosenPlace.star_ne i i)\n        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1 t)\n    [Nonempty m]\n    (h_dual : IsConjSelfDual (card m) R)\n    (h_card : card m = (card m - 1) + 1)\n    (h_fin : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) → IsFiniteTypeAt R A)\n    (h_jumps : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →\n      ∀ κ' : Weight D.E, HasJumpsAt R (conjPlace A) (jumps κ' (card m)) →\n        HasJumpsAt R A (jumps κ' (card m)))\n    (h_kill : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →\n      ∀ s' ∈ inertiaGroup Gal(Ω/D.E) (conjPlace A), ∀ Q : (PadicAlgCl ℓ)[X],\n        PolyKillsAt R (conjPlace A) s' Q → PolyKillsAt R A (conjGal s'⁻¹) Q) :\n    IsRepOfType O (card m) (jumps κ (card m))\n      (fun i : O.ChosenIndex ↦ c i * (X - 1) ^ (card m - card r)) S R",
+  "available": [
+   "isRepOfType_of_hasProductLabel_step1",
+   "isRepOfType_of_hasProductLabel_step2",
+   "isRepOfType_of_hasProductLabel_step3",
+   "isRepOfType_of_hasProductLabel_step4",
+   "isRepOfType_of_hasProductLabel_step5"
+  ],
+  "chosen_hash": "0fbef7264d70fd56739a7344b75ce535f9e9bc5b7355972fe96f720462966f4b",
+  "candidates": [
+   {
+    "seed": "isRepOfType_of_hasProductLabel_step6",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "0fbef7264d70fd56739a7344b75ce535f9e9bc5b7355972fe96f720462966f4b"
+   },
+   {
+    "seed": "isRepOfType_of_hasProductLabel_p1_step6",
+    "routes": [
+     "p1"
+    ],
+    "direct": [
+     "p1"
+    ],
+    "hash": "74314a8f55a8ca33569a3d069d2a535990ea833be95b8829c869ba07610bc4b1"
+   },
+   {
+    "seed": "isRepOfType_of_hasProductLabel_p2_step7",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "7eb0262f1ce01e014e6801a174eed36672093dcd052367776467641b85179b35"
+   }
+  ],
+  "tree_sha256": "77aa6935d5bdf66ca9d94d43c59c79a6a1d2e070e58a23023b57cbc58c867d0c"
+ },
+ {
+  "tid": 47,
+  "role": "exploratory",
+  "gap": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1",
+  "routes": [
+   "p2"
+  ],
+  "direct": [],
+  "stmt": "/-- The set of elements of `E` sent into the closed unit ball by the chart at a place above `ℓ`\n(its valuation ring) determines the place. -/\nlemma eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1 [CMFieldWithRoot5040 E]\n    {v w : placesDividing E ℓ}\n    (h : ∀ x : E, ‖((localChart ℓ E v).e.comp (algebraMap E Ω)) x‖ ≤ 1 ↔\n      ‖((localChart ℓ E w).e.comp (algebraMap E Ω)) x‖ ≤ 1) :\n    v = w",
+  "available": [
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step1",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step2",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step3",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step4",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_1_r6_1_r7_1",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_1_r6_1_r7_2",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_1_r6_1",
+   "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_1"
+  ],
+  "chosen_hash": "2916ddaae4dac626d1941668f5fd8c32188549b0b84b7a1ca960f7acf2fe183b",
+  "candidates": [
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "2916ddaae4dac626d1941668f5fd8c32188549b0b84b7a1ca960f7acf2fe183b"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_2",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "382126790a0ed82c6cd9ba4ff3f8832cd8778049e4addeb3951040937f65910a"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p1_step5_r1_2_r6_2_r8_1",
+    "routes": [
+     "r2"
+    ],
+    "direct": [],
+    "hash": "3a8fae8b69f4e9f0692d7504c6042007f17dbada87b2ab2aa6736129a256dfa5"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p1_step5_r1_2_r6_2",
+    "routes": [
+     "r2"
+    ],
+    "direct": [],
+    "hash": "3d8e6587f13a2b860a3e451d3901ab8c2fb476a487c7a4809f16986515b97ec7"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_step4_r3_3",
+    "routes": [
+     "p0"
+    ],
+    "direct": [],
+    "hash": "55795cafd1b7d2bf4f8dcf91705470563c420203ef363580bba05dfcfc5baefd"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1_r5_2_r8_1",
+    "routes": [
+     "p2"
+    ],
+    "direct": [],
+    "hash": "5eed00dc03c970dc18eaf1d56a235e72371adecec28069378afd456fd2a72804"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5",
+    "routes": [
+     "p2"
+    ],
+    "direct": [
+     "p2"
+    ],
+    "hash": "697e2f3f4a34fa0ed2afc0ec4d8b30d50d67bb392589dcab079791eb7cb69fa6"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_p1_step5_r1_2",
+    "routes": [
+     "r2"
+    ],
+    "direct": [
+     "r2"
+    ],
+    "hash": "a57e607520cda4c58f10281f8ba12b0e8ee1ea945a629f1e857e4f4fbe618361"
+   },
+   {
+    "seed": "eq_of_complexEmbeddingOf_localChart_eq_step4",
+    "routes": [
+     "p0"
+    ],
+    "direct": [
+     "p0"
+    ],
+    "hash": "c1c60d6deadab0875792203fc5276af9950c6235c80cf6c82a81ba5b9b691b9e"
+   }
+  ],
+  "tree_sha256": "2839bd9f0b12ad3977f9d81fae07b9dcfc9055f9f27fc7adbb35758ecd74d436"
+ }
+]

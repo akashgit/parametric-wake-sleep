@@ -1,0 +1,568 @@
+{
+ "groups": [
+  {
+   "file": "New/Derivatives/Field/PrimeDecomposition.lean",
+   "file_sha256": "0477252d483161fd3cc34f1df4bdab1237c7516f64ef87d3268dafa0c5ddca67",
+   "stage": "dev",
+   "roots": [
+    31
+   ],
+   "novel": [],
+   "mixed": false,
+   "earlier": {
+    "31": []
+   }
+  },
+  {
+   "file": "New/Determinant/Chain/ChainNorms.lean",
+   "file_sha256": "1ed149e76e6875017a2f6d23f8ac63f7639b50a77b385ff4836fa560b16ba334",
+   "stage": "dev",
+   "roots": [
+    2
+   ],
+   "novel": [
+    2
+   ],
+   "mixed": false,
+   "earlier": {
+    "2": []
+   }
+  },
+  {
+   "file": "New/Derivatives/Vacuum/TightFrames.lean",
+   "file_sha256": "248069829702eb40a2f4bef35ef4b8e52d51c15d7666db1b1a5cab9032f5e06d",
+   "stage": "dev",
+   "roots": [
+    29
+   ],
+   "novel": [
+    29
+   ],
+   "mixed": false,
+   "earlier": {
+    "29": []
+   }
+  },
+  {
+   "file": "New/Determinant/Exchange/ConeImage.lean",
+   "file_sha256": "2acd401f388bdaf85ddcb24bd33d79ea79ed34a39d3ee0571c089fc8360e1233",
+   "stage": "dev",
+   "roots": [
+    12
+   ],
+   "novel": [
+    12
+   ],
+   "mixed": false,
+   "earlier": {
+    "12": []
+   }
+  },
+  {
+   "file": "New/Determinant/AuxiliaryForms/SpanningForms.lean",
+   "file_sha256": "38769928357753415d10aa1ea71df18b943a3de8bc06c70d155180091b981cd2",
+   "stage": "dev",
+   "roots": [
+    1,
+    10
+   ],
+   "novel": [
+    1,
+    10
+   ],
+   "mixed": false,
+   "earlier": {
+    "1": [],
+    "10": [
+     1
+    ]
+   }
+  },
+  {
+   "file": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean",
+   "file_sha256": "47321e1351fa0c754ccb56e596ee905731f6ae965976bfd852a48d3b66c55c0d",
+   "stage": "dev",
+   "roots": [
+    43
+   ],
+   "novel": [
+    43
+   ],
+   "mixed": false,
+   "earlier": {
+    "43": []
+   }
+  },
+  {
+   "file": "New/Congruences/LocalLoss/Basic.lean",
+   "file_sha256": "49f6287560d09b075408c667c4c3f0bfd82e13f70d1ea7b703b04864621eb712",
+   "stage": "dev",
+   "roots": [
+    37,
+    47
+   ],
+   "novel": [
+    37
+   ],
+   "mixed": true,
+   "earlier": {
+    "37": [],
+    "47": [
+     37
+    ]
+   }
+  },
+  {
+   "file": "New/Determinant/AuxiliaryForms/PathData.lean",
+   "file_sha256": "5804a103bff9e3b24763587ec78819b654fce45e0f34a785d76925052c07b8dc",
+   "stage": "dev",
+   "roots": [
+    18
+   ],
+   "novel": [
+    18
+   ],
+   "mixed": false,
+   "earlier": {
+    "18": []
+   }
+  },
+  {
+   "file": "New/Determinant/Exchange/StableSpacesStandardData.lean",
+   "file_sha256": "622ef62a612f7b3b5d78489d1b57242bb355496f49ba4c54439470e9aaf68453",
+   "stage": "confirmation",
+   "roots": [
+    14
+   ],
+   "novel": [
+    14
+   ],
+   "mixed": false,
+   "earlier": {
+    "14": []
+   }
+  },
+  {
+   "file": "New/Determinant/AuxiliaryForms/FirstPath.lean",
+   "file_sha256": "7a2e30aa21ea0047a8d2a448fb5ba15a5c691afd225e24ccab259c7ef03a137e",
+   "stage": "confirmation",
+   "roots": [
+    5
+   ],
+   "novel": [
+    5
+   ],
+   "mixed": false,
+   "earlier": {
+    "5": []
+   }
+  },
+  {
+   "file": "New/Determinant/Exchange/TheoremForPartners.lean",
+   "file_sha256": "7b7c1d5fe3d7d1a0727d7492c680e2feecf2126110fe548ee4a64caa0df75654",
+   "stage": "confirmation",
+   "roots": [
+    4,
+    6,
+    7,
+    8
+   ],
+   "novel": [
+    4,
+    7,
+    8
+   ],
+   "mixed": true,
+   "earlier": {
+    "4": [
+     6,
+     7,
+     8
+    ],
+    "6": [],
+    "7": [
+     6,
+     8
+    ],
+    "8": [
+     6
+    ]
+   }
+  },
+  {
+   "file": "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean",
+   "file_sha256": "8775401ba54d03453a2a52d22726e74186e7cbc8f1bc05bb053a3a4b31d118ee",
+   "stage": "confirmation",
+   "roots": [
+    42
+   ],
+   "novel": [
+    42
+   ],
+   "mixed": false,
+   "earlier": {
+    "42": []
+   }
+  },
+  {
+   "file": "New/Derivatives/FormalGroup/Resolution.lean",
+   "file_sha256": "a283ed07dc097e358d705f679c40014f87d28bb740252a3b34db01424dd63974",
+   "stage": "confirmation",
+   "roots": [
+    24
+   ],
+   "novel": [
+    24
+   ],
+   "mixed": false,
+   "earlier": {
+    "24": []
+   }
+  },
+  {
+   "file": "New/Determinant/Exchange/LargeTriple.lean",
+   "file_sha256": "a9ed390f7a51b279f0dbd11f2f8b09603eacfc7e2c807e3fd1ce285d2222075d",
+   "stage": "confirmation",
+   "roots": [
+    15,
+    21,
+    22
+   ],
+   "novel": [
+    15,
+    21,
+    22
+   ],
+   "mixed": false,
+   "earlier": {
+    "15": [
+     21,
+     22
+    ],
+    "21": [],
+    "22": [
+     21
+    ]
+   }
+  },
+  {
+   "file": "New/Determinant/Chain/TriangleLifts.lean",
+   "file_sha256": "cb56d658c8fa02adc06528e37b9b28252c0a758eafc522aaf963ea59c76d6767",
+   "stage": "confirmation",
+   "roots": [
+    11
+   ],
+   "novel": [],
+   "mixed": false,
+   "earlier": {
+    "11": []
+   }
+  },
+  {
+   "file": "New/Determinant/AuxiliaryForms/LastPath.lean",
+   "file_sha256": "dcc0774357d36906bb2549108501199b6e207e148777cabcb2117eb73fa1d40b",
+   "stage": "confirmation",
+   "roots": [
+    0
+   ],
+   "novel": [
+    0
+   ],
+   "mixed": false,
+   "earlier": {
+    "0": []
+   }
+  },
+  {
+   "file": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean",
+   "file_sha256": "e38021b656f467dc92cc8722368977326a0bc5084bbcc11a6f6ce05cea893a96",
+   "stage": "confirmation",
+   "roots": [
+    26,
+    30
+   ],
+   "novel": [
+    26,
+    30
+   ],
+   "mixed": false,
+   "earlier": {
+    "26": [
+     30
+    ],
+    "30": []
+   }
+  },
+  {
+   "file": "New/Determinant/Exchange/RealVectors.lean",
+   "file_sha256": "ecf627baaaf0a39d768823edf9cb0895c37bcf420b8cedc4ef1480d69db44fda",
+   "stage": "confirmation",
+   "roots": [
+    17
+   ],
+   "novel": [
+    17
+   ],
+   "mixed": false,
+   "earlier": {
+    "17": []
+   }
+  },
+  {
+   "file": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   "file_sha256": "ef54a432338f52973efba9d427a7f8e4f2f092690d5bfdcb59e236aa63d4689b",
+   "stage": "confirmation",
+   "roots": [
+    36,
+    39,
+    41
+   ],
+   "novel": [
+    36,
+    39,
+    41
+   ],
+   "mixed": false,
+   "earlier": {
+    "36": [
+     39,
+     41
+    ],
+    "39": [
+     41
+    ],
+    "41": []
+   }
+  }
+ ],
+ "roots": {
+  "31": {
+   "stage": "exploratory",
+   "group_stage": "dev",
+   "file": "New/Derivatives/Field/PrimeDecomposition.lean",
+   "earlier": []
+  },
+  "2": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Determinant/Chain/ChainNorms.lean",
+   "earlier": []
+  },
+  "29": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Derivatives/Vacuum/TightFrames.lean",
+   "earlier": []
+  },
+  "12": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Determinant/Exchange/ConeImage.lean",
+   "earlier": []
+  },
+  "1": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Determinant/AuxiliaryForms/SpanningForms.lean",
+   "earlier": []
+  },
+  "10": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Determinant/AuxiliaryForms/SpanningForms.lean",
+   "earlier": [
+    1
+   ]
+  },
+  "43": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Congruences/GaloisRepresentations/AttachedRepresentations.lean",
+   "earlier": []
+  },
+  "37": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Congruences/LocalLoss/Basic.lean",
+   "earlier": []
+  },
+  "47": {
+   "stage": "exploratory",
+   "group_stage": "dev",
+   "file": "New/Congruences/LocalLoss/Basic.lean",
+   "earlier": [
+    37
+   ]
+  },
+  "18": {
+   "stage": "dev",
+   "group_stage": "dev",
+   "file": "New/Determinant/AuxiliaryForms/PathData.lean",
+   "earlier": []
+  },
+  "14": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/StableSpacesStandardData.lean",
+   "earlier": []
+  },
+  "5": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/AuxiliaryForms/FirstPath.lean",
+   "earlier": []
+  },
+  "4": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/TheoremForPartners.lean",
+   "earlier": [
+    6,
+    7,
+    8
+   ]
+  },
+  "6": {
+   "stage": "calibration",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/TheoremForPartners.lean",
+   "earlier": []
+  },
+  "7": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/TheoremForPartners.lean",
+   "earlier": [
+    6,
+    8
+   ]
+  },
+  "8": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/TheoremForPartners.lean",
+   "earlier": [
+    6
+   ]
+  },
+  "42": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean",
+   "earlier": []
+  },
+  "24": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Derivatives/FormalGroup/Resolution.lean",
+   "earlier": []
+  },
+  "15": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/LargeTriple.lean",
+   "earlier": [
+    21,
+    22
+   ]
+  },
+  "21": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/LargeTriple.lean",
+   "earlier": []
+  },
+  "22": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/LargeTriple.lean",
+   "earlier": [
+    21
+   ]
+  },
+  "11": {
+   "stage": "exploratory",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Chain/TriangleLifts.lean",
+   "earlier": []
+  },
+  "0": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/AuxiliaryForms/LastPath.lean",
+   "earlier": []
+  },
+  "26": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean",
+   "earlier": [
+    30
+   ]
+  },
+  "30": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Derivatives/FormalGroup/FrobeniusCongruence.lean",
+   "earlier": []
+  },
+  "17": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Determinant/Exchange/RealVectors.lean",
+   "earlier": []
+  },
+  "36": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   "earlier": [
+    39,
+    41
+   ]
+  },
+  "39": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   "earlier": [
+    41
+   ]
+  },
+  "41": {
+   "stage": "confirmation",
+   "group_stage": "confirmation",
+   "file": "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   "earlier": []
+  }
+ },
+ "dev": [
+  2,
+  29,
+  12,
+  1,
+  10,
+  43,
+  37,
+  18
+ ],
+ "confirmation": [
+  14,
+  5,
+  4,
+  7,
+  8,
+  42,
+  24,
+  15,
+  21,
+  22,
+  0,
+  26,
+  30,
+  17,
+  36,
+  39,
+  41
+ ]
+}

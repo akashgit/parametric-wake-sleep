@@ -1,0 +1,86 @@
+{
+ "tid": 41,
+ "gap": "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Selmer.instCMFieldWithRoot5040E__stdin"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234
+  ],
+  [
+   "New.\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   38,
+   41,
+   268
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128
+  ],
+  [
+   "New.instField\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   41,
+   41,
+   110
+  ],
+  [
+   "New.EmbeddedNumberField",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   290,
+   292,
+   312
+  ],
+  [
+   "New.CMFieldWithRoot5040",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   58,
+   61,
+   390
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204
+  ]
+ ],
+ "skipped": [
+  [
+   "New.FrobeniusDatum",
+   "Lib/GaloisRep/Main/Defs.lean",
+   189,
+   204,
+   847
+  ]
+ ],
+ "chars": 7198,
+ "probe_ok": true
+}

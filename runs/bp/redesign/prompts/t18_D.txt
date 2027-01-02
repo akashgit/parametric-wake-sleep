@@ -1,0 +1,634 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `gridSpace_subdiag`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma New.Data.exists_isSteep {P : Parameters} (D : Data P) (z : Bool) :
+    ∃ e : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ D.GridIndex z 0 0,
+      ∀ τ : D.Φ, DiscreteSeries.IsSteep (D.gridParam z 0 0 0 τ) (D.liftWeight 0 τ) e
+
+lemma New.Data.abs_targetParameter_sub_lowestKType_le_and_eq {P : Parameters} (D : Data P)
+    {z : Bool} {τ : D.Φ} {ν : D.GridIndex z 0 0 ≃ Fin (D.r + z.toNat)}
+    (h_entry : ∀ x : D.GridIndex z 0 0,
+      D.gridSigns z 0 0 0 x = entrySign 0 0 (ν x + 1 - D.k) ∧
+      D.gridParam z 0 0 0 τ x = 2 * D.targetParameter τ (ν x) + z.toNat)
+    (y : D.GridIndex z 0 0) :
+    let L : ℤ := 2 * D.targetParameter τ (ν y) + z.toNat - 2 * (D.gridParam z 0 0 0 τ).lowestKType y
+    let N : ℕ := D.r + z.toNat
+    |L| ≤ N ∧ (ν y + 1 < D.k → L + N = ↑(N + N ⊓ D.k - 1 - 2 * ν y - (N - D.k) % 2))
+
+lemma Turn.exists_half_true_eq_of_gt {i j : ℕ} (h_turn : Γ.Turn (i, j) Γ') (hji : j < i) :
+    ∃ (q : GridPath 0 m j (i + 1)) (r : GridPath (j + 1) i Γ.diagonalIndex Γ.diagonalIndex),
+      Γ.half true = q.down.right.append r ∧
+      Γ' = ⟨Γ.diagonalIndex, Function.update Γ.half true (q.right.down.append r)⟩
+
+lemma mem_squares : s ∈ Γ.squares ↔
+    (s.1 < Γ.diagonalIndex ∧ s.2 < Γ.diagonalIndex) ∨
+    s ∈ (Γ.half false).squares ∨
+    s.swap ∈ (Γ.half true).squares
+
+lemma Turn.exists_corner_of_lt {i j : ℕ} (h_turn : Γ.Turn (i, j) Γ') (hij : i < j) :
+    ∃ (q : GridPath 0 m i (j + 1)) (r : GridPath (i + 1) j Γ.diagonalIndex Γ.diagonalIndex),
+      Γ.half false = q.down.right.append r ∧
+      Γ' = ⟨Γ.diagonalIndex, Function.update Γ.half false (q.right.down.append r)⟩
+
+lemma exists_sum_matrixFourier_nextDatum_eq {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
+    (N M T : Type) [Fintype N] [DecidableEq N] [Fintype M] [DecidableEq M] [Fintype T]
+    [DecidableEq T] {χ : MulChar R ℂ} {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive)
+    (hχ : IsPrimitiveMulChar χ) :
+    ∃ γ : ℂ, ‖γ‖ ^ 2 = card R ^ (card T * (card T + card N * 2)) ∧
+      ∀ {L : Matrix (N ⊕ T) (N ⊕ M ⊕ T) R → ℂ} (p : Matrix M N R → ℂ),
+        (∀ (k : GL (N ⊕ T) R) (x : Matrix (N ⊕ T) (N ⊕ M ⊕ T) R),
+          L (k.val * x) = χ k.val.det * L x) →
+        ∑ x : Matrix (N ⊕ T) (M ⊕ T) R,
+            matrixFourier ψ (star (nextDatum p)) x * L (fromCols (inclMatrix R Sum.inl) x) =
+          γ * ∑ x : Matrix (N ⊕ T) (M ⊕ T) R,
+            nextDatum (matrixFourier ψ (star p)) x * L (fromCols (inclMatrix R Sum.inl) x)
+
+lemma SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum {R : Type} [CommRing R] [Fintype R]
+    [DecidableEq R]
+    (N T : Type) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T] {χ : MulChar R ℂ}
+    {ψ : AddChar R ℂ} (hψ : ψ.IsPrimitive) (hχ : IsPrimitiveMulChar χ) :
+    ∃ γ : ℂ,
+      -- (a) the modulus of the constant
+      ‖γ‖ ^ 2 * card R ^ (card T * (card T + card N * 2)) = 1 ∧
+      -- (b) the identity between the two sums
+      ∀ {c : ℂ} {L : Matrix (N ⊕ T) (N ⊕ (N ⊕ T) ⊕ T) R → ℂ}
+        {L' : Matrix (N ⊕ (N ⊕ T) ⊕ T) (N ⊕ T) R → ℂ} (p : Matrix (N ⊕ T) N R → ℂ),
+        SquareLaw χ (swapFirstTwo (a := N ⊕ T) (b := T) (n := N)) c L L' →
+        ∑ y : Matrix N (N ⊕ T) R,
+            matrixFourier ψ (star p) y * L' (fromRows y (inclMatrix R Sum.inl)) =
+          γ * c * ∑ x : Matrix (N ⊕ T) ((N ⊕ T) ⊕ T) R,
+            matrixFourier ψ (star (nextDatum p)) x * L (fromCols (inclMatrix R Sum.inl) x)
+
+lemma SquareLaw.card_mul_apply_fromRows_eq [DecidableEq R] {χ : MulChar R ℂ} {σ : b ⊕ a ≃ n} {c : ℂ}
+    {L : Matrix a n R → ℂ} {L' : Matrix n b R → ℂ} (hL : SquareLaw χ σ c L L') (w : Matrix a b R) :
+    Fintype.card (GL b R) * L' ((fromRows 1 (-w)).submatrix σ.symm id) =
+      c * (Fintype.card (GL a R) * L ((fromCols w 1).submatrix id σ.symm))
+
+lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] {V : Space E n s} [HasPrimitiveRoot5040 E]
+    {F : G E s → ℂ} {S : ℝ} {a : NumberField.RingOfIntegers E} {R : ℝ} {A : ℕ} {d : ℝ}
+    (hF : V.IsAutomorphic F) (hS : ∀ g : G E s, ‖F g‖ ≤ S) (ha : a ≠ 0)
+    {l : NumberField.InfinitePlace E → HCParam (s ⊕ᵥ (1 : Unit → ℤˣ))}
+    (hF_level : HasLevel F (principalLevel n a))
+    (hR_le : ∀ w : NumberField.InfinitePlace E, R ≤ ‖Φ w (a : E)‖)
+    (hA : 2 * Core.numInfPlaces E * (card n + 1) + 2 ≤ A) (hA_sq : 8 * (card n + 1) ^ 2 < A)
+    (h_gap : ∀ w : NumberField.InfinitePlace E, (l w).HasLargeGap (2 * A)) (hR_nonneg : 0 ≤ R)
+    (x : G E s) (h_sep : d ^ 2 ≤ R * (V.move x).firstMinimum) (hd : Core.numInfPlaces E ≤ d)
+    (hd_ten_le : 10 ≤ d) (ω α : GInf E (s ⊕ᵥ (1 : Unit → ℤˣ))) :
+    Integrable (fun r : GInf E s ↦ translatedCoeff l α ω (inl s 1 ∘ r)) ∧
+    ‖∫ h : G E s, ∑' γ : (V.sum (signedSpace (n := Unit) E 1)).Γ,
+          poincareKernel (translatedCoeff l α ω) (principalLevel (n ⊕ Unit) a)
+            ((inlLine E s x)⁻¹ * γ * inlLine E s h) * F h ∂V.quotMeasure -
+        volume.real (principalLevel n a : Set (Gf E n)) •
+          realConv (fun r : GInf E s ↦ translatedCoeff l α ω (inl s 1 ∘ r)) F x‖ ≤
+      volume.real (principalLevel n a : Set (Gf E n)) * sliceConst A α ω * S * (10 / d)
+
+lemma mem_sameSectionPairs_iff {χ : MulChar F ℂ} {e : b ⊕ a ≃ n} {Φ : Matrix a n F → ℂ}
+    {Ψ : Matrix n b F → ℂ} :
+    (Φ, Ψ) ∈ sameSectionPairs χ e ↔
+      Φ ∈ schwartzBruhat (fun x : Matrix a n F ↦ HasLeftInv xᵀ) ∧
+      Ψ ∈ schwartzBruhat HasLeftInv ∧
+      ∀ k : GL n F, localSection χ (invLastRows e k)ᵀ (fun y : Matrix n a F ↦ Φ yᵀ) =
+        χ k.val.det * localSection χ (firstCols e k) Ψ
+
+lemma New.Exchange.integral_norm_poincareKernel_le {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] {a : NumberField.RingOfIntegers E} (ha : a ≠ 0)
+    {A : ℕ} {l : NumberField.InfinitePlace E → HCParam (s ⊕ᵥ (1 : Unit → ℤˣ))}
+    (hA_sq : 8 * (card n + 1) ^ 2 < A)
+    (h_gap : ∀ w : NumberField.InfinitePlace E, (l w).HasLargeGap (2 * A))
+    (ω α : GInf E (s ⊕ᵥ (1 : Unit → ℤˣ))) {g : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {k : G E s}
+    (hk : (g * inlLine E s k).2 ∈ principalLevel (n ⊕ Unit) a) {t : ℝ} (ht : 0 < t)
+    (ht_le : ∀ h : G E s, t ≤ ∏ w : NumberField.InfinitePlace E,
+      ‖((g * inlLine E s h).1 w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖) :
+    Integrable (fun h : G E s ↦
+      poincareKernel (translatedCoeff l α ω) (principalLevel (n ⊕ Unit) a) (g * inlLine E s h)) ∧
+    ∫ h : G E s,
+        ‖poincareKernel (translatedCoeff l α ω) (principalLevel (n ⊕ Unit) a) (g * inlLine E s h)‖ ≤
+      volume.real (principalLevel n a : Set (Gf E n)) * sliceConst A α ω * t⁻¹ ^ A
+
+lemma exists_linearMap_eq_sum_and_isCommonCosetRep :
+    ∃ (ℓ : (GL b F → ℂ) →ₗ[ℂ] ℂ) (r : GL b F ⧸ intGL b O → GL b F),
+      (∀ (t : Finset (GL b F ⧸ intGL b O)) (f : GL b F → ℂ),
+        (∀ q : GL b F ⧸ intGL b O, f (r q) ≠ 0 → q ∈ t) → ℓ f = ∑ q ∈ t, f (r q)) ∧
+      IsCommonCosetRep n r
+-/
+
+import Lib.Weil.DualPair.Flip
+import New.Determinant.AuxiliaryForms.GridPaths
+import New.Determinant.Chain.SquareLaw
+import New.Determinant.Twist.FitTwists
+import New.OneLift.ComparisonOperator.ExchangeData
+
+/-!
+# Moduli, spaces, moves, path data and periods on the two grids
+
+This file sets up the two grids of hermitian spaces attached to admissible data `D` and an `m`-fold
+twist `ϑ`. A node is a triple `(z, a, b)`: the space `Y^a_b` for `z = false` and `Ỹ^b_a` for
+`z = true`. The element `ϖ = π_M = New.Data.piM`, of norm `M`, generates the product of the chosen
+places, and Q is the product of the places of `ϑ`. This file defines the moduli of the grids, the
+spaces, characters, levels and moves at the nodes and edges, then functions on tuples of matrices
+and the periods formed with them.
+
+## Main definitions and results
+
+* `New.Data.gridModulus`: the modulus `𝔪 = 𝔟 Q` with `𝔟 = ϖ ^ D.natB`. For the twist `1` it is `𝔟`
+  (`New.Data.gridModulus_one_ideal`).
+* `New.Data.liftMove`, `New.Data.transposedMove`: the theta lift `(a, b) → (a + 1, b)` and the
+  transposed lift `(a, b + 1) → (a, b)` with a single matrix as finite datum.
+* `New.Data.IsPathDatum`: functions of a matrix per edge of a path that are equivariant at the inner
+  nodes and under the level `𝔟` at `Ỹ^m_0`, vanish unless the vertical edges (those whose character
+  carries the twist) carry split injective matrices, and take sums of few roots of unity as values.
+* `New.Data.gridPeriod`, `New.Data.IsProportional`: the period of path data, and the relation
+  `Ψ ∝ Ξ`.
+
+Notions from other files:
+* `New.Modulus`: a nonzero ideal of O_E prime to its complex conjugate.
+* `New.Data.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
+  1 ≤ n ≤ m.
+* `New.Data.GridIndex`, `New.Data.gridSigns`, `New.Data.gridParam`: the index set of a basis, the
+  signs of the hermitian form and twice the parameter of the type at a node with an offset o; the
+  grids have o = 0.
+* `New.Exchange.IsEdgeFamily`: a family of characters over two pairs of conjugate cuspidal types
+  which, with a polynomial, form an edge for the real Weil representation.
+-/
+
+noncomputable section
+
+namespace New.Data
+
+/-!
+## The moduli and levels of the grids
+
+* `New.Data.triangleModulus`: the modulus of the transposed lifts between the nodes `(0, b)`, whose
+  datum is the indicator of an inclusion matrix: `𝔪₀ = ϖ Q` in grid `Y` and `𝔟 = ϖ ^ D.natB` in
+  grid `Ỹ`. It divides the grid modulus (`New.Data.gridModulus_ideal_le_triangleModulus_ideal`).
+-/
+
+section GridModuli
+
+open Ideal Quotient
+
+variable {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist)
+
+/-- `D.natB` is nonzero. -/
+instance instNeZeroNatB : NeZero D.natB := .of_pos D.nat_le_of_hasLogBound
+
+/-- The element `ϖ ^ D.natB` of the ring of integers of `E`, with `ϖ = D.piM` the generator of
+the product of the chosen places. -/
+abbrev gridLevelGen : NumberField.RingOfIntegers D.E := D.piM ^ D.natB
+
+/-- The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power
+`D.natB`, times the product of the places of `ϑ`. -/
+abbrev gridModulus : Modulus D.E := D.twistModulus ϑ D.natB
+
+lemma gridModulus_one_ideal : (D.gridModulus 1).ideal = span {D.gridLevelGen} := by
+  -- the trivial twist has no places, so its modulus is the untwisted one
+  rw [show (D.gridModulus 1).ideal = (D.untwistedModulus D.natB).ideal by rfl',
+    D.ideal_untwistedModulus_eq_span]
+
+/-- The twist whose places divide `New.Data.triangleModulus`: `ϑ` in the grid `false`, the trivial
+twist in the grid `true`. -/
+abbrev triangleTwist (ϑ : D.MFoldTwist) : Bool → D.MFoldTwist
+  | false => ϑ
+  | true => 1
+
+variable (D) in
+/-- The exponent of the chosen places in `New.Data.triangleModulus`: `1` in the grid `false`,
+`D.natB` in the grid `true`. -/
+abbrev triangleExponent : Bool → ℕ
+  | false => 1
+  | true => D.natB
+
+/-- The exponent `D.triangleExponent z` is nonzero in both grids. -/
+instance instNeZeroTriangleExponent (z : Bool) : NeZero (D.triangleExponent z) := by
+  cases z <;> infer_instance
+
+/-- The modulus at the nodes `(0, b)` of grid `z` (the triangle of that grid), used for the
+transposed lifts `New.Data.pointTransposedLift` between them: `𝔪₀ = ϖ Q`, with `Q` the product of
+the places of `ϑ`, if `z` is false, and `𝔟 = ϖ ^ D.natB` if `z` is true. Here `ϖ = D.piM`. -/
+abbrev triangleModulus (z : Bool) (ϑ : D.MFoldTwist) : Modulus D.E :=
+  D.twistModulus (triangleTwist ϑ z) (D.triangleExponent z)
+
+lemma triangleModulus_false : triangleModulus false ϑ = D.twistModulus ϑ 1 := rfl
+
+lemma triangleModulus_true : triangleModulus true ϑ = D.gridModulus 1 := rfl
+
+/-- Let `ϑ` be an `m`-fold twist, `Q` the product of its places, `ϖ = D.piM` the generator of the
+product of the chosen places, and `b = D.natB ≥ 1`. The triangle modulus of grid `z`, which is
+`ϖ Q` for `z = false` (grid `Y`) and `ϖ ^ b` for `z = true` (grid `Ỹ`), divides the grid modulus
+`ϖ ^ b Q`; this is stated as an inclusion of ideals. -/
+lemma gridModulus_ideal_le_triangleModulus_ideal (ϑ : D.MFoldTwist) (z : Bool) :
+    (gridModulus ϑ).ideal ≤ (triangleModulus z ϑ).ideal := by
+  let M : Ideal (NumberField.RingOfIntegers D.E) :=
+    ∏ i : (k : Fin 2) × D.ChosenPlace k, (D.chosenPlace i).asIdeal
+  let Q : Ideal (NumberField.RingOfIntegers D.E) := ∏ w : ϑ.Q, w.val.asIdeal
+  cases z with
+  | false =>
+    change M ^ D.natB * Q ≤ M ^ 1 * Q
+    exact mul_mono_left (pow_le_pow_right NeZero.one_le)
+  | true =>
+    -- the trivial twist has no places, so its factor is the empty product `1`
+    change M ^ D.natB * Q ≤ M ^ D.natB * 1
+    rw [mul_one]
+    exact Ideal.mul_le_left
+
+/-- Reduction from the residue ring of `New.Data.gridModulus` = ϖ^b Q to that of
+`New.Data.triangleModulus`, which is ϖQ for z false and ϖ^b for z true, with b = `D.natB`. -/
+abbrev reduceToTriangle (z : Bool) :
+    NumberField.RingOfIntegers D.E ⧸ (gridModulus ϑ).ideal →+*
+      NumberField.RingOfIntegers D.E ⧸ (triangleModulus z ϑ).ideal :=
+  factor (gridModulus_ideal_le_triangleModulus_ideal ϑ z)
+
+lemma piM_dvd_gridLevelGen : D.piM ∣ D.gridLevelGen := by simp [NeZero.ne]
+
+end GridModuli
+
+/-!
+## Spaces, characters, levels and moves of the two grids
+
+The node `(false, a, b)` is `Y^a_b`, the node `(true, a, b)` is `Ỹ^b_a`, and `Y^0_j` is the space
+`Y_j`. Throughout, `ϖ` generates the product of the chosen places, `𝔟 = ϖ ^ D.natB`, and Q is the
+product of the places of the twist ϑ.
+-/
+
+section GridDefs
+
+open Matrix Fintype Exchange Space
+
+variable {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist) {z : Bool} {i j a b : ℕ} (c : Bool)
+  (l : ℕ) (n : Type) [Fintype n]
+
+/-! ### Spaces, types, characters and levels -/
+
+/-- The hermitian spaces at the nodes `(z, i, j)` with offset `o`: the triangles are `i = 0` and the
+grids `o = 0`. For `o = 0` they are `Y_j` along the first column of grid `Y` and `Y₀` plus a line
+at the corner of grid `Ỹ`. At `i = j = 0` offset `o` multiplies the space by `(-1) ^ o`. All other
+spaces are orthogonal sums of lines with the signs `gridSigns`. -/
+def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i j) (D.gridSigns z o i j)
+  | 0, true, 0, 0 =>
+    ((D.spaceY 0).sum (signedSpace D.E 1)).reindex (Equiv.refl (D.Y 0 ⊕ Unit))
+      D.gridSigns_true_zero.symm
+  | 0, false, 0, j => D.spaceY j
+  | o + 1, z, 0, 0 => (gridSpace o z 0 0).neg
+  | o, z, i, j => signedSpace D.E (D.gridSigns z o i j)
+
+/-- The pair of kernels of the types at a node: at `false` that of the parameter `gridParam` and at
+`true` that of its negative. -/
+def gridKernel (z : Bool) (i j : ℕ) : Bool → GInf D.E (D.gridSigns z 0 i j) → ℂ :=
+  kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
+
+/-- The forms of the kernel `gridKernel` at `true` at a node, that is of the parameter `-gridParam`:
+conjugate forms in grid `Y`, and forms in grid `Ỹ`, whose `gridParam` carries the opposite sign. -/
+abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.gridKernel z a b true)
+
+/-- The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. Write
+`μ = D.untwistedLiftChar (l + 1)`, so that `D.liftChar ξ (l + 1) = μ ξ` for a tame character `ξ`,
+and `υ = WeilData.upsilonU1` for the splitting character restricted to the norm-one ideles. For a
+vertical edge (`c = true`) the character is `μ ϑ ^ (l + 1) υ ^ ⌊card n / 2⌋`. For a horizontal edge
+(`c = false`) it is `μ υ ^ ⌈card n / 2⌉`, without twist. -/
+def gridChar : AutChar D.E :=
+  D.liftChar (bif c then ϑ.pow (l + 1) else TameChar.one) (l + 1) *
+    WeilData.upsilonU1 ^ ((card n + (!c).toNat) / 2)
+
+lemma gridChar_true :
+    gridChar ϑ true l n =
+      D.liftChar (ϑ.pow (l + 1)) (l + 1) * WeilData.upsilonU1 ^ (card n / 2) :=
+  rfl
+
+lemma gridChar_false :
+    gridChar ϑ false l n =
+      D.liftChar .one (l + 1) * WeilData.upsilonU1 ^ ((card n + 1) / 2) :=
+  rfl
+
+/-- The tame part of `gridChar`: that of `liftChar` with the twist `ϑ ^ (l + 1)` if `c`, and with
+the trivial twist otherwise. -/
+abbrev gridTamePart : ∀ w : New.FinPlace D.E, MulChar (ResField w) ℂ :=
+  D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
+
+/-- The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. -/
+abbrev triangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) : ℕ :=
+  card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResidueRing)
+
+/-- The nodes of the two grids: `(false, i, j)` is the space `Y^i_j` of grid `Y`, and
+`(true, i, j)` is the space `Ỹ^j_i` of grid `Ỹ`. -/
+abbrev GridNode : Type := Bool × ℕ × ℕ
+
+/-- The index set of a node. -/
+abbrev NodeIndex (p : GridNode) : Type := D.GridIndex p.1 p.2.1 p.2.2
+
+/-- The level at node p, a subgroup of GL over the residue ring of 𝔪 = 𝔟Q: trivial at the nodes
+(false, 0, b), that is at Y_b = Y^{0}_{b}, and the kernel of reduction modulo 𝔟 elsewhere. -/
+def nodeLevel (p : GridNode) :
+    Subgroup (GL (NodeIndex (P := P) (D := D) p)
+      (NumberField.RingOfIntegers D.E ⧸ (gridModulus ϑ).ideal)) :=
+  if !p.1 ∧ p.2.1 = 0 then
+    ⊥
+  else
+    (GeneralLinearGroup.map (n := D.NodeIndex p) (reduceToTriangle ϑ true)).ker
+
+/-- The index of the level `New.Data.nodeLevel` at node (a, b) of grid z in the general linear
+group, as a complex number. -/
+abbrev levelIndex (z : Bool) (a b : ℕ) : ℂ := ((nodeLevel ϑ (z, a, b)).index : ℂ)
+
+/-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
+`(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
+abbrev gridLevelForms (i : ℕ) :
+    Submodule ℂ (Form (E := D.E) (gridSpace 0 true 0 i) (gridKernel true 0 i true)) :=
+  levelSpace ((D.gridSpace 0 true 0 i).formRep (D.gridKernel true 0 i true))
+    (principalLevel (D.GridIndex true 0 i) D.gridLevelGen)
+
+/-! ### Edges and identifications of spaces -/
+
+/-- At a node with i, j ≤ m the two types with kernels `New.Data.gridKernel` are cuspidal and
+complex conjugates of each other. -/
+lemma isConjKernelPair_gridKernel (h_le : i ≤ D.m ∧ j ≤ D.m) :
+    IsConjKernelPair (D.gridKernel z i j) := by
+  refine isConjKernelPair_kernelPair (d := false) fun τ ↦ (D.hasGap_gridParam τ z 0 i j).mono ?_
+  -- the parameter has gap `D.gap`, and the rank is at most `2 * D.n D.m`
+  grw [gapThreshold, D.card_gridIndex_le h_le.1 h_le.2]
+  simpa using D.nat_le_of_hasLogBound
+
+/-- The character `New.Data.gridChar` has weight `D.gridWeight c l n`, which is the exponent of `υ`
+in it (`⌊card n / 2⌋` or `⌈card n / 2⌉`) minus `D.liftWeight (l + 1)`. Its tame part
+`New.Data.gridTamePart` is the family of residue characters `ω ^ (l + 1)`, `ω = D.chiMLocal`, times
+the tame part of `ϑ ^ (l + 1)` if `c` is true. -/
+instance gridChar_hasWeight :
+    (gridChar ϑ c l n).HasWeight (D.gridWeight c l n) (gridTamePart ϑ c l) :=
+  D.hasWeight_liftChar.mul_upsilonU1_pow _
+
+/-- The step from the node `(i, j)` to `(i + 1, j)` of grid `z`, for `i + 1, j ≤ m` and a family
+`ϑ x` of `m`-fold twists, is an edge family (`IsEdgeFamily`). The real Schwartz datum is the Fock
+vector of `gridHarmonic`, a harmonic polynomial that is a highest weight vector for the lowest
+`K`-types of both parameters. -/
+lemma isEdgeFamily_grid_succ_left {z : Bool} {i j : ℕ} {I : Type} (ϑ : I → D.MFoldTwist)
+    (hi : i + 1 ≤ D.m) (hj : j ≤ D.m) :
+    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) z i) (D.gridKernel z i j)
+      (D.gridKernel z (i + 1) j) true (D.gridHarmonic 0 true z i z i j (i + 1) j) :=
+  isEdgeFamily_of_paramsCorrespond (fun x : I ↦ gridChar (ϑ x) z i) true
+    (fun x : I ↦ gridChar_hasWeight (ϑ x) z i (D.GridIndex z i j))
+    (fun x : I ↦ gridChar_hasWeight (ϑ x) z i (D.GridIndex z (i + 1) j))
+    (D.paramsCorrespond_grid_succ_left z i j hi hj)
+
+/-- The step from the node `(i, j)` to `(i, j + 1)` of grid `z`, for `i, j + 1 ≤ m` and a family
+`ϑ x` of `m`-fold twists, is an edge family (`IsEdgeFamily`). -/
+lemma isEdgeFamily_grid_succ_right {z : Bool} {i j : ℕ} {I : Type} (ϑ : I → D.MFoldTwist)
+    (hi : i ≤ D.m) (hj : j + 1 ≤ D.m) :
+    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) (!z) j) (D.gridKernel z i j)
+      (D.gridKernel z i (j + 1)) false (D.gridHarmonic 0 false (!z) j z i j i (j + 1)) :=
+  isEdgeFamily_of_paramsCorrespond (fun x : I ↦ gridChar (ϑ x) (!z) j) false
+    (fun x : I ↦ gridChar_hasWeight (ϑ x) (!z) j (D.GridIndex z i j))
+    (fun x : I ↦ gridChar_hasWeight (ϑ x) (!z) j (D.GridIndex z i (j + 1)))
+    (D.paramsCorrespond_grid_succ_right z 0 i j hi hj (.inl rfl))
+
+/-- For j ≤ m, the space Ỹ^{j}_{j} equals the orthogonal sum of Y^{j}_{j} and the standard line of
+sign (−1)^j, with the basis relabelled by the bijection `New.Data.gridDiagEquiv`. -/
+lemma gridSpace_diag (hj : j ≤ D.m) :
+    D.gridSpace 0 true j j =
+      ((D.gridSpace 0 false j j).sum (signedSpace D.E fun _ : Unit ↦ (-1) ^ j)).reindex
+        (D.gridDiagEquiv j) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm hj) := by
+  cases j
+  · rfl
+  · -- a sum of two diagonal forms is the diagonal form of the combined signs
+    refine signedSpace_eq_reindex _ (Units.ext ((fromBlocks_diagonal ..).trans ?_))
+    exact congrArg diagonal (funext fun x ↦ by rcases x with _ | _ <;> rfl)
+
+lemma gridSpace_subdiag_step1 {P : Parameters} {D : Data P} (j : ℕ) :
+    D.gridSpace 0 true j (j + 1) = signedSpace D.E (D.gridSigns true 0 j (j + 1)) := by
+  sorry  -- PROVED
+
+lemma gridSpace_subdiag_step2 {P : Parameters} {D : Data P} (j : ℕ) :
+    D.gridSpace 0 false (j + 1) j = signedSpace D.E (D.gridSigns false 0 (j + 1) j) := by
+  sorry  -- PROVED
+
+lemma gridSpace_subdiag_step3_r2_1 {α β : Type*} [Fintype α] [Fintype β]
+    (f : α → ℤˣ) (g : β → ℤˣ)
+    (h : ∀ u : ℤˣ, Fintype.card {a // f a = u} = Fintype.card {b // g b = u}) :
+    ∃ τ : α ≃ β, ∀ a, g (τ a) = f a := by
+  sorry  -- PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_1_r9_1 {P : Parameters} {D : Data P} :
+    Fintype.card (D.GridIndex true 0 1) = Fintype.card (D.GridIndex false 1 0) := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_1_r9_2 {P : Parameters} {D : Data P} (k : ℕ) :
+    Fintype.card (D.GridIndex true (k + 1) (k + 1 + 1)) =
+      Fintype.card (D.GridIndex false (k + 1 + 1) (k + 1)) := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_1 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card (D.GridIndex true j (j + 1)) = Fintype.card (D.GridIndex false (j + 1) j) := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_2 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) = ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_3 {α : Type*} [Fintype α] (f : α → ℤˣ) :
+    Fintype.card α = Fintype.card {a // f a = 1} + Fintype.card {a // f a = -1} := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_2_r4_4 {α : Type*} [Fintype α] (f : α → ℤˣ) :
+    (Fintype.card {a // f a = 1} : ℤ) - Fintype.card {a // f a = -1} = ∑ a, (f a : ℤ) := by
+  sorry  -- PROVED
+
+lemma gridSpace_subdiag_step3_r2_2 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card {x : D.GridIndex true j (j + 1) // D.gridSigns true 0 j (j + 1) x = 1} =
+      Fintype.card {x : D.GridIndex false (j + 1) j // D.gridSigns false 0 (j + 1) j x = 1} := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3_r2_3 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card {x : D.GridIndex true j (j + 1) // D.gridSigns true 0 j (j + 1) x = -1} =
+      Fintype.card {x : D.GridIndex false (j + 1) j // D.gridSigns false 0 (j + 1) j x = -1} := by
+  sorry  -- NOT PROVED
+
+lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,
+      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Data: New/Reduction/Data/AdmissibleData.lean, lines 71-165
+/-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
+the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
+determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
+conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+structure New.Data (P : Parameters) where
+  /-- The length `x` of the prime sum, an integer. -/
+  natX : ℕ
+  /-- The second cut-off `x₁`, an integer. -/
+  natX₁ : ℕ
+  /-- The weight `b` at the `b`-places, an integer. -/
+  natB : ℕ
+  /-- The logarithm of `x`. -/
+  logX : ℝ
+  /-- The logarithm of `x₁`. -/
+  logX₁ : ℝ
+  /-- The logarithm of `b`. -/
+  logB : ℝ
+  /-- `logX = log x`. -/
+  exp_logX : exp logX = natX
+  /-- `logX₁ = log x₁`. -/
+  exp_logX₁ : exp logX₁ = natX₁
+  /-- `logB = log b`. -/
+  exp_logB : exp logB = natB
+  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`
+  only. -/
+  constantBound_le : 1e12 * P.constantBound ≤ log logB
+  /-- `(log b) ^ 100 ≤ x`. -/
+  mul_log_logB_le_logX : 100 * log logB ≤ logX
+  /-- `x ^ 10⁶ ≤ x₁`. -/
+  logX_le_logX₁ : 1e6 * logX ≤ logX₁
+  /-- `x₁ ^ 10⁶ ≤ b`. -/
+  logX₁_le_logB : 1e6 * logX₁ ≤ logB
+  /-- `(log x₁) ^ 6 ≤ log b`. -/
+  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
+  /-- The number `m` of lifts in the chain. -/
+  m : ℕ
+  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  r : ℕ
+  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
+  towerExp : ℕ
+  /-- `m` lies in `[√x, 2 √x]`. -/
+  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
+  /-- `r` lies in `[x⁵, 3 x⁵]`. -/
+  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
+  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22
+  /-- `r` is a power of `3` with positive exponent. -/
+  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
+  /-- `s ≤ 32 log x`. -/
+  towerExp_le : towerExp ≤ 32 * logX
+  /-- `b` is a multiple of `q₁ x₁`. -/
+  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB
+  /-- The set `Φ_b` of `b`-places. -/
+  bPlaces : Finset (P.Φ towerExp)
+  /-- The `b`-places are `≡ -1` modulo `q₀`. -/
+  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,
+    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1
+  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`
+  modulo `q₀`. -/
+  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB
+  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/
+  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces
+  /-- The weight `κ(τ)` of a place. -/
+  weight : P.Φ towerExp → ℕ
+  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/
+  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁
+  /-- The two primes `p₀`, `p₁` of the principal level. -/
+  levelPrime : Fin 2 → ℕ
+  /-- `p₀` and `p₁` are prime. -/
+  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime
+  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/
+  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `p₀ ≠ p₁`. -/
+  levelPrime_injective : levelPrime.Injective
+  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/
+  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)
+  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/
+  piMBar : 𝓞 P.K
+  /-- `piMBar` times its conjugate is `p₀ p₁`. -/
+  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1
+  /-- The level `N`. -/
+  N : ℕ
+  /-- `N` is prime. -/
+  N_prime : N.Prime
+  /-- `N ≡ 1` modulo `q₂²`. -/
+  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
+    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
+  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
+  piN : 𝓞 (P.E towerExp)
+  /-- `π_N` times its conjugate is `N`. -/
+  piN_mul_star : piN * star piN = N
+
+-- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
+/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
+and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
+blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
+protected def GridIndex (j : ℕ) : Type :=
+  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
+    (Fin (D.t - z.toNat)) j
+  deriving Fintype, DecidableEq
+
+-- New.Data.gridSigns: New/UpperBound/Objects/Parameters.lean, lines 85-90
+/-- The signs at the node `(i, j)` with offset `o`; the grids are the case `o = 0`, the triangles
+the case `i = 0`. The base index with number `n` has the sign `entrySign o j (n + 1 - k)`, and the
+added blocks have the sign `+1`. -/
+def gridSigns (j : ℕ) (x : D.GridIndex z i j) : ℤˣ :=
+  (D.gridBlockEquiv x).elim
+    (Sum.elim (fun n : Fin (D.r + z.toNat) ↦ entrySign o j (n.val + 1 - D.k)) 1) 1
+```
+
+Progress report for `gridSpace_subdiag_step3`: 0/320 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h_main : ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j, D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+    sorry
+  sorry
+
+```
+Lean: banned/none
+A failed attempt:
+```lean4
+by
+  -- We use the fact that the number of occurrences of each unit is the same for both f and g.
+  have h1 : ∀ u : ℤˣ, Fintype.card {a // D.gridSigns true 0 j (j + 1) a = u} = Fintype.card {b // D.gridSigns false 0 (j + 1) j b = u} := by
+    intro u
+    -- This is a direct application of the given condition.
+    exact?
+  -- We use the fact that the number of occurrences of each unit is the same for both f and g.
+  have h2 : ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j, D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+    -- We construct the equivalence τ and prove the required condition.
+    exact?
+  -- We conclude the proof by exact application of the constructed τ.
+  exact h2
+
+```
+Lean: :333:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Proved nearby: `gridSpace_subdiag_step3_r2_2_r4_4` with:
+```lean4
+by
+  classical
+  have h₁ : (Fintype.card {a // f a = 1} : ℤ) - Fintype.card {a // f a = -1} = ∑ a, (f a : ℤ) := by
+    -- We use the fact that the sum of the indicator functions for each unit is the sum of the units.
+    have h₂ : ∀ a : α, f a = 1 ∨ f a = -1 := by
+      intro a
+      have h₃ : f a = 1 ∨ f a = -1 := by
+        -- Since f(a) is a unit, it must be either 1 or -1.
+        have h₄ : f a = 1 ∨ f a = -1 := by
+          simp [Int.units_eq_one_or]
+          <;> aesop
+        exact h₄
+   
+```
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `gridSpace_subdiag_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

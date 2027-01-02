@@ -1,0 +1,35 @@
+DEV [2, 29, 12, 1, 10, 43, 37, 18] 
+CONFIRMATION [14, 5, 4, 7, 8, 42, 24, 15, 21, 22, 0, 26, 30, 17, 36, 39, 41] 
+mixed groups [[37, 47], [4, 6, 7, 8]] 
+earlier same-file roots in the true prefix {10: [1], 47: [37], 4: [6, 7, 8], 7: [6, 8], 8: [6], 15: [21, 22], 22: [21], 26: [30], 36: [39, 41], 39: [41]}
+roots.json and split.json agree with the review's expected.json
+t 0 novel       defs  7970 chars, 13 decls (23 skipped, 6 local) errors []  prompt 80516 chars
+t 1 novel       defs  5856 chars, 4 decls (0 skipped, 1 local) errors []  prompt 50980 chars
+t 2 novel       defs  7914 chars, 11 decls (18 skipped, 1 local) errors []  prompt 59300 chars
+t 4 novel       defs  7847 chars, 13 decls (11 skipped, 0 local) errors []  prompt 80743 chars
+t 5 novel       defs  7928 chars, 11 decls (7 skipped, 0 local) errors []  prompt 36699 chars
+t 6 calibration defs  5200 chars, 11 decls (0 skipped, 0 local) errors []  prompt 27365 chars
+t 7 novel       defs  7935 chars, 18 decls (36 skipped, 0 local) errors []  prompt 64987 chars
+t 8 novel       defs  7963 chars, 19 decls (6 skipped, 0 local) errors []  prompt 51766 chars
+t10 novel       defs  7972 chars, 12 decls (26 skipped, 2 local) errors []  prompt 74311 chars
+t11 exploratory defs  4440 chars, 11 decls (0 skipped, 0 local) errors []  prompt 36179 chars
+t12 novel       defs  7900 chars, 19 decls (16 skipped, 0 local) errors []  prompt 46736 chars
+t14 novel       defs  7953 chars, 8 decls (33 skipped, 0 local) errors []  prompt 77743 chars
+t15 novel       defs  7869 chars, 15 decls (16 skipped, 1 local) errors []  prompt 74441 chars
+t17 novel       defs  7919 chars, 15 decls (24 skipped, 2 local) errors []  prompt 68245 chars
+t18 novel       defs  6537 chars, 4 decls (0 skipped, 0 local) errors []  prompt 32978 chars
+t21 novel       defs  7894 chars, 20 decls (24 skipped, 1 local) errors []  prompt 45333 chars
+t22 novel       defs  7959 chars, 18 decls (16 skipped, 0 local) errors []  prompt 67975 chars
+t24 novel       defs  2516 chars, 4 decls (0 skipped, 0 local) errors []  prompt 34784 chars
+t26 novel       defs  4020 chars, 10 decls (0 skipped, 0 local) errors []  prompt 34405 chars
+t29 novel       defs  3479 chars, 8 decls (0 skipped, 1 local) errors []  prompt 48931 chars
+t30 novel       defs  2761 chars, 6 decls (0 skipped, 0 local) errors []  prompt 19464 chars
+t31 exploratory defs  4002 chars, 10 decls (0 skipped, 0 local) errors []  prompt 19773 chars
+t36 novel       defs  7915 chars, 5 decls (16 skipped, 3 local) errors []  prompt 52414 chars
+t37 novel       defs  7979 chars, 9 decls (5 skipped, 1 local) errors []  prompt 30381 chars
+t39 novel       defs  7949 chars, 10 decls (0 skipped, 1 local) errors []  prompt 33159 chars
+t41 novel       defs  7198 chars, 9 decls (1 skipped, 1 local) errors []  prompt 28624 chars
+t42 novel       defs  7905 chars, 20 decls (8 skipped, 0 local) errors []  prompt 41213 chars
+t43 novel       defs  7915 chars, 5 decls (47 skipped, 0 local) errors []  prompt 62699 chars
+t47 exploratory defs  3216 chars, 10 decls (0 skipped, 1 local) errors []  prompt 47381 chars
+spec.json written

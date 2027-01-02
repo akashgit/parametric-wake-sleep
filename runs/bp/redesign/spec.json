@@ -1,0 +1,443 @@
+{
+ "test": "paired obligation-redesign test",
+ "approved": "2 Jan 2027, by the user via the independent review",
+ "tag": "rt_redesign",
+ "cap_usd": 35.0,
+ "model": "opus (claude -p --model opus --tools '' --strict-mcp-config)",
+ "effort": "high (OPUS_EFFORT, fixed for the run)",
+ "max_output_tokens": "the CLI default, identical for both arms",
+ "lean_options": "-DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -DmaxHeartbeats=4000000 --tstack=400000 -M 16000 -j 2, 1,180 s per check",
+ "roots": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  10,
+  11,
+  12,
+  14,
+  15,
+  17,
+  18,
+  21,
+  22,
+  24,
+  26,
+  29,
+  30,
+  31,
+  36,
+  37,
+  39,
+  41,
+  42,
+  43,
+  47
+ ],
+ "calibration": [
+  6
+ ],
+ "exploratory": [
+  11,
+  31,
+  47
+ ],
+ "novel": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  7,
+  8,
+  10,
+  12,
+  14,
+  15,
+  17,
+  18,
+  21,
+  22,
+  24,
+  26,
+  29,
+  30,
+  36,
+  37,
+  39,
+  41,
+  42,
+  43
+ ],
+ "dev": [
+  2,
+  29,
+  12,
+  1,
+  10,
+  43,
+  37,
+  18
+ ],
+ "confirmation": [
+  14,
+  5,
+  4,
+  7,
+  8,
+  42,
+  24,
+  15,
+  21,
+  22,
+  0,
+  26,
+  30,
+  17,
+  36,
+  39,
+  41
+ ],
+ "calls_per_arm": {
+  "0": 2,
+  "1": 2,
+  "2": 2,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 2,
+  "8": 2,
+  "10": 2,
+  "11": 1,
+  "12": 2,
+  "14": 2,
+  "15": 2,
+  "17": 2,
+  "18": 2,
+  "21": 2,
+  "22": 2,
+  "24": 2,
+  "26": 2,
+  "29": 2,
+  "30": 2,
+  "31": 1,
+  "36": 2,
+  "37": 2,
+  "39": 2,
+  "41": 2,
+  "42": 2,
+  "43": 2,
+  "47": 1
+ },
+ "gap_rule": "among the root's single-gap seeds in original59.json, the smallest sha256(f'{tid}:{seed}')",
+ "split_rule": "groups = full source file path; groups in sha256(path) order; whole groups into DEV until it holds >= 8 novel roots",
+ "review_check": "roots.json/split.json identical to independent-review/redesign/expected.json (gap, routes, stage, group, earlier, source, statement, hash, helper count)",
+ "arms": {
+  "D": "Prove the target lemma. Return the lemma with its complete proof in one Lean block.",
+  "G": "First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block."
+ },
+ "header": "You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `{thm}`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.",
+ "rules": "The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.",
+ "context": "form B: HEADER; one lean4 block = library-wide list + file list (fps.tinfo lib) + the TRUE file prefix (original file up to the theorem's doc comment) + the board pieces avail(gap) as `stmt := by sorry -- PROVED/NOT PROVED` (PROVED = rule-verified) + the gap statement := by sorry; the retrieved definitions; the progress report (fps.report_item); the arm's instruction line; RULES",
+ "definitions": "one Lean probe per root (the gap statement elaborated after the true prefix): constants of the hypotheses' outer types and the goal's head first, then all constants in order of occurrence; projections/constructors/recursors/internal names mapped to their declaration; kept if declared in an imported Lib./New. module (constants declared in the file prefix are skipped: the prompt shows the prefix in full); source text by findDeclarationRanges?; whole declarations in that fixed order while the total stays <= 8,000 characters (a declaration that does not fit is skipped; the first is cut to the cap if it alone exceeds it); defs/t{tid}.lean + .json",
+ "connector": "G only, Lean only, logged separately: if a helper checks in the assembled file but the target proof fails, the target is tried as `first | exact H | (apply H <;> (first | rfl | assumption))` over the checked helpers, then `fail`",
+ "scoring": "PRIMARY per call: the answer's helpers (kept verbatim; new names only) and the target (the board's unchanged statement + the answer's proof) inside `section RedesignAnswer` in the assembled root file: true prefix, all rule-verified board pieces (dependency order), the answer, the pieces the gap unlocks (search-free options), the unchanged theorem := its plan's assembly, #print axioms; every gap route tried. Solved = clean compile (no error, no sorry), root axioms standard only, strict audit (starts with the true prefix, theorem statement once, no banned token after the prefix), kernel re-check (leanchecker on the compiled .olean). exact?/apply? in the answer: replaced by Lean's closing suggestion at that position, then re-checked (no suggestion = fail). Per root and arm: solved if any call solves. SECONDARY: gap lemma composable (no error/sorry in the answer section and none before it); G with vs without the connector; cost per arm.",
+ "primary_test": "CONFIRMATION novel roots only; paired exact McNemar G vs D, two-sided; pilot size ~17: report discordant counts; G is worth scaling only if G-only > D-only",
+ "call_order": [
+  "pilot: t6 D1+G1 and the first DEV root D1+G1",
+  "dev1: DEV call-1 pairs",
+  "lock: prompts frozen (committed)",
+  "conf1: CONFIRMATION call-1 pairs",
+  "dev2: DEV call-2 pairs",
+  "conf2: CONFIRMATION call-2 pairs",
+  "calexp: exploratory t11, t31, t47 (1 call per arm; t6's single pair is the pilot's)"
+ ],
+ "primary_calls_rule": "the primary endpoint uses both calls per arm only if every CONFIRMATION root has both pairs; otherwise it uses the first pair only",
+ "positive_control": "zero cost, before the pilot: the review's known-good t6 route-9 solution (bridge6/blind/runs/t6-1-register-name.lean: helper portable_bridge + neg_mem_flipSpace_Gamma_iff_route9_1) scored as a G answer at gap route9_1 (route r9); plus the standalone bridge6/recovered.lean through the same strict audit and kernel re-check; both must score solved. t6's frozen gap is step2 on plan p0, not route9_1: a t6 miss is not a pipeline failure.",
+ "notes": [
+  "t4, t7 and t8 have t6 earlier in their source file (t6's proof is in their true prefix); the review reports a sensitivity analysis without that group",
+  "mixed groups (calibration/exploratory with novel roots): [[37, 47], [4, 6, 7, 8]]",
+  "roots whose true prefix contains an earlier same-file root's proof: {\"10\": [1], \"47\": [37], \"4\": [6, 7, 8], \"7\": [6, 8], \"8\": [6], \"15\": [21, 22], \"22\": [21], \"26\": [30], \"36\": [39, 41], \"39\": [41]}",
+  "prompt changes are allowed only during DEV and must be committed before CONFIRMATION (mode lock)",
+  "definitions: the approved order puts the types of the statement's section variables first; on several roots (e.g. t43) they fill the 8,000-character cap before constants the statement names; kept as approved for the pilot (any change only in DEV, committed before CONFIRMATION)"
+ ],
+ "prompts": {
+  "t0_D": {
+   "sha256": "1538715e656b8e0e7dff3e1fff425a98e26a6edeb361b63eb50a039518ae42b0",
+   "chars": 80516
+  },
+  "t0_G": {
+   "sha256": "94b818201c0d7ffefb4c284836e71eb673c5078ded47f6c7f26c021c9457f738",
+   "chars": 80620
+  },
+  "t1_D": {
+   "sha256": "39f076d64a8ed151a790da1dbf8ca4bcafa45f322cb875cbb2f253fd26f3e148",
+   "chars": 50980
+  },
+  "t1_G": {
+   "sha256": "593b7349a3ab09510f298564e98cbc85a52aa5b693b33836d02afbdccf5a00a7",
+   "chars": 51084
+  },
+  "t2_D": {
+   "sha256": "f4b5c60053e1675687aa04b27b28a01f1ebf4ea1883823148c55931d1b2f6a9e",
+   "chars": 59300
+  },
+  "t2_G": {
+   "sha256": "984cf8f294cbf29198375e49fca5c25a98d96f3eaf5ac654f9178be758c5f07a",
+   "chars": 59404
+  },
+  "t4_D": {
+   "sha256": "58106e0bdd647eebbf28fa2b034989097fd9cac4d47694bbc7d7c9815343f7c4",
+   "chars": 80743
+  },
+  "t4_G": {
+   "sha256": "4f74c01e9a355de1ae28d4f4d4480f6411da0d43b8cf548c8e23db6bf67dcc75",
+   "chars": 80847
+  },
+  "t5_D": {
+   "sha256": "4d74722574f602cc17885e1f3417cd42e41d2d47f5505a4a62ba57f7b3ef32aa",
+   "chars": 36699
+  },
+  "t5_G": {
+   "sha256": "56c0b692313e09a00e6e79abcf876b538b5412a5e2cd8537adb1fea61db1e7c7",
+   "chars": 36803
+  },
+  "t6_D": {
+   "sha256": "0ff07422536bd87cad2bc3e237b28688b548b5f6d194bd59e1726769b9b40003",
+   "chars": 27365
+  },
+  "t6_G": {
+   "sha256": "74616bed7c6c9d12c3f8b4a57f57217f697814b8eb86a2fc314013905d4f9803",
+   "chars": 27469
+  },
+  "t7_D": {
+   "sha256": "ba101337aaa3a3f1d9fc37b9e47d1efba5667938fd153661a040d09b969173bc",
+   "chars": 64987
+  },
+  "t7_G": {
+   "sha256": "a26f97fde507cce74c345878f1d7d49028476ae591a22dfc55cf92e215fb5e6d",
+   "chars": 65091
+  },
+  "t8_D": {
+   "sha256": "831213ded38d65bcb9199ea44b51072855556e949262ee3d18591e7dad6ef216",
+   "chars": 51766
+  },
+  "t8_G": {
+   "sha256": "14c30e8f54851ee2251c20b85c43d846dedc164d01eb819d87a852d2a1c23180",
+   "chars": 51870
+  },
+  "t10_D": {
+   "sha256": "c9a279fb855b4a2242bad523e9df5c85e7bd9fae59b31d1099bfc8a513daba7c",
+   "chars": 74311
+  },
+  "t10_G": {
+   "sha256": "0b742288fd2b502c58966a048ed24a69dc09a42edd0ede5143b27138c3adeea0",
+   "chars": 74415
+  },
+  "t11_D": {
+   "sha256": "39b72d8bdb623eb30b4511a69594e57b6126bb99d79e83f61ef996f5967b759d",
+   "chars": 36179
+  },
+  "t11_G": {
+   "sha256": "8d6750d51d00d2f86c0806602d2f665a45647e46705f7339f523b65e815b9e9e",
+   "chars": 36283
+  },
+  "t12_D": {
+   "sha256": "a3d8e2053a8bcbe45abd40305c01c9efaae8138297cbfe863d046ceb28b3e465",
+   "chars": 46736
+  },
+  "t12_G": {
+   "sha256": "e3b83b14170a427be889f96cda70a952082d5c90748aa270240ff1c386f30c6e",
+   "chars": 46840
+  },
+  "t14_D": {
+   "sha256": "3167f0dbeabb1d479c5615b44729d7ee737f4c0c54e3a4a9ead525b2f709e1e7",
+   "chars": 77743
+  },
+  "t14_G": {
+   "sha256": "88f13b20b78ad833b67ddb772a47c14f8cdd1ac86f71db85639dd0c4fde799ac",
+   "chars": 77847
+  },
+  "t15_D": {
+   "sha256": "ffa0db21f5aaa4f3e7935c6df006cac683dfb424a5b45c241a5241a676fda510",
+   "chars": 74441
+  },
+  "t15_G": {
+   "sha256": "6de34124ae33d9a3baae19fda99d8dfdc41dcbce7207abf68cbbc45848514d16",
+   "chars": 74545
+  },
+  "t17_D": {
+   "sha256": "1c3cc96cad9e2ecae0cb0e947542df5078e051d8bf4048734e3c7dc0f53621ad",
+   "chars": 68245
+  },
+  "t17_G": {
+   "sha256": "162f658e3be49187218063e5a3a280c254c703f961ceb415373cc9eeae0eb536",
+   "chars": 68349
+  },
+  "t18_D": {
+   "sha256": "d97eaf4388314ec6ea9711f9df64fb864c5c1da43b917ae423f637cc06323944",
+   "chars": 32978
+  },
+  "t18_G": {
+   "sha256": "752cfaa791ce30dba391e603ca5d67248108d61d39708e58b39e6ed86df81120",
+   "chars": 33082
+  },
+  "t21_D": {
+   "sha256": "2ea3d95ef2e7c1db8049a9a346def8097e73a6dd6dc3f4062fbebdf768e2f874",
+   "chars": 45333
+  },
+  "t21_G": {
+   "sha256": "68d26e9fba106c6f68a2bb37f1da951bdef0e584b457d3634da83a0c352712f1",
+   "chars": 45437
+  },
+  "t22_D": {
+   "sha256": "a3599ca2e311b188eb695f374f8956319ac24528b5a98483082743fbd4656bcd",
+   "chars": 67975
+  },
+  "t22_G": {
+   "sha256": "b04edf93d1151ad9bed9ec1d14438e87d23fed3a512c47e077cfd29ced431357",
+   "chars": 68079
+  },
+  "t24_D": {
+   "sha256": "b94d88576129bab238bd3f5aa88ae3d234f22ae7815b60f69ca11a6bf04ce0ad",
+   "chars": 34784
+  },
+  "t24_G": {
+   "sha256": "39b3c37b72bd70794fd4758619bd77dfdaca40ff58aef870ebfde1ff24c82071",
+   "chars": 34888
+  },
+  "t26_D": {
+   "sha256": "711e1e37b2f9820d834cfe19c203e5698788bd916f37a4e017077acbb181a494",
+   "chars": 34405
+  },
+  "t26_G": {
+   "sha256": "1395adec28659bc51a1f4ceaa043e8a4e83c1ae65c35c93a150a7926b483ee87",
+   "chars": 34509
+  },
+  "t29_D": {
+   "sha256": "d2f02cde3ecd592dd3c5f5ce94101c295cb4b73cb0625b2406b2a34c9fef9a2a",
+   "chars": 48931
+  },
+  "t29_G": {
+   "sha256": "85a99766bc29a8e66ad56011671e56cf02fca4d9a349128dfa86afeffa0a7219",
+   "chars": 49035
+  },
+  "t30_D": {
+   "sha256": "4ba0f396aa3f58a1da64c2ddb9ccd7bc782253c7ed95ddac955b149b033baebc",
+   "chars": 19464
+  },
+  "t30_G": {
+   "sha256": "ac63d0312f5a7fdf95892222eefe53398f799de332806018600d8ccbea833ee1",
+   "chars": 19568
+  },
+  "t31_D": {
+   "sha256": "9a96853788dea7bc372d2f51bb048eb476649975339ef55f27976e2cb644e0bb",
+   "chars": 19773
+  },
+  "t31_G": {
+   "sha256": "8d81bb32fb6c98f8acd4e12c1de446d0e1c9cd0c5a0d29d328b0c58e79e78b3c",
+   "chars": 19877
+  },
+  "t36_D": {
+   "sha256": "e8c095ab24fcbe3b73ae3ade2f886e158b0ab1d0e0c0d77dae0ce29ff39df2df",
+   "chars": 52414
+  },
+  "t36_G": {
+   "sha256": "dc7d24e50d09946460d200c828253faee3a810a7b79536e4cd6ba35566f607a3",
+   "chars": 52518
+  },
+  "t37_D": {
+   "sha256": "571ffbeec41cb4ccf6e3270feac073c12b43c684a7dc691086352987e0f6cb6d",
+   "chars": 30381
+  },
+  "t37_G": {
+   "sha256": "3b787471c892896a73b85a51b68cbfab41c85accc096a3f5138e4afea9461121",
+   "chars": 30485
+  },
+  "t39_D": {
+   "sha256": "15290db3cf34e5dc73ecc83e340eeb9dc64b3a990d8b9e835bb5e7a9cee6df5b",
+   "chars": 33159
+  },
+  "t39_G": {
+   "sha256": "b6fe52facfdc43192ae3be000a7ef69b032199478a55a880e641ddb61b7842f5",
+   "chars": 33263
+  },
+  "t41_D": {
+   "sha256": "6c1d4ee0d07a01e808fa21cca1b411b9378fcf6aba0af9b4d0ac064068950064",
+   "chars": 28624
+  },
+  "t41_G": {
+   "sha256": "d915dcc6918cf9605a94f4c41f218fdaad297e3eb0bdb4b07d8c90bea13e4e6e",
+   "chars": 28728
+  },
+  "t42_D": {
+   "sha256": "3b0e41ee9bd32181da2d6bf9f7068069fce2cc3a446e1e82529fe3d90d482d4c",
+   "chars": 41213
+  },
+  "t42_G": {
+   "sha256": "739de30b3b89fbed3b01fe7e429feeb6fdce84bcb5df2170a956a4496c1519e8",
+   "chars": 41317
+  },
+  "t43_D": {
+   "sha256": "69fa5b87d1f42a1d31574c43aa7f46244daa004a472410f7153199dd3da33c40",
+   "chars": 62699
+  },
+  "t43_G": {
+   "sha256": "c9c235c71513049dc4ee4f18de76efcb03f0e02ca64b72596bdd59c3d6313a65",
+   "chars": 62803
+  },
+  "t47_D": {
+   "sha256": "3b693dc7472c3048f398e5c6e75566e737a0ec06e164461e16a7354c7763ec62",
+   "chars": 47381
+  },
+  "t47_G": {
+   "sha256": "574d4c59758a5b3d158ba4ac2b17d6b9ac0e945f9fe43578d908514e0095028a",
+   "chars": 47485
+  }
+ },
+ "prompts_locked": false,
+ "files": {
+  "original59.json": "d9884366bf39474a3d83b236b1791a7db9fc129a787ae28ee8882abd0f94241d",
+  "expected.json": "69b35a78b7db5bc2fb6eca357234cc21b3a898322ba1f0d8ab3353dc7e41252c",
+  "redesign.py": "56c932578ae6b70072e625e95777dc087837c5d6e6f5f4d625e1dccfe4d8da47"
+ },
+ "tree_sha256": {
+  "0": "ea6b7467f3db76494bf6ae01085d6dd304842ff977bcc71e4bb2bd8bd24c3802",
+  "1": "cadcb125528fb989afb5dff24ead97732ee20bf01a8e45521df9f272f748da1a",
+  "2": "5e40de6b555cb39e7b603fbc6b2cbfc1af846e294373ce096cac21f364dd84d6",
+  "4": "15e91be74e933099efbdf43c4afaf650370b2549517b82ab0beea8f1a2954fab",
+  "5": "7b52eb8a95fd30a94f4708c431db6f680b524cce8d9fabc5fcd087ad5722dc2c",
+  "6": "f1b9e7ea91d985204ad17c50c27ef248ac9b977541d5bd0bc34669a5d1735b74",
+  "7": "3e1fe731e79368be1a1381a04ac7e96e6d7f6336c37a3d45d72d61ae8f663008",
+  "8": "82efac16939e52a8963f45c09a1a3f2a56b5c382dcf278d5c29509ed4d1f2c06",
+  "10": "b2cb9feb2311389c0d18d3ba68d789240d4e8f2d0824cd80dad001403ff4b30c",
+  "11": "ca4552caea3ca9cf6420ebda214e0d94283d9d717b9497227e6bac5069b6fece",
+  "12": "467b1cf981fd5b3233519fbb120d75036eb86df87f07b659c1ceb94de127a0d8",
+  "14": "19b831a6da54dc529558eeece8b3e7d9c61198c8a453636a40a7d8d5986f8a03",
+  "15": "18f12d03b1f8689bae93becc96b302b55b293739dd8ffc94accb5280cdf9d126",
+  "17": "7b80530e555861224dd955a7bfec3f8e2238d72ee0b52b61190c28940d05ec0f",
+  "18": "6bdfeaa66005d6b07ed0a832fb938e4ef8d7dec6e535d9e095ef7e24c03350ae",
+  "21": "abef76f943a65d377d09334d89e73c62464e10d19e0e6adf4481b4556150fc7f",
+  "22": "d2444470673b62ae95ba8b25bc2ce51153019bd328ec4af7679d09b4f07fea78",
+  "24": "411e8e73e7210b1d22fdbb622d8a93eec1c55114af70d6e01ade77fcb04b5c0c",
+  "26": "aa44e40e4ce11682d984379d1b52ee00fadb3a599c3be5feb4fdbadf70dfbd2d",
+  "29": "7a54689924ec38746c5841568268997bcd9d117af9eaf589234a1c1c0858cbc9",
+  "30": "5dbdf51fdee6208c7e8a1193717d30ea1386c1ef654f3dec123f792fb034330a",
+  "31": "7192057857c7a02d51020c6c20d78a4634298990028c3921d90b345d45db0679",
+  "36": "17d9f5ec1708bba0a69fa1a0c5d8842fd1fc512f26916f9b2e7264bad3b035b8",
+  "37": "503d3494ceed2ef33be12502f8ee5b56debf7f332654dfd869d0564da4721aa8",
+  "39": "2f0588d890379204eccd79c8f76f3c711dc9bf551e0566ac50800b6e5797f7aa",
+  "41": "69023353cfb0630316f29df8292dffdbf9fbf5299298f341ed34cb324a719948",
+  "42": "0d47c58d6acefb591b8cc0eb9e6ec2f2bacff48b98cad62266c80523e0a0fae3",
+  "43": "77aa6935d5bdf66ca9d94d43c59c79a6a1d2e070e58a23023b57cbc58c867d0c",
+  "47": "2839bd9f0b12ad3977f9d81fae07b9dcfc9055f9f27fc7adbb35758ecd74d436"
+ },
+ "frozen_at": "2027-01-02 12:49:40",
+ "dollar_gate": "fps.ocall's gate on the TRUE tag total (re-read from the Opus ledger before every call) plus the review's conservative gate: up to 4 calls in flight, and no new call once the remaining tag budget (cap minus the true total) is below max(4 x the largest single billed call so far, $3)",
+ "apprentice_only": "a response with a helper but no parsable target proof: the raw response (answers/) and the extracted helpers (helpers.jsonl, apprentice_only=true) are kept for the post-study apprentice test only and are never scored as solves",
+ "cost_log": "fps.charge writes runs/bp/redesign/use.jsonl; all boards are loaded (and F.D restored) before the switch and before any thread; runs/bp/fps/A/use.jsonl had 641 lines before the pilot and must not grow"
+}

@@ -1,0 +1,3 @@
+named-call control: True [('r9', 'WIN', True, '')]
+recovered.lean control: {'rc': 0, 'errors': [], 'sorry': 0, 'strict': [], 'root_axioms': ['Classical.choice', 'Quot.sound', 'propext'], 'kernel_ok': True, 'solved': True}
+POSITIVE CONTROL PASSED

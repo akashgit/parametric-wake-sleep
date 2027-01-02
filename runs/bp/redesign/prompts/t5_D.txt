@@ -1,0 +1,582 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `map_transposedChain_le_gridLevelForms`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+/-- Statements from other files of this development that may help (available by name):
+lemma transposedChain_one_true_eq_transposedChain {b : ℕ} (ϑ : D.MFoldTwist) (hb : b ≤ D.m) : D.transposedChain 1 true b = transposedChain ϑ true b
+
+lemma exists_diagonalPeriodForm_transposedChain_eq : ∃ C : ℂ, ∀ (ϑ : D.MFoldTwist) (g : GInf D.E (D.gridSigns true 0 0 0)) (y' : D.GridForm false 0 D.m) (φ : D.GridForm true 0 D.m), diagonalPeriodForm ϑ zero_le g (transposedChain ϑ false 0 y') (D.transposedChain 1 true 0 φ) = C * gridPeriod (.first D.m) firstPathDatum g (ϑ, y', φ)
+
+lemma pairing_transposedChain_eq_sum {ϑ : D.MFoldTwist} (B : D.GridForm false 0 0 →ₗ[ℂ] D.GridForm true 0 0 →ₗ[ℂ] ℂ) (y' : D.GridForm false 0 D.m) (φ : D.GridForm true 0 D.m) : B (transposedChain ϑ false 0 y') (D.transposedChain 1 true 0 φ) = (∏ i ∈ range D.m, (triangleGLCard false ϑ i : ℂ) * triangleGLCard true ϑ i) * ∑ S ∈ tuplesOn ϑ (TwoGridPath.first D.m).edges, firstPointDatum S * B ((GridPath.column D.m.zero_le).formMap S false y') ((GridPath.column D.m.zero_le).formMap S true φ)
+
+lemma exists_isPathDatum_diagonalPeriodForm_eq : ∃ (C : ℂ) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ), ∀ ϑ : D.MFoldTwist, IsPathDatum (edgeMatrixCountBound ϑ ^ (2 * D.m)) (TwoGridPath.first D.m).edges (Ψ ϑ) ∧ ∀ (g : GInf D.E (D.gridSigns true 0 0 0)) (y' : D.GridForm false 0 D.m) (φ : D.GridForm true 0 D.m), diagonalPeriodForm ϑ zero_le g (transposedChain ϑ false 0 y') (D.transposedChain 1 true 0 φ) = C * gridPeriod (.first D.m) Ψ g (ϑ, y', φ)
+
+lemma transposedChain_of_lt (hb : b < D.m) : transposedChain ϑ z b = pointTransposedLift ϑ z b ∘ₗ transposedChain ϑ z (b + 1)
+
+lemma transposedChain_self : transposedChain ϑ z D.m = LinearMap.id
+
+lemma exists_petersson_eq_diagonalPeriodForm (D : Data P) (g : GInf D.E (D.gridSigns true 0 0 0)) : ∃ periodRepr : D.gridLevelForms 0 →ₗ[ℂ] levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) D.chosenLevel, ∀ (φ : D.gridLevelForms 0) (ϑ : D.MFoldTwist), ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) (levelOf (D.levelPlaces ϑ).placeAt ⊥), (D.gridSpace 0 false 0 0).petersson y (periodRepr φ) = diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y) φ
+
+lemma formRep_block_one_eq_self (D : Data P) (φ : D.gridLevelForms 0) {u : Gf D.E (D.GridIndex false 0 0)} (hu : u ∈ principalLevel (D.GridIndex false 0 0) D.gridLevelGen) : (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) (U.block (D.gridDiagEquiv 0) (u, 1)) φ.val = φ.val
+
+lemma New.Data.exists_eq_zero_of_orthogonal_gridLevelForms {P : Parameters} (D : Data P) : ∃ g : GInf (n := D.Y 0 ⊕ Unit) D.E (D.gridSigns true 0 0 0), ∀ y ∈ D.principalForms (D.spaceY 0), (∀ φ ∈ D.gridLevelForms 0, (D.spaceY 0).petersson y.val (fun x : New.G D.E (D.signsY 0) ↦ φ (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1)) * (g, 1))) = 0) → y.val = 0
+
+lemma transposedChain_eq_sum {ϑ : D.MFoldTwist} {z : Bool} {b : ℕ} (hb : b ≤ D.m) : transposedChain ϑ z b = (∏ i ∈ Ico b D.m, (triangleGLCard z ϑ i : ℂ)) • ∑ S ∈ tuplesOn ϑ ((GridPath.column hb).edges z), columnPointDatum z b S • (GridPath.column hb).formMap S z
+
+lemma diagonalPeriodForm_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : NodeFamily ϑ} (hg_end : ∀ z : Bool, g (z, 0, D.m) = 1) (hg_diag : g (true, 0, 0) = blockInlGL (D.gridDiagEquiv 0) (g (false, 0, 0))) (gInf : GInf D.E (D.gridSigns true 0 0 0)) (y' : D.GridForm false 0 D.m) (φ : D.GridForm true 0 D.m) (S : EdgeTuple ϑ) : diagonalPeriodForm ϑ zero_le gInf ((GridPath.column D.m.zero_le).formMap (tupleAction g S) false y') ((GridPath.column D.m.zero_le).formMap (tupleAction g S) true φ) = edgeCharProd g (TwoGridPath.first D.m).edges * diagonalPeriodForm ϑ zero_le gInf ((GridPath.column D.m.zero_le).formMap S false y') ((GridPath.column D.m.zero_le).formMap S true φ)
+
+lemma gridParam_interlace (x : ℤ) : (#{y' : D.GridIndex true D.m D.m | x < -D.gridParam true 0 D.m D.m τ y'} - #{y : D.GridIndex false D.m D.m | x < D.gridParam false 0 D.m D.m τ y} : ℤ) ∈ Icc 0 1
+-/
+
+
+/-- Statements from other files of this part of the development (available by name):
+lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ)
+    (h_coeff : ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0) :
+    𝒟 Ψ = 0
+
+lemma levelIndex_eq_card_GL_untwisted {ϑ : D.MFoldTwist} {z : Bool} {a b : ℕ}
+    (h_node : z = true ∨ a ≠ 0) :
+    levelIndex ϑ z a b = card (GL (D.GridIndex z a b) (D.gridModulus 1).ResidueRing)
+
+lemma exists_stdLevelIndex_lastLevel_eq {P : Parameters} (D : Data P) :
+    ∃ (C : ℂ) (k : ℤ), ∀ ϑ : D.MFoldTwist,
+      (stdLevelIndex (D.lastLevel ϑ) : ℂ) =
+        C * Fintype.card (D.twistModulus ϑ 0).ResidueRing ^ k * (D.descentPair ϑ 1).gramFactor ^ D.m
+          *
+            D.triangleGLCard false ϑ D.m /
+          (D.triangleGLCard false ϑ 0 * D.triangleGLCard false ϑ 1 ^ D.m)
+
+theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
+    ∃ d : D.MFoldTwist → ∀ i n : ℕ, D.TriangleForm z i (n + 1) →ₗ[ℂ] D.TriangleForm z (i + 1) n,
+      IsTriangle D.m (D.triangleGLCard z) (D.triangleLift z) d (D.triangleEmbedding z) ∧
+      (z = false →
+        HasSquareModuli D.m (D.triangleGLCard z) D.HasAbsUpToNormPower D.quotientRatio
+          (D.triangleLift z) d)
+
+lemma gridChar_det {ϑ : D.MFoldTwist} (c : Bool) (l : ℕ) (n : Type) [Fintype n]
+    {n' : Type} [Fintype n'] [DecidableEq n'] (s : n' → ℤˣ) (k : stdLevel D.E n') :
+    (gridChar ϑ c l n).val (G.det (s := s) (1, k.val)) =
+      (gridModulus ϑ).charOfTamePart (gridTamePart ϑ c l)
+        ((gridModulus ϑ).reductionGL k).val.det
+
+theorem exists_triangleLift_triangleTransposedLift_comm {P : Parameters} (D : Data P) (z : Bool)
+    {i n : ℕ} (h_lt : i + (n + 1) < D.m) {Φ₀ : D.EdgePoly z n (n + 1)}
+    {Φ₁ : D.EdgePoly z (n + 1) (n + 1 + 1)} (h_pair₀ : D.IsLeftPair z i n Φ₀)
+    (h_pair₁ : D.IsLeftPair z i (n + 1) Φ₁) :
+    ∃ β : D.MFoldTwist → ℂ,
+      (∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum z ϑ n (n + 1)) (y : D.TriangleForm z i (n + 1))
+          (x : D.TriangleForm z (i + 1) (n + 1)),
+        triangleGLCard z ϑ n * ⟪x, D.triangleLift z ϑ (i + 1) n
+          (D.triangleTransposedLift z ϑ i n Φ₀ Ψ y)⟫ =
+          conj (β ϑ)⁻¹ * triangleGLCard z ϑ (n + 2) *
+            ⟪x, D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (nextDatum Ψ)
+              (D.triangleLift z ϑ i (n + 1) y)⟫) ∧
+      (z = false → D.HasAbsUpToNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1)))
+
+lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) :
+    IsSharp (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
+      (triangleModulus z ϑ).places.conjClosure
+      (vacuumDatum (D.gridSpace i z 0 0) (D.gridSpace i z 0 (0 + 1)) (triangleModulus z ϑ)
+        (pointDatum (triangleModulus z ϑ).ResidueRing)).val
+      ((triangleModulus z ϑ).levelOfSubgroup ⊥)
+      (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing) /
+        triangleGLCard z ϑ 0)
+
+theorem exists_hasSum_inner_triangleFirstLift {P : Parameters} (D : Data P) (z : Bool) (i : ℕ)
+    (hi : i < D.m) :
+    ∃ C : ℂ, ∀ (ϑ : D.MFoldTwist) (y : D.triangleBase z),
+      (∀ v : D.TriangleForm z 0 0,
+        (∀ x : D.TriangleForm z 0 0, ⟪v, x⟫ = ⟪D.triangleFirstLift z ϑ i y,
+          D.triangleFirstLift z ϑ i x⟫) →
+          v ∈ D.triangleBase z ∧ (v = 0 → y = 0)) ∧
+      ∀ x : D.TriangleForm z 0 0,
+        HasSum (fun γ : D.TriangleCoset z ϑ ↦ C * D.triangleRallisTerm z ϑ i x y γ)
+          (triangleGLCard z ϑ 0 * ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫)
+
+lemma New.Data.exists_eq_zero_of_orthogonal_gridLevelForms {P : Parameters} (D : Data P) :
+    ∃ g : GInf (n := D.Y 0 ⊕ Unit) D.E (D.gridSigns true 0 0 0),
+      ∀ y ∈ D.principalForms (D.spaceY 0),
+      (∀ φ ∈ D.gridLevelForms 0, (D.spaceY 0).petersson y.val
+        (fun x : New.G D.E (D.signsY 0) ↦
+          φ (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1)) * (g, 1))) =
+            0) →
+      y.val = 0
+
+lemma pairTransposedLift_comp_pairLift_mul (h₁ : IsPairEdge a₁ b₁ e₁ e P₁)
+    (h₂ : IsPairEdge a₂ b₂ (star e₂) (star e) P₂) (i : I) {𝔪 : Modulus E} {μ : InfinitePlace E → ℤ}
+    {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 (a₁ i * a₂ i)⁻¹ μ χ)
+    (g : GL n' 𝔪.ResidueRing) (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) :
+    pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single (g.val * x).toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single (g.val * x).toCols₁ 1) e₁ e =
+      χ g.val.det • (pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e)
+
+lemma pairLift_comp_pairTransposedLift_mul (h₁ : IsPairEdge b₁' a₁' (star e') (star e₁) P₁')
+    (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {𝔪 : Modulus E} {μ : InfinitePlace E → ℤ}
+    {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 (a₁' i * a₂' i)⁻¹ μ χ)
+    (g : GL n 𝔪.ResidueRing) (y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing) :
+    pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single (y * g.val).toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single (y * g.val).toRows₁ 1) e₁ e' =
+      χ g.val.det • (pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e')
+
+lemma exists_triangleRep_triangleLift_eq_smul {P : Parameters} (D : Data P) (z : Bool)
+    (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (u : stdLevel D.E (D.GridIndex z 0 0)) :
+    ∃ (g : Gf D.E (D.GridIndex z 0 (0 + 1))) (c : ℂ), ‖c‖ = 1 ∧ ∀ f : D.TriangleForm z i 0,
+      D.triangleRep z i (0 + 1) g (D.triangleLift z ϑ i 0 f) =
+        c • D.triangleLift z ϑ i 0 (D.triangleRep z i 0 u.val f)
+-/
+
+import New.Determinant.AuxiliaryForms.DeepLevelVanishing
+import New.Determinant.AuxiliaryForms.GridFirstColumns
+import New.Determinant.Chain.ChainNorms
+
+/-!
+# The maps `Θ^♭` and `res^♭`, and the first path
+
+The first path consists of the spaces `Ỹ^m_0, …, Ỹ^0_0` and `Y₀, …, Y_m`, which are hermitian spaces
+over the CM field `D.E`. These are the nodes `(z, 0, i)`, the first columns of the two grids:
+`(false, 0, i)` is `Y_i` and `(true, 0, i)` is `Ỹ^i_0`. The iterated transposed lifts
+`New.Data.transposedChain` along such a column are the transposes of the chain of theta lifts
+`New.Exchange.weightedChain`. In the grid of the `Ỹ` the composite of all `m` of them is
+`Θ^♭ = D.transposedChain 1 true 0`. The letter `ϑ` stands for an `m`-fold twist (`D.MFoldTwist`): a
+tame character whose powers up to the `m`-th are non-trivial at each place of its modulus `Q`.
+
+Notions from other files:
+* `New.Data.GridForm` and `New.Data.TriangleForm`: in the grid of the `Y` (the Boolean `false`) the
+  conjugate forms and the forms at a node; in the grid of the `Ỹ` (the Boolean `true`) the forms and
+  the conjugate forms.
+* `New.Data.triangleModulus`: the modulus of the point data along the first column of a grid. It is
+  `𝔪₀ = π_M Q` for the `Y` and `𝔟 = π_M ^ b` for the `Ỹ`, with `π_M = D.piM`.
+* `New.Data.triangleGLCard`: the index `n_𝔪₀(Y_i)` or `n_𝔟(Ỹ^i_0)` of the level of that modulus.
+  Each lift and each transposed lift along the column is multiplied by the index of its smaller
+  space; for the `Ỹ` these factors are constants.
+* `New.Data.principalForms`: the forms of the level `J_M = D.chosenLevel`, here on `Y₀`.
+* `New.Data.lowerChainUpTo`: the chain of twisted lifts from `Y₀` to `Y_j`; for `j = m` it is `Θ_ϑ`.
+
+## Main definitions and results
+
+* `New.Data.eq_zero_of_weightedChain_triangleLift_eq_zero`,
+  `New.Data.gridLevelForms_eq_map_transposedChain`: the chain of the `Ỹ` is injective on level `𝔟`,
+  and its transpose `Θ^♭` is onto that level.
+* `New.Data.IsFlatRestriction`: the map `res^♭`, given by its pairings;
+  `New.Data.exists_isFlatRestriction_range_eq_top`: at a suitable real point it is onto.
+* `New.Data.exists_isPathDatum_integral_eq`: the pairing with the lifts of a restriction is a
+  constant multiple of a period of path data on the first path.
+
+## Relation to the literature
+
+See `New.Determinant.AuxiliaryForms.DeepLevelVanishing` for related work.
+-/
+
+namespace New.Data
+
+/-! ## Transposes of the chains of lifts, and surjectivity of `Θ^♭` -/
+
+section DescentOnto
+
+open Space Submodule MeasureTheory Modulus
+
+variable {P : Parameters} (D : Data P)
+
+/-- Grid `z` is the grid of the `Y` for `z = false` and that of the `Ỹ` for `z = true`; its first
+column has the nodes `0, …, m`. Let `χ = gridChar ϑ (!z) i n'` be the idele class character of
+`U(1)` attached to the edge between the nodes `i` and `i + 1` of this column. It carries the twist
+`ϑ ^ (i + 1)` for the `Y` and no twist for the `Ỹ`; the type `n'` enters only through the exponent
+of the restriction `upsilonU1` to `U(1)` of the splitting character of the Weil representation.
+Then `χ` is trivial on the determinant `detFin s u` of every finite integral point `u` of a unitary
+group that is trivial modulo `triangleModulus z ϑ`, the ideal `π_M Q` for the `Y` and
+`π_M ^ D.natB` for the `Ỹ`. The signs `s` are those of the hermitian form at the infinite places
+and do not matter at the finite ones. -/
+lemma gridChar_detFin_eq_one (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) (n' : Type) [Fintype n']
+    {n : Type} [Fintype n] [DecidableEq n] (s : n → ℤˣ) {u : stdLevel D.E n}
+    (hu : (triangleModulus z ϑ).reductionGL u = 1) :
+    (gridChar ϑ (!z) i n').val (detFin s u.val) = 1 := by
+  -- The tame part is trivial outside the modulus, so the value depends only on `u` modulo it.
+  have h_unramified (w : FinPlace D.E) (hw : w ∉ (triangleModulus z ϑ).places) :
+      gridTamePart ϑ (!z) i w = 1 := by
+    -- The places of the modulus are the chosen and twist places, outside which the part is trivial.
+    cases z <;> rw [Rows.places_levelModulus] at hw
+    · exact (D.descentPair (ϑ.pow (i + 1)) (i + 1)).tame_eq_one w hw
+    · exact (D.descentPair .one (i + 1)).tame_eq_one w hw
+  have h_value : ((gridChar ϑ (!z) i n').val (detFin s u.val) : ℂ) =
+      (triangleModulus z ϑ).charOfTamePart (gridTamePart ϑ (!z) i)
+        ((triangleModulus z ϑ).reductionGL u).val.det :=
+    (gridChar_hasWeight ϑ (!z) i n').apply_det_eq_charOfTamePart h_unramified u
+  ext
+  simp [h_value, hu]
+
+/-- Let `S` and `T` be the hermitian spaces `D.gridSpace 0 z 0 i` and `D.gridSpace 0 z 0 (i + 1)` at
+the nodes `i` and `i + 1` of the first column of the grid of the `Y` (`z = false`) or of the `Ỹ`
+(`z = true`); the first argument `0`, the offset, selects the grids themselves. The product of their
+adelic unitary groups acts on the data on `Hom(S, T)` by `New.pairWeil`, the Weil representation
+times the characters `gridChar` of the edge on the two determinants. A pair `(u, u')` of finite
+integral points that are trivial modulo the ideal `𝔫 = triangleModulus z ϑ` fixes the datum
+`New.modDatum S T 𝔫 Ψ v`. This is the product of `v` at the infinite places, a vector of the Fock
+model for the signs of `Hom(S, T)`, the function `Ψ` of matrices modulo `𝔫` at the places of `𝔫`,
+and the vacuum elsewhere. -/
+lemma pairWeil_gridChar_modDatum_eq_self (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ)
+    {u : stdLevel D.E (D.GridIndex z 0 i)} (hu : (triangleModulus z ϑ).reductionGL u = 1)
+    {u' : stdLevel D.E (D.GridIndex z 0 (i + 1))} (hu' : (triangleModulus z ϑ).reductionGL u' = 1)
+    (Ψ : Matrix (D.GridIndex z 0 (i + 1)) (D.GridIndex z 0 i) (triangleModulus z ϑ).ResidueRing → ℂ)
+    (v : Heisenberg.IsVacuum.Model
+      (Fock.realHeisenberg
+        (realSigns D.E (homSigns (D.gridSigns z 0 0 i) (D.gridSigns z 0 0 (i + 1)))))) :
+    pairWeil (D.gridSpace 0 z 0 i) (D.gridSpace 0 z 0 (i + 1))
+        (gridChar ϑ (!z) i (D.GridIndex z 0 i)) (gridChar ϑ (!z) i (D.GridIndex z 0 (i + 1)))
+        ((1, u.val), 1, u'.val)
+        (modDatum (D.gridSpace 0 z 0 i) (D.gridSpace 0 z 0 (i + 1)) (triangleModulus z ϑ) Ψ v) =
+      modDatum (D.gridSpace 0 z 0 i) (D.gridSpace 0 z 0 (i + 1)) (triangleModulus z ϑ) Ψ v := by
+  -- The pair acts through its reduction modulo the modulus and through the two characters.
+  rw [pairWeil_modDatum_stdLevel, D.gridChar_detFin_eq_one z ϑ i _ _ hu,
+    D.gridChar_detFin_eq_one z ϑ i _ _ hu', hu, hu']
+  simp
+
+/-- Let `φ` be an element of `GridForm z 0 D.m`: a conjugate form on `Y_m` for `z = false`, a form
+on `Ỹ^m_0` for `z = true`. For a node `i < m` of that column, `transposedChain ϑ z i φ` is the image
+of `φ` at the node `i` under the composite of the transposed theta lifts between neighbouring nodes,
+a form with the weight `gridKernel z 0 i true`. Right translation `formRep` by a finite integral
+point `u` that is trivial modulo `triangleModulus z ϑ` fixes this image. -/
+lemma formRep_transposedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ} (hi_lt : i < D.m)
+    (φ : D.GridForm z 0 D.m) (u : stdLevel D.E (D.GridIndex z 0 i))
+    (hu : (triangleModulus z ϑ).reductionGL u = 1) :
+    (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (transposedChain ϑ z i φ) =
+      transposedChain ϑ z i φ := by
+  -- The last transposed lift has a datum that `(u, 1)` fixes.
+  have h_pointLift_fixed (x : D.GridForm z 0 (i + 1)) :
+      (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (pointTransposedLift ϑ z i x) =
+        pointTransposedLift ϑ z i x := by
+    obtain ⟨-, h_arrow⟩ := (isEdgeFamily_grid_succ_right (z := z) id zero_le hi_lt).isArrow_modDatum
+      (i := ϑ) (S := D.gridSpace 0 z 0 i) (T := D.gridSpace 0 z 0 (i + 1))
+      (Ψ := Exchange.pointDatum (triangleModulus z ϑ).ResidueRing)
+    let transposedLift : D.GridForm z 0 (i + 1) →ₗ[ℂ] D.GridForm z 0 i :=
+      Exchange.modTransposedLift (D.gridSpace 0 z 0 i) (D.gridSpace 0 z 0 (i + 1))
+        (gridChar ϑ (!z) i)
+        (D.gridHarmonic 0 false (!z) i z 0 i 0 (i + 1))
+        (Exchange.pointDatum (triangleModulus z ϑ).ResidueRing)
+        (D.gridKernel z 0 (i + 1) true) (D.gridKernel z 0 i true)
+    -- As `(u, 1)` fixes the datum, `u` fixes every transposed lift.
+    have h_datum := D.pairWeil_gridChar_modDatum_eq_self z ϑ i hu (u' := 1) (map_one _)
+    have h_law : (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (transposedLift x) =
+        transposedLift x := by
+      simpa using! h_arrow.formRep_formLift_of_eq_smul (c := 1)
+        ((h_datum _ _).trans (one_smul ℂ _).symm) x
+    have h_weight :
+        pointTransposedLift ϑ z i x = (triangleGLCard z ϑ i : ℂ) • transposedLift x := rfl
+    rw [h_weight, map_smul, h_law]
+  rw [transposedChain_of_lt ϑ hi_lt, LinearMap.comp_apply, h_pointLift_fixed]
+
+/-- The space `TriangleForm z 0 i` consists of forms on `Y_i` for `z = false` and of conjugate forms
+on `Ỹ^i_0` for `z = true`. For `0 < i ≤ m` let `y` be such a form at the node `0`. Its image under
+the weighted chain of the `i` theta lifts `triangleLift` between neighbouring nodes, the one from
+the node `b` multiplied by `triangleGLCard z ϑ b`, is fixed under right translation `triangleRep` by
+every finite integral point `u` of the unitary group at the node `i` that is trivial modulo
+`triangleModulus z ϑ`. -/
+lemma triangleRep_weightedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ} (hi_ne : i ≠ 0)
+    (hi_le : i ≤ D.m) (y : D.TriangleForm z 0 0) (u : stdLevel D.E (D.GridIndex z 0 i))
+    (hu : (triangleModulus z ϑ).reductionGL u = 1) :
+    D.triangleRep z 0 i u.val (Exchange.weightedChain (D.triangleGLCard z) (D.triangleLift z) ϑ 0 i
+      y) =
+      Exchange.weightedChain (D.triangleGLCard z) (D.triangleLift z) ϑ 0 i y := by
+  -- The last lift has a datum that `(1, u)` fixes.
+  obtain ⟨i, rfl⟩ : ∃ j : ℕ, i = j + 1 := Nat.exists_eq_succ_of_ne_zero hi_ne
+  have h_lift (x : D.TriangleForm z 0 i) :
+      D.triangleRep z 0 (i + 1) u.val (D.triangleLift z ϑ 0 i x) = D.triangleLift z ϑ 0 i x := by
+    obtain ⟨h_arrow, -⟩ := (isEdgeFamily_grid_succ_right (z := z) id zero_le hi_le).isArrow_modDatum
+      (i := ϑ) (S := D.gridSpace 0 z 0 i) (T := D.gridSpace 0 z 0 (i + 1))
+      (Ψ := Exchange.pointDatum (triangleModulus z ϑ).ResidueRing)
+    -- As `(1, u)` fixes the datum, `u` fixes every lift.
+    have h_datum := D.pairWeil_gridChar_modDatum_eq_self z ϑ i (u := 1) (map_one _) hu
+    simpa using! h_arrow.formRep_formLift_of_eq_smul (c := 1)
+      ((h_datum _ _).trans (one_smul ℂ _).symm) x
+  rw [Exchange.weightedChain_succ_apply, map_smul, h_lift]
+
+/-- For a node `i ≤ m`, let `U` be the image of `y` under the weighted chain of the `i` theta lifts
+`triangleLift`, the one from the node `b` multiplied by `triangleGLCard z ϑ b`, the index at `b` of
+the level of modulus `triangleModulus z ϑ`. Let `T b = transposedChain ϑ z b` be the composite of
+the transposed lifts, equally weighted, from the node `m` to the node `b`; it acts on `φ`, which has
+the conjugate weight to that of `y`. Then `∫ T i φ * U = ∫ T 0 φ * y`, each integral over the adelic
+unitary group `New.G` of the node with its measure `quotMeasure` on the automorphic quotient. -/
+lemma integral_transposedChain_mul_weightedChain (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ}
+    (hi_le : i ≤ D.m) (y : D.TriangleForm z 0 0) (φ : D.GridForm z 0 D.m) :
+    ∫ g : New.G D.E (D.gridSigns z 0 0 i),
+        transposedChain ϑ z i φ g *
+          Exchange.weightedChain (D.triangleGLCard z) (D.triangleLift z) ϑ 0 i y g
+        ∂(D.gridSpace 0 z 0 i).quotMeasure =
+      ∫ g : New.G D.E (D.gridSigns z 0 0 0), transposedChain ϑ z 0 φ g * y g
+        ∂(D.gridSpace 0 z 0 0).quotMeasure := by
+  -- Induction on `i`; the step uses the edge from node `i` to node `i + 1`.
+  induction i with
+  | zero => rfl
+  | succ i ih => ?_
+  obtain ⟨h_lift, h_transposed⟩ :=
+    (isEdgeFamily_grid_succ_right (z := z) id zero_le hi_le).isArrow_modDatum
+      (i := ϑ) (S := D.gridSpace 0 z 0 i) (T := D.gridSpace 0 z 0 (i + 1))
+      (Ψ := Exchange.pointDatum (triangleModulus z ϑ).ResidueRing)
+  -- The lift and the transposed lift along the edge carry the same weight.
+  have h_transpose (x : D.GridForm z 0 (i + 1)) (w : D.TriangleForm z 0 i) :
+      ∫ g, x g * ((triangleGLCard z ϑ i : ℂ) • D.triangleLift z ϑ 0 i w) g
+          ∂(D.gridSpace 0 z 0 (i + 1)).quotMeasure =
+        ∫ g, pointTransposedLift ϑ z i x g * w g ∂(D.gridSpace 0 z 0 i).quotMeasure := by
+    -- Move the weight inside the lift, transpose, and regroup it with the transposed lift.
+    rw [← map_smul]
+    refine (h_lift.integral_mul_formLift_swap h_transposed
+      ((triangleGLCard z ϑ i : ℂ) • w) x).trans ?_
+    congr 1 with g
+    exact mul_right_comm (triangleGLCard z ϑ i : ℂ) (w g) _
+  rw [Exchange.weightedChain_succ_apply, h_transpose, ← ih (Nat.le_of_succ_le hi_le),
+    transposedChain_of_lt ϑ hi_le, LinearMap.comp_apply]
+
+/-- The grid of the `Ỹ` (the Boolean `true`) has the weight of the `Y` with the opposite sign, so
+its `TriangleForm`s are conjugate forms; `D.triangleBase true` consists of those on `Ỹ^0_0` of level
+`𝔟 = D.piM ^ D.natB`. The weighted chain of all `D.m` theta lifts `New.Data.triangleLift` from
+`Ỹ^0_0` to `Ỹ^m_0`, for the trivial twist `1`, is injective on this space. -/
+lemma eq_zero_of_weightedChain_triangleLift_eq_zero {y : D.triangleBase true}
+    (hy : Exchange.weightedChain (D.triangleGLCard true) (D.triangleLift true) 1 0 D.m y = 0) :
+    y = 0 := by
+  obtain ⟨d, h_triangle, -⟩ := D.exists_isTriangle true
+  exact h_triangle.eq_zero_of_weightedChain_eq_zero D.m 0 (by simp) y hy
+
+lemma map_transposedChain_le_gridLevelForms_p2_step1 : Nonempty D.MFoldTwist := by
+  sorry  -- PROVED
+
+lemma map_transposedChain_le_gridLevelForms_p2_step2 (ϑ : D.MFoldTwist) (hpos : 0 < D.m)
+    (φ : D.GridForm true 0 D.m) (u : stdLevel D.E (D.GridIndex true 0 0))
+    (hu : (triangleModulus true ϑ).reductionGL u = 1) :
+    (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val
+        (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ := by
+  sorry  -- NOT PROVED
+
+lemma map_transposedChain_le_gridLevelForms_p2_step3 (ϑ : D.MFoldTwist)
+    (ψ : D.GridForm true 0 0)
+    (h : ∀ u : stdLevel D.E (D.GridIndex true 0 0),
+      (triangleModulus true ϑ).reductionGL u = 1 →
+        (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val ψ = ψ) :
+    ψ ∈ D.gridLevelForms 0 := by
+  sorry  -- NOT PROVED
+
+lemma map_transposedChain_le_gridLevelForms_p2_step4 (ϑ : D.MFoldTwist) (hpos : 0 < D.m) :
+    LinearMap.range (D.transposedChain 1 true 0) ≤ D.gridLevelForms 0 := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Data: New/Reduction/Data/AdmissibleData.lean, lines 71-165
+/-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
+the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
+determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
+conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+structure New.Data (P : Parameters) where
+  /-- The length `x` of the prime sum, an integer. -/
+  natX : ℕ
+  /-- The second cut-off `x₁`, an integer. -/
+  natX₁ : ℕ
+  /-- The weight `b` at the `b`-places, an integer. -/
+  natB : ℕ
+  /-- The logarithm of `x`. -/
+  logX : ℝ
+  /-- The logarithm of `x₁`. -/
+  logX₁ : ℝ
+  /-- The logarithm of `b`. -/
+  logB : ℝ
+  /-- `logX = log x`. -/
+  exp_logX : exp logX = natX
+  /-- `logX₁ = log x₁`. -/
+  exp_logX₁ : exp logX₁ = natX₁
+  /-- `logB = log b`. -/
+  exp_logB : exp logB = natB
+  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`
+  only. -/
+  constantBound_le : 1e12 * P.constantBound ≤ log logB
+  /-- `(log b) ^ 100 ≤ x`. -/
+  mul_log_logB_le_logX : 100 * log logB ≤ logX
+  /-- `x ^ 10⁶ ≤ x₁`. -/
+  logX_le_logX₁ : 1e6 * logX ≤ logX₁
+  /-- `x₁ ^ 10⁶ ≤ b`. -/
+  logX₁_le_logB : 1e6 * logX₁ ≤ logB
+  /-- `(log x₁) ^ 6 ≤ log b`. -/
+  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
+  /-- The number `m` of lifts in the chain. -/
+  m : ℕ
+  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  r : ℕ
+  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
+  towerExp : ℕ
+  /-- `m` lies in `[√x, 2 √x]`. -/
+  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
+  /-- `r` lies in `[x⁵, 3 x⁵]`. -/
+  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
+  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22
+  /-- `r` is a power of `3` with positive exponent. -/
+  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
+  /-- `s ≤ 32 log x`. -/
+  towerExp_le : towerExp ≤ 32 * logX
+  /-- `b` is a multiple of `q₁ x₁`. -/
+  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB
+  /-- The set `Φ_b` of `b`-places. -/
+  bPlaces : Finset (P.Φ towerExp)
+  /-- The `b`-places are `≡ -1` modulo `q₀`. -/
+  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,
+    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1
+  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`
+  modulo `q₀`. -/
+  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB
+  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/
+  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces
+  /-- The weight `κ(τ)` of a place. -/
+  weight : P.Φ towerExp → ℕ
+  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/
+  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁
+  /-- The two primes `p₀`, `p₁` of the principal level. -/
+  levelPrime : Fin 2 → ℕ
+  /-- `p₀` and `p₁` are prime. -/
+  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime
+  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/
+  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `p₀ ≠ p₁`. -/
+  levelPrime_injective : levelPrime.Injective
+  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/
+  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)
+  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/
+  piMBar : 𝓞 P.K
+  /-- `piMBar` times its conjugate is `p₀ p₁`. -/
+  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1
+  /-- The level `N`. -/
+  N : ℕ
+  /-- `N` is prime. -/
+  N_prime : N.Prime
+  /-- `N ≡ 1` modulo `q₂²`. -/
+  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
+    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
+  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
+  piN : 𝓞 (P.E towerExp)
+  /-- `π_N` times its conjugate is `N`. -/
+  piN_mul_star : piN * star piN = N
+
+-- New.Data.MFoldTwist: New/Reduction/Data/LevelAndTwists.lean, lines 370-374
+/-- An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and
+1 ≤ n ≤ m. -/
+structure MFoldTwist extends D.Twist where
+  /-- For `1 ≤ n ≤ m` the `n`-th power of the tame part is non-trivial at every place of `Q`. -/
+  pow_ne_one : ∀ n ∈ D.LiftIndex, ∀ w ∈ Q, tamePart w ^ n ≠ 1
+
+-- New.Data.GridForm: New/Determinant/AuxiliaryForms/PathData.lean, lines 165-167
+/-- The forms of the kernel `gridKernel` at `true` at a node, that is of the parameter `-gridParam`:
+conjugate forms in grid `Y`, and forms in grid `Ỹ`, whose `gridParam` carries the opposite sign. -/
+abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.gridKernel z a b true)
+
+-- New.Space.instAddCommGroupForm: Lib/Adelic/AutomorphicForms/Basic.lean, lines 232-232
+  deriving AddCommGroup, Module ℂ
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
+/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
+and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
+blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
+protected def GridIndex (j : ℕ) : Type :=
+  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
+    (Fin (D.t - z.toNat)) j
+  deriving Fintype, DecidableEq
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.Parameters.instCMTypeE: New/Reduction/Data/FieldsAndPlaces.lean, lines 298-302
+/-- The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with
+the automorphism `New.Parameters.galOfPlace` s v. -/
+instance : CMType (P.E s) where
+  Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).toRingHom
+  mk_Φ := (P.galOfPlace s).left_inv
+
+-- New.Data.instFintypeGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
+  deriving Fintype, DecidableEq
+
+-- New.Data.instDecidableEqGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
+  deriving Fintype, DecidableEq
+```
+
+Progress report for `map_transposedChain_le_gridLevelForms_p2_step4`: 7/32 prover attempts passed so far.
+A failed attempt:
+```lean4
+by
+  intro x hx
+  -- We need to show that every element x in the range of D.transposedChain 1 true 0 is in D.gridLevelForms 0.
+  rcases hx with ⟨φ, rfl⟩
+  -- Suppose x is in the range of D.transposedChain 1 true 0, then there exists a φ such that x = D.transposedChain 1 true 0 φ.
+  apply D.map_transposedChain_le_gridLevelForms_p2_step3
+  -- By the property of D.transposedChain 1 true 0, we know that for all u : stdLevel D.E (D.GridIndex true 0 0),
+  -- if (triangleModulus true ϑ).reductionGL u = 1, then (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ.
+  intro u hu
+  rw [D.formRep_transposedChain_eq_self]
+  -- Since D.formRep_transposedChain_eq_self ensures that the form representation of the transposed chain is equal to the transposed chain itself,
+  -- we have the desired result.
+  <;> simp_all
+  -- Simplifying all conditions, we confirm that the element x is indeed in D.gridLevelForms 0.
+  <;> aesop
+
+```
+Lean: :195:72: error: unsolved goals
+A failed attempt:
+```lean4
+by
+  intro y hy
+  -- We need to show that every element y in the range of D.transposedChain 1 true 0 is in D.gridLevelForms 0.
+  rcases hy with ⟨φ, rfl⟩
+  -- Let y be an element in the range of D.transposedChain 1 true 0. Then there exists a φ such that D.transposedChain 1 true 0 φ = y.
+  apply D.map_transposedChain_le_gridLevelForms_p2_step3
+  -- By the property of D.transposedChain 1 true 0, we know that for all u with (triangleModulus true ϑ).reductionGL u = 1,
+  -- (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ.
+  intro u hu
+  simp_all [gridChar_detFin_eq_one, pairWeil_gridChar_modDatum_eq_self, formRep_transposedChain_eq_self,
+    triangleRep_weightedChain_eq_self, integral_transposedChain_mul_weightedChain, eq_zero_of_weightedChain_triangleLift_eq_zero]
+  -- Simplifying using the properties of the grid and the twists, we conclude that y is indeed in D.gridLevelForms 0.
+  <;> aesop
+
+```
+Lean: :215:72: error: unsolved goals
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `map_transposedChain_le_gridLevelForms_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

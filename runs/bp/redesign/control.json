@@ -1,0 +1,83 @@
+{
+ "named_call": {
+  "tid": 6,
+  "arm": "G",
+  "gap": "neg_mem_flipSpace_Gamma_iff_route9_1",
+  "tag": "control",
+  "dropped_lines": [],
+  "stmt_same": true,
+  "solved": true,
+  "solved_without_connector": true,
+  "connector": null,
+  "connector_solved": false,
+  "gap_composable": true,
+  "gap_composable_without_connector": true,
+  "runs": [
+   {
+    "cls": "WIN",
+    "gap_composable": true,
+    "rc": 0,
+    "killed": false,
+    "errors_before": 0,
+    "errors_gap": 0,
+    "errors_after": 0,
+    "sorry": 0,
+    "first_error": "",
+    "root_axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "strict": [],
+    "route": "r9",
+    "search_substituted": [],
+    "kernel_ok": true,
+    "kernel_tail": "KC_RC 0\n",
+    "src": "/-- Negating the signs: `G.neg` carries `U.Γ` onto `U.neg.Γ` (this is `neg_mem_neg_Gamma_iff`). -/\nlemma neg_mem_flipSpace_Gamma_iff_step1 (U : Space E b u) (g : G E u) :\n    G.neg g ∈ U.neg.Γ ↔ g ∈ U.Γ := by\n  exact neg_mem_neg_Gamma_iff U g\n\n/-- Membership in the rational points of `flipSpace U`, unfolded to entries of the conjugated\nadelic matrix being rational (an instance of `mem_Gamma_iff_range` for `flipSpace U`). -/\nlemma neg_mem_flipSpace_Gamma_iff_step2_r1_1 (U : Space E b u) (h : G E (-u)) :\n    h ∈ (flipSpace U).Γ ↔\n      ∀ i j : b, ((flipSpace U).x * h.adeleMatrix * (flipSpace U).x⁻¹) i j ∈ toAdele.range := by\n  exact Space.mem_Gamma_iff_range (flipSpace U)\n\n/-- Membership in the rational points of `U.neg`, unfolded the same way\n(an instance of `mem_Gamma_iff_range` for `U.neg`). -/\nlemma neg_mem_flipSpace_Gamma_iff_step2_r1_2 (U : Space E b u) (h : G E (-u)) :\n    h ∈ U.neg.Γ ↔\n      ∀ i j : b, (U.neg.x * h.adeleMatrix * U.neg.x⁻¹) i j ∈ toAdele.range := by\n  exact Space.mem_Gamma_iff_range U.neg\n\n/-- Negating the signs changes the base matrix at most by a central unit (possibly `d = 1`);\nunfold `Space.neg`. -/\nlemma neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1 (U : Space E b u) :\n    ∃ d : (𝔸 E)ˣ, (U.neg.x : Matrix b b (𝔸 E)) = (d : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by\n   \n   \n  exact Exists.intro (normNegOneIdele E) rfl\n\n/-- Pure algebra: if `Y = c • X` as matrices, with `c` a unit, then `Y⁻¹ = c⁻¹ • X⁻¹`. -/\nlemma neg_mem_flipSpace_Gamma_iff_step2_r1_4 (U : Space E b u) (c : (𝔸 E)ˣ)\n    (hc : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E))) :\n    (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) =\n      ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.neg.x⁻¹) : Matrix b b (𝔸 E)) := by\n  have h_inv : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)) := hc\n  have h_inv_1 : (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) = (↑((c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)))⁻¹ : Matrix b b (𝔸 E)) := by\n    simp [h_inv]\n  have h_inv_2 : (↑((c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)))⁻¹ : Matrix b b (𝔸 E)) = ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.neg.x⁻¹) : Matrix b b (𝔸 E)) := by\n    simp [Matrix.inv_smul]\n    <;> aesop\n  simp [h_inv_1, h_inv_2]\n  <;> aesop\n\n/-- Membership in the rational points of `U`, unfolded to entries of the conjugated adelic matrix\nbeing rational (an instance of `mem_Gamma_iff_range`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p1_step1 (U : Space E b u) (g : G E u) :\n    g ∈ U.Γ ↔ ∀ i j : b, (U.x * g.adeleMatrix * U.x⁻¹) i j ∈ toAdele.range := by\n  exact Space.mem_Gamma_iff_range U\n\n/-- Membership of `G.neg g` in the rational points of `flipSpace U`, unfolded the same way\n(an instance of `mem_Gamma_iff_range` for the space `flipSpace U`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p1_step2 (U : Space E b u) (g : G E u) :\n    G.neg g ∈ (flipSpace U).Γ ↔\n      ∀ i j : b, ((flipSpace U).x * (G.neg g).adeleMatrix * (flipSpace U).x⁻¹) i j ∈\n        toAdele.range := by\n  exact neg_mem_flipSpace_Gamma_iff_p1_step1 (flipSpace U) (G.neg g)\n\n/-- `G.neg` does not change the underlying adelic matrix: the unitary groups of `h` and `-h`\nconsist of the same matrices. -/\nlemma neg_mem_flipSpace_Gamma_iff_p1_step3 (g : G E u) :\n    (G.neg g).adeleMatrix = g.adeleMatrix := by\n  simp [neg_eq_neg_one_mul, mul_comm]\n  <;> aesop\n\n/-- Negating the signs changes the base matrix at most by a central unit (possibly `d = 1`);\nunfold `Space.neg`. -/\nlemma neg_mem_flipSpace_Gamma_iff_p1_step4_r1_1_r3_1 (U : Space E b u) :\n    ∃ d : (𝔸 E)ˣ, (U.neg.x : Matrix b b (𝔸 E)) = (d : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by\n  exact Exists.intro (normNegOneIdele E) rfl\n\n/-- Pure algebra: if `Y = c • X` as matrices, with `c` a unit, then `Y⁻¹ = c⁻¹ • X⁻¹`. -/\nlemma neg_mem_flipSpace_Gamma_iff_p1_step4_r1_2 (U : Space E b u) (c : (𝔸 E)ˣ)\n    (hc : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.x : Matrix b b (𝔸 E))) :\n    (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) =\n      ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.x⁻¹) : Matrix b b (𝔸 E)) := by\n  have hc' : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := hc\n  have hc'' : ((flipSpace U).x : Matrix b b (𝔸 E))⁻¹ = ((c : 𝔸 E) • (U.x : Matrix b b (𝔸 E)))⁻¹ := by rw [hc']\n  -- Use the property that the inverse of a scalar multiple is the scalar multiple of the inverse\n  simp [Matrix.mul_assoc, hc'']\n  <;>\n  simp_all [Matrix.mul_assoc, inv_smul]\n  <;>\n  aesop\n\n/-- Membership in the rational points of `U`, via the rational coordinate matrix\n(an instance of `Space.mem_Gamma_iff_ratCoordMatrix`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step1 (U : Space E b u) (g : G E u) :\n    g ∈ U.Γ ↔ ∀ i k : b, U.ratCoordMatrix g i k ∈ toAdele.range := by\n  exact Space.mem_Gamma_iff_range U\n\n/-- Membership of `G.neg g` in the rational points of `flipSpace U`, via the rational coordinate\nmatrix of the flipped space (an instance of `Space.mem_Gamma_iff_ratCoordMatrix`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step2 (U : Space E b u) (g : G E u) :\n    G.neg g ∈ (flipSpace U).Γ ↔\n      ∀ i k : b, (flipSpace U).ratCoordMatrix (G.neg g) i k ∈ toAdele.range := by\n  exact neg_mem_flipSpace_Gamma_iff_p2_step1 (flipSpace U) (G.neg g)\n\n/-- Unfolding the rational coordinate matrix of any element for any space: the adelic matrix\nconjugated by the base matrix (unfold `Space.ratCoordMatrix`; `rfl`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step3_r3_1_r4_1 {u' : b → ℤˣ} (V : Space E b u')\n    (h : G E u') :\n    V.ratCoordMatrix h = V.x * h.adeleMatrix * V.x⁻¹ := by\n  rfl\n\n/-- `G.neg` does not change the underlying adelic matrix: the unitary groups of `h` and `-h`\nconsist of the same matrices. -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step3_r3_1_r4_2 (g : G E u) :\n    (G.neg g).adeleMatrix = g.adeleMatrix := by\n  ext1\n  <;> simp [neg_neg]\n  <;> aesop\n\n/-- Unfolding the rational coordinate matrix of `G.neg g` for the flipped space: it is the\nadelic matrix of `g` (which `G.neg` does not change) conjugated by the base matrix\n(unfold `Space.ratCoordMatrix` and `G.neg`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step3_r3_1 (U : Space E b u) (g : G E u) :\n    (flipSpace U).ratCoordMatrix (G.neg g) =\n      (flipSpace U).x * g.adeleMatrix * (flipSpace U).x⁻¹ := by\n  rw [neg_mem_flipSpace_Gamma_iff_p2_step3_r3_1_r4_1 (flipSpace U) (G.neg g),\n    neg_mem_flipSpace_Gamma_iff_p2_step3_r3_1_r4_2 g]\n\n/-- Unfolding the rational coordinate matrix of `g` for `U`: it is the adelic matrix conjugated by\nthe base matrix (unfold `Space.ratCoordMatrix`). -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step3_r3_2 (U : Space E b u) (g : G E u) :\n    U.ratCoordMatrix g = U.x * g.adeleMatrix * U.x⁻¹ := by\n  rfl\n\n/-- Pure algebra: if `Y = c • X` as matrices, with `c` a unit, then `Y⁻¹ = c⁻¹ • X⁻¹`. -/\nlemma neg_mem_flipSpace_Gamma_iff_p2_step3_r3_4 (U : Space E b u) (c : (𝔸 E)ˣ)\n    (hc : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.x : Matrix b b (𝔸 E))) :\n    (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) =\n      ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.x⁻¹) : Matrix b b (𝔸 E)) := by\n  have h := congr_arg (fun M => M⁻¹) hc\n  simp [Matrix.inv_smul] at h ⊢\n  <;> simp_all [mul_comm]\n  <;> aesop\n\nsection RedesignAnswer\n\ntheorem portable_bridge {n α : Type*} [Fintype n] [DecidableEq n] [Semiring α]\n    (d : α) (B : Matrix n n α) :\n    ∃ c : α, Matrix.scalar n d * B = c • B :=\n  ⟨d, by rw [Matrix.scalar_apply, Matrix.smul_eq_diagonal_mul]⟩\n\n/-- Unfold `flipSpace`: its base matrix is some adelic scalar multiple of `U.x` (no unit or\nrationality condition on the scalar; it may be `1` or an adele built from `normNegOne`). -/\nlemma neg_mem_flipSpace_Gamma_iff_route9_1 (U : Space E b u) :\n    ∃ a : 𝔸 E, ((flipSpace U).x : Matrix b b (𝔸 E)) = a • (U.x : Matrix b b (𝔸 E)) := by\n  apply portable_bridge <;> rfl\n\nend RedesignAnswer\n\n/-- `New.G.neg` carries the rational points of `U` onto those of the opposite space\n`U⁻ = flipSpace U`. -/\nlemma neg_mem_flipSpace_Gamma_iff (U : Space E b u) (g : G E u) :\n    G.neg g ∈ (flipSpace U).Γ ↔ g ∈ U.Γ := by\n  obtain ⟨a, ha⟩ := neg_mem_flipSpace_Gamma_iff_route9_1 U\n  have key : (flipSpace U).x * (G.neg g).adeleMatrix * (flipSpace U).x⁻¹ =\n      U.x * g.adeleMatrix * U.x⁻¹ := by\n    rw [neg_mem_flipSpace_Gamma_iff_p1_step3 g]\n    have hX : (↑(U.x⁻¹) : Matrix b b (𝔸 E)) * (U.x : Matrix b b (𝔸 E)) = 1 := U.x.inv_mul\n    have hF : ((flipSpace U).x : Matrix b b (𝔸 E)) *\n        (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) = 1 := (flipSpace U).x.mul_inv\n    have hcomm : ((flipSpace U).x : Matrix b b (𝔸 E)) * g.adeleMatrix =\n        (U.x : Matrix b b (𝔸 E)) * g.adeleMatrix * (↑(U.x⁻¹) : Matrix b b (𝔸 E)) *\n          ((flipSpace U).x : Matrix b b (𝔸 E)) := by\n      rw [ha]\n      simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc, hX, Matrix.mul_one]\n    rw [hcomm]\n    simp only [Matrix.mul_assoc, hF, Matrix.mul_one]\n  rw [neg_mem_flipSpace_Gamma_iff_p1_step2 U g, key, neg_mem_flipSpace_Gamma_iff_p1_step1 U g]\n\n#print axioms neg_mem_flipSpace_Gamma_iff\n#print axioms neg_mem_flipSpace_Gamma_iff_route9_1\n#print axioms portable_bridge\n",
+    "blocks": [
+     {
+      "kind": "helper",
+      "name": "portable_bridge",
+      "ok": true,
+      "first_error": ""
+     },
+     {
+      "kind": "target",
+      "name": "neg_mem_flipSpace_Gamma_iff_route9_1",
+      "ok": true,
+      "first_error": ""
+     }
+    ]
+   }
+  ]
+ },
+ "named_call_helpers": [
+  {
+   "tid": 6,
+   "arm": "G",
+   "tag": "control",
+   "name": "portable_bridge",
+   "statement": "theorem portable_bridge {n α : Type*} [Fintype n] [DecidableEq n] [Semiring α]\n    (d : α) (B : Matrix n n α) :\n    ∃ c : α, Matrix.scalar n d * B = c • B",
+   "proof": "\n  ⟨d, by rw [Matrix.scalar_apply, Matrix.smul_eq_diagonal_mul]⟩",
+   "deps": [],
+   "lean_ok": true,
+   "first_error": "",
+   "route": "r9"
+  }
+ ],
+ "recovered": {
+  "rc": 0,
+  "errors": [],
+  "sorry": 0,
+  "strict": [],
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true,
+  "solved": true
+ },
+ "passed": true,
+ "t": "2027-01-02 12:52:00"
+}

@@ -1,0 +1,953 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `exists_conj_modKernel_leftPair_eq`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+/-- Statements from other files of this development that may help (available by name):
+lemma paramsCorrespond_leftPair {j : ℕ} {P : Parameters} (D : Data P) {i : ℕ} (z : Bool) (hij : i + j < D.m) : ParamsCorrespond (fun τ : D.Φ ↦ card (D.GridIndex z 0 j) - D.gridWeight (!z) i (D.GridIndex z 0 j) τ) (fun τ : D.Φ ↦ card (D.GridIndex z 0 (j + 1)) - D.gridWeight (!z) i (D.GridIndex z 0 (j + 1)) τ) (-D.gridParam z (i + 1) 0 j) (-D.gridParam z i 0 (j + 1)) (D.gridSigns z (i + 1) 0 j) (D.gridSigns z i 0 (j + 1)) ∧ ParamsCorrespond (fun τ : D.Φ ↦ card (D.GridIndex z 0 (j + 1)) - D.gridWeight (!z) i (D.GridIndex z 0 (j + 1)) τ) (fun τ : D.Φ ↦ card (D.GridIndex z 0 j) - D.gridWeight (!z) i (D.GridIndex z 0 j) τ) (-D.gridParam z i 0 (j + 1)) (-D.gridParam z (i + 1) 0 j) (D.gridSigns z i 0 (j + 1)) (D.gridSigns z (i + 1) 0 j)
+
+lemma paramsCorrespond_neg_gridParam_insert_first {j : ℕ} {P : Parameters} (D : Data P) {z : Bool} {i : ℕ} (hij : i + j < D.m) : ParamsCorrespond (fun τ : D.Φ ↦ card (D.GridIndex z 0 j) - D.gridWeight (!z) i (D.GridIndex z 0 j) τ) (fun τ : D.Φ ↦ card (D.GridIndex z 0 (j + 1)) - D.gridWeight (!z) i (D.GridIndex z 0 (j + 1)) τ) (-D.gridParam z (i + 1) 0 j) (-D.gridParam z i 0 (j + 1)) (D.gridSigns z (i + 1) 0 j) (D.gridSigns z i 0 (j + 1))
+
+lemma exists_equiv_diagonal_signs (j : ℕ) : ∃ e : D.GridIndex true j j ≃ D.GridIndex false j j ⊕ Unit, Sum.elim (D.gridSigns false 0 j j) (fun _ : Unit ↦ (-1) ^ min j D.m) ∘ e = D.gridSigns true 0 j j
+
+lemma two_mul_card_gridIndex_zero_lt {P : Parameters} (D : Data P) (z : Bool) : 2 * card (D.GridIndex z 0 0) < card (D.GridIndex z 0 1)
+
+lemma gridSpace_subdiag (j : ℕ) : ∃ (τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j) (h_signs : D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1)), D.gridSpace 0 true j (j + 1) = (D.gridSpace 0 false (j + 1) j).reindex τ.symm h_signs
+
+lemma exists_triangleRep_triangleLift_eq_smul {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (u : stdLevel D.E (D.GridIndex z 0 0)) : ∃ (g : Gf D.E (D.GridIndex z 0 (0 + 1))) (c : ℂ), ‖c‖ = 1 ∧ ∀ f : D.TriangleForm z i 0, D.triangleRep z i (0 + 1) g (D.triangleLift z ϑ i 0 f) = c • D.triangleLift z ϑ i 0 (D.triangleRep z i 0 u.val f)
+
+lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) : IsSharp (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1))) (triangleModulus z ϑ).places.conjClosure (vacuumDatum (D.gridSpace i z 0 0) (D.gridSpace i z 0 (0 + 1)) (triangleModulus z ϑ) (pointDatum (triangleModulus z ϑ).ResidueRing)).val ((triangleModulus z ϑ).levelOfSubgroup ⊥) (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing) / triangleGLCard z ϑ 0)
+
+lemma paramsCorrespond_grid_succ_left (z : Bool) (i j : ℕ) (hi : i + 1 ≤ D.m) (hj : j ≤ D.m) : ParamsCorrespond (D.gridWeight z i (D.GridIndex z i j)) (D.gridWeight z i (D.GridIndex z (i + 1) j)) (-D.gridParam z 0 i j) (-D.gridParam z 0 (i + 1) j) (D.gridSigns z 0 i j) (D.gridSigns z 0 (i + 1) j)
+
+lemma paramsCorrespond_grid_succ_right (z : Bool) (o i j : ℕ) (hi : i ≤ D.m) (hj : j + 1 + o ≤ D.m) (h_zero : o = 0 ∨ i = 0) : ParamsCorrespond (D.gridWeight (!z) (j + o) (D.GridIndex z i j)) (D.gridWeight (!z) (j + o) (D.GridIndex z i (j + 1))) (D.gridParam z o i j) (D.gridParam z o i (j + 1)) (D.gridSigns z o i j) (D.gridSigns z o i (j + 1))
+
+lemma two_mul_gap_le_abs_gridParam_sub {x y : D.GridIndex z i j} (h_sign : D.gridSigns z o i j x ≠ D.gridSigns z o i j y) : 2 * D.gap ≤ |D.gridParam z o i j τ x - D.gridParam z o i j τ y|
+
+lemma gridSigns_eq_mul_sign (hj : o + j ≤ D.m) (h_zero : o = 0 ∨ i = 0) (x : D.GridIndex z i j) : D.gridSigns z o i j x = (-1) ^ o * (D.gridCentres τ z).sign (gridBlocks o i j) (D.gridParam z o i j τ x + (D.gridCentres τ z).lowering (gridBlocks o i j))
+
+lemma paramsCorrespond_grid (isLeft z : Bool) (o i j : ℕ) {weightGrid : Bool} {weightIdx i' j' : ℕ} (h_step : (weightGrid, weightIdx, i', j') = bif isLeft then (z, i, i + 1, j) else (!z, j + o, i, j + 1)) (hi : i' ≤ D.m) (hj : j' + o ≤ D.m) (h_zero : o = 0 ∨ i' = 0) : ParamsCorrespond (D.gridWeight weightGrid weightIdx (D.GridIndex z i j)) (D.gridWeight weightGrid weightIdx (D.GridIndex z i' j')) (negIf isLeft (D.gridParam z o i j)) (negIf isLeft (D.gridParam z o i' j')) (D.gridSigns z o i j) (D.gridSigns z o i' j')
+-/
+
+
+/-- Statements from other files of this part of the development (available by name):
+lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) :
+    IsSharp (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
+      (triangleModulus z ϑ).places.conjClosure
+      (vacuumDatum (D.gridSpace i z 0 0) (D.gridSpace i z 0 (0 + 1)) (triangleModulus z ϑ)
+        (pointDatum (triangleModulus z ϑ).ResidueRing)).val
+      ((triangleModulus z ϑ).levelOfSubgroup ⊥)
+      (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing) /
+        triangleGLCard z ϑ 0)
+
+lemma New.Exchange.centreCoeff_eq_zero_of_not_representedBy {r : m → ℤˣ} {ν : AutChar E}
+    {X : Space E m r} {s : n → ℤˣ} {Y : Space E n s} {t : a → ℤˣ} {Z : Space E a t}
+    {D : X.Splitting Z b} {μ : InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    {δ : AutChar E} {f : 𝒮 (X.hom Y)} {g : G E r} {T : Matrix b b E} [AutChar.HasWeight ν μ ψ]
+    (i : n) (hμ : ∀ τ : InfinitePlace E, μ τ < negCount (-t)) (hs_pos : s i = 1)
+    (h_negCount : Fintype.card b + negCount t = negCount s)
+    (hδ : δ = ν * H.upsilonU1 ^ Fintype.card b) (hT_unit : IsUnit T)
+    (hT_not_neg : ¬RepresentedBy (-1) (T.map toAdele)) (h_int : D.HasIntegrableTerms Y δ δ f g) :
+    D.centreCoeff (H.j • T) (thetaIntegral X Y δ δ f) g = 0
+
+lemma Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply
+    {α : I → ∀ (M : Type) [Fintype M], AutChar E}
+    {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ} {d : Bool}
+    {Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ} (h_edge : IsEdgeFamily α k k' d Φ)
+    (j : I) {𝔪 : Modulus E} (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ) (u : Gf E N') (x : T.Form (k' !d))
+    (g : G E s) :
+    (modTransposedLift S T (α j) Φ Ψ (k' !d) (k !d) (T.formRep (k' !d) u⁻¹ x)).val g =
+      ∫ h : G E s', modKernel S T (α j N) (α j N') 𝔪 Ψ Φ g (h * (1, u)) * x.val h
+        ∂T.quotMeasure
+
+lemma gridSpace_subdiag (j : ℕ) :
+    ∃ (τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j)
+        (h_signs : D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1)),
+      D.gridSpace 0 true j (j + 1) = (D.gridSpace 0 false (j + 1) j).reindex τ.symm h_signs
+
+lemma exists_upIntegrand_bound (h𝔪 : Nonempty 𝔪.places) (hf₁ : f₁ ∈ U₁.rapidFunctions)
+    (hf₂ : f₂ ∈ U₂.rapidFunctions) {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} (hx : HasLeftInv xᵀ) :
+    ∃ (N : ℕ) (D : ℝ), ∀ w : PairFock E (s₁ ⊕ᵥ s₂) s', fockMoment N w ≠ ⊤ →
+      Integrable (upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w)
+        ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure) ∧
+      ∀ q : (G E s₁ × G E s₂) × G E s',
+        ‖upIntegrand A U₁ U₂ ν₀ γ b f₁ f₂ x w q‖ ≤ D * (fockMoment N w).toReal
+
+lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V₁ : Space E a t)
+    (c : GL n E) (k : G E s) (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary) (α β : AutChar E)
+    {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π) :
+    ∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n F → ℂ) (g : G E s),
+      thetaIntegral W V α β (localDatum W V v Φ hπ) g =
+        u * thetaIntegral W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g)
+
+lemma thetaTerm_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) {β β' : AutChar E} (γ : AutChar E)
+    (hΦ : Φ ∈ schwartzBruhat Ω)
+    (hΦ_std : Φ = (adaptedFrame hπ D).stdDatum fun y : Matrix a (b ⊕ n) (LocProd P) ↦
+      ε * invOnUnits χ (y * N).det)
+    (hβ' : β' = β * upsilonU1 ^ card b) (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E))
+    {q : GL b (𝔸 E)} (g : G E s) {x : Matrix a b E} {x' Y : Matrix a b (𝔸 E)}
+    (hx : V.x⁻¹.val * x.map toAdele = x') (hY : x' * q.val = scaleIdele E • Y) (k : G E t) :
+    let y : Matrix a b (𝔸f E) := (k⁻¹.adeleMatrix * Y).map Prod.snd
+    D.thetaTerm V β' γ (localDatum X V v Φ hπ) (D.radicalElement c z * D.levi (q, g)) x k =
+      stdAddChar E (toAdele 2⁻¹ * (z * (xᴴ * V.J * x).map toAdele).trace) *
+        (((γ.spaceChar (card a)).val q.det : ℂ)⁻¹ * √(ideleAbs q.det) ^ card a *
+          ((if IsIntMatrix (Ô E) y then (vacuumFactor (isAdapted_homSource D V)).val else 0) *
+            thetaOnRealData W₁ V β γ
+              (namedVector W₁ V (fun y' : Matrix a n (LocProd P) ↦ if IsIntMatrix O y'
+                then ε * invOnUnits χ (fromCols (y.map π) y' * N).det else 0) hπ)
+              (x' * cᴴ * stdForm E s) (g, k) (realSlice D V (k⁻¹.adeleMatrix * Y) v)))
+
+theorem Exchange.IsEdgeFamily.exists_inner_modLift_eq_inner_modTransposedLift
+    {l : NumberField.InfinitePlace E → N → ℤ} {a : I → ∀ (M : Type) [Fintype M], AutChar E}
+    {k' : Bool → GInf E s' → ℂ} {Φ Φ' : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ}
+    (h_edge : IsEdgeFamily a (kernelPair l s) k' false Φ)
+    (h_neg_edge : IsEdgeFamily (fun j : I ↦ oppositeChar (a j)) (kernelPair l (-s)) k' true Φ')
+    (j : I) {𝔪 : Modulus E} (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ) :
+    ∃ Ψ' : Matrix N' N 𝔪.ResidueRing → ℂ, ∀ (y : S.Form (typeKernel l s)) (x : T.Form (k' false)),
+      ⟪x, modLift S T (a j) Φ Ψ (typeKernel l s) (k' false) y⟫ =
+        ⟪modTransposedLift S.neg T (oppositeChar (a j)) Φ' Ψ' (k' false) (typeKernel l (-s)) x,
+          formNegEquiv S l y⟫
+
+lemma integral_integral_sum_downIntegrand (h₁ : IsPairEdge b₁' a₁' (star e') (star e₁) P₁')
+    (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {ν₀ : AutChar E} (hb : b₁' i * ν₀ = b₂' i)
+    {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ}
+    (hΨ' : ∀ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing, Ψ' y ≠ 0 → HasLeftInv y) {f₁ : U₁.Form e₁}
+    {f₂ : U₂.Form (star e₂)} (hf₁ : f₁.val ∈ U₁.rapidFunctions) (hf₂ : f₂.val ∈ U₂.rapidFunctions) :
+    ∫ g : G E s₁ × G E s₂, ∫ h : G E s, ∑ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing,
+        Ψ' y • downIntegrand A' U₁ U₂ ν₀ (a₁' i * a₂' i) (b₁' i) f₁ f₂ y
+          (polyVector (realSigns E (homSigns s (s₁ ⊕ᵥ s₂)))
+            (renameRowsCols Sum.inl id P₁' * renameRowsCols Sum.inr id P₂')) (g, h)
+        ∂A'.quotMeasure ∂U₁.quotMeasure.prod U₂.quotMeasure =
+      ∑ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing, Ψ' y • ∫ g : G E s₂, f₂ g *
+        pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂
+          (pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e' f₁) g
+        ∂U₂.quotMeasure
+
+lemma exchange_of_matches (W : Space E n s) (U : Space E b u) (μ : InfinitePlace E → ℤ)
+    (V : Space E r t) (σ : b ⊕ r ≃ n)
+    {z : PairFock E (hyperbolicSigns Unit ⊕ᵥ s) (hyperbolicSigns Unit ⊕ᵥ s)} {y : PairFock E u s}
+    (hz : IsSchwartzVector z) (hy : IsSchwartzVector y)
+    (h_signs : negCount s = negCount t + negCount u) (h_even : 2 ∣ card n) :
+    ∃ (C : ℝ) (v : PairFock E s t), IsSchwartzVector v ∧ ∀ 𝔠 : SplitTameChar E μ,
+      let γ : AutChar E := rankTwist 𝔠.character⁻¹ n
+      ∃ c : ℂ,
+        -- (a) the modulus of the constant
+        C * ‖c‖ ^ 2 =
+          lValueProdInt 𝔠 (card r - card n / 2) * equalRankThetaRatio (hyperbolicSum Unit W) 𝔠 z ∧
+        -- (b) the identity of theta integrals, for all matched functions
+        ∀ (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+          (Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ),
+          IsLocallyConstant Ψ → AreMatched SemilocalField.O σ 𝔠.semilocalChar Φ Ψ → ∀ g : G E s,
+          thetaIntegral W V γ 1 (localDatum W V v Φ 𝔠.readsAt) g =
+            c * ∫ h : G E u, pairTheta U W γ γ (localDatum U W y Ψ 𝔠.readsAt) (h, g)
+              ∂U.quotMeasure
+
+lemma New.Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) [IsBaseAdapted D]
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    {p : Type} [Fintype p] {σ : b ⊕ p ≃ m} {Φ : Matrix p m (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ}
+    (hΨ : IsLocallyConstant Ψ) (hΦΨ : AreMatched O σ 𝔠.semilocalChar Φ Ψ)
+    (h_coeff : ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0) :
+    𝒟 Ψ = 0
+
+lemma exchange_theorem (σ : b ⊕ a ≃ n) (h_signs : negCount s = negCount t + negCount t') {e : ℕ}
+    (h_rank : card a = card b + 2 * e) (h_few_neg : 2 * negCount s + 2 ≤ card n)
+    {μ : NumberField.InfinitePlace E → ℤ}
+    (hμ : ∀ τ : NumberField.InfinitePlace E, card n ≤ 2 * μ τ + 2 * negCount s)
+    {v : Fock.fockSpace (realSigns E (homSigns t' s))} (hv : IsSchwartzVector v) :
+    ∃ (C : ℝ) (x : Fock.fockSpace (realSigns E (homSigns s t))),
+      IsSchwartzVector x ∧
+      ∀ (𝔪 : Modulus E) (ν : AutChar E) (χ : MulChar 𝔪.ResidueRing ℂ), IsTameFor 𝔪 ν μ χ →
+        let γ : AutChar E := rankTwist ν⁻¹ n
+        ∃ c ≠ (0 : ℂ),
+          -- (a) the size of the constant
+          ‖c‖ ^ 2 = C * lValueProd 𝔪.places ν e ∧
+          -- (b) the exchange of the two theta integrals on matched functions modulo `𝔪`
+          ∀ (Φ : Matrix a n 𝔪.ResidueRing → ℂ) (Ψ : Matrix n b 𝔪.ResidueRing → ℂ),
+            AreMatched ⊤ σ χ Φ Ψ →
+            ∀ g : G E s,
+            thetaIntegral W V γ 1 (modDatum W V 𝔪 Φ x) g =
+              c *
+                ∫ h : G E t', pairTheta V' W γ γ (modDatum V' W 𝔪 Ψ v) (h, g) ∂V'.quotMeasure
+-/
+
+import New.Determinant.Chain.Moduli
+import New.Determinant.Chain.TriangleLifts
+import New.Determinant.Chain.TriangleNorms
+import New.Determinant.Exchange.OneSquare
+
+/-!
+# Norms along the chain of theta lifts and injectivity of ι_ϑ
+
+This file proves the two commutation relations in the squares of the triangle of lifts and
+computes the adjoints of descents. With these, the lifts satisfy the conditions
+`New.Exchange.IsTriangle`. This file then compares the chain ι_ϑ (`New.Data.lowerChainAtLevel`)
+with the weighted chain of the triangle `z = false`. Here J_M is the principal level at the chosen
+places `New.Data.chosenPlace`, and Q is the product of the places of the twist ϑ. The weighted
+chain `New.Exchange.weightedChain` is the composite of the lifts `New.Data.triangleLift`, the n-th
+multiplied by N_n = `New.Data.triangleGLCard` false ϑ n, an order of GL over a residue ring.
+
+The node `(i, n)` of a triangle is the space of the interval `[i + 1, i + n]`: it has the stem and
+the blocks `i + 1, …, i + n`. The nodes `(i, 0)` are the empty intervals; they carry the space at
+`(0, 0)` negated `i` times. The lift `triangleLift` goes along a right pair and adds the last block.
+The descent `triangleTransposedLift` is a transposed lift along a left pair and removes the first
+block; it stands for the adjoint of the map that adds this block. The ascent `triangleReversedLift`
+is a transposed lift along the reversed pair and adds the first block. The flag `z = false` selects
+the chain Y₀, …, Y_m, and `z = true` the second chain, which is untwisted, has blocks of length
+`t - 1` and starts from Y₀ plus a line.
+
+## Main definitions and results
+
+* `New.Data.exists_triangleLift_triangleTransposedLift_comm`,
+  `New.Data.exists_triangleTransposedLift_adjoint_comm`: the two commutation relations, with the
+  moduli of their constants.
+* `New.Data.exists_isTriangle`: with suitable descents these data satisfy the conditions
+  `New.Exchange.IsTriangle`; for `z = false` also `New.Exchange.HasSquareModuli`, with the ratios of
+  Hecke values `New.Data.quotientRatio` as moduli.
+* `New.Data.inner_lowerChainAtLevel`: inner products of lifts are a multiple of those along the
+  chain.
+* `New.Data.lowerChainAtLevel_injective`: ι_ϑ is injective, because the chain is.
+
+Notions from other files:
+* `New.Data.RowIndex`, `New.Data.Y`: The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, a
+  middle vector, and e*₁, …, e*_ϱ. The basis index set of Y_j: the block `RowIndex`, then j blocks
+  of t indices each.
+* `New.Data.MFoldTwist`: a twist ϑ whose tame part ψ has ψ_wⁿ non-trivial for all places w in its
+  set Q and 1 ≤ n ≤ m.
+* `New.Data.chosenLevel`, `New.Data.lastLevel`: The level J_M consists of the elements of
+  K₀ = `New.stdLevel` that are 1 modulo the chosen places `New.Data.chosenPlace`. The level J_ϑ(Y_m)
+  on Y_m consists of those elements of J_M that are block upper triangular modulo Q.
+* `New.Data.triangleModulus`, `New.Data.triangleGLCard`: the modulus 𝔪 of the triangle, and the
+  order of the general linear group of a node modulo 𝔪. A lift times this order is the lift for the
+  measure that gives the principal level of 𝔪 the volume 1.
+* `New.Data.HasAbsUpToNormPower c f`: `‖c ϑ‖²` is `(f ϑ)²` times a constant, possibly zero, and a
+  fixed integral power of the norm of Q.
+
+## Relation to the literature
+
+The chain of m theta lifts from U(Y_0) to the definite U(Y_m), mostly outside the range of Rallis's
+formula, is injective at level J_M. On target forms its Gram form is that of a product of m Hecke
+operators times a scalar whose modulus is a product of ratios of Hecke values. The norm and
+injectivity of a single cuspidal theta lift, also below Weil's range, are known in the literature.
+Related work: Gan–Qiu–Takeda, Regularized Siegel–Weil formula and Rallis inner product formula (Thm
+1.3), 2014; Bruinier–Funke, Injectivity of the Kudla–Millson lift, 2010; He, Compositions of theta
+correspondences, 2005.
+-/
+
+noncomputable section
+
+section TriangleArrows
+
+open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
+
+namespace New
+
+open Rows Exchange WeilData Space Modulus SiegelWeil ComplexInnerProductSpace
+
+namespace Data
+
+attribute [local implicit_reducible] Data.GridIndex BlockIndex kernelPair
+
+/-! ### The two squares -/
+
+/-- The two diagonals of the square with nodes `(i, n + 1)`, `(i, n + 2)`, `(i + 1, n)` and
+`(i + 1, n + 1)` have the same number of negative signs. -/
+lemma negCount_gridSigns_add {P : Parameters} (D : Data P) (z : Bool) {i n : ℕ} :
+    negCount (D.gridSigns z i 0 (n + 1)) + negCount (D.gridSigns z (i + 1) 0 (n + 1)) =
+      negCount (D.gridSigns z i 0 (n + 1 + 1)) + negCount (D.gridSigns z (i + 1) 0 n) := by
+  simp_rw [negCount_gridSigns_eq_sum, ← Finset.sum_add_distrib]
+  -- compare the parities of the exponents of `-1` entry by entry
+  refine Finset.sum_congr rfl fun x _ ↦ ?_
+  grind [entrySign_eq_ite]
+
+/-- Fewer than half of the signs `gridSigns` at the node `(0, n + 1)`, taken with the offsets `i`
+and `i + 1`, are negative; both have the index set `GridIndex z 0 (n + 1)`. Only base entries can be
+negative: the added blocks have sign `+1`. -/
+lemma negCount_gridSigns_add_lt {P : Parameters} (D : Data P) (z : Bool) {i n : ℕ} :
+    negCount (D.gridSigns z i 0 (n + 1)) + negCount (D.gridSigns z (i + 1) 0 (n + 1)) <
+      card (D.GridIndex z 0 (n + 1)) := by
+  have h_neg (j : ℕ) : negCount (D.gridSigns z j 0 (n + 1)) ≤ D.r + z.toNat := by
+    simpa [negCount_gridSigns_eq_sum] using Finset.card_filter_le (.range (D.r + z.toNat)) _
+  have h_block : D.r + z.toNat < D.t - z.toNat := by grind [D.r_add_six_le_t, z.toNat_le]
+  rw [card_gridIndex]
+  nlinarith [h_neg i, h_neg (i + 1)]
+
+/-- The ranks along a row of the triangle form an arithmetic progression. -/
+lemma card_gridIndex_add_card_gridIndex {P : Parameters} (D : Data P) (z : Bool) (n : ℕ) :
+    card (D.GridIndex z 0 n) + card (D.GridIndex z 0 (n + 1 + 1)) =
+      2 * card (D.GridIndex z 0 (n + 1)) := by
+  simp +arith [card_gridIndex, add_mul]
+
+/-- Let `1 ≤ j ≤ D.m` (`LiftIndex`), and let `quotientPair j` be the pair of the quotient of two
+characters of the chain at distance `j`, of weight `-c τ = -j * D.gap` at the place `τ`. The rank in
+column `j` of the triangle is at most `c τ`. -/
+lemma card_gridIndex_le_quotientPair_negWeight {P : Parameters} (D : Data P) (z : Bool)
+    (j : D.LiftIndex) (τ : NumberField.InfinitePlace D.E) :
+    card (D.GridIndex z 0 j) ≤ (D.quotientPair j).negWeight τ := by
+  change card (D.GridIndex z 0 j) ≤ j.val * (2 * D.halfGap)
+  rw [card_gridIndex]
+  nlinarith [D.k_add_t_add_one_le_halfGap, D.r_add_six_le_t, j.prop.1, z.toNat_le,
+    D.t.sub_le z.toNat]
+
+/-- The character of a square of the triangle `z`. Let `1 ≤ n + 1 ≤ D.m` (`LiftIndex`), and let `p`,
+`q`, `r` be index types of hermitian spaces, with `card p + card q = card r` even. The character
+`gridChar` of U(1)(𝔸) that the lift adding the block `n + i + 2` has at an end of index type `p`,
+times the character `leftPairChar` of the left pairs of row `i` at an end of index type `q`, is
+`ν * ϑ ^ (n + 1)` times the splitting character `upsilonU1` to the power `card r / 2` (`rankTwist`).
+Here `ν`, the character of `quotientPair (n + 1)`, is the quotient of `untwistedLiftChar` at
+`j + n + 1` by that at `j`, for any `j`, and `ϑ` is replaced by the trivial twist if `z = true`
+(`triangleTwist`). -/
+lemma gridChar_mul_leftPairChar {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist)
+    {i n : ℕ} (hn : n + 1 ∈ D.LiftIndex) {p q r : Type} [Fintype p] [Fintype q] [Fintype r]
+    (h_card : card p + card q = card r) (h_even : Even (card r)) :
+    D.gridChar ϑ (!z) (n + i + 1) p * D.leftPairChar z ϑ i q =
+      rankTwist ((D.quotientPair ⟨n + 1, hn⟩).character * (triangleTwist ϑ z).toAutChar ^ (n + 1))
+        r := by
+  -- Written additively, the identity compares the exponent of each basic character.
+  apply_fun Additive.ofMul
+  cases z
+  all_goals
+    simp [quotientPair, leftPairChar, rankTwist, gridChar, liftChar, untwistedLiftChar,
+      TameChar.pow,
+      toAutChar_one_and_toTwist_one_and_Q_one]
+    match_scalars <;> grind
+
+/-- The square law for point data around the square with nodes `(i, n + 1)`, `(i, n + 2)`,
+`(i + 1, n)` and `(i + 1, n + 1)` of the triangle `z`, for `i + n + 1 < D.m`. The transposed lifts
+`triangleTransposedLift` go from `(i, j + 1)` to `(i + 1, j)` and are formed with polynomials `Φ₀`,
+`Φ₁` that make edges along the left pairs at `(i, n)`, `(i, n + 1)` (`IsLeftPair`). Let `ν` be the
+character of `quotientPair (n + 1)`, of weight `-negWeight`, replace `ϑ` by the trivial twist if
+`z = true`, and let `(ν * ϑ ^ (n + 1))⁻¹` be tamely ramified exactly at the modulus, where it is
+given by the character `χ ϑ` of the residue ring (`IsTameFor`). Apply a linear form `L` to the two
+composites around the square, each edge having as datum the indicator function of a block of the
+matrix `ξ` or `η`. These functions `A ξ`, `B η` satisfy `SquareLaw` with constant `κ / c`: both
+transform by `χ ϑ ∘ det`, and `∑ g B = κ / c * ∑ f A` whenever `f`, `g` are supported on the last
+rows of `k⁻¹` and the first columns of `k`, for invertible `k`, with values there in the ratio
+`χ ϑ (det k)` (`AreMatched`); `swapFirstTwo` reorders the blocks of indices. Here `‖c‖ ^ 2` is a
+constant times `lValueProd`, the product of the `|L(k, (ν * ϑ ^ (n + 1))⁻¹)| ^ 2` off the modulus
+for `k` from `1` to the block length `D.t - z.toNat`, times a power of the residue cardinalities at
+the modulus. -/
+lemma exists_squareLaw_triangleTransposedLift {P : Parameters} (D : Data P) (z : Bool) {i n : ℕ}
+    (h_lt : i + (n + 1) < D.m) (hn : n + 1 ∈ D.LiftIndex)
+    {Φ₀ : D.EdgePoly z n (n + 1)} {Φ₁ : D.EdgePoly z (n + 1) (n + 1 + 1)}
+    (h_pair₀ : D.IsLeftPair z i n Φ₀) (h_pair₁ : D.IsLeftPair z i (n + 1) Φ₁)
+    {χ : ∀ ϑ : D.MFoldTwist, MulChar (triangleModulus z ϑ).ResidueRing ℂ}
+    (h_tame : ∀ ϑ : D.MFoldTwist, IsTameFor (triangleModulus z ϑ)
+      ((D.quotientPair ⟨n + 1, hn⟩).character * (triangleTwist ϑ z).toAutChar ^ (n + 1))⁻¹
+      (fun τ : NumberField.InfinitePlace D.E ↦ (D.quotientPair ⟨n + 1, hn⟩).negWeight τ) (χ ϑ)) :
+    ∃ (C : ℝ) (κ : ℂ), ∀ ϑ : D.MFoldTwist, ∃ c ≠ (0 : ℂ),
+      ‖c‖ ^ 2 = C * lValueProd (triangleModulus z ϑ).places
+        ((D.quotientPair ⟨n + 1, hn⟩).character * (triangleTwist ϑ z).toAutChar ^ (n + 1))⁻¹
+        (D.t - z.toNat) ∧
+      ∀ (y : D.TriangleForm z i (n + 1)) (L : D.TriangleForm z (i + 1) (n + 1) →ₗ[ℂ] ℂ),
+        SquareLaw (χ ϑ)
+          (swapFirstTwo : D.GridIndex z 0 n ⊕ D.GridIndex z 0 (n + 1 + 1) ≃
+            D.GridIndex z 0 (n + 1) ⊕ D.GridIndex z 0 (n + 1)) (κ / c)
+          (fun ξ ↦ L (D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (Pi.single ξ.toCols₂ 1)
+            (D.triangleDatumLift z ϑ i (n + 1) (Pi.single ξ.toCols₁ 1) y)))
+          (fun η ↦ L (D.triangleDatumLift z ϑ (i + 1) n (Pi.single η.toRows₂ 1)
+            (D.triangleTransposedLift z ϑ i n Φ₀ (Pi.single η.toRows₁ 1) y))) := by
+  have h_upper := D.isEdgeFamily_triangleKernel z h_lt
+  -- the upper and the lower lift have the same character, of index `n + i + 1`
+  simp only [triangleDatumLift, n.succ_add] at h_upper ⊢
+  refine one_square_identity_of_isEdgeFamily _ _ _ _ h_pair₁ h_upper
+    (D.isEdgeFamily_triangleKernel z (i := i + 1) (by lia)) h_pair₀ swapFirstTwo ?signs
+    (D.t - z.toNat) ?rank ?range (fun τ ↦ ?weight) h_tame ?chars
+  case signs => rw [negCount_sumElim, negCount_gridSigns_add]
+  case rank => simp +arith [card_gridIndex, add_mul]
+  case range => grind [negCount_sumElim, card_sum, D.negCount_gridSigns_add_lt z (i := i) (n := n)]
+  case weight =>
+    grind [card_sum, D.card_gridIndex_le_quotientPair_negWeight z ⟨n + 1, hn⟩ τ,
+      D.card_gridIndex_add_card_gridIndex z n]
+  case chars =>
+    intro ϑ p q _ _ h_card
+    rw [inv_inv]
+    exact D.gridChar_mul_leftPairChar z ϑ hn (by simpa using h_card) (by simp)
+
+/-- The first commutation relation, in the square with nodes `(i, n + 1)`, `(i, n + 2)`,
+`(i + 1, n)`, `(i + 1, n + 1)` of the triangle `z`, for `i + n + 1 < D.m`, the number of lifts of
+the data `D`. The transposed lifts `triangleTransposedLift` go from `(i, j + 1)` to `(i + 1, j)` and
+are formed with polynomials at infinity `Φ₀`, `Φ₁` that make edges along the left pairs at `(i, n)`,
+`(i, n + 1)` (`IsLeftPair`). For every twist `ϑ` and function `Ψ` on matrices modulo the modulus,
+the transposed lift with datum `Ψ` followed by the lift, weighted by the group order
+`triangleGLCard z ϑ n`, is a multiple of the lift followed by the transposed lift with datum
+`nextDatum Ψ`, weighted by `triangleGLCard z ϑ (n + 2)`. The factor is `conj (β ϑ)⁻¹`, which is `0`
+where `β ϑ = 0`. For `z = false`, `‖β ϑ‖²` is the square of `quotientRatio`, a product of ratios of
+Hecke values, times a constant and a fixed power of the norm of the modulus Q of `ϑ`. -/
+theorem exists_triangleLift_triangleTransposedLift_comm {P : Parameters} (D : Data P) (z : Bool)
+    {i n : ℕ} (h_lt : i + (n + 1) < D.m) {Φ₀ : D.EdgePoly z n (n + 1)}
+    {Φ₁ : D.EdgePoly z (n + 1) (n + 1 + 1)} (h_pair₀ : D.IsLeftPair z i n Φ₀)
+    (h_pair₁ : D.IsLeftPair z i (n + 1) Φ₁) :
+    ∃ β : D.MFoldTwist → ℂ,
+      (∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum z ϑ n (n + 1)) (y : D.TriangleForm z i (n + 1))
+          (x : D.TriangleForm z (i + 1) (n + 1)),
+        triangleGLCard z ϑ n * ⟪x, D.triangleLift z ϑ (i + 1) n
+          (D.triangleTransposedLift z ϑ i n Φ₀ Ψ y)⟫ =
+          conj (β ϑ)⁻¹ * triangleGLCard z ϑ (n + 2) *
+            ⟪x, D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (nextDatum Ψ)
+              (D.triangleLift z ϑ i (n + 1) y)⟫) ∧
+      (z = false → D.HasAbsUpToNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1))) := by
+  -- Expand both finite data in point data, for which the square law holds, and apply
+  -- `SquareLaw.sum_eq_nextDatum`.
+  let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
+  let ν : D.CriticalPair := D.quotientPair dist
+  choose C κ c _hc_ne hc_norm h_law using
+    D.exists_squareLaw_triangleTransposedLift z h_lt dist.prop h_pair₀ h_pair₁
+      fun ϑ : D.MFoldTwist ↦ ν.isTameFor_inv_mul_pow (isRamified_quotientPair dist)
+        (D.triangleExponent z) dist (triangleTwist ϑ z)
+  refine ⟨fun ϑ ↦ conj (c ϑ / κ), fun ϑ Ψ y x ↦ ?_, ?_⟩
+  · let R : Type := (triangleModulus z ϑ).ResidueRing
+    have h_points :
+        triangleGLCard z ϑ n * ∑ η : Matrix (D.GridIndex z 0 (n + 1)) (D.GridIndex z 0 n) R,
+            Ψ η * ⟪x, D.triangleLift z ϑ (i + 1) n
+              (D.triangleTransposedLift z ϑ i n Φ₀ (Pi.single η 1) y)⟫ =
+          κ / c ϑ * triangleGLCard z ϑ (n + 2) *
+            ∑ ξ : Matrix (D.GridIndex z 0 (n + 1 + 1)) (D.GridIndex z 0 (n + 1)) R, nextDatum Ψ ξ *
+              ⟪x, D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (Pi.single ξ 1)
+                (D.triangleLift z ϑ i (n + 1) y)⟫ := by
+      -- the index types of the nodes unfold to the sum types of `sum_eq_nextDatum`
+      simpa [triangleLift_eq_triangleDatumLift] using! (h_law ϑ y (innerₛₗ ℂ x)).sum_eq_nextDatum Ψ
+    rw [D.triangleTransposedLift_eq_sum z ϑ Φ₀, D.triangleTransposedLift_eq_sum z ϑ Φ₁]
+    simp only [map_sum, map_smul, inner_sum, inner_smul_right, map_inv₀, conj_conj, inv_div]
+    exact h_points
+  · rintro rfl
+    have h_ratio : D.quotientRatio (i + 1) (i + 1 + n + 1) =
+        fun ϑ ↦ D.lRatioProd ν.character ν.z (ϑ.pow dist) :=
+          funext (quotientRatio_add_eq_lRatioProd dist (i + 1))
+    rw [h_ratio]
+    refine ν.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd 1 dist (C := C / ‖κ‖ ^ 2) fun ϑ ↦ ?_
+    have h_norm : ‖c ϑ‖ ^ 2 =
+        C * lValueProd (D.twistModulus ϑ 1).places (ν.character * ϑ.toAutChar ^ dist.val)⁻¹ ν.z :=
+          hc_norm ϑ
+    rw [RCLike.norm_conj, norm_div, div_pow, h_norm, div_mul_eq_mul_div]
+
+/-- The square law for point data in the square with reversed pairs of the triangle `z = false` (the
+twisted one), for `i + n + 1 < D.m`. The reversed lifts `triangleReversedLift` go from `(i + 1, j)`
+to `(i, j + 1)` and are formed with polynomials `Φ₀`, `Φ₁` that make edges along the reversed pairs
+at `(i, n)`, `(i, n + 1)` (`IsReversedPair`). Let `ν` be the character of `quotientPair (n + 1)`, of
+weight `-negWeight`, and let `(ν * ϑ ^ (n + 1))⁻¹` be tamely ramified exactly at the modulus, where
+it is given by the character `χ ϑ` of the residue ring (`IsTameFor`). Apply a linear form `L` to the
+two composites from `(i + 1, n)` to `(i, n + 2)`, each edge having as datum the indicator function
+of a block of the matrix `ξ` or `η`. These functions `A ξ`, `B η` satisfy `SquareLaw` with constant
+`κ / c`: both transform by `χ ϑ ∘ det`, and `∑ g B = κ / c * ∑ f A` for all functions `f`, `g`
+matched by `χ ϑ` (`AreMatched`). Here `‖c‖ ^ 2` does not depend on `ϑ`. -/
+lemma exists_squareLaw_triangleReversedLift {P : Parameters} (D : Data P) {i n : ℕ}
+    (h_lt : i + (n + 1) < D.m) (hn : n + 1 ∈ D.LiftIndex)
+    {Φ₀ : D.EdgePoly false (n + 1) n} {Φ₁ : D.EdgePoly false (n + 1 + 1) (n + 1)}
+    (h_rev₀ : D.IsReversedPair false i n Φ₀) (h_rev₁ : D.IsReversedPair false i (n + 1) Φ₁)
+    {χ : ∀ ϑ : D.MFoldTwist, MulChar (triangleModulus false ϑ).ResidueRing ℂ}
+    (h_tame : ∀ ϑ : D.MFoldTwist, IsTameFor (triangleModulus false ϑ)
+      ((D.quotientPair ⟨n + 1, hn⟩).character * ϑ.toAutChar ^ (n + 1))⁻¹
+      (fun τ : NumberField.InfinitePlace D.E ↦ (D.quotientPair ⟨n + 1, hn⟩).negWeight τ) (χ ϑ)) :
+    ∃ (C : ℝ) (κ : ℂ), ∀ ϑ : D.MFoldTwist, ∃ c ≠ (0 : ℂ), ‖c‖ ^ 2 = C ∧
+      ∀ (y : D.TriangleForm false (i + 1) n) (L : D.TriangleForm false i (n + 1 + 1) →ₗ[ℂ] ℂ),
+        SquareLaw (χ ϑ)
+          (swapFirstTwo : D.GridIndex false 0 (n + 1) ⊕ D.GridIndex false 0 (n + 1) ≃
+            D.GridIndex false 0 n ⊕ D.GridIndex false 0 (n + 1 + 1)) (κ / c)
+          (fun ξ ↦ L (D.triangleReversedLift false ϑ i (n + 1) Φ₁ (Pi.single ξ.toCols₂ 1)
+            (D.triangleDatumLift false ϑ (i + 1) n (Pi.single ξ.toCols₁ 1) y)))
+          (fun η ↦ L (D.triangleDatumLift false ϑ i (n + 1) (Pi.single η.toRows₂ 1)
+            (D.triangleReversedLift false ϑ i n Φ₀ (Pi.single η.toRows₁ 1) y))) := by
+  have h_ranks : card (D.GridIndex false 0 n ⊕ D.GridIndex false 0 (n + 1 + 1)) =
+      2 * card (D.GridIndex false 0 (n + 1)) := by
+    rw [card_sum, card_gridIndex_add_card_gridIndex]
+  have h_upper := D.isEdgeFamily_triangleKernel false h_lt
+  -- the upper and the lower lift have the same character, of index `n + i + 1`
+  simp only [triangleDatumLift, n.succ_add] at h_upper ⊢
+  have h_square := one_square_identity_of_isEdgeFamily (gridSpace ..) (gridSpace ..) (gridSpace ..)
+    (gridSpace ..) h_rev₁
+    (D.isEdgeFamily_triangleKernel false (i := i + 1) (by lia)) h_upper h_rev₀ swapFirstTwo ?signs 0
+      rfl
+    ?range (fun τ ↦ ?weight) h_tame ?chars
+  case signs => rw [negCount_sumElim, add_comm, ← negCount_gridSigns_add, add_comm]
+  case range =>
+    rw [h_ranks, negCount_sumElim, add_comm (negCount _), ← negCount_gridSigns_add]
+    linarith [D.negCount_gridSigns_add_lt false (i := i) (n := n)]
+  case weight => grind [D.card_gridIndex_le_quotientPair_negWeight false ⟨n + 1, hn⟩ τ]
+  case chars =>
+    intro ϑ p q _ _ h_card
+    rw [inv_inv, ← add_assoc]
+    exact D.gridChar_mul_leftPairChar false ϑ hn (by simpa using h_card) (by grind)
+  -- the two middle spaces have equal rank, so the product of `L`-values is empty
+  have h_empty (S : Set (FinPlace D.E)) (ν : AutChar D.E) : lValueProd S ν 0 = 1 := by
+    simp [lValueProd]
+  simpa only [h_empty, mul_one] using! h_square
+
+/-- If `‖c ϑ‖ ^ 2` is the inverse of a fixed power of the number of elements of the residue ring of
+`triangleModulus false ϑ`, then `c` has modulus `1` in the sense of `HasAbsUpToNormPower`. -/
+lemma HasAbsUpToNormPower.of_norm_sq_mul_card_pow_eq_one {P : Parameters} {D : Data P}
+    {c : D.MFoldTwist → ℂ} {k : ℕ}
+    (hc : ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 * card (triangleModulus false ϑ).ResidueRing ^ k = 1) :
+    D.HasAbsUpToNormPower c 1 := by
+  refine .of_norm_sq_eq_mul_card_zpow 1 1 (-k) fun ϑ ↦ ?_
+  rw [one_mul, _root_.zpow_neg, _root_.zpow_natCast]
+  exact eq_inv_of_mul_eq_one_left (hc ϑ)
+
+/-- The commutation relation in the square with reversed pairs of the triangle `z = false` (the
+twisted one), for `i + n + 1 < D.m`, the number of lifts of the data `D`. The reversed lifts
+`triangleReversedLift` go from `(i + 1, j)` to `(i, j + 1)`. They are formed with polynomials `Φ₀`,
+`Φ₁` that make edges along the reversed pairs at `(i, n)`, `(i, n + 1)` (`IsReversedPair`), and with
+`fourierDatum`, the Fourier transform of the complex conjugate, of a datum `Ψ` and of its extension
+`nextDatum Ψ` to the next column. The reversed lift followed by the lift is `γ ϑ` times the lift
+followed by the reversed lift, where `‖γ ϑ‖²` is a constant times a fixed power of the norm of the
+modulus Q of the twist `ϑ` (`HasAbsUpToNormPower γ 1`). -/
+theorem exists_triangleLift_triangleReversedLift_comm {P : Parameters} (D : Data P) {i n : ℕ}
+    (h_lt : i + (n + 1) < D.m) {Φ₀ : D.EdgePoly false (n + 1) n}
+    {Φ₁ : D.EdgePoly false (n + 1 + 1) (n + 1)} (h_rev₀ : D.IsReversedPair false i n Φ₀)
+    (h_rev₁ : D.IsReversedPair false i (n + 1) Φ₁) :
+    ∃ γ : D.MFoldTwist → ℂ, D.HasAbsUpToNormPower γ 1 ∧
+      ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (y : D.TriangleForm false (i + 1) n)
+          (x : D.TriangleForm false i (n + 1 + 1)),
+        ⟪x, D.triangleLift false ϑ i (n + 1)
+          (D.triangleReversedLift false ϑ i n Φ₀ (D.fourierDatum false ϑ Ψ) y)⟫ =
+          γ ϑ * ⟪x, D.triangleReversedLift false ϑ i (n + 1) Φ₁
+            (D.fourierDatum false ϑ (nextDatum Ψ))
+            (D.triangleLift false ϑ (i + 1) n y)⟫ := by
+  -- The modulus is squarefree, so the tame character `χ ϑ` is primitive. Expand both Fourier
+  -- transforms in point data and apply `SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum`.
+  let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
+  let ν : D.CriticalPair := D.quotientPair dist
+  let χ (ϑ : D.MFoldTwist) : MulChar (triangleModulus false ϑ).ResidueRing ℂ :=
+    ((triangleModulus false ϑ).charOfTamePart (ν.tamePart * ϑ.tamePart ^ (n + 1)))⁻¹
+  have h_tame (ϑ : D.MFoldTwist) : IsTameFor (triangleModulus false ϑ)
+      (ν.character * ϑ.toAutChar ^ (n + 1))⁻¹ (fun τ ↦ ν.negWeight τ) (χ ϑ) :=
+    ν.isTameFor_inv_mul_pow (isRamified_quotientPair dist) 1 dist ϑ
+  choose C κ c _hc_ne hc_norm h_law using
+    D.exists_squareLaw_triangleReversedLift h_lt dist.prop h_rev₀ h_rev₁ h_tame
+  choose γ hγ h_fourier using fun ϑ : D.MFoldTwist ↦
+    SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum (D.Y n) (Fin D.t)
+      (isPrimitive_primAddChar _)
+      (isPrimitiveMulChar_of_isTameFor (h_tame ϑ))
+  refine ⟨γ * fun ϑ ↦ κ / c ϑ, ?_, fun ϑ Ψ y x ↦ ?_⟩
+  · have h_gauss : D.HasAbsUpToNormPower γ 1 := .of_norm_sq_mul_card_pow_eq_one hγ
+    have h_exchange : D.HasAbsUpToNormPower (fun ϑ ↦ κ / c ϑ) 1 :=
+      .of_norm_sq_eq_mul_card_zpow 1 (‖κ‖ ^ 2 / C) 0 (by simp [hc_norm, div_pow])
+    simpa using h_gauss.mul h_exchange
+  · let R : Type := (triangleModulus false ϑ).ResidueRing
+    have h_points :
+        ∑ η : Matrix (D.GridIndex false 0 n) (D.GridIndex false 0 (n + 1)) R,
+            D.fourierDatum false ϑ Ψ η *
+              ⟪x, D.triangleLift false ϑ i (n + 1)
+                (D.triangleReversedLift false ϑ i n Φ₀ (Pi.single η 1) y)⟫ =
+          γ ϑ * (κ / c ϑ) *
+            ∑ ξ : Matrix (D.GridIndex false 0 (n + 1)) (D.GridIndex false 0 (n + 1 + 1)) R,
+              D.fourierDatum false ϑ (n := n + 1) (n' := n + 1 + 1) (nextDatum Ψ) ξ *
+                ⟪x, D.triangleReversedLift false ϑ i (n + 1) Φ₁ (Pi.single ξ 1)
+                  (D.triangleLift false ϑ (i + 1) n y)⟫ := by
+      -- the index types of the nodes unfold to the sum types of
+      -- `exists_sum_matrixFourier_eq_sum_nextDatum`
+      simpa [triangleLift_eq_triangleDatumLift] using! h_fourier ϑ Ψ (h_law ϑ y (innerₛₗ ℂ x))
+    rw [D.triangleReversedLift_eq_sum false ϑ Φ₀, D.triangleReversedLift_eq_sum false ϑ Φ₁]
+    simpa [inner_sum, inner_smul_right] using h_points
+
+/-! ### Adjoints of descents and the triangle conditions -/
+
+/-- The scalar matrix `Modulus.flipScalar` of the modulus of the triangle, a central element of the
+finite adelic unitary group of a node in column `n`. Reversing a theta kernel translates by it. -/
+abbrev reversalScalar {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) :
+    Gf D.E (D.GridIndex z 0 n) :=
+  (triangleModulus z ϑ).flipScalar (D.GridIndex z 0 n)
+
+/-- The norm of the inverse of a power of the (complex) square root of a nonnegative real,
+squared, is the inverse of the power. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step1 (x : ℝ) (hx : 0 ≤ x) (k : ℕ) :
+    ‖((Real.sqrt x : ℂ) ^ k)⁻¹‖ ^ 2 = (x ^ k)⁻¹ := by
+  sorry  -- NOT PROVED
+
+/-- Multiplying by a point of the unit circle does not change the norm. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step2 (u : Circle) (z : ℂ) :
+    ‖(u : ℂ) * z‖ = ‖z‖ := by
+  sorry  -- PROVED
+
+/-- A phase times the inverse of a power of `√x` has squared norm the inverse of `x ^ k`. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step3 (u : Circle) {x : ℕ} (k : ℕ) (hx : 0 < x) :
+    ‖(u : ℂ) * ((Real.sqrt (x : ℝ) : ℂ) ^ k)⁻¹‖ ^ 2 * x ^ k = 1 := by
+  sorry  -- PROVED
+
+/-- A phase times the inverse of a power of `√x`, for a positive natural number `x`,
+is nonzero. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step4 (u : Circle) {x : ℕ} (k : ℕ) (hx : 0 < x) :
+    (u : ℂ) * ((Real.sqrt (x : ℝ) : ℂ) ^ k)⁻¹ ≠ 0 := by
+  sorry  -- PROVED
+
+/-- The residue ring of the modulus of the triangle is nonempty, so has positive size. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step5 {P : Parameters} {D : Data P}
+    (ϑ : D.MFoldTwist) : 0 < card (triangleModulus false ϑ).ResidueRing := by
+  sorry  -- PROVED
+
+/-- The kernel is additive in the datum, for the pointwise sum written as a function. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_1_r3_1_r4_1 {P : Parameters} (D : Data P)
+    (i n : ℕ) (ϑ : D.MFoldTwist) (Ψ₁ Ψ₂ : D.EdgeDatum false ϑ n (n + 1))
+    (Φ : D.EdgePoly false n (n + 1))
+    (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+    (h : New.G D.E (D.gridSigns false i 0 (n + 1))) :
+    modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ)
+        (fun x => Ψ₁ x + Ψ₂ x : D.EdgeDatum false ϑ n (n + 1)) Φ g h =
+      modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₁ Φ g h +
+      modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₂ Φ g h := by
+  sorry  -- NOT PROVED
+
+/-- The kernel is additive in the datum. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_1_r3_1 {P : Parameters} (D : Data P)
+    (i n : ℕ) (ϑ : D.MFoldTwist) (Ψ₁ Ψ₂ Ψ₃ : D.EdgeDatum false ϑ n (n + 1))
+    (Φ : D.EdgePoly false n (n + 1))
+    (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+    (h : New.G D.E (D.gridSigns false i 0 (n + 1)))
+    (hΨ : ∀ x, Ψ₃ x = Ψ₁ x + Ψ₂ x) :
+    modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₃ Φ g h =
+      modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₁ Φ g h +
+      modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₂ Φ g h := by
+  sorry  -- NOT PROVED
+
+/-- The kernel is homogeneous in the datum. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_1_r3_2 {P : Parameters} (D : Data P)
+    (i n : ℕ) (ϑ : D.MFoldTwist) (c : ℂ) (Ψ₁ Ψ₂ : D.EdgeDatum false ϑ n (n + 1))
+    (Φ : D.EdgePoly false n (n + 1))
+    (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+    (h : New.G D.E (D.gridSigns false i 0 (n + 1)))
+    (hΨ : ∀ x, Ψ₂ x = c * Ψ₁ x) :
+    modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₂ Φ g h =
+      c * modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ₁ Φ g h := by
+  sorry  -- NOT PROVED
+
+/-- The kernel is linear in the datum: expansion of `Ψ` in point data. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_1 {P : Parameters} (D : Data P) (i n : ℕ)
+    (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+    (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+    (h : New.G D.E (D.gridSigns false i 0 (n + 1))) :
+    modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ Φ g h =
+      ∑ ξ, Ψ ξ * modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) (Pi.single ξ 1) Φ g h := by
+  sorry  -- NOT PROVED
+
+/-- The reversed kernel with datum `fourierDatum Ψ` is conjugate-linear in `Ψ`: expansion of `Ψ`
+in point data. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_2 {P : Parameters} (D : Data P) (i n : ℕ)
+    (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+    (h : New.G D.E (D.gridSigns false i 0 (n + 1)))
+    (g' : New.G D.E (D.gridSigns false (i + 1) 0 n)) :
+    modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+        (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+          (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h g' =
+      ∑ ξ, conj (Ψ ξ) *
+        modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+          (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+          (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+          (D.fourierDatum false ϑ (Pi.single ξ 1)) (flipPoly (D.gridSigns false (i + 1) 0 n)
+            (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h g' := by
+  sorry  -- NOT PROVED
+
+/-- The reversal of the theta kernel of a left pair for point data `Pi.single ξ 1`, with the
+constant split into a phase and the Fourier normalisation. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6_r2_3 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ ξ (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) (Pi.single ξ 1) Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ (Pi.single ξ 1)) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  sorry  -- NOT PROVED
+
+/-- The reversal of the theta kernel of a left pair, with the constant split into a phase
+`u : Circle` and the Fourier normalisation `(√(card R)) ^ (-k)` for a fixed `k`. -/
+lemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) Ψ Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Data: New/Reduction/Data/AdmissibleData.lean, lines 71-165
+/-- The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,
+the exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it
+determines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their
+conjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and
+`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data
+with explicit `x₁`, `b`, `m`, `r` for every large integer `x`. -/
+structure New.Data (P : Parameters) where
+  /-- The length `x` of the prime sum, an integer. -/
+  natX : ℕ
+  /-- The second cut-off `x₁`, an integer. -/
+  natX₁ : ℕ
+  /-- The weight `b` at the `b`-places, an integer. -/
+  natB : ℕ
+  /-- The logarithm of `x`. -/
+  logX : ℝ
+  /-- The logarithm of `x₁`. -/
+  logX₁ : ℝ
+  /-- The logarithm of `b`. -/
+  logB : ℝ
+  /-- `logX = log x`. -/
+  exp_logX : exp logX = natX
+  /-- `logX₁ = log x₁`. -/
+  exp_logX₁ : exp logX₁ = natX₁
+  /-- `logB = log b`. -/
+  exp_logB : exp logB = natB
+  /-- `log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`
+  only. -/
+  constantBound_le : 1e12 * P.constantBound ≤ log logB
+  /-- `(log b) ^ 100 ≤ x`. -/
+  mul_log_logB_le_logX : 100 * log logB ≤ logX
+  /-- `x ^ 10⁶ ≤ x₁`. -/
+  logX_le_logX₁ : 1e6 * logX ≤ logX₁
+  /-- `x₁ ^ 10⁶ ≤ b`. -/
+  logX₁_le_logB : 1e6 * logX₁ ≤ logB
+  /-- `(log x₁) ^ 6 ≤ log b`. -/
+  log_logX₁_le_log_logB : 6 * log logX₁ ≤ log logB
+  /-- The number `m` of lifts in the chain. -/
+  m : ℕ
+  /-- The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. -/
+  r : ℕ
+  /-- The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. -/
+  towerExp : ℕ
+  /-- `m` lies in `[√x, 2 √x]`. -/
+  m_mem : (m : ℝ) ∈ Icc (exp (logX / 2)) (2 * exp (logX / 2))
+  /-- `r` lies in `[x⁵, 3 x⁵]`. -/
+  r_mem : (r : ℝ) ∈ Icc (exp (5 * logX)) (3 * exp (5 * logX))
+  /-- `m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. -/
+  exists_m_eq_two_pow : ∃ e : ℕ, m = 2 ^ (e + 1) ∧ towerExp = (e + 1) * 22
+  /-- `r` is a power of `3` with positive exponent. -/
+  exists_r_eq_three_pow : ∃ e : ℕ, r = 3 ^ (e + 1)
+  /-- `s ≤ 32 log x`. -/
+  towerExp_le : towerExp ≤ 32 * logX
+  /-- `b` is a multiple of `q₁ x₁`. -/
+  dvd_natB : P.q₁ towerExp * natX₁ ∣ natB
+  /-- The set `Φ_b` of `b`-places. -/
+  bPlaces : Finset (P.Φ towerExp)
+  /-- The `b`-places are `≡ -1` modulo `q₀`. -/
+  placeClass_of_mem_bPlaces : ∀ σ ∈ bPlaces,
+    P.placeClass (P.q₀.dvd_mul_right (towerDeg towerExp)) σ = -1
+  /-- There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`
+  modulo `q₀`. -/
+  towerDeg_le_card_bPlaces_mul : towerDeg towerExp ≤ bPlaces.card * logB
+  /-- The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. -/
+  sparse : P.IsSparse towerExp ((r + 1 - m) * (5 * r)) bPlaces
+  /-- The weight `κ(τ)` of a place. -/
+  weight : P.Φ towerExp → ℕ
+  /-- The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. -/
+  weight_eq (τ : P.Φ towerExp) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁
+  /-- The two primes `p₀`, `p₁` of the principal level. -/
+  levelPrime : Fin 2 → ℕ
+  /-- `p₀` and `p₁` are prime. -/
+  levelPrime_prime (i : Fin 2) : (levelPrime i).Prime
+  /-- `p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. -/
+  levelPrime_modEq_one_q₂_sq (i : Fin 2) : levelPrime i ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `p₀ ≠ p₁`. -/
+  levelPrime_injective : levelPrime.Injective
+  /-- `p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. -/
+  levelPrime_mem (i : Fin 2) : (levelPrime i : ℝ) ∈ Icc (exp logB ^ 10) (exp logB ^ 11)
+  /-- An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. -/
+  piMBar : 𝓞 P.K
+  /-- `piMBar` times its conjugate is `p₀ p₁`. -/
+  piMBar_mul_star : piMBar * star piMBar = levelPrime 0 * levelPrime 1
+  /-- The level `N`. -/
+  N : ℕ
+  /-- `N` is prime. -/
+  N_prime : N.Prime
+  /-- `N ≡ 1` modulo `q₂²`. -/
+  N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
+    (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
+  /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
+  piN : 𝓞 (P.E towerExp)
+  /-- `π_N` times its conjugate is `N`. -/
+  piN_mul_star : piN * star piN = N
+
+-- New.Data.MFoldTwist: New/Reduction/Data/LevelAndTwists.lean, lines 370-374
+/-- An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and
+1 ≤ n ≤ m. -/
+structure MFoldTwist extends D.Twist where
+  /-- For `1 ≤ n ≤ m` the `n`-th power of the tame part is non-trivial at every place of `Q`. -/
+  pow_ne_one : ∀ n ∈ D.LiftIndex, ∀ w ∈ Q, tamePart w ^ n ≠ 1
+
+-- New.Data.EdgeDatum: New/Determinant/Chain/TriangleLifts.lean, lines 556-558
+/-- Finite data for an edge from a node in column `n` to a node in column `n'`. -/
+abbrev EdgeDatum (n' : ℕ) : Type :=
+  Matrix (D.GridIndex z 0 n') (D.GridIndex z 0 n) (triangleModulus z ϑ).ResidueRing → ℂ
+
+-- New.Data.EdgePoly: New/Determinant/Chain/TriangleLifts.lean, lines 552-554
+/-- Polynomial data at infinity for an edge from a node in column `n` to a node in column `n'`. -/
+abbrev EdgePoly (n' : ℕ) : Type :=
+  MvPolynomial (NumberField.InfinitePlace D.E × D.GridIndex z 0 n' × D.GridIndex z 0 n) ℂ
+
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.Data.instNumberFieldE: New/Reduction/Data/AdmissibleData.lean, lines 181-181
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
+/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
+and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
+blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
+protected def GridIndex (j : ℕ) : Type :=
+  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
+    (Fin (D.t - z.toNat)) j
+  deriving Fintype, DecidableEq
+
+-- New.Data.instFintypeGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
+  deriving Fintype, DecidableEq
+```
+
+Progress report for `exists_conj_modKernel_leftPair_eq_p2_step6`: 0/224 prover attempts passed so far.
+A failed attempt:
+```lean4
+by
+  use 0
+  intro ϑ
+  use 1
+  intro Ψ Φ g h
+  simp [mul_assoc]
+  <;>
+  norm_num
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, conj_inv, mul_assoc]
+  <;>
+  simp_all [modKernel, mul_assoc]
+  <;>
+  simp_all [conj_mul, c
+```
+Lean: :365:2: error: simp_all made no progress
+A failed attempt:
+```lean4
+ by
+  have h_main : ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle, ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1)) (g : New.G D.E (D.gridSigns false (i + 1) 0 n)) (h : New.G D.E (D.gridSigns false i 0 (n + 1))), conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1)) (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1))) (triangleModulus false ϑ) Ψ Φ g h) = ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) * modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n) (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1))) (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ) (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n) (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h (g * (1, D.reversalScalar false ϑ n)) := by
+    use 0
+    intro ϑ
+    use 1
+    intro Ψ Φ g h
+    have h₁ := exists_conj_modKernel_l
+```
+Lean: :338:74: error: unsolved goals
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `exists_conj_modKernel_leftPair_eq_p2_step6`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
