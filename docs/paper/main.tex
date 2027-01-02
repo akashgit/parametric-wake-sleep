@@ -450,7 +450,7 @@ No new lemma completes a plan of an unsolved theorem yet. On two theorems, a tra
 
 \paragraph{Decision for E2, made after E0 and before E2.} By the rule stated in advance, self-distillation stays the weight edge, since no objective beat it after correction. Because GRPO reached the most open lemmas, E2 also runs one GRPO round on the lemmas still open before each look-again call.
 
-\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} \textbf{Caveat: this run showed the frontier model a board cut to its last 30,000 characters.} The board lists the most advanced plans first, so on 31 of the 36 boards the cut dropped the best plans, and with them up to 28 open-lemma statements (Appendix~\ref{app:runlog}, prompt cuts). An uncut re-run of (i) and (ii) is under way; (iii) has no board. The round trip below builds its own prompt and was not affected. On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.38). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none. On the boards after training, the same call solved t31 again and no other theorem: the extra lemmas did not change any outcome within two calls. In (ii), the frontier model wrote 53 routes that compiled; the base prover proved 28 of their 134 new lemmas but completed none.
+\paragraph{E1: look-again on the same boards (Table~\ref{tab:e1}).} The first run showed the frontier model a board cut to its last 30,000 characters, which dropped the best plans on 31 of the 36 boards (Appendix~\ref{app:runlog}, prompt cuts). We re-ran (i) and (ii) with the whole board, lemma lists and file prefix (median prompt 69,000 characters, up to 150,000). The numbers here are from that run; the cut run gave the same solves. (iii) has no board and was not re-run. On the 36 theorems the loop did not solve, one look-again call solved t31: the frontier model proved it from 7 lemmas the prover had verified (\$0.40). The loop had spent its whole budget on t31 without finishing, and retries needed 32 attempts. With the same number of calls, the frontier model alone solved none. On the boards after training, the same call solved t31 again, from 3 verified lemmas (\$0.29), and no other theorem: the extra lemmas did not change any outcome within two calls. The frontier model wrote 55 routes that compiled in (i) and 47 in (ii). The base prover proved 12 of their 127 new lemmas in (i) and 8 of 115 in (ii), and completed no route.
 
 \paragraph{What is shown so far, and what is not.}
 \begin{itemize}
@@ -538,11 +538,11 @@ A, weight-averaged with base & 5 & 0.005 & 2 & 0.49 & 0.92 & 0.7 \\
 Condition (at most 2 frontier calls each; 36 unsolved theorems) & solved & path labels & frontier \$ \\
 \midrule
 (iii) frontier model alone & 0 & -- & 11.78 \\
-(i) look-again, board before training & 1 (t31) & (b) & 25.91 \\
-(ii) look-again, board after training & 1 (t31) & (b) & 24.58 \\
+(i) look-again, board before training & 1 (t31) & (b) & 31.13 \\
+(ii) look-again, board after training & 1 (t31) & (b) & 32.05 \\
 \bottomrule
 \end{tabular}\end{adjustbox}
-\caption{\textbf{E1: does the frontier model finish with what the prover verified?} (i) vs (iii): 1:0 (exact McNemar $p=1$); (ii) vs (i): 0:0 ($p=1$). In (i), the t31 solve took one call (\$0.38): the frontier model proved the theorem from 7 lemmas the prover had verified. In (ii), it solved t31 again in one call (\$0.34), from 6 verified lemmas, and nothing else. Both full proofs pass the strict audit and a kernel re-check. \textbf{Run with the board cut to its last 30,000 characters}, which dropped the best plans on 31 of the 36 boards; (i) and (ii) are being re-run uncut.}\label{tab:e1}
+\caption{\textbf{E1: does the frontier model finish with what the prover verified?} Whole board shown (uncut re-run). (i) vs (iii): 1:0 (exact McNemar $p=1$); (ii) vs (i): 0:0 ($p=1$). In (i), the t31 solve took one call (\$0.40): the frontier model proved the theorem from 7 lemmas the prover had verified. In (ii), it solved t31 again in one call (\$0.29), from 3 verified lemmas, and nothing else. Both full proofs pass the strict audit and a kernel re-check. The first run, with the board cut to its last 30,000 characters, gave the same solves.}\label{tab:e1}
 \end{table}
 
 \begin{table}[h]\centering\small
