@@ -1,0 +1,35 @@
+This block is **not a complete proof**. It compiles only if `_r1_2`, `_r1_3` and `_r1_4` are proved elsewhere on the board. The board marks them NOT PROVED, and the rules require my block to prove them too, so the checker will likely reject it as it stands.
+
+- **`_r1_3`** (substituting into the integral series `pderiv i G` gives an element of the ring) should be a short proof. It depends on how `seriesToCp` is defined, which I haven't seen.
+- **`_r1_2`** (the chain rule for substitution into the generators) is long. It needs the polynomial case plus an argument that low-degree coefficients agree.
+- **`_r1_4`** is the real obstacle. It needs `∂_x y(μ_i z) = μ_i x · y'(μ_i z)` with `y'(μ_i z)` in the ring. That is an integrality fact about the derivative of `C.translatedY`, and it is why the target assumes `PrimeSevenModEight d`. I can't see the library lemma that provides it.
+
+What the block does: the helper turns the chain-rule identity and the per-term factorisations into the required existential. The target then unpacks `H`, using the proved `_r1_1`, and applies the helper.
+
+```lean4
+/-- If `P = ∑ i, A i * Y i` and each term factors as `A i * Y i = c i • D i` with `D i` in a
+subring `S`, then `P` is a combination `∑ i, c i • D i` with coefficients in `S`. -/
+lemma exists_sum_smul_of_sum_mul_eq {R X I : Type} [CommRing R] [Fintype I]
+    (S : Subring (MvPowerSeries X R)) (P : MvPowerSeries X R) (A Y : I → MvPowerSeries X R)
+    (c : I → R)
+    (hP : P = ∑ i : I, A i * Y i)
+    (hY : ∀ i : I, ∃ D ∈ S, A i * Y i = c i • D) :
+    ∃ D : I → MvPowerSeries X R, (∀ i : I, D i ∈ S) ∧ P = ∑ i : I, c i • D i := by
+  choose D hD hAD using hY
+  exact ⟨D, hD, by rw [hP]; exact Finset.sum_congr rfl fun i _ => hAD i⟩
+
+lemma pderiv_mem_multiSeriesRing_p1_step3 [PrimeSevenModEight d]
+    {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]}
+    (hμ : ∀ (i : I) (x : X), ‖μ i x‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) (x : X) :
+    ∃ D : I → MvPowerSeries X ℂ_[p],
+      (∀ i : I, D i ∈ C.multiSeriesRing μ) ∧ pderiv x H = ∑ i : I, μ i x • D i := by
+  obtain ⟨G, hG, rfl⟩ := C.pderiv_mem_multiSeriesRing_p1_step3_r1_1 hH
+  exact exists_sum_smul_of_sum_mul_eq (C.multiSeriesRing μ) _
+    (fun i => (pderiv i G).subst
+      (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))))
+    (fun i => pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))))
+    (fun i => μ i x)
+    (C.pderiv_mem_multiSeriesRing_p1_step3_r1_2 μ G x)
+    (fun i => C.pderiv_mem_multiSeriesRing_p1_step3_r1_4 hμ
+      (C.pderiv_mem_multiSeriesRing_p1_step3_r1_3 hG i) x i)
+```

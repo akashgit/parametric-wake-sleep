@@ -1,0 +1,69 @@
+This does not pass the checker as submitted. The block uses two pieces marked NOT PROVED: `integral_thetaOnRealData_eq_zero_step4_r3_1` and `integral_thetaOnRealData_eq_zero_step4_r3_2`. I could not prove either of them. I have also not compiled the block myself.
+
+What the block does contain:
+
+- **Helper lemma (fully proved, Mathlib only).** Suppose a function `f` is the a.e. limit of finite sums of integrable functions. Suppose each of those functions has integral `0`, and the sums are dominated by one integrable bound. Then `∫ f = 0`. The proof is dominated convergence plus swapping a finite sum with the integral.
+- **Target proof.** It applies the helper with the approximating sequence from `r3_1` (density of box products, with a dominating bound). Each term is integrable by `r3_2`. Each term has integral `0` by `h_box`.
+
+The real analytic content is in those two unproved pieces. `r3_1` needs density of box products with a uniform integrable bound, and `r3_2` needs integrability of the box-product integrands. I see no way to get the target without them. The map `w ↦ ∫ …` is only linear where the integrand is integrable, and box products span only a dense subspace. Once `r3_1` and `r3_2` are proved, this block should close the target.
+
+```lean4
+/-- If `f` is the a.e. limit of finite sums of integrable functions with integral zero, and these
+sums are dominated by one integrable bound, then `∫ f = 0`. -/
+theorem integral_eq_zero_of_tendsto_finSum_of_integral_eq_zero {α : Type*} [MeasurableSpace α]
+    {ν : Measure α} (N : ℕ → ℕ) (T : (k : ℕ) → Fin (N k) → α → ℂ) (f : α → ℂ)
+    (bound : α → ℝ)
+    (hT_int : ∀ k j, Integrable (T k j) ν)
+    (hT_zero : ∀ k j, ∫ a, T k j a ∂ν = 0)
+    (h_bound_int : Integrable bound ν)
+    (h_bound : ∀ k, ∀ᵐ a ∂ν, ‖∑ j, T k j a‖ ≤ bound a)
+    (h_lim : ∀ᵐ a ∂ν, Filter.Tendsto (fun k ↦ ∑ j, T k j a) Filter.atTop (nhds (f a))) :
+    ∫ a, f a ∂ν = 0 := by
+  have h1 : Filter.Tendsto (fun k ↦ ∫ a, ∑ j, T k j a ∂ν) Filter.atTop
+      (nhds (∫ a, f a ∂ν)) :=
+    tendsto_integral_of_dominated_convergence bound
+      (fun k ↦ (integrable_finset_sum _ fun j _ ↦ hT_int k j).aestronglyMeasurable)
+      h_bound_int h_bound h_lim
+  have h2 : ∀ k, ∫ a, ∑ j, T k j a ∂ν = 0 := fun k ↦ by
+    rw [integral_finset_sum _ fun j _ ↦ hT_int k j]
+    simp [hT_zero]
+  simp only [h2] at h1
+  exact tendsto_nhds_unique h1 tendsto_const_nhds
+
+/-- Density: for fixed `g`, `y`, the `l`-integral of the theta series with finite datum
+`f ⊗ χ⁻¹(det)` is a continuous linear functional of the Schwartz vector `w` for `(W, V ⊕ W)`
+(the zero terms of `stdColDatum` vanish, so the integrand decays rapidly), and box products of
+Schwartz vectors span a dense subspace; so vanishing on box products gives vanishing at `w`. -/
+lemma integral_thetaOnRealData_eq_zero_step4 (W : Space E n s) {μ : InfinitePlace E → ℤ}
+    (𝔠 : SplitTameChar E μ) {r : Type} [Fintype r] [DecidableEq r] {t : r → ℤˣ}
+    (V : Space E r t) (β : AutChar E) (f : 𝒮 (W.hom V)) (x : Matrix r n (𝔸 E)) (g : G E s)
+    (y : G E t)
+    (h_box : ∀ φ : PairFock E s t, IsSchwartzVector φ → ∀ v : PairFock E s s,
+      IsSchwartzVector v →
+      ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)
+          (rankTwist 𝔠.character⁻¹ n * β)
+          (boxProd (homSigns_sum_target signs_comp_refl) f
+            (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+          (Matrix.fromRows x 0) (g, G.sum (y, l))
+          (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v)
+          ∂W.quotMeasure = 0)
+    {w : PairFock E s (Sum.elim t s)} (hw : IsSchwartzVector w) :
+    ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)
+        (rankTwist 𝔠.character⁻¹ n * β)
+        (boxProd (homSigns_sum_target signs_comp_refl) f
+          (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+        (Matrix.fromRows x 0) (g, G.sum (y, l)) w ∂W.quotMeasure = 0 := by
+  obtain ⟨N, φ, v, bound, hφ, hv, hb, hbd, hlim⟩ :=
+    integral_thetaOnRealData_eq_zero_step4_r3_1 W 𝔠 V β f x g y hw
+  exact integral_eq_zero_of_tendsto_finSum_of_integral_eq_zero N
+    (fun k j l ↦ thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)
+      (rankTwist 𝔠.character⁻¹ n * β)
+      (boxProd (homSigns_sum_target signs_comp_refl) f
+        (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+      (Matrix.fromRows x 0) (g, G.sum (y, l))
+      (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl))
+        (φ k j) (v k j)))
+    _ bound
+    (fun k j ↦ integral_thetaOnRealData_eq_zero_step4_r3_2 W 𝔠 V β f x g y (hφ k j) (hv k j))
+    (fun k j ↦ h_box _ (hφ k j) _ (hv k j)) hb hbd hlim
+```

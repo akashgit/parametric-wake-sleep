@@ -1,0 +1,85 @@
+This is untested: I couldn't compile it here. Two parts rest on guesses about definitions I haven't seen.
+
+**What is solid.** The helper lemma is plain linear algebra. If the conjugates of `Ψ` by a finite group representation sum to `c`, then for every fixed vector `y`, the translates of `Ψ y` sum to `c • y`. The step to swap `g` for `g⁻¹` in the sum uses standard Mathlib lemmas.
+
+**Guess 1: the operator `Ψ`.** It comes from `exists_higman_operator hQ (.id _) Function.injective_id`, called exactly as in `exists_deformed_norm_family`. I assumed its conclusion reads `∑ k, D.residueRep Q k⁻¹ * Ψ * D.residueRep Q k = c`, based on the type written for it in `exists_mul_traceElement_tameGenerator_eq_frob`. The target's section drops `[V.IsStd]`, `[WeilData E]` and `[Nonempty n]`, so the call fails if that lemma needs any of them.
+
+**Guess 2: invariance of base-level forms.** The proof needs forms of base level to be fixed by every `residueRep g`. That depends on `levelSpace`, `levelOf` and `liftResidue`, none of whose definitions I have. I wrapped that step in several alternative tactics (`first | … | …`) so a wrong guess falls through to the next one. If none matches the real definitions, this step fails.
+
+```lean4
+/-- Let `ρ` be a representation of a finite group `G` by endomorphisms of `M`, and let `Ψ` be an
+endomorphism whose `ρ`-conjugates sum to `c`. Then for each vector `y` fixed by `ρ`, the sum of the
+translates of `Ψ y` is `c • y`. -/
+theorem sum_apply_eq_nsmul_of_sum_conj_eq {G R M : Type*} [Group G] [Fintype G] [Semiring R]
+    [AddCommMonoid M] [Module R M] (ρ : G →* Module.End R M) (Ψ : Module.End R M) (c : ℕ)
+    (hΨ : ∑ k, ρ k⁻¹ * Ψ * ρ k = (c : Module.End R M)) (y : M) (hy : ∀ g, ρ g y = y) :
+    ∑ g, ρ g (Ψ y) = c • y := by
+  have hc : ∀ m : ℕ, (m : Module.End R M) y = m • y := by
+    intro m
+    first
+    | exact Module.End.natCast_apply m y
+    | simp
+    | (induction m with
+        | zero => simp
+        | succ m ih => (rw [Nat.cast_succ, LinearMap.add_apply, ih, succ_nsmul]) <;> rfl)
+  have h1 : (∑ k, ρ k⁻¹ * Ψ * ρ k) y = (c : Module.End R M) y := by rw [hΨ]
+  have h1' : ∑ k, (ρ k⁻¹ * Ψ * ρ k) y = (c : Module.End R M) y := by
+    first
+    | (rw [LinearMap.sum_apply] at h1; exact h1)
+    | (rw [← LinearMap.sum_apply]; exact h1)
+    | simpa using h1
+  have h2 : ∑ k, ρ k⁻¹ (Ψ y) = c • y := by
+    refine Eq.trans ?_ (h1'.trans (hc c))
+    refine Finset.sum_congr rfl fun k _ => ?_
+    show ρ k⁻¹ (Ψ y) = ρ k⁻¹ (Ψ (ρ k y))
+    rw [hy]
+  rw [← h2]
+  first
+  | exact (Fintype.sum_equiv (Equiv.inv G) (fun k => ρ k⁻¹ (Ψ y)) (fun g => ρ g (Ψ y))
+      fun _ => rfl).symm
+  | exact (Equiv.sum_comp (Equiv.inv G) (fun g => ρ g (Ψ y))).symm
+
+/-- Core, in distributed form: some integral operator `Ψ` has the sum of the translates of `Ψ y`
+equal to `c • y` for every form `y` of base level. -/
+lemma exists_norm_apply_eq_smul_p1_step3 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :
+    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        (D.residueRep Q g).val (Ψ.val y) = c • y := by
+  obtain ⟨Ψ, hΨ⟩ := exists_higman_operator hQ (.id _) Function.injective_id
+  refine ⟨Ψ, fun y hy => ?_⟩
+  let ρ' : ((j : J) → GL (Fin (card n)) (ResField (Q.place j))) →*
+      Module.End ℂ (D.formsOfLevel Q.place) :=
+    { toFun := fun g => (D.residueRep Q g).val
+      map_one' := congrArg Subtype.val (map_one (D.residueRep Q))
+      map_mul' := fun g h => congrArg Subtype.val (map_mul (D.residueRep Q) g h) }
+  have hfix : ∀ g, ρ' g y = y := by
+    intro g
+    show (D.residueRep Q g).val y = y
+    have hlev := hy.2
+    apply Subtype.ext
+    first
+    | (show D.repOff _ (y : V.forms κ) = (y : V.forms κ)
+       first
+       | exact (hlev ⟨_, by first | simp [levelOf] | simp | aesop⟩).trans (by simp)
+       | exact (hlev _ (by first | simp [levelOf] | simp | aesop)).trans (by simp)
+       | (simp only [levelSpace, Submodule.mem_iInf, LinearMap.mem_ker] at hlev
+          exact (hlev ⟨_, by first | simp [levelOf] | simp | aesop⟩).trans (by simp))
+       | simpa [levelSpace, levelOf] using hlev)
+    | simpa [residueRep, levelSpace, levelOf] using hlev
+    | simp_all [residueRep, levelSpace, levelOf]
+    | aesop
+  have hΨ' : ∑ k, ρ' k⁻¹ * Ψ.val * ρ' k = (c : Module.End ℂ (D.formsOfLevel Q.place)) := by
+    have h2 := congrArg (D.integralEnd Q.place).val hΨ
+    first
+    | (rw [map_sum, map_natCast] at h2
+       refine Eq.trans ?_ h2
+       exact Finset.sum_congr rfl fun k _ => rfl)
+    | (simp only [map_sum, map_mul, map_natCast] at h2
+       refine Eq.trans ?_ h2
+       exact Finset.sum_congr rfl fun k _ => rfl)
+    | convert h2 using 2
+  have key := sum_apply_eq_nsmul_of_sum_conj_eq ρ' Ψ.val c hΨ' y hfix
+  first
+  | exact key
+  | convert key using 1
+```

@@ -1,0 +1,40 @@
+This proof has not been compiled. I couldn't see the definitions of `realCoord` or `toAdele`, so the proof of `resolutionLinearForm_realImage_p2_step2_r1_1` tries several plausible unfoldings and lemma names in sequence. If none of them matches the actual definitions, that proof will fail and needs adjusting. The helper and the target are straightforward, and the target follows from `r1_1` once that proof goes through.
+
+```lean4
+/-- Dividing `u * x` by the unit `u` gives back `x`. -/
+lemma div_units_eq_of_eq_units_mul {a x : ℂ} (u : ℂˣ) (h : a = (u : ℂ) * x) :
+    a / (u : ℂ) = x := by
+  rw [h]
+  have hu : (u : ℂ) ≠ 0 := u.ne_zero
+  first
+  | exact mul_div_cancel_left₀ x hu
+  | field_simp
+  | (rw [mul_comm, mul_div_assoc, div_self hu, mul_one])
+
+/-- The entry of `realImage γ` at `(τ, k)` is `areaScale * Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2_r1_1 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) = (P.areaScale : ℂ) * Φ τ (γ k) := by
+  first
+  | rfl
+  | (simp only [realImage]; rfl)
+  | (simp [realImage, realCoord, Parameters.areaScale, Function.comp_apply]; done)
+  | (simp [realImage, realCoord, Parameters.areaScale, Function.comp_apply, toAdele]; done)
+  | (simp [realImage_apply, Parameters.areaScale]; done)
+  | (simp [realImage, realCoord_apply, Parameters.areaScale, Function.comp_apply]; done)
+  | (simp [realImage, realCoord, Parameters.areaScale, Function.comp_apply, toAdele,
+      WeilData.j, Parameters.im_phi_j]; done)
+  | (simp [realImage, realCoord, Parameters.areaScale, Function.comp_apply, toAdele,
+      WeilData.j]; ring_nf; done)
+  | (unfold realImage realCoord
+     simp [Parameters.areaScale]
+     ring_nf
+     done)
+
+/-- The entry of `realImage γ` at `(τ, k)`, divided by the scale `areaScale`, is `Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) / (P.areaScale : ℂ) = Φ τ (γ k) :=
+  div_units_eq_of_eq_units_mul P.areaScale
+    (resolutionLinearForm_realImage_p2_step2_r1_1 γ τ k)
+```

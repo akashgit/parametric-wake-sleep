@@ -1,0 +1,178 @@
+This proof has not been compiled. I had no Lean environment here, so it is untested. Most of it rests only on the definition of `IsFrob` and standard Mathlib, but three points depend on guesses about the development's API:
+
+- **`avatar_frob`**: I assume it takes a Frobenius hypothesis on `t⁻¹` and returns `(avatar t).val = ιℓ (heckeCoeff …)`. I read this off how it is used in `avatar_conjGal_mul_frob`.
+- **`charUnramifiedAt_toAlgebraic`**: I assume the tame part of the weight of `charW⁻¹` closes by `rfl` or `simp`.
+- **The final coefficient identity** (`heckeCoeff … w` inverted equals `frobValue`): this is the weakest point. It relies on `simp` unfolding `heckeCoeff`, `toAlgebraic`, `frobValue` and `spaceChar`, then `ring` or `field_simp`. Several fallbacks are chained with `first`.
+
+The argument runs as follows:
+
+1. **Frobenius composition.** If `σ` is a Frobenius for `q` and `τ` one for `q'`, then `σ * τ` is a Frobenius for `q' * q`. This uses `geom_sum₂_mul` to bound `(τ•x)^q - (x^q')^q`.
+2. **Powers of a Frobenius.** For a Frobenius `g`, each power `g ^ k` is a Frobenius for `w.q ^ k`.
+3. **The correction is in inertia.** `(g^d)⁻¹ * s⁻¹` is an inertia element. Going from a small valuation of `σ • a` back to a small valuation of `a` uses only that Frobenius elements preserve integrality.
+4. **The avatar kills that inertia element.** Both `g * x` and `g` are Frobenius elements, so `avatar_frob` gives them the same avatar value.
+5. **Conclusion.** The avatar at `s⁻¹` equals the avatar at `g ^ d`, which is the avatar at `g` raised to `d`, which is `ιℓ (frobValue) ^ d`.
+
+```lean4
+lemma normalizingAvatar_eq_of_isFrob_inv_p1_step2 {O : DescentPair D.E r n} {w : FinPlace D.E}
+    {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal) (d : ℕ) {s : AbsGal D}
+    (hs : IsFrob A (w.q ^ d) s⁻¹) :
+    (normalizingAvatar (ℓ := ℓ) O s⁻¹ : PadicAlgCl ℓ) =
+      (ιℓ (O.charW.frobValue r w) ^ d : PadicAlgCl ℓ) := by
+  open WeilData AutChar.HasWeight in
+  have hz : ∀ c : ValuationSubring.ValueGroup A, 0 ≤ c := by
+    intro c
+    first
+    | exact zero_le'
+    | exact zero_le _
+    | simp
+  have hmr : ∀ a b c : ValuationSubring.ValueGroup A, a ≤ b → a * c ≤ b * c := by
+    intro a b c h
+    first
+    | exact mul_le_mul_right' h c
+    | exact mul_le_mul_of_nonneg_right h (hz c)
+    | gcongr
+  have hmul1 : ∀ a b : ValuationSubring.ValueGroup A, a ≤ 1 → b ≤ 1 → a * b ≤ 1 := by
+    intro a b ha hb
+    exact (hmr a 1 b ha).trans (by rw [one_mul]; exact hb)
+  have hmullt : ∀ a b : ValuationSubring.ValueGroup A, a ≤ 1 → b < 1 → a * b < 1 := by
+    intro a b ha hb
+    exact (hmr a 1 b ha).trans_lt (by rw [one_mul]; exact hb)
+  have hpow : ∀ (c : ValuationSubring.ValueGroup A) (k : ℕ), c ≤ 1 → c ^ k ≤ 1 := by
+    intro c k hc
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ]; exact hmul1 _ _ ih hc
+  have F0 : ∀ (σ : AbsGal D) (q : ℕ),
+      (∀ x : Ω, A.valuation x ≤ 1 → A.valuation (σ • x - x ^ q) < 1) →
+      ∀ x : Ω, A.valuation x ≤ 1 → A.valuation (σ • x) ≤ 1 := by
+    intro σ q hσ x hx
+    have h1 : A.valuation (x ^ q) ≤ 1 := by rw [Valuation.map_pow]; exact hpow _ _ hx
+    have h2 := A.valuation.map_add_le (le_of_lt (hσ x hx)) h1
+    rwa [sub_add_cancel] at h2
+  have Finv : ∀ (σ : AbsGal D) (q : ℕ),
+      (∀ x : Ω, A.valuation x ≤ 1 → A.valuation (σ • x - x ^ q) < 1) →
+      ∀ a : Ω, A.valuation (σ • a) < 1 → A.valuation a < 1 := by
+    intro σ q hσ a hlt
+    by_contra hge
+    push_neg at hge
+    have ha0 : a ≠ 0 := by
+      rintro rfl
+      rw [Valuation.map_zero] at hge
+      exact one_ne_zero (le_antisymm hge (hz 1))
+    have hinv : A.valuation a⁻¹ ≤ 1 := by
+      by_contra h1
+      push_neg at h1
+      have e : A.valuation a * A.valuation a⁻¹ = 1 := by
+        rw [← Valuation.map_mul, mul_inv_cancel₀ ha0, Valuation.map_one]
+      have h2 := hmr 1 (A.valuation a) (A.valuation a⁻¹) hge
+      rw [one_mul, e] at h2
+      exact absurd h1 (not_lt.mpr h2)
+    have h3 := F0 σ q hσ a⁻¹ hinv
+    have hsi : σ • a⁻¹ = (σ • a)⁻¹ := by
+      first
+      | exact smul_inv'' σ a
+      | simp only [AlgEquiv.smul_def, map_inv₀]
+    rw [hsi] at h3
+    have hb0 : σ • a ≠ 0 := by
+      intro hb
+      apply ha0
+      first
+      | exact (smul_eq_zero_iff_eq σ).1 hb
+      | simpa [AlgEquiv.smul_def] using hb
+    have e : A.valuation (σ • a) * A.valuation (σ • a)⁻¹ = 1 := by
+      rw [← Valuation.map_mul, mul_inv_cancel₀ hb0, Valuation.map_one]
+    have h4 := hmullt _ _ h3 hlt
+    rw [mul_comm, e] at h4
+    exact lt_irrefl _ h4
+  have F2 : ∀ (σ τ : AbsGal D) (q q' : ℕ), IsFrob A q σ → IsFrob A q' τ →
+      IsFrob A (q' * q) (σ * τ) := by
+    intro σ τ q q' hσ hτ
+    unfold IsFrob at hσ hτ ⊢
+    obtain ⟨hσ1, hσ2⟩ := hσ
+    obtain ⟨hτ1, hτ2⟩ := hτ
+    refine ⟨mul_mem hσ1 hτ1, fun x hx => ?_⟩
+    rw [mul_smul, pow_mul]
+    have hy : A.valuation (τ • x) ≤ 1 := F0 τ q' hτ2 x hx
+    have hxq : A.valuation (x ^ q') ≤ 1 := by rw [Valuation.map_pow]; exact hpow _ _ hx
+    have h1 := hσ2 (τ • x) hy
+    have h2 : A.valuation ((τ • x) ^ q - (x ^ q') ^ q) < 1 := by
+      rw [← geom_sum₂_mul (τ • x) (x ^ q') q, Valuation.map_mul]
+      apply hmullt _ _ ?_ (hτ2 x hx)
+      apply Valuation.map_sum_le
+      intro i _
+      rw [Valuation.map_mul, Valuation.map_pow, Valuation.map_pow]
+      exact hmul1 _ _ (hpow _ _ hy) (hpow _ _ hxq)
+    have e : σ • τ • x - (x ^ q') ^ q =
+        (σ • τ • x - (τ • x) ^ q) + ((τ • x) ^ q - (x ^ q') ^ q) := by
+      first
+      | exact (sub_add_sub_cancel _ _ _).symm
+      | ring
+    rw [e]
+    exact A.valuation.map_add_lt h1 h2
+  obtain ⟨g, hg⟩ := IsPlaceOver.exists_isFrob (AbsGal D) hA
+  have Fpow : ∀ k : ℕ, IsFrob A (w.q ^ k) (g ^ k) := by
+    intro k
+    induction k with
+    | zero =>
+      simp only [pow_zero]
+      unfold IsFrob
+      refine ⟨one_mem _, fun x _ => ?_⟩
+      rw [one_smul, pow_one, sub_self, Valuation.map_zero]
+      exact lt_of_le_of_ne (hz 1) zero_ne_one
+    | succ k ih =>
+      have h := F2 (g ^ k) g (w.q ^ k) w.q ih hg
+      rwa [← pow_succ, ← pow_succ'] at h
+  have hgd' := Fpow d
+  unfold IsFrob at hgd'
+  obtain ⟨hgd1, hgd2⟩ := hgd'
+  have hs' := hs
+  unfold IsFrob at hs'
+  obtain ⟨hs1, hs2⟩ := hs'
+  have hx : IsFrob A 1 ((g ^ d)⁻¹ * s⁻¹) := by
+    unfold IsFrob
+    refine ⟨mul_mem (inv_mem hgd1) hs1, fun z hz' => ?_⟩
+    apply Finv (g ^ d) (w.q ^ d) hgd2
+    rw [pow_one, smul_sub, ← mul_smul, mul_inv_cancel_left]
+    have e : s⁻¹ • z - g ^ d • z = (s⁻¹ • z - z ^ (w.q ^ d)) - (g ^ d • z - z ^ (w.q ^ d)) := by
+      first
+      | exact (sub_sub_sub_cancel_right _ _ _).symm
+      | ring
+    rw [e]
+    exact (A.valuation.map_sub _ _).trans_lt (max_lt (hs2 z hz') (hgd2 z hz'))
+  have hval : ∀ t : AbsGal D, IsFrob A w.q t →
+      (normalizingAvatar (ℓ := ℓ) O t : PadicAlgCl ℓ) = ιℓ (O.charW.frobValue r w) := by
+    intro t ht
+    rw [normalizingAvatar_eq_of_isFrob_inv_p1_step2_r1_2_r3_1_r4_1_r5_1_r6_1 (ℓ := ℓ) O t]
+    have h1 : (normalizingAvatar (ℓ := ℓ) O t⁻¹ : PadicAlgCl ℓ) = _ :=
+      avatar_frob _ hA hℓ
+        (charUnramifiedAt_toAlgebraic (by first | rfl | simp | simp [DescentPair.charW])
+          (by first | rfl | simp | simp [DescentPair.charW]) _ _)
+        (by first | rwa [inv_inv] | simpa using ht | exact ht)
+    rw [h1, ← map_inv₀ ιℓ]
+    congr 1
+    first
+    | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+        AutChar.spaceChar]; done)
+    | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+        AutChar.spaceChar]; ring)
+    | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+        AutChar.spaceChar]; field_simp; done)
+    | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+        AutChar.spaceChar]; field_simp; ring)
+    | (simp [heckeCoeff, toAlgebraic, AutChar.frobValue, AutChar.spaceChar]; ring)
+    | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue]; ring)
+    | (simp [heckeCoeff, toAlgebraic, AutChar.frobValue, AutChar.spaceChar, zpow_neg,
+        mul_comm, mul_left_comm, mul_assoc]; done)
+  have hgx : IsFrob A w.q (g * ((g ^ d)⁻¹ * s⁻¹)) := by
+    have h := F2 g ((g ^ d)⁻¹ * s⁻¹) w.q 1 hg hx
+    rwa [one_mul] at h
+  have hx1 : normalizingAvatar (ℓ := ℓ) O ((g ^ d)⁻¹ * s⁻¹) = 1 := by
+    have e1 : normalizingAvatar (ℓ := ℓ) O (g * ((g ^ d)⁻¹ * s⁻¹)) =
+        normalizingAvatar (ℓ := ℓ) O g := Units.ext ((hval _ hgx).trans (hval _ hg).symm)
+    rw [map_mul] at e1
+    exact mul_left_cancel (e1.trans (mul_one _).symm)
+  have hmain : normalizingAvatar (ℓ := ℓ) O s⁻¹ = normalizingAvatar (ℓ := ℓ) O g ^ d := by
+    have e : s⁻¹ = g ^ d * ((g ^ d)⁻¹ * s⁻¹) := (mul_inv_cancel_left _ _).symm
+    rw [e, map_mul, hx1, mul_one, map_pow]
+  rw [hmain, Units.val_pow_eq_pow_val, hval g hg]
+```

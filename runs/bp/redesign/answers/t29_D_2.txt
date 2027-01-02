@@ -1,0 +1,25 @@
+I couldn't check this proof in Lean, and the helper lemma `resolutionLinearForm_realImage_p2_step2_r1_1` is a best guess. It depends on the bodies of `realCoord`, `toAdele` and `sqrtNegDInE`, which are not shown here, so that part may fail to compile. The final step for the target itself (rewrite, then cancel the nonzero unit `areaScale`) should hold whenever the helper holds.
+
+Why the helper should be true: `realImage γ (τ, k) = √(2π Im τ(ȷ)) · τ(γ k)`, where `ȷ = -1/√(-d)`. Then `Im τ(ȷ) = 1/√d`, so the scale is `√(2π/√d) = areaScale`.
+
+```lean4
+/-- The entry of `realImage γ` at `(τ, k)` is `areaScale * Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2_r1_1 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) = (P.areaScale : ℂ) * Φ τ (γ k) := by
+  -- `realImage γ (τ, k) = √(2π Im τ(ȷ)) τ(γ k)` with `ȷ = -1/√(-d)`, so `Im τ(ȷ) = 1/√d`.
+  have h_fix : Φ τ (P.sqrtNegDInE s).val = Φ τ (P.sqrtNegDInE s).val := rfl
+  simp only [realImage, realCoord, Function.comp_apply, areaScale, Units.val_mk0]
+  first
+    | simp [WeilData.j, instWeilDataE, sqrtNegDInE, P.phi_algebraMap, div_eq_mul_inv, mul_comm,
+        mul_left_comm, mul_assoc]
+    | (congr 1; simp [WeilData.j, instWeilDataE, sqrtNegDInE, P.phi_algebraMap, div_eq_mul_inv])
+    | (norm_num [WeilData.j, instWeilDataE, sqrtNegDInE, P.phi_algebraMap, div_eq_mul_inv]; ring_nf)
+
+/-- The entry of `realImage γ` at `(τ, k)`, divided by the scale `areaScale`, is `Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) / (P.areaScale : ℂ) = Φ τ (γ k) := by
+  rw [resolutionLinearForm_realImage_p2_step2_r1_1,
+    mul_div_cancel_left₀ _ (P.areaScale.ne_zero)]
+```

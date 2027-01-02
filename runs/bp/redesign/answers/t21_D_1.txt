@@ -1,0 +1,33 @@
+This block proves the target only if `thetaOnRealData_boxProd_eq_mul_p2_step2` is proved. That piece is marked NOT PROVED, so under the rules the block will not be accepted until it is proved. I could not write a proof of `step2` I could trust. It needs library facts I can't see: how `pairWeil` acts on a block sum, how `Space.ω` interacts with `boxProd`, and how `ϱ` splits on `fromRows c 0`. I also could not compile anything, so the block below is unchecked.
+
+The target itself is just the two earlier steps put together:
+
+1. `thetaOnRealData` is a composition of maps, so the left side unfolds by `show` to θ(ϱ(fromRows c 0)(pairWeil(g, G.sum(u,l))(integrated (realBoxProd φ v) (boxProd f F)))).
+2. `step1` (PROVED) turns `integrated (realBoxProd φ v) (boxProd f F)` into `boxProd (integrated φ f) (integrated v F)`.
+3. `step2`, with `X = integrated φ f` and `Y = integrated v F`, turns ϱ ∘ pairWeil of that `boxProd` into exactly the argument of θ on the right side.
+
+```lean4
+lemma thetaOnRealData_boxProd_eq_mul_p2_step4 {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
+    [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
+    {W₁ : Space E n s} (V' : Space E b t') (α β : AutChar E) (f : 𝒮 (W₁.hom V'))
+    (F : 𝒮 (W₁.hom W₁)) (c : Matrix b n (𝔸 E)) (g : G E s) (u : G E t')
+    (φ : PairFock E s t') (v : PairFock E s s) (l : G E s) :
+    thetaOnRealData W₁ (V'.sum W₁) α (α * β) (boxProd (homSigns_sum_target signs_comp_refl) f F)
+        (fromRows c (0 : Matrix n n (𝔸 E))) (g, G.sum (u, l))
+        (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v) =
+      θ (W₁.hom (V'.sum W₁))
+        (boxProd (homSigns_sum_target signs_comp_refl)
+          (ϱ (W₁.hom V') (matrixToVec c) (pairWeil W₁ V' α β (g, u) (integrated (W₁.hom V') φ f)))
+          (pairWeil W₁ W₁ α α (g, l) (integrated (W₁.hom W₁) v F))) := by
+  -- unfold the composition of continuous linear maps defining `thetaOnRealData`
+  show θ (W₁.hom (V'.sum W₁))
+      (ϱ (W₁.hom (V'.sum W₁)) (matrixToVec (fromRows c (0 : Matrix n n (𝔸 E))))
+        (pairWeil W₁ (V'.sum W₁) α (α * β) (g, G.sum (u, l))
+          (integrated (W₁.hom (V'.sum W₁))
+            (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v)
+            (boxProd (homSigns_sum_target signs_comp_refl) f F)))) = _
+  -- the integrated product is the product of the integrated data, then move through `ϱ ∘ pairWeil`
+  rw [thetaOnRealData_boxProd_eq_mul_p2_step1, thetaOnRealData_boxProd_eq_mul_p2_step2]
+```
+
+If the `show` does not match syntactically, this equivalent unfolding should work in its place: `simp only [thetaOnRealData, ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.flip_apply]`. That just unfolds the definition and the applications of composed and flipped maps.

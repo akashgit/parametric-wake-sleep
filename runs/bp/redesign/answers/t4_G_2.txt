@@ -1,0 +1,60 @@
+I could not produce a complete, sorry-free proof of the target. The block below reduces it to the board piece `exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3`, which is marked NOT PROVED. Under your rules the block will not be accepted until that piece is proved. Nothing here has been compiled.
+
+**Why I stopped at the reduction.** The target and `r2_3` differ only in the hypothesis `hne : ∃ 𝔠, thetaLarge W W 𝔠 v … 1 ≠ 0`, and the hard content is all in `r2_3`. Going through the plan's step 4 ("constant term = κ · I(v)(1), |κ|² ∝ L_*(d+1)/L_*(d)") needs the conclusion of `exists_planeConstantTerm_eq_integral`. That statement is cut off in the material I was given (it ends at `let Θ : … → ℂ`). There is also no listed lemma linking `thetaLarge W' W'` to its plane constant term, so I could not write that part honestly.
+
+**What the block does:**
+- **Helper `exists_sq_norm_eq_mul_of_nonvanishing`:** a general lemma. If the values `I i` are not all zero, use the core statement. Otherwise take the zero vector with `C = 1`, and both sides are `0`.
+- **`r2_1` (zero is a Schwartz vector):** uses `fockMoment_smul`.
+- **`r2_2` (the theta integral of the zero vector vanishes):** unfolds `localDatum`, `thetaIntegral` and `pairTheta`.
+- **The target:** applies the helper with `r2_1`, `r2_2` and `r2_3`.
+
+The `r2_1` and `r2_2` proofs rely on guesses about the exact shape of `fockMoment_smul` and the unfolding lemmas, so they may need adjusting.
+
+```lean4
+/-- General case split: if the core statement holds whenever some value `I i` is non-zero, and the
+zero vector is admissible with `J 0 = 0`, then the statement holds unconditionally. -/
+theorem exists_sq_norm_eq_mul_of_nonvanishing {ι P : Type*} [Zero P] (S : P → Prop)
+    (J : P → ι → ℂ) (I : ι → ℂ) (g : ℝ → ι → ℝ) (h0 : S 0) (hJ0 : ∀ i, J 0 i = 0)
+    (hcore : (∃ i, I i ≠ 0) →
+      ∃ p, S p ∧ ∃ C > (0 : ℝ), ∀ i, ‖J p i‖ ^ 2 = g C i * ‖I i‖ ^ 2) :
+    ∃ p, S p ∧ ∃ C > (0 : ℝ), ∀ i, ‖J p i‖ ^ 2 = g C i * ‖I i‖ ^ 2 := by
+  by_cases h : ∃ i, I i ≠ 0
+  · exact hcore h
+  · push_neg at h
+    exact ⟨0, h0, 1, one_pos, fun i ↦ by simp [hJ0 i, h i]⟩
+
+/-- The zero Fock vector is a Schwartz vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1 {q : Type} [Fintype q]
+    [DecidableEq q] {sq : q → ℤˣ} :
+    IsSchwartzVector (0 : PairFock E sq sq) := by
+  intro N
+  rw [← zero_smul ℂ (Fock.vacVector : PairFock E sq sq)]
+  simp [fockMoment_smul]
+
+/-- The theta integral is linear in the real Fock vector, so it vanishes at the zero vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 {p : Type} [Fintype p] [DecidableEq p]
+    {sp : p → ℤˣ} (X : Space E p sp) {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
+    thetaLarge X X 𝔠 (0 : PairFock E sp sp) (stdColDatum 𝔠.semilocalChar 1) 1 = 0 := by
+  have h : localDatum X X (0 : PairFock E sp sp) (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt = 0 := by
+    simp [localDatum]
+  rw [thetaLarge, h]
+  simp [thetaIntegral, pairTheta]
+
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2 {W : Space E n s} (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)
+    {v : PairFock E s s} (hv : IsSchwartzVector v) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 :=
+  exists_sq_norm_eq_mul_of_nonvanishing (S := IsSchwartzVector)
+    (J := fun (v' : PairFock E s' s') (𝔠 : SplitTameChar E μ) ↦
+      thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1)
+    (I := fun 𝔠 : SplitTameChar E μ ↦ thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1)
+    (g := fun (C : ℝ) (𝔠 : SplitTameChar E μ) ↦
+      C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2))
+    exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1
+    (fun 𝔠 ↦ exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 W' 𝔠)
+    (exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3 μ A h_even hv)
+```

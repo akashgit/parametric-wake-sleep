@@ -1,0 +1,122 @@
+I couldn't produce a proof I can stand behind. I have no way to run Lean here, and the key step needs a lemma whose name and exact form I don't know. The block below is the proof skeleton I believe is right mathematically. It has not been compiled, and in its current form it will not check.
+
+**What the skeleton does.** Fix `h` and let `x₀ = fromRows 1 0`.
+
+- **Case `ρ h = 0`.** Take `p = 1`. `hΦ` and `exchangeSection_frameProjection_mul` turn the slice into an `exchangeSection` whose bump factor is `ρ h = 0`. Both sides of the identity are then `0`.
+- **Case `ρ h ≠ 0`.**
+  1. `h_frame` and `gram_signMatrix_fromRows_one_zero` give `exists_unitary_pair_of_frame`. This produces `u`, `q` with `diag(u, q⁻¹) · h · k(y) = 1`.
+  2. Take `p = ((u, 1), (q⁻¹, 1))`.
+  3. `atRealPlace_inv_sum_mul_fromRows`, `exchangeSection_frameProjection_mul` and `realPairWeil_exchangeSection` reduce the moved slice to `(ρ h · σ(x₀B) · ∏ conj(det B_w)^{2μ_w} · κ) • (v ⊠ v₁)`.
+  4. `prod_conj_pow_eq_norm_div`, with `card n = 2j`, turns this scalar into the right-hand side, using `hΛ` at `B`.
+
+**Where it breaks.**
+
+- **The missing lemma.** The proof needs a factorization: the `[U W₁]`-integral of `thetaOnRealData` for `boxProd f (namedVector …)` on `realBoxProd v v₁` equals `thetaOnRealData W₁ V' γ β f x (g, y) v` times `I₀`. The block calls it `integral_thetaOnRealData_boxProd_realBoxProd`. That name is my guess, and I don't know whether a lemma like it exists.
+- **Other guesses.** These names are also guesses:
+  - `Matrix.GeneralLinearGroup.mkOfDetNeZero`
+  - `atRealPlace_mul` and `atRealPlace_one`
+  - `Units.det_ne_zero`
+  - the `USign`/`U` unfolding of `G.sum`
+  - the `infiniteDet`/`realIdele` unfolding.
+
+```lean4
+lemma isPeriodIdentity_step6 {t' : b → ℤˣ} {γ : Matrix b b ℂ → Matrix b b ℂ}
+    {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
+    {σ : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
+    (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}
+    (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁] (V' : Space E b t') {j : ℕ}
+    (hj : Fintype.card n = 2 * j) {μ : InfinitePlace E → ℕ}
+    (𝔠 : SplitTameChar E fun w : InfinitePlace E ↦ (μ w : ℤ)) {κ : ℂ} {v : PairFock E s t'}
+    {v₁ : PairFock E s s} (hv₁ : IsSchwartzVector v₁) {Φ : PairFock E r (t' ⊕ᵥ s)}
+    {Λ : PairFock E r t'}
+    (hγ₀ : γ (signMatrix t' : Matrix b b ℂ) = (signMatrix t' : Matrix b b ℂ)⁻¹)
+    (h_ev : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1,
+      σ (frameProjection (t' := t') (s := s) γ ∘ fun w : InfinitePlace E ↦
+        (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) ≠ 0)
+    (h_frame : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ,
+      σ (frameProjection (t' := t') (s := s) γ ∘ x) ≠ 0 → ∀ w : InfinitePlace E,
+      ∃ c : Matrix b b ℂ,
+        (k (frameProjection (t' := t') (s := s) γ (x w)) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c = x w ∧
+        cᴴ * signMatrix t' * c = (x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w)
+    (hγ_supp : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      γ ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w) = ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w)⁻¹)
+    (hdet : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w).det ≠ 0)
+    (hσ₀ : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ, 0 ≤ σ x)
+    (hσ₁ : σ (fun _ : InfinitePlace E ↦ (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) = 1)
+    (hΦ : ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ = exchangeSection σ k j μ κ v v₁
+      (frameProjection (t' := t') (s := s) γ ∘ atRealPlace x) (atRealPlace x))
+    (hΛ : ∀ x : Matrix b b (𝔸 E), realSlice D V' x Λ =
+      ((σ (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *
+        ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ (j + μ w)‖ ^ 2) • κ) • v) :
+    IsPeriodIdentity X D V' 𝔠 Φ Λ
+      (fun h : GInf E (t' ⊕ᵥ s) ↦ σ (frameProjection (t' := t') (s := s) γ ∘
+        fun w : InfinitePlace E ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)))
+      (thetaLarge W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1) := by
+  intro h
+  set x₀ : Matrix (b ⊕ n) b ℂ := fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) with hx₀
+  set xh : InfinitePlace E → Matrix (b ⊕ n) b ℂ :=
+    fun w ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ with hxh
+  -- the Gram matrix of `h⁻¹ x₀` is the form of `t'`
+  have hgram : ∀ w, (xh w)ᴴ * signMatrix (t' ⊕ᵥ s) * xh w = signMatrix t' := fun w ↦ by
+    simp only [hxh, U.gram_invariant, hx₀, gram_signMatrix_fromRows_one_zero]
+  have hγx : ∀ w, γ ((xh w)ᴴ * signMatrix (t' ⊕ᵥ s) * xh w) =
+      ((xh w)ᴴ * signMatrix (t' ⊕ᵥ s) * xh w)⁻¹ := fun w ↦ by rw [hgram, hγ₀]
+  by_cases hh : σ (frameProjection (t' := t') (s := s) γ ∘ xh) = 0
+  · refine ⟨1, fun B β f x g y ↦ ?_⟩
+    have hslice : ∀ X' : Matrix (b ⊕ n) b (𝔸 E),
+        (∀ w, ∃ C : GL b ℂ, atRealPlace X' w = xh w * C.val) →
+        realSlice D (V'.sum W₁) X' Φ = 0 := by
+      intro X' hX'
+      choose C hC using hX'
+      have hfun : atRealPlace X' = fun w ↦ xh w * (C w).val := funext hC
+      rw [hΦ, hfun, exchangeSection_frameProjection_mul k hγ_supp j μ κ v v₁ xh C hγx]
+      simp [exchangeSection, hh]
+    rw [hslice]
+    · simp [hh]
+    · intro w
+      have hBw : (atRealPlace B.val w).det ≠ 0 := by
+        intro h0
+        have := congrArg (fun M ↦ (atRealPlace M w).det) B.mul_inv
+        simp [atRealPlace_mul, atRealPlace_one, h0] at this
+      refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hBw, ?_⟩
+      simpa [G.sum, hxh, Matrix.mul_assoc] using
+        atRealPlace_inv_sum_mul_fromRows (t' := t') (s := s) 1 1 h B.val w
+  · obtain ⟨u, q, hu⟩ := exists_unitary_pair_of_frame (t' := t') h
+      (fun w ↦ k (frameProjection (t' := t') (s := s) γ (xh w))) fun w ↦ by
+        obtain ⟨c, hc, hcg⟩ := h_frame xh hh w
+        exact ⟨c, by simpa [hxh] using hc, by rw [hcg, hgram]⟩
+    refine ⟨((u, 1), (q⁻¹, 1)), fun B β f x g y ↦ ?_⟩
+    have hBw : ∀ w, (atRealPlace B.val w).det ≠ 0 := fun w h0 ↦ by
+      have := congrArg (fun M ↦ (atRealPlace M w).det) B.mul_inv
+      simp [atRealPlace_mul, atRealPlace_one, h0] at this
+    let C : InfinitePlace E → GL b ℂ := fun w ↦ Matrix.GeneralLinearGroup.mkOfDetNeZero
+      ((↑(u⁻¹ w) : Matrix b b ℂ) * atRealPlace B.val w)
+      (by simp [det_mul, hBw w, Units.det_ne_zero])
+    have hpt : atRealPlace (G.adeleMatrix ((G.sum ((u, 1), (q⁻¹, 1))).1 * h, 1)⁻¹ *
+        fromRows (m₂ := n) B.val 0) = fun w ↦ xh w * (C w).val := funext fun w ↦ by
+      simpa [C, hxh, Matrix.mul_assoc] using
+        atRealPlace_inv_sum_mul_fromRows (t' := t') (s := s) u q⁻¹ h B.val w
+    rw [hΦ, hpt, exchangeSection_frameProjection_mul k hγ_supp j μ κ v v₁ xh C hγx]
+    have hweight : (fun w : InfinitePlace E ↦ ((card n / 2 - μ w : ℤ))) =
+        fun w ↦ (j : ℤ) - μ w := funext fun w ↦ by rw [hj]; push_cast; omega
+    rw [hweight, realPairWeil_exchangeSection (B := fun w ↦ atRealPlace B.val w) j μ κ v v₁
+      (fun _ ↦ funext fun w ↦ by simpa [G.sum, mul_assoc] using (hu w).2)
+      (fun _ ↦ funext fun w ↦ by
+        have h1 := (hu w).1
+        simp only [unitaryMovedFrame, C, hxh] at h1 ⊢
+        rw [← Matrix.mul_assoc, ← h1]
+        simp [Matrix.mul_assoc, ← Matrix.mul_assoc (↑(u w) : Matrix b b ℂ)])]
+    rw [integral_thetaOnRealData_boxProd_realBoxProd, hΛ,
+      prod_conj_pow_eq_norm_div 𝔠 j (infiniteDet B)]
+    simp [hj, fromRows_mul, smul_smul, mul_comm, mul_left_comm, mul_assoc, div_eq_mul_inv]
+```
+
+**Next steps if you have the repo.**
+
+1. Find or write the factorization lemma. It's probably near `IsPeriodIdentity` in `LargeTriple.lean` or in `ThetaIntegrals.lean`. It should say that the `[U W₁]`-integral of `thetaOnRealData` on `c • realBoxProd v v₁` equals `c * thetaOnRealData … v * thetaLarge W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1`.
+2. Fix the guessed names listed above.
+
+Everything else in the block uses only declarations from the file itself.

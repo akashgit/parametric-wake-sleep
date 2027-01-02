@@ -1,0 +1,44 @@
+I could not produce a complete, self-contained proof. The block below reduces the target to the three board pieces `_r2_1`, `_r2_2` and `_r2_3`, but all three are still NOT PROVED. I also could not compile it, since I have no Lean in this session.
+
+What the reduction needs from each piece:
+- **`_r2_1`** expands `Ψ` in point data: `Ψ = ∑ ξ, Ψ ξ • Pi.single ξ 1`, and the kernel is linear in the datum.
+- **`_r2_2`** is the conjugate-linear expansion of the reversed kernel with datum `fourierDatum Ψ`.
+- **`_r2_3`** gives the fixed `k` and, for each `ϑ`, the phase `u : Circle` for point data. It carries the real content: the reversal (flip) identity for theta kernels.
+
+Given those, the target is just bookkeeping:
+1. Take `k` from `_r2_3`, and `u` for each `ϑ`.
+2. Expand the left side with `_r2_1` and push `conj` through the sum.
+3. Expand the right side with `_r2_2`, taking `g' = g * (1, reversalScalar)`.
+4. Compare term by term using `_r2_3`.
+
+Proving `_r2_3`, and the linearity lemmas behind `_r2_1` and `_r2_2`, needs lemmas about `modDatum`, `pairTheta` and `matrixFourier` from the development's `DualPair` files. Their names and statements are not in what I was given, so I could not write those proofs without guessing. The block is therefore valid only once those three pieces are proved with their statements unchanged.
+
+```lean4
+lemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) Ψ Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  obtain ⟨k, hk⟩ := exists_conj_modKernel_leftPair_eq_p2_step6_r2_3 D i n
+  refine ⟨k, fun ϑ ↦ ?_⟩
+  obtain ⟨u, hu⟩ := hk ϑ
+  refine ⟨u, fun Ψ Φ g h ↦ ?_⟩
+  rw [exists_conj_modKernel_leftPair_eq_p2_step6_r2_1 D i n ϑ Ψ Φ g h,
+    exists_conj_modKernel_leftPair_eq_p2_step6_r2_2 D i n ϑ Ψ Φ h
+      (g * (1, D.reversalScalar false ϑ n)),
+    map_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+  rw [map_mul, hu ξ Φ g h]
+  ring
+```

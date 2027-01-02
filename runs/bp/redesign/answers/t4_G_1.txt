@@ -1,0 +1,61 @@
+I could not produce a complete proof, so the block below does **not** meet the acceptance criteria. It depends on three board pieces marked NOT PROVED, and I could prove only one of the three.
+
+**What the block does.** The target splits into two cases:
+
+1. **Degenerate case.** `thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 = 0` for every `𝔠`. Here `v' = 0` and `C = 1` work, using `…_r2_1` (zero is a Schwartz vector) and `…_r2_2` (the theta integral vanishes at zero). Both are routine linearity facts, but I haven't checked them in Lean, so I haven't included proofs.
+2. **Core case.** Some `𝔠` gives a nonzero value. This is exactly `…_r2_3`. The helper lemma below does this case split, and the target then follows by applying it by name.
+
+**Why the core case is still open.** The development's own plan (step 4 in the section docstring) goes through the constant term along the added plane. That needs `exists_planeConstantTerm_eq_integral`, and its statement as given to me is cut off at `let Θ : … → ℂ`. I tried two other routes with the fully stated lemmas, and neither works:
+
+- **Exchange identities with a zero space.** Lifting a top-level `RowColExchangeIdentity` for `W'` down along `RowColExchangeIdentity.cone` and `exists_thetaLarge_cone_eq_mul` gives a relation with the right L-value ratio. But the constant `C` in `RowColExchangeIdentity` is only existential, with no `C ≠ 0`. So the relation cannot rule out `thetaLarge W' W' 𝔠 v' … = 0` for every `𝔠`, which would make the target's `C > 0` impossible.
+- **The Fubini-swap trick of `exists_equalRankThetaRatio_sq_eq`.** It relies on `eq_mul_of_integral_pairTheta`, which is stated only for positive definite `J : Space E n 1`. Here `W` has arbitrary signs `s`.
+
+To close the core case I would need the full statement of `exists_planeConstantTerm_eq_integral`, or a lemma that gives a nondegenerate constant.
+
+```lean4
+/-- Reduction of the plane-adding step to the case where the theta integral of `v` is nonzero for
+some character: in the opposite case the zero vector works with `C = 1`. -/
+lemma exists_equalRankThetaRatio_add_plane_reduce {W : Space E n s} (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} {v : PairFock E s s}
+    (h0 : IsSchwartzVector (0 : PairFock E s' s'))
+    (hθ0 : ∀ 𝔠 : SplitTameChar E μ,
+      thetaLarge W' W' 𝔠 (0 : PairFock E s' s') (stdColDatum 𝔠.semilocalChar 1) 1 = 0)
+    (hcore : (∃ 𝔠 : SplitTameChar E μ,
+        thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 ≠ 0) →
+      ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+        ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+          C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+            ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 := by
+  by_cases hne : ∃ 𝔠 : SplitTameChar E μ,
+      thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 ≠ 0
+  · exact hcore hne
+  · push_neg at hne
+    refine ⟨0, h0, 1, one_pos, fun 𝔠 ↦ ?_⟩
+    rw [hθ0 𝔠, hne 𝔠]
+    simp
+
+/-- The core, with squared norms only: the lifted vector has squared theta integral
+`C L_*(d + 1) / L_*(d)` times that of `v`, where `rk W = 2 d`. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2 {W : Space E n s} (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)
+    {v : PairFock E s s} (hv : IsSchwartzVector v) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 :=
+  exists_equalRankThetaRatio_add_plane_reduce μ
+    exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1
+    (fun 𝔠 ↦ exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 W' 𝔠)
+    (exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3 μ A h_even hv)
+```
+
+The two degenerate-case pieces should go through with these tactics, though I haven't checked them in Lean:
+
+- **`…_r2_1`:** `intro N`, rewrite `0` as `(0 : ℂ) • vacVector`, then `simp [fockMoment_smul]`.
+- **`…_r2_2`:** `simp [thetaIntegral, localDatum, pairTheta]`, using that `integrated` is bilinear.

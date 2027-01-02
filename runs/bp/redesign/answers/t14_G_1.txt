@@ -1,0 +1,90 @@
+This block is **not a complete solution** and will not pass the checker as it stands. It uses `apply_eq_zero_of_areMatched_p1_step4_r6_4`, which is still NOT PROVED. I couldn't prove it blind: it needs Iwasawa-type decomposition and Landherr-type facts about this development that I can't see. Nothing here has been compiled.
+
+**What the block does:**
+- **Helper lemma (`centreCoeff_levi_eq_zero_of_testPair_or_orthonormal`):** if `f` vanishes at self-dual lattices, its coefficient at `H.j • β` vanishes at `D.radicalElement l z * D.levi (q, g')`. This holds whenever `(β, q)` is a test pair, or `q = scaleIdele E • q₀` is orthonormal for `β` up to `GL_b(Ô)`. It follows from the definition of `VanishesAtSelfDual` and the file's `centreCoeff_eq_zero_of_orthonormal`.
+- **Target proof:**
+  - It rebuilds `VanishesAtSelfDual` from `h_a` and `h_b` inline (the content of `r6_1`).
+  - It writes `T = H.j • β` using the PROVED `r6_2`.
+  - It shows `β.det ≠ 0` inline from primitivity (the content of `r6_3`).
+  - It then combines `r6_4` with the helper.
+
+**What this means:** once `r6_4` is proved with its statement unchanged, this block should close the target.
+
+```lean4
+lemma centreCoeff_levi_eq_zero_of_testPair_or_orthonormal
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
+    {t' : b → ℤˣ} (V' : Space E b t') {f : G E r → ℂ} (h_aut : IsAutFunction X f)
+    (h_van : D.VanishesAtSelfDual V' f) {β : Matrix b b E} (hdet : β.det ≠ 0)
+    (l : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g' : G E s)
+    (hq : New.Exchange.IsSelfDualTestPair V' β q ∨
+          ∃ q₀ : GL b (𝔸 E), q = scaleIdele E • q₀ ∧ ∃ k ∈ intGL b (Ô E),
+            k.valᴴ * ((q₀.valᴴ * (β.map toAdele * q₀.val)).map Prod.snd * k.val) = 1) :
+    D.centreCoeff (H.j • β) f (D.radicalElement l z * D.levi (q, g')) = 0 := by
+  rcases hq with htp | ⟨q₀, rfl, k, hk, hortho⟩
+  · exact h_van β l z q g' htp
+  · exact New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal D V' h_aut h_van hdet hk
+      hortho l z g'
+
+lemma apply_eq_zero_of_areMatched_p1_step4
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n a b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : a → ℤˣ} {r : m → ℤˣ}
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s} {W : Space E a t}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)
+    [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    (h_aut : IsAutFunction X
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
+    (h_a : ∀ (Y : GL b (𝔸 E)) (k : GL b (𝔸f E)), k ∈ intGL b (Ô E) →
+      Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) * k ∈ U 1 →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • V'.J)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi ((scaleIdele E • V'.x * Y : GL b (𝔸 E)), g)) = 0)
+    (h_b : ∀ T : Matrix b b E, IsUnit T → ¬RepresentedBy t' (T.map toAdele) →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • T)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi (q, g)) = 0) :
+    ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0 := by
+  -- vanishing at self-dual lattices, from the two kinds of test pairs
+  have h_van : D.VanishesAtSelfDual V'
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) := by
+    intro T c z q g htp
+    rcases htp with ⟨Y, k, hk, hq, hY, hJ⟩ | ⟨hT, hrep⟩
+    · subst hq hJ
+      exact h_a Y k hk hY c z g
+    · exact h_b T hT hrep c z q g
+  intro T hT hprim g hg
+  obtain ⟨β, hβ, rfl⟩ := apply_eq_zero_of_areMatched_p1_step4_r6_2 hT
+  -- a primitive square matrix has a unit determinant, so `β` is invertible
+  have hdet : β.det ≠ 0 := by
+    intro h0
+    obtain ⟨-, L, -, hL⟩ := hprim
+    have hu := Matrix.isUnit_det_of_left_inverse hL
+    have h1 : ((H.j • β).map toAdele).det = 0 := by
+      rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, Matrix.det_smul, h0, mul_zero, map_zero]
+    have hz : (((invDifferentIdele E)⁻¹.val • (H.j • β).map toAdele).map
+        (componentsAt 𝔠)).det = 0 := by
+      rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, Matrix.det_smul, h1, mul_zero, map_zero]
+    rw [hz, isUnit_zero_iff] at hu
+    obtain ⟨w, hw⟩ := 𝔠.nonempty
+    exact one_ne_zero (congrFun hu ⟨w, hw⟩).symm
+  obtain ⟨l, z, q, g', h_eq, hq⟩ :=
+    apply_eq_zero_of_areMatched_p1_step4_r6_4 h_lift D D₁ V' h_frame hβ hdet hprim g hg
+  exact h_eq.trans
+    (centreCoeff_levi_eq_zero_of_testPair_or_orthonormal D V' h_aut h_van hdet l z q g' hq)
+```
+
+**Places most likely to break if the block does not compile:**
+- **Nontriviality step:** `congrFun hu ⟨w, hw⟩` assumes `LocProd` unfolds to a Pi type over `𝔠.ramifiedPlaces`.
+- **Determinant rewrites:** the `RingHom.mapMatrix_apply` / `RingHom.map_det` rewrites in the `hdet` proof.

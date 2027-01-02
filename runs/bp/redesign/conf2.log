@@ -1,0 +1,87 @@
+conf2: 34 calls planned, 0 already made; tag total $27.04 of $35.0
+  CALL t5 D2: $0.234 out 5676 tok, tag total $27.27
+  CALL t5 G2: $0.236 out 5768 tok, tag total $27.51
+  VERDICT t5 D2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t5 G2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t4 D2: $0.389 out 6643 tok, tag total $27.90
+  CALL t4 G2: $0.412 out 7773 tok, tag total $28.31
+  VERDICT t4 D2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t14 D2: $0.548 out 15170 tok, tag total $28.86
+  BUDGET STOP t8 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t8 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t42 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t42 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t24 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t24 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t15 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t15 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t21 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t21 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t22 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t22 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t0 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t0 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t26 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t26 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t30 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t30 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t17 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t17 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t36 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t36 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t39 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t39 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t41 D2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  BUDGET STOP t41 G2: remaining $6.14 < $6.55 (4 x largest call $1.64, min $3)
+  CALL t14 G2: $0.573 out 16443 tok, tag total $29.43
+  VERDICT t14 D2: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t4 G2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t7 D2: $0.326 out 5917 tok, tag total $29.76
+  CALL t7 G2: $0.326 out 6436 tok, tag total $30.08
+  VERDICT t14 G2: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t7 D2: solved=False composable=False connector=False [('p0', 'GAP_ERROR'), ('r1', 'GAP_ERROR')] 
+  VERDICT t7 G2: solved=False composable=False connector=False [('p0', 'GAP_ERROR'), ('r1', 'GAP_ERROR')] 
+obligation-redesign test (rt_redesign), 2027-01-02 13:43: 76 calls, $30.08 (D $13.84, G $16.25); tag total $30.08 of $35.0
+
+CALIBRATION
+  t 6 D1:SOLVED G1:SOLVED
+
+DEV
+  t 2 D1:no D2:no G1:no G2:no
+  t29 D1:no D2:no G1:no G2:no
+  t12 D1:no D2:no G1:no G2:no
+  t 1 D1:no D2:no G1:no G2:no
+  t10 D1:no D2:no G1:no G2:no
+  t43 D1:no D2:no G1:no G2:no
+  t37 D1:no D2:no G1:no G2:no
+  t18 D1:no D2:no G1:no G2:no
+
+CONFIRMATION
+  t14 D1:no D2:no G1:no G2:no
+  t 5 D1:no D2:no G1:no G2:no
+  t 4 D1:no D2:no G1:no G2:no
+  t 7 D1:no D2:no G1:no G2:no
+  t 8 D1:SOLVED D2:- G1:SOLVED G2:-
+  t42 D1:no D2:- G1:no G2:-
+  t24 D1:no D2:- G1:no G2:-
+  t15 D1:no D2:- G1:no G2:-
+  t21 D1:no D2:- G1:no G2:-
+  t22 D1:no D2:- G1:no G2:-
+  t 0 D1:no D2:- G1:no G2:-
+  t26 D1:no D2:- G1:no G2:-
+  t30 D1:no D2:- G1:no G2:-
+  t17 D1:no D2:- G1:no G2:-
+  t36 D1:SOLVED D2:- G1:SOLVED G2:-
+  t39 D1:SOLVED D2:- G1:no G2:-
+  t41 D1:no D2:- G1:no G2:-
+
+EXPLORATORY
+  t11 D1:- G1:-
+  t31 D1:- G1:-
+  t47 D1:- G1:-
+
+PRIMARY (CONFIRMATION novel roots with complete pairs, calls [1]): 17 of 17 roots; solved D 3, G 2; G-only 0, D-only 1; exact McNemar two-sided p = 1.000
+SECONDARY gap composable: D 3, G 2 (G-only 0, D-only 1, p = 1.000); G without the connector 2
+SENSITIVITY (solved only under the corrected search rule, not counted above): none
+helpers extracted: 81 (61 check in the assembled file; 1 apprentice-only, unchecked); by arm {('G', True): 53, ('G', False): 12, ('D', True): 8, ('D', False): 7, ('G', None): 1}
+

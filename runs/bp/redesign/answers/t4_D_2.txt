@@ -1,0 +1,57 @@
+**I could not complete this proof.** The block below proves two of the helper pieces and reduces the target to the core case, but that core is not proved. It will fail the check as it stands. I could not run Lean here, so even the parts I did write are untested.
+
+**What the block does**
+
+* **`…_r2_1` (the zero vector is Schwartz).** It writes `0 = (0 : ℂ) • vacVector` and applies `fockMoment_smul`, the same lemma the file uses in `isSchwartzVector_realPairWeil`.
+* **`…_r2_2` (the theta integral of the zero vector is 0).** It unfolds `thetaIntegral`, `localDatum` and `pairTheta` and lets `simp` use linearity. This `simp` call is a guess: the exact unfolding may need adjusting.
+* **The target, case 1.** If `thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1` vanishes for every character, take `v' = 0` and `C = 1`. Both sides are then `0`.
+* **The target, case 2.** Otherwise it appeals to `…_r2_3`, which is marked NOT PROVED. I have not proved it, so under your rules this branch makes the block invalid.
+
+**Why `…_r2_3` is out of reach with what I was given**
+
+Following the plan in the file header, it needs three things:
+
+1. The identity saying the constant `thetaLarge W' W' 𝔠 v' (stdColDatum 1) 1` equals a plane constant term `κ · I(v)(1)`.
+2. A vector `v'` whose cone integral reproduces the theta integrals of `v`, from `exists_thetaLarge_cone_eq_mul` with `X := A`.
+3. The bound `‖κ‖² = C · L_*(d+1) / L_*(d)`.
+
+Items 1 and 3 must come from `exists_planeConstantTerm_eq_integral`, but its statement is cut off at `let Θ : … → ℂ`. The definition of `planeConstantTerm` is not shown either. Without both I cannot write the core argument soundly.
+
+If you send the full statement of `exists_planeConstantTerm_eq_integral` and the definition or basic lemmas of `planeConstantTerm`, I can attempt `…_r2_3` properly.
+
+```lean4
+/-- The zero Fock vector is a Schwartz vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1 {q : Type} [Fintype q]
+    [DecidableEq q] {sq : q → ℤˣ} :
+    IsSchwartzVector (0 : PairFock E sq sq) := by
+  intro N
+  have h : (0 : PairFock E sq sq) = (0 : ℂ) • (Fock.vacVector : PairFock E sq sq) :=
+    (zero_smul ℂ _).symm
+  rw [h, fockMoment_smul]
+  simp
+
+/-- The theta integral is linear in the real Fock vector, so it vanishes at the zero vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 {p : Type} [Fintype p] [DecidableEq p]
+    {sp : p → ℤˣ} (X : Space E p sp) {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
+    thetaLarge X X 𝔠 (0 : PairFock E sp sp) (stdColDatum 𝔠.semilocalChar 1) 1 = 0 := by
+  simp [thetaIntegral, localDatum, pairTheta, map_zero]
+
+/-- The core, with squared norms only: the lifted vector has squared theta integral
+`C L_*(d + 1) / L_*(d)` times that of `v`, where `rk W = 2 d`. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2 {W : Space E n s} (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)
+    {v : PairFock E s s} (hv : IsSchwartzVector v) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 := by
+  by_cases hne : ∃ 𝔠 : SplitTameChar E μ,
+      thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 ≠ 0
+  · -- NOT PROVED here: the core case needs the plane constant term identity.
+    exact exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3 μ A h_even hv hne
+  · push_neg at hne
+    refine ⟨0, exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1, 1, one_pos, fun 𝔠 ↦ ?_⟩
+    rw [exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2, hne 𝔠]
+    simp
+```

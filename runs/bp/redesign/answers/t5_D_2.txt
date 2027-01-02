@@ -1,0 +1,51 @@
+The target follows from step 2 (fixed under the congruence subgroup) and step 3 (fixed implies level membership). Both are marked NOT PROVED, so the block below also proves them.
+
+I could not compile this, and step 3 is a guess:
+
+- **Step 2** should be solid. It rewrites `D.transposedChain 1 true 0` to `transposedChain ϑ true 0` and then applies `formRep_transposedChain_eq_self`.
+- **Step 3** depends on how `levelSpace` and `principalLevel` are defined, and those definitions were not given. I tried several plausible unfoldings with fallbacks, but any of them may fail to elaborate.
+- **Step 4** itself is a short assembly of steps 1–3.
+
+```lean4
+lemma map_transposedChain_le_gridLevelForms_p2_step2 (ϑ : D.MFoldTwist) (hpos : 0 < D.m)
+    (φ : D.GridForm true 0 D.m) (u : stdLevel D.E (D.GridIndex true 0 0))
+    (hu : (triangleModulus true ϑ).reductionGL u = 1) :
+    (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val
+        (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ := by
+  first
+  | (rw [transposedChain_one_true_eq_transposedChain (D := D) ϑ (Nat.zero_le D.m)]
+     exact D.formRep_transposedChain_eq_self true ϑ hpos φ u hu)
+  | (have h := D.formRep_transposedChain_eq_self true ϑ hpos φ u hu
+     rwa [← transposedChain_one_true_eq_transposedChain (D := D) ϑ (Nat.zero_le D.m)] at h)
+  | (simpa [transposedChain_one_true_eq_transposedChain (D := D) ϑ (Nat.zero_le D.m)] using
+      D.formRep_transposedChain_eq_self true ϑ hpos φ u hu)
+
+lemma map_transposedChain_le_gridLevelForms_p2_step3 (ϑ : D.MFoldTwist)
+    (ψ : D.GridForm true 0 0)
+    (h : ∀ u : stdLevel D.E (D.GridIndex true 0 0),
+      (triangleModulus true ϑ).reductionGL u = 1 →
+        (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val ψ = ψ) :
+    ψ ∈ D.gridLevelForms 0 := by
+  first
+  | (intro k hk
+     first
+     | exact h ⟨k, hk.1⟩ hk.2
+     | (obtain ⟨u, hu', rfl⟩ := hk; exact h u hu')
+     | (obtain ⟨u, rfl, hu'⟩ := hk; exact h u hu')
+     | (obtain ⟨hk₁, hk₂⟩ := hk; exact h ⟨k, hk₁⟩ hk₂)
+     | (obtain ⟨hk₁, hk₂⟩ := hk; exact h ⟨k, hk₁⟩ (by simpa using hk₂))
+     | (obtain ⟨u, hu', rfl⟩ := hk; exact h u (by simpa using hu')))
+  | (simp only [gridLevelForms, levelSpace, principalLevel] at *
+     intro k hk
+     first
+     | exact h ⟨k, hk.1⟩ hk.2
+     | (obtain ⟨u, hu', rfl⟩ := hk; exact h u hu')
+     | (obtain ⟨u, rfl, hu'⟩ := hk; exact h u hu'))
+  | aesop
+
+lemma map_transposedChain_le_gridLevelForms_p2_step4 (ϑ : D.MFoldTwist) (hpos : 0 < D.m) :
+    LinearMap.range (D.transposedChain 1 true 0) ≤ D.gridLevelForms 0 := by
+  rintro _ ⟨φ, rfl⟩
+  exact D.map_transposedChain_le_gridLevelForms_p2_step3 ϑ _
+    (fun u hu => D.map_transposedChain_le_gridLevelForms_p2_step2 ϑ hpos φ u hu)
+```

@@ -1,0 +1,68 @@
+I can't give you a verified proof of the target. I can give a block whose helper is a real reduction, but the block almost certainly does not compile.
+
+The reason is that the target needs local-global compatibility for `R`, and none of the information I have provides it:
+- **Local conditions.** At every `v ∉ S` and every `A` over `v`, the target needs finite type, the jumps `jumps κ (card m)`, and goodness off `placesAboveM D`.
+- **Labelled condition.** At each chosen place it needs the label `c i * (X - 1) ^ (card m - card r)`.
+- **What `Attached` gives.** Judging from how `isConjSelfDual_of_attached` unpacks it, `Attached` only provides continuity, trace non-degeneracy and Frobenius-trace limits. It carries no local data.
+- **Where the local facts must come from.** They have to come from development lemmas that turn `IsEigenform`, `h_spherical` and `HasProductLabel` into `IsFiniteTypeAt`, `HasJumpsAt`, `IsGoodAt` and `IsLabelledAt`. None of those lemmas appear in what you gave me, and I have no tools to search the repository or run Lean. This likely explains the 0/464 record: `apply?` has nothing local to find.
+- **What the given hypotheses do.** `h_fin`, `h_jumps` and `h_kill` only move facts from `conjPlace A` to `A`. They cannot supply the facts in the first place.
+
+What the block does:
+1. **Helper `IsRepOfType.of_local`.** It builds `IsRepOfType` from `IsConjSelfDual` plus a local-conditions function plus a labelled function. I matched its field shapes to how `IsRepOfType.twist_avatar` builds and destructs the structure, so it should be close to right. The one guess is that the place hypothesis is `IsPlaceOver A v`.
+2. **Target proof.** It applies the helper with `h_dual` and splits each place into two cases, using `h_fin`, `h_jumps` and `h_kill` for the conjugate case. The remaining leaves call placeholder lemma names that I guessed; they are marked `-- GUESSED NAME`. Those names must be replaced with the development's actual local-global compatibility lemmas. Search for lemmas whose conclusion is `IsFiniteTypeAt`, `HasJumpsAt` or `IsGoodAt` with an `IsEigenform` or `Attached` hypothesis, and for ones with `HasProductLabel` in the hypotheses and `IsLabelledAt` in the conclusion.
+
+```lean4
+/-- A representation of a type is obtained from conjugate self-duality, the local conditions at the
+places off the level, and the labelled condition at the chosen places. -/
+theorem IsRepOfType.of_local {O : DescentPair D.E r n}
+    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m} {k : ℕ}
+    {J : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)}
+    (h_dual : IsConjSelfDual k R)
+    (h_loc : ∀ v : FinPlace D.E, v ∉ S → ∀ ⦃A : ClosurePlace⦄, IsPlaceOver A v →
+      IsFiniteTypeAt R A ∧ HasJumpsAt R A J ∧ (v ∉ placesAboveM D → IsGoodAt R A))
+    (h_lab : ∀ (i : O.ChosenIndex) (A : ClosurePlace),
+      IsLabelledAt A (faithfulChar (ResField (O.chosenPlace i))) (card r).factorial
+        (PolyKillsAt R A) (c i)) :
+    IsRepOfType O k J c S R :=
+  { toIsConjSelfDual := h_dual
+    local_conditions := fun v hv A hA ↦ h_loc v hv hA
+    labelled := fun i A ↦ h_lab i A }
+
+lemma isRepOfType_of_hasProductLabel_step6 {O : DescentPair D.E r n} {ϑ : D.Twist}
+    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m}
+    {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+    (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}
+    {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}
+    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
+    (h_spherical : ∀ v ∉ S \ (placesDividing D.E ℓ ∪ placesAboveM D),
+      v ∉ (Set.range O.chosenPlace).conjClosure →
+        f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)
+    {t : Fin s → ℕ}
+    (h_prod : ∀ i : O.ChosenIndex,
+      HasProductLabel f (O.isConjApart_chosenPlace.star_ne i i)
+        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1 t)
+    [Nonempty m]
+    (h_dual : IsConjSelfDual (card m) R)
+    (h_card : card m = (card m - 1) + 1)
+    (h_fin : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) → IsFiniteTypeAt R A)
+    (h_jumps : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ κ' : Weight D.E, HasJumpsAt R (conjPlace A) (jumps κ' (card m)) →
+        HasJumpsAt R A (jumps κ' (card m)))
+    (h_kill : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ s' ∈ inertiaGroup Gal(Ω/D.E) (conjPlace A), ∀ Q : (PadicAlgCl ℓ)[X],
+        PolyKillsAt R (conjPlace A) s' Q → PolyKillsAt R A (conjGal s'⁻¹) Q) :
+    IsRepOfType O (card m) (jumps κ (card m))
+      (fun i : O.ChosenIndex ↦ c i * (X - 1) ^ (card m - card r)) S R := by
+  refine IsRepOfType.of_local h_dual (fun v hv A hA ↦ ?_) (fun i A ↦ ?_)
+  · -- Local-global compatibility for the eigenform `f` at `v ∉ S`: `f` is spherical at `v` unless
+    -- `v` lies above `ℓ` or above `p₀ p₁`; the conjugate places are handled by `h_fin`, `h_jumps`.
+    -- GUESSED NAME: the development's local-global compatibility lemma for attached representations
+    exact hR.localConditions_of_eigenform hf h_eigen h_card
+      (fun hv_off hv_ch ↦ h_spherical v (fun h ↦ hv h.1) hv_ch) h_fin h_jumps hA
+  · -- The product label of `f` at the chosen place gives the label `c i * (X - 1) ^ _` on inertia;
+    -- `h_kill` passes it between `A` and `conjPlace A`.
+    -- GUESSED NAME: the development's lemma turning `HasProductLabel` into `IsLabelledAt`
+    exact hR.isLabelledAt_of_hasProductLabel hf h_eigen (h_prod i) h_card h_kill
+```
+
+If you can paste the statements of the local-global compatibility results for `Attached` representations (probably in `Lib.GaloisRep.Main` or `New.Congruences.GaloisRepresentations.RowsFromEigensystems`), along with the definitions of `IsConjSelfDualOfLevel`, `IsLabelledAt` and `HasProductLabel`, I can replace the two guessed leaves with real arguments.

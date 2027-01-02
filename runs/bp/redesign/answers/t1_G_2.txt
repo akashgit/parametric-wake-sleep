@@ -1,0 +1,64 @@
+The target reduces to pure algebra once two facts are available: `log dualHook ≤ x^200·b^2` and `3 ≤ x`. Both are NOT PROVED on the board, so I reprove them inside the target. Nothing has been compiled, so this is untested.
+
+- **`3 ≤ x`** follows from the data's own fields, with no guessing:
+  - `towerExp = 22(e+1) ≥ 22` and `towerExp ≤ 32·logX` give `logX ≥ 22/32`.
+  - The scale inequalities then give `logB ≥ 10¹²·logX > e`, so `log logB ≥ 1`.
+  - So `logX ≥ 100·log logB ≥ 100`, and `x = exp logX ≥ logX + 1 ≥ 101`.
+- **`log dualHook ≤ x^200·b^2`** is the risky part. I don't know how `hookNumber` is defined. I rely on the file's automation `D.le_of_hasLogBound`, which proves similar `log … ≤ x^k·b^2` goals elsewhere in the file. I try it in several forms, one of them with the rank bounds added as local instances the way the file does. If none of them works, the block will not compile.
+
+```lean4
+/-- Pure arithmetic: if `L ≤ x ^ 200 * b ^ 2` and `3 ≤ x`, then
+`L + x ^ 99 * b ^ 2 + x ^ 200 * b ^ 2 ≤ x ^ 201 * b ^ 2`. -/
+lemma sum_three_le_of_log_le_of_three_le {L x b : ℝ} (hL : L ≤ x ^ 200 * b ^ 2) (hx : 3 ≤ x) :
+    L + x ^ 99 * b ^ 2 + x ^ 200 * b ^ 2 ≤ x ^ 201 * b ^ 2 := by
+  have hb : 0 ≤ b ^ 2 := sq_nonneg b
+  have hx1 : (1 : ℝ) ≤ x := by linarith
+  have h99 : x ^ 99 ≤ x ^ 200 := by
+    first
+    | exact pow_le_pow_right₀ hx1 (by norm_num)
+    | exact dualHook_mul_exp_le_p2_step4 x hx1
+    | exact pow_le_pow_of_le_left (by linarith) hx1 99
+  have hx200 : 0 ≤ x ^ 200 := by positivity
+  have h3 : 3 * x ^ 200 ≤ x ^ 201 := by
+    have h : x ^ 201 = x * x ^ 200 := by ring
+    rw [h]
+    nlinarith
+  nlinarith [mul_le_mul_of_nonneg_right h99 hb, mul_le_mul_of_nonneg_right h3 hb]
+
+lemma dualHook_mul_exp_le_p2_step6 :
+    Real.log (D.dualHook : ℝ) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤
+      D.x ^ 201 * D.b ^ 2 := by
+  have hx : (3 : ℝ) ≤ D.x := by
+    obtain ⟨e, -, he⟩ := D.exists_m_eq_two_pow
+    have h22 : (22 : ℝ) ≤ D.towerExp := by
+      have h : 22 ≤ D.towerExp := by rw [he]; omega
+      exact_mod_cast h
+    have ht := D.towerExp_le
+    have h3 : 1000000 * D.logX ≤ D.logX₁ := by
+      have h := D.logX_le_logX₁
+      (try norm_num at h)
+      linarith
+    have h4 : 1000000 * D.logX₁ ≤ D.logB := by
+      have h := D.logX₁_le_logB
+      (try norm_num at h)
+      linarith
+    have h5 : Real.exp 1 ≤ D.logB := by
+      first
+      | (have h := Real.exp_one_lt_d9; norm_num at h; linarith)
+      | linarith [Real.exp_one_lt_d9]
+      | linarith [Real.exp_one_lt_three]
+    have h6 : 1 ≤ Real.log D.logB := by
+      have h := Real.log_le_log (Real.exp_pos 1) h5
+      rwa [Real.log_exp] at h
+    have h7 := D.mul_log_logB_le_logX
+    have h8 := Real.add_one_le_exp D.logX
+    show (3 : ℝ) ≤ Real.exp D.logX
+    linarith
+  have hL : Real.log (D.dualHook : ℝ) ≤ D.x ^ 200 * D.b ^ 2 := by
+    first
+    | simpa using D.le_of_hasLogBound
+    | exact D.le_of_hasLogBound
+    | (have := D.hasLogUpper_of_le (card_lastPathIndex_le false (le_refl D.m))
+       simpa using D.le_of_hasLogBound)
+  exact sum_three_le_of_log_le_of_three_le hL hx
+```

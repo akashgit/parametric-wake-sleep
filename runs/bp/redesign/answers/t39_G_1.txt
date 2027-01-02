@@ -1,0 +1,51 @@
+The proof shows that a chosen place above p₀ or p₁ cannot lie in the modulus `ϑ.Q`. The block has not been compiled. It relies on a guess about the definition of `FinPlace.q`, which is not shown in what I was given.
+
+**Approach.**
+1. **Reduce to `v ∈ ϑ.Q`.** By `ϑ.tamePart_eq_one`, the tame part is trivial off `ϑ.Q`, so it is enough to rule out `v ∈ ϑ.Q`.
+2. **Coprimality.** If `v ∈ ϑ.Q`, then `v.q` divides `∏ w ∈ Q, w.q`. That product is coprime to `D.M * D.N`, so `v.q` is coprime to `p_i`.
+3. **Membership.** `hM` says `p_i ∈ v.asIdeal`. Also `(v.q : 𝓞 E) ∈ v.asIdeal`, taking `v.q` to be the absolute norm of `v`.
+4. **Contradiction.** Two coprime naturals in the same ideal put `1` in it, so the ideal is `⊤`. A prime ideal cannot be `⊤`.
+
+**The helper** (reusable): an ideal that is not `⊤` cannot contain the images of two coprime natural numbers. The proof uses Bézout via `Nat.gcd_eq_gcd_ab`.
+
+**Main risk.** Step 3 assumes `v.q` is `Ideal.absNorm v.asIdeal`, or `Nat.card (𝓞 E ⧸ v.asIdeal)`. The `first` block tries several ways to unfold it. If `q` is instead defined as the cardinality of `ResField v`, none of them will apply and step 3 needs a different proof.
+
+```lean4
+/-- A proper ideal cannot contain the images of two coprime natural numbers. -/
+lemma false_of_natCoprime_mem_ideal {S : Type*} [CommRing S] {I : Ideal S} (hI : I ≠ ⊤)
+    {p q : ℕ} (h : p.Coprime q) (hp : (p : S) ∈ I) (hq : (q : S) ∈ I) : False := by
+  apply hI
+  rw [Ideal.eq_top_iff_one]
+  have h1 := Nat.gcd_eq_gcd_ab p q
+  rw [h.gcd_eq_one, Nat.cast_one] at h1
+  have h2 : ((((p : ℤ) * Nat.gcdA p q + (q : ℤ) * Nat.gcdB p q : ℤ)) : S) ∈ I := by
+    push_cast
+    exact I.add_mem (I.mul_mem_right _ hp) (I.mul_mem_right _ hq)
+  rwa [← h1, Int.cast_one] at h2
+
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (hv : D.IsChosen v) (hM : v ∈ placesAboveM D) :
+    ϑ.tamePart v = 1 := by
+  by_contra hne
+  have hvQ : v ∈ ϑ.Q := by
+    by_contra hvQ
+    exact hne (ϑ.tamePart_eq_one v hvQ)
+  obtain ⟨i, hi⟩ : ∃ i : Fin 2, ((D.levelPrime i : ℕ) : 𝓞 D.E) ∈ v.asIdeal := hM
+  have h_dvd : ∀ i : Fin 2, D.levelPrime i ∣ D.M := by
+    intro i
+    fin_cases i <;> simp [Data.M]
+  have hcop : (D.levelPrime i).Coprime v.q :=
+    Nat.Coprime.coprime_dvd_left ((h_dvd i).mul_right D.N)
+      (Nat.Coprime.coprime_dvd_right (Finset.dvd_prod_of_mem (fun w => w.q) hvQ) ϑ.coprime)
+  have hq : ((v.q : ℕ) : 𝓞 D.E) ∈ v.asIdeal := by
+    first
+    | exact Ideal.absNorm_mem v.asIdeal
+    | (have h := Ideal.absNorm_mem v.asIdeal
+       rw [Ideal.absNorm_apply, Submodule.cardQuot_apply] at h
+       exact h)
+    | (have h := Ideal.absNorm_mem v.asIdeal
+       simpa [FinPlace.q, Ideal.absNorm_apply, Submodule.cardQuot_apply] using h)
+    | (simp only [FinPlace.q]; exact Ideal.absNorm_mem v.asIdeal)
+  exact false_of_natCoprime_mem_ideal v.isPrime.ne_top hcop hi hq
+```

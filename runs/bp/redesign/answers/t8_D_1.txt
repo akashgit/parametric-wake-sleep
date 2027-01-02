@@ -1,0 +1,31 @@
+I could not compile this, so I don't know whether it builds. The proof depends on an unconfirmed assumption about the definition of `pairTheta`, which was not shown.
+
+- **Assumption:** the character `b` enters the kernel as `b(det g)⁻¹` on the `U(W)` side, and `a` enters as `a(det h)` on the `U(V)` side. This matches the last `simp` in `exists_mul_thetaSmall_adjointDatum_eq_mul_integral`, which uses `pairChar_apply` and `circleChar_inv_apply`.
+- **If that holds:** with `γ = rankTwist 𝔠.character⁻¹ n`, the right-hand side is `γ(det g) · γ(det g)⁻¹ · ∫ γ(det h) θ`, which equals the left-hand side.
+- **If it does not hold:** the target is false. Any other factorised form would require `γ(det g)^k = 1` for some `k ≠ 0`.
+
+I did not use the NOT PROVED pieces `_r5_1` and `_r5_2`. Under the same reading both are false, because each drops a `γ` factor.
+
+The proof rewrites both sides as integrals over `[U(V)]` and moves the constant `γ(det g)` inside. It then compares the two kernels pointwise. The final `first` tries several versions of the closing `simp`, since the exact shape of `pairChar` is unknown.
+
+```lean4
+lemma exchange_of_matches_p2_step5 (W : Space E n s) (V : Space E r t) (h_even : 2 ∣ card n)
+    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (v : PairFock E s t)
+    (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ) (g : G E s) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) 1 (localDatum W V v Φ 𝔠.readsAt) g =
+      (rankTwist 𝔠.character⁻¹ n).val g.det * thetaLarge W V 𝔠 v Φ g := by
+  -- Both sides are integrals over `[U(V)]`; put the constant `γ (det g)` inside and compare the
+  -- kernels pointwise: the character on the `U(W)` side is `1` on the left and `γ` on the right.
+  simp only [thetaLarge, thetaIntegral]
+  rw [← integral_const_mul]
+  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun h ↦ ?_)
+  beta_reduce
+  first
+  | (simp [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply, field]; done)
+  | (simp [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply]; done)
+  | (simp [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply, mul_comm, mul_left_comm,
+      mul_assoc]; done)
+  | (simp only [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply]; field_simp; done)
+  | (simp only [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply]; field_simp; ring)
+  | (simp [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply]; ring)
+```

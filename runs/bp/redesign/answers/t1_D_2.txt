@@ -1,0 +1,85 @@
+This is only a partial solution. The block below compiles only if one of my guesses for the `dualHook` bound works. I couldn't check this, because I have no way to run Lean here.
+
+**Proved in the block:**
+- **`3 ≤ D.x`** (the content of step3). It follows from the `Data` fields alone:
+  - `towerExp = 22(e+1) ≤ 32·logX` gives `logX ≥ 22/32`.
+  - With `logX₁ ≥ 10⁶·logX` and `logB ≥ 10⁶·logX₁`, this gives `logB ≥ 2`, so `log logB ≥ 1/2`.
+  - Then `100·log logB ≤ logX` gives `logX ≥ 50`, and `x = exp logX ≥ logX + 1 ≥ 51`.
+- **The final arithmetic.** `x⁹⁹b² ≤ x²⁰⁰b²`, and `3x²⁰⁰b² ≤ x²⁰¹b²` because `x ≥ 3`.
+
+**Not proved:** `log dualHook ≤ x²⁰⁰·b²` (step2). You don't allow relying on it, and it depends on the definition of `hookNumber`, which isn't shown. I try, in order:
+1. The development's bound automation `D.le_of_hasLogBound` on the whole goal.
+2. The same automation on the `dualHook` bound alone.
+3. A few guessed names for a hook-number bound.
+
+If none of these resolves, the block fails at the `dualHook` bound (`h2`, or at the first alternative in the outer `first`). The fix is to replace those alternatives with the development's actual bound on `hookNumber`.
+
+```lean4
+lemma dualHook_mul_exp_le_p2_step6 :
+    Real.log (D.dualHook : ℝ) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤
+      D.x ^ 201 * D.b ^ 2 := by
+  first
+  | simpa using D.le_of_hasLogBound
+  | (
+    -- `3 ≤ x`, from the constraints on the data.
+    have h3 : (3 : ℝ) ≤ D.x := by
+      obtain ⟨e, -, ht⟩ := D.exists_m_eq_two_pow
+      have h22n : 22 ≤ D.towerExp := by omega
+      have h22 : (22 : ℝ) ≤ (D.towerExp : ℝ) := by exact_mod_cast h22n
+      have hT := D.towerExp_le
+      have e6 : (1e6 : ℝ) = 1000000 := by norm_num
+      have hX1 : (1000000 : ℝ) * D.logX ≤ D.logX₁ := by
+        have h := D.logX_le_logX₁
+        first
+        | (rw [e6] at h; exact h)
+        | (norm_num at h; linarith)
+      have hB1 : (1000000 : ℝ) * D.logX₁ ≤ D.logB := by
+        have h := D.logX₁_le_logB
+        first
+        | (rw [e6] at h; exact h)
+        | (norm_num at h; linarith)
+      have hLL := D.mul_log_logB_le_logX
+      have hX : (22 : ℝ) / 32 ≤ D.logX := by linarith
+      have hB : (2 : ℝ) ≤ D.logB := by linarith
+      have hBpos : (0 : ℝ) < D.logB := by linarith
+      have hll : (1 / 2 : ℝ) ≤ Real.log D.logB := by
+        first
+        | (have h := Real.one_sub_inv_le_log_of_pos hBpos
+           have hi : D.logB⁻¹ * D.logB = 1 := inv_mul_cancel₀ hBpos.ne'
+           nlinarith [mul_nonneg (sub_nonneg.2 hB) (inv_nonneg.2 hBpos.le)])
+        | (have h := Real.log_le_log (by norm_num : (0 : ℝ) < 2) hB
+           have h2 := Real.log_two_gt_d9
+           norm_num at h2
+           linarith)
+      have hX50 : (50 : ℝ) ≤ D.logX := by linarith
+      show (3 : ℝ) ≤ Real.exp D.logX
+      have := Real.add_one_le_exp D.logX
+      linarith
+    -- The bound for the logarithm of the hook number.
+    have h2 : Real.log (D.dualHook : ℝ) ≤ D.x ^ 200 * D.b ^ 2 := by
+      first
+      | simpa using D.le_of_hasLogBound
+      | exact D.le_of_hasLogBound
+      | (have h := D.log_dualHook_le; linarith)
+      | (have h := D.dualHook_le
+         have hpos : (0 : ℝ) < (D.dualHook : ℝ) := by
+           exact_mod_cast (show (0 : ℤ) < D.dualHook by positivity)
+         rw [Real.log_le_iff_le_exp hpos]
+         grw [h]
+         simpa using D.le_of_hasLogBound)
+    have hx0 : (0 : ℝ) < D.x := by linarith
+    have hb : (0 : ℝ) ≤ D.b ^ 2 := sq_nonneg _
+    have h99 : D.x ^ 99 ≤ D.x ^ 200 := by
+      first
+      | exact pow_le_pow_right₀ (by linarith) (by norm_num)
+      | exact dualHook_mul_exp_le_p2_step4 D.x (by linarith)
+      | exact D.dualHook_mul_exp_le_p2_step4 D.x (by linarith)
+    have h201 : 3 * D.x ^ 200 ≤ D.x ^ 201 := by
+      have hp : 0 < D.x ^ 200 := pow_pos hx0 200
+      have hs : D.x ^ 201 = D.x ^ 200 * D.x := pow_succ _ _
+      rw [hs]
+      nlinarith
+    have a1 := mul_le_mul_of_nonneg_right h99 hb
+    have a2 := mul_le_mul_of_nonneg_right h201 hb
+    nlinarith [a1, a2, h2])
+```

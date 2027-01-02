@@ -1,0 +1,76 @@
+I couldn't produce a verified proof. The block below checks only as far as the pieces whose definitions I could see. Two sub-lemmas, the sign sum and the index-set sizes, depend on definitions that were not given to me. Those are `BlockIndex`, `RowIndex`, `gridBlockEquiv` and `entrySign`, and their proofs are guesses.
+
+**Reduction I expect to work.** It takes four steps:
+1. The PROVED piece `gridSpace_subdiag_step3_r2_1` produces the equivalence `τ`, provided each sign value (`1` and `-1`) occurs equally often on both sides. Since `τ.symm.symm` is `τ`, that finishes the target.
+2. Every sign is `1` or `-1`, so the count of each equals the total size plus or minus the sign sum, halved. This is `omega` over `r4_3` (which I prove) and `r4_4` (PROVED).
+3. So everything comes down to two facts: the index sets have the same size (`r4_1`), and the sign sums agree (`r4_2`).
+4. On the index sets: from the docstring, both sides have size `card RowIndex + (2j + 1)·t`. For `true` that is `R + 1 + j(t+1) + (j+1)(t−1)`, and for `false` it is `R + (j+1)t + jt`.
+
+**Where it will probably fail.**
+- **`r4_1`:** depends on how `BlockIndex` and the derived `Fintype` instance unfold. It may also need `1 ≤ D.t`, since `D.t - 1` appears and I don't know how `t` is defined.
+- **`r4_2`:** needs a counting identity for `entrySign`, which I never saw. It amounts to: the number of `+1` signs `entrySign 0 (j+1) (n+1−k)` over `n < r+1` is one more than the number of `+1` signs `entrySign 0 j (n+1−k)` over `n < r`. The `simp`/`omega` attempt below will almost certainly not close this.
+
+If you can paste the definitions of `BlockIndex`, `gridBlockEquiv` and `entrySign`, I can replace those two proofs with real ones.
+
+```lean4
+lemma gridSpace_subdiag_step3_r2_2_r4_3 {α : Type*} [Fintype α] (f : α → ℤˣ) :
+    Fintype.card α = Fintype.card {a // f a = 1} + Fintype.card {a // f a = -1} := by
+  classical
+  have key : ∀ a, f a = -1 ↔ ¬ f a = 1 := fun a => by
+    rcases Int.units_eq_one_or (f a) with h | h <;> rw [h] <;>
+      first
+        | decide
+        | simp [Int.units_ne_neg_self, Int.neg_units_ne_self]
+  rw [← Fintype.card_sum]
+  exact Fintype.card_congr
+    ((Equiv.sumCompl (fun a => f a = 1)).symm.trans
+      (Equiv.sumCongr (Equiv.refl _) (Equiv.subtypeEquivRight fun a => (key a).symm)))
+
+lemma gridSpace_subdiag_step3_r2_2_r4_1 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card (D.GridIndex true j (j + 1)) = Fintype.card (D.GridIndex false (j + 1) j) := by
+  -- both sides are `card RowIndex + (2 j + 1) t`
+  simp [New.Data.GridIndex, BlockIndex, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin,
+    Fintype.card_unit]
+  ring_nf
+  omega
+
+lemma gridSpace_subdiag_step3_r2_2_r4_2 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) = ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) := by
+  rw [← Equiv.sum_comp (D.gridBlockEquiv).symm, ← Equiv.sum_comp (D.gridBlockEquiv).symm]
+  simp [gridSigns, Fintype.sum_sum_type, Fin.sum_univ_castSucc, entrySign,
+    New.Data.GridIndex, BlockIndex, Fintype.card_sum, Fintype.card_prod]
+  ring_nf
+  omega
+
+lemma gridSpace_subdiag_step3_r2_2 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card {x : D.GridIndex true j (j + 1) // D.gridSigns true 0 j (j + 1) x = 1} =
+      Fintype.card {x : D.GridIndex false (j + 1) j // D.gridSigns false 0 (j + 1) j x = 1} := by
+  have h1 := gridSpace_subdiag_step3_r2_2_r4_1 (D := D) j
+  have h2 := gridSpace_subdiag_step3_r2_2_r4_2 (D := D) j
+  have h3 := gridSpace_subdiag_step3_r2_2_r4_3 (D.gridSigns true 0 j (j + 1))
+  have h4 := gridSpace_subdiag_step3_r2_2_r4_3 (D.gridSigns false 0 (j + 1) j)
+  have h5 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns true 0 j (j + 1))
+  have h6 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns false 0 (j + 1) j)
+  omega
+
+lemma gridSpace_subdiag_step3_r2_3 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card {x : D.GridIndex true j (j + 1) // D.gridSigns true 0 j (j + 1) x = -1} =
+      Fintype.card {x : D.GridIndex false (j + 1) j // D.gridSigns false 0 (j + 1) j x = -1} := by
+  have h1 := gridSpace_subdiag_step3_r2_2_r4_1 (D := D) j
+  have h2 := gridSpace_subdiag_step3_r2_2_r4_2 (D := D) j
+  have h3 := gridSpace_subdiag_step3_r2_2_r4_3 (D.gridSigns true 0 j (j + 1))
+  have h4 := gridSpace_subdiag_step3_r2_2_r4_3 (D.gridSigns false 0 (j + 1) j)
+  have h5 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns true 0 j (j + 1))
+  have h6 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns false 0 (j + 1) j)
+  omega
+
+lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,
+      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+  obtain ⟨τ, hτ⟩ := gridSpace_subdiag_step3_r2_1 (D.gridSigns true 0 j (j + 1))
+    (D.gridSigns false 0 (j + 1) j) (fun u => by
+      rcases Int.units_eq_one_or u with rfl | rfl
+      · exact gridSpace_subdiag_step3_r2_2 j
+      · exact gridSpace_subdiag_step3_r2_3 j)
+  exact ⟨τ, funext fun a => by simpa using hτ a⟩
+```

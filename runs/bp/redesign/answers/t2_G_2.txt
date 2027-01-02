@@ -1,0 +1,46 @@
+This block does not give a complete proof. The target rests on three pieces marked NOT PROVED: `…_step6_r2_1`, `…_step6_r2_2` and `…_step6_r2_3`. The block below uses all three but proves none of them, so under the board's rules it will not pass until those three are proved.
+
+- **`r2_1` and `r2_2`** are the two linearity expansions in point data. Proving them needs the definitions of `modDatum` and `pairTheta`, which are not shown here.
+- **`r2_3`** is the real content: the reversal of the theta kernel for point data.
+
+What I can give is the reduction. The target follows from those three pieces by a small general lemma about conjugating a finite expansion. That lemma is proved in full and does not depend on the development. I have not compiled this; I have no Lean tools here.
+
+```lean4
+/-- General reduction: if `K = ∑ Ψ ξ * Kp ξ`, `K' = ∑ conj (Ψ ξ) * Kp' ξ`, and for every
+point datum `conj (Kp ξ) = c * Kp' ξ`, then `conj K = c * K'`. -/
+lemma conj_eq_mul_of_pointwise_expansion {ι : Type*} [Fintype ι] (Ψ : ι → ℂ) (K : ℂ)
+    (Kp : ι → ℂ) (K' : ℂ) (Kp' : ι → ℂ) (c : ℂ)
+    (h₁ : K = ∑ ξ, Ψ ξ * Kp ξ) (h₂ : K' = ∑ ξ, conj (Ψ ξ) * Kp' ξ)
+    (h₃ : ∀ ξ, conj (Kp ξ) = c * Kp' ξ) :
+    conj K = c * K' := by
+  rw [h₁, h₂, map_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+  rw [map_mul, h₃]
+  ring
+
+lemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) Ψ Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  obtain ⟨k, hk⟩ := exists_conj_modKernel_leftPair_eq_p2_step6_r2_3 D i n
+  refine ⟨k, fun ϑ ↦ ?_⟩
+  obtain ⟨u, hu⟩ := hk ϑ
+  refine ⟨u, fun Ψ Φ g h ↦ ?_⟩
+  exact conj_eq_mul_of_pointwise_expansion Ψ _ _ _ _ _
+    (exists_conj_modKernel_leftPair_eq_p2_step6_r2_1 D i n ϑ Ψ Φ g h)
+    (exists_conj_modKernel_leftPair_eq_p2_step6_r2_2 D i n ϑ Ψ Φ h
+      (g * (1, D.reversalScalar false ϑ n)))
+    (fun ξ ↦ hu ξ Φ g h)
+```

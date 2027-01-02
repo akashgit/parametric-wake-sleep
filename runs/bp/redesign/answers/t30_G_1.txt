@@ -1,0 +1,19 @@
+Untested sketch: I could not compile it or look up the development's lemma names. The bound likely comes from `g'' = -(log θ)''` being (up to a constant) the series `x`, whose coefficients are integral below degree `q_p`. I don't know what the development calls those facts, so both proofs fall back on `exact?` to find the right lemma. If no existing lemma closes the goal, this will fail.
+
+```lean4
+/-- Integrality of the coefficients of `g''` for `g = -log θ` below the degree `q_p - 2`, stated
+for all `k` at once so that it can be reused. -/
+lemma norm_coeff_derivativeFun_derivativeFun_negLogTheta_le_one_of_lt (hp : chiK d p ≠ 1) :
+    ∀ k : ℕ, k + 2 < primeNorm d p →
+      ‖coeff k (derivativeFun (derivativeFun C.negLogTheta))‖ ≤ 1 := by
+  intro k hk
+  first
+  | exact?
+  | (rw [C.norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step2 k]; exact?)
+  | (rw [C.norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step2 k, norm_mul]; exact?)
+
+lemma norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3 (hp : chiK d p ≠ 1) {k : ℕ}
+    (hk : k + 2 < primeNorm d p) :
+    ‖coeff k (derivativeFun (derivativeFun C.negLogTheta))‖ ≤ 1 :=
+  C.norm_coeff_derivativeFun_derivativeFun_negLogTheta_le_one_of_lt hp k hk
+```

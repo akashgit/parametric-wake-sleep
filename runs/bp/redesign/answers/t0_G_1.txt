@@ -1,0 +1,57 @@
+I could not produce a complete proof, and the block below will not pass the checker as it stands.
+
+**What is proved:** the helper `omega_vacuumDatum_tupleAction_of_forall` is fully proved. It only uses the PROVED piece `…_step3_r1_1_r2_2`, which states `tupleAction g⁻¹ (tupleAction g S) e = S e`. It says the target follows from the same transformation law stated for all tuples `T`.
+
+**What is not proved:** the target applies the helper to `…_step3_r1_1_r2_1`, which is marked NOT PROVED. That piece is the real content: how `(lastPathKernel ϑ z j).ω (u, u')` acts on `vacuumDatum (Pi.single …)`, including that the scalar equals `edgeCharProd g {rowEdge z j D.m}`. Proving it requires:
+- the definitions of `Kernel.ω` and `thetaKernel`;
+- how `edgeChar` relates to `gridChar` and `gridTamePart`.
+
+Neither was provided, and guessing those API names would not give a checkable proof.
+
+The rules forbid using a NOT PROVED piece unless my block also proves it, so this submission is a reduction and will fail until `…_r2_1` is proved. Its own sub-pieces `r5_3`, `r4_2`, `r4_3` and `r3_2` are still open. If you can share the definition of `thetaKernel` and the lemmas about its `ω` field, I can try to close `r5_3` and `r3_2`, which carry the actual mathematics.
+
+```lean4
+/-- General transport lemma: if the operator `ω (u, u')` sends the vacuum datum of the matrix at
+the edge `rowEdge z j m` of any tuple `T` to `edgeCharProd g {e}` times the vacuum datum of the
+matrix of `tupleAction g⁻¹ T` at that edge, then applying this to `T = tupleAction g S` gives the
+law with `S` itself on the right, since `g⁻¹` undoes `g` on each edge. -/
+lemma omega_vacuumDatum_tupleAction_of_forall {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist}
+    {g : NodeFamily ϑ} {z : Bool} {j : ℕ}
+    {u : stdLevel D.E (D.LastPathIndex z j)} {u' : stdLevel D.E (D.LastPathIndex z (j + 1))}
+    (h : ∀ T : EdgeTuple ϑ,
+      (lastPathKernel ϑ z j).ω (u.val, u'.val)
+          (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+            (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+            (Pi.single (T (rowEdge z j D.m)) 1)) =
+        edgeCharProd g {rowEdge z j D.m} •
+          vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+            (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+            (Pi.single (tupleAction g⁻¹ T (rowEdge z j D.m)) 1))
+    (S : EdgeTuple ϑ) :
+    (lastPathKernel ϑ z j).ω (u.val, u'.val)
+        (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (tupleAction g S (rowEdge z j D.m)) 1)) =
+      edgeCharProd g {rowEdge z j D.m} •
+        vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (S (rowEdge z j D.m)) 1) := by
+  have hT := h (tupleAction g S)
+  rwa [lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_2] at hT
+
+lemma lastPathKernel_omega_lastPathEdgeDatum_step3 {g : NodeFamily ϑ} {z : Bool} {j : ℕ}
+    {u : stdLevel D.E (D.LastPathIndex z j)} {u' : stdLevel D.E (D.LastPathIndex z (j + 1))}
+    (hu : g (z, j, D.m) = (gridModulus ϑ).reductionGL u)
+    (hu' : g (z, j + 1, D.m) = (gridModulus ϑ).reductionGL u') (S : EdgeTuple ϑ) :
+    (lastPathKernel ϑ z j).ω (u.val, u'.val)
+        (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (tupleAction g S (rowEdge z j D.m)) 1)) =
+      edgeCharProd g {rowEdge z j D.m} •
+        vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (S (rowEdge z j D.m)) 1) :=
+  -- NOTE: depends on the board piece `..._step3_r1_1_r2_1`, which is NOT PROVED.
+  omega_vacuumDatum_tupleAction_of_forall
+    (fun T ↦ lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1 hu hu' T) S
+```

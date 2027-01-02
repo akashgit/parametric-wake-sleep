@@ -1,0 +1,97 @@
+[
+ {
+  "tid": 8,
+  "arm": "G1",
+  "route": "p2",
+  "sha": "9426f26ab4b9",
+  "rc": 0,
+  "errors": 0,
+  "sorry": 0,
+  "stmt_count": 1,
+  "starts_with_prefix": true,
+  "banned_after_prefix": false,
+  "search_calls": 1,
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true
+ },
+ {
+  "tid": 8,
+  "arm": "D1",
+  "route": "p2",
+  "sha": "57c395c23368",
+  "rc": 0,
+  "errors": 0,
+  "sorry": 0,
+  "stmt_count": 1,
+  "starts_with_prefix": true,
+  "banned_after_prefix": false,
+  "search_calls": 1,
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true
+ },
+ {
+  "tid": 39,
+  "arm": "D1",
+  "route": "p0",
+  "sha": "b1a6a976ef2a",
+  "rc": 0,
+  "errors": 0,
+  "sorry": 0,
+  "stmt_count": 1,
+  "starts_with_prefix": true,
+  "banned_after_prefix": false,
+  "search_calls": 0,
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true
+ },
+ {
+  "tid": 36,
+  "arm": "G1",
+  "route": "p1",
+  "sha": "d074b8967506",
+  "rc": 0,
+  "errors": 0,
+  "sorry": 0,
+  "stmt_count": 1,
+  "starts_with_prefix": true,
+  "banned_after_prefix": false,
+  "search_calls": 1,
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true
+ },
+ {
+  "tid": 36,
+  "arm": "D1",
+  "route": "p1",
+  "sha": "066a8222470c",
+  "rc": 0,
+  "errors": 0,
+  "sorry": 0,
+  "stmt_count": 1,
+  "starts_with_prefix": true,
+  "banned_after_prefix": false,
+  "search_calls": 1,
+  "root_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kernel_ok": true
+ }
+]

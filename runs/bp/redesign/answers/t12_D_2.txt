@@ -1,0 +1,51 @@
+**Unverified.** I could not compile this, and I don't know the API around `pairTheta`. The proof below is a guess at that API and will likely not compile as written.
+
+The argument is:
+1. Unfold `thetaIntegral` into `∫ k, pairTheta … (g, k) ∂V.quotMeasure`.
+2. Transfer the real Weil action on `v` to a right translation of the kernel by `(h, 1) ∈ G E t`. The listed lemma `thetaOnRealData_mul_real` is this same identity one level down; its weight `card n / 2 - μ τ` is `targetWeight n μ`.
+3. Finish with right-invariance of the integral over `[U(V)]`.
+
+I could not see the names for the kernel-translation lemma and the invariance lemma. Each step therefore tries several plausible names with `first`.
+
+```lean4
+lemma thetaLarge_realPairWeil_p1_step1_r1_1_r4_2 (μ : InfinitePlace E → ℤ)
+    (𝔠 : SplitTameChar E μ) (h : GInf E t) (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+    (g : G E s) (v : PairFock E s t) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) g =
+      thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V v Φ 𝔠.readsAt) g := by
+  have hw : (fun τ : InfinitePlace E ↦ ((card n : ℤ) / 2 - μ τ)) = targetWeight n μ := by
+    funext τ
+    simp only [targetWeight, Pi.neg_apply]
+    omega
+  unfold thetaIntegral
+  -- the real Weil action on the real part is a right translation of the kernel by `(h, 1)`
+  have h_pt : ∀ k : G E t,
+      pairTheta W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+          (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) (g, k) =
+        pairTheta W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+          (localDatum W V v Φ 𝔠.readsAt) (g, k * (h, 1)) := by
+    intro k
+    first
+      | exact (pairTheta_localDatum_mul_real μ 𝔠 Φ v g k h).symm
+      | exact (pairTheta_localDatum_mul_real ..).symm
+      | (rw [← hw]; exact (pairTheta_localDatum_mul_real ..).symm)
+      | exact (pairTheta_mul_real ..).symm
+      | (rw [← hw]; exact (pairTheta_mul_real ..).symm)
+      | (simp only [localDatum, hw] at *; exact (pairTheta_integrated_mul_real ..).symm)
+  simp_rw [h_pt]
+  -- right-invariance of the integral over `[U(V)]`
+  first
+    | exact integral_quotMeasure_mul_right V _ (h, 1)
+    | exact V.integral_quotMeasure_mul_right _ (h, 1)
+    | exact integral_quotMeasure_mul_right ..
+    | exact Space.integral_quotMeasure_mul_right ..
+    | exact integral_mul_right_eq_self _ (h, 1)
+```
+
+If it fails, check two things first:
+- The actual name and signature of the lemma relating `pairTheta … (g, k * (w, 1))` to `pairTheta` of the datum whose real part is `realPairWeil … (1, w) v`. It is the `pairTheta` analogue of `thetaOnRealData_mul_real`.
+- The right-translation invariance lemma for `Space.quotMeasure` on right-`G E t`-invariant (automorphic) integrands.
+
+Once those two names are known, each `first` block collapses to a single `exact`.

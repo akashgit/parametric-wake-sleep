@@ -1,0 +1,188 @@
+The proof below has not been compiled, and the last step is the one most likely to fail. 192 earlier attempts failed, and I guessed the names and signatures of several lemmas in your development. The Frobenius and group reduction uses only Mathlib and the definition of `IsFrob`, so I expect it to be sound.
+
+**How the proof is built:**
+
+1. **Helper lemma (`normAvatarAux_map_inv_eq`).** It is pure group theory about any `χ : G →* M` and any predicate `Fr` that behaves like `IsFrob`. It assumes three things:
+   - `Fr` multiplies: `Fr a σ` and `Fr b τ` give `Fr (a*b) (σ*τ)`.
+   - Two `Fr a` elements differ by an `Fr 1` element: `Fr 1 (τ⁻¹ * σ)`.
+   - `χ h = c` for every `h` with `Fr q h⁻¹`.
+
+   Then `Fr (q^d) s⁻¹` gives `χ s⁻¹ = c⁻¹ ^ d`. The inertia part is handled inside: it is killed because `g * i` is also a Frobenius.
+2. **`IsFrob` facts.** These are proved from the valuation definition alone, without guessing anything about `decompGroup` beyond it being a subgroup:
+   - `IsFrob A a σ` forces `a ≠ 0` (test it at `x = 0`).
+   - Such a `σ` maps `A` into `A` and the maximal ideal into itself.
+   - It also reflects the maximal ideal back.
+   - The two assumptions the helper needs about `Fr` then follow.
+3. **Value at a Frobenius (`normAvatarAux_val`).** This step is guessed and most likely to break:
+   - It calls `avatar_frob` and `charUnramifiedAt_toAlgebraic` with the argument shapes they have in this file.
+   - It assumes the tame part of the character is trivial at `w` and at `star w`, and proves that with `simp`.
+   - It assumes the final identity `heckeCoeff … = frobValue⁻¹` closes by unfolding and `simp`/`field_simp`.
+
+   Several fallbacks are tried in `first` blocks.
+
+```lean4
+omit [DecidableEq n] in
+/-- Generic group-theoretic helper: for a character `χ` and a Frobenius-like predicate `Fr`
+(multiplicative, with `Fr 1` measuring the ambiguity), if `χ` takes the value `c` on every element
+whose inverse satisfies `Fr q`, then `χ` takes the value `c⁻¹ ^ d` on every element satisfying
+`Fr (q ^ d)` (written `s⁻¹`). -/
+theorem normAvatarAux_map_inv_eq {G M : Type*} [Group G] [CommGroup M] (χ : G →* M)
+    (Fr : ℕ → G → Prop) {q d : ℕ} {c : M}
+    (hmul : ∀ {a b : ℕ} {σ τ : G}, Fr a σ → Fr b τ → Fr (a * b) (σ * τ))
+    (hinv : ∀ {a : ℕ} {σ τ : G}, Fr a σ → Fr a τ → Fr 1 (τ⁻¹ * σ))
+    (hex : ∃ g, Fr q g) (hval : ∀ h, Fr q h⁻¹ → χ h = c)
+    {s : G} (hs : Fr (q ^ d) s⁻¹) : χ s⁻¹ = c⁻¹ ^ d := by
+  obtain ⟨g, hg⟩ := hex
+  have hgd : ∀ k : ℕ, Fr (q ^ k) (g ^ k) := by
+    intro k
+    induction k with
+    | zero => simpa using hinv hg hg
+    | succ k ih => rw [pow_succ, pow_succ]; exact hmul ih hg
+  have hi : Fr 1 ((g ^ d)⁻¹ * s⁻¹) := hinv hs (hgd d)
+  have hgi : Fr q (g * ((g ^ d)⁻¹ * s⁻¹)) := by
+    have := hmul hg hi
+    rwa [mul_one] at this
+  have h1 : χ (g * ((g ^ d)⁻¹ * s⁻¹))⁻¹ = c := hval _ (by rwa [inv_inv])
+  have h2 : χ g⁻¹ = c := hval _ (by rwa [inv_inv])
+  have hχg : χ g = c⁻¹ := by rw [← h2, map_inv, inv_inv]
+  have hχi : χ ((g ^ d)⁻¹ * s⁻¹) = 1 := by
+    have e := h1.trans h2.symm
+    rw [map_inv, map_inv, inv_inj, map_mul] at e
+    exact mul_left_cancel (e.trans (mul_one _).symm)
+  have hs' : s⁻¹ = g ^ d * ((g ^ d)⁻¹ * s⁻¹) := (mul_inv_cancel_left _ _).symm
+  rw [hs', map_mul, hχi, mul_one, map_pow, hχg]
+
+lemma normAvatarAux_val_pow_le_one {A : ClosurePlace} {x : Ω} (hx : A.valuation x ≤ 1) (k : ℕ) :
+    A.valuation (x ^ k) ≤ 1 := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ, map_mul]; exact (mul_le_mul' ih hx).trans_eq (one_mul 1)
+
+lemma normAvatarAux_isFrob_ne_zero {A : ClosurePlace} {a : ℕ} {σ : AbsGal D}
+    (h : IsFrob A a σ) : a ≠ 0 := by
+  rintro rfl
+  have h0 := h.2 0 (by simp)
+  first
+  | simp at h0
+  | (rw [smul_zero, pow_zero, zero_sub, Valuation.map_neg, map_one] at h0
+     exact lt_irrefl _ h0)
+
+lemma normAvatarAux_val_smul_le_one {A : ClosurePlace} {a : ℕ} {σ : AbsGal D}
+    (h : IsFrob A a σ) {x : Ω} (hx : A.valuation x ≤ 1) : A.valuation (σ • x) ≤ 1 := by
+  have h1 := h.2 x hx
+  have h2 : A.valuation (x ^ a) ≤ 1 := normAvatarAux_val_pow_le_one hx a
+  have e : σ • x = (σ • x - x ^ a) + x ^ a := (sub_add_cancel _ _).symm
+  rw [e]
+  exact le_trans (A.valuation.map_add _ _) (max_le h1.le h2)
+
+lemma normAvatarAux_val_smul_lt_one {A : ClosurePlace} {a : ℕ} {σ : AbsGal D}
+    (h : IsFrob A a σ) {x : Ω} (hx : A.valuation x < 1) : A.valuation (σ • x) < 1 := by
+  have ha : a ≠ 0 := normAvatarAux_isFrob_ne_zero h
+  have h2 : A.valuation (x ^ a) < 1 := by
+    obtain ⟨k, rfl⟩ : ∃ k, a = k + 1 := ⟨a - 1, by omega⟩
+    rw [pow_succ, map_mul]
+    exact (mul_le_mul' (normAvatarAux_val_pow_le_one hx.le k) le_rfl).trans_lt
+      ((one_mul _).trans_lt hx)
+  have h1 := h.2 x hx.le
+  have e : σ • x = (σ • x - x ^ a) + x ^ a := (sub_add_cancel _ _).symm
+  rw [e]
+  exact lt_of_le_of_lt (A.valuation.map_add _ _) (max_lt h1 h2)
+
+lemma normAvatarAux_val_lt_one_of_smul {A : ClosurePlace} {a : ℕ} {τ : AbsGal D}
+    (h : IsFrob A a τ) {y : Ω} (hy : A.valuation (τ • y) < 1) : A.valuation y < 1 := by
+  by_contra hc
+  rw [not_lt] at hc
+  have hy0 : y ≠ 0 := by
+    rintro rfl
+    first
+    | simp at hc
+    | (rw [map_zero] at hc; exact absurd hc (not_le.2 zero_lt_one))
+  have hprod : A.valuation y * A.valuation y⁻¹ = 1 := by
+    rw [← map_mul, mul_inv_cancel₀ hy0, map_one]
+  have hinv : A.valuation y⁻¹ ≤ 1 :=
+    calc A.valuation y⁻¹ = 1 * A.valuation y⁻¹ := (one_mul _).symm
+      _ ≤ A.valuation y * A.valuation y⁻¹ := mul_le_mul' hc le_rfl
+      _ = 1 := hprod
+  have h1 : A.valuation (τ • y⁻¹) ≤ 1 := normAvatarAux_val_smul_le_one h hinv
+  have hprod' : A.valuation (τ • y) * A.valuation (τ • y⁻¹) = 1 := by
+    first
+    | rw [← map_mul, ← smul_mul', mul_inv_cancel₀ hy0, smul_one, map_one]
+    | (rw [← map_mul]; simp [AlgEquiv.smul_def, hy0])
+  exact (not_le.2 hy) (hprod'.symm.le.trans ((mul_le_mul' le_rfl h1).trans_eq (mul_one _)))
+
+lemma normAvatarAux_isFrob_mul {A : ClosurePlace} {a b : ℕ} {σ τ : AbsGal D}
+    (hσ : IsFrob A a σ) (hτ : IsFrob A b τ) : IsFrob A (a * b) (σ * τ) := by
+  refine ⟨mul_mem hσ.1 hτ.1, fun x hx ↦ ?_⟩
+  have e : (σ * τ) • x - x ^ (a * b) = σ • (τ • x - x ^ b) +
+      (∑ i ∈ Finset.range b, (σ • x) ^ i * (x ^ a) ^ (b - 1 - i)) * (σ • x - x ^ a) := by
+    rw [geom_sum₂_mul, mul_smul, smul_sub, smul_pow', pow_mul]; ring
+  rw [e]
+  refine lt_of_le_of_lt (A.valuation.map_add _ _)
+    (max_lt (normAvatarAux_val_smul_lt_one hσ (hτ.2 x hx)) ?_)
+  have hσx : A.valuation (σ • x) ≤ 1 := normAvatarAux_val_smul_le_one hσ hx
+  have hxa : A.valuation (x ^ a) ≤ 1 := normAvatarAux_val_pow_le_one hx a
+  have hc : A.valuation (∑ i ∈ Finset.range b, (σ • x) ^ i * (x ^ a) ^ (b - 1 - i)) ≤ 1 := by
+    refine A.valuation.map_sum_le fun i _ ↦ ?_
+    rw [map_mul]
+    exact (mul_le_mul' (normAvatarAux_val_pow_le_one hσx i)
+      (normAvatarAux_val_pow_le_one hxa _)).trans_eq (one_mul 1)
+  rw [map_mul]
+  exact (mul_le_mul' hc le_rfl).trans_lt ((one_mul _).trans_lt (hσ.2 x hx))
+
+lemma normAvatarAux_isFrob_inv_mul {A : ClosurePlace} {a : ℕ} {σ τ : AbsGal D}
+    (hσ : IsFrob A a σ) (hτ : IsFrob A a τ) : IsFrob A 1 (τ⁻¹ * σ) := by
+  refine ⟨mul_mem (inv_mem hτ.1) hσ.1, fun x hx ↦ ?_⟩
+  refine normAvatarAux_val_lt_one_of_smul hτ ?_
+  have e : τ • ((τ⁻¹ * σ) • x - x ^ 1) = (σ • x - x ^ a) - (τ • x - x ^ a) := by
+    rw [smul_sub, mul_smul, smul_inv_smul, pow_one]; ring
+  rw [e]
+  exact lt_of_le_of_lt (A.valuation.map_sub _ _) (max_lt (hσ.2 x hx) (hτ.2 x hx))
+
+open WeilData AutChar.HasWeight in
+lemma normAvatarAux_val (O : DescentPair D.E r n) {w : FinPlace D.E} {A : ClosurePlace}
+    (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal) {h : AbsGal D} (hh : IsFrob A w.q h⁻¹) :
+    (normalizingAvatar (ℓ := ℓ) O h : PadicAlgCl ℓ) = ιℓ (O.charW.frobValue r w)⁻¹ := by
+  have key : (normalizingAvatar (ℓ := ℓ) O h : PadicAlgCl ℓ) =
+      ιℓ (heckeCoeff ((HasWeight.inv (μ := O.charW)).toAlgebraic (-(card r : ℤ)) 0).val.1 ∅ w) := by
+    first
+    | exact avatar_frob _ hA hℓ (charUnramifiedAt_toAlgebraic (by simp) (by simp) _ _) hh
+    | exact avatar_frob _ hA hℓ (charUnramifiedAt_toAlgebraic rfl rfl _ _) hh
+    | exact avatar_frob _ hA hℓ
+        (charUnramifiedAt_toAlgebraic (by simp [HasWeight.inv]) (by simp [HasWeight.inv]) _ _) hh
+  rw [key]
+  congr 1
+  first
+  | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      AutChar.spaceChar, mul_inv, zpow_neg]; done)
+  | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      AutChar.spaceChar, mul_inv, zpow_neg]; ring)
+  | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      AutChar.spaceChar]; field_simp)
+  | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      AutChar.spaceChar, mul_inv, zpow_neg, mul_comm, mul_left_comm, mul_assoc]; done)
+  | (simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      mul_inv, zpow_neg]; ring)
+  | (rw [eq_inv_iff_mul_eq_one]
+     simp [heckeCoeff, HeckeChar.atUniformizer, toAlgebraic, AutChar.frobValue,
+      AutChar.spaceChar, field])
+
+lemma normalizingAvatar_eq_of_isFrob_inv_p1_step2 {O : DescentPair D.E r n} {w : FinPlace D.E}
+    {A : ClosurePlace} (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal) (d : ℕ) {s : AbsGal D}
+    (hs : IsFrob A (w.q ^ d) s⁻¹) :
+    (normalizingAvatar (ℓ := ℓ) O s⁻¹ : PadicAlgCl ℓ) =
+      (ιℓ (O.charW.frobValue r w) ^ d : PadicAlgCl ℓ) := by
+  obtain ⟨g, hg⟩ : ∃ g : AbsGal D, IsFrob A w.q g := by
+    first
+    | exact normalizingAvatar_eq_of_isFrob_inv_p1_step2_r1_2_r3_1_r4_1_r5_2 hA hℓ
+    | exact IsPlaceOver.exists_isFrob (AbsGal D) hA
+  have hg' : IsFrob A w.q (g⁻¹)⁻¹ := by rwa [inv_inv]
+  have hval : ∀ h : AbsGal D, IsFrob A w.q h⁻¹ →
+      normalizingAvatar (ℓ := ℓ) O h = normalizingAvatar (ℓ := ℓ) O g⁻¹ := fun h hh ↦
+    Units.ext ((normAvatarAux_val O hA hℓ hh).trans (normAvatarAux_val O hA hℓ hg').symm)
+  have key := normAvatarAux_map_inv_eq (normalizingAvatar (ℓ := ℓ) O)
+    (fun a σ ↦ IsFrob A a σ) (q := w.q) (d := d) (c := normalizingAvatar (ℓ := ℓ) O g⁻¹)
+    (fun h1 h2 ↦ normAvatarAux_isFrob_mul h1 h2)
+    (fun h1 h2 ↦ normAvatarAux_isFrob_inv_mul h1 h2) ⟨g, hg⟩ hval hs
+  rw [key, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, normAvatarAux_val O hA hℓ hg',
+    map_inv₀, inv_inv]
+```

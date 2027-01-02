@@ -1,0 +1,28 @@
+The target follows directly from the board pieces r1_1, r1_2, r1_3 and r1_4. Three of those (r1_2, r1_3, r1_4) are marked NOT PROVED, and I have not proved them, so this block does not satisfy the rule that such pieces must be proved in the same block. I have not compiled it either.
+
+- **r1_2** is the chain rule for `subst` into the `y(μ_i z)`. It is a finite but long formal argument.
+- **r1_3** says the partial derivative of an integral series is integral. It needs the definition of `seriesToCp`, which I haven't seen.
+- **r1_4** is the key analytic input: `y'(μ_i z)` lies in `C.multiSeriesRing μ`. I can't see any statement from the development that supports it, so I can't prove it honestly.
+
+The reduction itself is complete. If r1_2, r1_3 and r1_4 get closed, the target is done.
+
+```lean4
+lemma pderiv_mem_multiSeriesRing_p1_step3 [PrimeSevenModEight d]
+    {μ : I → X → ℂ_[p]} {H : MvPowerSeries X ℂ_[p]}
+    (hμ : ∀ (i : I) (x : X), ‖μ i x‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) (x : X) :
+    ∃ D : I → MvPowerSeries X ℂ_[p],
+      (∀ i : I, D i ∈ C.multiSeriesRing μ) ∧ pderiv x H = ∑ i : I, μ i x • D i := by
+  -- Write `H = G(y(μ_i z))` with `G` integral.
+  obtain ⟨G, hG, rfl⟩ := C.pderiv_mem_multiSeriesRing_p1_step3_r1_1 hH
+  -- Each chain-rule term `(∂_i G)(y(μ z)) * ∂_x y(μ_i z)` is `μ_i x • D_i` with `D_i` in the ring.
+  have key : ∀ i : I, ∃ D : MvPowerSeries X ℂ_[p], D ∈ C.multiSeriesRing μ ∧
+      (pderiv i G).subst (fun i ↦ (taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) *
+        pderiv x ((taylorVia ιₚ C.translatedY).subst (linearSeries (μ i))) = μ i x • D :=
+    fun i ↦ C.pderiv_mem_multiSeriesRing_p1_step3_r1_4 hμ
+      (C.pderiv_mem_multiSeriesRing_p1_step3_r1_3 (μ := μ) hG i) x i
+  choose D hD hDeq using key
+  refine ⟨D, hD, ?_⟩
+  -- Chain rule, then match the sums term by term.
+  rw [C.pderiv_mem_multiSeriesRing_p1_step3_r1_2 μ G x]
+  exact Finset.sum_congr rfl fun i _ ↦ hDeq i
+```

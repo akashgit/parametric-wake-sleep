@@ -1,0 +1,29 @@
+I couldn't produce a complete, self-contained proof. The block below reduces the target to the board piece `lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1`, which is marked **NOT PROVED**. Under your rules the block is acceptable only if it also proves that piece, and it does not. So this is not a valid final answer. I also had no way to run Lean here, so even the reduction is unchecked.
+
+**The reduction**
+1. Apply `…_r2_1` to the tuple `T := tupleAction g S`. This gives `ω(u, u')` applied to `vacuumDatum (Pi.single ((tupleAction g S) e) 1)` equals `edgeCharProd g {e} • vacuumDatum (Pi.single (tupleAction g⁻¹ (tupleAction g S) e) 1)`.
+2. Rewrite with `…_r2_2` (PROVED), which turns `tupleAction g⁻¹ (tupleAction g S) e` into `S e`. That is exactly the target.
+
+**What is missing**
+`…_r2_1` is the Weil law for integral points: `ω(u, u')` acts on `vacuumDatum Ψ` by `Ψ ↦ χ(det u)·χ'(det u')·Ψ(u'⁻¹ · u)`. Proving it needs the definitions of `thetaKernel`, `Kernel.ω`, `pairWeil` and `edgeChar`, and the laws in `Lib/Weil/DualPair/KernelLaws.lean`, probably combined with `gridChar_det`. None of these are in the material provided. Its sub-pieces `r3_1` (a scalar `c` exists) and `r3_2` (`c = edgeCharProd g {e}`) are both NOT PROVED as well. `r3_2` is the real content: the character computation.
+
+```lean4
+lemma lastPathKernel_omega_lastPathEdgeDatum_step3 {g : NodeFamily ϑ} {z : Bool} {j : ℕ}
+    {u : stdLevel D.E (D.LastPathIndex z j)} {u' : stdLevel D.E (D.LastPathIndex z (j + 1))}
+    (hu : g (z, j, D.m) = (gridModulus ϑ).reductionGL u)
+    (hu' : g (z, j + 1, D.m) = (gridModulus ϑ).reductionGL u') (S : EdgeTuple ϑ) :
+    (lastPathKernel ϑ z j).ω (u.val, u'.val)
+        (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (tupleAction g S (rowEdge z j D.m)) 1)) =
+      edgeCharProd g {rowEdge z j D.m} •
+        vacuumDatum (stdSpace D.E (D.LastPathIndex z j))
+          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus ϑ)
+          (Pi.single (S (rowEdge z j D.m)) 1) := by
+  -- Conditional on the NOT PROVED piece `…_r1_1_r2_1` (see the explanation above).
+  have h := lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_1 hu hu' (tupleAction g S)
+  rw [lastPathKernel_omega_lastPathEdgeDatum_step3_r1_1_r2_2 g S z j] at h
+  exact h
+```
+
+To finish, the next job is proving `…_r1_1_r2_1`. If you can share the source of `thetaKernel` and `Kernel.ω`, plus the lemma names in `KernelLaws.lean` about `ω` on `vacuumDatum` or `modDatum` for `stdLevel` points, I can write that proof. If those lemmas exist, the target likely collapses to them plus a `gridChar_det` / `edgeChar` identification.

@@ -1,0 +1,93 @@
+**This is not a complete proof under your rules.** The block below still calls `apply_eq_zero_of_areMatched_p1_step4_r6_4`, which is marked NOT PROVED, and I have not proved it. It is also untested: I have no tool here that can run Lean.
+
+**What the block does prove**
+- It reduces the target to `r6_4`.
+- It proves the other two open pieces it needs, inline:
+  - `r6_1` (vanishing at self-dual lattices, from `h_a` and `h_b`), as `h_van`.
+  - The `r6_3` fact that a primitive `τ T` forces `T.det ≠ 0`, as `hdetT`.
+
+**Why `r6_4` is still open.** It needs two things I can't write against APIs I can't see:
+- An Iwasawa decomposition of `(1, g)`, plus invariance of `𝒟 Ψ₀` under the level away from the ramified places.
+- An argument that the Levi component gives a test pair or an orthonormal frame.
+
+**Steps of the reduction**
+1. `r6_2` (PROVED) writes `T = j • β` with `β` hermitian.
+2. `det (τ T) = 0` would force `0 = 1` in the nontrivial ring `LocProd`, so `det (j • β) ≠ 0`. Hence `det β ≠ 0`.
+3. `r6_4` moves the coefficient at `(1, g)` to a point `D.radicalElement l z * D.levi (q, g')` of the parabolic.
+4. If `(β, q)` is a test pair, `h_van` closes the goal. Otherwise `centreCoeff_eq_zero_of_orthonormal` closes it.
+
+```lean4
+lemma apply_eq_zero_of_areMatched_p1_step4
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n a b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : a → ℤˣ} {r : m → ℤˣ}
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s} {W : Space E a t}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)
+    [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    (h_aut : IsAutFunction X
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
+    (h_a : ∀ (Y : GL b (𝔸 E)) (k : GL b (𝔸f E)), k ∈ intGL b (Ô E) →
+      Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) * k ∈ U 1 →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • V'.J)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi ((scaleIdele E • V'.x * Y : GL b (𝔸 E)), g)) = 0)
+    (h_b : ∀ T : Matrix b b E, IsUnit T → ¬RepresentedBy t' (T.map toAdele) →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • T)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi (q, g)) = 0) :
+    ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0 := by
+  intro T hT hprim g hg
+  -- vanishing at self-dual lattices (the content of `r6_1`)
+  have h_van : D.VanishesAtSelfDual V'
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) := by
+    intro T' c z q g' hpair
+    unfold New.Exchange.IsSelfDualTestPair at hpair
+    rcases hpair with ⟨Y, k, hk, rfl, hY, rfl⟩ | ⟨hu, hrep⟩
+    · exact h_a Y k hk hY c z g'
+    · exact h_b T' hu hrep c z q g'
+  obtain ⟨β, hβ, rfl⟩ := apply_eq_zero_of_areMatched_p1_step4_r6_2 hT
+  -- a primitive matrix has non-zero determinant (the content of `r6_3`)
+  have hdetT : (H.j • β).det ≠ 0 := by
+    intro h0
+    haveI : Nonempty 𝔠.ramifiedPlaces := by
+      first
+        | exact 𝔠.nonempty.to_subtype
+        | exact 𝔠.nonempty.coe_sort
+    haveI : Nontrivial (LocProd 𝔠.ramifiedPlaces) := by
+      first
+        | infer_instance
+        | exact Pi.nontrivial
+        | (unfold LocProd; infer_instance)
+    obtain ⟨L, -, hL⟩ := hprim.2
+    have hA : toAdele (H.j • β).det = ((H.j • β).map toAdele).det := RingHom.map_det _ _
+    have hC : componentsAt 𝔠 ((invDifferentIdele E)⁻¹.val • (H.j • β).map toAdele).det =
+        (((invDifferentIdele E)⁻¹.val • (H.j • β).map toAdele).map (componentsAt 𝔠)).det :=
+      RingHom.map_det _ _
+    have h1 : (((invDifferentIdele E)⁻¹.val • (H.j • β).map toAdele).map
+        (componentsAt 𝔠)).det = 0 := by
+      rw [← hC, Matrix.det_smul, ← hA, h0]
+      simp
+    have h2 := congrArg Matrix.det hL
+    rw [Matrix.det_mul, h1, mul_zero, Matrix.det_one] at h2
+    exact zero_ne_one h2
+  have hdet : β.det ≠ 0 := by
+    intro h
+    apply hdetT
+    rw [Matrix.det_smul, h, mul_zero]
+  obtain ⟨l, z, q, g', h_eq, h_case⟩ :=
+    apply_eq_zero_of_areMatched_p1_step4_r6_4 h_lift D D₁ V' h_frame hβ hdet hprim g hg
+  refine h_eq.trans ?_
+  rcases h_case with h_pair | ⟨q₀, rfl, k, hk, h_orth⟩
+  · exact h_van β l z q g' h_pair
+  · exact D.centreCoeff_eq_zero_of_orthonormal V' h_aut h_van hdet hk h_orth l z g'
+```

@@ -1,0 +1,31 @@
+I couldn't produce a complete proof, so the block below does not close the target.
+
+**Why the target is hard.** The target says: for every `g` and every finite Galois `M/E`, there are infinitely many places `v` carrying a Frobenius datum whose `frob` restricts to `g` on `M`. That is essentially the **Chebotarev density theorem**, in a strong form, because `FrobeniusDatum` also requires `v` to have *prime norm*, i.e. be of degree one.
+
+- Mathlib (as I know it) has no Chebotarev, only Dirichlet's theorem on primes in progressions.
+- Dirichlet's theorem handles abelian (cyclotomic) `M`, but here `M` is an arbitrary finite Galois extension.
+- None of the listed statements or earlier declarations supply Chebotarev.
+- So no proof from the available material can close this, which fits the 0/672 record.
+
+**What the block does contain.** It has a helper, `infinite_frobeniusDatum_place_of_avoid`, that I believe is correct but have not checked (I can't run Lean here). Its hypothesis `hCheb` is the "avoid any finite set of places" form of Chebotarev; from that it derives the target's infinitude statement. The target itself is **not** in the block, since the only way to include it would be with `sorry`, which is banned.
+
+```lean4
+/-- Reduction of the infinitude of Frobenius places in a coset of `Gal(Ω/M)` to a Chebotarev-type
+statement: for every finite set `S` of places, some Frobenius datum at a place outside `S` has its
+Frobenius in the coset `g · Gal(Ω/M)`. -/
+theorem infinite_frobeniusDatum_place_of_avoid
+    (hCheb : ∀ (M : IntermediateField D.E Ω), FiniteDimensional D.E M → IsGalois D.E M →
+      ∀ (g : Gal(Ω/D.E)) (S : Finset (FinPlace D.E)),
+        ∃ x : FrobeniusDatum D.E, x.place ∉ S ∧ g⁻¹ * x.frob ∈ M.fixingSubgroup)
+    (M : IntermediateField D.E Ω) (hM : FiniteDimensional D.E M) (hG : IsGalois D.E M)
+    (g : Gal(Ω/D.E)) :
+    {v : FinPlace D.E | ∃ x : FrobeniusDatum D.E, x.place = v ∧
+      g⁻¹ * x.frob ∈ M.fixingSubgroup}.Infinite := by
+  intro hfin
+  obtain ⟨x, hxS, hx⟩ := hCheb M hM hG g hfin.toFinset
+  exact hxS (hfin.mem_toFinset.2 ⟨x, rfl, hx⟩)
+```
+
+**How to finish it.** The target follows in one line, `infinite_frobeniusDatum_place_of_avoid hCheb M hM hG g`, once something in the development proves `hCheb`. If the project already states a Chebotarev result (it may live under `Lib/ClassField/...`; searching for `Chebotarev`, `frobenius_dense` or `exists_frob` would find it), send me its exact name and statement and I'll write the bridge.
+
+If it doesn't exist, the plan should record this step as depending on an unproved Chebotarev input rather than sending more prover attempts at it.

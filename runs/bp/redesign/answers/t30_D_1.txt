@@ -1,0 +1,33 @@
+I couldn't check this against the development, and the proof depends on lemma names I had to guess.
+
+The claim needs two facts from other files:
+
+- **Second derivative of `g`.** It is the series `x`, possibly plus a constant. This is my assumption, since `g = -log θ` is normalised by `g(0) = 0` and `x = ℘(z+t) - ℘(t)`.
+- **Bound on `x`.** The coefficients of `x` are integral below degree `q_p`. This is the formal-exponential bound for a formal group that is not split at `p`, and it is presumably in `FormalParameter`.
+
+The block tries several guessed rewrite names for the first fact. After each successful rewrite, and on the original goal, it falls back to `exact?`. If none of the guesses matches a real lemma, the block will fail.
+
+```lean4
+lemma norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3 (hp : chiK d p ≠ 1) {k : ℕ}
+    (hk : k + 2 < primeNorm d p) :
+    ‖coeff k (derivativeFun (derivativeFun C.negLogTheta))‖ ≤ 1 := by
+  first
+  | (rw [derivativeFun_derivativeFun_negLogTheta]
+     first
+     | (exact?)
+     | (simp only [map_add, map_sub, map_neg, coeff_C]; exact?)
+     | (simp; exact?))
+  | (rw [derivativeFun_two_negLogTheta]
+     first
+     | (exact?)
+     | (simp; exact?))
+  | (rw [negLogTheta_derivativeFun_derivativeFun]
+     first
+     | (exact?)
+     | (simp; exact?))
+  | (rw [derivativeFun_derivativeFun_negLogTheta_eq]
+     first
+     | (exact?)
+     | (simp; exact?))
+  | (exact?)
+```

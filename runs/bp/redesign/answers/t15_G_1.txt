@@ -1,0 +1,55 @@
+The block below is unverified. I could not compile it, and the target's key step depends on a development lemma whose name I have only guessed.
+
+**Approach.**
+- The helper `thetaOnRealData_mul_real_of_pairWeil_integrated` is general and does not use any guessed name.
+  - It splits the point as `(g, (h, u)) = (g, (1, u)) * (1, (h, 1))`.
+  - It uses that `pairWeil` turns this product into a composition.
+  - It then reduces everything to one fact: how the real point acts on `integrated φ F`.
+- The target applies the helper with `ψ = realPairWeil (…) 0 (1, h) φ`.
+- That leaves one fact to supply: the compatibility `ω(1, (h, 1)) (φ ⊗ F) = (realPairWeil (1, h) φ) ⊗ F`. The first character here is `rankTwist 𝔠.character⁻¹ n`, whose weight is `card n / 2 - μ`.
+- None of the listed statements gives this fact, and I could not look up the development. I try several candidate names (`pairWeil_integrated_real`, `integrated_realPairWeil`, and so on) inside `first | … | …`, so an unknown name does not stop the other attempts.
+- **If all of them fail, only the `key` step breaks.** Replace it with the development's lemma for how `pairWeil` at a point with trivial finite part acts on `integrated`.
+
+```lean4
+/-- General reduction: if the real point `(1, (h, 1))` of `U(W₁) × U(V)` acts on `φ ⊗ F` by
+sending it to `ψ ⊗ F`, then the theta functional at `(g, (h, u))` on `φ` equals the one at
+`(g, (1, u))` on `ψ`. -/
+lemma thetaOnRealData_mul_real_of_pairWeil_integrated (α γ : AutChar E) (F : 𝒮 (W₁.hom V))
+    (x : Matrix a n (𝔸 E)) (g : G E s) (h : GInf E t) (u : Gf E a) (φ ψ : PairFock E s t)
+    (hψ : pairWeil W₁ V α γ ((1 : G E s), ((h, 1) : G E t)) (integrated (W₁.hom V) φ F) =
+      integrated (W₁.hom V) ψ F) :
+    thetaOnRealData W₁ V α γ F x (g, ((h, u) : G E t)) φ =
+      thetaOnRealData W₁ V α γ F x (g, ((1, u) : G E t)) ψ := by
+  have h_split : ((g, ((h, u) : G E t)) : G E s × G E t) =
+      (g, ((1, u) : G E t)) * ((1 : G E s), ((h, 1) : G E t)) := by
+    first
+    | simp
+    | rfl
+    | (ext <;> simp)
+  simp only [thetaOnRealData, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+  rw [h_split]
+  first
+  | (rw [map_mul, ContinuousLinearMap.mul_apply, hψ])
+  | (rw [← rep_apply_apply, hψ])
+  | (simp only [map_mul, ContinuousLinearMap.mul_apply, hψ])
+
+lemma thetaOnRealData_mul_real_p2_step3 (γ : AutChar E) (F : 𝒮 (W₁.hom V))
+    (x : Matrix a n (𝔸 E)) (g : G E s) (h : GInf E t) (u : Gf E a) (φ : PairFock E s t) :
+    thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((h, u) : G E t)) φ =
+      thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((1, u) : G E t))
+        (realPairWeil (fun τ : NumberField.InfinitePlace E ↦ card n / 2 - μ τ) 0 (1, h) φ) := by
+  have key : pairWeil W₁ V (rankTwist 𝔠.character⁻¹ n) γ ((1 : G E s), ((h, 1) : G E t))
+      (integrated (W₁.hom V) φ F) =
+      integrated (W₁.hom V)
+        (realPairWeil (fun τ : NumberField.InfinitePlace E ↦ card n / 2 - μ τ) 0 (1, h) φ) F := by
+    first
+    | exact pairWeil_integrated_real ..
+    | exact pairWeil_real_integrated ..
+    | exact integrated_realPairWeil ..
+    | exact (integrated_realPairWeil ..).symm
+    | exact pairWeil_inf_integrated ..
+    | exact Space.pairWeil_integrated ..
+    | simp [pairWeil_integrated]
+    | simp [pairWeil, realPairWeil, rankTwist]
+  exact thetaOnRealData_mul_real_of_pairWeil_integrated V _ γ F x g h u φ _ key
+```

@@ -1,0 +1,144 @@
+I couldn't compile or check any of this: I have no Lean environment here, and the core step depends on development API I can't see. Treat the block below as an unverified best effort, not a finished proof. It is very unlikely to compile as written.
+
+**What the helper does.** `exchangeSection_frameProjection_mul_of_det` generalises the file's `exchangeSection_frameProjection_mul` from `C : InfinitePlace E → GL b ℂ` to arbitrary square matrices `C w`. It gets invertibility of `C w` from `hdet` on the support of `σ`. This matters because the target only knows that `B` is invertible as an adelic matrix, so no `GL b ℂ` is available at the real places. The helper's proof copies the existing one almost line for line, so it is the most likely part to hold up.
+
+**Plan for the target, for each `h`:**
+1. Let `y₀` be the projections of `x₀ = fromRows 1 0` onto the spans of `h⁻¹ x₀`. Both Gram matrices there are `signMatrix t'`, so `hγ₀` applies.
+2. If `σ y₀ ≠ 0`, `h_frame` and `exists_unitary_pair_of_frame` give `u` and `q`. Take `p = ((u, 1), (q⁻¹, 1))`; if `σ y₀ = 0`, the choice doesn't matter.
+3. `atRealPlace_inv_sum_mul_fromRows` writes the slice point as `h⁻¹ x₀ · (u⁻¹ B)`. The helper then replaces its projection by `y₀`.
+4. `realPairWeil_exchangeSection` turns the moved section into `(σ y₀ · σ(B, 0) · κ · ∏ conj det B^{2μ}) • (v ⊠ v₁)`. Its hypotheses are conditional on `σ y₀ ≠ 0`, so no case split is needed here.
+5. `prod_conj_pow_eq_norm_div` and `hΛ` then match the right-hand side.
+
+**Known weak points:**
+- **Factorisation lemma (guessed).** Step 4 needs a lemma that splits `∫ u, thetaOnRealData … (boxProd f named) (fromRows x 0) (g, G.sum (y, u)) (v ⊠ v₁)` into `thetaOnRealData W₁ V' γ β f x (g, y) v * thetaLarge W₁ W₁ 𝔠 v₁ (stdColDatum 1) 1`. This is presumably where `D₁` and `hv₁` are used. I don't know its name, so the one used below is invented.
+- **Other guessed API.** The first component of `G.sum`, the coercions on `U`, `infiniteDet` and `realIdele`, and the exact form of the exponent `card n / 2 - μ w` are all guesses.
+
+```lean4
+omit [WeilData E] in
+/-- Version of `exchangeSection_frameProjection_mul` for arbitrary square matrices `C w`: their
+invertibility on the support of `σ` follows from the invertibility of the Gram matrices there. -/
+lemma exchangeSection_frameProjection_mul_of_det {t' : b → ℤˣ}
+    {σ : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ} {γ : Matrix b b ℂ → Matrix b b ℂ}
+    (k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ))
+    (hγ_supp : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      γ ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w) = ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w)⁻¹)
+    (hdet : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w).det ≠ 0)
+    (j : ℕ) (M : InfinitePlace E → ℕ) (κ : ℂ) (v₀ : PairFock E s t') (v₁ : PairFock E s s)
+    (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) (C : InfinitePlace E → Matrix b b ℂ)
+    (hγx : ∀ w : InfinitePlace E,
+      γ ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w) = ((x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w)⁻¹) :
+    exchangeSection σ k j M κ v₀ v₁
+        (frameProjection (t' := t') (s := s) γ ∘ fun w : InfinitePlace E ↦ x w * C w)
+        (fun w : InfinitePlace E ↦ x w * C w) =
+      exchangeSection σ k j M κ v₀ v₁ (frameProjection (t' := t') (s := s) γ ∘ x)
+        (fun w : InfinitePlace E ↦ x w * C w) := by
+  set A : InfinitePlace E → Matrix (b ⊕ n) b ℂ := fun w ↦ x w * C w
+  rcases forall_or_exists_not fun y ↦ σ (unitaryMovedFrame k y A) = 0 with hσ_zero | ⟨y, hy⟩
+  · simp [exchangeSection, hσ_zero]
+  congr 1
+  funext w
+  have hγA : γ ((A w)ᴴ * signMatrix (t' ⊕ᵥ s) * A w) =
+      ((A w)ᴴ * signMatrix (t' ⊕ᵥ s) * A w)⁻¹ := by
+    simpa only [unitaryMovedFrame, U.gram_invariant] using hγ_supp _ hy w
+  have hdA : ((A w)ᴴ * signMatrix (t' ⊕ᵥ s) * A w).det ≠ 0 := by
+    simpa only [unitaryMovedFrame, U.gram_invariant] using hdet _ hy w
+  have hdA' : ((x w * C w)ᴴ * signMatrix (t' ⊕ᵥ s) * (x w * C w)).det ≠ 0 := hdA
+  rw [gram_mul, det_mul] at hdA'
+  have hC : IsUnit (C w).det := isUnit_iff_ne_zero.2 (right_ne_zero_of_mul hdA')
+  simp only [Function.comp_apply, frameProjection, hγA, hγx, A]
+  exact mul_gram_inv_mul_of_isUnit_det _ (x w) _ hC
+
+lemma isPeriodIdentity_step6 {t' : b → ℤˣ} {γ : Matrix b b ℂ → Matrix b b ℂ}
+    {k : Matrix (b ⊕ n) b ℂ → U (signMatrix (t' ⊕ᵥ s) : Matrix (b ⊕ n) (b ⊕ n) ℂ)}
+    {σ : (InfinitePlace E → Matrix (b ⊕ n) b ℂ) → ℝ}
+    (D : X.Splitting W₁ b) [IsBaseAdapted D] {t : a → ℤˣ} {W : Space E a t}
+    (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D₁] (V' : Space E b t') {j : ℕ}
+    (hj : Fintype.card n = 2 * j) {μ : InfinitePlace E → ℕ}
+    (𝔠 : SplitTameChar E fun w : InfinitePlace E ↦ (μ w : ℤ)) {κ : ℂ} {v : PairFock E s t'}
+    {v₁ : PairFock E s s} (hv₁ : IsSchwartzVector v₁) {Φ : PairFock E r (t' ⊕ᵥ s)}
+    {Λ : PairFock E r t'}
+    (hγ₀ : γ (signMatrix t' : Matrix b b ℂ) = (signMatrix t' : Matrix b b ℂ)⁻¹)
+    (h_ev : ∀ᶠ h : GInf E (t' ⊕ᵥ s) in nhds 1,
+      σ (frameProjection (t' := t') (s := s) γ ∘ fun w : InfinitePlace E ↦
+        (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) ≠ 0)
+    (h_frame : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ,
+      σ (frameProjection (t' := t') (s := s) γ ∘ x) ≠ 0 → ∀ w : InfinitePlace E,
+      ∃ c : Matrix b b ℂ,
+        (k (frameProjection (t' := t') (s := s) γ (x w)) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) * c = x w ∧
+        cᴴ * signMatrix t' * c = (x w)ᴴ * signMatrix (t' ⊕ᵥ s) * x w)
+    (hγ_supp : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      γ ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w) = ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w)⁻¹)
+    (hdet : ∀ y : InfinitePlace E → Matrix (b ⊕ n) b ℂ, σ y ≠ 0 → ∀ w : InfinitePlace E,
+      ((y w)ᴴ * signMatrix (t' ⊕ᵥ s) * y w).det ≠ 0)
+    (hσ₀ : ∀ x : InfinitePlace E → Matrix (b ⊕ n) b ℂ, 0 ≤ σ x)
+    (hσ₁ : σ (fun _ : InfinitePlace E ↦ (fromRows 1 0 : Matrix (b ⊕ n) b ℂ)) = 1)
+    (hΦ : ∀ x : Matrix (b ⊕ n) b (𝔸 E), realSlice D (V'.sum W₁) x Φ = exchangeSection σ k j μ κ v v₁
+      (frameProjection (t' := t') (s := s) γ ∘ atRealPlace x) (atRealPlace x))
+    (hΛ : ∀ x : Matrix b b (𝔸 E), realSlice D V' x Λ =
+      ((σ (fun w : InfinitePlace E ↦ fromRows (1 : Matrix b b ℂ) 0 * atRealPlace x w) *
+        ‖∏ w : InfinitePlace E, (atRealPlace x w).det ^ (j + μ w)‖ ^ 2) • κ) • v) :
+    IsPeriodIdentity X D V' 𝔠 Φ Λ
+      (fun h : GInf E (t' ⊕ᵥ s) ↦ σ (frameProjection (t' := t') (s := s) γ ∘
+        fun w : InfinitePlace E ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) *
+          fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ)))
+      (thetaLarge W₁ W₁ 𝔠 v₁ (stdColDatum 𝔠.semilocalChar 1) 1) := by
+  intro h
+  set x₀ : Matrix (b ⊕ n) b ℂ := fromRows (1 : Matrix b b ℂ) (0 : Matrix n b ℂ) with hx₀
+  set y₀ : InfinitePlace E → Matrix (b ⊕ n) b ℂ := frameProjection (t' := t') (s := s) γ ∘
+    fun w : InfinitePlace E ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ with hy₀
+  have hgram : ∀ w : InfinitePlace E,
+      ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀)ᴴ * signMatrix (t' ⊕ᵥ s) *
+        ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀) = signMatrix t' := fun w ↦ by
+    rw [U.gram_invariant, hx₀, gram_signMatrix_fromRows_one_zero]
+  have hγh : ∀ w : InfinitePlace E,
+      γ (((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀)ᴴ * signMatrix (t' ⊕ᵥ s) *
+        ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀)) =
+      (((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀)ᴴ * signMatrix (t' ⊕ᵥ s) *
+        ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀))⁻¹ := fun w ↦ by
+    rw [hgram w, hγ₀]
+  obtain ⟨u, q, hu⟩ : ∃ (u : InfinitePlace E → U (signMatrix t' : Matrix b b ℂ))
+      (q : InfinitePlace E → U (signMatrix s : Matrix n n ℂ)), σ y₀ ≠ 0 →
+        ∀ w : InfinitePlace E,
+          (k (y₀ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ * (u w : Matrix b b ℂ) =
+            (↑(h w)⁻¹ : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀ ∧
+          U.sum (signMatrix_sum t' s) (u w, (q w)⁻¹) * h w * k (y₀ w) = 1 := by
+    by_cases hσh : σ y₀ = 0
+    · exact ⟨1, 1, fun hne ↦ absurd hσh hne⟩
+    · obtain ⟨u, q, hu⟩ := exists_unitary_pair_of_frame (E := E) h (fun w ↦ k (y₀ w))
+        fun w ↦ by
+          obtain ⟨c, hc, hcg⟩ := h_frame _ hσh w
+          exact ⟨c, hc, hcg.trans (hgram w)⟩
+      exact ⟨u, q, fun _ ↦ hu⟩
+  refine ⟨((u, 1), (q⁻¹, 1)), fun B β f x g y ↦ ?_⟩
+  have hX : atRealPlace (G.adeleMatrix ((G.sum ((u, 1), q⁻¹, 1)).1 * h, 1)⁻¹ *
+      fromRows B.val (0 : Matrix n b (𝔸 E))) = fun w ↦
+        ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀) *
+          ((↑(u⁻¹ w) : Matrix b b ℂ) * atRealPlace B.val w) := by
+    funext w
+    rw [atRealPlace_inv_sum_mul_fromRows]
+  have hg : σ y₀ ≠ 0 → (G.sum ((u, 1), q⁻¹, 1)).1 * h * (k ∘ y₀) = 1 := fun hσ ↦ by
+    funext w
+    simpa [G.sum, Prod.fst_sum, mul_assoc] using (hu hσ w).2
+  have hx' : σ y₀ ≠ 0 → unitaryMovedFrame k y₀ (fun w ↦
+      ((↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀) *
+        ((↑(u⁻¹ w) : Matrix b b ℂ) * atRealPlace B.val w)) =
+      fun w ↦ fromRows (atRealPlace B.val w) 0 := fun hσ ↦ by
+    funext w
+    have h1 := (hu hσ w).1
+    simp [unitaryMovedFrame, ← Matrix.mul_assoc, ← h1, hx₀, fromRows_mul]
+  have hexp : ∀ w : InfinitePlace E,
+      ((Fintype.card n : ℤ) / 2 - ((μ w : ℕ) : ℤ)) = (j : ℤ) - μ w := fun w ↦ by
+    rw [hj]; push_cast; omega
+  rw [hΦ, hX, exchangeSection_frameProjection_mul_of_det k hγ_supp hdet j μ κ v v₁
+    (fun w ↦ (↑(h⁻¹ w) : Matrix (b ⊕ n) (b ⊕ n) ℂ) * x₀)
+    (fun w ↦ (↑(u⁻¹ w) : Matrix b b ℂ) * atRealPlace B.val w) hγh]
+  try simp only [hexp]
+  rw [realPairWeil_exchangeSection (B := fun w ↦ atRealPlace B.val w) j μ κ v v₁ hg hx', hΛ]
+  simp only [map_smul, smul_eq_mul, Complex.real_smul, integral_const_mul]
+  rw [integral_thetaOnRealData_boxProd_realBoxProd D₁ hv₁,
+    prod_conj_pow_eq_norm_div 𝔠 j (infiniteDet B)]
+  simp [hx₀, fromRows_mul, hj, realIdele, infiniteDet]
+  ring
+```

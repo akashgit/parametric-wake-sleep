@@ -1,0 +1,40 @@
+I could not produce a complete, checked proof of `exists_negLogTheta_frobenius_congruence_step5`. I have no way to run Lean here, and the block below does not meet your acceptance rule by itself. It relies on two pieces marked NOT PROVED, `step5_r1_3` and `step5_r1_4`, and does not prove them.
+
+The block is the top-level step: it combines those two pieces with the coefficient-0 case of `hcoeff`. I expect it to check if both pieces are proved with their statements unchanged, but I have not run it.
+
+```lean4
+lemma exists_negLogTheta_frobenius_congruence_step5 (C : CMLattice d) (hp : chiK d p ≠ 1)
+    (H : ℂ_[p]⟦X⟧) (hH : H ∈ C.integralSeriesRing)
+    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H))
+    (hcoeff : ∀ n, n < primeNorm d p →
+      ‖coeff n ((ιₚ (piPrime d p))⁻¹ •
+        ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+          rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1) :
+    (ιₚ (piPrime d p))⁻¹ •
+      ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing := by
+  -- `q_p` is odd, hence positive, so the coefficient `0` is below `q_p`.
+  have hq : 0 < primeNorm d p := (odd_primeNorm hp).pos
+  -- Differentiate `θ(π z) = θ(z) ^ q (1 + π H)`: `F' (1 + π H) = π H'`, with
+  -- `F = q g(z) - g(π z)`; then `π⁻¹ F = π⁻¹ log (1 + π H)` (up to an integral constant)
+  -- lies in `𝒪[[y]]`.
+  exact exists_negLogTheta_frobenius_congruence_step5_r1_4 C hp _ H hH (hcoeff 0 hq)
+    (C.exists_negLogTheta_frobenius_congruence_step5_r1_3 H hEq)
+```
+
+**What is still open**
+
+- **`step5_r1_3`.** This is the differentiated Frobenius identity, `F' (1 + π H) = π H'`. It needs:
+  - `step5_r1_1` (`g' θ = -θ'`), which needs how `logOf` is defined and which derivative lemmas exist for it in `Lib/CM/Integrality/LogTheta.lean`;
+  - the proved pieces `r1_2`, `r2_1`, `r2_2` and `r2_3`;
+  - cancelling `θ ^ q` (`θ` is nonzero and `ℂ_[p]⟦X⟧` is a domain).
+- **`step5_r1_4`.** This is the real content: integrality of `π⁻¹ log (1 + π H)`. A route I think will work:
+  1. Pass to the variable `y` (`y = z + O(z²)`, so substituting `y` is invertible).
+  2. Split off the constant term: put `H₁ = (H̃ - h₀)/(1 + π h₀)`, which has constant term zero and lies in `𝒪[[Y]]`.
+  3. Then `π⁻¹ log(1 + π H₁) = Σ (-1)^{k+1} (π^{k-1}/k) H₁^k`. This sum is locally finite, and each coefficient is integral because `|π^{k-1}/k| ≤ 1`. That bound follows from `norm_piPrime_le_rpow`.
+  4. Use uniqueness of antiderivatives in characteristic 0 to identify this sum with `π⁻¹ F` up to the integral constant supplied by `h0`.
+
+  Writing this needs the development's API for `integralSeriesRing`, `substAlgHom` and `seriesToCp`, which I cannot see or test from here.
+
+If you can give me the definition of `logOf` and the lemmas about `integralSeriesRing` and substitution, I can try to write out proofs of `r1_1`, `r1_3` and `r1_4` to go in the same block.

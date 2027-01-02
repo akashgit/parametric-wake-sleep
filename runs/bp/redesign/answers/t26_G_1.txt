@@ -1,0 +1,51 @@
+I couldn't check this block, because I have no Lean toolchain here, and it will probably not compile. Given 0/704 prior attempts, treat it as a low-odds try.
+
+- **What the helper depends on:** it relies on `exact?` finding, in the parts of the development I can't see, a lemma of the form "`π⁻¹ · log(1 + πH)` lies in `𝒪[[y]]`".
+- **An unconfirmed assumption:** I assumed `expSubst_smul_negLogTheta_sub_rescale_eq` accepts any right-hand factor, not only `R.aeval x`. The text I was given doesn't confirm this.
+- **Why no direct proof:** the real mathematical content is the board piece `step5_r1_4`, the integrality of `π⁻¹ log(1 + πH)`. Proving it from the definition of `integralSeriesRing` would need the `valRingCp`, `seriesToCp` and `substAlgHom` API, which I don't have. Writing that proof blind would almost certainly fail.
+
+```lean4
+/-- General helper: if `θ(π_p z) = θ(z) ^ q_p (1 + π_p H)` with `H ∈ 𝒪[[y]]`, then for
+`F = q_p g(z) - g(π_p z)` (with `g = -log θ`) the series `π_p⁻¹ F` lies in `𝒪[[y]]`, given that its
+coefficients below `q_p` are integral. -/
+lemma inv_piPrime_smul_mem_integralSeriesRing_of_eq (C : CMLattice d) (hp : chiK d p ≠ 1)
+    (F H : ℂ_[p]⟦X⟧) (hH : H ∈ C.integralSeriesRing)
+    (hF : F = (primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta)
+    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H))
+    (hcoeff : ∀ n, n < primeNorm d p → ‖coeff n ((ιₚ (piPrime d p))⁻¹ • F)‖ ≤ 1) :
+    (ιₚ (piPrime d p))⁻¹ • F ∈ C.integralSeriesRing := by
+  subst hF
+  have hπ : ‖ιₚ (piPrime d p)‖ ≤ p ^ (-(1 / (p - 1)) : ℝ) := norm_piPrime_le_rpow hp
+  have hπ0 : ιₚ (piPrime d p) ≠ 0 := (map_ne_zero ιₚ).2 (piPrime_ne_zero d)
+  first
+  | (have hexp := C.expSubst_smul_negLogTheta_sub_rescale_eq hEq
+     exact?)
+  | exact?
+
+/-- Given the Frobenius congruence for `θ`, integrality of the coefficients below `q_p`
+suffices for `π_p⁻¹ (q_p g(z) - g(π_p z))` to lie in `𝒪[[y]]`. -/
+lemma exists_negLogTheta_frobenius_congruence_step5 (C : CMLattice d) (hp : chiK d p ≠ 1)
+    (H : ℂ_[p]⟦X⟧) (hH : H ∈ C.integralSeriesRing)
+    (hEq : rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
+      taylorVia ιₚ C.θ ^ primeNorm d p * (1 + ιₚ (piPrime d p) • H))
+    (hcoeff : ∀ n, n < primeNorm d p →
+      ‖coeff n ((ιₚ (piPrime d p))⁻¹ •
+        ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+          rescale (ιₚ (piPrime d p)) C.negLogTheta))‖ ≤ 1) :
+    (ιₚ (piPrime d p))⁻¹ •
+      ((primeNorm d p : ℂ_[p]) • C.negLogTheta -
+        rescale (ιₚ (piPrime d p)) C.negLogTheta) ∈ C.integralSeriesRing :=
+  inv_piPrime_smul_mem_integralSeriesRing_of_eq C hp _ H hH rfl hEq hcoeff
+```
+
+If this fails, the route most likely to succeed is the one the board already lays out: prove `step5_r1_3` and `step5_r1_4`. The target then follows in one line:
+
+```lean
+exists_negLogTheta_frobenius_congruence_step5_r1_4 hp _ H hH
+  (by simpa using hcoeff 0 (Nat.pos_of_ne_zero (exists_negLogTheta_frobenius_congruence_step1 hp |> fun h => by exact_mod_cast h)))
+  (C.exists_negLogTheta_frobenius_congruence_step5_r1_3 H hEq)
+```
+
+For `r1_4`, the most useful thing is a library lemma about `logOf` and `integralSeriesRing`, or an X-adic closedness lemma for `integralSeriesRing`. It would help to search the imported files (`LogTheta.lean`, `IntegralParameter.lean`, `FormalParameter.lean`) for one.

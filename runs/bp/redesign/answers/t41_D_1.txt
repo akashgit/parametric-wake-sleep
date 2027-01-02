@@ -1,0 +1,29 @@
+I can't give a complete proof I'm confident will check. This target is the Chebotarev density theorem in disguise, and I found no elementary shortcut.
+
+**Why there's no shortcut.** The condition `g⁻¹ * x.frob ∈ M.fixingSubgroup` says that `x.frob` restricted to the finite Galois extension `M/E` equals `g` restricted to `M`.
+
+- For places unramified in `M`, the fields of `FrobeniusDatum` pin `x.frob|_M` down to its conjugacy class.
+  - `IsFrob valuationSubring q frob⁻¹` fixes the Frobenius once the place over `Ω` is chosen.
+  - Moving `valuationSubring` to `σ(A)` only conjugates it.
+- Inertia gives extra freedom only at the finitely many places that ramify in `M`.
+
+So you need infinitely many primes of prime norm whose Frobenius class is that of `g|_M`. That is Chebotarev, which reduces to Dirichlet's theorem when `M/E` is cyclotomic. Mathlib doesn't have it, which fits with 0 of 672 attempts passing.
+
+**What would work.** The proof is a one-liner if the development has a Chebotarev-type lemma. The `Lib.ClassField.*` or `Lib.GaloisRep.Main.*` files might have one, for example an infinitude of Frobenius data with prescribed restriction, or density of Frobenius elements in `Gal(Ω/E)`. I can't see those files, so the block below only tries a few guessed names inside `first`. Any guess that doesn't exist just fails and the next is tried, but I expect it to fail unless one of the names is right.
+
+```lean4
+lemma avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2 (M : IntermediateField D.E Ω)
+    (hM : FiniteDimensional D.E M) (hG : IsGalois D.E M) (g : Gal(Ω/D.E)) :
+    {v : FinPlace D.E | ∃ x : FrobeniusDatum D.E, x.place = v ∧
+      g⁻¹ * x.frob ∈ M.fixingSubgroup}.Infinite := by
+  first
+  | exact New.FrobeniusDatum.infinite_place_frob_mem_coset M hM hG g
+  | exact New.chebotarev_infinite M hM hG g
+  | exact New.infinite_frobeniusDatum_mul_mem_fixingSubgroup M hM hG g
+  | exact (New.chebotarev (E := D.E) M hM hG g)
+```
+
+**Recommendation for the plan.** Search the development for `Chebotarev`, `chebotarev`, `dense` together with `frob`, or `FrobeniusDatum` together with `Infinite`.
+
+- If such a lemma exists, this step closes directly with it.
+- If none exists, this branch of the plan depends on Chebotarev and won't close. Replan `avatar_conjGal_mul_avatar` another way. One option is to deduce the identity from continuity plus the structure of the avatar as an algebraic Hecke character (for example via `avatar` compatibility lemmas in `Lib.ClassField.Avatar`), instead of density of Frobenius elements.

@@ -1,0 +1,23 @@
+{
+ "test1_with_H_solved": true,
+ "test1_without_H_solved": false,
+ "test2_path_solved": true,
+ "conditional_portable_bridge": true,
+ "conditional_portable_bridge_detail": {
+  "ok": true,
+  "how": "answer",
+  "route": "r9",
+  "application": " by\n  apply portable_bridge <;> rfl"
+ },
+ "conditional_irrelevant": false,
+ "alone_portable_bridge": true,
+ "alone_axiom_free": true,
+ "alone_broken": false,
+ "relevant_portable_bridge": true,
+ "trivial_portable_bridge": false,
+ "passthrough_premise": true,
+ "passthrough_portable_bridge": false,
+ "failed": [],
+ "passed": true,
+ "t": "2027-01-02 13:28:20"
+}

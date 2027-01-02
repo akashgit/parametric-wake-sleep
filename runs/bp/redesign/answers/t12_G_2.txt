@@ -1,0 +1,34 @@
+I could not check this against the development, so it may not compile. I have no Lean toolchain here, and several constants are hidden from me: `pairTheta`, `thetaOnRealData`, `quotMeasure` and the right-invariance instances.
+
+The helper lemma is plain Mathlib and should compile as stated: a right-invariant measure lets you substitute `F₁ q = F₂ (q * y)` under the integral.
+
+The target proof then depends on two assumptions I could not confirm:
+
+1. **Right-invariance.** `V.quotMeasure` must carry (or be given) an `IsMulRightInvariant` instance.
+2. **Kernel relation.** The theta kernel `pairTheta` of the datum whose real part is `realPairWeil (targetWeight n μ) 0 (1, h) v` must equal the kernel of the original datum translated on the right by the real point `(h, 1)`. This is the role `thetaOnRealData_mul_real` plays term by term. I have put several guesses inside `first` combinators, but none of them is known to close the goal.
+
+```lean4
+/-- Integrals against a right-invariant measure are unchanged when the integrand is
+rewritten as a right translate: if `F₁ q = F₂ (q * y)` for all `q`, the two integrals agree. -/
+theorem integral_eq_of_eq_comp_mul_right {G : Type*} [Group G] [MeasurableSpace G]
+    [MeasurableMul G] (ν : Measure G) [ν.IsMulRightInvariant] (y : G) {F₁ F₂ : G → ℂ}
+    (hF : ∀ q, F₁ q = F₂ (q * y)) : ∫ q, F₁ q ∂ν = ∫ q, F₂ q ∂ν := by
+  simp_rw [hF]
+  exact integral_mul_right_eq_self F₂ y
+
+lemma thetaLarge_realPairWeil_p1_step1_r1_1_r4_2 (μ : InfinitePlace E → ℤ)
+    (𝔠 : SplitTameChar E μ) (h : GInf E t) (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+    (g : G E s) (v : PairFock E s t) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) g =
+      thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V v Φ 𝔠.readsAt) g := by
+  unfold thetaIntegral
+  refine integral_eq_of_eq_comp_mul_right _ ((h, 1) : G E t) fun q ↦ ?_
+  first
+    | simp only [pairTheta, thetaOnRealData_mul_real, targetWeight, Int.natCast_div,
+        Nat.cast_ofNat, sub_eq_add_neg, Pi.neg_apply]
+    | simp [pairTheta, thetaOnRealData_mul_real, targetWeight, sub_eq_add_neg]
+    | (simp only [pairTheta]; congr 1; ext x; rw [thetaOnRealData_mul_real]; congr 2;
+        funext τ; simp [targetWeight, sub_eq_add_neg])
+```

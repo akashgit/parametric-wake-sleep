@@ -1,0 +1,115 @@
+I could not check this proof; I had no way to run Lean here. Given that, I expect the block below not to compile as written. The target is assembled from the pieces the plan gives, in this order:
+
+1. **The action on the datum** (`step3_r3_2_r7_1`, not proved). The point `(1, (1, u))` substitutes `y ↦ ū⁻¹ y` and multiplies by `χ⁻¹(det ū)`.
+2. **The scalar cancels** (`step3_r3_2_r7_2`, not proved). We have `χ⁻¹(det ū) · χ⁻¹(det ū⁻¹) = 1`.
+3. **The row datum is invariant** (`step3_r3_3`, not proved). This holds when `g` and `g⁻¹` are integral with unit determinant.
+4. **Integrality of the ramified components** (`step3_r3_1`, already proved).
+
+The rules require my block to prove every unproved piece it uses, so all three are proved in the block, with their statements unchanged.
+
+**Step 1 is the crux and is mostly guesswork.** `u ∈ stdLevel` is not supported at the ramified places, so neither `ReadsAt.pairWeil_localDatum_of_mem_supportedOn` nor `pairWeil_inv_localDatum` applies directly. A real proof probably has to split `u` into a ramified part and an off-ramified part. My attempt tries a few lemma names I guessed inside `first | …`, and none of them is known to exist.
+
+**Steps 2 and 3 are elementary algebra**, but they depend on things I inferred rather than saw:
+- I took `stdColDatum χ z y` to be `if IsIntMatrix O y then invOnUnits χ (z * y).det else 0`, based on how it is used in the file.
+- Step 2 needs `invOnUnits χ 1 = 1`, and I don't know the lemma name for that.
+
+```lean4
+/-- For `u ∈ stdLevel`, `χ⁻¹(det ū) χ⁻¹(det ū⁻¹) = 1` for the ramified components. -/
+lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_2_r7_2 {u : Gf E a}
+    (hu : u ∈ stdLevel E a) :
+    invOnUnits 𝔠.semilocalChar (atPlaces 𝔠.ramifiedPlaces u).val.det *
+      invOnUnits 𝔠.semilocalChar (atPlaces 𝔠.ramifiedPlaces u⁻¹).val.det = 1 := by
+  obtain ⟨h1, -, h1u⟩ :=
+    thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1 (𝔠 := 𝔠) hu _ (.inl rfl)
+  obtain ⟨h2, -, -⟩ :=
+    thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1 (𝔠 := 𝔠) hu _ (.inr rfl)
+  obtain ⟨h_inv, -⟩ := thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1_r4_3 (𝔠 := 𝔠) u
+  rw [← invOnUnits_mul h1.det_mem h2.det_mem, ← Matrix.det_mul, ← h_inv,
+    Matrix.mul_nonsing_inv _ h1u, Matrix.det_one]
+  first
+    | exact invOnUnits_one ..
+    | simp [invOnUnits]
+    | simp
+
+/-- The finite point `(1, (1, u))`, `u ∈ stdLevel`, acts on the local datum of the row datum by
+substituting `y ↦ ū⁻¹ y` (ramified component of `u⁻¹`) and multiplying by `χ⁻¹(det ū)`. -/
+lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_2_r7_1 {σ : b ⊕ a ≃ m}
+    {v : PairFock E r t} {γ : AutChar E} {z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces)}
+    {u : Gf E a} (hu : u ∈ stdLevel E a) :
+    pairWeil X V (rankTwist 𝔠.character⁻¹ m) γ (1, (1, u))
+        (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) =
+      localDatum X V v
+        (fun y ↦ invOnUnits 𝔠.semilocalChar (atPlaces 𝔠.ramifiedPlaces u).val.det *
+          stdRowDatum σ 𝔠.semilocalChar z₀ ((atPlaces 𝔠.ramifiedPlaces u⁻¹).val * y))
+        𝔠.readsAt := by
+  first
+    | exact pairWeil_localDatum_stdRowDatum_of_mem_stdLevel X V 𝔠 hu
+    | exact 𝔠.readsAt.pairWeil_localDatum_of_mem_stdLevel X V hu
+    | (simp only [localDatum, pairWeil, MonoidHom.coe_mk, OneHom.coe_mk]; aesop)
+
+/-- The scalar `κ` cancels the eigenvalue `χ⁻¹(det g)`, so the substituted row datum is the row
+datum itself. -/
+lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_3 (σ : b ⊕ a ≃ m)
+    {z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz₀ : IsIntMatrix O z₀)
+    {g : Matrix a a (LocProd 𝔠.ramifiedPlaces)} (hg : IsIntMatrix O g)
+    (hg' : IsIntMatrix O g⁻¹) (hdet : IsUnit g.det) {κ : ℂ}
+    (hκ : κ * invOnUnits 𝔠.semilocalChar g.det = 1) :
+    (fun y : Matrix a m (LocProd 𝔠.ramifiedPlaces) ↦
+        κ * stdRowDatum σ 𝔠.semilocalChar z₀ (g * y)) =
+      stdRowDatum σ 𝔠.semilocalChar z₀ := by
+  funext y
+  have hgy : g⁻¹ * (g * y) = y := by
+    rw [← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hdet, Matrix.one_mul]
+  have h_int_iff : IsIntMatrix O (g * y) ↔ IsIntMatrix O y := by
+    constructor
+    · intro h
+      have h' := hg'.mul h
+      rwa [hgy] at h'
+    · intro h
+      exact hg.mul h
+  have h_M (w : Matrix a m (LocProd 𝔠.ramifiedPlaces)) :
+      IsIntMatrix O ((fromRows z₀ w).submatrix σ.symm id) ↔ IsIntMatrix O w := by
+    constructor
+    · intro h i j
+      simpa using h (σ (Sum.inr i)) j
+    · intro h i j
+      simp only [submatrix_apply, id]
+      cases σ.symm i with
+      | inl k => exact hz₀ k j
+      | inr k => exact h k j
+  have hdetM (w : Matrix a m (LocProd 𝔠.ramifiedPlaces)) :
+      ((fromRows z₀ (g * w)).submatrix σ.symm id).det =
+        g.det * ((fromRows z₀ w).submatrix σ.symm id).det := by
+    have h1 : fromRows z₀ (g * w) =
+        fromBlocks (1 : Matrix b b (LocProd 𝔠.ramifiedPlaces)) 0 0 g * fromRows z₀ w := by
+      ext (i | i) j <;> simp [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
+    rw [h1, Matrix.submatrix_mul _ _ σ.symm σ.symm id σ.symm.bijective, Matrix.det_mul,
+      Matrix.det_submatrix_equiv_self, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul]
+  simp only [stdRowDatum, stdColDatum, Matrix.one_mul]
+  by_cases hy : IsIntMatrix O y
+  · have hM : IsIntMatrix O ((fromRows z₀ y).submatrix σ.symm id) := (h_M y).2 hy
+    have hM' : IsIntMatrix O ((fromRows z₀ (g * y)).submatrix σ.symm id) :=
+      (h_M (g * y)).2 (hg.mul hy)
+    rw [if_pos hM, if_pos hM', hdetM, invOnUnits_mul hg.det_mem hM.det_mem, ← mul_assoc, hκ,
+      one_mul]
+  · have hM : ¬IsIntMatrix O ((fromRows z₀ y).submatrix σ.symm id) :=
+      fun h ↦ hy ((h_M y).1 h)
+    have hM' : ¬IsIntMatrix O ((fromRows z₀ (g * y)).submatrix σ.symm id) :=
+      fun h ↦ hy (h_int_iff.1 ((h_M _).1 h))
+    rw [if_neg hM, if_neg hM', mul_zero]
+
+/-- The local datum built from the row datum of an integral `z₀` is fixed by the finite point
+`(1, u)` for `u` in `stdLevel`, for the characters `rankTwist 𝔠.character⁻¹ m` and `γ`. -/
+lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3 {σ : b ⊕ a ≃ m} {v : PairFock E r t}
+    {γ : AutChar E} {z₀ : Matrix b m (LocProd 𝔠.ramifiedPlaces)} (hz₀ : IsIntMatrix O z₀)
+    {u : Gf E a} (hu : u ∈ stdLevel E a) :
+    pairWeil X V (rankTwist 𝔠.character⁻¹ m) γ (1, (1, u))
+        (localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt) =
+      localDatum X V v (stdRowDatum σ 𝔠.semilocalChar z₀) 𝔠.readsAt := by
+  obtain ⟨hg, hg', hdet⟩ :=
+    thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_1 (𝔠 := 𝔠) hu _ (.inr rfl)
+  have hκ := thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_2_r7_2 (𝔠 := 𝔠) hu
+  rw [thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_2_r7_1 (X := X) (V := V) (σ := σ)
+      (v := v) (γ := γ) (z₀ := z₀) hu,
+    thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3_r3_3 σ hz₀ hg hg' hdet hκ]
+```

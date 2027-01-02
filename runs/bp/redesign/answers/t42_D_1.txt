@@ -1,0 +1,69 @@
+I couldn't compile this, so treat it as unverified until it builds.
+
+**Proof idea.** Take `Ψ` from `exists_higman_operator hQ (.id _) Function.injective_id`, the same call `exists_deformed_norm_family` uses. It gives `∑ g, ρ g⁻¹ * Ψ * ρ g = c` for the full group `∏ GL_n(𝔽_{w j})`. Apply both sides to a base-level form `y`. The proof then rests on three steps:
+
+1. **Invariance.** `ρ g y = y` for every `g`. This is the step most likely to fail.
+   * `ρ g` acts by `D.repOff` of a lift that lies in the maximal compact subgroup `stdLevel`.
+   * A base-level form lies in `levelSpace D.repOff (levelOf ![] ⊥)`.
+   * So the membership hypothesis `hy.2` applies directly.
+   * I haven't seen the definitions of `levelOf`, `levelSpace` or `liftResidue`. This step therefore tries several possible shapes of `levelSpace` and several tactics for the goal that the lift lies in `levelOf ![] ⊥`.
+2. **Simplify.** Each term `ρ g⁻¹ (Ψ (ρ g y))` becomes `ρ g⁻¹ (Ψ y)`, and the cast of `c` applied to `y` becomes `c • y`.
+3. **Reindex.** Replace `g` by `g⁻¹` in the sum.
+
+If the invariance step fails, the fallback is to prove it as its own lemma once the definitions are visible.
+
+```lean4
+lemma exists_norm_apply_eq_smul_p1_step3 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :
+    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        (D.residueRep Q g).val (Ψ.val y) = c • y := by
+  obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place,
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        D.residueRep Q (g⁻¹) * Ψ * D.residueRep Q g = c := by
+    first
+    | exact exists_higman_operator hQ (.id _) Function.injective_id
+    | (obtain ⟨Ψ, hΨ⟩ := exists_higman_operator hQ (.id _) Function.injective_id;
+       exact ⟨Ψ, by simpa using hΨ⟩)
+  refine ⟨Ψ, fun y hy ↦ ?_⟩
+  have inv : ∀ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+      (D.residueRep Q g).val y = y := by
+    intro g
+    have hy2 := hy.2
+    apply Subtype.ext
+    try change D.repOff (liftResidue ((reindexResidueGL Q).toMonoidHom g)) y.val = y.val
+    first
+    | refine (hy2 ⟨_, ?_⟩).trans (one_smul ℂ _)
+    | refine hy2 ⟨_, ?_⟩
+    | refine (hy2 _ ?_).trans (one_smul ℂ _)
+    | refine hy2 _ ?_
+    all_goals
+      first
+      | (simp; done)
+      | (simp [levelOf]; done)
+      | trivial
+      | exact Subsingleton.elim _ _
+      | (simp [levelOf, Subgroup.mem_bot]; done)
+      | (constructor <;> simp [levelOf] <;> done)
+  have h1 : (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+      D.residueRep Q (g⁻¹) * Ψ * D.residueRep Q g).val y =
+      ((c : D.integralEnd Q.place)).val y := by
+    rw [hΨ]
+  have hc : ((c : D.integralEnd Q.place)).val y = c • y := by
+    first
+    | (simp; done)
+    | rfl
+    | (rw [← nsmul_one c]; rfl)
+    | (rw [← nsmul_one c]; simp; done)
+  have h2 : ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+      (D.residueRep Q (g⁻¹)).val (Ψ.val y) = c • y := by
+    rw [← hc, ← h1, exists_norm_apply_eq_smul_p1_step1]
+    refine Finset.sum_congr rfl fun g _ ↦ ?_
+    first
+    | (rw [integralEnd_mul_apply, integralEnd_mul_apply, inv g])
+    | (simp only [integralEnd_mul_apply, inv g])
+    | (change _ = (D.residueRep Q (g⁻¹)).val (Ψ.val ((D.residueRep Q g).val y)); rw [inv g])
+  rw [← h2]
+  first
+  | exact ((Equiv.inv _).sum_comp fun g ↦ (D.residueRep Q g).val (Ψ.val y)).symm
+  | exact Fintype.sum_equiv (Equiv.inv _) _ _ fun _ ↦ by simp
+```

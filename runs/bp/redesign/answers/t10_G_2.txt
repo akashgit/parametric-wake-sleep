@@ -1,0 +1,77 @@
+I couldn't produce a proof I'm confident in. The block below is a partial attempt and has not been compiled. Two of its three leaves are guesses and will very likely fail.
+
+- **Core issue:** the target only holds if the level `levelY ϑ D.m` is neat, meaning the class of `x` has trivial automorphism group. Proving that needs facts about the local components of the level and the definition of `deltaForm`, and I don't have either.
+- **`classAut_levelY_eq_bot`:** this rests on an unproved local-reduction fact, the one the board calls `..._r8_1`. It needs a homomorphism to the points at a place dividing the modulus that kills torsion in the level and is injective on rational points. I can't write that without `levelY`'s definition. Its proof below is a placeholder (`apply?`), so this leaf is not proved.
+- **`lastPathDelta_apply_self_of_bot` and the ≥ half of the equivariance leaf:** both depend on `deltaForm` unfolding the way I guessed. I have not seen the definition, so the `simp` calls are guesses.
+- **What I expect to check:** the generic helper `eq_or_forall_of_ne`, the final assembly, and the ≤ direction. The ≤ direction comes from `Rows.weylNormSq_deltaForm_le` with `Nat.card ⊥ = 1`.
+
+```lean4
+/-- Generic dichotomy helper: if every nonzero value `f g` has the same "size" `N (f g) = c`, then
+each value is either zero or of size `c`. -/
+theorem eq_or_forall_of_ne {G V : Type*} [Zero V] {R : Type*} (f : G → V) (N : V → R) (c : R)
+    (h : ∀ g, f g ≠ 0 → N (f g) = c) (g : G) : f g = 0 ∨ N (f g) = c := by
+  by_cases hg : f g = 0
+  · exact Or.inl hg
+  · exact Or.inr (h g hg)
+
+/-- Neatness of `levelY ϑ m` (NOT verified: relies on the local reduction at a place of the
+modulus, whose principal congruence subgroup is torsion-free). -/
+lemma classAut_levelY_eq_bot {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist)
+    (x : Gf D.E (D.Y D.m)) :
+    classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥ := by
+  obtain ⟨H, _, f, hf_tors, hf_inj⟩ :
+      ∃ (H : Type) (_ : Group H) (f : Gf D.E (D.Y D.m) →* H),
+        (∀ k ∈ D.levelY ϑ D.m, IsOfFinOrder k → f k = 1) ∧
+        (∀ γ : Gf D.E (D.Y D.m), γ ∈ stdEmbFin.range → f γ = 1 → γ = 1) := by
+    apply?
+  refine (Subgroup.eq_bot_iff_forall _).2 fun γ hγ ↦ ?_
+  have hk : x⁻¹ * γ * x ∈ D.levelY ϑ D.m :=
+    weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_2_r5_1 ϑ x γ hγ
+  have hfin : IsOfFinOrder γ := weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_1 ϑ x γ hγ
+  have hfin' : IsOfFinOrder (x⁻¹ * γ * x) := by
+    have : x⁻¹ * γ * x = MulAut.conj x⁻¹ γ := by simp [MulAut.conj_apply]
+    rw [this]
+    exact (MulEquiv.isOfFinOrder_iff _).2 hfin
+  have h1 := hf_tors _ hk hfin'
+  have hγ1 : f γ = 1 := by
+    have : f γ = f x * f (x⁻¹ * γ * x) * f x⁻¹ := by
+      simp [map_mul, map_inv, mul_assoc]
+    rw [this, h1]; simp
+  exact hf_inj γ (weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_2_r5_3 ϑ x hγ) hγ1
+
+/-- With trivial automorphism group the delta form takes the value `v` at `x` (guess at the
+unfolding of `deltaForm`). -/
+lemma lastPathDelta_apply_self_of_bot {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist)
+    (x : Gf D.E (D.Y D.m)) (v : D.DualVector)
+    (hbot : classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥) :
+    (lastPathDelta ϑ x v).val.val x = v := by
+  simp [lastPathDelta, deltaForm, hbot]
+
+/-- Nonzero values of the delta form have the conjugate Weyl norms of `v`, when the class of `x`
+has trivial automorphism group. -/
+lemma weylNormSq_lastPathDelta_eq_of_ne {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist)
+    (x : Gf D.E (D.Y D.m)) (v : D.DualVector)
+    (hbot : classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥) (σ : ℂ ≃+* ℂ)
+    (g : Gf D.E (D.Y D.m)) (hg : (lastPathDelta ϑ x v).val.val g ≠ 0) :
+    weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v) := by
+  apply le_antisymm
+  · have := Rows.weylNormSq_deltaForm_le (K := D.levelY ϑ D.m)
+      (e := D.lastPathDetExp false 0) (κ := D.lastPathColumns false)
+      (χ := (1 : D.levelY ϑ D.m →* ℂ)) (fun _ ↦ by simp) σ x v g
+    simpa [hbot, lastPathDelta] using this
+  · simp [lastPathDelta, deltaForm, hbot] at hg ⊢
+
+lemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)) :
+    (lastPathDelta ϑ x v).val.val g = 0 ∨
+      weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v) :=
+  eq_or_forall_of_ne (fun g ↦ (lastPathDelta ϑ x v).val.val g) (fun w ↦ weylNormSq (σ ∘ w))
+    (weylNormSq (σ ∘ v))
+    (fun g hg ↦ weylNormSq_lastPathDelta_eq_of_ne ϑ x v (classAut_levelY_eq_bot ϑ x) σ g hg) g
+```
+
+To finish this, I need two things from the development:
+
+1. The definitions of `levelY` and `deltaForm`.
+2. Any lemma already in the code base that says the class automorphism group is trivial. `isShort_deltaForm`'s `free` hypothesis suggests one exists.
+
+With those I can replace the `apply?` and the guessed `simp` calls with real proofs.

@@ -78,10 +78,13 @@ def check_alone(tid, h):
     """H alone after the verified context (real proofs): clean, no sorry, standard axioms."""
     head, ctx = vpieces(tid); src = ctx + hfull(h) + "\n\n#print axioms " + h["name"] + "\n"; a = ctx.count("\n") + 1
     rc, out = R.lean(src); ms = R.messages(out)
-    errs = [t for l, c, s, t in ms if s == "error" and l >= a]; sor = [l for l, c, s, t in ms if s == "warning" and "sorry" in t and l >= a]
+    errs = [t for l, c, s, t in ms if s == "error" and l >= a]; sor = [l for l, c, s, t in ms if SORRY_W((l, c, s, t)) and l >= a]
     ax = axioms_of(out, h["name"])
     return dict(ok=rc == 0 and not errs and not sor and not R.killed(rc, out) and ax is not None and ax <= R.STD, rc=rc,
                 first_error=(errs[0][:300] if errs else ""), axioms=sorted(ax) if ax is not None else None, killed=R.killed(rc, out))
+
+
+SORRY_W = lambda m: m[2] == "warning" and "declaration uses 'sorry'" in m[3].replace("`", "'")     # the predicate of R.verdict
 
 
 def axioms_of(out, name):
@@ -126,13 +129,13 @@ def conditional(tid, gap, routes, h, answer_file):
     tgt = next((t for k, n, t in blocks if k == "target"), None) if blocks else None
     adm = ("helper", h["name"], h["statement"].rstrip() + " := by\n  sorry")
     tries = ([("answer", tgt)] if tgt else []) + [("connector", " by\n  first\n  | exact {0}\n  | (apply {0} <;> (first | rfl | assumption))\n  | fail \"CONNECTOR_MISS\"".format(h["name"]))]
-    killed_any = False
+    killed_any = False; diag = []
     for how, proof in tries:
         for pid in routes:
             src, meta = R.assemble(tid, gap, pid, [adm, ("target", gap, proof)]); rc, out = R.lean(src); v = R.verdict(src, meta, rc, out)
             killed_any = killed_any or v["killed"]
             hb = next(g for g in meta["ranges"] if g["kind"] == "helper")
-            others = [m for m in R.messages(out) if m[2] == "warning" and "sorry" in m[3] and not hb["a"] <= m[0] <= hb["b"]]
+            others = [m[0] for m in R.messages(out) if SORRY_W(m) and not hb["a"] <= m[0] <= hb["b"]]
             # DIAGNOSTIC eligibility only (final scoring stays fully strict): the strict audit may flag exactly the banned token after the
             # prefix, and the only banned token after the prefix must be the one placeholder `sorry` inside H's block
             tail_lines = src[len(meta["head"]):].split("\n"); off = meta["head"].count("\n")
@@ -141,7 +144,9 @@ def conditional(tid, gap, routes, h, answer_file):
             if (v["errors_before"] == v["errors_gap"] == v["errors_after"] == 0 and not v["killed"] and not others and
                     v["strict"] == ["banned token after the prefix"] and only_placeholder):
                 return dict(ok=True, how=how, route=pid, application=proof)
-    return dict(ok=False, killed=killed_any)
+            diag.append(dict(how=how, route=pid, bans=bans, others=others, strict=v["strict"], errors=[v["errors_before"], v["errors_gap"], v["errors_after"]],
+                             killed=v["killed"], helper_lines=[hb["a"], hb["b"]], first_error=v["first_error"][:200]))
+    return dict(ok=False, killed=killed_any, diag=diag)
 
 
 def screen():
@@ -211,16 +216,27 @@ def freeze():
     for k, v in P.items(): open(os.path.join(OUT, f"prompts/{k}.txt"), "w").write(v)
     srv = json.load(open(os.path.join(B.ROOT, "runs/bp/rt/E0/top1_servers.json"))); json.dump(srv, open(SRV, "w"), indent=1)
     arms = {t: (["base"] if int(t) in NO_A else ["base", "A"]) for t in set(inp["test1"]) | set(inp["test2"])}
+    ROLE = {r["tid"]: r["role"] for r in json.load(open(os.path.join(RD, "roots.json")))}; RS = json.load(open(os.path.join(RD, "spec.json")))
+    RV = {(v["tid"], v["arm"], v["k"]): v for f in ("verdicts.jsonl", "verdicts_rescored.jsonl") for v in jl(os.path.join(RD, f))}   # re-scored rows win
+    RV = [v for v in RV.values() if v.get("original_rule_pass") is not False]; CANDS = list(jl(os.path.join(OUT, "candidates.jsonl")))
     S = dict(test="bridge test (GPU + Lean only, no frontier calls)", status="frozen before any draw", frozen_at=time.strftime("%Y-%m-%d %H:%M:%S"),
              inputs={test: {t: dict(name=x["name"], arm=x["arm"], k=x["k"], phase=x["phase"], gap=x["gap"], text_sha256=x["text_sha256"],
-                                    answer_sha256=x["answer_sha256"], passthrough=x["passthrough"], application=(x.get("conditional") or {}).get("application"))
-                            for t, x in d.items()} for test, d in inp.items()},
+                                    answer_sha256=x["answer_sha256"], passthrough=x["passthrough"], application=(x.get("conditional") or {}).get("application"),
+                                    role=ROLE[int(t)], redesign_split=("DEV" if int(t) in RS["dev"] else "CONFIRMATION" if int(t) in RS["confirmation"] else "-"),
+                                    redesign_solved=sorted(f"{v['arm']}{v['k']}" for v in RV if v["tid"] == int(t) and v["solved"]),
+                                    others=[dict(name=y["name"], arm=y["arm"], k=y["k"], phase=y["phase"], text_sha256=y["text_sha256"]) for y in
+                                            CANDS if y["tid"] == int(t) and y.get(key) and y["text_sha256"] != x["text_sha256"]])
+                            for t, x in d.items()} for test, d, key in ((tt, inp[tt], kk) for tt, kk in (("test1", "eligible_i"), ("test2", "eligible_ii")))},
              candidates_sha256=sha(open(os.path.join(OUT, "candidates.jsonl")).read()), prompts={k: sha(v) for k, v in P.items()},
              arms=arms, no_adapter=sorted(NO_A), draws_per_arm_per_condition=N, decoding=dict(temperature=TEMP, top_p=TOP_P, max_tokens=MAXTOK),
              checker="each distinct candidate alone in its own file: redesign.py's full root assembly under the project's Lean options (real proofs for "
                      "every verified piece and for H; no sorry in the context); exact?/apply? substituted from that file, then re-assembled; clean, "
                      "standard axioms, strict audit, kernel re-check; every success logged with uses-H and solves-without-H",
-             primary="test 1 availability: per arm, root solved (any of 64) with vs without H, exact sign test over gaps; passthrough inputs apart",
+             primary="test 1 availability: per arm, root solved (any of 64) with vs without H, exact sign test over the NOVEL roots' gaps whose input "
+                     "is not a trivial passthrough; passthrough inputs, t6 (calibration) and t11/t31/t47 (exploratory) reported apart; test 2 reported "
+                     "per root (no credit for conditional files)",
+             pool="one candidate per root per test: the first in the fixed order (phase, call k, arm G then D, helper order in the answer); the "
+                  "others are recorded under 'others' and not drawn",
              files={k: sha(open(v).read()) for k, v in [("bridge.py", __file__), ("redesign.py", R.__file__), ("servers.json", SRV)]})
     json.dump(S, open(os.path.join(OUT, "spec.json"), "w"), indent=1, ensure_ascii=False); print("spec.json written", flush=True)
 
@@ -248,7 +264,8 @@ def control():
     res["test2_path_solved"] = score_alone(6, gap, ["r9"], h["proof"], h=h, application=cand, test="test2")["solved"]   # True
     af = os.path.join(OUT, "control_answer.txt")
     open(af, "w").write("```lean4\n" + th.stmt(gap) + " :=" + cand + "\n```\n")
-    res["conditional_portable_bridge"] = conditional(6, gap, ["r9"], h, af)["ok"]                      # True
+    cpb = conditional(6, gap, ["r9"], h, af); res["conditional_portable_bridge"] = cpb["ok"]          # True
+    res["conditional_portable_bridge_detail"] = cpb
     irr = dict(name="rd_irrelevant_h", statement="theorem rd_irrelevant_h : (1 : ℕ) = 1", proof=" rfl")
     res["conditional_irrelevant"] = conditional(6, gap, ["r9"], irr, af)["ok"]                         # False
     res["alone_portable_bridge"] = check_alone(6, h)["ok"]                                             # True
@@ -339,10 +356,12 @@ def report():
         for t in sorted({k[0] for k in Y}):
             w, wo = Y.get((t, arm, "with")), Y.get((t, arm, "without"))
             if not (w and wo): continue
-            ws, wos = w["c"] > 0, wo["c"] > 0; b += ws and not wos; c += wos and not ws
-            pt = S.get("inputs", {}).get("test1", {}).get(str(t), {}).get("passthrough", {}).get("label")
-            rows.append(f"  t{t:2d} with {w['c']}/{w['n']} without {wo['c']}/{wo['n']}{'  [passthrough]' if pt else ''}")
-        L += [f"TEST 1 {arm}: with-only {b}, without-only {c}, exact sign test p = {signtest(b, c):.3f}"] + rows
+            inp_ = S.get("inputs", {}).get("test1", {}).get(str(t), {}); pt = inp_.get("passthrough", {}).get("label"); role = inp_.get("role", "novel")
+            ws, wos = w["c"] > 0, wo["c"] > 0
+            if role == "novel" and not pt: b += ws and not wos; c += wos and not ws
+            rows.append(f"  t{t:2d} with {w['c']}/{w['n']} without {wo['c']}/{wo['n']}{'  [passthrough: not in the primary]' if pt else ''}"
+                        f"{'  [' + role + ': not in the primary]' if role != 'novel' else ''}")
+        L += [f"TEST 1 {arm} (primary: novel roots, no passthrough): with-only {b}, without-only {c}, exact sign test p = {signtest(b, c):.3f}"] + rows
     for y in jl(os.path.join(OUT, "test2.jsonl")): L.append(f"TEST 2 t{y['tid']} {y['arm']}: {y['c']}/{y['n']} root solved via the proved helper")
     txt = "\n".join(L) + "\n"; open(os.path.join(OUT, "summary.txt"), "w").write(txt); print(txt, flush=True)
 

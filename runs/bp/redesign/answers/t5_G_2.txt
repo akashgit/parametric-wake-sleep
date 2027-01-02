@@ -1,0 +1,43 @@
+The target follows from step2 and step3, and I prove both in the block as the rules require. I couldn't compile any of this, and step3 is a best guess.
+
+- **Step2 should be solid.** It rewrites `D.transposedChain 1 true 0` as `transposedChain ϑ true 0` using `transposedChain_one_true_eq_transposedChain`. Then it applies the file's `formRep_transposedChain_eq_self` with `hpos : 0 < D.m`.
+- **Step3 is the weak point.** It needs `ψ ∈ D.gridLevelForms 0` from invariance under points that are trivial modulo `triangleModulus true ϑ`. That depends on how `levelSpace` and `principalLevel` are defined, and I haven't seen either definition. So step3 tries several likely unfoldings inside a `first` block. If none matches the real definitions, step3 will fail and needs a proof written against the actual `levelSpace`/`principalLevel` API.
+- **The two failed attempts** probably broke because `apply ..._p2_step3` left the twist `ϑ` unassigned, and then `D.transposedChain 1` didn't match `transposedChain ?ϑ`. The proof below passes `ϑ` explicitly and goes through step2.
+
+```lean4
+/-- A linear map whose every value lies in a submodule has its range inside that submodule. -/
+lemma range_le_of_forall_apply_mem {M N : Type*} [AddCommGroup M] [Module ℂ M]
+    [AddCommGroup N] [Module ℂ N] (f : M →ₗ[ℂ] N) (S : Submodule ℂ N)
+    (h : ∀ x, f x ∈ S) : LinearMap.range f ≤ S := by
+  rintro _ ⟨x, rfl⟩
+  exact h x
+
+lemma map_transposedChain_le_gridLevelForms_p2_step2 (ϑ : D.MFoldTwist) (hpos : 0 < D.m)
+    (φ : D.GridForm true 0 D.m) (u : stdLevel D.E (D.GridIndex true 0 0))
+    (hu : (triangleModulus true ϑ).reductionGL u = 1) :
+    (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val
+        (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ := by
+  rw [transposedChain_one_true_eq_transposedChain (D := D) (b := 0) ϑ (Nat.zero_le _)]
+  exact D.formRep_transposedChain_eq_self true ϑ hpos φ u hu
+
+lemma map_transposedChain_le_gridLevelForms_p2_step3 (ϑ : D.MFoldTwist)
+    (ψ : D.GridForm true 0 0)
+    (h : ∀ u : stdLevel D.E (D.GridIndex true 0 0),
+      (triangleModulus true ϑ).reductionGL u = 1 →
+        (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u.val ψ = ψ) :
+    ψ ∈ D.gridLevelForms 0 := by
+  first
+  | (intro k hk; obtain ⟨u, hu, rfl⟩ := hk; exact h u hu)
+  | (intro k hk; obtain ⟨u, rfl, hu⟩ := hk; exact h u hu)
+  | (intro k hk; exact h ⟨k, hk.1⟩ hk.2)
+  | (simp only [gridLevelForms, levelSpace, principalLevel, Submodule.mem_iInf,
+      LinearMap.mem_ker] at *; aesop)
+
+lemma map_transposedChain_le_gridLevelForms_p2_step4 (ϑ : D.MFoldTwist) (hpos : 0 < D.m) :
+    LinearMap.range (D.transposedChain 1 true 0) ≤ D.gridLevelForms 0 := by
+  apply range_le_of_forall_apply_mem
+  intro φ
+  apply D.map_transposedChain_le_gridLevelForms_p2_step3 ϑ
+  intro u hu
+  exact D.map_transposedChain_le_gridLevelForms_p2_step2 ϑ hpos φ u hu
+```

@@ -1,0 +1,121 @@
+I could not prove the whole target. The block below reduces it to the board piece `apply_eq_zero_of_areMatched_p1_step4_r6_4`, which is marked NOT PROVED and which I did not prove. Until that piece is proved, the block breaks the "use only pieces you also prove" rule. Nothing here has been run through Lean.
+
+**What the block contains**
+
+- **Reduction helper, `centreCoeff_eq_zero_of_selfDual_reduction` (fully proved).** Suppose the coefficient at `x` equals a coefficient at some point `radicalElement l z * levi (q, g')`, and `q` is either a self-dual test pair or a `scaleIdele`-multiple of a frame that is orthonormal for `β`. Then the coefficient at `x` is zero. The first case comes from `h_van`; the second from `centreCoeff_eq_zero_of_orthonormal`.
+- **Replacement for r6_1, `vanishesAtSelfDual_of_forall` (proved).** It unfolds the two definitions and splits the test-pair cases.
+- **Replacement for r6_3, `det_ne_zero_of_isPrimitiveMatrix` (proved).** If `det T = 0`, the image matrix has determinant 0, so `L * X = 1` would force `0 = 1` in `LocProd`. That product is nontrivial because `𝔠.ramifiedPlaces` is nonempty.
+- **The target.** It writes `T = j • β` using r6_2 (PROVED), then applies the helpers. The last step uses r6_4 (NOT PROVED).
+
+**What is still missing: r6_4**
+
+This step rewrites the coefficient at `(1, g)` as a coefficient at a Levi point whose `GL_b` part is orthonormal for `β`. It needs an Iwasawa-type decomposition for the parabolic of `D` and the invariance of `𝒟 Ψ₀`. I could not reconstruct that from the names available to me.
+
+```lean4
+lemma New.Exchange.vanishesAtSelfDual_of_forall
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
+    {t' : b → ℤˣ} (V' : Space E b t') {f : G E r → ℂ}
+    (h_a : ∀ (Y : GL b (𝔸 E)) (k : GL b (𝔸f E)), k ∈ intGL b (Ô E) →
+      Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) * k ∈ U 1 →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • V'.J) f
+          (D.radicalElement c z * D.levi ((scaleIdele E • V'.x * Y : GL b (𝔸 E)), g)) = 0)
+    (h_b : ∀ T : Matrix b b E, IsUnit T → ¬RepresentedBy t' (T.map toAdele) →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • T) f (D.radicalElement c z * D.levi (q, g)) = 0) :
+    D.VanishesAtSelfDual V' f := by
+  unfold New.Space.Splitting.VanishesAtSelfDual
+  intro T c z q g h_pair
+  unfold New.Exchange.IsSelfDualTestPair at h_pair
+  rcases h_pair with ⟨Y, k, hk, rfl, hY, rfl⟩ | ⟨hT, hrep⟩
+  · exact h_a Y k hk hY c z g
+  · exact h_b T hT hrep c z q g
+
+lemma New.Exchange.det_ne_zero_of_isPrimitiveMatrix
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {b : Type} [Fintype b] [DecidableEq b]
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ} {T : Matrix b b E}
+    (hprim : IsPrimitiveMatrix O
+      (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠))) :
+    T.det ≠ 0 := by
+  intro hT0
+  obtain ⟨-, L, -, hL⟩ := hprim
+  have hX : (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)).det = 0 := by
+    have h1 := RingHom.map_det (componentsAt 𝔠)
+      ((invDifferentIdele E)⁻¹.val • T.map toAdele)
+    rw [RingHom.mapMatrix_apply] at h1
+    rw [← h1, Matrix.det_smul]
+    have h2 := RingHom.map_det (toAdele (E := E)) T
+    rw [RingHom.mapMatrix_apply] at h2
+    rw [← h2, hT0, map_zero, mul_zero, map_zero]
+  have h10 : (1 : LocProd 𝔠.ramifiedPlaces) ≠ 0 := by
+    first
+    | exact one_ne_zero
+    | (obtain ⟨w, hw⟩ := 𝔠.nonempty
+       intro h
+       have h' := congrFun h ⟨w, hw⟩
+       simp at h')
+  have hdet := congrArg Matrix.det hL
+  rw [Matrix.det_mul, hX, mul_zero, Matrix.det_one] at hdet
+  exact h10 hdet.symm
+
+lemma New.Exchange.centreCoeff_eq_zero_of_selfDual_reduction
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
+    {t' : b → ℤˣ} (V' : Space E b t') {f : G E r → ℂ} (h_aut : IsAutFunction X f)
+    (h_van : D.VanishesAtSelfDual V' f) {β : Matrix b b E} (hdet : β.det ≠ 0) {x : G E r}
+    (h_red : ∃ (l : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g' : G E s),
+        D.centreCoeff (H.j • β) f x =
+          D.centreCoeff (H.j • β) f (D.radicalElement l z * D.levi (q, g')) ∧
+        (New.Exchange.IsSelfDualTestPair V' β q ∨
+          ∃ q₀ : GL b (𝔸 E), q = scaleIdele E • q₀ ∧ ∃ k ∈ intGL b (Ô E),
+            k.valᴴ * ((q₀.valᴴ * (β.map toAdele * q₀.val)).map Prod.snd * k.val) = 1)) :
+    D.centreCoeff (H.j • β) f x = 0 := by
+  obtain ⟨l, z, q, g', h_eq, h_pair | ⟨q₀, rfl, k, hk, h_orth⟩⟩ := h_red
+  · rw [h_eq]
+    exact h_van _ _ _ _ _ h_pair
+  · rw [h_eq]
+    exact D.centreCoeff_eq_zero_of_orthonormal V' h_aut h_van hdet hk h_orth l z g'
+
+lemma apply_eq_zero_of_areMatched_p1_step4
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n a b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
+    [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : a → ℤˣ} {r : m → ℤˣ}
+    {μ : NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ}
+    {X : Space E m r} {W₁ : Space E n s} {W : Space E a t}
+    {M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ)}
+    {𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ}
+    (h_lift : IsEquivariantLift 𝔠 X M 𝒟) (D : X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit)
+    [IsBaseAdapted D] [IsBaseAdapted D₁] {t' : b → ℤˣ} (V' : Space E b t')
+    (h_frame : stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL ∈ M)
+    (h_aut : IsAutFunction X
+      (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)))
+    (h_a : ∀ (Y : GL b (𝔸 E)) (k : GL b (𝔸f E)), k ∈ intGL b (Ô E) →
+      Y.map (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)) * k ∈ U 1 →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • V'.J)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi ((scaleIdele E • V'.x * Y : GL b (𝔸 E)), g)) = 0)
+    (h_b : ∀ T : Matrix b b E, IsUnit T → ¬RepresentedBy t' (T.map toAdele) →
+      ∀ (c : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (q : GL b (𝔸 E)) (g : G E s),
+        D.centreCoeff (H.j • T)
+          (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL))
+          (D.radicalElement c z * D.levi (q, g)) = 0) :
+    ∀ T : Matrix b b E, Tᴴ = -T →
+      IsPrimitiveMatrix O (((invDifferentIdele E)⁻¹.val • T.map toAdele).map (componentsAt 𝔠)) →
+      ∀ g ∈ Gf.trivialOn m 𝔠.ramifiedPlaces,
+        D.centreCoeff T (𝒟 (stdColDatum 𝔠.semilocalChar (adaptedFrame 𝔠.readsAt D).dualL)) (1, g) =
+          0 := by
+  intro T hT hprim g hg
+  obtain ⟨β, hβ, rfl⟩ := apply_eq_zero_of_areMatched_p1_step4_r6_2 (H := H) hT
+  have hTdet : (H.j • β).det ≠ 0 := New.Exchange.det_ne_zero_of_isPrimitiveMatrix hprim
+  have hdet : β.det ≠ 0 := by
+    intro h
+    apply hTdet
+    simp [Matrix.det_smul, h]
+  have h_van := New.Exchange.vanishesAtSelfDual_of_forall D V' h_a h_b
+  exact New.Exchange.centreCoeff_eq_zero_of_selfDual_reduction D V' h_aut h_van hdet
+    (apply_eq_zero_of_areMatched_p1_step4_r6_4 h_lift D D₁ V' h_frame hβ hdet hprim g hg)
+```

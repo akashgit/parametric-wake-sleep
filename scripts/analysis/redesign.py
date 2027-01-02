@@ -862,11 +862,35 @@ def report():
              f"(G-only {bc}, D-only {cc}, p = {mcnemar(bc, cc):.3f}); G without the connector {sum(g['noconn'] for _, _, g in pairs)}")
     L.append(f"SENSITIVITY (solved only under the corrected search rule, not counted above): {sens or 'none'}")
     H = jl(os.path.join(OUT, "helpers.jsonl"))
-    L.append(f"helpers extracted: {len(H)} ({sum(h['lean_ok'] for h in H)} check in the assembled file); by arm " +
-             str(dict(collections.Counter((h["arm"], h["lean_ok"]) for h in H))))
+    L.append(f"helpers extracted: {len(H)} ({sum(bool(h.get('lean_ok')) for h in H)} check in the assembled file; "
+             f"{sum(bool(h.get('apprentice_only')) for h in H)} apprentice-only, unchecked); by arm " +
+             str(dict(collections.Counter((h["arm"], h.get("lean_ok")) for h in H))))
     txt = "\n".join(L) + "\n"; open(os.path.join(OUT, "summary.txt"), "w").write(txt); print(txt, flush=True)
+
+
+def rescore():
+    """re-score the pre-fix calls (exactly the raw rows kept untouched in verdicts_v1.jsonl: pilot, DEV first pairs, CONFIRMATION first pairs)
+    with the current scorer (the 2 Jan search fix; Lean only, no model calls) into verdicts_rescored.jsonl. report() uses the re-scored rows;
+    a solve that the original rule would not accept (original_rule_pass False) is reported as a sensitivity, not in the primary."""
+    roots = {r["tid"]: r for r in json.load(open(os.path.join(OUT, "roots.json")))}
+    for t in ROOTS: board(t)
+    F.D = OUT; out_p = os.path.join(OUT, "verdicts_rescored.jsonl")
+    done = {(v["tid"], v["arm"], v["k"]) for v in jl(out_p)}
+    rows = [v for v in jl(os.path.join(OUT, "verdicts_v1.jsonl")) if (v["tid"], v["arm"], v["k"]) not in done]
+    calls = {(c["tid"], c["arm"], c["k"]): c for c in jl(os.path.join(OUT, "calls.jsonl")) if c.get("answer_file")}
+    def one(v0):
+        key = (v0["tid"], v0["arm"], v0["k"]); c = calls[key]; r = roots[v0["tid"]]
+        try: v, _ = score(v0["tid"], r["gap"], r["routes"], v0["arm"], open(os.path.join(OUT, c["answer_file"])).read(), tag=f"t{key[0]}_{key[1]}_{key[2]}_rs")
+        except Exception as e: v = dict(tid=key[0], arm=key[1], gap=r["gap"], solved=False, gap_composable=False, why=f"scorer exception {e!r}"[:300], scorer_error=True)
+        v.update(k=key[2], phase=c["phase"], cost=c.get("cost"), rescored=True, v1_solved=v0["solved"], v1_composable=v0.get("gap_composable"))
+        W("verdicts_rescored.jsonl", v)
+        print(f"  RESCORED t{key[0]} {key[1]}{key[2]} ({c['phase']}): v1 solved={v0['solved']} -> solved={v['solved']} original_rule_pass={v.get('original_rule_pass')} "
+              f"composable {v0.get('gap_composable')} -> {v.get('gap_composable')} {[(x.get('route'), x.get('cls')) for x in v.get('runs', [])]}", flush=True)
+    with cf.ThreadPoolExecutor(6) as ex: list(ex.map(one, rows))
+    R2 = list(jl(out_p)); ch = [v for v in R2 if v["solved"] != v["v1_solved"] or v.get("gap_composable") != v.get("v1_composable")]
+    print(f"re-scored {len(R2)} pre-fix verdicts; changed: {[(v['tid'], v['arm'], v['k'], v['v1_solved'], v['solved']) for v in ch] or 'none'}", flush=True)
 
 
 if __name__ == "__main__":
     m = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"freeze": freeze, "control": control, "lock": lock_prompts, "report": report, "v2": apply_v2}.get(m, lambda: run(sys.argv[2]))() if m != "run" else run(sys.argv[2])
+    {"freeze": freeze, "control": control, "lock": lock_prompts, "report": report, "v2": apply_v2, "rescore": rescore}.get(m, lambda: run(sys.argv[2]))() if m != "run" else run(sys.argv[2])

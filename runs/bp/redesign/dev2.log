@@ -1,0 +1,44 @@
+dev2: 16 calls planned, 0 already made; tag total $21.25 of $35.0
+  CALL t29 D2: $0.201 out 2241 tok, tag total $21.45
+  CALL t2 G2: $0.258 out 3539 tok, tag total $21.71
+  CALL t2 D2: $0.261 out 3679 tok, tag total $21.97
+  VERDICT t29 D2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t29 G2: $0.236 out 4009 tok, tag total $22.21
+  VERDICT t2 D2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t29 G2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t2 G2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t12 D2: $0.231 out 3951 tok, tag total $22.44
+  VERDICT t12 D2: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  CALL t12 G2: $0.271 out 6461 tok, tag total $22.71
+  CALL t10 D2: $0.299 out 3432 tok, tag total $23.01
+  VERDICT t12 G2: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t10 D2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t1 G2: $0.361 out 10191 tok, tag total $23.37
+  CALL t43 D2: $0.268 out 4025 tok, tag total $23.64
+  VERDICT t43 D2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t1 G2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t37 D2: $0.186 out 4556 tok, tag total $23.83
+  CALL t43 G2: $0.303 out 5784 tok, tag total $24.13
+  CALL t1 D2: $0.486 out 16458 tok, tag total $24.61
+  CALL t10 G2: $0.413 out 9622 tok, tag total $25.03
+  VERDICT t37 D2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t43 G2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t1 D2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t10 G2: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t37 G2: $0.241 out 7297 tok, tag total $25.27
+  VERDICT t37 G2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t18 D2: $0.441 out 16544 tok, tag total $25.71
+  VERDICT t18 D2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t18 G2: $1.328 out 61401 tok, tag total $27.04
+  VERDICT t18 G2: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+Traceback (most recent call last):
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 872, in <module>
+    """re-score the pre-fix calls (exactly the raw rows kept untouched in verdicts_v1.jsonl: pilot, DEV first pairs, CONFIRMATION first pairs)
+                                                                                                                                               
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 756, in run
+    sc.shutdown(); report()
+                   ^^^^^^^^
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 865, in report
+    L.append(f"helpers extracted: {len(H)} ({sum(bool(h.get('lean_ok')) for h in H)} check in the assembled file; "
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'

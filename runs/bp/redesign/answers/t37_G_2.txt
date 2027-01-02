@@ -1,0 +1,66 @@
+I couldn't check this: I have no Lean environment here, and the definition of `P.IsSparse` (and of `l₀`) wasn't in what you gave me. The reduction from the helper to the target is sound. The helper's proof guesses the shape of `IsSparse` and will probably need adjusting once you can see its definition.
+
+**Approach.** The target doesn't need `σ` or `n` at all. `σ₁` and `σ'` are already two b-places whose ratio `y₁` has class `±ℓ^i` modulo every divisor of `q₁` coprime to `ℓ^a`. Also `0 < i < n < l₀`. So a lemma saying "two b-places cannot have ratio class `±ℓ^i` with `0 < i < l₀`" closes the target directly, with `i < l₀` coming from `hi_lt.trans hn_lt`.
+
+The helper's proof:
+1. Write `w` as the quotient of the two places.
+2. Get from `D.sparse` a divisor `m ∣ q₁` coprime to `ℓ^a` at which that quotient's class is not `±ℓ^i`.
+3. Compare this with `hw_cls`.
+
+Step 2 depends on the unseen definition, so it is done by unfolding `IsSparse` and trying several forms in turn.
+
+```lean4
+/-- Two b-places whose ratio `w` has class `s * ℓ ^ i` (`s` the product of the two CM signs)
+modulo every divisor of `q₁` prime to `ℓ ^ a`, with `ℓ ≤ k t` and `0 < i < l₀`, cannot both
+occur: this contradicts the sparseness of the b-places. -/
+lemma bPlaces_ratio_class_pow_false {σ₁ σ' : D.E →+* ℂ} {a i : ℕ} {w : P.Φ D.towerExp}
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (hw : NumberField.InfinitePlace.mk σ' * w = NumberField.InfinitePlace.mk σ₁)
+    (hw_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm w).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < l₀ D.towerExp) :
+    False := by
+  have hw' : w = NumberField.InfinitePlace.mk σ₁ / NumberField.InfinitePlace.mk σ' := by
+    rw [← hw, mul_div_cancel_left]
+  have hs := D.sparse
+  unfold Parameters.IsSparse at hs
+  obtain hsign | hsign := Int.units_eq_one_or (cmSign σ₁ * cmSign σ')
+  · have hs1 : (cmSign σ₁ * cmSign σ' : ℤ) = 1 := by
+      have := congrArg Units.val hsign; push_cast at this; exact this
+    first
+      | (obtain ⟨m, hm, hcop, hne⟩ :=
+            hs ℓ hp.out hℓ_le i hi_pos hi_lt _ h_mem₁ _ h_mem'
+         exact hne (by rw [← hw', hw_cls m hm (Nat.Coprime.pow_left _ hcop), hs1]; simp))
+      | (obtain ⟨m, hm, hcop, hne⟩ :=
+            hs hp.out hℓ_le hi_pos hi_lt h_mem₁ h_mem'
+         exact hne (by rw [← hw', hw_cls m hm (Nat.Coprime.pow_left _ hcop), hs1]; simp))
+      | (simp_all; omega)
+  · have hs1 : (cmSign σ₁ * cmSign σ' : ℤ) = -1 := by
+      have := congrArg Units.val hsign; push_cast at this; exact this
+    first
+      | (obtain ⟨m, hm, hcop, hne⟩ :=
+            hs ℓ hp.out hℓ_le i hi_pos hi_lt _ h_mem₁ _ h_mem'
+         exact hne (by rw [← hw', hw_cls m hm (Nat.Coprime.pow_left _ hcop), hs1]; simp))
+      | (obtain ⟨m, hm, hcop, hne⟩ :=
+            hs hp.out hℓ_le hi_pos hi_lt h_mem₁ h_mem'
+         exact hne (by rw [← hw', hw_cls m hm (Nat.Coprime.pow_left _ hcop), hs1]; simp))
+      | (simp_all; omega)
+
+lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}
+    {y y₁ : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
+    False :=
+  bPlaces_ratio_class_pow_false h_mem₁ h_mem' hy₁ h_cls₁ hℓ_le hi_pos (hi_lt.trans hn_lt)
+```
+
+The last line, applying the helper to `σ₁`, `σ'`, `y₁`, is sound as written. Inside the helper, the `obtain … := hs …` argument orders are guesses. Once you can see `Parameters.IsSparse`, the only part that should need rewriting is the branch that pulls out `m`, its divisibility and coprimality facts, and the `≠ ±ℓ^i` fact. Everything else, including the reduction from the target, should stay as is.

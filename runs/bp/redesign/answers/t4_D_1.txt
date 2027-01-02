@@ -1,0 +1,72 @@
+I could not prove this lemma. The block below is incomplete: it contains a `sorry`, so the checker will reject it. I had no way to run Lean here, and none of it has been compiled.
+
+**Why the proof gets stuck.** The statement is the substance of plan step 4. It says that lifting `v` to a vector `v'` for `W' = W ⊕ H` multiplies the squared equal-rank theta integral by `C · L_*(d+1)/L_*(d)` for every character at once. The file and the listed statements don't contain the fact that would give this:
+
+- The bridge from `thetaLarge W' W' v'` at `1` to its plane constant term, as `κ` times `thetaLarge W W v` at `1`, is what the listed `exists_planeConstantTerm_eq_integral` would supply. Its conclusion is cut off in the statement list (it ends at `let Θ : … → ℂ`), so I cannot state it or use it.
+- The other available pieces only give relations between theta integrals on the smaller space `W`:
+  - `exists_thetaLarge_cone_eq(_mul)`
+  - `RowColExchangeIdentity.of_planeConstantTerm_eq`
+  - `integral_coneIntegrand_tateVector`
+- `thetaLarge_eq_apply_one_of_even_rank`, used earlier in the file, has no signature shown.
+
+**What the block does contain.**
+
+- **The case split.** If `thetaLarge W W 𝔠 v … 1 = 0` for every character, then `v' = 0` and `C = 1` work, because both sides are `0`.
+- **Step `r2_1`.** A short proof that `0` is a Schwartz vector, via `fockMoment_smul`.
+- **Step `r2_2`.** A short proof that `thetaLarge` vanishes at the zero vector, because `localDatum` is linear in its real part.
+- **Step `r2_3`.** The remaining case is exactly this step, which is as hard as the target. It is the one hole left in the block.
+
+```lean4
+/-- The zero Fock vector is a Schwartz vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1 {q : Type} [Fintype q]
+    [DecidableEq q] {sq : q → ℤˣ} :
+    IsSchwartzVector (0 : PairFock E sq sq) := by
+  intro N
+  rw [← zero_smul ℂ (Fock.vacVector : PairFock E sq sq), fockMoment_smul]
+  simp
+
+/-- The theta integral is linear in the real Fock vector, so it vanishes at the zero vector. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 {p : Type} [Fintype p] [DecidableEq p]
+    {sp : p → ℤˣ} (X : Space E p sp) {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
+    thetaLarge X X 𝔠 (0 : PairFock E sp sp) (stdColDatum 𝔠.semilocalChar 1) 1 = 0 := by
+  simp [thetaLarge, thetaIntegral, localDatum, pairTheta]
+
+/-- The core, in the case where the theta integral of `v` is non-zero for at least one character.
+INCOMPLETE: needs the plane constant term identity (`exists_planeConstantTerm_eq_integral`),
+whose statement was not available in full. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3 {W : Space E n s}
+    (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)
+    {v : PairFock E s s} (hv : IsSchwartzVector v)
+    (hne : ∃ 𝔠 : SplitTameChar E μ, thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 ≠ 0) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 := by
+  sorry
+
+/-- The core, with squared norms only: the lifted vector has squared theta integral
+`C L_*(d + 1) / L_*(d)` times that of `v`, where `rk W = 2 d`. -/
+lemma exists_equalRankThetaRatio_add_plane_step5_r1_2 {W : Space E n s} (μ : InfinitePlace E → ℤ)
+    {n' : Type} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
+    {W' : Space E n' s'} (A : W'.Splitting W Unit) [IsBaseAdapted A] (h_even : 2 ∣ card n)
+    {v : PairFock E s s} (hv : IsSchwartzVector v) :
+    ∃ v' : PairFock E s' s', IsSchwartzVector v' ∧ ∃ C > (0 : ℝ), ∀ 𝔠 : SplitTameChar E μ,
+      ‖thetaLarge W' W' 𝔠 v' (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 =
+        C * lValueProdInt 𝔠 (card n / 2 + 1) / lValueProdInt 𝔠 (card n / 2) *
+          ‖thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1‖ ^ 2 := by
+  by_cases hne : ∃ 𝔠 : SplitTameChar E μ, thetaLarge W W 𝔠 v (stdColDatum 𝔠.semilocalChar 1) 1 ≠ 0
+  · exact exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_3 μ A h_even hv hne
+  · push_neg at hne
+    refine ⟨0, exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_1, 1, one_pos, fun 𝔠 ↦ ?_⟩
+    rw [exists_equalRankThetaRatio_add_plane_step5_r1_2_r2_2 W' 𝔠, hne 𝔠]
+    simp
+```
+
+To finish, I need the full statement of `exists_planeConstantTerm_eq_integral`, in particular what `Θ` is and what the conclusion asserts. I also need the signatures of `planeConstantTerm`, `thetaLarge_eq_apply_one_of_even_rank` and `cone`. With those, `r2_3` can follow the plan in four steps:
+
+1. Pick `v'` with `exists_thetaLarge_cone_eq_mul`.
+2. Identify the constant `thetaLarge W' W' v' … 1` with its plane constant term.
+3. Write that constant term as `κ · thetaLarge W W v … 1`.
+4. Use the `L_*` relation for `‖κ‖²` to conclude.

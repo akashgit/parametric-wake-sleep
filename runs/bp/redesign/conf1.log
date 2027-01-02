@@ -1,0 +1,80 @@
+conf1: 34 calls planned, 0 already made; tag total $5.28 of $35.0
+  CALL t5 G1: $0.295 out 8703 tok, tag total $5.58
+  VERDICT t5 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t5 D1: $0.341 out 11021 tok, tag total $5.92
+  VERDICT t5 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t4 D1: $0.371 out 5714 tok, tag total $6.29
+  VERDICT t4 D1: solved=False composable=False connector=None [] banned token in the answer
+  CALL t14 G1: $0.577 out 16612 tok, tag total $6.87
+  CALL t14 D1: $0.618 out 18701 tok, tag total $7.48
+  VERDICT t14 G1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t14 D1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  CALL t7 D1: $0.344 out 6795 tok, tag total $7.83
+  CALL t7 G1: $0.334 out 6834 tok, tag total $8.16
+  VERDICT t7 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR'), ('r1', 'GAP_ERROR')] 
+  CALL t8 G1: $0.258 out 4895 tok, tag total $8.42
+  VERDICT t7 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR'), ('r1', 'GAP_ERROR')] 
+  CALL t8 D1: $0.377 out 10300 tok, tag total $8.80
+  VERDICT t8 G1: solved=True composable=True connector=False [('p2', 'WIN')] 
+  CALL t24 D1: $0.168 out 3048 tok, tag total $8.96
+  CALL t4 G1: $0.659 out 20636 tok, tag total $9.62
+  VERDICT t8 D1: solved=True composable=True connector=False [('p2', 'WIN')] 
+  VERDICT t24 D1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t4 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t15 D1: $0.360 out 7026 tok, tag total $9.98
+  CALL t24 G1: $0.267 out 7995 tok, tag total $10.25
+  VERDICT t24 G1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t15 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR'), ('r2', 'GAP_ERROR')] 
+  CALL t21 D1: $0.219 out 4195 tok, tag total $10.47
+  VERDICT t21 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t15 G1: $0.383 out 8168 tok, tag total $10.85
+  CALL t21 G1: $0.248 out 5642 tok, tag total $11.10
+  VERDICT t21 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t42 D1: $0.767 out 32462 tok, tag total $11.87
+  VERDICT t15 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR'), ('r2', 'GAP_ERROR')] 
+  VERDICT t42 D1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  CALL t0 D1: $0.302 out 3230 tok, tag total $12.17
+  VERDICT t0 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t0 G1: $0.314 out 3840 tok, tag total $12.48
+  CALL t22 D1: $0.616 out 20136 tok, tag total $13.10
+  VERDICT t0 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t42 G1: $0.987 out 43447 tok, tag total $14.09
+  CALL t26 D1: $0.250 out 6899 tok, tag total $14.34
+  VERDICT t22 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t26 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t30 G1: $0.148 out 4112 tok, tag total $14.49
+  VERDICT t42 G1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  CALL t30 D1: $0.199 out 6139 tok, tag total $14.68
+  VERDICT t30 G1: solved=False composable=False connector=False [('r7', 'SEARCH_UNSUBSTITUTED')] 
+  VERDICT t30 D1: solved=False composable=False connector=False [('r7', 'SEARCH_UNSUBSTITUTED')] 
+  CALL t26 G1: $0.383 out 13510 tok, tag total $15.07
+  CALL t22 G1: $0.945 out 37086 tok, tag total $16.01
+  CALL t17 D1: $0.455 out 11965 tok, tag total $16.47
+  VERDICT t26 G1: solved=False composable=False connector=False [('p0', 'SEARCH_UNSUBSTITUTED')] 
+  VERDICT t22 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t17 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t39 D1: $0.309 out 10495 tok, tag total $16.78
+  VERDICT t39 D1: solved=True composable=True connector=False [('p0', 'WIN')] 
+  CALL t39 G1: $0.268 out 8423 tok, tag total $17.04
+  CALL t17 G1: $0.821 out 30259 tok, tag total $17.86
+  VERDICT t39 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t41 D1: $0.142 out 2613 tok, tag total $18.01
+  CALL t41 G1: $0.155 out 3249 tok, tag total $18.16
+  VERDICT t41 G1: solved=False composable=False connector=None [] no proof of the target in the block
+  VERDICT t17 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t41 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t36 G1: $1.454 out 64705 tok, tag total $19.61
+  VERDICT t36 G1: solved=True composable=True connector=False [('p1', 'WIN')] 
+  CALL t36 D1: $1.639 out 73436 tok, tag total $21.25
+  VERDICT t36 D1: solved=True composable=True connector=False [('p1', 'WIN')] 
+Traceback (most recent call last):
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 849, in <module>
+    ("gap" if v.get("gap_composable") else "no"))))
+                                                    
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 737, in run
+    tot, mx = tag_total_max()   # budget is below max(4 x the largest single call so far, $3)
+       ^^^^^^^^
+  File "/Users/akasriva/frontier-math/wake-sleep/scripts/analysis/redesign.py", line 842, in report
+    L.append(f"\n{name}")
+                          
+TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'

@@ -1,0 +1,27 @@
+This is untested: I had no way to compile it, and I couldn't see the definitions of `pairTheta`, `pairWeil` or `pairChar`. So it may not close.
+
+The helper states the character swap for any `a` and `b`. It rests on one assumption: that the kernel's dependence on the second character is only a scalar factor in `det g`. The proof follows the pattern of the compiled proof of `exists_mul_thetaSmall_adjointDatum_eq_mul_integral`. It pulls the constant into the integral, compares the integrands pointwise, and unfolds the kernel with the simp set that proof uses.
+
+If that assumption is wrong, the helper is false and the target may be too. Both earlier failed attempts stopped at exactly this step. The board's own split into `_r5_1` and `_r5_2` also implies `thetaIntegral W V γ γ = thetaIntegral W V 1 1`, which looks doubtful.
+
+```lean4
+/-- Changing the second character of the theta integral from `b` to `1` multiplies it by
+`b (det g)`. -/
+theorem thetaIntegral_one_eq_mul_of_chars (W : Space E n s) (V : Space E r t)
+    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (v : PairFock E s t)
+    (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ) (a b : AutChar E) (g : G E s) :
+    thetaIntegral W V a 1 (localDatum W V v Φ 𝔠.readsAt) g =
+      b.val g.det * thetaIntegral W V a b (localDatum W V v Φ 𝔠.readsAt) g := by
+  simp only [thetaIntegral]
+  rw [← integral_const_mul]
+  congr with h
+  simp [pairTheta, pairWeil, pairChar_apply, circleChar_inv_apply, ← tsum_mul_left, field]
+
+lemma exchange_of_matches_p2_step5 (W : Space E n s) (V : Space E r t) (h_even : 2 ∣ card n)
+    {μ : InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) (v : PairFock E s t)
+    (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ) (g : G E s) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) 1 (localDatum W V v Φ 𝔠.readsAt) g =
+      (rankTwist 𝔠.character⁻¹ n).val g.det * thetaLarge W V 𝔠 v Φ g := by
+  exact thetaIntegral_one_eq_mul_of_chars W V 𝔠 v Φ (rankTwist 𝔠.character⁻¹ n)
+    (rankTwist 𝔠.character⁻¹ n) g
+```

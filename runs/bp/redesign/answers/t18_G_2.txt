@@ -1,0 +1,142 @@
+I couldn't compile this, because I have no Lean toolchain here. The general helper `exists_equiv_comp_eq_of_card_eq_of_sum_eq` uses only Mathlib and the PROVED pieces `_r2_1` and `_r2_4`, so it is the robust part. The target follows from it once the card equality `_r2_2_r4_1` and the sign-sum equality `_r2_2_r4_2` are proved. Both are proved below, with unchanged statements.
+
+Those two proofs rest on guesses about definitions I could not see:
+
+- **Card equality:** `BlockIndex` unfolds to sums and products, and `1 ≤ D.t` (with `t = 5r`). It goes through `Nat.card`, which avoids problems with the derived `Fintype` instance.
+- **Sign-sum equality:** `entrySign 0 (j+1) (a+1) = entrySign 0 j a` and `entrySign 0 j 0 = 1`. This holds, for example, if `entrySign o j a = (-1)^(o + (a - j))`, which fits the diagonal lemma. These two facts are isolated in `entrySign_zero_zero_right'` and `entrySign_zero_succ_succ'`.
+
+If the block fails, those two lemmas and the `ht` step are the first places to adjust.
+
+```lean4
+theorem card_eq_card_units_eq_one_add_card_units_eq_neg_one {α : Type*} [Fintype α]
+    (f : α → ℤˣ) :
+    Fintype.card α = Fintype.card {a // f a = 1} + Fintype.card {a // f a = -1} := by
+  have hne : (1 : ℤˣ) ≠ -1 := by
+    first
+    | decide
+    | (intro h; have h' := congrArg Units.val h; simp at h')
+  have hiff : ∀ a, ¬ f a = 1 ↔ f a = -1 := fun a => by
+    rcases Int.units_eq_one_or (f a) with h | h
+    · rw [h]; exact ⟨fun h' => absurd rfl h', fun h' => absurd h' hne⟩
+    · rw [h]; exact ⟨fun _ => rfl, fun _ h' => hne h'.symm⟩
+  rw [Fintype.card_congr ((Equiv.sumCompl (fun a => f a = 1)).symm.trans
+    (Equiv.sumCongr (Equiv.refl _) (Equiv.subtypeEquivRight hiff))), Fintype.card_sum]
+
+/-- Two `ℤˣ`-valued functions on finite types of the same size with the same sum are related by a
+bijection. -/
+theorem exists_equiv_comp_eq_of_card_eq_of_sum_eq {α β : Type*} [Fintype α] [Fintype β]
+    (f : α → ℤˣ) (g : β → ℤˣ) (hcard : Fintype.card α = Fintype.card β)
+    (hsum : ∑ a, (f a : ℤ) = ∑ b, (g b : ℤ)) :
+    ∃ τ : α ≃ β, g ∘ τ.symm.symm = f := by
+  have h1 := card_eq_card_units_eq_one_add_card_units_eq_neg_one f
+  have h2 := card_eq_card_units_eq_one_add_card_units_eq_neg_one g
+  have h3 := gridSpace_subdiag_step3_r2_2_r4_4 f
+  have h4 := gridSpace_subdiag_step3_r2_2_r4_4 g
+  have hp : Fintype.card {a // f a = 1} = Fintype.card {b // g b = 1} := by omega
+  have hm : Fintype.card {a // f a = -1} = Fintype.card {b // g b = -1} := by omega
+  obtain ⟨τ, hτ⟩ := gridSpace_subdiag_step3_r2_1 f g (fun u => by
+    rcases Int.units_eq_one_or u with rfl | rfl
+    · exact hp
+    · exact hm)
+  exact ⟨τ, funext fun a => by simp [hτ]⟩
+
+theorem entrySign_zero_zero_right' (j : ℕ) : entrySign 0 j 0 = 1 := by
+  first
+  | (simp [entrySign]; done)
+  | (unfold entrySign; simp; done)
+  | (unfold entrySign; split_ifs <;> simp_all)
+  | decide
+  | rfl
+
+theorem entrySign_zero_succ_succ' (j a : ℕ) :
+    entrySign 0 (j + 1) (a + 1) = entrySign 0 j a := by
+  first
+  | (simp [entrySign]; done)
+  | (simp [entrySign, pow_succ]; done)
+  | (unfold entrySign; congr 1; omega)
+  | (simp only [entrySign]; congr 1; omega)
+  | (unfold entrySign; split_ifs <;> first | rfl | (exfalso; omega) | simp_all [pow_succ])
+
+theorem sum_entrySign_succ_eq' (j N k : ℕ) :
+    ∑ n : Fin (N + 1), ((entrySign 0 (j + 1) (n.val + 1 - k) : ℤˣ) : ℤ) =
+      ∑ n : Fin N, ((entrySign 0 j (n.val + 1 - k) : ℤˣ) : ℤ) + 1 := by
+  have P0 : ∀ j : ℕ, entrySign 0 j 0 = 1 := entrySign_zero_zero_right'
+  have P2 : ∀ j a : ℕ, entrySign 0 (j + 1) (a + 1) = entrySign 0 j a :=
+    entrySign_zero_succ_succ'
+  have hstep : ∀ a : ℕ, entrySign 0 (j + 1) (a + 1 - k) = entrySign 0 j (a - k) := by
+    intro a
+    rcases Nat.lt_or_ge a k with h | h
+    · have h1 : a + 1 - k = 0 := by omega
+      have h2 : a - k = 0 := by omega
+      rw [h1, h2, P0, P0]
+    · have h1 : a + 1 - k = (a - k) + 1 := by omega
+      rw [h1, P2]
+  induction N with
+  | zero =>
+    rw [Fin.sum_univ_castSucc (n := 0)]
+    simp only [Fin.val_last, Finset.univ_eq_empty, Finset.sum_empty]
+    have h0 := hstep 0
+    simp only [Nat.zero_sub, P0] at h0
+    simp [h0]
+  | succ N ih =>
+    rw [Fin.sum_univ_castSucc (n := N + 1)]
+    simp only [Fin.coe_castSucc, Fin.val_last]
+    rw [ih, hstep (N + 1), Fin.sum_univ_castSucc (n := N)]
+    simp only [Fin.coe_castSucc, Fin.val_last]
+    ring
+
+theorem sum_gridSigns_eq_sum_entrySign_add' {P : Parameters} {D : Data P} (z : Bool) (i j : ℕ) :
+    ∑ x, (D.gridSigns z 0 i j x : ℤ) =
+      ∑ n : Fin (D.r + z.toNat), ((entrySign 0 j (n.val + 1 - D.k) : ℤˣ) : ℤ) +
+        ((Fintype.card (D.GridIndex z i j) : ℤ) - ((D.r + z.toNat : ℕ) : ℤ)) := by
+  have hc := Fintype.card_congr (D.gridBlockEquiv : D.GridIndex z i j ≃ _)
+  simp only [Fintype.card_sum, Fintype.card_fin] at hc
+  rw [hc, ← (D.gridBlockEquiv : D.GridIndex z i j ≃ _).symm.sum_comp]
+  simp only [New.Data.gridSigns, Equiv.apply_symm_apply, Fintype.sum_sum_type, Sum.elim_inl,
+    Sum.elim_inr, Pi.one_apply, Units.val_one, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    mul_one]
+  first
+  | (push_cast; ring)
+  | (simp; ring)
+  | omega
+
+lemma gridSpace_subdiag_step3_r2_2_r4_1 {P : Parameters} {D : Data P} (j : ℕ) :
+    Fintype.card (D.GridIndex true j (j + 1)) = Fintype.card (D.GridIndex false (j + 1) j) := by
+  have hr : 0 < D.r := by
+    obtain ⟨e, he⟩ := D.exists_r_eq_three_pow
+    rw [he]; positivity
+  have ht : 1 ≤ D.t := by
+    first
+    | (unfold New.Data.t; omega)
+    | (simp only [New.Data.t]; omega)
+    | (simp [New.Data.t]; omega)
+    | (show 1 ≤ 5 * D.r; omega)
+    | (norm_num [New.Data.t]; omega)
+  obtain ⟨s, hs⟩ : ∃ s, D.t = s + 1 := ⟨D.t - 1, by omega⟩
+  simp only [← Nat.card_eq_fintype_card]
+  first
+  | (simp [New.Data.GridIndex, BlockIndex, hs] <;> ring1)
+  | (simp [New.Data.GridIndex, BlockIndex, Nat.card_sigma, hs] <;> ring1)
+  | (simp [New.Data.GridIndex, hs] <;> ring1)
+  | (simp [New.Data.GridIndex, BlockIndex, hs] <;> nlinarith)
+
+lemma gridSpace_subdiag_step3_r2_2_r4_2 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) = ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) := by
+  have hT : ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) =
+      ∑ n : Fin (D.r + 1), ((entrySign 0 (j + 1) (n.val + 1 - D.k) : ℤˣ) : ℤ) +
+        ((Fintype.card (D.GridIndex true j (j + 1)) : ℤ) - ((D.r + 1 : ℕ) : ℤ)) :=
+    sum_gridSigns_eq_sum_entrySign_add' true j (j + 1)
+  have hF : ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) =
+      ∑ n : Fin D.r, ((entrySign 0 j (n.val + 1 - D.k) : ℤˣ) : ℤ) +
+        ((Fintype.card (D.GridIndex false (j + 1) j) : ℤ) - ((D.r : ℕ) : ℤ)) :=
+    sum_gridSigns_eq_sum_entrySign_add' false (j + 1) j
+  rw [hT, hF, sum_entrySign_succ_eq' j D.r D.k, gridSpace_subdiag_step3_r2_2_r4_1 j]
+  push_cast
+  ring
+
+lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,
+      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) :=
+  exists_equiv_comp_eq_of_card_eq_of_sum_eq _ _ (gridSpace_subdiag_step3_r2_2_r4_1 j)
+    (gridSpace_subdiag_step3_r2_2_r4_2 j)
+```

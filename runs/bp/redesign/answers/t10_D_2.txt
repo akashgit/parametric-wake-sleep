@@ -1,0 +1,31 @@
+I could not produce a self-contained proof that I can stand behind. The block below is only a reduction: it depends on two pieces marked NOT PROVED, so **it does not satisfy the acceptance rules as submitted.** I have no Lean environment here, so none of this has been checked.
+
+**Why the target cannot be proved from the available material:**
+
+- The target says each value of `δ_x(v)` is either `0` or has the same conjugate Weyl norms as `v`.
+- That is false if the stabiliser `classAut stdEmbFin.range (D.levelY ϑ D.m) x` is nontrivial. In that case the value of the delta form on the class of `x` is a sum of translates of `v` over the stabiliser, not a single translate.
+- The available bound `Rows.weylNormSq_deltaForm_le` only gives `≤ card(classAut)^2 * weylNormSq (σ ∘ v)`. That is an inequality, not the equality the target needs.
+- So the target needs the level `levelY ϑ m` to be neat, which is step `…_step4_r1_1` (`classAut … = ⊥`).
+- That step in turn needs torsion-freeness of the principal congruence subgroup at a place dividing the modulus. The whole `r2_*`/`r3_*`/… subtree for this is NOT PROVED.
+- It also needs the value description of `deltaForm` given a trivial stabiliser, which is step `…_r1_2`, also NOT PROVED. The definition of `deltaForm` is not shown, so I cannot prove that step blind.
+- This fits the 0/416 record: tactic search cannot reach these facts.
+
+Given those two pieces, the target follows in one step:
+
+```lean4
+/-- Dichotomy for the values of the delta form: off the class of `x` the value vanishes; on the
+class of `x` (the level being small, the stabiliser is trivial) the value is a single rational
+translate of `v`, whose conjugates have the same squared Weyl norm as those of `v`. -/
+lemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)) :
+    (lastPathDelta ϑ x v).val.val g = 0 ∨
+      weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v) :=
+  weylNormSq_lastPathConjDelta_le_p2_step4_r1_2 ϑ x v
+    (weylNormSq_lastPathConjDelta_le_p2_step4_r1_1 ϑ x) σ g
+```
+
+**What is needed to finish:**
+
+1. **Neatness (`…_step4_r1_1`).** Pick a place `w` in `(gridModulus ϑ).places` with odd residue characteristic `p` and ramification index `e(w/p) < p − 1`. An element of `GL_n(𝒪_w)` that is `≡ 1 mod ϖ_w` and has finite order is trivial. Then use injectivity of rational points into the `w`-component. This is the `…_r6_1` "local reduction" piece.
+2. **The trivial-stabiliser value formula (`…_r1_2`).** This needs the definition of `deltaForm`: its value on `γ·x·k` should be `weightRep γ v` when the stabiliser is trivial. It also needs a lemma that `weylNormSq (σ ∘ weightRep γ w) = weylNormSq (σ ∘ w)` for rational `γ`.
+
+If you can share the definitions of `deltaForm`, `classAut`, and `levelY`/`levelOfSubgroup`, I can attempt those pieces concretely.

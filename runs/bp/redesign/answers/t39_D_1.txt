@@ -1,0 +1,35 @@
+The idea is to show `v` is not in the modulus `ϑ.Q`, using the field `ϑ.tamePart_eq_one`. If `v` were in `ϑ.Q`, its norm `v.q` would divide `∏ w ∈ ϑ.Q, w.q`. That product is coprime to `D.M * D.N` by `ϑ.coprime`. Some level prime `p` divides `D.M` and lies in `v.asIdeal`, because `v` is above `p₀` or `p₁`. The norm `v.q` also lies in `v.asIdeal`. Since `p` and `v.q` are coprime, `1` would be in the prime ideal `v.asIdeal`, which is a contradiction.
+
+I have not compiled this. It depends on how `FinPlace.q` is defined, and I could not see that definition. The `first` block covers the case where `v.q` is `Ideal.absNorm v.asIdeal` or the cardinality of the quotient `𝓞 E ⧸ v.asIdeal`. If it is defined as `Nat.card (ResField v)`, the `hq` step will fail and needs a lemma relating that to the absolute norm.
+
+```lean4
+open New New.Selmer in
+lemma tamePart_eq_one_of_isChosen_step3 {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+    {v : FinPlace D.E} (hv : D.IsChosen v) (hM : v ∈ placesAboveM D) :
+    ϑ.tamePart v = 1 := by
+  refine ϑ.tamePart_eq_one v ?_
+  intro hvQ
+  have h_dvd : ∀ i : Fin 2, D.levelPrime i ∣ D.M := by
+    intro i
+    first
+    | (fin_cases i <;> simp [Data.M])
+    | (fin_cases i <;> simp [New.Data.M, Dvd.intro, Dvd.intro_left])
+  obtain ⟨i, hi⟩ := hM
+  have hcop : (D.levelPrime i).Coprime v.q := by
+    have h1 : v.q ∣ ∏ w ∈ ϑ.Q, w.q := Finset.dvd_prod_of_mem (fun w => w.q) hvQ
+    exact (Nat.Coprime.coprime_dvd_left ((h_dvd i).mul_right D.N) ϑ.coprime).coprime_dvd_right h1
+  have hq : ((v.q : ℕ) : NumberField.RingOfIntegers D.E) ∈ v.asIdeal := by
+    first
+    | exact Ideal.absNorm_mem _
+    | exact Ideal.absNorm_mem v.asIdeal
+    | (have h := Ideal.absNorm_mem v.asIdeal
+       rw [Ideal.absNorm_apply, Submodule.cardQuot_apply] at h
+       exact h)
+  have hco := (Nat.isCoprime_iff_coprime.2 hcop).map
+    (Int.castRingHom (NumberField.RingOfIntegers D.E))
+  simp only [map_natCast, eq_intCast, Int.cast_natCast] at hco
+  obtain ⟨a, b, hab⟩ := hco
+  apply v.isPrime.ne_top
+  rw [Ideal.eq_top_iff_one, ← hab]
+  exact add_mem (Ideal.mul_mem_left _ _ hi) (Ideal.mul_mem_left _ _ hq)
+```

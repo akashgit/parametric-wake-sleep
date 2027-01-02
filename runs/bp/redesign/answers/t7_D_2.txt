@@ -1,0 +1,43 @@
+I couldn't produce a complete, self-contained proof, and I had no way to compile anything. The block below is only the reduction step, and it is not a valid submission under your rules.
+
+**Why it is incomplete.** The block calls two pieces marked NOT PROVED, `integral_thetaOnRealData_eq_zero_step4_r3_1` and `integral_thetaOnRealData_eq_zero_step4_r3_2`. Your rules say it may only use them if it also proves them, and it doesn't. It will only go through once those two pieces are proved. Lean has not checked any of it.
+
+**What is still missing.** The open work is in those two pieces, above all in the density statement `…_step4_r3_1_r4_1_r5_2`. That one needs facts about how box products sit inside `PairFock` (density or approximation) and about how continuous `thetaOnRealData` is in the real vector. Those facts aren't among the statements I was given, and I couldn't guess their names reliably.
+
+**How the reduction works.**
+* `r3_1` gives finite sums of box-product integrands. They converge pointwise to the integrand at `w` and are bounded by one integrable function.
+* `r3_2` says each box-product integrand is integrable. So each sum can be integrated term by term, and each term is `0` by `h_box`.
+* Dominated convergence then says the integral at `w` is the limit of the constant sequence `0`.
+
+```lean4
+lemma integral_thetaOnRealData_eq_zero_step4 (W : Space E n s) {μ : InfinitePlace E → ℤ}
+    (𝔠 : SplitTameChar E μ) {r : Type} [Fintype r] [DecidableEq r] {t : r → ℤˣ}
+    (V : Space E r t) (β : AutChar E) (f : 𝒮 (W.hom V)) (x : Matrix r n (𝔸 E)) (g : G E s)
+    (y : G E t)
+    (h_box : ∀ φ : PairFock E s t, IsSchwartzVector φ → ∀ v : PairFock E s s,
+      IsSchwartzVector v →
+      ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)
+          (rankTwist 𝔠.character⁻¹ n * β)
+          (boxProd (homSigns_sum_target signs_comp_refl) f
+            (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+          (Matrix.fromRows x 0) (g, G.sum (y, l))
+          (Fock.realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl)) φ v)
+          ∂W.quotMeasure = 0)
+    {w : PairFock E s (Sum.elim t s)} (hw : IsSchwartzVector w) :
+    ∫ l : G E s, thetaOnRealData W (V.sum W) (rankTwist 𝔠.character⁻¹ n)
+        (rankTwist 𝔠.character⁻¹ n * β)
+        (boxProd (homSigns_sum_target signs_comp_refl) f
+          (namedVector W W (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+        (Matrix.fromRows x 0) (g, G.sum (y, l)) w ∂W.quotMeasure = 0 := by
+  obtain ⟨N, φ, v, bound, hφ, hv, hbound, hle, hlim⟩ :=
+    integral_thetaOnRealData_eq_zero_step4_r3_1 W 𝔠 V β f x g y hw
+  refine tendsto_nhds_unique
+    (MeasureTheory.tendsto_integral_of_dominated_convergence bound ?_ hbound hle hlim) ?_
+  · intro k
+    exact (MeasureTheory.integrable_finset_sum _ fun j _ ↦
+      integral_thetaOnRealData_eq_zero_step4_r3_2 W 𝔠 V β f x g y (hφ k j) (hv k j)).aestronglyMeasurable
+  · refine Filter.Tendsto.congr (fun k ↦ ?_) tendsto_const_nhds
+    rw [MeasureTheory.integral_finset_sum _ (fun j _ ↦
+      integral_thetaOnRealData_eq_zero_step4_r3_2 W 𝔠 V β f x g y (hφ k j) (hv k j))]
+    exact (Finset.sum_eq_zero fun j _ ↦ h_box _ (hφ k j) _ (hv k j)).symm
+```

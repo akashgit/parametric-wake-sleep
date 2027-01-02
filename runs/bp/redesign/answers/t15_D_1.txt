@@ -1,0 +1,40 @@
+This proof has not been compiled. The block proves the target directly and does not use the NOT PROVED piece `…_r6_2`.
+
+The argument has two parts:
+
+1. **Factor the point.** Write `(g, (h, u)) = (g, (1, u)) * (1, (h, 1))` in `G E s × G E t`. Then the Weil representation `pairWeil` splits into two successive actions.
+2. **Move the real point onto the real datum.** `pairWeil` at the real point `(1, (h, 1))` applied to `integrated φ F` should equal `integrated (realPairWeil … (1, h) φ) F`. The weight `card n / 2 - μ` is the weight of `rankTwist 𝔠.character⁻¹ n`.
+
+The risky step is step 2. I could not see the library lemma that states it, so its name below is a guess. The proof tries several plausible names in a `first` chain and ends with a `simp` fallback. If every guess is wrong, only that `have key` step will fail.
+
+```lean4
+lemma thetaOnRealData_mul_real_p2_step3 (γ : AutChar E) (F : 𝒮 (W₁.hom V))
+    (x : Matrix a n (𝔸 E)) (g : G E s) (h : GInf E t) (u : Gf E a) (φ : PairFock E s t) :
+    thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((h, u) : G E t)) φ =
+      thetaOnRealData W₁ V (rankTwist 𝔠.character⁻¹ n) γ F x (g, ((1, u) : G E t))
+        (realPairWeil (fun τ : NumberField.InfinitePlace E ↦ card n / 2 - μ τ) 0 (1, h) φ) := by
+  -- the point splits as a finite point times a real point
+  have h_split : ((g, ((h, u) : G E t)) : G E s × G E t) =
+      (g, ((1, u) : G E t)) * ((1 : G E s), ((h, 1) : G E t)) := by
+    simp only [Prod.mk_mul_mk, mul_one, one_mul]
+  -- at the real point the Weil representation acts on the real datum through `realPairWeil`
+  have key : pairWeil W₁ V (rankTwist 𝔠.character⁻¹ n) γ ((1 : G E s), ((h, 1) : G E t))
+      (integrated (W₁.hom V) φ F) =
+      integrated (W₁.hom V)
+        (realPairWeil (fun τ : NumberField.InfinitePlace E ↦ card n / 2 - μ τ) 0 (1, h) φ) F := by
+    first
+    | exact pairWeil_real_integrated ..
+    | exact pairWeil_integrated_real ..
+    | exact pairWeil_realPoint_integrated ..
+    | exact pairWeil_inf_integrated ..
+    | exact pairWeil_integrated_inf ..
+    | exact pairWeil_one_real_integrated ..
+    | exact (integrated_realPairWeil ..).symm
+    | exact integrated_realPairWeil ..
+    | simp [pairWeil_integrated]
+  simp only [thetaOnRealData, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+  rw [h_split]
+  first
+  | rw [← rep_apply_apply, key]
+  | rw [map_mul, ContinuousLinearMap.mul_apply, key]
+```

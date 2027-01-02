@@ -1,0 +1,35 @@
+**This does not meet your requirement yet.** The block below proves the target only by reducing it to `notMem_bPlaces_of_short_arc_step3_r2_3`, which the board marks NOT PROVED and which the block does not prove. By your rules it will not pass until that piece is proved. I have not compiled it.
+
+I could not prove `step3_r2_3` because it rests on the sparseness of the b-places (`D.sparse : P.IsSparse …`, through `step3_r2_3_r5_1` and `…_r6_2`). The definitions of `New.Parameters.IsSparse`, `l₀` and `placeClass` are not in the material you gave me, and I have no tools here to look them up. Without them that step cannot be written honestly. If you paste those definitions, I can try to finish `r6_2`, `r5_1` and `r2_3`.
+
+The reduction itself uses only PROVED pieces:
+- `step1` gives `z` with `mk σ₁ * z = mk σ`.
+- `step3_r2_1` and `step3_r2_2` give the class of `z` as `(cmSign σ * cmSign σ₁) * ℓ ^ (n - i)`.
+- `step3_r2_3` then closes the goal with `j = n - i`, using `0 < n - i` and `i + (n - i) = n`, both from `i < n`.
+
+```lean4
+lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}
+    {y y₁ : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
+    False := by
+  -- the ratio `z` of the places of `σ` and `σ₁`
+  obtain ⟨z, hz⟩ := notMem_bPlaces_of_short_arc_step1 σ σ₁
+  -- its class is `cmSign σ * cmSign σ₁ * ℓ ^ (n - i)`
+  have hz_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ (n - i) :=
+    fun m hm hcop =>
+      notMem_bPlaces_of_short_arc_step3_r2_2 (σ' := σ') (y := y) (y₁ := y₁) m hm
+        (notMem_bPlaces_of_short_arc_step3_r2_1 hy hy₁ hz m hm)
+        (h_cls m hm hcop) (h_cls₁ m hm hcop) hi_lt.le
+  exact notMem_bPlaces_of_short_arc_step3_r2_3 h_mem h_mem' h_mem₁ hy hy₁ hz h_cls h_cls₁
+    hz_cls hℓ_le hi_pos (by omega) (by omega) hn_lt
+```

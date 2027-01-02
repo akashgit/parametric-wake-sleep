@@ -1,0 +1,59 @@
+I couldn't produce a proof I can stand behind. The block below is an unverified skeleton, and I expect it to fail to compile. I have no way to run Lean here. The bigger problem is that the definitions the proof depends on aren't in what you gave me:
+
+- the fields of `IsConjSelfDualOfLevel` (I inferred them from how `IsRepOfType.twist_avatar` uses them);
+- `IsLabelledAt` and `HasProductLabel`;
+- the local-global results for `Attached` in `Lib.GaloisRep.Main`.
+
+Steps 1–5 are already proved and passed in as hypotheses. What's left is local-global compatibility: relating `f` (spherical, `HasProductLabel`) to local properties of `R`. That comes from the development's main theorem on attached representations, and I don't know the names or statements of its lemmas.
+
+The skeleton has this shape:
+
+1. It builds the structure from `h_dual`, a local-conditions goal and a labelling goal, following `twist_avatar`.
+2. It reduces each local clause to the "CM-type side" of the place, using `h_fin`, `h_jumps` and `h_kill` for the conjugate side.
+
+The lemma names marked `-- GUESS` are hypothetical. They need to be replaced by the real local-global lemmas of `Lib.GaloisRep.Main.OddRank` (or wherever `Attached` gets its local properties).
+
+```lean4
+lemma isRepOfType_of_hasProductLabel_step6 {O : DescentPair D.E r n} {ϑ : D.Twist}
+    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m}
+    {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+    (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}
+    {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}
+    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
+    (h_spherical : ∀ v ∉ S \ (placesDividing D.E ℓ ∪ placesAboveM D),
+      v ∉ (Set.range O.chosenPlace).conjClosure →
+        f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)
+    {t : Fin s → ℕ}
+    (h_prod : ∀ i : O.ChosenIndex,
+      HasProductLabel f (O.isConjApart_chosenPlace.star_ne i i)
+        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1 t)
+    [Nonempty m]
+    (h_dual : IsConjSelfDual (card m) R)
+    (h_card : card m = (card m - 1) + 1)
+    (h_fin : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) → IsFiniteTypeAt R A)
+    (h_jumps : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ κ' : Weight D.E, HasJumpsAt R (conjPlace A) (jumps κ' (card m)) →
+        HasJumpsAt R A (jumps κ' (card m)))
+    (h_kill : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ s' ∈ inertiaGroup Gal(Ω/D.E) (conjPlace A), ∀ Q : (PadicAlgCl ℓ)[X],
+        PolyKillsAt R (conjPlace A) s' Q → PolyKillsAt R A (conjGal s'⁻¹) Q) :
+    IsRepOfType O (card m) (jumps κ (card m))
+      (fun i : O.ChosenIndex ↦ c i * (X - 1) ^ (card m - card r)) S R := by
+  classical
+  -- GUESS: local–global compatibility of the main theorem, at places on the CM-type side
+  have h_loc := hR.local_conditions_of_eigenform hf h_eigen h_card h_spherical  -- GUESS
+  refine { toIsConjSelfDual := h_dual, local_conditions := fun v hv A hA ↦ ?_,
+    labelled := fun i A ↦ ?_ }
+  · -- Either `A` is on the CM-type side, or its conjugate is; transfer by `h_fin`, `h_jumps`.
+    rcases h_loc.side_or_conj A with hA' | hA'  -- GUESS
+    · exact h_loc.at_place v hv hA hA'  -- GUESS
+    · obtain ⟨h1, h2, h3⟩ := h_loc.at_place (star v) (by simpa using hv)
+        (hA.conjPlace_star) hA'  -- GUESS
+      rw [conjPlace_conjPlace] at h1 h2 h3  -- GUESS
+      exact ⟨h_fin A h1, h_jumps A h1 κ h2, fun hv' ↦
+        (h3 (by simpa using hv')).of_conjPlace h_dual⟩  -- GUESS
+  · -- The product label of `f` at the chosen place gives the label `c i * (X - 1) ^ (m - r)`.
+    exact h_loc.isLabelledAt_of_hasProductLabel (h_prod i) h_kill  -- GUESS
+```
+
+To finish this properly I need the source of four things: `IsConjSelfDualOfLevel`, `IsLabelledAt`, `HasProductLabel`, and the theorem in `Lib.GaloisRep.Main` that gives local properties of `Attached` representations of eigenforms. I'd also want the proof of the parent theorem `isRepOfType_of_hasProductLabel`, if it exists in an earlier version. With those I can replace every `-- GUESS` line with real terms.

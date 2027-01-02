@@ -1,0 +1,4 @@
+conf1 exit 1
+dev2 exit 1
+conf2 exit 0
+calexp exit 0
