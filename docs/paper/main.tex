@@ -212,7 +212,7 @@ Prover $\to$ frontier (context) & many & A library-wide lemma list made 7 of 11 
   \item Frontier cost: dollars at list price over all billed tokens. A solve counts only if total spend, including the solving call, is within the cap.
   \item Local cost: prover GPU-hours, including training, and Lean CPU-hours are logged and priced (\$2.50 per GPU-hour, \$0.05 per core-hour). All-in curves are reported next to frontier curves, and a GPU cap per theorem is fixed before each run.
   \end{itemize}
-\item \textbf{Validity.} Every solve passes a strict audit: an unchanged statement, only the three standard axioms, no banned tokens, and an independent kernel re-check.
+\item \textbf{Validity.} Every solve passes a strict audit: an unchanged statement, only the three standard axioms, no banned tokens, and an independent kernel re-check. All checks run Lean with its default options, not the development's project settings: 200{,}000 heartbeats instead of 4 million, and automatic implicit variables on. The lower limit can only turn proofs into failures. Automatic implicits can change what a model-written sub-lemma states, but not the theorem, whose statement is checked unchanged in the whole file.
 \end{itemize}
 
 \subsection{Graph configurations}\label{sec:configs}
