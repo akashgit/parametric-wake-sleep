@@ -1,90 +1,117 @@
 {
  "tid": 11,
  "gap": "modTransposedLift_eq_sum_p1_step2",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2203 L : (Matrix N' N \ud835\udd2a.ResidueRing \u2192 \u2102) \u2192\u2097[\u2102] S.Form e,\n      \u2200 \u03a8 : Matrix N' N \ud835\udd2a.ResidueRing \u2192 \u2102, L \u03a8 = modTransposedLift S T \u03b1 \u03a6 \u03a8 e' e y",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMType": 3,
+  "New.WeilData": 3,
+  "New.Space": 2,
+  "New.Modulus": 2,
+  "New.Space.Form": 1,
+  "New.AutChar": 3,
+  "New.GInf": 3,
+  "New.Modulus.ResidueRing": 1,
+  "New.Space.instAddCommGroupForm": 3,
+  "New.Space.instModuleComplexForm": 3,
+  "New.Exchange.modTransposedLift": 1
+ },
  "refs": [
   [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.WeilData",
-   "Lib/Weil/Construction/WeilData.lean",
-   69,
-   89,
-   1319
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.Modulus",
+   "New.Modulus.ResidueRing",
    "Lib/Weil/DualPair/Defs.lean",
-   205,
-   213,
-   496
+   219,
+   220,
+   164,
+   1
   ],
   [
    "New.Space.Form",
    "Lib/Adelic/AutomorphicForms/Basic.lean",
    228,
    232,
-   262
-  ],
-  [
-   "New.AutChar",
-   "Lib/ClassField/HeckeCharacter/Basic.lean",
-   72,
-   74,
-   296
-  ],
-  [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
-  ],
-  [
-   "New.Modulus.ResidueRing",
-   "Lib/Weil/DualPair/Defs.lean",
-   219,
-   220,
-   164
-  ],
-  [
-   "New.Space.instAddCommGroupForm",
-   "Lib/Adelic/AutomorphicForms/Basic.lean",
-   232,
-   232,
-   123
-  ],
-  [
-   "New.Space.instModuleComplexForm",
-   "Lib/Adelic/AutomorphicForms/Basic.lean",
-   232,
-   232,
-   124
+   262,
+   1
   ],
   [
    "New.Exchange.modTransposedLift",
    "Lib/Weil/Seesaw.lean",
    92,
    96,
-   450
+   450,
+   1
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
+  ],
+  [
+   "New.Modulus",
+   "Lib/Weil/DualPair/Defs.lean",
+   205,
+   213,
+   496,
+   2
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319,
+   3
+  ],
+  [
+   "New.AutChar",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   72,
+   74,
+   296,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.Space.instAddCommGroupForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   123,
+   3
+  ],
+  [
+   "New.Space.instModuleComplexForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   124,
+   3
   ]
  ],
  "skipped": [],
  "chars": 4440,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Space\nDEFHEAD New.Space\nDEFHEAD New.Modulus\nDEFHEAD MvPolynomial\nDEFHEAD New.Space.Form\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.WeilData Lib.Weil.Construction.WeilData 69 89 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.Modulus Lib.Weil.DualPair.Defs 205 213 0\nDEFC New.Space.Form Lib.Adelic.AutomorphicForms.Basic 228 232 0\nDEFC New.AutChar Lib.ClassField.HeckeCharacter.Basic 72 74 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.Modulus.ResidueRing Lib.Weil.DualPair.Defs 219 220 0\nDEFC New.Space.instAddCommGroupForm Lib.Adelic.AutomorphicForms.Basic 232 232 1\nDEFC New.Space.instModuleComplexForm Lib.Adelic.AutomorphicForms.Basic 232 232 1\nDEFC New.Exchange.modTransposedLift Lib.Weil.Seesaw 92 96 0"
 }

@@ -1,140 +1,181 @@
 {
  "tid": 5,
  "gap": "map_transposedChain_le_gridLevelForms_p2_step4",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    LinearMap.range (D.transposedChain 1 true 0) \u2264 D.gridLevelForms 0",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.MFoldTwist": 2,
+  "New.Data.GridForm": 3,
+  "New.Space.instAddCommGroupForm": 3,
+  "New.Data.E": 3,
+  "New.Data.GridIndex": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.Data.instFintypeGridIndex": 3,
+  "New.Data.instDecidableEqGridIndex": 3,
+  "New.Data.gridSigns": 3,
+  "New.Data.gridSpace": 3,
+  "New.Data.gridKernel": 3,
+  "New.Space.instModuleComplexForm": 3,
+  "New.Data.transposedChain": 1,
+  "New.Data.instOneMFoldTwist": 3,
+  "New.Data.gridLevelForms": 1
+ },
  "refs": [
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
-  [
-   "New.Data.MFoldTwist",
-   "New/Reduction/Data/LevelAndTwists.lean",
-   370,
-   374,
-   385
-  ],
-  [
-   "New.Data.GridForm",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   165,
-   167,
-   383
-  ],
-  [
-   "New.Space.instAddCommGroupForm",
-   "Lib/Adelic/AutomorphicForms/Basic.lean",
-   232,
-   232,
-   123
-  ],
-  [
-   "New.Data.E",
-   "New/Reduction/Data/AdmissibleData.lean",
-   180,
-   181,
-   234
-  ],
-  [
-   "New.Data.GridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   49,
-   55,
-   517
-  ],
-  [
-   "New.Parameters.instFieldE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   196,
-   196,
-   128
-  ],
-  [
-   "New.Parameters.instCMTypeE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   298,
-   302,
-   364
-  ],
-  [
-   "New.Data.instFintypeGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   118
-  ],
-  [
-   "New.Data.instDecidableEqGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   122
-  ]
- ],
- "skipped": [
-  [
-   "New.Data.gridSigns",
-   "New/UpperBound/Objects/Parameters.lean",
-   85,
-   90,
-   473
-  ],
-  [
-   "New.Data.gridSpace",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   148,
-   158,
-   816
-  ],
-  [
-   "New.Data.gridKernel",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   160,
-   163,
-   356
-  ],
-  [
-   "New.Space.instModuleComplexForm",
-   "Lib/Adelic/AutomorphicForms/Basic.lean",
-   232,
-   232,
-   124
-  ],
   [
    "New.Data.transposedChain",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    315,
    325,
-   619
-  ],
-  [
-   "New.Data.instOneMFoldTwist",
-   "New/Reduction/Data/LevelAndTwists.lean",
-   380,
-   381,
-   243
+   619,
+   1
   ],
   [
    "New.Data.gridLevelForms",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    218,
    223,
-   529
+   529,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
+  ],
+  [
+   "New.Data.MFoldTwist",
+   "New/Reduction/Data/LevelAndTwists.lean",
+   370,
+   374,
+   385,
+   2
+  ],
+  [
+   "New.Data.GridForm",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   165,
+   167,
+   383,
+   3
+  ],
+  [
+   "New.Space.instAddCommGroupForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   123,
+   3
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234,
+   3
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128,
+   3
   ]
  ],
- "chars": 7928,
- "probe_ok": true
+ "skipped": [
+  [
+   "New.Data.GridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   49,
+   55,
+   517,
+   3
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364,
+   3
+  ],
+  [
+   "New.Data.instFintypeGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   118,
+   3
+  ],
+  [
+   "New.Data.instDecidableEqGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   122,
+   3
+  ],
+  [
+   "New.Data.gridSigns",
+   "New/UpperBound/Objects/Parameters.lean",
+   85,
+   90,
+   473,
+   3
+  ],
+  [
+   "New.Data.gridSpace",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   148,
+   158,
+   816,
+   3
+  ],
+  [
+   "New.Data.gridKernel",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   160,
+   163,
+   356,
+   3
+  ],
+  [
+   "New.Space.instModuleComplexForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   124,
+   3
+  ],
+  [
+   "New.Data.instOneMFoldTwist",
+   "New/Reduction/Data/LevelAndTwists.lean",
+   380,
+   381,
+   243,
+   3
+  ]
+ ],
+ "chars": 7953,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.Data.MFoldTwist\nDEFHEAD LT\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.MFoldTwist New.Reduction.Data.LevelAndTwists 370 374 0\nDEFC New.Data.GridForm New.Determinant.AuxiliaryForms.PathData 165 167 0\nDEFC New.Space.instAddCommGroupForm Lib.Adelic.AutomorphicForms.Basic 232 232 1\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Data.GridIndex New.UpperBound.Objects.Parameters 49 55 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.Data.instFintypeGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.instDecidableEqGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.gridSigns New.UpperBound.Objects.Parameters 85 90 0\nDEFC New.Data.gridSpace New.Determinant.AuxiliaryForms.PathData 148 158 0\nDEFC New.Data.gridKernel New.Determinant.AuxiliaryForms.PathData 160 163 0\nDEFC New.Space.instModuleComplexForm Lib.Adelic.AutomorphicForms.Basic 232 232 1\nDEFC New.Data.transposedChain New.Determinant.AuxiliaryForms.PathData 315 325 0\nDEFC New.Data.instOneMFoldTwist New.Reduction.Data.LevelAndTwists 380 381 1\nDEFC New.Data.gridLevelForms New.Determinant.AuxiliaryForms.PathData 218 223 0"
 }

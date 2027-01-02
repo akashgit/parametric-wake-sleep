@@ -1,41 +1,54 @@
 {
  "tid": 24,
  "gap": "pderiv_mem_multiSeriesRing_p1_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2203 D : I \u2192 MvPowerSeries X \u2102_[p],\n      (\u2200 i : I, D i \u2208 C.multiSeriesRing \u03bc) \u2227 pderiv x H = \u2211 i : I, \u03bc i x \u2022 D i",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMLattice": 2,
+  "New.PadicPlace": 3,
+  "New.PrimeSevenModEight": 3,
+  "New.CMLattice.multiSeriesRing": 1
+ },
  "refs": [
+  [
+   "New.CMLattice.multiSeriesRing",
+   "Lib/CM/Integrality/LogTheta.lean",
+   501,
+   506,
+   596,
+   1
+  ],
   [
    "New.CMLattice",
    "Lib/CM/Sigma/Basic.lean",
    690,
    713,
-   1387
+   1387,
+   2
   ],
   [
    "New.PadicPlace",
    "Lib/General/Algebra/AdicCompletion.lean",
    75,
    78,
-   266
+   266,
+   3
   ],
   [
    "New.PrimeSevenModEight",
    "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
    91,
    94,
-   263
-  ],
-  [
-   "New.CMLattice.multiSeriesRing",
-   "Lib/CM/Integrality/LogTheta.lean",
-   501,
-   506,
-   596
+   263,
+   3
   ]
  ],
  "skipped": [],
  "chars": 2516,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD New.CMLattice\nDEFHEAD Nat\nDEFHEAD MvPowerSeries\nDEFHEAD Membership\nDEFC New.CMLattice Lib.CM.Sigma.Basic 690 713 0\nDEFC New.PadicPlace Lib.General.Algebra.AdicCompletion 75 78 0\nDEFC New.PrimeSevenModEight Lib.General.NumberTheory.ImaginaryQuadraticField 91 94 0\nDEFC New.CMLattice.multiSeriesRing Lib.CM.Integrality.LogTheta 501 506 0"
 }

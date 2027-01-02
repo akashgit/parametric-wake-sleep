@@ -839,4 +839,4 @@ by
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

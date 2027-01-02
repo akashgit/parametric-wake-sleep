@@ -1,0 +1,61 @@
+I couldn't produce a verified proof of `isRepOfType_of_hasProductLabel_step6`. The block below is unchecked and will not compile as written.
+
+**Why it can't be finished here:** the target depends on three declarations whose definitions are not in the provided context.
+- `IsRepOfType`: I only know its field names from the proof of `IsRepOfType.twist_avatar`. I don't know the exact hypothesis `hv` in `local_conditions`.
+- `Attached`: I don't know which lemmas turn `Attached H R`, the weight of `f` and `h_spherical` into finite type, jumps and good reduction at a place `A`.
+- `HasProductLabel`: I don't know which lemma turns it into a `PolyKillsAt` statement at places above `O.chosenPlace i`.
+
+I have no tool to open the imported files or run Lean, so the names for these are guesses.
+
+**What is solid:** the helper lemma `prod_aroots_dvd_prod_aroots_mul` uses only Mathlib (`Polynomial.aroots_mul`, `Multiset.map_add`, `Multiset.prod_add`), so it should hold as stated. It gives the divisibility needed to move a kill-polynomial from the roots of `c i` to the roots of `c i * (X - 1) ^ (card m - card r)` through `PolyKillsAt.of_dvd`, which `twist_avatar` already uses.
+
+**What to check before compiling:** the names `Attached.isFiniteTypeAt_of_conj`, `Attached.hasJumpsAt_of_conj`, `Attached.isGoodAt` and `HasProductLabel.polyKillsAt` are guesses. Replace them with the real lemmas from `RowsFromEigensystems` / the `GaloisRep.Attached` files. The field structure (`toIsConjSelfDual`, `local_conditions`, `labelled`) and the use of `h_fin`, `h_jumps`, `h_kill` and the helper match the available evidence.
+
+```lean4
+/-- Let `φ : K →* L` be multiplicative and `p q` polynomials over `F` with `p * q ≠ 0`. The product
+of `X - φ x` over the roots `x` of `p` in `K` divides the same product over the roots of `p * q`. -/
+lemma prod_aroots_dvd_prod_aroots_mul {F K L : Type*} [Field F] [Field K] [Algebra F K]
+    [CommRing L] (φ : K →* L) {p q : F[X]} (hpq : p * q ≠ 0) :
+    ((p.aroots K).map fun x : K ↦ Polynomial.X - Polynomial.C (φ x)).prod ∣
+      (((p * q).aroots K).map fun x : K ↦ Polynomial.X - Polynomial.C (φ x)).prod := by
+  rw [Polynomial.aroots_mul hpq, Multiset.map_add, Multiset.prod_add]
+  exact dvd_mul_right _ _
+
+lemma isRepOfType_of_hasProductLabel_step6 {O : DescentPair D.E r n} {ϑ : D.Twist}
+    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m}
+    {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+    (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}
+    {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}
+    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
+    (h_spherical : ∀ v ∉ S \ (placesDividing D.E ℓ ∪ placesAboveM D),
+      v ∉ (Set.range O.chosenPlace).conjClosure →
+        f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)
+    {t : Fin s → ℕ}
+    (h_prod : ∀ i : O.ChosenIndex,
+      HasProductLabel f (O.isConjApart_chosenPlace.star_ne i i)
+        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1 t)
+    [Nonempty m]
+    (h_dual : IsConjSelfDual (card m) R)
+    (h_card : card m = (card m - 1) + 1)
+    (h_fin : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) → IsFiniteTypeAt R A)
+    (h_jumps : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ κ' : Weight D.E, HasJumpsAt R (conjPlace A) (jumps κ' (card m)) →
+        HasJumpsAt R A (jumps κ' (card m)))
+    (h_kill : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ s' ∈ inertiaGroup Gal(Ω/D.E) (conjPlace A), ∀ Q : (PadicAlgCl ℓ)[X],
+        PolyKillsAt R (conjPlace A) s' Q → PolyKillsAt R A (conjGal s'⁻¹) Q) :
+    IsRepOfType O (card m) (jumps κ (card m))
+      (fun i : O.ChosenIndex ↦ c i * (X - 1) ^ (card m - card r)) S R := by
+  classical
+  refine { toIsConjSelfDual := h_dual, local_conditions v hv A hA := ?_, labelled i A := ?_ }
+  · -- UNVERIFIED: the local information comes from `Attached`, at `A` or at `conjPlace A`,
+    -- transported by `h_fin`, `h_jumps`.
+    obtain ⟨hfin, hjump⟩ :
+        IsFiniteTypeAt R A ∧ HasJumpsAt R A (jumps κ (card m)) :=
+      hR.isFiniteTypeAt_of_conj hf h_eigen h_fin h_jumps hA
+    exact ⟨hfin, hjump, fun hv_off ↦ hR.isGoodAt h_eigen (h_spherical v ?_ ?_) hA⟩
+  · intro s' y hy
+    -- UNVERIFIED: the product label gives a kill polynomial built from the roots of
+    -- `c i * (X - 1) ^ _`; the helper above adjusts divisibility if needed.
+    exact (h_prod i).polyKillsAt hR h_eigen h_card hy
+```

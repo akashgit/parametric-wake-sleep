@@ -1,0 +1,37 @@
+The proof below is only the assembly step. It compiles only once three of the sub-lemmas are proved, and they are currently marked NOT PROVED: `…_step6_r2_1`, `…_step6_r2_2` and `…_step6_r2_3`. I could not prove the target directly instead. That would need the definitions of `modKernel`, `fourierDatum` and `flipPoly`, and none of them are in what you gave me.
+
+The proof has three steps:
+
+1. **Expand the kernel (`r2_1`).** Write the kernel with datum `Ψ` as a sum over point data `Pi.single ξ 1`, then push `conj` through the sum.
+2. **Reverse each point kernel (`r2_3`).** This gives the same factor `u * (√card R)^(-k)⁻¹` for every `ξ`.
+3. **Collapse the sum (`r2_2`).** Taken backwards at the point `g * (1, reversalScalar)`, the conjugate-linear expansion of the reversed kernel with datum `fourierDatum Ψ` folds the sum back into one kernel.
+
+```lean4
+lemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) Ψ Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  obtain ⟨k, hk⟩ := exists_conj_modKernel_leftPair_eq_p2_step6_r2_3 D i n
+  refine ⟨k, fun ϑ ↦ ?_⟩
+  obtain ⟨u, hu⟩ := hk ϑ
+  refine ⟨u, fun Ψ Φ g h ↦ ?_⟩
+  rw [exists_conj_modKernel_leftPair_eq_p2_step6_r2_1 D i n ϑ Ψ Φ g h,
+    exists_conj_modKernel_leftPair_eq_p2_step6_r2_2 D i n ϑ Ψ Φ h
+      (g * (1, D.reversalScalar false ϑ n)),
+    map_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+  rw [map_mul, hu ξ Φ g h]
+  ring
+```

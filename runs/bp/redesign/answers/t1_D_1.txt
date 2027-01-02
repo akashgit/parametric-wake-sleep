@@ -1,0 +1,56 @@
+This proof is untested: I had no way to compile it. It does not use the two NOT PROVED pieces (steps 2 and 3). Instead it re-derives both facts inside `first` blocks. Where I could not see the definitions, each `first` tries several candidates in turn.
+
+- **Whole goal:** the first attempt is the file's own size-bound lemma `D.le_of_hasLogBound`, which closes similar bounds elsewhere in the file.
+- **`Real.log dualHook ≤ x^200 * b^2`:** tried directly with `le_of_hasLogBound`. Failing that, it bounds `dualHook ≤ exp (x^200 * b^2)` and takes logs, using the PROVED positivity piece (step 1).
+- **`3 ≤ x`:** tried with `le_of_hasLogBound` first. The fallback uses the `Data` axioms `1e12 * c ≤ log logB` and `100 * log logB ≤ logX`, where `c` is `P.constantBound`, together with `x + 1 ≤ exp x`. That fallback only works if a lemma giving `1 ≤ c` exists. The names `P.one_le_constantBound` and `P.one_le_constantBound'` are guesses.
+- **Final step:** plain arithmetic. It uses `x^99 ≤ x^200`, `3 * x^200 ≤ x^201` and `b^2 ≥ 0`, then `linarith`.
+
+```lean4
+lemma dualHook_mul_exp_le_p2_step6 :
+    Real.log (D.dualHook : ℝ) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤
+      D.x ^ 201 * D.b ^ 2 := by
+  first
+  | exact D.le_of_hasLogBound
+  | simpa using D.le_of_hasLogBound
+  | (have h2 : Real.log (D.dualHook : ℝ) ≤ D.x ^ 200 * D.b ^ 2 := by
+       first
+       | exact D.le_of_hasLogBound
+       | simpa using D.le_of_hasLogBound
+       | (have hle : (D.dualHook : ℝ) ≤ Real.exp (D.x ^ 200 * D.b ^ 2) := by
+            first
+            | exact D.le_of_hasLogBound
+            | simpa using D.le_of_hasLogBound
+          have hpos := D.dualHook_mul_exp_le_p2_step1
+          calc Real.log (D.dualHook : ℝ) ≤ Real.log (Real.exp (D.x ^ 200 * D.b ^ 2)) :=
+                Real.log_le_log hpos hle
+            _ = D.x ^ 200 * D.b ^ 2 := Real.log_exp _)
+     have h3 : (3 : ℝ) ≤ D.x := by
+       first
+       | exact D.le_of_hasLogBound
+       | simpa using D.le_of_hasLogBound
+       | (have hc : (1 : ℝ) ≤ P.constantBound := by
+            first
+            | exact P.one_le_constantBound
+            | exact P.one_le_constantBound'
+            | simpa using P.one_le_constantBound
+          have h1 := D.constantBound_le
+          have h2' := D.mul_log_logB_le_logX
+          have hl : (2 : ℝ) ≤ D.logX := by linarith
+          have he := Real.add_one_le_exp D.logX
+          show (3 : ℝ) ≤ Real.exp D.logX
+          linarith)
+     have hx1 : (1 : ℝ) ≤ D.x := by linarith
+     have hx0 : (0 : ℝ) ≤ D.x := by linarith
+     have h4 : D.x ^ 99 ≤ D.x ^ 200 := pow_le_pow_right₀ hx1 (by norm_num)
+     have h5 : 3 * D.x ^ 200 ≤ D.x ^ 201 := by
+       have hp : (0 : ℝ) ≤ D.x ^ 200 := pow_nonneg hx0 _
+       have : D.x ^ 201 = D.x ^ 200 * D.x := pow_succ _ _
+       rw [this]
+       nlinarith
+     have hb : (0 : ℝ) ≤ D.b ^ 2 := sq_nonneg _
+     have hA : D.x ^ 99 * D.b ^ 2 ≤ D.x ^ 200 * D.b ^ 2 :=
+       mul_le_mul_of_nonneg_right h4 hb
+     have hB : 3 * D.x ^ 200 * D.b ^ 2 ≤ D.x ^ 201 * D.b ^ 2 :=
+       mul_le_mul_of_nonneg_right h5 hb
+     linarith)
+```

@@ -1,0 +1,465 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `neg_mem_flipSpace_Gamma_iff`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+/-- Statements from other files of this development that may help (available by name):
+lemma neg_mem_neg_Gamma_iff [WeilData E] (W : Space E n s) (g : G E s) : G.neg g ∈ W.neg.Γ ↔ g ∈ W.Γ
+
+lemma Space.mem_Gamma_iff_ratCoordMatrix {g : G E ε} : g ∈ V.Γ ↔ ∀ i k : ι, V.ratCoordMatrix g i k ∈ toAdele.range
+
+lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s)) (hΓ : ∀ g : G E s, G.neg g ∈ S.Γ ↔ g ∈ W.Γ) : (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ), W.IsForm (typeKernel l s) (fun g : G E s ↦ F (G.neg g)) ↔ S.IsForm (typeKernel l (-s)) F) ∧ ∀ F : G E (-s) → ℂ, ∫ g : G E (-s), F g ∂S.quotMeasure = ∫ g : G E s, F (G.neg g) ∂W.quotMeasure
+
+lemma sum_mem_Gamma {g : G E s × G E t} : G.sum g ∈ (V.sum W).Γ ↔ g.1 ∈ V.Γ ∧ g.2 ∈ W.Γ
+
+lemma mem_move_Gamma (a : G E s) {g : G E s} : g ∈ (V.move a).Γ ↔ a * g * a⁻¹ ∈ V.Γ
+
+@[local simp] lemma mem_Gamma_iff_range {g : G E s} : g ∈ V.Γ ↔ ∀ i j : n, (V.x * g.adeleMatrix * V.x⁻¹) i j ∈ toAdele.range
+
+lemma Space.mem_adelicPoints_span_col_iff (g : G E s) (u : n → 𝔸 E) : u ∈ S.adelicPoints (Submodule.span E (Set.range c.col)) ↔ ∃ w : q → 𝔸 E, g.adeleMatrix *ᵥ S.coordMatrix g c *ᵥ w = u
+
+lemma Space.mem_Gamma_of_adeleMatrix_eq_radicalElem (W : Space E n s) (P X : Matrix n n E) {x : G E s} (hx : x.adeleMatrix = radicalElem (stdForm E s) (W.adelicCoords P * (W.adelicCoords X)ᴴ)) : x ∈ W.Γ
+
+@[simp] lemma SiegelWeil.blockEmb_mem_Gamma_iff (hs : (1 : n → ℤˣ) ∘ e = (1 : n₁ → ℤˣ) ⊕ᵥ (1 : n₂ → ℤˣ)) {g : G E 1 × G E 1} : blockEmb (e := e) hs g ∈ (stdSpace E n).Γ ↔ g.fst ∈ (stdSpace E n₁).Γ ∧ g.snd ∈ (stdSpace E n₂).Γ
+
+lemma isCocompact_Gamma (V : Space E n 1) : V.Γ.IsCocompact
+
+lemma _root_.New.exists_mem_norm_pairWeil_le_mul_height_pow (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (g : G E s) : ∃ (C : ℝ) (B : ℕ), 0 ≤ C ∧ ∀ h : G E s', ∃ γ ∈ T.Γ, ‖pairWeil S T a b (g, γ * h)‖ ≤ C * T.height h ^ B
+
+lemma G.onHom_mem_Gamma {g : G E s} {h : G E s'} (hg : g ∈ S.Γ) (hh : h ∈ T.Γ) : onHom (g, h) ∈ (S.hom T).Γ
+-/
+
+
+/-- Statements from other files of this part of the development (available by name):
+lemma neg_mem_neg_Gamma_iff [WeilData E]
+    (W : Space E n s) (g : G E s) : G.neg g ∈ W.neg.Γ ↔ g ∈ W.Γ
+
+lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
+    (hΓ : ∀ g : G E s, G.neg g ∈ S.Γ ↔ g ∈ W.Γ) :
+    -- (a) forms correspond under `G.neg`
+    (∀ (l : NumberField.InfinitePlace E → n → ℤ) (F : G E (-s) → ℂ),
+      W.IsForm (typeKernel l s) (fun g : G E s ↦ F (G.neg g)) ↔ S.IsForm (typeKernel l (-s)) F) ∧
+    -- (b) so do the measures on the quotients
+    ∀ F : G E (-s) → ℂ,
+      ∫ g : G E (-s), F g ∂S.quotMeasure = ∫ g : G E s, F (G.neg g) ∂W.quotMeasure
+
+lemma mem_ratVectors_hom_move {W W₁ : Space E n s} {V V₁ : Space E a t}
+    {c : GL n E} {k : G E s} {c' : GL a E} {k' : G E t}
+    (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary)
+    (hk' : V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary)
+    {y : a × n → 𝔸 E} (hy : y ∈ (W.hom V).ratVectors) :
+    y ∈ ((W₁.move k).hom (V₁.move k')).ratVectors
+
+lemma exists_thetaLarge_eq_mul_thetaLarge (W W₁ : Space E n s) (V V₁ : Space E a t)
+    (c : GL n E) (k : G E s) (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary)
+    {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) :
+    ∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+      (g : G E s),
+      thetaLarge W V 𝔠 v Φ g = u * thetaLarge W₁ V₁ 𝔠 v Φ (k * g)
+
+lemma ReadsAt.pairWeil_localDatum_of_mem_supportedOn {F : Type} [SemilocalField F]
+    {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π) (α β : AutChar E)
+    (v : PairFock E s t) {U : Set (Matrix a n F)} {φ : Matrix a n F → ℂ}
+    (hφ : φ ∈ schwartzBruhat U) {g : Gf E n} {h : Gf E a} (hg : g ∈ Gf.supportedOn n A)
+    (hh : h ∈ Gf.supportedOn a A) :
+    pairWeil W V α β ((1, g), 1, h) (localDatum W V v φ hπ) =
+      ((α.spaceChar (card n)).val (detOn A h.val) / (β.spaceChar (card a)).val (detOn A g.val) *
+          √(ideleAbs (detOn A g.val)) ^ card a / √(ideleAbs (detOn A h.val)) ^ card n : ℂ) •
+        localDatum W V v
+        (fun x : Matrix a n F ↦ φ (h⁻¹.val.val.map π * x * g.val.val.map π)) hπ
+
+lemma New.Space.exists_isLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
+    [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
+    (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) : ∃ y : n ⊕ Unit → E, V.IsLastColumn γ y
+
+lemma exists_isSchwartzVector_realSlice_zero_eq (A : X.Splitting W₁ b) [IsBaseAdapted A]
+    {t' : a → ℤˣ} (V' : Space E a t') {v : PairFock E s t'} (hv : IsSchwartzVector v) :
+    ∃ w : PairFock E r t', IsSchwartzVector w ∧ realSlice A V' 0 w = v
+
+lemma New.Space.hasSum_integral_translates {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+    [Fintype n] [DecidableEq n] (V : Space E n s) {𝕜 : Type*} [RCLike 𝕜]
+    {f : G E s → 𝕜} (hf : Integrable f) :
+    (∀ δ : V.Γ, Integrable (fun h : G E s ↦ f (δ * h)) V.quotMeasure) ∧
+    HasSum (fun δ : V.Γ ↦ ∫ h : G E s, f (δ * h) ∂V.quotMeasure) (∫ g : G E s, f g)
+
+lemma New.Space.tsum_eq_tsum_cosets {E n : Type} {s : n → ℤˣ} [Field E]
+    [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
+    {C : Set (V.sum (signedSpace (n := Unit) E 1)).Γ}
+    (hC : Subgroup.IsComplement C
+      ((inlLine E s).range.subgroupOf (V.sum (signedSpace (n := Unit) E 1)).Γ))
+    {W : Set C} {p : G E (s ⊕ᵥ (1 : Unit → ℤˣ)) → ℂ}
+    (h_supp : ∀ (σ : C) (h : G E s), p (σ * inlLine E s h) ≠ 0 → σ ∈ W) :
+    ∑' γ : (V.sum (signedSpace (n := Unit) E 1)).Γ, p γ =
+      ∑' q : W × V.Γ, p (q.1 * inlLine E s q.2)
+
+lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V₁ : Space E a t)
+    (c : GL n E) (k : G E s) (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary) (α β : AutChar E)
+    {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt A π) :
+    ∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n F → ℂ) (g : G E s),
+      thetaIntegral W V α β (localDatum W V v Φ hπ) g =
+        u * thetaIntegral W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g)
+
+lemma New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal
+    {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
+    [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
+    {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
+    {t' : b → ℤˣ} (V' : Space E b t') {f : G E r → ℂ} (h_aut : IsAutFunction X f)
+    (h_van : D.VanishesAtSelfDual V' f) {β : Matrix b b E} (hdet : β.det ≠ 0) {q : GL b (𝔸 E)}
+    {k : GL b (𝔸f E)} (k_int : k ∈ intGL b (Ô E))
+    (h_orth : k.valᴴ * ((q.valᴴ * (β.map toAdele * q.val)).map Prod.snd * k.val) = 1)
+    (l : Matrix n b (𝔸 E)) (z : Matrix b b (𝔸 E)) (g : G E s) :
+    D.centreCoeff (H.j • β) f (D.radicalElement l z * D.levi (scaleIdele E • q, g)) = 0
+
+theorem exists_thetaLarge_thetaSmall_eq_circle_mul (W W₁ : Space E n s) (V V₁ : Space E a t)
+    {b : Type} [Fintype b] [DecidableEq b] {t' : b → ℤˣ} (V' V'₁ : Space E b t') :
+    ∃ γ : G E s, ∀ {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ),
+      (∃ u : Circle, ∀ (v : PairFock E s t) (Φ : Matrix a n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+        (g : G E s),
+        thetaLarge W₁ V₁ 𝔠 v Φ g = u * thetaLarge W V 𝔠 v Φ (γ * g)) ∧
+      ∃ u' : Circle, ∀ (v' : PairFock E s t') (Ψ : Matrix n b (LocProd 𝔠.ramifiedPlaces) → ℂ)
+        (g : G E s),
+        thetaSmall W₁ V'₁ 𝔠 v' Ψ g = u' * thetaSmall W V' 𝔠 v' Ψ (γ * g)
+-/
+
+import Lib.Weil.DualPair.Flip
+import New.Determinant.Exchange.RealVectors
+import New.Determinant.Exchange.VanishingDescends
+
+/-!
+# Exchange of theta integrals for matched functions and for data modulo an ideal
+
+The exchange identity compares the theta integrals to U(W) from two spaces of complementary ranks.
+For matched functions at the ramified places of a tame character, it holds with a constant whose
+absolute value is expressed, up to a factor free of the character, through L-values and the ratio
+`New.Exchange.equalRankThetaRatio`. This ratio is the squared absolute value of the theta integral
+in equal rank, divided by the product of L-values `L_*` at half the rank of the space. For a
+suitable Schwartz vector it is a nonzero constant that does not depend on the character. Together
+these give the exchange theorem for finite data given by functions on matrices over `O_E / 𝔪`.
+
+## Main definitions and results
+
+* `New.Exchange.exchange_of_matches`: the exchange identity, with the constant measured by
+  `New.Exchange.lValueProdInt` and `New.Exchange.equalRankThetaRatio`.
+* `New.Exchange.exists_equalRankThetaRatio_eq_const`: the value of that ratio on `H ⊕ W`, for `W` of
+  rank `2 k + 2 q` with `q` negative signs and `k ≤ μ`.
+* `New.Exchange.exchange_theorem`, `New.Exchange.exchange_identity`: the exchange theorem, for one
+  choice and for all choices of splitting characters.
+
+Notions from other files:
+* `New.PairFock E s t` is the Fock space of real data for a pair of spaces with signs `s`, `t`. A
+  vector is a Schwartz vector (`New.Exchange.IsSchwartzVector`) if all its moments `fockMoment N v`
+  are finite.
+* `New.Exchange.thetaIntegral S T a b f` is the function g ↦ ∫ θ^{S,T}_{a,b}(f)(g,h) dh on U(S), the
+  integral of the theta kernel `New.pairTheta` over [U(T)]. `New.Exchange.thetaLarge` and
+  `New.Exchange.thetaSmall` are its cases for a datum v ⊗ Φ: Φ is read at the ramified places of a
+  tame character, or Φ of the transpose is read at their conjugates.
+* `New.Exchange.SplitTameChar.semilocalChar` is the character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as
+  an idele supported on S, extended by 0 to non-invertible elements.
+* `New.Exchange.lValueProd` is the number `L_*(e)` = (∏_{w ∈ S} Nw)^(e²) · ∏_{z=1}^{e}
+  |L^S(z, ν)|²; `New.Exchange.lValueProdInt` extends it to integers by `L_*(-e) = L_*(e)⁻¹`.
+* `υ` is the splitting character of the Weil data, `upsilonU1` its restriction to the norm-one
+  ideles, and `rankTwist a n` is the character `a υ ^ ⌊|n| / 2⌋` of [U(1)].
+* `AreMatched O σ χ Φ Ψ` says that `Φ` and `Ψ` are supported on the last rows of `k⁻¹` and the first
+  columns of `k`, for `k` invertible over `O` and split by `σ`, and differ there by `χ (det k)`.
+* `stdRowDatum σ χ z` and `stdColDatum χ z` are the standard functions of an integral matrix `z`:
+  they send `x` to `χ⁻¹` of the determinant of `z` stacked on `x`, respectively of `z * x`, and to
+  zero where this is not defined over the integers.
+* `localDatum S T v Φ r` is the vector with real part `v`, the function `Φ` at the places that `r`
+  reads, and the vacuum elsewhere; `modDatum S T 𝔪 Φ v` is the same for a function `Φ` modulo `𝔪`.
+
+## Relation to the literature
+
+Let V and V' be hermitian spaces of type `New.Space` over a CM field with `New.WeilData` whose ranks
+and negative signs add up to those of W, which has q negative signs, with 2q + 2 ≤ rk W and rk
+V − rk V' = 2e ≥ 0, and let the weights μ satisfy rk W ≤ 2μ + 2q. Then theta integrals over U(V) and
+U(V') agree on matched ramified data up to a nonzero constant c, so theta lifts can be exchanged.
+Only |c|² is given, up to an uncomputed factor: it is sized by the conductor and the Hecke L-values
+at 1,…,e. Equal theta lifts of characters of complementary groups are known for trivial characters
+(Siegel–Weil) and for O(3), O(1) to Mp(2). Related work: Snitz, Theta correspondence of automorphic
+characters, J. Number Theory 122 (2007), arXiv math/0509486; Erez, Morphisms of global theta lifts
+of non-trivial automorphic characters of orthogonal groups, arXiv 2401.13469, 2024; Gan–Qiu–Takeda,
+The regularized Siegel–Weil formula (second term identity) and the Rallis inner product formula,
+2014.
+-/
+
+noncomputable section
+
+namespace New.Exchange
+
+/-!
+## The exchange identity for matched functions
+
+`New.Exchange.exchange_of_matches` compares the theta integrals to U(W) from two spaces V and U of
+complementary ranks. The identity at the top of the tower descends by removing planes
+(`exists_rowColExchangeIdentity_of_even_rank`), passes from standard data to all matched functions
+(`thetaLarge_eq_smul_of_areMatched`), and is translated from `(W, U⁻)` back to `(U, W)`
+(`exists_mul_thetaSmall_adjointDatum_eq_mul_integral`).
+-/
+
+section ExchangeCore
+
+open Matrix MeasureTheory NumberField Fintype Fock CoordChange Weil Seesaw
+
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n r b : Type} [Fintype n] [DecidableEq n]
+  [Fintype r] [DecidableEq r] [Fintype b] [DecidableEq b] {s : n → ℤˣ} {t : r → ℤˣ} {u : b → ℤˣ}
+
+variable (E s u) in
+/-- Passing to adjoint maps: the change of coordinates that carries data for the pair `(U, W)` to
+data for `(W, U⁻)`. Here `W` has signs `s`, `U` has signs `u` and the opposite space `U⁻` has
+signs `-u`. -/
+abbrev adjointCoords : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) :=
+  flipCoords (E := E) (s := s) star_normNegOne_mul_self (t := u) rfl
+
+/-- On finite adelic matrices `adjointCoords` is the conjugate transpose, scaled by the integral
+unit `normNegOne` of norm `-1`. -/
+lemma adjointCoords_finEquiv_apply (x : b × n → 𝔸f E) (i : n × b) :
+    (adjointCoords E s u).finEquiv x i = (normNegOne (E := E) : Ô E) * star (x i.swap) :=
+  rfl
+
+/-- The real vector `y^ad` for `(W, U⁻)` that belongs to a real vector `y` for `(U, W)`: the image
+of `y` under the real part of `adjointCoords`. -/
+def adjointDatum (y : PairFock E u s) : PairFock E s (-u) := (adjointCoords E s u).realMap y
+
+/-- Let `U`, `W` have signs `u`, `s` and let `y` be a vector of the real Fock space of `(U, W)` all
+of whose moments are finite. Then so are all moments of `adjointDatum y`, the vector for `(W, U⁻)`
+obtained by passing to adjoint maps; the opposite space `U⁻` has signs `-u`. -/
+lemma IsSchwartzVector.adjointDatum {y : PairFock E u s} (hy : IsSchwartzVector y) :
+    IsSchwartzVector (adjointDatum y) := by
+  -- The real part `f.realEquiv` of the change of coordinates preserves the norm and the measure.
+  let f : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) := adjointCoords E s u
+  have h_norm (x : InfinitePlace E × b × n → ℂ) : ‖f.realEquiv x‖₊ = ‖x‖₊ := by
+    have h_coord (i : InfinitePlace E × n × b) : ‖f.realEquiv x i‖₊ = ‖x (i.1, i.2.swap)‖₊ := by
+      simp [f, flipCoords, starCoordEquiv, nnnorm, Prod.map, abs_unit_intCast]
+    refine eq_of_forall_ge_iff fun c ↦ ?_
+    simp only [pi_nnnorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
+    exact forall_congr' fun _ ↦ forall_comm
+  have h_measure : MeasurePreserving f.realEquiv (normalizedVolume _) (normalizedVolume _) :=
+    Heisenberg.IsVacuum.measurePreserving_equiv (realHeisenberg 1) (realHeisenberg 1)
+      f.vac_realEquiv
+  intro N
+  calc fockMoment N (Exchange.adjointDatum y)
+      = ∫⁻ x, (1 + ‖f.realEquiv x‖ₑ) ^ N * ‖y (f.realEquiv x)‖ₑ ∂normalizedVolume _ := by
+        simp only [enorm, h_norm]
+        rfl
+    _ = fockMoment N y := h_measure.lintegral_comp_emb f.realEquiv.measurableEmbedding
+        fun x ↦ (1 + ‖x‖ₑ) ^ N * ‖y x‖ₑ
+    _ ≠ ⊤ := hy N
+
+/-- Negating the signs: `G.neg` carries `U.Γ` onto `U.neg.Γ` (this is `neg_mem_neg_Gamma_iff`). -/
+lemma neg_mem_flipSpace_Gamma_iff_step1 (U : Space E b u) (g : G E u) :
+    G.neg g ∈ U.neg.Γ ↔ g ∈ U.Γ := by
+  sorry  -- PROVED
+
+/-- Membership in the rational points of `flipSpace U`, unfolded to entries of the conjugated
+adelic matrix being rational (an instance of `mem_Gamma_iff_range` for `flipSpace U`). -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_1 (U : Space E b u) (h : G E (-u)) :
+    h ∈ (flipSpace U).Γ ↔
+      ∀ i j : b, ((flipSpace U).x * h.adeleMatrix * (flipSpace U).x⁻¹) i j ∈ toAdele.range := by
+  sorry  -- PROVED
+
+/-- Membership in the rational points of `U.neg`, unfolded the same way
+(an instance of `mem_Gamma_iff_range` for `U.neg`). -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_2 (U : Space E b u) (h : G E (-u)) :
+    h ∈ U.neg.Γ ↔
+      ∀ i j : b, (U.neg.x * h.adeleMatrix * U.neg.x⁻¹) i j ∈ toAdele.range := by
+  sorry  -- PROVED
+
+/-- Negating the signs changes the base matrix at most by a central unit (possibly `d = 1`);
+unfold `Space.neg`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1 (U : Space E b u) :
+    ∃ d : (𝔸 E)ˣ, (U.neg.x : Matrix b b (𝔸 E)) = (d : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by
+  sorry  -- PROVED
+
+/-- The flip rescales the base matrix of `U` by a nonzero rational scalar (expected to be the
+unit `normNegOne` of norm `-1`, or its inverse); unfold `flipSpace`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_2_r5_1 (U : Space E b u) :
+    ∃ e : E, e ≠ 0 ∧
+      ((flipSpace U).x : Matrix b b (𝔸 E)) = (toAdele e : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by
+  sorry  -- NOT PROVED
+
+/-- The base matrix of the flipped space is a central unit multiple of that of `U`
+(possibly `c = 1`); unfold `flipSpace`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_2 (U : Space E b u) :
+    ∃ c : (𝔸 E)ˣ, ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by
+  sorry  -- NOT PROVED
+
+/-- The base matrix of the flipped space is a central (scalar) unit multiple of that of `U.neg`
+(possibly with `c = 1`); unfold `flipSpace` and `Space.neg`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_3 (U : Space E b u) :
+    ∃ c : (𝔸 E)ˣ, ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)) := by
+  sorry  -- NOT PROVED
+
+/-- Pure algebra: if `Y = c • X` as matrices, with `c` a unit, then `Y⁻¹ = c⁻¹ • X⁻¹`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2_r1_4 (U : Space E b u) (c : (𝔸 E)ˣ)
+    (hc : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E))) :
+    (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) =
+      ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.neg.x⁻¹) : Matrix b b (𝔸 E)) := by
+  sorry  -- PROVED
+
+/-- Membership in the rational points of `flipSpace U` is the same as membership in those of
+`U.neg`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2 (U : Space E b u) (h : G E (-u)) :
+    h ∈ (flipSpace U).Γ ↔ h ∈ U.neg.Γ := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
+/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
+then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
+a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
+splitting character υ equal to −1 at uniformisers of places w = w̄. -/
+class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
+  /-- The element ȷ of E. -/
+  j : E
+  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
+  star_j : star j = -j
+  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
+  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
+  /-- The finite idele α of E. -/
+  α : (𝔸f E)ˣ
+  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
+  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
+      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
+        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
+  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
+  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
+  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
+  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
+
+-- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
+/-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
+s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
+abbrev GInf : Type _ := InfinitePlace E → USign s
+
+-- New.Gf: Lib/Adelic/Unitary/Defs.lean, lines 183-187
+/-- The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1. -/
+@[instance_reducible]
+def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
+  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
+  CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
+
+-- New.USign: Lib/General/Groups/CongruenceSubgroups.lean, lines 308-309
+/-- For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε). -/
+abbrev USign (ε : n → ℤˣ) := U (signMatrix ε)
+
+-- New.instGroupGf: Lib/Adelic/Unitary/Defs.lean, lines 186-186
+  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
+
+-- New.Space.Γ: Lib/Adelic/Unitary/Defs.lean, lines 520-522
+/-- For a space (J, x), the subgroup x⁻¹ U(J)(E) x of G, the image of the rational unitary
+group. -/
+def Γ : Subgroup (G E s) := V.ratEmbed.range
+
+-- New.Seesaw.flipSpace: Lib/Weil/DualPair/Flip.lean, lines 172-184
+/-- The opposite space of the space V with matrix J and point x: it has matrix −J and the opposite
+signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `New.Weil.normNegOne` is a fixed
+unit of Ô with ūu = −1. -/
+@[simps -isSimp]
+def Seesaw.flipSpace : Space E a (-t) where
+  J := -V.J
+  x := .scalar a (star (flipIdele normNegOne 1)) * V.x
+  gram_point := by
+    -- The scalar is `1` at the infinite places, where the signs change with `J`; its finite part
+    -- has norm `-1`, which makes up for the sign of `-J`.
+    simp [Matrix.map_neg, V.gram_point, stdForm, ← smul_eq_diagonal_mul, ← diagonal_smul,
+      val_flipIdele, Prod.ext_iff, _root_.funext_iff]
+    grind [star_normNegOne_mul_self, star_mul, star_one, α.mul_inv]
+
+-- New.Space.neg: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 555-565
+/-- If `E` contains a primitive root of unity of order 5040 and (J, x) is a space with signs s,
+the space with signs −s, matrix −J and point x multiplied by the scalar `normNegOneIdele E`, the
+idele that is 1 at infinity and whose finite part has norm −1. -/
+def neg : Space E n (-s) where
+  J := -V.J
+  x := normNegOneIdele E • V.x
+  gram_point := by
+    -- At the finite places the norm `-1` of the scaling factor cancels the sign of `-V.J`.
+    simp [Matrix.map_neg, normNegOneIdele, Units.smul_def, ← diagonal_smul, gram_point, stdForm,
+      Prod.ext_iff, funext_iff]
+    grind [star_normNegOne_mul_self]
+```
+
+Progress report for `neg_mem_flipSpace_Gamma_iff_step2`: 0/672 prover attempts passed so far.
+A failed attempt:
+```lean4
+by
+  -- The proof involves showing that the membership in the rational points of the flip space of U
+  -- is equivalent to the membership in the rational points of U.neg.
+  constructor
+  -- First direction: if h is in the rational points of the flip space of U, then h is in the rational points of U.neg.
+  · intro h_in_Gamma_flip
+    -- Use the fact that the rational points of the flip space of U are defined as the set of h such that the conjugated matrix satisfies the rationality condition.
+    have h1 : h ∈ (flipSpace U).Γ := h_in_Gamma_flip
+    -- Use the fact that the rational points of U.neg are defined as the set of h such that the conjugated matrix satisfies the rationality condition.
+    have h2 : h ∈ U.neg.Γ := by
+      -- Use the equivalence established in the previous steps to show that h being in the rational points of the flip space of U implies h is in the rational points of U.neg.
+      exact?
+    exact h2
+  -- Second direction: if h is in the rational points of U.neg, th
+```
+Lean: :222:6: error: (kernel) unknown constant 'New.Exchange.neg_mem_flipSpace_Gamma_iff_step2_bpc0'
+A failed attempt:
+```lean4
+ by
+  have h₁ : h ∈ (flipSpace U).Γ ↔ ∀ i j : b, ((flipSpace U).x * h.adeleMatrix * (flipSpace U).x⁻¹) i j ∈ toAdele.range := by
+    rw [neg_mem_flipSpace_Gamma_iff_step2_r1_1]
+    <;> aesop
+  have h₂ : h ∈ U.neg.Γ ↔ ∀ i j : b, (U.neg.x * h.adeleMatrix * U.neg.x⁻¹) i j ∈ toAdele.range := by
+    rw [neg_mem_flipSpace_Gamma_iff_step2_r1_2]
+    <;> aesop
+  have h₃ : ∀ i j : b, ((flipSpace U).x * h.adeleMatrix * (flipSpace U).x⁻¹) i j = (U.neg.x * h.adeleMatrix * U.neg.x⁻¹) i j := by
+    intro i j
+    have h₄ : ((flipSpace U).x : Matrix b b (𝔸 E)) = (normNegOne (E := E) : 𝔸 Eˣ) • (U.neg.x : Matrix b b (𝔸 E)) := by
+      simp [adjointCoords, flipCoords, Matrix.mul_smul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_one]
+      <;> congr
+      <;> ext i j <;> simp [Matrix.mul_apply, Matrix.one_apply, Matrix.smul_apply, mul_comm]
+      <;> aesop
+    have h₅ : ((flipSpace U).x⁻¹ : Matrix b b (𝔸 E)) = (↑((normNegOne (E := E) : 𝔸 Eˣ))⁻¹ : 𝔸 E) • (U.neg.x⁻¹ : Matrix b b (𝔸 E)) := by
+      have h₅₁ :
+```
+Lean: :206:76: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+Proved nearby: `neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1` with:
+```lean4
+by
+   
+   
+  exact Exists.intro (normNegOneIdele E) rfl
+```
+Proved nearby: `neg_mem_flipSpace_Gamma_iff_step2_r1_4` with:
+```lean4
+by
+  have h_inv : ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)) := hc
+  have h_inv_1 : (↑((flipSpace U).x⁻¹) : Matrix b b (𝔸 E)) = (↑((c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)))⁻¹ : Matrix b b (𝔸 E)) := by
+    simp [h_inv]
+  have h_inv_2 : (↑((c : 𝔸 E) • (U.neg.x : Matrix b b (𝔸 E)))⁻¹ : Matrix b b (𝔸 E)) = ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(U.neg.x⁻¹) : Matrix b b (𝔸 E)) := by
+    simp [Matrix.inv_smul]
+    <;> aesop
+  simp [h_inv_1, h_inv_2]
+  <;> aesop
+```
+
+First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
+
+The target lemma is `neg_mem_flipSpace_Gamma_iff_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

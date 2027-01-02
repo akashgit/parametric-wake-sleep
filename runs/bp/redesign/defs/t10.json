@@ -1,283 +1,364 @@
 {
  "tid": 10,
  "gap": "weylNormSq_lastPathConjDelta_le_p2_step4",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    (lastPathDelta \u03d1 x v).val.val g = 0 \u2228\n      weylNormSq (\u03c3 \u2218 (lastPathDelta \u03d1 x v).val.val g) = weylNormSq (\u03c3 \u2218 v)",
  "local": [
   "New.Data.DualVector",
   "New.Data.lastPathDelta"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.MFoldTwist": 2,
+  "New.Gf": 2,
+  "New.Data.E": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.Data.Y": 3,
+  "New.instFintypeBlockIndex": 3,
+  "New.Data.RowIndex": 3,
+  "New.Data.t": 3,
+  "New.Data.instFintypeRowIndex": 3,
+  "New.decEqBlockIndex": 3,
+  "New.Data.instDecidableEqRowIndex": 3,
+  "New.Data.instIsCMFieldE": 3,
+  "New.WeylIndex": 3,
+  "New.Data.lastPathColumns": 3,
+  "New.CMType": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.SmoothForm": 3,
+  "New.U": 3,
+  "New.isIntegral_rat": 3,
+  "New.Space": 3,
+  "New.stdSpace": 3,
+  "New.instGroupGf": 3,
+  "New.instTopologicalSpaceGf": 3,
+  "New.instIsTopologicalGroupGf": 3,
+  "New.Space.embFin": 3,
+  "New.Space.weightRep": 3,
+  "New.Data.lastPathDetExp": 3,
+  "New.levelSpace": 3,
+  "New.algFormRep": 3,
+  "New.Data.levelY": 3,
+  "New.Data.Twist": 3,
+  "New.weylNormSq": 1,
+  "New.instDecidableEqInfinitePlace_lib": 3,
+  "New.WeylIndexFamily": 3,
+  "New.Data.\u03a6": 3
+ },
  "refs": [
+  [
+   "New.weylNormSq",
+   "Lib/GLn/SchurModule/GramMatrix.lean",
+   378,
+   381,
+   354,
+   1
+  ],
   [
    "New.Parameters",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    58,
    74,
-   927
+   927,
+   2
   ],
   [
    "New.Data",
    "New/Reduction/Data/AdmissibleData.lean",
    71,
    165,
-   4616
+   4616,
+   2
   ],
   [
    "New.Data.MFoldTwist",
    "New/Reduction/Data/LevelAndTwists.lean",
    370,
    374,
-   385
+   385,
+   2
   ],
   [
    "New.Gf",
    "Lib/Adelic/Unitary/Defs.lean",
    183,
    187,
-   384
+   384,
+   2
   ],
   [
    "New.Data.E",
    "New/Reduction/Data/AdmissibleData.lean",
    180,
    181,
-   234
+   234,
+   3
   ],
   [
    "New.Parameters.instFieldE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    196,
    196,
-   128
+   128,
+   3
   ],
   [
    "New.Data.instNumberFieldE",
    "New/Reduction/Data/AdmissibleData.lean",
    181,
    181,
-   170
+   170,
+   3
   ],
   [
    "New.Data.Y",
    "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
    269,
    270,
-   226
+   226,
+   3
   ],
   [
    "New.instFintypeBlockIndex",
    "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
    223,
    226,
-   323
-  ],
-  [
-   "New.Data.RowIndex",
-   "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
-   263,
-   267,
-   277
+   323,
+   3
   ],
   [
    "New.Data.t",
    "New/Reduction/Data/AdmissibleData.lean",
    202,
    203,
-   162
+   162,
+   3
+  ]
+ ],
+ "skipped": [
+  [
+   "New.Data.RowIndex",
+   "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
+   263,
+   267,
+   277,
+   3
   ],
   [
    "New.Data.instFintypeRowIndex",
    "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
    267,
    267,
-   128
-  ]
- ],
- "skipped": [
+   128,
+   3
+  ],
   [
    "New.decEqBlockIndex",
    "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
    228,
    232,
-   402
+   402,
+   3
   ],
   [
    "New.Data.instDecidableEqRowIndex",
    "New/UpperBound/Objects/LabelsAndIndexTypes.lean",
    267,
    267,
-   132
+   132,
+   3
   ],
   [
    "New.Data.instIsCMFieldE",
    "New/Reduction/Data/AdmissibleData.lean",
    181,
    181,
-   168
+   168,
+   3
   ],
   [
    "New.WeylIndex",
    "Lib/GLn/SchurModule/Basic.lean",
    193,
    196,
-   330
+   330,
+   3
   ],
   [
    "New.Data.lastPathColumns",
    "New/Determinant/AuxiliaryForms/LastPath.lean",
    409,
    410,
-   254
+   254,
+   3
   ],
   [
    "New.CMType",
    "Lib/Adelic/Adeles/Basic.lean",
    79,
    82,
-   319
+   319,
+   3
   ],
   [
    "New.Parameters.instCMTypeE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    298,
    302,
-   364
+   364,
+   3
   ],
   [
    "New.SmoothForm",
    "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
    67,
    69,
-   287
+   287,
+   3
   ],
   [
    "New.U",
    "Lib/General/Groups/CongruenceSubgroups.lean",
    300,
    306,
-   374
+   374,
+   3
   ],
   [
    "New.isIntegral_rat",
    "Lib/Adelic/Adeles/Basic.lean",
    86,
    88,
-   273
+   273,
+   3
   ],
   [
    "New.Space",
    "Lib/Adelic/Unitary/Defs.lean",
    496,
    504,
-   578
+   578,
+   3
   ],
   [
    "New.stdSpace",
    "Lib/Adelic/Unitary/Defs.lean",
    547,
    553,
-   307
+   307,
+   3
   ],
   [
    "New.instGroupGf",
    "Lib/Adelic/Unitary/Defs.lean",
    186,
    186,
-   161
+   161,
+   3
   ],
   [
    "New.instTopologicalSpaceGf",
    "Lib/Adelic/Unitary/Defs.lean",
    186,
    186,
-   172
+   172,
+   3
   ],
   [
    "New.instIsTopologicalGroupGf",
    "Lib/Adelic/Unitary/Defs.lean",
    468,
    468,
-   165
+   165,
+   3
   ],
   [
    "New.Space.embFin",
    "Lib/Adelic/Unitary/Defs.lean",
    517,
    518,
-   231
+   231,
+   3
   ],
   [
    "New.Space.weightRep",
    "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
    101,
    106,
-   572
+   572,
+   3
   ],
   [
    "New.Data.lastPathDetExp",
    "New/Determinant/AuxiliaryForms/LastPath.lean",
    412,
    413,
-   271
+   271,
+   3
   ],
   [
    "New.levelSpace",
    "Lib/Adelic/Hecke/Basic.lean",
    61,
    67,
-   461
+   461,
+   3
   ],
   [
    "New.algFormRep",
    "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
    115,
    119,
-   408
+   408,
+   3
   ],
   [
    "New.Data.levelY",
    "New/UpperBound/Objects/Rows.lean",
    357,
    359,
-   323
+   323,
+   3
   ],
   [
    "New.Data.Twist",
    "New/Reduction/Data/LevelAndTwists.lean",
    279,
    283,
-   334
-  ],
-  [
-   "New.weylNormSq",
-   "Lib/GLn/SchurModule/GramMatrix.lean",
-   378,
-   381,
-   354
+   334,
+   3
   ],
   [
    "New.instDecidableEqInfinitePlace_lib",
    "Lib/Adelic/Adeles/Basic.lean",
    96,
    96,
-   145
+   145,
+   3
   ],
   [
    "New.WeylIndexFamily",
    "Lib/GLn/SchurModule/Basic.lean",
    188,
    191,
-   437
+   437,
+   3
   ],
   [
    "New.Data.\u03a6",
    "New/Reduction/Data/AdmissibleData.lean",
    183,
    184,
-   193
+   193,
+   3
   ]
  ],
- "chars": 7972,
- "probe_ok": true
+ "chars": 7920,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.Data.MFoldTwist\nDEFHEAD New.Gf\nDEFHEAD New.Data.DualVector\nDEFHEAD RingEquiv\nDEFHEAD New.Gf\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.MFoldTwist New.Reduction.Data.LevelAndTwists 370 374 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.Data.DualVector - 0 0 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.Data.Y New.UpperBound.Objects.LabelsAndIndexTypes 269 270 0\nDEFC New.instFintypeBlockIndex New.UpperBound.Objects.LabelsAndIndexTypes 223 226 1\nDEFC New.Data.RowIndex New.UpperBound.Objects.LabelsAndIndexTypes 263 267 0\nDEFC New.Data.t New.Reduction.Data.AdmissibleData 202 203 0\nDEFC New.Data.instFintypeRowIndex New.UpperBound.Objects.LabelsAndIndexTypes 267 267 1\nDEFC New.decEqBlockIndex New.UpperBound.Objects.LabelsAndIndexTypes 228 232 1\nDEFC New.Data.instDecidableEqRowIndex New.UpperBound.Objects.LabelsAndIndexTypes 267 267 1\nDEFC New.Data.instIsCMFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.WeylIndex Lib.GLn.SchurModule.Basic 193 196 0\nDEFC New.Data.lastPathColumns New.Determinant.AuxiliaryForms.LastPath 409 410 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.SmoothForm Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 67 69 0\nDEFC New.U Lib.General.Groups.CongruenceSubgroups 300 306 0\nDEFC New.isIntegral_rat Lib.Adelic.Adeles.Basic 86 88 1\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.stdSpace Lib.Adelic.Unitary.Defs 547 553 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.instTopologicalSpaceGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.instIsTopologicalGroupGf Lib.Adelic.Unitary.Defs 468 468 1\nDEFC New.Space.embFin Lib.Adelic.Unitary.Defs 517 518 0\nDEFC New.Space.weightRep Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 101 106 0\nDEFC New.Data.lastPathDetExp New.Determinant.AuxiliaryForms.LastPath 412 413 0\nDEFC New.levelSpace Lib.Adelic.Hecke.Basic 61 67 0\nDEFC New.algFormRep Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 115 119 0\nDEFC New.Data.levelY New.UpperBound.Objects.Rows 357 359 0\nDEFC New.Data.Twist New.Reduction.Data.LevelAndTwists 279 283 0\nDEFC New.Data.lastPathDelta - 0 0 0\nDEFC New.weylNormSq Lib.GLn.SchurModule.GramMatrix 378 381 0\nDEFC New.instDecidableEqInfinitePlace_lib Lib.Adelic.Adeles.Basic 96 96 1\nDEFC New.WeylIndexFamily Lib.GLn.SchurModule.Basic 188 191 0\nDEFC New.Data.\u03a6 New.Reduction.Data.AdmissibleData 183 184 0"
 }

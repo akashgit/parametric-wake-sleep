@@ -1,3 +1,11 @@
+-- New.CMLattice.multiSeriesRing: Lib/CM/Integrality/LogTheta.lean, lines 501-506
+/-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
+linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
+`ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
+noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
+  ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
+    (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range
+
 -- New.CMLattice: Lib/CM/Sigma/Basic.lean, lines 690-713
 /-- A lattice `Λ` with a point `t` of order two modulo `Λ`, scaled so that `℘''(t) = 2`, and a
 square root `a₁` of `12 ℘(t)`. If `d ≠ 0`, then moreover `Λ` is stable under the ring of integers of
@@ -35,11 +43,3 @@ class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
 class PrimeSevenModEight extends Fact d.Prime where
   /-- `d ≡ 7` modulo `8`. -/
   mod_eight : d % 8 = 7
-
--- New.CMLattice.multiSeriesRing: Lib/CM/Integrality/LogTheta.lean, lines 501-506
-/-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
-linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
-`ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
-noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
-  ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
-    (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range

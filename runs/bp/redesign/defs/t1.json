@@ -1,43 +1,56 @@
 {
  "tid": 1,
  "gap": "dualHook_mul_exp_le_p2_step6",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    Real.log (D.dualHook : \u211d) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 \u2264\n      D.x ^ 201 * D.b ^ 2",
  "local": [
   "New.Data.dualHook"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.x": 1,
+  "New.Data.b": 1
+ },
  "refs": [
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
   [
    "New.Data.x",
    "New/Reduction/Data/AdmissibleData.lean",
    171,
    172,
-   154
+   154,
+   1
   ],
   [
    "New.Data.b",
    "New/Reduction/Data/AdmissibleData.lean",
    177,
    178,
-   155
+   155,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
   ]
  ],
  "skipped": [],
  "chars": 5856,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.dualHook - 0 0 0\nDEFC New.Data.x New.Reduction.Data.AdmissibleData 171 172 0\nDEFC New.Data.b New.Reduction.Data.AdmissibleData 177 178 0"
 }

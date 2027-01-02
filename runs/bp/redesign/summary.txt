@@ -1,0 +1,42 @@
+obligation-redesign test (rt_redesign), 2027-01-02 13:02: 18 calls, $5.28 (D $2.49, G $2.79); tag total $5.28 of $35.0
+
+CALIBRATION
+  t 6 D1:SOLVED G1:SOLVED
+
+DEV
+  t 2 D1:no D2:- G1:no G2:-
+  t29 D1:no D2:- G1:no G2:-
+  t12 D1:no D2:- G1:no G2:-
+  t 1 D1:no D2:- G1:no G2:-
+  t10 D1:no D2:- G1:no G2:-
+  t43 D1:no D2:- G1:no G2:-
+  t37 D1:no D2:- G1:no G2:-
+  t18 D1:no D2:- G1:no G2:-
+
+CONFIRMATION
+  t14 D1:- D2:- G1:- G2:-
+  t 5 D1:- D2:- G1:- G2:-
+  t 4 D1:- D2:- G1:- G2:-
+  t 7 D1:- D2:- G1:- G2:-
+  t 8 D1:- D2:- G1:- G2:-
+  t42 D1:- D2:- G1:- G2:-
+  t24 D1:- D2:- G1:- G2:-
+  t15 D1:- D2:- G1:- G2:-
+  t21 D1:- D2:- G1:- G2:-
+  t22 D1:- D2:- G1:- G2:-
+  t 0 D1:- D2:- G1:- G2:-
+  t26 D1:- D2:- G1:- G2:-
+  t30 D1:- D2:- G1:- G2:-
+  t17 D1:- D2:- G1:- G2:-
+  t36 D1:- D2:- G1:- G2:-
+  t39 D1:- D2:- G1:- G2:-
+  t41 D1:- D2:- G1:- G2:-
+
+EXPLORATORY
+  t11 D1:- G1:-
+  t31 D1:- G1:-
+  t47 D1:- G1:-
+
+PRIMARY (CONFIRMATION novel roots with complete pairs, calls [1]): 0 of 17 roots; solved D 0, G 0; G-only 0, D-only 0; exact McNemar two-sided p = 1.000
+SECONDARY gap composable: D 0, G 0 (G-only 0, D-only 0, p = 1.000); G without the connector 0
+helpers extracted: 10 (10 check in the assembled file); by arm {('G', True): 10}

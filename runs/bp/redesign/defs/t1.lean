@@ -1,3 +1,11 @@
+-- New.Data.x: New/Reduction/Data/AdmissibleData.lean, lines 171-172
+/-- The length `x` of the prime sum, as a real number. -/
+abbrev x : ℝ := exp D.logX
+
+-- New.Data.b: New/Reduction/Data/AdmissibleData.lean, lines 177-178
+/-- The weight `b` at the `b`-places, as a real number. -/
+abbrev b : ℝ := exp D.logB
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -113,11 +121,3 @@ structure New.Data (P : Parameters) where
   piN : 𝓞 (P.E towerExp)
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
-
--- New.Data.x: New/Reduction/Data/AdmissibleData.lean, lines 171-172
-/-- The length `x` of the prime sum, as a real number. -/
-abbrev x : ℝ := exp D.logX
-
--- New.Data.b: New/Reduction/Data/AdmissibleData.lean, lines 177-178
-/-- The weight `b` at the `b`-places, as a real number. -/
-abbrev b : ℝ := exp D.logB

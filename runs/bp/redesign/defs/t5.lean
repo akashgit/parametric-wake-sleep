@@ -1,3 +1,24 @@
+-- New.Data.transposedChain: New/Determinant/AuxiliaryForms/PathData.lean, lines 315-325
+/-- The composite of the transposed lifts `New.Data.pointTransposedLift` of grid z from the node
+`(0, m)` to `(0, b)`: the identity for `b = m`, and zero by convention for `b > m`. It takes
+conjugate forms from `Y_m` to `Y_b` in grid `Y`, and forms from `Ỹ^m_0` to `Ỹ^b_0` in grid `Ỹ`. -/
+def transposedChain (z : Bool) (b : ℕ) : D.GridForm z 0 D.m →ₗ[ℂ] D.GridForm z 0 b :=
+  if b < D.m then
+    pointTransposedLift ϑ z b ∘ₗ transposedChain z (b + 1)
+  else if h : D.m = b then by
+    subst h
+    exact LinearMap.id
+  else
+    0
+
+-- New.Data.gridLevelForms: New/Determinant/AuxiliaryForms/PathData.lean, lines 218-223
+/-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
+`(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
+abbrev gridLevelForms (i : ℕ) :
+    Submodule ℂ (Form (E := D.E) (gridSpace 0 true 0 i) (gridKernel true 0 i true)) :=
+  levelSpace ((D.gridSpace 0 true 0 i).formRep (D.gridKernel true 0 i true))
+    (principalLevel (D.GridIndex true 0 i) D.gridLevelGen)
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -133,27 +154,5 @@ abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.g
 /-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
 @[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
 
--- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
-/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
-and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
-blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
-protected def GridIndex (j : ℕ) : Type :=
-  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
-    (Fin (D.t - z.toNat)) j
-  deriving Fintype, DecidableEq
-
 -- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
   deriving Field, Algebra P.K, NumberField
-
--- New.Parameters.instCMTypeE: New/Reduction/Data/FieldsAndPlaces.lean, lines 298-302
-/-- The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with
-the automorphism `New.Parameters.galOfPlace` s v. -/
-instance : CMType (P.E s) where
-  Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).toRingHom
-  mk_Φ := (P.galOfPlace s).left_inv
-
--- New.Data.instFintypeGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
-  deriving Fintype, DecidableEq
-
--- New.Data.instDecidableEqGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
-  deriving Fintype, DecidableEq

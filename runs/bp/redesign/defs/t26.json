@@ -1,83 +1,108 @@
 {
  "tid": 26,
  "gap": "exists_negLogTheta_frobenius_congruence_step5",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    (\u03b9\u209a (piPrime d p))\u207b\u00b9 \u2022\n      ((primeNorm d p : \u2102_[p]) \u2022 C.negLogTheta -\n        rescale (\u03b9\u209a (piPrime d p)) C.negLogTheta) \u2208 C.integralSeriesRing",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.PrimeSevenModEight": 3,
+  "New.PadicPlace": 3,
+  "New.CMLattice": 2,
+  "New.chiK": 3,
+  "New.CMLattice.integralSeriesRing": 1,
+  "New.piPrime": 1,
+  "New.taylorVia": 3,
+  "New.CMLattice.\u03b8": 3,
+  "New.primeNorm": 1,
+  "New.CMLattice.negLogTheta": 1
+ },
  "refs": [
-  [
-   "New.PrimeSevenModEight",
-   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
-   91,
-   94,
-   263
-  ],
-  [
-   "New.PadicPlace",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   75,
-   78,
-   266
-  ],
-  [
-   "New.CMLattice",
-   "Lib/CM/Sigma/Basic.lean",
-   690,
-   713,
-   1387
-  ],
-  [
-   "New.chiK",
-   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
-   56,
-   58,
-   294
-  ],
-  [
-   "New.CMLattice.integralSeriesRing",
-   "Lib/CM/FormalGroup/IntegralParameter.lean",
-   250,
-   254,
-   473
-  ],
   [
    "New.piPrime",
    "Lib/CM/FormalGroup/PrimeNotation.lean",
    48,
    49,
-   231
-  ],
-  [
-   "New.taylorVia",
-   "Lib/CM/Sigma/Basic.lean",
-   672,
-   675,
-   270
-  ],
-  [
-   "New.CMLattice.\u03b8",
-   "Lib/CM/Sigma/Basic.lean",
-   736,
-   738,
-   281
+   231,
+   1
   ],
   [
    "New.primeNorm",
    "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
    423,
    425,
-   276
+   276,
+   1
   ],
   [
    "New.CMLattice.negLogTheta",
    "Lib/CM/Integrality/LogTheta.lean",
    150,
    152,
-   269
+   269,
+   1
+  ],
+  [
+   "New.CMLattice.integralSeriesRing",
+   "Lib/CM/FormalGroup/IntegralParameter.lean",
+   250,
+   254,
+   473,
+   1
+  ],
+  [
+   "New.CMLattice",
+   "Lib/CM/Sigma/Basic.lean",
+   690,
+   713,
+   1387,
+   2
+  ],
+  [
+   "New.PrimeSevenModEight",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   91,
+   94,
+   263,
+   3
+  ],
+  [
+   "New.PadicPlace",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   75,
+   78,
+   266,
+   3
+  ],
+  [
+   "New.chiK",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   56,
+   58,
+   294,
+   3
+  ],
+  [
+   "New.taylorVia",
+   "Lib/CM/Sigma/Basic.lean",
+   672,
+   675,
+   270,
+   3
+  ],
+  [
+   "New.CMLattice.\u03b8",
+   "Lib/CM/Sigma/Basic.lean",
+   736,
+   738,
+   281,
+   3
   ]
  ],
  "skipped": [],
  "chars": 4020,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD Nat\nDEFHEAD New.CMLattice\nDEFHEAD Ne\nDEFHEAD PowerSeries\nDEFHEAD Membership\nDEFHEAD Eq\nDEFC New.PrimeSevenModEight Lib.General.NumberTheory.ImaginaryQuadraticField 91 94 0\nDEFC New.PadicPlace Lib.General.Algebra.AdicCompletion 75 78 0\nDEFC New.CMLattice Lib.CM.Sigma.Basic 690 713 0\nDEFC New.chiK Lib.General.NumberTheory.ImaginaryQuadraticField 56 58 0\nDEFC New.CMLattice.integralSeriesRing Lib.CM.FormalGroup.IntegralParameter 250 254 0\nDEFC New.piPrime Lib.CM.FormalGroup.PrimeNotation 48 49 0\nDEFC New.taylorVia Lib.CM.Sigma.Basic 672 675 0\nDEFC New.CMLattice.\u03b8 Lib.CM.Sigma.Basic 736 738 0\nDEFC New.primeNorm Lib.General.NumberTheory.ImaginaryQuadraticField 423 425 0\nDEFC New.CMLattice.negLogTheta Lib.CM.Integrality.LogTheta 150 152 0"
 }

@@ -6,6 +6,8 @@
   "tag": "control",
   "dropped_lines": [],
   "stmt_same": true,
+  "pieces_proved": [],
+  "proved_pieces_dropped": [],
   "solved": true,
   "solved_without_connector": true,
   "connector": null,
@@ -79,5 +81,5 @@
   "solved": true
  },
  "passed": true,
- "t": "2027-01-02 12:52:00"
+ "t": "2027-01-02 13:03:11"
 }

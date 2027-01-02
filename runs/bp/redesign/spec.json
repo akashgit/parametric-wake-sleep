@@ -167,6 +167,281 @@
  ],
  "prompts": {
   "t0_D": {
+   "sha256": "a3b56fb1eb7f5ce9234fb9ff12722d644662e12244c707ee2524f298c4bc3d85",
+   "chars": 80555
+  },
+  "t0_G": {
+   "sha256": "804c2cc8be0ea8492c93df111e0069ca8c368cfcef41303a6b99b4166d1f5f98",
+   "chars": 80659
+  },
+  "t1_D": {
+   "sha256": "4b5cf18f67e8a99a76323237bd2c9422ee972f5f9bc5759d28891203b288071c",
+   "chars": 51038
+  },
+  "t1_G": {
+   "sha256": "ab910de38637c08758788c22a6d26e6e7f3260c0d6bc5e4498dbc594f5a34066",
+   "chars": 51142
+  },
+  "t2_D": {
+   "sha256": "2e9ea179789664290ad94e2e6c43f8e60783b08d418b46e38f9fb44ff99426ff",
+   "chars": 59399
+  },
+  "t2_G": {
+   "sha256": "5a4dca9818db33eb893f8649c466f0a4093823079fce9e09fe34d46171c8d92b",
+   "chars": 59503
+  },
+  "t4_D": {
+   "sha256": "e5133f13d62f4376ce50fda319b1f5fdb8818645478955efc39fd81421da287c",
+   "chars": 80915
+  },
+  "t4_G": {
+   "sha256": "db768b58b32e827c2d9299010b0d4fccb1d5d78f5eb3ac725a49ebf637c0d49a",
+   "chars": 81019
+  },
+  "t5_D": {
+   "sha256": "4c0ac8f4f0ef75bf6f0c321c393cc6baa6e51c84d76ccdac80051e5a288614ae",
+   "chars": 36782
+  },
+  "t5_G": {
+   "sha256": "00d95757ea7f202b43c69d7bcccb8f6c7a581a5c7ffcb0ad184185e20f5fb721",
+   "chars": 36886
+  },
+  "t6_D": {
+   "sha256": "107511f94562d007d6fbf1766d4f08bd788333af9a14a652b566b882fe029f5c",
+   "chars": 27423
+  },
+  "t6_G": {
+   "sha256": "bde198bc1e1c5793e14d57ac835de3c48585212611b9d77c4299489c9dc8ed02",
+   "chars": 27527
+  },
+  "t7_D": {
+   "sha256": "99e556f2d272a0d7aa8e7e4967436afc670374e6506fc92dcb02d3a26ba97d30",
+   "chars": 65061
+  },
+  "t7_G": {
+   "sha256": "bff04f3675a9f91a5957b93ada1f984ab67e50fabf29e0d77ad4955d227de904",
+   "chars": 65165
+  },
+  "t8_D": {
+   "sha256": "89dc4ed4c727991147edd80df1f39848a8c91305e494b8d45c8eff7971cbcaed",
+   "chars": 51718
+  },
+  "t8_G": {
+   "sha256": "436cb3c82f97d6e4af88f9d61e57e071fad7690bad09bab0461f699dfbabc896",
+   "chars": 51822
+  },
+  "t10_D": {
+   "sha256": "9fabcb1b76e621a9cfff4f6858cbbf054edb42f3a1e39934d5996a2e0ad25ce8",
+   "chars": 74317
+  },
+  "t10_G": {
+   "sha256": "0b63bdaf13f5cd63a365e499222dd53bf97219990aea73fdeea02ba8d622b1f0",
+   "chars": 74421
+  },
+  "t11_D": {
+   "sha256": "4e6f7e906a84a5698ffb510214808a8d91f37e3abb716b1cb0251d6c2748a45a",
+   "chars": 36237
+  },
+  "t11_G": {
+   "sha256": "9ab4b38f486bf2fb6439616196ee24f6b0bbc58fe45c90ad82f20c1aad807f3c",
+   "chars": 36341
+  },
+  "t12_D": {
+   "sha256": "d86a589358279b63c703aa8656050dabb6d4edec4890d2806b54595ecc4f5509",
+   "chars": 46787
+  },
+  "t12_G": {
+   "sha256": "d2852dbc83f8fa00c1c0d64b2da2e6d7eff258c37ba95c6a30721a1b67ae7b28",
+   "chars": 46891
+  },
+  "t14_D": {
+   "sha256": "02cc8b527e8b004e8ce534b1b3a813f03794265ed7ce7e6aa52645db4d4ea960",
+   "chars": 77723
+  },
+  "t14_G": {
+   "sha256": "6dd9fab9a682adffbafa3e0ba46e3be8149f5bc4bb296b294e95b5091f06590f",
+   "chars": 77827
+  },
+  "t15_D": {
+   "sha256": "e8996e1b2ca552a227b067357d60a7e49534db6741f5aec8af3863cd6b989724",
+   "chars": 74583
+  },
+  "t15_G": {
+   "sha256": "bc31a2b8f47a3461bc4c4e934e4a7af3bfc79bd99b527a38eb678e2384dfbd1e",
+   "chars": 74687
+  },
+  "t17_D": {
+   "sha256": "384d37661f5b662031c249998cd8592a3c44e53bc419fbb7f22b47982a281e07",
+   "chars": 68362
+  },
+  "t17_G": {
+   "sha256": "ad0ec69f3b977331f0e8ed563e8bce1dda2ec7f999df0d325a677b410d7a2d73",
+   "chars": 68466
+  },
+  "t18_D": {
+   "sha256": "32b7e6acc22dcdd5440b61a1e13a31d04d2f7d1fd62719fc3b21254fcd3ca82c",
+   "chars": 33036
+  },
+  "t18_G": {
+   "sha256": "681867bc7b2d9022a9c937944b6905a29a18705a4fc8534b240eb034683dde86",
+   "chars": 33140
+  },
+  "t21_D": {
+   "sha256": "05fbfb184cccaf3e8c9ecc363422c8a0e9bf1d0d54546e7dd5b6d3ee70dbb559",
+   "chars": 45477
+  },
+  "t21_G": {
+   "sha256": "d6e699bfcbcacc8bab4f911e3fe4e3e5127f40a907964afe386d18c20b21f6dd",
+   "chars": 45581
+  },
+  "t22_D": {
+   "sha256": "f04cc4dafa68e43fd2e56b891a7ee13a6028c37e39b57836e14de11399ca4464",
+   "chars": 68017
+  },
+  "t22_G": {
+   "sha256": "a68500de068ab656203144242ae8dbfc1e2e60c7b0ca0ef8eb84ad2a888130ab",
+   "chars": 68121
+  },
+  "t24_D": {
+   "sha256": "17918565aeae81d2b44249711fcf0bd7d75da38e003dd88e2321606028fa2eaf",
+   "chars": 34842
+  },
+  "t24_G": {
+   "sha256": "aa92e4742a2fc0804a65a1e5b348ffa179f05fcdae65e8f34b90231c5616013d",
+   "chars": 34946
+  },
+  "t26_D": {
+   "sha256": "818608defd32dd61ac4c27244b3460d47cb566ea1ee593b2996df586a7e35d89",
+   "chars": 34463
+  },
+  "t26_G": {
+   "sha256": "d2e289e0f3bf77a534a0e43273971d589e3076761a0a44dcebacdb473dbc623e",
+   "chars": 34567
+  },
+  "t29_D": {
+   "sha256": "c387814c0ce8f952e277da0d8225afd37e8d96d3aeb34fa0d9e48fdea8b3b630",
+   "chars": 48989
+  },
+  "t29_G": {
+   "sha256": "fff763a481b10615d09becf4d1bcaa534f9ccc1f02c417bb4aba0f2b53d6b8e3",
+   "chars": 49093
+  },
+  "t30_D": {
+   "sha256": "1f16a1bcd1108fa3f5c7525a47b8daf38fab46513dd41b9176f50c1e8d98a4d1",
+   "chars": 19522
+  },
+  "t30_G": {
+   "sha256": "c06c52c05d7dd6d143e3dc149002cb5bd374e45e2a5e21d89e50c889663338b6",
+   "chars": 19626
+  },
+  "t31_D": {
+   "sha256": "2851e97149ced50a7c7facfed751224c3a8d98dc6d02b3c07bfd91f7ed3e7b60",
+   "chars": 19831
+  },
+  "t31_G": {
+   "sha256": "2d96120ee8a4f79b4dd71179fd47b8e9011b5b9de4dd0364e49f1e0826fd9523",
+   "chars": 19935
+  },
+  "t36_D": {
+   "sha256": "f9c4372040503590e25a730bfbb27d8212eddd1bc7f18b6f44924bc0d33fda5c",
+   "chars": 52523
+  },
+  "t36_G": {
+   "sha256": "b251a676fa30184fcdc16ed713087545ce39578316f02271a321b43e86e2c879",
+   "chars": 52627
+  },
+  "t37_D": {
+   "sha256": "89585a91569ee048403bc209121e5d28e961df22b962569f3c28d59f60d7b6f3",
+   "chars": 30439
+  },
+  "t37_G": {
+   "sha256": "bc898ead4613a1e28a808aa4e5f95a3130b72bf478ae86a96b0b9d133d934eaa",
+   "chars": 30543
+  },
+  "t39_D": {
+   "sha256": "f36fc92ef1f8c492cb51edfced305b7f14fd3e1c35b61d37a6e49ce64db0565d",
+   "chars": 33217
+  },
+  "t39_G": {
+   "sha256": "bd03af9ed6a96adc550ba96674e718e88a5ff1f14957f5fd407932a10ef4682e",
+   "chars": 33321
+  },
+  "t41_D": {
+   "sha256": "6b9f11ead16c17b071a1dd218f67181e83eb9c79b96396708a1a56fd4fd9224d",
+   "chars": 29139
+  },
+  "t41_G": {
+   "sha256": "8eab9b173b4942b15d3e57dbebabb8b232806360ba1791a0dd56ede617271cee",
+   "chars": 29243
+  },
+  "t42_D": {
+   "sha256": "ef5322d2ed00ca46ad6dec4c39ddd05648de4e5bd99e730f8f208f258666d522",
+   "chars": 41308
+  },
+  "t42_G": {
+   "sha256": "32d5f11f5b4fb614d41effb040bf776a4b177082da727c6ecba7cfc02ce2b563",
+   "chars": 41412
+  },
+  "t43_D": {
+   "sha256": "c5fc29c0feaaeb7cf214ed4c1c5acd2a710c368f42a9d4a0c16d025e2089b0ca",
+   "chars": 62818
+  },
+  "t43_G": {
+   "sha256": "0c5142a44ddc49b714125d7c12a888aa060235d90f88ae1abf2734b386aa33a3",
+   "chars": 62922
+  },
+  "t47_D": {
+   "sha256": "1d570fba2afc10df788f0820a362fb6e9cf975418872f20205b3dbca105c4df6",
+   "chars": 47439
+  },
+  "t47_G": {
+   "sha256": "e874d923da836affe1d5da6ad21968bf047bb5d0cca34bbc140fd02e2cc5674b",
+   "chars": 47543
+  }
+ },
+ "prompts_locked": true,
+ "files": {
+  "original59.json": "d9884366bf39474a3d83b236b1791a7db9fc129a787ae28ee8882abd0f94241d",
+  "expected.json": "69b35a78b7db5bc2fb6eca357234cc21b3a898322ba1f0d8ab3353dc7e41252c",
+  "redesign.py": "e896e37419541d3da3a0f742eb4ae67402f01b2e70d9422196317e622d75040e"
+ },
+ "tree_sha256": {
+  "0": "ea6b7467f3db76494bf6ae01085d6dd304842ff977bcc71e4bb2bd8bd24c3802",
+  "1": "cadcb125528fb989afb5dff24ead97732ee20bf01a8e45521df9f272f748da1a",
+  "2": "5e40de6b555cb39e7b603fbc6b2cbfc1af846e294373ce096cac21f364dd84d6",
+  "4": "15e91be74e933099efbdf43c4afaf650370b2549517b82ab0beea8f1a2954fab",
+  "5": "7b52eb8a95fd30a94f4708c431db6f680b524cce8d9fabc5fcd087ad5722dc2c",
+  "6": "f1b9e7ea91d985204ad17c50c27ef248ac9b977541d5bd0bc34669a5d1735b74",
+  "7": "3e1fe731e79368be1a1381a04ac7e96e6d7f6336c37a3d45d72d61ae8f663008",
+  "8": "82efac16939e52a8963f45c09a1a3f2a56b5c382dcf278d5c29509ed4d1f2c06",
+  "10": "b2cb9feb2311389c0d18d3ba68d789240d4e8f2d0824cd80dad001403ff4b30c",
+  "11": "ca4552caea3ca9cf6420ebda214e0d94283d9d717b9497227e6bac5069b6fece",
+  "12": "467b1cf981fd5b3233519fbb120d75036eb86df87f07b659c1ceb94de127a0d8",
+  "14": "19b831a6da54dc529558eeece8b3e7d9c61198c8a453636a40a7d8d5986f8a03",
+  "15": "18f12d03b1f8689bae93becc96b302b55b293739dd8ffc94accb5280cdf9d126",
+  "17": "7b80530e555861224dd955a7bfec3f8e2238d72ee0b52b61190c28940d05ec0f",
+  "18": "6bdfeaa66005d6b07ed0a832fb938e4ef8d7dec6e535d9e095ef7e24c03350ae",
+  "21": "abef76f943a65d377d09334d89e73c62464e10d19e0e6adf4481b4556150fc7f",
+  "22": "d2444470673b62ae95ba8b25bc2ce51153019bd328ec4af7679d09b4f07fea78",
+  "24": "411e8e73e7210b1d22fdbb622d8a93eec1c55114af70d6e01ade77fcb04b5c0c",
+  "26": "aa44e40e4ce11682d984379d1b52ee00fadb3a599c3be5feb4fdbadf70dfbd2d",
+  "29": "7a54689924ec38746c5841568268997bcd9d117af9eaf589234a1c1c0858cbc9",
+  "30": "5dbdf51fdee6208c7e8a1193717d30ea1386c1ef654f3dec123f792fb034330a",
+  "31": "7192057857c7a02d51020c6c20d78a4634298990028c3921d90b345d45db0679",
+  "36": "17d9f5ec1708bba0a69fa1a0c5d8842fd1fc512f26916f9b2e7264bad3b035b8",
+  "37": "503d3494ceed2ef33be12502f8ee5b56debf7f332654dfd869d0564da4721aa8",
+  "39": "2f0588d890379204eccd79c8f76f3c711dc9bf551e0566ac50800b6e5797f7aa",
+  "41": "69023353cfb0630316f29df8292dffdbf9fbf5299298f341ed34cb324a719948",
+  "42": "0d47c58d6acefb591b8cc0eb9e6ec2f2bacff48b98cad62266c80523e0a0fae3",
+  "43": "77aa6935d5bdf66ca9d94d43c59c79a6a1d2e070e58a23023b57cbc58c867d0c",
+  "47": "2839bd9f0b12ad3977f9d81fae07b9dcfc9055f9f27fc7adbb35758ecd74d436"
+ },
+ "frozen_at": "2027-01-02 12:49:40",
+ "dollar_gate": "fps.ocall's gate on the TRUE tag total (re-read from the Opus ledger before every call) plus the review's conservative gate: up to 4 calls in flight, and no new call once the remaining tag budget (cap minus the true total) is below max(4 x the largest single billed call so far, $3)",
+ "apprentice_only": "a response with a helper but no parsable target proof: the raw response (answers/) and the extracted helpers (helpers.jsonl, apprentice_only=true) are kept for the post-study apprentice test only and are never scored as solves",
+ "cost_log": "fps.charge writes runs/bp/redesign/use.jsonl; all boards are loaded (and F.D restored) before the switch and before any thread; runs/bp/fps/A/use.jsonl had 641 lines before the pilot and must not grow",
+ "prompts_v1": {
+  "t0_D": {
    "sha256": "1538715e656b8e0e7dff3e1fff425a98e26a6edeb361b63eb50a039518ae42b0",
    "chars": 80516
   },
@@ -399,45 +674,16 @@
    "chars": 47485
   }
  },
- "prompts_locked": false,
- "files": {
-  "original59.json": "d9884366bf39474a3d83b236b1791a7db9fc129a787ae28ee8882abd0f94241d",
-  "expected.json": "69b35a78b7db5bc2fb6eca357234cc21b3a898322ba1f0d8ab3353dc7e41252c",
-  "redesign.py": "56c932578ae6b70072e625e95777dc087837c5d6e6f5f4d625e1dccfe4d8da47"
+ "prompt_version": 2,
+ "prompt_change": {
+  "date": "2027-01-02 13:02:24",
+  "approved": "2 Jan 2027 by the user via the review, after the pilot",
+  "reason": "DEV/pilot answers: t43 D asked for the definition of IsRepOfType (left out by the v1 order, which let section-variable types fill the cap); t2 D and G used a NOT PROVED piece; t10 D said its NOT PROVED pieces had to be proved first",
+  "what": "(a) definitions v2: non-instance constants spelled in the gap's goal conclusion first (order of appearance), then the outer types of its non-instance hypotheses, then implicit constants and instances; same 8,000-character cap and fill rule (defs2, PROBE2). (b) one line in both prompts and the scorer: a piece marked NOT PROVED may be used only if the answer also proves it in the same block (statement unchanged); the whole root must still compile with verified facts plus the answer's own proofs",
+  "scope": "pilot and DEV first pairs keep v1 (development data, unchanged; prompts_v1/, defs_v1/); DEV second pairs, CONFIRMATION and the exploratory roots use v2",
+  "table": "defs_v2_table.txt",
+  "rules_v1": "The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.",
+  "rules": "The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block."
  },
- "tree_sha256": {
-  "0": "ea6b7467f3db76494bf6ae01085d6dd304842ff977bcc71e4bb2bd8bd24c3802",
-  "1": "cadcb125528fb989afb5dff24ead97732ee20bf01a8e45521df9f272f748da1a",
-  "2": "5e40de6b555cb39e7b603fbc6b2cbfc1af846e294373ce096cac21f364dd84d6",
-  "4": "15e91be74e933099efbdf43c4afaf650370b2549517b82ab0beea8f1a2954fab",
-  "5": "7b52eb8a95fd30a94f4708c431db6f680b524cce8d9fabc5fcd087ad5722dc2c",
-  "6": "f1b9e7ea91d985204ad17c50c27ef248ac9b977541d5bd0bc34669a5d1735b74",
-  "7": "3e1fe731e79368be1a1381a04ac7e96e6d7f6336c37a3d45d72d61ae8f663008",
-  "8": "82efac16939e52a8963f45c09a1a3f2a56b5c382dcf278d5c29509ed4d1f2c06",
-  "10": "b2cb9feb2311389c0d18d3ba68d789240d4e8f2d0824cd80dad001403ff4b30c",
-  "11": "ca4552caea3ca9cf6420ebda214e0d94283d9d717b9497227e6bac5069b6fece",
-  "12": "467b1cf981fd5b3233519fbb120d75036eb86df87f07b659c1ceb94de127a0d8",
-  "14": "19b831a6da54dc529558eeece8b3e7d9c61198c8a453636a40a7d8d5986f8a03",
-  "15": "18f12d03b1f8689bae93becc96b302b55b293739dd8ffc94accb5280cdf9d126",
-  "17": "7b80530e555861224dd955a7bfec3f8e2238d72ee0b52b61190c28940d05ec0f",
-  "18": "6bdfeaa66005d6b07ed0a832fb938e4ef8d7dec6e535d9e095ef7e24c03350ae",
-  "21": "abef76f943a65d377d09334d89e73c62464e10d19e0e6adf4481b4556150fc7f",
-  "22": "d2444470673b62ae95ba8b25bc2ce51153019bd328ec4af7679d09b4f07fea78",
-  "24": "411e8e73e7210b1d22fdbb622d8a93eec1c55114af70d6e01ade77fcb04b5c0c",
-  "26": "aa44e40e4ce11682d984379d1b52ee00fadb3a599c3be5feb4fdbadf70dfbd2d",
-  "29": "7a54689924ec38746c5841568268997bcd9d117af9eaf589234a1c1c0858cbc9",
-  "30": "5dbdf51fdee6208c7e8a1193717d30ea1386c1ef654f3dec123f792fb034330a",
-  "31": "7192057857c7a02d51020c6c20d78a4634298990028c3921d90b345d45db0679",
-  "36": "17d9f5ec1708bba0a69fa1a0c5d8842fd1fc512f26916f9b2e7264bad3b035b8",
-  "37": "503d3494ceed2ef33be12502f8ee5b56debf7f332654dfd869d0564da4721aa8",
-  "39": "2f0588d890379204eccd79c8f76f3c711dc9bf551e0566ac50800b6e5797f7aa",
-  "41": "69023353cfb0630316f29df8292dffdbf9fbf5299298f341ed34cb324a719948",
-  "42": "0d47c58d6acefb591b8cc0eb9e6ec2f2bacff48b98cad62266c80523e0a0fae3",
-  "43": "77aa6935d5bdf66ca9d94d43c59c79a6a1d2e070e58a23023b57cbc58c867d0c",
-  "47": "2839bd9f0b12ad3977f9d81fae07b9dcfc9055f9f27fc7adbb35758ecd74d436"
- },
- "frozen_at": "2027-01-02 12:49:40",
- "dollar_gate": "fps.ocall's gate on the TRUE tag total (re-read from the Opus ledger before every call) plus the review's conservative gate: up to 4 calls in flight, and no new call once the remaining tag budget (cap minus the true total) is below max(4 x the largest single billed call so far, $3)",
- "apprentice_only": "a response with a helper but no parsable target proof: the raw response (answers/) and the extracted helpers (helpers.jsonl, apprentice_only=true) are kept for the post-study apprentice test only and are never scored as solves",
- "cost_log": "fps.charge writes runs/bp/redesign/use.jsonl; all boards are loaded (and F.D restored) before the switch and before any thread; runs/bp/fps/A/use.jsonl had 641 lines before the pilot and must not grow"
+ "locked_at": "2027-01-02 13:03:26"
 }

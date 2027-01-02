@@ -1,0 +1,67 @@
+This proof has **not been compiled**: I can't run Lean here, and I don't have the definitions of `BlockIndex`, `gridBlockEquiv`, `entrySign`, `D.t` or `D.k`.
+
+**Helper lemmas (should check):**
+- `card_eq_card_fiber_one_add_card_fiber_neg_one` is a self-contained proof of the same statement as the NOT PROVED piece `r2_2_r4_3`.
+- `exists_equiv_comp_eq_of_card_eq_of_sum_eq` says: two `ℤˣ`-valued functions with equal domain size and equal sums differ by a bijection. It uses only that lemma and the PROVED pieces `r2_1` and `r2_2_r4_4`.
+- The last step of the target, from the helper's bijection to the target's form, should also check.
+
+**Grid facts (likely to fail):** the target needs two facts about the grids:
+- `hcard`: equal sizes of the two index types (NOT PROVED piece `r4_1`). By the docstrings, both sides should have size `|RowIndex| + (2j+1)·t`, which needs `1 ≤ D.t`.
+- `hsum`: equal sums of the signs (NOT PROVED piece `r4_2`).
+
+I wrote these as guesses that unfold the definitions. They depend on `entrySign` and the block structure, which I can't see, and will probably need to be redone with the actual definitions. Once they go through, the rest should too.
+
+```lean4
+/-- A `ℤˣ`-valued function on a finite type takes only the values `1` and `-1`, so the domain
+splits into its two fibres. -/
+theorem card_eq_card_fiber_one_add_card_fiber_neg_one {γ : Type*} [Fintype γ] (h : γ → ℤˣ) :
+    Fintype.card γ = Fintype.card {c // h c = 1} + Fintype.card {c // h c = -1} := by
+  have hne : Fintype.card {c // h c = -1} = Fintype.card {c // ¬ h c = 1} := by
+    refine Fintype.card_congr (Equiv.subtypeEquivRight fun c ↦ ?_)
+    rcases Int.units_eq_one_or (h c) with hc | hc <;> rw [hc] <;>
+      first
+      | decide
+      | simp [Units.ext_iff]
+      | norm_num [Units.ext_iff]
+  rw [hne, Fintype.card_subtype_compl]
+  have := Fintype.card_subtype_le (fun c ↦ h c = 1)
+  omega
+
+/-- Two `ℤˣ`-valued functions on finite types with domains of the same size and the same sum of
+values differ by a bijection of the domains. -/
+theorem exists_equiv_comp_eq_of_card_eq_of_sum_eq {α β : Type*} [Fintype α] [Fintype β]
+    (f : α → ℤˣ) (g : β → ℤˣ) (hcard : Fintype.card α = Fintype.card β)
+    (hsum : ∑ a, (f a : ℤ) = ∑ b, (g b : ℤ)) :
+    ∃ τ : α ≃ β, ∀ a, g (τ a) = f a := by
+  have hf := gridSpace_subdiag_step3_r2_2_r4_4 f
+  have hg := gridSpace_subdiag_step3_r2_2_r4_4 g
+  have cf := card_eq_card_fiber_one_add_card_fiber_neg_one f
+  have cg := card_eq_card_fiber_one_add_card_fiber_neg_one g
+  apply gridSpace_subdiag_step3_r2_1
+  intro u
+  rcases Int.units_eq_one_or u with rfl | rfl <;> omega
+
+lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,
+      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+  -- both index sets have `card RowIndex + (2 j + 1) t` elements
+  have hcard : Fintype.card (D.GridIndex true j (j + 1)) =
+      Fintype.card (D.GridIndex false (j + 1) j) := by
+    simp [New.Data.GridIndex, BlockIndex, Fintype.card_sum, Fintype.card_prod,
+      Fintype.card_fin, Fintype.card_unit]
+    first
+    | omega
+    | ring_nf
+    | (cases h : D.t <;> simp_all <;> ring)
+  -- the signs have the same sum
+  have hsum : ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) =
+      ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) := by
+    simp [New.Data.gridSigns, New.Data.GridIndex, BlockIndex, Fintype.sum_sum_type,
+      Fintype.sum_prod_type, entrySign, Fin.sum_univ_succ]
+    first
+    | omega
+    | ring_nf
+  obtain ⟨τ, hτ⟩ := exists_equiv_comp_eq_of_card_eq_of_sum_eq
+    (D.gridSigns true 0 j (j + 1)) (D.gridSigns false 0 (j + 1) j) hcard hsum
+  exact ⟨τ, funext fun x ↦ by first | exact hτ x | simpa [Function.comp] using hτ x⟩
+```

@@ -1,0 +1,55 @@
+{
+ "tid": 30,
+ "gap": "norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.PrimeSevenModEight",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   91,
+   94,
+   263
+  ],
+  [
+   "New.PadicPlace",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   75,
+   78,
+   266
+  ],
+  [
+   "New.CMLattice",
+   "Lib/CM/Sigma/Basic.lean",
+   690,
+   713,
+   1387
+  ],
+  [
+   "New.chiK",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   56,
+   58,
+   294
+  ],
+  [
+   "New.primeNorm",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   423,
+   425,
+   276
+  ],
+  [
+   "New.CMLattice.negLogTheta",
+   "Lib/CM/Integrality/LogTheta.lean",
+   150,
+   152,
+   269
+  ]
+ ],
+ "skipped": [],
+ "chars": 2761,
+ "probe_ok": true
+}

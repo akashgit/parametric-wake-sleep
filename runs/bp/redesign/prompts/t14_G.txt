@@ -1021,34 +1021,95 @@ lemma apply_eq_zero_of_areMatched_p1_step4
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.IsPrimitiveMatrix: Lib/Adelic/Witt/WittTheorem.lean, lines 70-71
+/-- The matrix X has entries in the subring O and a left inverse with entries in O. -/
+def IsPrimitiveMatrix : Prop := IsIntMatrix O X ∧ ∃ L : Matrix k n R, IsIntMatrix O L ∧ L * X = 1
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.Exchange.invDifferentIdele: Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean, lines 183-185
+/-- The idele ȷκκ̄, with κ = `New.WeilData.scaleIdele`; its finite part is ȷαᾱ. -/
+def invDifferentIdele (E : Type) [Field E] [CMType E] [WeilData E] : (𝔸 E)ˣ :=
+  Units.map (toAdele (E := E)) (Units.mk0 (j : E) j_ne_zero) * scaleIdele E * star (scaleIdele E)
+
+-- New.toAdele: Lib/Adelic/Adeles/Basic.lean, lines 104-107
+/-- The diagonal embedding of E in its adeles, given at the infinite places by the embeddings chosen
+in `New.PlaceEmbedding`. -/
+@[simps! apply_fst apply_snd]
+def toAdele [PlaceEmbedding E] : E →+* 𝔸 E := RingHom.prod (RingHom.pi Φ) (algebraMap E (𝔸f E))
+
+-- New.Exchange.componentsAt: Lib/SiegelWeil/SingularForms/CentreCoefficients.lean, lines 180-182
+/-- The ring map sending an adele to its components at the ramified places S of 𝔠. -/
+noncomputable def componentsAt : (InfinitePlace E → ℂ) × 𝔸f E →+* LocProd 𝔠.ramifiedPlaces :=
+  (evalPlaces 𝔠.ramifiedPlaces).comp (RingHom.snd (InfinitePlace E → ℂ) (𝔸f E) : 𝔸 E →+* 𝔸f E)
+
+-- New.Gf: Lib/Adelic/Unitary/Defs.lean, lines 183-187
+/-- The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1. -/
+@[instance_reducible]
+def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
+  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
+  CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
+
+-- New.Gf.trivialOn: Lib/Adelic/Unitary/Defs.lean, lines 355-357
+/-- The subgroup of G_f of elements with component 1 at every place in S (hence, being unitary,
+also at the conjugate places). -/
+def Gf.trivialOn : Subgroup (Gf E n) := ⨅ w ∈ S, (atPlace (n := n) w).ker
+
+-- New.Space.Splitting.centreCoeff: Lib/Adelic/Witt/IwasawaDecomposition.lean, lines 418-422
+/-- The Fourier coefficient at T of a function D at g: the mean of ψ(tr TM)·D(z(M)g) over adelic
+matrices M modulo rational ones, z = `New.Space.Splitting.radicalCentre`. -/
+def centreCoeff (T : Matrix p p E) (D : G E s → ℂ) (g : G E s) : ℂ :=
+  quotMean (ratMatrices E p p) fun M : Matrix p p (𝔸 E) ↦
+    stdAddChar E (T.map toAdele * M).trace * D (H.radicalCentre M * g)
+
+-- New.stdColDatum: Lib/SiegelWeil/Tower/LineGaussSums.lean, lines 73-75
+/-- For a matrix `s` with rows indexed by `b`, the function sending an integral `y` with `det (s y)`
+a unit of `O` to `χ⁻¹ (det (s y))`, and every other `y` to zero. -/
+def stdColDatum (y : Matrix n b F) : ℂ := if IsIntMatrix O y then invOnUnits χ (s * y).det else 0
+
+-- New.Exchange.SplitTameChar.semilocalChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 348-351
+/-- The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an idele supported on S, extended by 0
+to non-invertible elements. -/
+abbrev semilocalChar : MulChar ((i : 𝔠.ramifiedPlaces) → LocField (i : FinPlace E)) ℂ :=
+  localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange 0
+
+-- New.Exchange.adaptedFrame: Lib/Weil/MixedModel/Slices.lean, lines 452-480
+/-- For a base-adapted splitting `A`, the images under `π` of the finite parts of the adelic frame
+`(k, ι, l)` and of its dual frame, as mutually inverse integral matrices over `F`. -/
+def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W p) [k : IsBaseAdapted A] :
+    IntegralFrame F n' n p where
+  K := A.kAdelic.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  L := A.lAdelic.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  I := A.iAdelic.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  dualK := A.kCoord.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  dualL := A.lCoord.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  dualI := A.iCoord.map (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)))
+  isIntMatrix_and_mul_eq_one := by
+                          -- The matrices are square by `A.card_eq`, so one of the two products
+                          -- suffices. Three claims remain: the frame and its dual are integral, and
+                          -- their product is one.
+                          simp +arith [↓mul_eq_one_comm_of_card_eq _ n', A.card_eq, ← add_assoc,
+                            fromCols_mul_fromRows]
+                          obtain ⟨-, h_int⟩ := k.isOrthoIntegral
+                          refine ⟨?_, ?_, ?_⟩
+                          · -- the frame is integral
+                            simp_all [IsIntMatrix, h.mem_iff, mul_mem]
+                          · -- so is the dual frame, which is made of conjugate transposes of the
+                            -- frame
+                            simp_all [IsIntMatrix, h.mem_iff, mul_mem, kCoord, iCoord, lCoord,
+                              star_mem_Ô, stdForm]
+                          · -- apply `π` to the finite part of the decomposition of the identity
+                            simpa [map_add, -RingHom.coe_comp] using! congrArg
+                              (π.comp (RingHom.snd (NumberField.InfinitePlace E → ℂ)
+                                (𝔸f E))).mapMatrix
+                              A.sum_frame_mul_coord_eq_one
+
+-- New.Exchange.SplitTameChar.readsAt: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 282-288
+/-- The projection to the ramified places of `𝔠` reads the components there. -/
+lemma SplitTameChar.readsAt : ReadsAt 𝔠.ramifiedPlaces (evalPlaces 𝔠.ramifiedPlaces) := by
+  -- the section is extension by zero
+  have h_dis : (𝔠.ramifiedPlaces : Set (FinPlace E)).IsConjDisjoint := by grind [star_notMem]
+  refine ⟨h_dis, ?_, by fun_prop, adeleOfLocal 𝔠.ramifiedPlaces, continuous_adeleOfLocal _,
+    evalPlaces_adeleOfLocal _, adeleOfLocal_evalPlaces _⟩
+  simp [mem_O_locProd, idem_mul_mem_Ô]
 
 -- New.Exchange.SplitTameChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 208-228
 /-- A character ν (`character`) of [U(1)] of weight e, with e(v) > 0 for every v, and with tame part
@@ -1083,76 +1144,6 @@ structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
   x : GL n (𝔸 E)
   /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
   gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
-
--- New.Exchange.IsEquivariantLift: Lib/SiegelWeil/SingularForms/CentreCoefficients.lean, lines 189-214
-/-- Let X be a hermitian space with index type m, let S = `𝔠.ramifiedPlaces` be the ramified places
-of the character 𝔠, and let M be a space of functions of m × b matrices over the completions at S. A
-linear map 𝒟 from such functions to functions on U(X) is an equivariant lift on M if M consists of
-locally constant functions with compact support in the left invertible matrices, and on M the map 𝒟
-has automorphic values, is equivariant at S up to a character of the determinant, and has values
-right invariant under the elements of `stdLevel` with component 1 at S. -/
-structure IsEquivariantLift (X : Space E m r)
-  (M : Submodule ℂ (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ))
-    (𝒟 : (Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) →ₗ[ℂ] G E r → ℂ) : Prop where
-  /-- The data in `M` are locally constant, with compact support in the left invertible matrices. -/
-  le_schwartzBruhat : M ≤ schwartzBruhat HasLeftInv
-  /-- `𝒟 Ψ` is continuous and left invariant under the rational points of `U(X)`. -/
-  isAutFunction {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ} (hΨ : Ψ ∈ M) : IsAutFunction X (𝒟 Ψ)
-  /-- For `g` supported on `S ∪ S̄`, the translate `Φ y = Ψ (g_S y)` lies in `M`, and `𝒟 Φ`,
-  translated on the right by `g`, is `𝒟 Ψ` divided by `(υ |·|^(1/2)) (det g_S) ^ card b`. -/
-  map_translate {Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ} (hΨ : Ψ ∈ M) (g : Gf E m)
-      (hg : g ∈ Gf.supportedOn m 𝔠.ramifiedPlaces) :
-    let Φ (y : Matrix m b (LocProd 𝔠.ramifiedPlaces)) : ℂ :=
-      Ψ ((atPlaces 𝔠.ramifiedPlaces g).val * y)
-    Φ ∈ M ∧ ∀ x : G E r, 𝒟 Φ (x * (1, g)) =
-      𝒟 Ψ x / localChar 𝔠.ramifiedPlaces WeilData.υ 1 (atPlaces 𝔠.ramifiedPlaces g).val.det ^
-        Fintype.card b
-  /-- `𝒟 Ψ` is right invariant under the elements of `stdLevel` that are `1` at `S`. -/
-  invariant_off (Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΨ : Ψ ∈ M) (k : Gf E m)
-      (hk : k ∈ stdLevel E m ⊓ Gf.trivialOn m 𝔠.ramifiedPlaces) (x : G E r) :
-        𝒟 Ψ (x * (1, k)) = 𝒟 Ψ x
-
--- New.Space.Splitting: Lib/Weil/MixedModel/IsotropicSplitting.lean, lines 287-309
-/-- A Witt decomposition `V = (l E^p ⊕ k E^p) ⊥ i V₀` over `E`: isotropic frames `l`, `k` with
-`lᴴ J k = 1`, an isometry `i` from `V₀` orthogonal to both, and `rk V = rk V₀ + 2 p`. -/
-structure Space.Splitting (p : Type*) [Fintype p] [DecidableEq p] where
-  /-- The frame k, whose columns span one isotropic subspace. -/
-  k : Matrix n p E
-  /-- The frame l, whose columns span the dual isotropic subspace. -/
-  l : Matrix n p E
-  /-- The matrix i of the embedding of V₀ into V. -/
-  i : Matrix n n₀ E
-  /-- `k` is isotropic: `kᴴ J k = 0`. -/
-  gram_kk : kᴴ * V.J * k = 0
-  /-- `l` is isotropic: `lᴴ J l = 0`. -/
-  gram_ll : lᴴ * V.J * l = 0
-  /-- `l` and `k` are dual: `lᴴ J k = 1`. -/
-  gram_lk : lᴴ * V.J * k = 1
-  /-- `i` is an isometry: `iᴴ J i` is the Gram matrix `V₀.J` of `V₀`. -/
-  gram_ii : iᴴ * V.J * i = V₀.J
-  /-- The image of i is orthogonal to k. -/
-  gram_ik : iᴴ * V.J * k = 0
-  /-- The image of i is orthogonal to l. -/
-  gram_il : iᴴ * V.J * l = 0
-  /-- The rank of V is the rank of V₀ plus twice the number of columns of k. -/
-  protected card_eq : card n = card n₀ + 2 * card p
-
--- New.Exchange.IsBaseAdapted: Lib/Weil/MixedModel/AdaptedSplitting.lean, lines 88-96
-/-- The splitting `D` of `V'` over `V` (with `card p` hyperbolic planes) is adapted: the adelic
-matrix with column blocks `lAdelic`, `kAdelic`, `iAdelic` has orthonormal columns at every infinite
-place and integral entries at every finite place. -/
-class IsBaseAdapted {E : Type} [Field E] [CMType E] {n m p : Type} [Fintype n]
-    [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p] {s : n → ℤˣ}
-    {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V p) : Prop where
-  /-- The block matrix of the three adelic frames is orthonormal at the infinite places and integral
-  at the finite places. -/
-  isOrthoIntegral : IsOrthoIntegral ((D.lAdelic.fromCols D.kAdelic).fromCols D.iAdelic)
-
--- New.Exchange.IsAutFunction: Lib/SiegelWeil/SingularForms/CentreCoefficients.lean, lines 63-66
-/-- D is a continuous function on the adelic unitary group of W that is left invariant under the
-rational points. -/
-def _root_.New.Exchange.IsAutFunction (W : Space E n s) (D : G E s → ℂ) : Prop :=
-  Continuous D ∧ W.Γ.FixesLeft D
 ```
 
 Progress report for `apply_eq_zero_of_areMatched_p1_step4`: 0/400 prover attempts passed so far.
@@ -1209,4 +1200,4 @@ by
 
 First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
 
-The target lemma is `apply_eq_zero_of_areMatched_p1_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `apply_eq_zero_of_areMatched_p1_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

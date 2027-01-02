@@ -303,6 +303,55 @@ lemma neg_mem_flipSpace_Gamma_iff_step2 (U : Space E b u) (h : G E (-u)) :
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.Seesaw.flipSpace: Lib/Weil/DualPair/Flip.lean, lines 172-184
+/-- The opposite space of the space V with matrix J and point x: it has matrix −J and the opposite
+signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `New.Weil.normNegOne` is a fixed
+unit of Ô with ūu = −1. -/
+@[simps -isSimp]
+def Seesaw.flipSpace : Space E a (-t) where
+  J := -V.J
+  x := .scalar a (star (flipIdele normNegOne 1)) * V.x
+  gram_point := by
+    -- The scalar is `1` at the infinite places, where the signs change with `J`; its finite part
+    -- has norm `-1`, which makes up for the sign of `-J`.
+    simp [Matrix.map_neg, V.gram_point, stdForm, ← smul_eq_diagonal_mul, ← diagonal_smul,
+      val_flipIdele, Prod.ext_iff, _root_.funext_iff]
+    grind [star_normNegOne_mul_self, star_mul, star_one, α.mul_inv]
+
+-- New.Space.Γ: Lib/Adelic/Unitary/Defs.lean, lines 520-522
+/-- For a space (J, x), the subgroup x⁻¹ U(J)(E) x of G, the image of the rational unitary
+group. -/
+def Γ : Subgroup (G E s) := V.ratEmbed.range
+
+-- New.Space.neg: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 555-565
+/-- If `E` contains a primitive root of unity of order 5040 and (J, x) is a space with signs s,
+the space with signs −s, matrix −J and point x multiplied by the scalar `normNegOneIdele E`, the
+idele that is 1 at infinity and whose finite part has norm −1. -/
+def neg : Space E n (-s) where
+  J := -V.J
+  x := normNegOneIdele E • V.x
+  gram_point := by
+    -- At the finite places the norm `-1` of the scaling factor cancels the sign of `-V.J`.
+    simp [Matrix.map_neg, normNegOneIdele, Units.smul_def, ← diagonal_smul, gram_point, stdForm,
+      Prod.ext_iff, funext_iff]
+    grind [star_normNegOne_mul_self]
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
+
 -- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
 /-- A CM number field E together with a choice, for each infinite place w of E, of a complex
 embedding of E that induces w.
@@ -332,22 +381,6 @@ class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
   /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
   υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
 
--- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
-/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
-diag(s) at the infinite places and 1 at the finite places. -/
-structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
-  /-- The matrix over `E` of the hermitian form. -/
-  J : Matrix n n E
-  /-- The point, an invertible adelic matrix. -/
-  x : GL n (𝔸 E)
-  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
-  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
-
--- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
-/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
-matrix at the finite places. -/
-abbrev G : Type _ := GInf E s × Gf E n
-
 -- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
 /-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
 s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
@@ -366,39 +399,6 @@ abbrev USign (ε : n → ℤˣ) := U (signMatrix ε)
 
 -- New.instGroupGf: Lib/Adelic/Unitary/Defs.lean, lines 186-186
   deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
-
--- New.Space.Γ: Lib/Adelic/Unitary/Defs.lean, lines 520-522
-/-- For a space (J, x), the subgroup x⁻¹ U(J)(E) x of G, the image of the rational unitary
-group. -/
-def Γ : Subgroup (G E s) := V.ratEmbed.range
-
--- New.Seesaw.flipSpace: Lib/Weil/DualPair/Flip.lean, lines 172-184
-/-- The opposite space of the space V with matrix J and point x: it has matrix −J and the opposite
-signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `New.Weil.normNegOne` is a fixed
-unit of Ô with ūu = −1. -/
-@[simps -isSimp]
-def Seesaw.flipSpace : Space E a (-t) where
-  J := -V.J
-  x := .scalar a (star (flipIdele normNegOne 1)) * V.x
-  gram_point := by
-    -- The scalar is `1` at the infinite places, where the signs change with `J`; its finite part
-    -- has norm `-1`, which makes up for the sign of `-J`.
-    simp [Matrix.map_neg, V.gram_point, stdForm, ← smul_eq_diagonal_mul, ← diagonal_smul,
-      val_flipIdele, Prod.ext_iff, _root_.funext_iff]
-    grind [star_normNegOne_mul_self, star_mul, star_one, α.mul_inv]
-
--- New.Space.neg: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 555-565
-/-- If `E` contains a primitive root of unity of order 5040 and (J, x) is a space with signs s,
-the space with signs −s, matrix −J and point x multiplied by the scalar `normNegOneIdele E`, the
-idele that is 1 at infinity and whose finite part has norm −1. -/
-def neg : Space E n (-s) where
-  J := -V.J
-  x := normNegOneIdele E • V.x
-  gram_point := by
-    -- At the finite places the norm `-1` of the scaling factor cancels the sign of `-V.J`.
-    simp [Matrix.map_neg, normNegOneIdele, Units.smul_def, ← diagonal_smul, gram_point, stdForm,
-      Prod.ext_iff, funext_iff]
-    grind [star_normNegOne_mul_self]
 ```
 
 Progress report for `neg_mem_flipSpace_Gamma_iff_step2`: 0/672 prover attempts passed so far.
@@ -462,4 +462,4 @@ by
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `neg_mem_flipSpace_Gamma_iff_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `neg_mem_flipSpace_Gamma_iff_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

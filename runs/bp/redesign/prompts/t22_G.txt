@@ -898,34 +898,44 @@ lemma thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3 {σ : b ⊕ a ≃ m} {v : 
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.pairWeil: Lib/Weil/DualPair/Defs.lean, lines 178-183
+/-- The representation (g, h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) of the product of the two adelic
+unitary groups on the data space of Hom(S, T). -/
+def pairWeil : G E s × G E s' →* 𝒮 (S.hom T) →L[ℂ] 𝒮 (S.hom T) where
+  toFun p := pairChar a b p • (S.hom T).ω (G.onHom p)
+  map_one' := by simp
+  map_mul' := by simp [← smul_mul_smul]
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.rankTwist: Lib/Weil/DualPair/Defs.lean, lines 151-153
+/-- For a character a of [U(1)] and a finite index set of size n, the character a·υ^⌊n/2⌋ of [U(1)],
+where υ is restricted to the norm-one ideles (`upsilonU1`). -/
+def rankTwist (n : Type*) [Fintype n] : AutChar E := a * upsilonU1 ^ (Fintype.card n / 2)
+
+-- New.Exchange.localDatum: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 304-307
+/-- The datum in 𝒮(Hom(S,T)) with real part v, the function Ψ of the components at the places A read
+through π, and the vacuum elsewhere. -/
+abbrev localDatum (Ψ : Matrix n' n F → ℂ) (r : ReadsAt A π) : 𝒮 (S.hom T) :=
+  (S.hom T).integrated v (delta% namedVector S T Ψ r)
+
+-- New.stdRowDatum: Lib/SiegelWeil/Tower/LineGaussSums.lean, lines 77-79
+/-- The function sending `x` to `χ⁻¹` of the determinant of the square matrix with rows those of
+`s` and `x`, ordered by `e`, if that matrix lies in `GL_n(O)`, and to zero otherwise. -/
+def stdRowDatum (x : Matrix a n F) : ℂ := stdColDatum χ 1 ((s.fromRows x).submatrix e.symm id)
+
+-- New.Exchange.SplitTameChar.semilocalChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 348-351
+/-- The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an idele supported on S, extended by 0
+to non-invertible elements. -/
+abbrev semilocalChar : MulChar ((i : 𝔠.ramifiedPlaces) → LocField (i : FinPlace E)) ℂ :=
+  localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange 0
+
+-- New.Exchange.SplitTameChar.readsAt: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 282-288
+/-- The projection to the ramified places of `𝔠` reads the components there. -/
+lemma SplitTameChar.readsAt : ReadsAt 𝔠.ramifiedPlaces (evalPlaces 𝔠.ramifiedPlaces) := by
+  -- the section is extension by zero
+  have h_dis : (𝔠.ramifiedPlaces : Set (FinPlace E)).IsConjDisjoint := by grind [star_notMem]
+  refine ⟨h_dis, ?_, by fun_prop, adeleOfLocal 𝔠.ramifiedPlaces, continuous_adeleOfLocal _,
+    evalPlaces_adeleOfLocal _, adeleOfLocal_evalPlaces _⟩
+  simp [mem_O_locProd, idem_mul_mem_Ô]
 
 -- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
 /-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
@@ -983,35 +993,38 @@ def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
   deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
   CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
 
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
+/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
+then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
+a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
+splitting character υ equal to −1 at uniformisers of places w = w̄. -/
+class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
+  /-- The element ȷ of E. -/
+  j : E
+  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
+  star_j : star j = -j
+  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
+  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
+  /-- The finite idele α of E. -/
+  α : (𝔸f E)ˣ
+  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
+  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
+      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
+        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
+  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
+  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
+  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
+  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+
 -- New.LocProd: Lib/Adelic/Adeles/LocalFactors.lean, lines 431-432
 /-- The product of the completions E_w over the places w in P. -/
 abbrev LocProd : Type := ∀ w : P, LocField w.val
-
--- New.SemilocalField: Lib/Adelic/Adeles/LocalFactors.lean, lines 345-368
-/-- Conditions met by a finite product of non-archimedean local fields: a locally compact ring with
-Haar measure, compact open subring O of volume one, an element ϖ of O that is invertible in F and
-topologically nilpotent, and `New.IsValuationPair O`. -/
-class SemilocalField (F : Type*) extends CommRing F, TopologicalSpace F, MeasureSpace F,
-  IsTopologicalRing F, PolishSpace F, LocallyCompactSpace F, BorelSpace F,
-  volume.IsAddHaarMeasure where
-  /-- The ring of integers. -/
-  O : Subring F
-  /-- The element called the uniformiser: a unit of `F`, only required to be integral and
-  topologically nilpotent. -/
-  ϖ : Fˣ
-  /-- The uniformiser is integral. -/
-  ϖ_mem : ↑ϖ ∈ O
-  /-- The ring of integers is compact. -/
-  isCompact_O : IsCompact (O : Set F)
-  /-- The Haar measure gives the ring of integers volume one. -/
-  volume_O : volume O = 1
-  /-- The ring of integers is open. -/
-  isOpen_O : _root_.IsOpen O.carrier
-  /-- The powers of the uniformiser tend to zero. -/
-  isTopologicallyNilpotent_ϖ : IsTopologicallyNilpotent ϖ.1
-  /-- As in a product of valuation rings, for `a, b` in `F` there is an idempotent `e` of `O` such
-  that `a` and `b` are `O`-multiples of `(1 - e) a + e b`. -/
-  isValuationPair : IsValuationPair O
 
 -- New.instGroupGf: Lib/Adelic/Unitary/Defs.lean, lines 186-186
   deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
@@ -1021,31 +1034,8 @@ class SemilocalField (F : Type*) extends CommRing F, TopologicalSpace F, Measure
 standard lattice Ô^n. -/
 def stdLevel : Subgroup (Gf E n) := (intGL n (Ô E)).subgroupOf (U 1)
 
--- New.𝒮: Lib/Weil/Construction/AdelicRepresentation.lean, lines 242-245
-/-- The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-under the L¹ norm; it depends only on the signs of V. -/
-def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
-  deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
-
--- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
-/-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
-s′(i)s(j). -/
-abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
-
 -- New.instNormedAddCommGroup𝒮: Lib/Weil/Construction/AdelicRepresentation.lean, lines 245-245
   deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
-
--- New.instNormedSpaceComplex𝒮: Lib/Weil/Construction/AdelicRepresentation.lean, lines 245-245
-  deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
-
--- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
-/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
-matrix at the finite places. -/
-abbrev G : Type _ := GInf E s × Gf E n
-
--- New.𝔸f: Lib/Adelic/Adeles/Basic.lean, lines 93-94
-/-- The ring of finite adeles of the number field E. -/
-abbrev 𝔸f : Type _ := FiniteAdeleRing (𝓞 E) E
 ```
 
 Progress report for `thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3`: 0/384 prover attempts passed so far.
@@ -1109,4 +1099,4 @@ by
 
 First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
 
-The target lemma is `thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

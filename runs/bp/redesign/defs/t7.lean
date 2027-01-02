@@ -1,31 +1,119 @@
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.Exchange.thetaOnRealData: New/Determinant/Exchange/LargeTriple.lean, lines 70-79
+/-- The functional v ↦ θ(ϱ(x) ω_{α,γ}(p) (v ⊗ F)) on real data v of the pair (W₁, V): the value of
+the theta distribution θ at the Schwartz vector with real part v and
+finite part given by a vector F, moved first by the Weil representation ω_{α,γ} = `pairWeil` with
+characters α, γ at a point p of U(W₁) × U(V) and then by the Heisenberg translation ϱ by an adelic
+matrix x. -/
+noncomputable def thetaOnRealData (α γ : AutChar E) (F : 𝒮 (W₁.hom V)) (x : Matrix a n (𝔸 E))
+    (p : G E s × G E t) :
+    Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns s t))) →L[ℂ] ℂ :=
+  θ (W₁.hom V) ∘L ϱ (W₁.hom V) (matrixToVec x) ∘L pairWeil W₁ V α γ p ∘L
+    (integrated (W₁.hom V)).flip F
+
+-- New.Space.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 538-544
+/-- For spaces V, W with signs s, t, the space with concatenated signs whose matrix and point
+are the block diagonal sums of those of V and W. -/
+def sum (W : Space E m t) : Space E (n ⊕ m) (s ⊕ᵥ t) where
+  J := V.J.fromBlocks 0 0 W.J
+  x := blockGL (V.x, W.x)
+  gram_point := by
+    simp [fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, gram_point, stdForm]
+
+-- New.G.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 428-433
+/-- The block diagonal embedding of the product of the adelic unitary groups for signs s and t
+into the one for the concatenated signs. -/
+def G.sum : G E s × G E t →* G E (s ⊕ᵥ t) :=
+  .prod (.mk' (fun g w ↦ U.sum (signMatrix_sum s t) (g.1.1 w, g.2.1 w))
+      (by simp [← map_mul, funext_iff]))
+    ((U.sum (by simp)).comp (.prodMap (.snd (GInf E s) (Gf E n)) (.snd (GInf E t) (Gf E m))))
+
+-- New.rankTwist: Lib/Weil/DualPair/Defs.lean, lines 151-153
+/-- For a character a of [U(1)] and a finite index set of size n, the character a·υ^⌊n/2⌋ of [U(1)],
+where υ is restricted to the norm-one ideles (`upsilonU1`). -/
+def rankTwist (n : Type*) [Fintype n] : AutChar E := a * upsilonU1 ^ (Fintype.card n / 2)
+
+-- New.Space.boxProd: Lib/Weil/Construction/ProductsAndTransport.lean, lines 123-148
+/-- For a sign-compatible splitting of the coordinates, the bounded bilinear map 𝒮(V₁) × 𝒮(V₂) →
+𝒮(V), c₁ ⊠ c₂ = ∬ c₁(y₁)c₂(y₂) ϱ(y₁,0)ϱ(0,y₂)vac dy₁dy₂, where ϱ(y)c(x) = β(y,x)c(x−y). It is the
+product of the underlying functions, see `New.Space.boxProd_val`. -/
+def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
+  tmul
+    { -- Join two vectors into one on `n₁ ⊕ n₂`, then relabel the coordinates along `e`.
+      equiv :=
+        ContinuousAddEquiv.trans
+          (ContinuousAddEquiv.symm
+            (ContinuousAddEquiv.mk' Homeomorph.sumArrowHomeomorphProdArrow (by simp [funext_iff])))
+          { toFun x := x ∘ e.symm
+            invFun x := x ∘ e
+            left_inv := by cat_disch
+            right_inv := by cat_disch
+            map_add' := by cat_disch }
+      -- Both `β` and the vacuum are products over the coordinates.
+      beta_equiv := by
+        simp +singlePass [adelicHeisenberg_beta_eq_prod]
+        simp_all [funext_iff, reindex_equiv e]
+        -- What is left differs only by unfolding the joining of two vectors.
+        exact fun _ _ _ _ ↦ rfl
+      vac_equiv := by
+        simp +singlePass [vacuumFn_eq_prod]
+        simp_all [funext_iff, reindex_equiv e]
+        -- As for `beta_equiv`.
+        exact fun _ _ ↦ rfl }
+
+-- New.homSigns_sum_target: Lib/Weil/DualPair/FiniteAction.lean, lines 298-306
+/-- Let the bijection `e : n₁ ⊕ n₂ ≃ n` split the signs `s` into `s₁` and `s₂`. Then the induced
+bijection `n₁ × n' ⊕ n₂ × n' ≃ n × n'` splits the signs `homSigns s' s` into `homSigns s' s₁` and
+`homSigns s' s₂`. -/
+lemma homSigns_sum_target (hs : s ∘ e = s₁ ⊕ᵥ s₂) :
+    homSigns s' s ∘ (sumProdDistrib n₁ n₂ n').symm.trans (e.prodCongr (Equiv.refl n')) =
+      homSigns s' s₁ ⊕ᵥ homSigns s' s₂ := by
+  ext (⟨i, j⟩ | ⟨i, j⟩) : 1
+  · simpa [pairSign] using congrFun hs (Sum.inl i)
+  · simpa [pairSign] using congrFun hs (Sum.inr i)
+
+-- New.signs_comp_refl: Lib/Weil/MixedModel/IsotropicSplitting.lean, lines 107-107
+lemma signs_comp_refl {m : Sort*} {t : m → ℤˣ} : t ∘ Equiv.refl m = t := rfl
+
+-- New.Exchange.namedVector: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 297-302
+/-- The vector of 𝒮(Hom(S,T)) obtained from the vacuum by applying the operator
+`New.Space.schrodingerOp`, for the places A, of the function y ↦ Ψ(π y) on finite adelic matrices,
+π acting entrywise. The argument of type `ReadsAt A π` only records that `π` reads the components
+at `A`. -/
+abbrev namedVector (Ψ : Matrix n' n F → ℂ) (_h_read : ReadsAt A π) : 𝒮 (S.hom T) :=
+  (S.hom T).schrodingerOp A (fun y ↦ Ψ ((vecToMatrix y).map π)) (S.hom T).vacElem
+
+-- New.stdColDatum: Lib/SiegelWeil/Tower/LineGaussSums.lean, lines 73-75
+/-- For a matrix `s` with rows indexed by `b`, the function sending an integral `y` with `det (s y)`
+a unit of `O` to `χ⁻¹ (det (s y))`, and every other `y` to zero. -/
+def stdColDatum (y : Matrix n b F) : ℂ := if IsIntMatrix O y then invOnUnits χ (s * y).det else 0
+
+-- New.Exchange.SplitTameChar.semilocalChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 348-351
+/-- The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an idele supported on S, extended by 0
+to non-invertible elements. -/
+abbrev semilocalChar : MulChar ((i : 𝔠.ramifiedPlaces) → LocField (i : FinPlace E)) ℂ :=
+  localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange 0
+
+-- New.Exchange.SplitTameChar.readsAt: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 282-288
+/-- The projection to the ramified places of `𝔠` reads the components there. -/
+lemma SplitTameChar.readsAt : ReadsAt 𝔠.ramifiedPlaces (evalPlaces 𝔠.ramifiedPlaces) := by
+  -- the section is extension by zero
+  have h_dis : (𝔠.ramifiedPlaces : Set (FinPlace E)).IsConjDisjoint := by grind [star_notMem]
+  refine ⟨h_dis, ?_, by fun_prop, adeleOfLocal 𝔠.ramifiedPlaces, continuous_adeleOfLocal _,
+    evalPlaces_adeleOfLocal _, adeleOfLocal_evalPlaces _⟩
+  simp [mem_O_locProd, idem_mul_mem_Ô]
+
+-- New.Space.quotMeasure: Lib/Adelic/Reduction/FiniteVolume.lean, lines 371-376
+/-- The measure on `G E s` that computes integrals over the quotient `V.Γ \ G E s` by the rational
+points of the space `V`: Haar measure weighted by a cutoff for counting measure on `V.Γ`, chosen so
+that integrating `∑ γ : V.Γ, F (γ • g)` against it gives `∫⁻ F` for `volume`. -/
+noncomputable abbrev Space.quotMeasure {E : Type} [Field E] [CMType E]
+    (V : Space E n s) : Measure (G E s) :=
+  V.Γ.quotMeasure
 
 -- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
 /-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
@@ -38,29 +126,6 @@ structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
   /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
   gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
 
--- New.Exchange.SplitTameChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 208-228
-/-- A character ν (`character`) of [U(1)] of weight e, with e(v) > 0 for every v, and with tame part
-ψ (`tamePart`) non-trivial exactly on a non-empty finite set S (`ramifiedPlaces`) of places disjoint
-from its conjugate. -/
-structure SplitTameChar (e : InfinitePlace E → ℤ) where
-  /-- The character of the norm-one adeles. -/
-  character : AutChar E
-  /-- The tame part of `character`: a character of the residue field at each finite place. -/
-  tamePart (w : FinPlace E) : MulChar (ResField w) ℂ
-  /-- `character` has weight `e` and tame part `tamePart`. -/
-  hasWeight : character.HasWeight e tamePart
-  /-- The set of ramified places. -/
-  ramifiedPlaces : Finset (FinPlace E)
-  /-- At least one place is ramified. -/
-  nonempty : ramifiedPlaces.Nonempty
-  /-- The conjugate of a place of `ramifiedPlaces` is not in `ramifiedPlaces`; in particular these
-  places are split. -/
-  star_notMem : ∀ w ∈ ramifiedPlaces, star w ∉ ramifiedPlaces
-  /-- The residue character `tamePart w` is non-trivial exactly when `w` is in `ramifiedPlaces`. -/
-  ne_one_iff (w : FinPlace E) : tamePart w ≠ 1 ↔ w ∈ ramifiedPlaces
-  /-- Every component of the weight `e` is positive. -/
-  weight_pos (v : InfinitePlace E) : 0 < e v
-
 -- New.AutChar: Lib/ClassField/HeckeCharacter/Basic.lean, lines 72-74
 /-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
 field E, trivial on elements coming from E. -/
@@ -71,74 +136,3 @@ abbrev AutChar : Type _ := ↥(charsTrivialOnPrincipal E (unitary (𝔸 E)) Subt
 under the L¹ norm; it depends only on the signs of V. -/
 def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
   deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
-
--- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
-/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
-matrix at the finite places. -/
-abbrev G : Type _ := GInf E s × Gf E n
-
--- New.PairFock: Lib/Weil/DualPair/WeilAction.lean, lines 317-320
-/-- The Fock space for the signs s′_i s_j of Hom(S,T), repeated at every infinite place. -/
-abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] (s : n → ℤˣ) (s' : n' → ℤˣ) : Type :=
-  fockSpace (realSigns E (homSigns s s'))
-
--- New.Exchange.IsSchwartzVector: Lib/Weil/Fock/WeightedNorms.lean, lines 106-107
-/-- The Fock vector v is a Schwartz vector: all its moments `fockMoment N v` are finite. -/
-def _root_.New.Exchange.IsSchwartzVector : Prop := ∀ N : ℕ, fockMoment N v ≠ ⊤
-
--- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
-/-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
-s′(i)s(j). -/
-abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
-
--- New.Space.hom: Lib/Weil/DualPair/Defs.lean, lines 115-131
-/-- The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column): its Gram matrix is
-the Kronecker product `J_T ⊗ (J_S⁻¹)ᵀ`, its point is `x_T ⊗ (x_S⁻¹)ᵀ` (with inverse
-`x_T⁻¹ ⊗ x_Sᵀ`), and the coordinate `(i, j)` has the sign `s' i * s j`. -/
-@[simps -isSimp J]
-def Space.hom : Space E (n' × n) (homSigns s s') where
-  J := T.J ⊗ₖ S.J⁻¹ᵀ
-  x :=
-    { val := T.x ⊗ₖ S.x⁻¹.1ᵀ
-      inv := ↑T.x⁻¹ ⊗ₖ S.xᵀ
-      val_inv := by simp [← mul_kronecker_mul, ← transpose_mul]
-      inv_val := by simp [← mul_kronecker_mul, ← transpose_mul] }
-  -- The identity is the Kronecker product of `gram_point` for `T` with the inverse transpose of
-  -- `gram_point` for `S`.
-  gram_point := by
-    simp [gram_point, map_J_inv, map_kronecker, conjTranspose_nonsing_inv, conjTranspose_kronecker,
-      conjTranspose_transpose_eq_transpose_conjTranspose, transpose_map, ← mul_kronecker_mul,
-      ← transpose_mul]
-
--- New.𝔸: Lib/Adelic/Adeles/Basic.lean, lines 98-100
-/-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
-adele ring of E when E is totally complex. -/
-abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
-
--- New.instDecidableEqInfinitePlace_lib: Lib/Adelic/Adeles/Basic.lean, lines 96-96
-instance : DecidableEq (InfinitePlace E) := Classical.decEq _
-
--- New.realSigns: Lib/Weil/Construction/AdelicRepresentation.lean, lines 78-80
-/-- The sign function on pairs (infinite place, coordinate) that returns the sign of the
-coordinate, ignoring the place. -/
-abbrev realSigns : InfinitePlace E × n → ℤˣ := fun p ↦ s p.2
-
--- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
-/-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
-s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
-abbrev GInf : Type _ := InfinitePlace E → USign s
-
--- New.Gf: Lib/Adelic/Unitary/Defs.lean, lines 183-187
-/-- The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1. -/
-@[instance_reducible]
-def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
-  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
-  CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
-
--- New.USign: Lib/General/Groups/CongruenceSubgroups.lean, lines 308-309
-/-- For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε). -/
-abbrev USign (ε : n → ℤˣ) := U (signMatrix ε)
-
--- New.instMeasurableSpaceMatrix_lib: Lib/General/Groups/CongruenceSubgroups.lean, lines 132-132
-instance : MeasurableSpace (Matrix m n R) := .pi

@@ -1,0 +1,40 @@
+This is a best-effort proof that I have not compiled. The argument needs `Parameters.IsSparse` and `l₀`, and I couldn't see either definition. The step that invokes `D.sparse` is therefore a guess, tried as several alternatives inside `first`. The helper lemma and the reduction to it should be sound on their own.
+
+Proof idea: `σ₁` and `σ'` are both b-places, and `0 < i < n < l₀` gives `0 < i < l₀`. Sparseness of `D.bPlaces` for primes `ℓ ≤ k t` then supplies one admissible modulus where the class of `y₁` is not `±ℓ ^ i`. That contradicts `h_cls₁`, which holds for every admissible modulus. This pair needs neither `z` nor the pair `(σ, σ')`.
+
+```lean4
+/-- Reusable: if a class identity `placeClass w = c * ℓ ^ i` holds for every modulus `m ∣ q₁`
+prime to `ℓ ^ a`, then one such modulus where it fails gives a contradiction. -/
+lemma false_of_placeClass_eq_of_exists_ne {a i : ℕ} {c : ℤ} {w : P.Φ D.towerExp}
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm w).val = c * ℓ ^ i)
+    (h_ne : ∃ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m ∧
+      (P.placeClass hm w).val ≠ c * ℓ ^ i) :
+    False := by
+  obtain ⟨m, hm, hc, hne⟩ := h_ne
+  exact hne (h_cls m hm hc)
+
+lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}
+    {y y₁ : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
+    False := by
+  have hi_lt' : i < l₀ D.towerExp := hi_lt.trans hn_lt
+  refine false_of_placeClass_eq_of_exists_ne (D := D) (a := a) h_cls₁ ?_
+  have hs := D.sparse
+  first
+    | exact hs ℓ hp.out hℓ_le _ h_mem₁ _ h_mem' y₁ hy₁ i hi_pos hi_lt' a
+    | exact hs ℓ hp.out hℓ_le _ h_mem' _ h_mem₁ y₁ hy₁ i hi_pos hi_lt' a
+    | exact hs hp.out hℓ_le h_mem₁ h_mem' hy₁ hi_pos hi_lt'
+    | exact hs hp.out hℓ_le h_mem' h_mem₁ hy₁ hi_pos hi_lt'
+    | (unfold Parameters.IsSparse at hs; aesop)
+    | (simp only [Parameters.IsSparse] at hs; grind)
+```

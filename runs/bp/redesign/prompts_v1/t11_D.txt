@@ -1,0 +1,552 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `modTransposedLift_eq_sum`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+/-- Statements from other files of this development that may help (available by name):
+lemma Exchange.integral_kernel_mul_forms_eq_integral_periodPairing (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k') {a b a' b' : AutChar E} {𝔪 : Modulus E} {Ψ : Matrix m n 𝔪.ResidueRing → ℂ} {Ψ' : Matrix n' m' 𝔪.ResidueRing → ℂ} {N : S.ModerateWeight T'} {M : S'.ModerateWeight T} {Q : MvPolynomial (NumberField.InfinitePlace E × m × n) ℂ} {p : MvPolynomial (NumberField.InfinitePlace E × n' × m') ℂ} {y : S.Form (k d)} (f : S'.Form (k' d')) {U : T.Form e} {α : CompactlySupportedContinuousMap (GInf E t) ℂ} (h_lift : lift (pairThetaKer S T a b) (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s t)) Q)) y = realConv α U) (h_kernel : ∀ (g : G E s) (x : G E s'), N.weightFn g * modKernel T' S' a' b' 𝔪 Ψ' p (N.comparisonMap g) x = M.weightFn x * modKernel S T a b 𝔪 Ψ Q g (M.comparisonMap x)) : ∫ g : G E s, ∫ x : G E s', N.weightFn g * y g * (modKernel T' S' a' b' 𝔪 Ψ' p (N.comparisonMap g) x * f x) ∂S'.quotMeasure ∂S.quotMeasure = ∫ r : GInf E t, α r * periodPairing hk' M r f U
+
+lemma Exchange.seesaw_periods (J : Type*) {X : J → Type} {a a' : J → ∀ (n : Type) [Fintype n], AutChar E} {𝔪 : J → Modulus E} {W : ∀ o : J, Finset (X o)} {c : J → ℂ} {k : Bool → GInf E s → ℂ} {l : Bool → GInf E t → ℂ} {k' : Bool → GInf E s' → ℂ} {l' : Bool → GInf E t' → ℂ} {d d' : Bool} {Φ : MvPolynomial (NumberField.InfinitePlace E × m × n) ℂ} {Φ' : MvPolynomial (NumberField.InfinitePlace E × n' × m') ℂ} {r : GInf E t'} {u : ∀ o : J, X o → ℂ} {y : ∀ o : J, X o → S.Form (k d)} {f : ∀ o : J, X o → S'.Form (k' !d')} {N : ∀ o : J, X o → S.ModerateWeight T'} {Ψ' : ∀ o : J, X o → Matrix n' m' (𝔪 o).ResidueRing → ℂ} (h_edge : IsEdgeFamily a k l d Φ) (h_edge' : IsEdgeFamily a' l' k' d' Φ') (h_span : ⊤ ≤ span ℂ {p : MvPolynomial (NumberField.InfinitePlace E × n' × m') ℂ | IsSeesawMatched h_edge'.isConjKernelPair_target T (l d) a a' Φ W u c y f N Ψ' p}) : ∃ β : ℂ, ∀ o : J, ∑ i ∈ W o, u o i * periodPairing h_edge.isConjKernelPair_source (N o i) r (y o i) (modTransposedLift T' S' (a' o) Φ' (Ψ' o i) (k' !d') (l' !d') (f o i)) = β * c o
+
+lemma IsPairEdge.exists_lift_eq_realConv (hP : IsPairEdge a b e e' P) (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) : ∃ α : C_c(GInf E s', ℂ), ∀ (i : I) (S : Space E n s) (T : Space E n' s') (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (y : S.Form e), lift (pairThetaKer S T (a i) (b i)) (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s s')) Q)) y = realConv α (pairLift S T (a i) (b i) P Ψ e e' y)
+
+lemma exists_stdKernel_neg_left : ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s'), conj (stdKernel S T 𝔪 Ψ P g h) = c * (upsilonU1.val g.det : ℂ) ^ (-((Exchange.negCount (-s') : ℤ) - Exchange.negCount s')) * stdKernel S.neg T 𝔪 (fun x : Matrix n' n 𝔪.ResidueRing ↦ conj (Ψ (𝔪.normNegOne⁻¹ • x))) (MvPolynomial.map conj P) (G.neg g) h
+
+theorem IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift (h : IsEdgeFamily a k k' d P) (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) : ∃ κ : ℂ, ∀ (i : I) (S : Space E n s) (T : Space E n' s') (𝔪 : Modulus E) (x : Matrix n' n 𝔪.ResidueRing → ℂ) (y : S.Form (k !d)) (z : T.Form (k' !d)), T.petersson z.val (star (lift (pairThetaKer S T (a i n) (a i n')) (modDatum S T 𝔪 x (polyVector (realSigns E (homSigns s s')) Q)) (star y.val))) = κ * inner ℂ (modTransposedLift S T (a i) P x (k' !d) (k !d) z) y
+
+theorem IsEdgeFamily.exists_lift_eq_realConv (h : IsEdgeFamily a k k' d P) (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) : ∃ α : C_c(GInf E s', ℂ), ∀ (i : I) (S : Space E n s) (T : Space E n' s') (𝔪 : Modulus E) (x : Matrix n' n 𝔪.ResidueRing → ℂ) (y : S.Form (k d)), lift (pairThetaKer S T (a i n) (a i n')) (modDatum S T 𝔪 x (polyVector (realSigns E (homSigns s s')) Q)) y.val = realConv α (modLift S T (a i) P x (k d) (k' d) y)
+
+lemma modDatum_eq_sum (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns s s')))) : modDatum S T 𝔪 Ψ v = ∑ x : Matrix n' n 𝔪.ResidueRing, Ψ x • modDatum S T 𝔪 (Pi.single x 1) v
+
+lemma exists_conj_modKernel_eq_mul_modKernel_neg : ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s'), conj (modKernel S T a b 𝔪 Ψ P g h) = c * modKernel S.neg T (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card n') 𝔪 (fun x : Matrix n' n 𝔪.ResidueRing ↦ conj (Ψ (𝔪.normNegOne⁻¹ • x))) (MvPolynomial.map conj P) (G.neg g) h
+
+lemma modKernel_sum_left (a' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (Ψ' : Matrix n' n₁ 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (P' : MvPolynomial (InfinitePlace E × n' × n₁) ℂ) (g : G E s) (g' : G E s₁) (h : G E s') : modKernel (S.sum V) T (a * a') b 𝔪 (fun x : Matrix n' (n ⊕ n₁) 𝔪.ResidueRing ↦ Ψ x.toCols₁ * Ψ' x.toCols₂) (renameRowsCols id Sum.inl P * renameRowsCols id Sum.inr P') (G.sum (g, g')) h = modKernel S T a b 𝔪 Ψ P g h * modKernel V T a' b 𝔪 Ψ' P' g' h
+
+lemma Rows.modKernelStdSpace_block {T : Space E n' s'} {a b : AutChar E} {𝔪 : Modulus E} (ε : n₁ ⊕ n₂ ≃ n) (b' : AutChar E) (Ψ : Matrix n₁ n' 𝔪.ResidueRing → ℂ) (Ψ' : Matrix n₂ n' 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n₁ × n') ℂ) (P' : MvPolynomial (InfinitePlace E × n₂ × n') ℂ) (g : G E s') (h : U (1 : Matrix n₁ n₁ (𝔸f E))) (h' : U (1 : Matrix n₂ n₂ (𝔸f E))) : modKernelStdSpace T a (b * b') 𝔪 (fun x : Matrix n n' 𝔪.ResidueRing ↦ Ψ (x.submatrix (ε ∘ Sum.inl) id) * Ψ' (x.submatrix (ε ∘ Sum.inr) id)) (renameRowsCols (ε ∘ Sum.inl) id P * renameRowsCols (ε ∘ Sum.inr) id P') g (U.block ε (h, h')) = modKernelStdSpace T a b 𝔪 Ψ P g h * modKernelStdSpace T a b' 𝔪 Ψ' P' g h'
+
+lemma modKernel_sum_right (b' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (Ψ' : Matrix n₁ n 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (P' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ) (g : G E s) (h : G E s') (h' : G E s₁) : modKernel S (T.sum V) a (b * b') 𝔪 (fun x : Matrix (n' ⊕ n₁) n 𝔪.ResidueRing ↦ Ψ x.toRows₁ * Ψ' x.toRows₂) (renameRowsCols Sum.inl id P * renameRowsCols Sum.inr id P') g (G.sum (h, h')) = modKernel S T a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h'
+
+lemma modKernel_factor {𝔪' : Modulus E} (h_le : 𝔪'.ideal ≤ 𝔪.ideal) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (g : G E s) (h : G E s') : modKernel S T a b 𝔪' (fun x : Matrix n' n 𝔪'.ResidueRing ↦ Ψ (x.map (factor h_le))) P g h = modKernel S T a b 𝔪 Ψ P g h
+-/
+
+
+/-- Statements from other files of this part of the development (available by name):
+lemma one_square_identity_of_isEdgeFamily (A' : Space E n s) (A : Space E n' s')
+    (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
+    {k₁ : Bool → GInf E s₁ → ℂ} {k₂ : Bool → GInf E s₂ → ℂ} {d : Bool}
+    {k : Bool → GInf E s' → ℂ} {Φ₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
+    {Φ₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ} {k' : Bool → GInf E s → ℂ}
+    {Φ₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
+    {Φ₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ}
+    {a b : I → ∀ (m : Type) [Fintype m], AutChar E} {ν : I → AutChar E} {𝔪 : I → Modulus E}
+    {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
+    (h₂ : IsEdgeFamily b k₂ k d Φ₂) (h₁ : IsEdgeFamily a k₁ k (!d) Φ₁)
+    (h₂' : IsEdgeFamily a k' k₂ (!d) Φ₂') (h₁' : IsEdgeFamily b k' k₁ d Φ₁') (σ : n ⊕ n' ≃ n₁ ⊕ n₂)
+    (h_signs : negCount (s₁ ⊕ᵥ s₂) = negCount s' + negCount s) (t : ℕ)
+    (h_rank : card n' = card n + 2 * t) (h_few_neg : 2 * negCount (s₁ ⊕ᵥ s₂) + 2 ≤ card (n₁ ⊕ n₂))
+    {μ : InfinitePlace E → ℤ}
+    (hμ : ∀ τ : InfinitePlace E, card (n₁ ⊕ n₂) ≤ 2 * μ τ + 2 * negCount (s₁ ⊕ᵥ s₂))
+    (h_tame : ∀ i : I, IsTameFor (𝔪 i) (ν i) μ (χ i))
+    (h_chars : ∀ (i : I) {p q : Type} [Fintype p] [Fintype q],
+      card p + card q = card n₁ + card n₂ → a i p * b i q = rankTwist (ν i)⁻¹ (n₁ ⊕ n₂)) :
+    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) :
+        U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=
+      modTransposedLift U₂ A (b i) Φ₂ (Pi.single x.toCols₂ 1) (k !d) (k₂ !d) ∘ₗ
+        modLift U₁ A (a i) Φ₁ (Pi.single x.toCols₁ 1) (k₁ !d) (k !d)
+    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) :
+        U₁.Form (k₁ !d) →ₗ[ℂ] U₂.Form (k₂ !d) :=
+      modLift A' U₂ (a i) Φ₂' (Pi.single y.toRows₂ 1) (k' !d) (k₂ !d) ∘ₗ
+        modTransposedLift A' U₁ (b i) Φ₁' (Pi.single y.toRows₁ 1) (k₁ !d) (k' !d)
+    ∃ (C : ℝ) (κ : ℂ), ∀ i : I, ∃ c : ℂ,
+      c ≠ 0 ∧
+      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
+      ∀ (f : U₁.Form (k₁ !d)) (l : U₂.Form (k₂ !d) →ₗ[ℂ] ℂ),
+        SquareLaw (χ i) σ (κ / c) (fun x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing ↦ l (Θ i x f))
+          (fun y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing ↦ l (Θ' i y f))
+
+lemma integral_integral_sum_downIntegrand (h₁ : IsPairEdge b₁' a₁' (star e') (star e₁) P₁')
+    (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {ν₀ : AutChar E} (hb : b₁' i * ν₀ = b₂' i)
+    {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {Ψ' : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing → ℂ}
+    (hΨ' : ∀ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing, Ψ' y ≠ 0 → HasLeftInv y) {f₁ : U₁.Form e₁}
+    {f₂ : U₂.Form (star e₂)} (hf₁ : f₁.val ∈ U₁.rapidFunctions) (hf₂ : f₂.val ∈ U₂.rapidFunctions) :
+    ∫ g : G E s₁ × G E s₂, ∫ h : G E s, ∑ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing,
+        Ψ' y • downIntegrand A' U₁ U₂ ν₀ (a₁' i * a₂' i) (b₁' i) f₁ f₂ y
+          (polyVector (realSigns E (homSigns s (s₁ ⊕ᵥ s₂)))
+            (renameRowsCols Sum.inl id P₁' * renameRowsCols Sum.inr id P₂')) (g, h)
+        ∂A'.quotMeasure ∂U₁.quotMeasure.prod U₂.quotMeasure =
+      ∑ y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing, Ψ' y • ∫ g : G E s₂, f₂ g *
+        pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂
+          (pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e' f₁) g
+        ∂U₂.quotMeasure
+
+theorem equivariant_and_exists_sum_eq_of_areMatched {E n n' n₁ n₂ : Type} [Field E] [CMType E]
+    [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
+    [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
+    {s : n → ℤˣ} {s' : n' → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ}
+    (A' : Space E n s) (A : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂) {I : Type*}
+    {e : GInf E s' → ℂ} {e' : GInf E s → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
+    {a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' : I → AutChar E}
+    {P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
+    {P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ}
+    {P₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
+    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {t : ℕ}
+    {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
+    {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
+    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' t μ 𝔪 ν χ) :
+    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+      pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
+    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+      pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+    -- (a)
+    (∀ (i : I) (g : GL n' (𝔪 i).ResidueRing) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing),
+      Θ i (g.val * x) = χ i g.val.det • Θ i x) ∧
+    (∀ (i : I) (g : GL n (𝔪 i).ResidueRing) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing),
+      Θ' i (y * g.val) = χ i g.val.det • Θ' i y) ∧
+    -- (b)
+    ∃ C : ℝ, 0 < C ∧ ∃ κ : ℂ, ∀ i : I, ∃ c : ℂ,
+      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
+      C * lValueProd (𝔪 i).places (ν i) t ≠ 0 ∧
+      ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
+        (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
+        AreMatched ⊤ σ (χ i) Ψ Ψ' →
+          ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
+            (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x
+
+lemma exists_integral_upIntegrand_eq_mul_integral_lift {ν₀ : I → AutChar E} {𝔪 : I → Modulus E}
+    (h₁ : IsPairEdge a₁ b₁ e₁ e P₁) (h₂ : IsPairEdge a₂ b₂ (star e₂) (star e) P₂)
+    (hb : ∀ i : I, b₂ i * ν₀ i = b₁ i) (h𝔪 : ∀ i : I, Nonempty (𝔪 i).places)
+    {w : PairFock E (s₁ ⊕ᵥ s₂) s'} (hw : IsSchwartzVector w) :
+    ∃ κ : ℂ, ∀ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing), HasLeftInv xᵀ →
+      ∀ (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)),
+      ∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ (ν₀ i) (a₁ i * a₂ i) (b₁ i) f₁ f₂ x w q
+          ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure =
+        κ * ∫ g : G E s₂, f₂ g * pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1)
+          e e₂ (pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e f₁) g
+          ∂U₂.quotMeasure
+
+lemma pairTransposedLift_comp_pairLift_mul (h₁ : IsPairEdge a₁ b₁ e₁ e P₁)
+    (h₂ : IsPairEdge a₂ b₂ (star e₂) (star e) P₂) (i : I) {𝔪 : Modulus E} {μ : InfinitePlace E → ℤ}
+    {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 (a₁ i * a₂ i)⁻¹ μ χ)
+    (g : GL n' 𝔪.ResidueRing) (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) :
+    pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single (g.val * x).toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single (g.val * x).toCols₁ 1) e₁ e =
+      χ g.val.det • (pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e)
+
+lemma pairLift_comp_pairTransposedLift_mul (h₁ : IsPairEdge b₁' a₁' (star e') (star e₁) P₁')
+    (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {𝔪 : Modulus E} {μ : InfinitePlace E → ℤ}
+    {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 (a₁' i * a₂' i)⁻¹ μ χ)
+    (g : GL n 𝔪.ResidueRing) (y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing) :
+    pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single (y * g.val).toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single (y * g.val).toRows₁ 1) e₁ e' =
+      χ g.val.det • (pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e')
+
+lemma integral_transposedLift_mul_transposedLift (h₁ : IsPairEdge b₁' a₁' (star e') (star e₁) P₁')
+    (h₂ : IsPairEdge b₂' a₂' e' e₂ P₂') (i : I) {𝔪 : Modulus E} (Ψ₁ : Matrix n₁ n 𝔪.ResidueRing → ℂ)
+    (Ψ₂ : Matrix n₂ n 𝔪.ResidueRing → ℂ) (f₁ : U₁.Form e₁) (f₂ : U₂.Form (star e₂)) :
+    ∫ h : G E s, lift (pairThetaKer A' U₁ (b₁' i) (a₁' i)).swap
+          (modDatum A' U₁ 𝔪 Ψ₁ (polyVector (realSigns E (homSigns s s₁)) P₁')) f₁ h *
+        lift (pairThetaKer A' U₂ (b₂' i) (a₂' i)).swap
+          (modDatum A' U₂ 𝔪 Ψ₂ (polyVector (realSigns E (homSigns s s₂)) P₂')) f₂ h
+        ∂A'.quotMeasure =
+      ∫ g : G E s₂, f₂ g * pairLift A' U₂ (b₂' i) (a₂' i) P₂' Ψ₂ e' e₂
+        (pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' Ψ₁ e₁ e' f₁) g ∂U₂.quotMeasure
+
+theorem exists_sum_pairLift_comp_pairTransposedLift_eq_smul
+    (A' : Space E n s) (A : Space E n' s') (U₁ : Space E n₁ s₁) (U₂ : Space E n₂ s₂)
+    {I : Type*} {e : GInf E s' → ℂ} {e' : GInf E s → ℂ} {e₁ : GInf E s₁ → ℂ} {e₂ : GInf E s₂ → ℂ}
+    {a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' : I → AutChar E}
+    {P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
+    {P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ}
+    {P₁' : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
+    {P₂' : MvPolynomial (InfinitePlace E × n₂ × n) ℂ} (σ : n ⊕ n' ≃ n₁ ⊕ n₂) {t : ℕ}
+    {μ : InfinitePlace E → ℤ} {𝔪 : I → Modulus E} {ν : I → AutChar E}
+    {χ : ∀ i : I, MulChar (𝔪 i).ResidueRing ℂ}
+    (h_square : IsSquare e e' e₁ e₂ a₁ a₂ b₁ b₂ a₁' a₂' b₁' b₂' P₁ P₂ P₁' P₂' t μ 𝔪 ν χ) :
+    let Θ (i : I) (x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+      pairTransposedLift U₂ A (a₂ i) (b₂ i) P₂ (Pi.single x.toCols₂ 1) e e₂ ∘ₗ
+        pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e
+    let Θ' (i : I) (y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing) : U₁.Form e₁ →ₗ[ℂ] U₂.Form e₂ :=
+      pairLift A' U₂ (b₂' i) (a₂' i) P₂' (Pi.single y.toRows₂ 1) e' e₂ ∘ₗ
+        pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e'
+    ∃ C : ℝ, 0 < C ∧ ∃ κ : ℂ, ∀ i : I, ∃ c : ℂ,
+      ‖c‖ ^ 2 = C * lValueProd (𝔪 i).places (ν i) t ∧
+      C * lValueProd (𝔪 i).places (ν i) t ≠ 0 ∧
+      ∀ (Ψ : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing → ℂ)
+        (Ψ' : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing → ℂ),
+        AreMatched ⊤ σ (χ i) Ψ Ψ' →
+          ∑ y : Matrix (n₁ ⊕ n₂) n (𝔪 i).ResidueRing, Ψ' y • Θ' i y =
+            (κ / c) • ∑ x : Matrix n' (n₁ ⊕ n₂) (𝔪 i).ResidueRing, Ψ x • Θ i x
+
+lemma integral_downIntegrand {a₁ a₂ b₁ b₂ : AutChar E} (hb : b₁ * ν₀ = b₂)
+    {y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing} {P₁ : MvPolynomial (InfinitePlace E × n₁ × n) ℂ}
+    {P₂ : MvPolynomial (InfinitePlace E × n₂ × n) ℂ}
+    (h_int : Integrable (downIntegrand A' U₁ U₂ ν₀ (a₁ * a₂) b₁ f₁ f₂ y
+        (polyVector (realSigns E (homSigns s (s₁ ⊕ᵥ s₂)))
+          (renameRowsCols Sum.inl id P₁ * renameRowsCols Sum.inr id P₂)))
+      ((U₁.quotMeasure.prod U₂.quotMeasure).prod A'.quotMeasure)) :
+    ∫ q : (G E s₁ × G E s₂) × G E s, downIntegrand A' U₁ U₂ ν₀ (a₁ * a₂) b₁ f₁ f₂ y
+        (polyVector (realSigns E (homSigns s (s₁ ⊕ᵥ s₂)))
+          (renameRowsCols Sum.inl id P₁ * renameRowsCols Sum.inr id P₂)) q
+        ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod A'.quotMeasure =
+      ∫ h : G E s, lift (pairThetaKer A' U₁ b₁ a₁).swap
+          (modDatum A' U₁ 𝔪 (Pi.single y.toRows₁ 1) (polyVector (realSigns E (homSigns s s₁)) P₁))
+          f₁ h *
+        lift (pairThetaKer A' U₂ b₂ a₂).swap
+          (modDatum A' U₂ 𝔪 (Pi.single y.toRows₂ 1) (polyVector (realSigns E (homSigns s s₂)) P₂))
+          f₂ h ∂A'.quotMeasure
+
+lemma integral_upIntegrand {a₁ a₂ b₁ b₂ : AutChar E} (hb : b₂ * ν₀ = b₁)
+    {x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing} {P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ}
+    {P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ}
+    (h_int : Integrable (upIntegrand A U₁ U₂ ν₀ (a₁ * a₂) b₁ f₁ f₂ x
+        (polyVector (realSigns E (homSigns (s₁ ⊕ᵥ s₂) s'))
+          (renameRowsCols id Sum.inl P₁ * renameRowsCols id Sum.inr P₂)))
+      ((U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure)) :
+    ∫ q : (G E s₁ × G E s₂) × G E s', upIntegrand A U₁ U₂ ν₀ (a₁ * a₂) b₁ f₁ f₂ x
+        (polyVector (realSigns E (homSigns (s₁ ⊕ᵥ s₂) s'))
+          (renameRowsCols id Sum.inl P₁ * renameRowsCols id Sum.inr P₂)) q
+        ∂(U₁.quotMeasure.prod U₂.quotMeasure).prod A.quotMeasure =
+      ∫ h : G E s', lift (pairThetaKer U₁ A a₁ b₁)
+          (modDatum U₁ A 𝔪 (Pi.single x.toCols₁ 1) (polyVector (realSigns E (homSigns s₁ s')) P₁))
+          f₁ h *
+        lift (pairThetaKer U₂ A a₂ b₂)
+          (modDatum U₂ A 𝔪 (Pi.single x.toCols₂ 1) (polyVector (realSigns E (homSigns s₂ s')) P₂))
+          f₂ h ∂A.quotMeasure
+
+lemma modKernel_single_sum_left {a₁ a₂ b₁ b₂ : AutChar E} (hb : b₂ * ν₀ = b₁)
+    (x : Matrix n' (n₁ ⊕ n₂) 𝔪.ResidueRing) (P₁ : MvPolynomial (InfinitePlace E × n' × n₁) ℂ)
+    (P₂ : MvPolynomial (InfinitePlace E × n' × n₂) ℂ) (g₁ : G E s₁) (g₂ : G E s₂) (h : G E s') :
+    ν₀.val g₂.det * modKernel (U₁.sum U₂) A (a₁ * a₂) b₁ 𝔪 (Pi.single x 1)
+        (renameRowsCols id Sum.inl P₁ * renameRowsCols id Sum.inr P₂) (G.sum (g₁, g₂)) h =
+      modKernel U₁ A a₁ b₁ 𝔪 (Pi.single x.toCols₁ 1) P₁ g₁ h *
+        modKernel U₂ A a₂ b₂ 𝔪 (Pi.single x.toCols₂ 1) P₂ g₂ h
+
+lemma modKernel_single_sum_right {a₁ a₂ b₁ b₂ : AutChar E} (hb : b₁ * ν₀ = b₂)
+    (y : Matrix (n₁ ⊕ n₂) n 𝔪.ResidueRing) (P₁ : MvPolynomial (InfinitePlace E × n₁ × n) ℂ)
+    (P₂ : MvPolynomial (InfinitePlace E × n₂ × n) ℂ) (h : G E s) (g₁ : G E s₁) (g₂ : G E s₂) :
+    ν₀.val g₂.det * modKernel A' (U₁.sum U₂) b₁ (a₁ * a₂) 𝔪 (Pi.single y 1)
+        (renameRowsCols Sum.inl id P₁ * renameRowsCols Sum.inr id P₂) h (G.sum (g₁, g₂)) =
+      modKernel A' U₁ b₁ a₁ 𝔪 (Pi.single y.toRows₁ 1) P₁ h g₁ *
+        modKernel A' U₂ b₂ a₂ 𝔪 (Pi.single y.toRows₂ 1) P₂ h g₂
+-/
+
+import New.Determinant.AuxiliaryForms.PathData
+import New.Determinant.Exchange.RemovingPlanes
+
+/-!
+# Theta lifts as a triangle of arrows: spaces, lifts, descents and the first lift
+
+This file arranges the theta lifts between the hermitian spaces `D.gridSpace i z 0 n` in a triangle
+of positions `(i, n)`. The flag `z` selects one of two chains of spaces; see
+`New.Determinant.Chain.ChainNorms`. The lift and the transposed lift of forms along an edge
+(`New.Exchange.IsEdgeFamily`) with a finite datum modulo a modulus are `New.Exchange.modLift` and
+`New.Exchange.modTransposedLift`, and this file writes them as integrals and treats the opposite
+space. It defines the spaces and lifts of the triangle, and it proves, for `i < m`, the injectivity
+and the norm of the first lift of row `i` on the subspace of fixed level. It also defines the left
+and reversed pairs, the descents `New.Data.triangleTransposedLift` from `(i, n + 1)` to `(i + 1, n)`
+along a left pair, and the ascents `New.Data.triangleReversedLift` from `(i + 1, n)` to `(i, n + 1)`
+along the reversed pair.
+
+## Main definitions and results
+
+* `New.Data.TriangleForm`, `New.Data.triangleLift`, `New.Data.triangleNegEquiv`,
+  `New.Data.triangleBase`, `New.Data.triangleEmbedding`: the forms at `(i, n)`, the lift to
+  `(i, n + 1)`, the copies at `(i, 0)` of the forms at `(0, 0)`, the subspace of fixed level, and
+  its embedding at `(i, 0)`.
+* `New.Data.triangleFirstLift`, `New.Data.exists_hasSum_inner_triangleFirstLift`: the first lift of
+  a row, read on forms at `(0, 0)`; for `i < m`, its injectivity and norm on the subspace of fixed
+  level, by Rallis' formula `New.SiegelWeil.rallis_inner_product_cosetTerm`.
+
+Notions from other files:
+* `New.Data.gridSpace`: The hermitian space at the node (i, j) of grid z with offset o, for the
+  signs `New.Data.gridSigns`.
+* `New.Data.chosenLevel`: The level J_M consists of the elements of K₀ = `New.stdLevel` that are 1
+  modulo the chosen places `New.Data.chosenPlace`.
+* `New.Data.triangleModulus`, `New.Data.triangleGLCard`: the modulus 𝔪 of the triangle, and the
+  order of the general linear group of a node modulo 𝔪. A lift times this order is the lift for the
+  measure that gives the principal level of 𝔪 the volume 1.
+
+## Relation to the literature
+
+See `New.Determinant.Chain.ChainNorms` for related work.
+-/
+
+noncomputable section
+
+section TriangleArrows
+
+open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
+
+namespace New
+
+open Rows Exchange WeilData Space Modulus SiegelWeil ComplexInnerProductSpace
+
+variable {E N N' : Type} [Field E] [CMType E] [WeilData E] [Fintype N] [DecidableEq N] [Fintype N']
+  [DecidableEq N'] {s : N → ℤˣ} {s' : N' → ℤˣ} (S : Space E N s) (T : Space E N' s') {I : Type*}
+
+/-! ### The opposite space; lifts and transposed lifts as integrals -/
+
+/-- An integral over the automorphic quotient of the opposite space `S.neg` is the integral over
+that of `S`, after pull-back along the identification `G.neg` of the two unitary groups. -/
+lemma integral_neg_quotMeasure (F : G E (-s) → ℂ) :
+    ∫ g : G E (-s), F g ∂S.neg.quotMeasure = ∫ g : G E s, F (G.neg g) ∂S.quotMeasure :=
+  (isForm_neg_iff_and_integral_neg S S.neg (neg_mem_neg_Gamma_iff S)).right F
+
+/-- The linear isometry from forms of parameter `l` on `S` to forms of parameter `l` on the opposite
+space `S.neg`, by the identification `G.neg` of the two unitary groups. -/
+def formNegEquiv (l : NumberField.InfinitePlace E → N → ℤ) :
+    S.Form (typeKernel l s) ≃ₗᵢ[ℂ] S.neg.Form (typeKernel l (-s)) :=
+  -- the inverse map is the pull-back of functions along `G.neg`
+  LinearIsometryEquiv.symm <| LinearEquiv.isometryOfInner
+    -- a function is a form on `S.neg` if and only if its pull-back is a form on `S`
+    (LinearEquiv.ofEq _ _ (Submodule.ext fun F ↦ by
+        exact ((isForm_neg_iff_and_integral_neg S S.neg (neg_mem_neg_Gamma_iff S)).left l F).symm)
+          ≪≫ₗ
+      LinearEquiv.ofSubmodule' (LinearEquiv.funCongrLeft ℂ ℂ G.neg.toEquiv) _)
+    -- the integrals defining the two inner products agree under the pull-back
+    fun F F' : S.neg.Form (typeKernel l (-s)) ↦
+      (integral_neg_quotMeasure S fun g : G E (-s) ↦ conj (F.val g) * F'.val g).symm
+
+lemma formNegEquiv_apply_neg (l : NumberField.InfinitePlace E → N → ℤ)
+    (y : S.Form (typeKernel l s)) (g : G E s) :
+    (formNegEquiv S l y).val (G.neg g) = y.val g := by
+  have h_symm (F : S.neg.Form (typeKernel l (-s))) :
+      ((formNegEquiv S l).symm F).val g = F.val (G.neg g) := rfl
+  rw [← h_symm, LinearIsometryEquiv.symm_apply_apply]
+
+/-- The isometry `formNegEquiv` commutes with right translation by the finite adelic group. -/
+lemma formNegEquiv_formRep (l : NumberField.InfinitePlace E → N → ℤ) (k : Gf E N)
+    (y : S.Form (typeKernel l s)) :
+    formNegEquiv S l (S.formRep (typeKernel l s) k y) =
+      S.neg.formRep (typeKernel l (-s)) k (formNegEquiv S l y) :=
+  rfl
+
+/-- The transposed lift, as an operator on forms, depends linearly on the finite datum `Ψ`:
+it is the value of a `ℂ`-linear map from data to linear maps of forms. -/
+lemma modTransposedLift_eq_sum_p1_step1 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) :
+    ∃ L : (Matrix N' N 𝔪.ResidueRing → ℂ) →ₗ[ℂ] (T.Form e' →ₗ[ℂ] S.Form e),
+      ∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ, L Ψ = modTransposedLift S T α Φ Ψ e' e := by
+  sorry  -- NOT PROVED
+
+/-- Kernel form of the value at `g`: the integrand is a `Ψ`-weighted finite sum of
+integrable functions `k x`, one for each residue matrix `x`. -/
+lemma modTransposedLift_eq_sum_p1_step2_r2_1_r3_1_r7_1_r8_1 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    (𝔪 : Modulus E) (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') (g : G E s) :
+    ∃ k : Matrix N' N 𝔪.ResidueRing → G E s' → ℂ,
+      (∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ,
+        (modTransposedLift S T α Φ Ψ e' e y).val g =
+          ∫ h, ∑ x : Matrix N' N 𝔪.ResidueRing, Ψ x * k x h ∂T.quotMeasure) ∧
+      (∀ x : Matrix N' N 𝔪.ResidueRing, Integrable (k x) T.quotMeasure) := by
+  sorry  -- NOT PROVED
+
+lemma modTransposedLift_eq_sum_p1_step2_r2_1_r3_1_r7_1 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    (𝔪 : Modulus E) (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') (g : G E s) :
+    ∃ F : (Matrix N' N 𝔪.ResidueRing → ℂ) → G E s' → ℂ,
+      (∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ,
+        (modTransposedLift S T α Φ Ψ e' e y).val g = ∫ h, F Ψ h ∂T.quotMeasure) ∧
+      (∀ (Ψ₁ Ψ₂ : Matrix N' N 𝔪.ResidueRing → ℂ) (h : G E s'),
+        F (Ψ₁ + Ψ₂) h = F Ψ₁ h + F Ψ₂ h) ∧
+      (∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ, Integrable (F Ψ) T.quotMeasure) := by
+  sorry  -- NOT PROVED
+
+/-- Pointwise additivity in the datum `Ψ` at a point `g`: unfold `modTransposedLift`; the datum
+enters the integrand linearly. -/
+lemma modTransposedLift_eq_sum_p1_step2_r2_1_r3_1 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (Ψ₁ Ψ₂ : Matrix N' N 𝔪.ResidueRing → ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') (g : G E s) :
+    (modTransposedLift S T α Φ (Ψ₁ + Ψ₂) e' e y).val g =
+      (modTransposedLift S T α Φ Ψ₁ e' e y).val g +
+        (modTransposedLift S T α Φ Ψ₂ e' e y).val g := by
+  sorry  -- NOT PROVED
+
+lemma modTransposedLift_eq_sum_p1_step2_r2_1 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (Ψ₁ Ψ₂ : Matrix N' N 𝔪.ResidueRing → ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') :
+    modTransposedLift S T α Φ (Ψ₁ + Ψ₂) e' e y =
+      modTransposedLift S T α Φ Ψ₁ e' e y + modTransposedLift S T α Φ Ψ₂ e' e y := by
+  sorry  -- NOT PROVED
+
+lemma modTransposedLift_eq_sum_p1_step2_r2_2 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ) (c : ℂ)
+    (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') :
+    modTransposedLift S T α Φ (c • Ψ) e' e y = c • modTransposedLift S T α Φ Ψ e' e y := by
+  sorry  -- NOT PROVED
+
+/-- Evaluating at a fixed form `y`: the transposed lift of `y` is the value of a linear map
+in the datum `Ψ` (compose step 1 with `LinearMap.applyₗ y`). -/
+lemma modTransposedLift_eq_sum_p1_step2 (α : ∀ (M : Type) [Fintype M], AutChar E)
+    {𝔪 : Modulus E} (Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ)
+    (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) (y : T.Form e') :
+    ∃ L : (Matrix N' N 𝔪.ResidueRing → ℂ) →ₗ[ℂ] S.Form e,
+      ∀ Ψ : Matrix N' N 𝔪.ResidueRing → ℂ, L Ψ = modTransposedLift S T α Φ Ψ e' e y := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
+/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
+then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
+a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
+splitting character υ equal to −1 at uniformisers of places w = w̄. -/
+class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
+  /-- The element ȷ of E. -/
+  j : E
+  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
+  star_j : star j = -j
+  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
+  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
+  /-- The finite idele α of E. -/
+  α : (𝔸f E)ˣ
+  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
+  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
+      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
+        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
+  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
+  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
+  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
+  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.Modulus: Lib/Weil/DualPair/Defs.lean, lines 205-213
+/-- A modulus: a nonzero ideal of O_E prime to its complex conjugate, that is, no prime w divides
+it together with its conjugate w̄. -/
+structure Modulus where
+  /-- The ideal `𝔪` of the ring of integers of `E`. -/
+  ideal : Ideal (𝓞 E)
+  /-- The ideal is not zero. -/
+  ne_bot : ideal ≠ ⊥
+  /-- No prime `w` divides the ideal together with its complex conjugate `star w`. -/
+  not_le_star (w : FinPlace E) : ideal ≤ w → ¬ideal ≤ star w
+
+-- New.Space.Form: Lib/Adelic/AutomorphicForms/Basic.lean, lines 228-232
+/-- The complex vector space of forms of type e for V, namely the type of elements of
+`New.Space.formSubmodule`. -/
+def Form : Type :=
+  V.formSubmodule e
+  deriving AddCommGroup, Module ℂ
+
+-- New.AutChar: Lib/ClassField/HeckeCharacter/Basic.lean, lines 72-74
+/-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
+field E, trivial on elements coming from E. -/
+abbrev AutChar : Type _ := ↥(charsTrivialOnPrincipal E (unitary (𝔸 E)) Subtype.val)
+
+-- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
+/-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
+s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
+abbrev GInf : Type _ := InfinitePlace E → USign s
+
+-- New.Modulus.ResidueRing: Lib/Weil/DualPair/Defs.lean, lines 219-220
+/-- The residue ring O_E/𝔪 of the modulus 𝔪. -/
+abbrev ResidueRing : Type _ := 𝓞 E ⧸ 𝔪.ideal
+
+-- New.Space.instAddCommGroupForm: Lib/Adelic/AutomorphicForms/Basic.lean, lines 232-232
+  deriving AddCommGroup, Module ℂ
+
+-- New.Space.instModuleComplexForm: Lib/Adelic/AutomorphicForms/Basic.lean, lines 232-232
+  deriving AddCommGroup, Module ℂ
+
+-- New.Exchange.modTransposedLift: Lib/Weil/Seesaw.lean, lines 92-96
+/-- The transposed lift of forms of type e′ on T to forms of type e on S, for the same kernel and
+datum as `New.Exchange.modLift`. No complex conjugation enters. -/
+abbrev modTransposedLift (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) : T.Form e' →ₗ[ℂ] S.Form e :=
+  formLift (pairThetaKer S T (a n) (a n')).swap e' e
+    (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s s')) P))
+```
+
+Progress report for `modTransposedLift_eq_sum_p1_step2`: 0/544 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  use LinearMap.mk₂ ℂ
+    (fun f g => modTransposedLift S T α Φ (fun x => g x) e' e y)
+    (fun f g => by
+      simp [add_mul, mul_add, mul_comm, mul_left_comm]
+      <;>
+      congr 1 <;>
+      funext x <;>
+      simp [modTransposedLift, mul_add, mul_comm, mul_left_comm]
+      <;>
+      ring_nf)
+    (fun r f => by
+      simp [mul_assoc]
+      <;>
+      congr 1 <;>
+      funext x <;>
+      simp [modTransposedLift, mul_assoc]
+      <;>
+      ring_nf)
+    (fun f r => by
+      simp [mul_assoc]
+      <;>
+      congr 1 <;>
+      funext x <;>
+      simp [modTransposedLift, mul_assoc]
+      <;>
+      ring_nf)
+    (fun r₁ r₂ f => by
+      simp [mul_assoc]
+      <;>
+      congr 1 <;>
+      funext x <;>
+      simp [modTransposedLift, mul_assoc]
+      <;>
+      ring_nf)
+
+```
+Lean: :160:52: error: Function expected at
+A failed attempt:
+```lean4
+ by
+  use
+    (LinearMap.mk₂ ℂ (fun Ψ f => modTransposedLift S T α Φ Ψ e' e f y)
+      (fun Ψ₁ Ψ₂ => by
+        ext f
+        simp [modTransposedLift, mul_add, add_mul, Finset.sum_add_distrib]
+        <;> rfl)
+      (fun c Ψ => by
+        ext f
+        simp [modTransposedLift, Finset.mul_sum, mul_assoc, mul_left_comm]
+        <;> rfl)
+      (fun Ψ₁ Ψ₂ => by
+        ext f
+        simp [modTransposedLift, Finset.sum_sub_distrib]
+        <;> rfl)
+      fun c Ψ => by
+      ext f
+      simp [modTransposedLift, Finset.mul_sum, mul_assoc, mul_left_comm]
+      <;> rfl)
+  intro Ψ
+  rfl
+
+```
+Lean: :150:68: error: Application type mismatch: The argument
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `modTransposedLift_eq_sum_p1_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

@@ -1,0 +1,40 @@
+I couldn't check this: I have no Lean environment here, and I don't know the development's lemma names for the two facts the target needs. The proof below is the strategy I'd use, not a finished proof. The helper lemma is self-contained and should compile. The target's proof relies on two lemma names I guessed, and it will likely fail at those two places.
+
+**Strategy.** Unfold `thetaIntegral` into `∫ h', pairTheta … (g, h') ∂V.quotMeasure`. Two facts then finish it:
+
+1. **Equivariance.** Acting on the real part by `realPairWeil (targetWeight n μ) 0 (1, h)` is the same as right-translating the theta kernel by the real point `(h, 1) : G E t`.
+2. **Invariance.** `V.quotMeasure` is preserved by right multiplication by `(h, 1)`.
+
+The helper, `integral_eq_of_eq_comp_measurePreserving`, turns these two facts into the equality of integrals.
+
+```lean4
+/-- If `f = g ∘ e` pointwise for a measure-preserving equivalence `e`, the integrals agree. -/
+lemma integral_eq_of_eq_comp_measurePreserving {Q : Type*} [MeasurableSpace Q] {ν : Measure Q}
+    (e : Q ≃ᵐ Q) (he : MeasurePreserving e ν ν) (f g : Q → ℂ) (hfg : ∀ q, f q = g (e q)) :
+    ∫ q, f q ∂ν = ∫ q, g q ∂ν := by
+  have h1 : (fun q ↦ f q) = fun q ↦ g (e q) := funext hfg
+  rw [h1]
+  exact MeasurePreserving.integral_comp' he g
+
+lemma thetaLarge_realPairWeil_p1_step1_r1_1_r4_2 (μ : InfinitePlace E → ℤ)
+    (𝔠 : SplitTameChar E μ) (h : GInf E t) (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+    (g : G E s) (v : PairFock E s t) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) g =
+      thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V v Φ 𝔠.readsAt) g := by
+  unfold thetaIntegral
+  refine integral_eq_of_eq_comp_measurePreserving
+    (MeasurableEquiv.mulRight ((h, 1) : G E t)) ?_ _ _ ?_
+  · -- right invariance of the quotient measure on `[U(V)]` under real points
+    -- (the lemma name is a guess)
+    exact V.measurePreserving_mulRight_quotMeasure _
+  · intro q
+    -- equivariance of the theta kernel under real points of `U(V)` (the lemma name is a guess)
+    simp only [MeasurableEquiv.coe_mulRight]
+    exact (pairTheta_localDatum_realPairWeil (W := W) (V := V) 𝔠 h Φ v g q)
+```
+
+The two guessed names are `V.measurePreserving_mulRight_quotMeasure` and `pairTheta_localDatum_realPairWeil`. To finish the proof, replace them with the development's actual lemmas for the two facts above.
+
+If the development only has these facts for "automorphic" functions, use a different route. Prove the NOT PROVED piece `…_r6_1` (or `…_r7_1`) first, then close the target with `…_r6_2`.

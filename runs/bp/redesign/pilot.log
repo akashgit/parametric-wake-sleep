@@ -1,0 +1,52 @@
+pilot: 4 calls planned, 0 already made; tag total $0.00 of $35.0
+  CALL t2 D1: $0.244 out 2821 tok, tag total $0.24
+  VERDICT t2 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t2 G1: $0.294 out 5286 tok, tag total $0.54
+  VERDICT t2 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t6 D1: $0.381 out 14423 tok, tag total $0.92
+  CALL t6 G1: $0.385 out 14626 tok, tag total $1.30
+  VERDICT t6 D1: solved=True composable=True connector=False [('p0', 'WIN')] 
+  VERDICT t6 G1: solved=True composable=True connector=False [('p0', 'WIN')] 
+obligation-redesign test (rt_redesign), 2027-01-02 12:55: 4 calls, $1.30 (D $0.63, G $0.68); tag total $1.30 of $35.0
+
+CALIBRATION
+  t 6 D1:SOLVED G1:SOLVED
+
+DEV
+  t 2 D1:no D2:- G1:no G2:-
+  t29 D1:- D2:- G1:- G2:-
+  t12 D1:- D2:- G1:- G2:-
+  t 1 D1:- D2:- G1:- G2:-
+  t10 D1:- D2:- G1:- G2:-
+  t43 D1:- D2:- G1:- G2:-
+  t37 D1:- D2:- G1:- G2:-
+  t18 D1:- D2:- G1:- G2:-
+
+CONFIRMATION
+  t14 D1:- D2:- G1:- G2:-
+  t 5 D1:- D2:- G1:- G2:-
+  t 4 D1:- D2:- G1:- G2:-
+  t 7 D1:- D2:- G1:- G2:-
+  t 8 D1:- D2:- G1:- G2:-
+  t42 D1:- D2:- G1:- G2:-
+  t24 D1:- D2:- G1:- G2:-
+  t15 D1:- D2:- G1:- G2:-
+  t21 D1:- D2:- G1:- G2:-
+  t22 D1:- D2:- G1:- G2:-
+  t 0 D1:- D2:- G1:- G2:-
+  t26 D1:- D2:- G1:- G2:-
+  t30 D1:- D2:- G1:- G2:-
+  t17 D1:- D2:- G1:- G2:-
+  t36 D1:- D2:- G1:- G2:-
+  t39 D1:- D2:- G1:- G2:-
+  t41 D1:- D2:- G1:- G2:-
+
+EXPLORATORY
+  t11 D1:- G1:-
+  t31 D1:- G1:-
+  t47 D1:- G1:-
+
+PRIMARY (CONFIRMATION novel roots with complete pairs, calls [1]): 0 of 17 roots; solved D 0, G 0; G-only 0, D-only 0; exact McNemar two-sided p = 1.000
+SECONDARY gap composable: D 0, G 0 (G-only 0, D-only 0, p = 1.000); G without the connector 0
+helpers extracted: 2 (2 check in the assembled file); by arm {('G', True): 2}
+

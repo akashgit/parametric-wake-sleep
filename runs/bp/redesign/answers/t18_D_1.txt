@@ -1,0 +1,59 @@
+I couldn't check this proof against Lean, and I expect it may not compile. The outer structure is sound. The two central facts, `hN` and `hS`, depend on definitions I wasn't shown:
+
+- `entrySign`
+- `BlockIndex`
+- `gridBlockEquiv`
+- `D.RowIndex`, `D.t`, `D.k`
+
+For those two facts I've written best-guess automation with fallbacks.
+
+The argument has four steps:
+
+1. **Matching by sign.** The PROVED piece `gridSpace_subdiag_step3_r2_1` gives the required `τ` once, for each unit `u`, both nodes have the same number of entries with sign `u`. Note that `τ.symm.symm = τ`.
+2. **Two counts suffice.** Every unit of `ℤ` is `±1`. So it is enough to show the two nodes have the same total size (`hN`) and the same sign sum (`hS`). The PROVED piece `r2_2_r4_4` turns the sign sum into (number of `+1`) − (number of `−1`). A split proved inline (`hsplit`) gives total size = (number of `+1`) + (number of `−1`).
+3. **`hN`, expected.** Both sizes should equal `|base| + (2j+1)·t`. Node `Ỹ^{j+1}_j` has one more base entry and one fewer `+1` block entry than `Y^{j+1}_j`. This needs `t ≥ 1`.
+4. **`hS`, expected.** This needs the base signs `entrySign 0 (j+1) (n+1-k)` for `n < r+1` to be those of `entrySign 0 j (n+1-k)` for `n < r`, plus one extra `+1`. That depends on how `entrySign` is defined.
+
+```lean4
+lemma gridSpace_subdiag_step3 {P : Parameters} {D : Data P} (j : ℕ) :
+    ∃ τ : D.GridIndex true j (j + 1) ≃ D.GridIndex false (j + 1) j,
+      D.gridSigns false 0 (j + 1) j ∘ τ.symm.symm = D.gridSigns true 0 j (j + 1) := by
+  classical
+  -- every index splits into the entries of sign `1` and those of sign `-1`
+  have hsplit : ∀ {α : Type} [Fintype α] (f : α → ℤˣ),
+      Fintype.card α = Fintype.card {a // f a = 1} + Fintype.card {a // f a = -1} := by
+    intro α _ f
+    rw [← Fintype.card_congr (Equiv.sumCompl (fun a => f a = 1)), Fintype.card_sum]
+    congr 1
+    exact Fintype.card_congr (Equiv.subtypeEquivRight fun a => by
+      rcases Int.units_eq_one_or (f a) with h | h <;> simp [h] <;> decide)
+  -- the two nodes have the same size
+  have hN : Fintype.card (D.GridIndex true j (j + 1)) =
+      Fintype.card (D.GridIndex false (j + 1) j) := by
+    rw [Fintype.card_congr D.gridBlockEquiv, Fintype.card_congr D.gridBlockEquiv]
+    simp [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
+    first
+      | ring_nf
+      | (have := D.t_pos; cases h : D.t <;> simp_all <;> ring)
+  -- the two nodes have the same sum of signs
+  have hS : ∑ x, (D.gridSigns true 0 j (j + 1) x : ℤ) =
+      ∑ x, (D.gridSigns false 0 (j + 1) j x : ℤ) := by
+    rw [← Equiv.sum_comp D.gridBlockEquiv.symm, ← Equiv.sum_comp D.gridBlockEquiv.symm]
+    simp [gridSigns, Fintype.sum_sum_type, Fin.sum_univ_castSucc, entrySign]
+    first
+      | ring_nf
+      | omega
+  have h1 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns true 0 j (j + 1))
+  have h2 := gridSpace_subdiag_step3_r2_2_r4_4 (D.gridSigns false 0 (j + 1) j)
+  have h3 := hsplit (D.gridSigns true 0 j (j + 1))
+  have h4 := hsplit (D.gridSigns false 0 (j + 1) j)
+  have hcard : ∀ u : ℤˣ,
+      Fintype.card {a // D.gridSigns true 0 j (j + 1) a = u} =
+        Fintype.card {b // D.gridSigns false 0 (j + 1) j b = u} := by
+    intro u
+    rcases Int.units_eq_one_or u with rfl | rfl <;> omega
+  obtain ⟨τ, hτ⟩ := gridSpace_subdiag_step3_r2_1 _ _ hcard
+  exact ⟨τ, funext fun a => by simpa using hτ a⟩
+```
+
+If it fails, the errors will be in `hN` or `hS`. Send me the definitions of `entrySign`, `BlockIndex` and `gridBlockEquiv`, or the Lean error output, and I can make those two steps exact.

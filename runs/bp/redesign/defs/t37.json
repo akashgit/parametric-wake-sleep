@@ -1,75 +1,102 @@
 {
  "tid": 37,
  "gap": "notMem_bPlaces_of_short_arc_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    False",
  "local": [
   "New.Selmer.cmSign"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.PadicIso": 3,
+  "New.Parameters.\u03a6": 2,
+  "New.Data.E": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.Parameters.instCommGroup\u03a6": 3,
+  "New.Parameters.q\u2081": 3,
+  "New.Parameters.placeClass": 3,
+  "New.CMType": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.Data.k": 3,
+  "New.Data.t": 3,
+  "New.l\u2080": 3
+ },
  "refs": [
   [
    "New.Parameters",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    58,
    74,
-   927
+   927,
+   2
   ],
   [
    "New.Data",
    "New/Reduction/Data/AdmissibleData.lean",
    71,
    165,
-   4616
-  ],
-  [
-   "New.PadicIso",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   68,
-   71,
-   311
+   4616,
+   2
   ],
   [
    "New.Parameters.\u03a6",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    198,
    200,
-   262
+   262,
+   2
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311,
+   3
   ],
   [
    "New.Data.E",
    "New/Reduction/Data/AdmissibleData.lean",
    180,
    181,
-   234
+   234,
+   3
   ],
   [
    "New.Parameters.instFieldE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    196,
    196,
-   128
+   128,
+   3
   ],
   [
    "New.Parameters.instCommGroup\u03a6",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    262,
    274,
-   967
+   967,
+   3
   ],
   [
    "New.Parameters.q\u2081",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    109,
    110,
-   206
+   206,
+   3
   ],
   [
    "New.CMType",
    "Lib/Adelic/Adeles/Basic.lean",
    79,
    82,
-   319
+   319,
+   3
   ]
  ],
  "skipped": [
@@ -78,37 +105,43 @@
    "New/Reduction/Data/FieldsAndPlaces.lean",
    290,
    293,
-   361
+   361,
+   3
   ],
   [
    "New.Parameters.instCMTypeE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    298,
    302,
-   364
+   364,
+   3
   ],
   [
    "New.Data.k",
    "New/Reduction/Data/AdmissibleData.lean",
    199,
    200,
-   193
+   193,
+   3
   ],
   [
    "New.Data.t",
    "New/Reduction/Data/AdmissibleData.lean",
    202,
    203,
-   162
+   162,
+   3
   ],
   [
    "New.l\u2080",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    89,
    90,
-   193
+   193,
+   3
   ]
  ],
  "chars": 7979,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD Nat\nDEFHEAD RingHom\nDEFHEAD RingHom\nDEFHEAD RingHom\nDEFHEAD Nat\nDEFHEAD Nat\nDEFHEAD Nat\nDEFHEAD New.Parameters.\u03a6\nDEFHEAD New.Parameters.\u03a6\nDEFHEAD Membership\nDEFHEAD Membership\nDEFHEAD Membership\nDEFHEAD Eq\nDEFHEAD Eq\nDEFHEAD LE\nDEFHEAD LT\nDEFHEAD LT\nDEFHEAD LT\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.PadicIso Lib.General.Algebra.AdicCompletion 68 71 0\nDEFC New.Parameters.\u03a6 New.Reduction.Data.FieldsAndPlaces 198 200 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Parameters.instCommGroup\u03a6 New.Reduction.Data.FieldsAndPlaces 262 274 1\nDEFC New.Parameters.q\u2081 New.Reduction.Data.FieldsAndPlaces 109 110 0\nDEFC New.Parameters.placeClass New.Reduction.Data.FieldsAndPlaces 290 293 0\nDEFC New.Selmer.cmSign - 0 0 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.Data.k New.Reduction.Data.AdmissibleData 199 200 0\nDEFC New.Data.t New.Reduction.Data.AdmissibleData 202 203 0\nDEFC New.l\u2080 New.Reduction.Data.FieldsAndPlaces 89 90 0"
 }

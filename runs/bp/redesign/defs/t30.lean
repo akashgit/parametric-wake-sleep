@@ -1,14 +1,7 @@
--- New.PrimeSevenModEight: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 91-94
-/-- The natural number d is a prime congruent to 7 modulo 8. -/
-class PrimeSevenModEight extends Fact d.Prime where
-  /-- `d ≡ 7` modulo `8`. -/
-  mod_eight : d % 8 = 7
-
--- New.PadicPlace: Lib/General/Algebra/AdicCompletion.lean, lines 75-78
-/-- A p-adic place of ℂ: a choice of ring homomorphism ιₚ from ℂ to C_p. -/
-class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
-  /-- A ring homomorphism from ℂ to ℂ_p. -/
-  ιₚ : ℂ →+* ℂ_[p]
+-- New.CMLattice.negLogTheta: Lib/CM/Integrality/LogTheta.lean, lines 150-152
+/-- The power series `g = -log θ` with `g(0) = 0`: the negative logarithm of the Taylor series of
+`θ`, read in `ℂ_p`. -/
+noncomputable def negLogTheta : ℂ_[p]⟦X⟧ := -logOf (taylorVia ιₚ C.θ)
 
 -- New.CMLattice: Lib/CM/Sigma/Basic.lean, lines 690-713
 /-- A lattice `Λ` with a point `t` of order two modulo `Λ`, scaled so that `℘''(t) = 2`, and a
@@ -36,6 +29,18 @@ structure CMLattice (d : ℕ) extends periodPair : PeriodPair where
   /-- `a₁² = 12 ℘(t)`. -/
   a₁_sq : a₁ ^ 2 = 12 * ℘[periodPair] t
 
+-- New.PrimeSevenModEight: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 91-94
+/-- The natural number d is a prime congruent to 7 modulo 8. -/
+class PrimeSevenModEight extends Fact d.Prime where
+  /-- `d ≡ 7` modulo `8`. -/
+  mod_eight : d % 8 = 7
+
+-- New.PadicPlace: Lib/General/Algebra/AdicCompletion.lean, lines 75-78
+/-- A p-adic place of ℂ: a choice of ring homomorphism ιₚ from ℂ to C_p. -/
+class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
+  /-- A ring homomorphism from ℂ to ℂ_p. -/
+  ιₚ : ℂ →+* ℂ_[p]
+
 -- New.chiK: Lib/General/NumberTheory/ImaginaryQuadraticField.lean, lines 56-58
 /-- For a prime d, the Legendre symbol (·/d) as an integer-valued Dirichlet character modulo d; for
 d ≡ 3 mod 4 it is the character χ_K of K = ℚ(√−d). -/
@@ -45,8 +50,3 @@ def chiK : DirichletCharacter ℤ d := quadraticChar (ZMod d)
 /-- The number q: p² if (p/d) = −1, and p otherwise. For primes p and d ≡ 7 mod 8 it is the norm of
 a prime of ℚ(√−d) above p. -/
 abbrev primeNorm : ℕ := if chiK d p = -1 then p ^ 2 else p
-
--- New.CMLattice.negLogTheta: Lib/CM/Integrality/LogTheta.lean, lines 150-152
-/-- The power series `g = -log θ` with `g(0) = 0`: the negative logarithm of the Taylor series of
-`θ`, read in `ℂ_p`. -/
-noncomputable def negLogTheta : ℂ_[p]⟦X⟧ := -logOf (taylorVia ιₚ C.θ)

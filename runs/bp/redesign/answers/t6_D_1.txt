@@ -1,0 +1,57 @@
+The idea is that both base matrices are scalar multiples of `U.x`: the flip scales `U.x` by a scalar unit, and `Space.neg` scales it by `normNegOneIdele E`. A central scalar cancels under conjugation, so both rationality conditions reduce to the one for `U.x`. I have not compiled this. The `first | … | …` alternatives hedge against lemma names and elaboration forms I could not check. The proof uses only the PROVED pieces (`step2_r1_1`, `step2_r1_2`, `step2_r1_3_r3_1`), the definition of `flipSpace` and Mathlib.
+
+```lean4
+lemma neg_mem_flipSpace_Gamma_iff_step2 (U : Space E b u) (h : G E (-u)) :
+    h ∈ (flipSpace U).Γ ↔ h ∈ U.neg.Γ := by
+  -- Conjugation by a scalar multiple of an invertible matrix equals conjugation by the matrix.
+  have key : ∀ (Y X : GL b (𝔸 E)) (c : (𝔸 E)ˣ),
+      (Y : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (X : Matrix b b (𝔸 E)) →
+      ∀ M : Matrix b b (𝔸 E),
+        (Y : Matrix b b (𝔸 E)) * M * (↑(Y⁻¹) : Matrix b b (𝔸 E)) =
+          (X : Matrix b b (𝔸 E)) * M * (↑(X⁻¹) : Matrix b b (𝔸 E)) := by
+    intro Y X c hY M
+    have hinv : (↑(Y⁻¹) : Matrix b b (𝔸 E)) =
+        ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(X⁻¹) : Matrix b b (𝔸 E)) := by
+      calc (↑(Y⁻¹) : Matrix b b (𝔸 E))
+          = ↑(Y⁻¹) * ((X : Matrix b b (𝔸 E)) * ↑(X⁻¹)) := by
+            rw [Units.mul_inv X, Matrix.mul_one]
+        _ = ↑(Y⁻¹) * ((((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) * (c : 𝔸 E)) • (X : Matrix b b (𝔸 E)))
+              * ↑(X⁻¹) := by
+            rw [Units.inv_mul c, one_smul, Matrix.mul_assoc]
+        _ = ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) •
+              ((↑(Y⁻¹) : Matrix b b (𝔸 E)) * (Y : Matrix b b (𝔸 E))) * ↑(X⁻¹) := by
+            first
+              | rw [← smul_smul, ← hY, Matrix.mul_smul]
+              | (rw [hY]; simp [Matrix.mul_smul, smul_smul])
+        _ = ((c⁻¹ : (𝔸 E)ˣ) : 𝔸 E) • (↑(X⁻¹) : Matrix b b (𝔸 E)) := by
+            rw [Units.inv_mul Y, Matrix.smul_mul, Matrix.one_mul]
+    rw [hY, hinv]
+    first
+      | rw [Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, Units.mul_inv c,
+          one_smul]
+      | simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  -- A scalar element of GL times X is the scalar multiple of X.
+  have hscal : ∀ (d : (𝔸 E)ˣ) (X : GL b (𝔸 E)),
+      ((Matrix.GeneralLinearGroup.scalar b d * X : GL b (𝔸 E)) : Matrix b b (𝔸 E)) =
+        (d : 𝔸 E) • (X : Matrix b b (𝔸 E)) := by
+    intro d X
+    first
+      | (rw [Units.val_mul]; simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_eq_diagonal_mul])
+      | (ext i j; simp [Matrix.GeneralLinearGroup.scalar])
+      | (ext i j; simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply,
+          Matrix.diagonal_apply])
+      | (rw [Units.val_mul]; simp [Matrix.GeneralLinearGroup.scalar,
+          ← Matrix.smul_eq_diagonal_mul])
+  have hflip : ∃ c : (𝔸 E)ˣ,
+      ((flipSpace U).x : Matrix b b (𝔸 E)) = (c : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by
+    first
+      | (rw [Seesaw.flipSpace_x]; exact ⟨_, hscal _ _⟩)
+      | exact ⟨_, hscal _ _⟩
+  obtain ⟨c, hc⟩ := hflip
+  obtain ⟨d, hd⟩ := neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1 U
+  rw [neg_mem_flipSpace_Gamma_iff_step2_r1_1, neg_mem_flipSpace_Gamma_iff_step2_r1_2]
+  first
+    | rw [key _ _ c hc, key _ _ d hd]
+    | (simp only [← Matrix.coe_units_inv]; rw [key _ _ c hc, key _ _ d hd])
+    | simp only [key _ _ c hc, key _ _ d hd]
+```

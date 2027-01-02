@@ -1,0 +1,80 @@
+I could not finish this proof. The core sparseness step depends on two definitions that were not provided, so the block below is not checked.
+
+**What I think is solid.** This part uses only pieces marked PROVED plus elementary facts:
+- `step1` produces `z` with `mk σ₁ * z = mk σ`.
+- `step3_r2_1` and `step3_r2_2` then give `z` the class `cmSign σ · cmSign σ₁ · ℓ^(n-i)`.
+- Each CM sign is `±1`, so two of `σ, σ', σ₁` share a sign.
+- Each of the three cases reduces to one fact, the local `have core`: two b-places whose ratio has class `+ℓ^k` with `0 < k < l₀` cannot both occur.
+
+**What is a guess.** `core` is exactly the board piece `step3_r2_3_r5_1`, which is NOT PROVED and so not usable. Proving it needs the definitions of `Parameters.IsSparse` and `l₀`, which are not in the supplied sources. Without them there is no contradiction: the hypotheses hold if the b-places are close together.
+
+The proof of `core` below assumes this shape for `IsSparse`:
+`∀ τ ∈ S, ∀ τ' ∈ S, ∀ ℓ, ℓ.Prime → ℓ ≤ L → ∀ i, 0 < i → i < l₀ s → ∃ m hm, ℓ.Coprime m ∧ placeClass hm (τ/τ') ≠ ℓ^i`.
+
+If the real definition is different, only the body of `core` needs changing.
+
+```lean4
+lemma notMem_bPlaces_of_short_arc_step3 {σ σ' σ₁ : D.E →+* ℂ} {a i n : ℕ}
+    {y y₁ : P.Φ D.towerExp}
+    (h_mem : NumberField.InfinitePlace.mk σ ∈ D.bPlaces)
+    (h_mem' : NumberField.InfinitePlace.mk σ' ∈ D.bPlaces)
+    (h_mem₁ : NumberField.InfinitePlace.mk σ₁ ∈ D.bPlaces)
+    (hy : NumberField.InfinitePlace.mk σ' * y = NumberField.InfinitePlace.mk σ)
+    (hy₁ : NumberField.InfinitePlace.mk σ' * y₁ = NumberField.InfinitePlace.mk σ₁)
+    (h_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y).val = (cmSign σ * cmSign σ' : ℤ) * ℓ ^ n)
+    (h_cls₁ : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm y₁).val = (cmSign σ₁ * cmSign σ' : ℤ) * ℓ ^ i)
+    (hℓ_le : ℓ ≤ D.k * D.t) (hi_pos : 0 < i) (hi_lt : i < n) (hn_lt : n < l₀ D.towerExp) :
+    False := by
+  -- Core sparseness fact (positive sign): ratio class `+ℓ ^ k`, `0 < k < l₀`, is impossible.
+  -- NOTE: this step relies on the (unseen) definition of `Parameters.IsSparse`.
+  have core : ∀ {τ τ' : D.E →+* ℂ} {w : P.Φ D.towerExp} {k : ℕ},
+      NumberField.InfinitePlace.mk τ ∈ D.bPlaces →
+      NumberField.InfinitePlace.mk τ' ∈ D.bPlaces →
+      NumberField.InfinitePlace.mk τ' * w = NumberField.InfinitePlace.mk τ →
+      (∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+        (P.placeClass hm w).val = (1 : ℤ) * ℓ ^ k) →
+      0 < k → k < l₀ D.towerExp → False := by
+    intro τ τ' w k hτ hτ' hw hcls hk hk'
+    have hwdiv : w = NumberField.InfinitePlace.mk τ / NumberField.InfinitePlace.mk τ' :=
+      eq_div_of_mul_eq' hw
+    have hsp := D.sparse
+    unfold Parameters.IsSparse at hsp
+    obtain ⟨m, hm, hcop, hne⟩ := hsp _ hτ _ hτ' ℓ hp.out hℓ_le k hk hk'
+    apply hne
+    rw [← hwdiv]
+    simpa using hcls m hm (Nat.Coprime.pow_left a hcop)
+  -- product of equal signs is `1`
+  have pos : ∀ {s s' : ℤˣ}, s = s' → ((s : ℤ) * (s' : ℤ)) = 1 := by
+    intro s s' h
+    subst h
+    rcases Int.units_eq_one_or s with h | h <;> simp [h]
+  -- the third ratio `z`
+  obtain ⟨z, hz⟩ := notMem_bPlaces_of_short_arc_step1 (D := D) σ σ₁
+  have hz_cls : ∀ (m : ℕ) (hm : m ∣ P.q₁ D.towerExp), (ℓ ^ a).Coprime m →
+      (P.placeClass hm z).val = (cmSign σ * cmSign σ₁ : ℤ) * ℓ ^ (n - i) := by
+    intro m hm hc
+    exact notMem_bPlaces_of_short_arc_step3_r2_2 (σ' := σ') m hm
+      (notMem_bPlaces_of_short_arc_step3_r2_1 hy hy₁ hz m hm)
+      (h_cls m hm hc) (h_cls₁ m hm hc) hi_lt.le
+  -- two of the three signs agree
+  have key : cmSign σ = cmSign σ' ∨ cmSign σ₁ = cmSign σ' ∨ cmSign σ = cmSign σ₁ := by
+    rcases Int.units_eq_one_or (cmSign σ) with hs | hs <;>
+    rcases Int.units_eq_one_or (cmSign σ') with hs' | hs' <;>
+    rcases Int.units_eq_one_or (cmSign σ₁) with hs₁ | hs₁ <;>
+    rw [hs, hs', hs₁] <;>
+    first
+      | exact Or.inl rfl
+      | exact Or.inr (Or.inl rfl)
+      | exact Or.inr (Or.inr rfl)
+  rcases key with hsg | hsg | hsg
+  · exact core h_mem h_mem' hy
+      (fun m hm hc => by rw [h_cls m hm hc, pos hsg]) (by omega) hn_lt
+  · exact core h_mem₁ h_mem' hy₁
+      (fun m hm hc => by rw [h_cls₁ m hm hc, pos hsg]) hi_pos (by omega)
+  · exact core h_mem h_mem₁ hz
+      (fun m hm hc => by rw [hz_cls m hm hc, pos hsg]) (by omega) (by omega)
+```
+
+If you send the source of `Parameters.IsSparse` and `l₀`, I can rewrite `core` to match them exactly.

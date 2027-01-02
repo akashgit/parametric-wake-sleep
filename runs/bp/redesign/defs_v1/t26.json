@@ -1,0 +1,83 @@
+{
+ "tid": 26,
+ "gap": "exists_negLogTheta_frobenius_congruence_step5",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.PrimeSevenModEight",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   91,
+   94,
+   263
+  ],
+  [
+   "New.PadicPlace",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   75,
+   78,
+   266
+  ],
+  [
+   "New.CMLattice",
+   "Lib/CM/Sigma/Basic.lean",
+   690,
+   713,
+   1387
+  ],
+  [
+   "New.chiK",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   56,
+   58,
+   294
+  ],
+  [
+   "New.CMLattice.integralSeriesRing",
+   "Lib/CM/FormalGroup/IntegralParameter.lean",
+   250,
+   254,
+   473
+  ],
+  [
+   "New.piPrime",
+   "Lib/CM/FormalGroup/PrimeNotation.lean",
+   48,
+   49,
+   231
+  ],
+  [
+   "New.taylorVia",
+   "Lib/CM/Sigma/Basic.lean",
+   672,
+   675,
+   270
+  ],
+  [
+   "New.CMLattice.\u03b8",
+   "Lib/CM/Sigma/Basic.lean",
+   736,
+   738,
+   281
+  ],
+  [
+   "New.primeNorm",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   423,
+   425,
+   276
+  ],
+  [
+   "New.CMLattice.negLogTheta",
+   "Lib/CM/Integrality/LogTheta.lean",
+   150,
+   152,
+   269
+  ]
+ ],
+ "skipped": [],
+ "chars": 4020,
+ "probe_ok": true
+}

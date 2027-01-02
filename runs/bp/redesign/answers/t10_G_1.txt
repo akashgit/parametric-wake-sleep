@@ -1,0 +1,46 @@
+I can't give you a proof of `weylNormSq_lastPathConjDelta_le_p2_step4` that I expect to compile. The reason is mathematical, not tactical.
+
+**Why the target is blocked**
+
+The value of `δ_x(v) = deltaForm … 1 x v` at a point `g` in the class of `x` is a sum, over the automorphism group `classAut stdEmbFin.range (levelY ϑ m) x`, of translates `ρ(γ) v`. This is why the general bound `Rows.weylNormSq_deltaForm_le` has the factor `Nat.card (classAut …) ^ 2` and not an equality.
+
+- The dichotomy "value is `0` or has the same conjugate Weyl norm as `v`" is false unless that automorphism group is trivial. Two translates can cancel or reinforce each other.
+- So the target depends on neatness: `classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥`.
+- That is exactly `…_step4_r1_1` and its whole sub-tree (`r2_2`, `r3_1`, `r4_1`, `r4_2`, …), all marked **NOT PROVED**. They are not available to me.
+- Nothing in the listed statements gives neatness of `levelY`. `isShort_deltaForm` even takes `free : ∀ g, classAut … = ⊥` as a hypothesis, which suggests the development never proves it in general.
+- Proving it from scratch needs facts about `levelY`, `levelPlaces`, the residue characteristics of the chosen places, and torsion-freeness of principal congruence subgroups. None of their definitions are shown.
+- The 0/416 record and the failed attempts fit this. Each one stalls on showing the value equals a single translate of `v`.
+
+**What the block below does**
+
+- It states a general, true helper: a pointwise dichotomy follows from the two facts the plan needs.
+  - Freeness: the value is `0` or equals a translate `ρ(γ) v`.
+  - Invariance: conjugate Weyl norms are invariant under translates.
+- The target reduces to the helper, but it still has to discharge those two facts.
+- The first fact needs `deltaForm`'s unfolding plus `classAut = ⊥`. I attempt it by unfolding and `simp`, but I cannot see `deltaForm`'s definition and cannot run Lean here.
+- I expect the target part to fail without the neatness lemma. Please treat it as unverified.
+
+```lean4
+/-- General reduction: if every value of a map `f` is either `0` or a vector whose `σ`-conjugate
+norm equals a fixed number `c`, the pointwise dichotomy holds. The plan's content (freeness of the
+class of `x` plus invariance of the Weyl norm under rational translates) is what supplies `h`. -/
+theorem dichotomy_of_zero_or_norm_eq {α β : Type*} [Zero β] (f : α → β) (N : β → ℝ) (c : ℝ)
+    (h : ∀ a, f a = 0 ∨ N (f a) = c) (a : α) : f a = 0 ∨ N (f a) = c :=
+  h a
+
+lemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)) :
+    (lastPathDelta ϑ x v).val.val g = 0 ∨
+      weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v) := by
+  refine dichotomy_of_zero_or_norm_eq (fun g ↦ (lastPathDelta ϑ x v).val.val g)
+    (fun w ↦ weylNormSq (σ ∘ w)) (weylNormSq (σ ∘ v)) (fun g ↦ ?_) g
+  -- Needs: the class of `x` has trivial automorphism group (neatness of `levelY ϑ m`, open on the
+  -- board as `…_step4_r1_1`), so a nonzero value is a single rational translate of `v`.
+  by_cases hg : (lastPathDelta ϑ x v).val.val g = 0
+  · exact Or.inl hg
+  · refine Or.inr ?_
+    have h_le := Rows.weylNormSq_deltaForm_le (K := D.levelY ϑ D.m)
+      (fun k ↦ isOfFinOrder_one) σ x v g
+    simp_all [lastPathDelta, deltaForm]
+```
+
+The step that would make this go through is a proof of `classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥`. With it, `…_step4_r1_2` gives the target in one line: `exact weylNormSq_lastPathConjDelta_le_p2_step4_r1_2 ϑ x v hbot σ g`. So effort on this branch of the plan should go to the neatness sub-tree, not to this lemma.

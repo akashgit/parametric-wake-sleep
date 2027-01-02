@@ -1,0 +1,374 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `apply_Phi_eq_Phi_placePerm`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma IsResolution.sum_smul_linearSeries [PadicPlace p] [Fintype n] {u : J → n → E} {m : J → ℕ}
+    (hu : IsResolution u m) (x : InfinitePlace E × n) {ν : J → valRingCp p}
+    {μ : J → InfinitePlace E × n → valRingCp p}
+    (hν : ∀ j : J, (ν j : ℂ_[p]) = ιₚ (Φ x.1 (u j x.2)))
+    (hμ : ∀ (j : J) (y : InfinitePlace E × n), (μ j y : ℂ_[p]) = daggerForms u j y) :
+    ∑ j : J, (m j * ν j) • linearSeries (μ j) = MvPowerSeries.X x
+
+lemma Space.jetSeries_mul_eq_rescale {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+    [DecidableEq n] {ε : n → ℤˣ} (V : Space E n ε) (a b : ℂ) (f : 𝒮 V) :
+    V.jetSeries (a * b) f =
+      rescale (fun _ : NumberField.InfinitePlace E × n ↦ a) (V.jetSeries b f)
+
+lemma IsResolution.sum_conj_mul [Fintype n] {u : J → n → E} {m : J → ℕ}
+    (hu : IsResolution u m) (z z' : InfinitePlace E × n → ℂ) :
+    ∑ j : J, m j * (conj (∑ x : InfinitePlace E × n, dagger (u j) x * z' x) *
+        ∑ y : InfinitePlace E × n, dagger (u j) y * z y) =
+      ∑ x : InfinitePlace E × n, conj (z' x) * z x
+
+lemma New.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] {Φ : Type*}
+    [Fintype Φ]
+    [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) {π : valRingCp p}
+    {root : ℕ → valRingCp p} (h_root : ∀ e : ℕ, root e ^ p ^ e = π)
+    (c : ℕ → Φ → CongruenceChoice) :
+    ‖π‖ ^ ∑ e ∈ S, ∑ σ : Φ, (c e σ).cost p e N (κ σ) (κ (pr e σ)) =
+      ∏ τ : Φ, ∏ h : Fin N,
+        ‖∏ i : S × Φ × PairingSide × Option (Fin h), congruenceModulus pr S root c τ h i‖ ^
+          κ τ h
+
+lemma New.exists_newDirection_dvd {p : ℕ} [Fact p.Prime] {Φ n : Type} [Fintype Φ] [DecidableEq Φ]
+    [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
+    (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
+    ∃ g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) (valRingCp p),
+      (∀ e ∈ S, ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
+        ¬IsExemptPair marked τ (pr e τ) h h' →
+          π ∣ ∑ a : n, newDirection g y τ h k a ^ p ^ e * newDirection g y (pr e τ) h' k' a) ∧
+      ‖(π : ℂ_[p])‖ ^ ∑ e ∈ S, ∑ τ : Φ, deductionTerm p κ N marked τ (pr e τ) e ≤
+        ∏ τ : Φ, ∏ h : Fin N, ‖((g τ h).det : ℂ_[p])‖ ^ κ τ h
+
+lemma New.exists_congruenceChoice_cost_eq_and_covers {Φ : Type*} [DecidableEq Φ] (p : ℕ)
+    (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) :
+    ∃ c : CongruenceChoice,
+      c.cost p e N (κ σ) (κ σ') = deductionTerm p κ N marked σ σ' e ∧
+      ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h'
+
+lemma IsIntegralAbove.exists_mul_eq {p : ℕ} [Fact p.Prime] {y : E} (hy : IsIntegralAbove p y) :
+    ∃ (N : ℕ) (α : 𝓞 E), p.Coprime N ∧ (N : E) * y = (α : E)
+
+lemma IsIntegralAbove.norm_conj_le_one [PadicPlace p] {y : E} (hy : IsIntegralAbove p y)
+    (τ : E →+* ℂ) : ‖ιₚ (conj (τ y))‖ ≤ 1
+
+lemma exists_rescale_theta_eq_mul_expSubst {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
+    (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) :
+    ∃ W : (valRingCp p)⟦X⟧, rescale ϖ (taylorVia ιₚ C.θ) =
+      seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • C.exponentSeries ϖ)
+
+lemma IsIntegralAbove.norm_le_one {y : E} (hy : IsIntegralAbove p y) (σ : E →+* ℂ_[p]) :
+    ‖σ y‖ ≤ 1
+
+theorem CMLattice.exists_exponent_tsum (hp : chiK d p ≠ 1) :
+    ∃ (ϖ : ℂ_[p]) (Ξ W : (valRingCp p)⟦X⟧) (l : ℕ → ℕ → valRingCp p),
+      ‖ϖ‖ = p ^ (-varpiValuation d p) ∧
+      constantCoeff Ξ = 0 ∧
+      rescale ϖ (taylorVia ιₚ C.θ) = seriesToCp W * expSubst ((ϖ ^ (p + 1) / p) • seriesToCp Ξ) ∧
+      PowerSeries.C (piPrimeInt d) ∣ Ξ - ∑' x : partnerExponents d p × ℕ,
+        l x.1 x.2 • (X ^ p ^ (x.1 : ℕ) * X) ^ p ^ x.2 ∧
+      (chiK d p = -1 → ∀ e : ℕ, Odd e → IsUnit (l e 0))
+
+lemma New.exists_det_dvd_prod_and_dvd_mulVec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
+    (t : Finset ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
+    ∃ g : Matrix (Fin m) (Fin m) (valRingCp p),
+      g.det ∣ ∏ i ∈ t, α i ∧ ∀ i ∈ t, ∀ k : Fin m, α i ∣ (g *ᵥ A i) k
+-/
+
+import Lib.ClassField.Places.ValuationSubrings
+import New.Reduction.Data.FieldsAndPlaces
+
+/-!
+# Different and prime decomposition of the CM field E = K(ζ)
+
+Let `K = ℚ(√-d) ⊆ ℂ` and `E = P.E s = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`.
+`star` is complex conjugation on `E`. This file computes the different of `E`, gives it a purely
+imaginary generator, and describes how the primes `p ∤ q₁ d` decompose in `E`. The infinite
+places `v` of `E` form a group isomorphic to `Gal(E/K)` and to `(ℤ/q₁)ˣ`, and `v • w` is the
+pullback of a finite place `w` along the automorphism `P.galOfPlace s v`. In the comments P'(ζ)
+stands for `New.Parameters.relDifferentGen`, the value at `ζ` of the derivative of the cyclotomic
+polynomial of order `q₁`; this letter P is not the parameters.
+
+## Main definitions and results
+
+* `New.Parameters.deltaE`, `New.Parameters.star_deltaE`,
+  `New.Parameters.differentIdeal_eq_span_deltaE`: the imaginary generator of the different of `E`.
+* `New.Parameters.smul_eq_iff_exists_frobElem_pow`: for a prime `p ∤ q₁ d` and `w` above `p`, the
+  place `v` sends `w` to `w` exactly when `(v, 1)` is a power of the Frobenius element
+  `New.Parameters.frobElem` in the monoid `P.Φ s × ℤ`, and to `w̄` exactly when `(v, -1)` is. For
+  such `p`, `New.Parameters.q_eq_pow_orderOf_frobElem` gives the norm of `w`.
+
+Notions from other files:
+* `New.Parameters`: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+  `d ≡ q₀/2 - 1 mod q₀`.
+* `New.Parameters.q₁`: the number `q₁ = 3 ^ c * 2 ^ s * q₀`, with `c = ⌊log₃ s⌋ + 5`.
+* `New.Parameters.Φ`: `P.Φ s` is the group of infinite places of `E`. It is distinct from the bare
+  `Φ` of the CM type of `E` (`New.CMType`): `Φ v : E →+* ℂ` is the embedding over `K` inducing `v`.
+-/
+
+noncomputable section
+
+namespace New.Parameters
+
+/-!
+## Action of automorphisms of ℂ over K on the infinite places of E
+
+An automorphism `σ` of `ℂ` over `K` permutes the embeddings `Φ v` of `E = P.E s` over `K`, which are
+indexed by the infinite places `v`.
+-/
+
+/-- For an automorphism `σ` of `ℂ` over `K`, the permutation of the infinite places of `E = P.E s`
+given by multiplication by the place of the embedding `σ ∘ Φ 1`. Here `Φ v : E →+* ℂ` is the
+embedding over `K` chosen at the place `v`, and the places carry the group structure of
+`Gal(E/K)` (that of `P.Φ s`). -/
+noncomputable def placePerm {P : Parameters} (s : ℕ) (σ : Gal(ℂ/K P)) :
+    Equiv.Perm (NumberField.InfinitePlace (P.E s)) :=
+  Equiv.mulLeft (NumberField.InfinitePlace.mk (RingHom.comp σ (Φ 1)) : P.Φ s)
+
+lemma placePerm_apply {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K)) (v : P.Φ s) :
+    placePerm s σ v = (NumberField.InfinitePlace.mk (RingHom.comp σ (Φ 1)) : P.Φ s) * v := rfl
+
+/-- The chosen embedding `Φ v` lies at the place `v`. -/
+lemma apply_Phi_eq_Phi_placePerm_step1 {P : Parameters} {s : ℕ} (v : P.Φ s) :
+    (NumberField.InfinitePlace.mk (Φ v) : P.Φ s) = v := by
+  sorry  -- PROVED
+
+/-- The chosen embedding `Φ v` is an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_step2 {P : Parameters} {s : ℕ} (v : P.Φ s) (k : P.K) :
+    Φ v (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k := by
+  sorry  -- PROVED
+
+/-- An embedding over `K` is the chosen embedding at its own place. -/
+lemma apply_Phi_eq_Phi_placePerm_step3 {P : Parameters} {s : ℕ} (ψ : P.E s →+* ℂ)
+    (hψ : ∀ k : P.K, ψ (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k) :
+    Φ (NumberField.InfinitePlace.mk ψ : P.Φ s) = ψ := by
+  sorry  -- PROVED
+
+/-- Composing with an automorphism of `ℂ` over `K` keeps an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_step4 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (v : P.Φ s) (k : P.K) :
+    (RingHom.comp σ (Φ v)) (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k := by
+  sorry  -- PROVED
+
+/-- The group law on places: the place of `σ ∘ Φ v` is `(place of σ ∘ Φ 1) * v`. -/
+lemma apply_Phi_eq_Phi_placePerm_step5 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (v : P.Φ s) :
+    (NumberField.InfinitePlace.mk (RingHom.comp σ (Φ v)) : P.Φ s)
+      = (NumberField.InfinitePlace.mk (RingHom.comp σ (Φ 1)) : P.Φ s) * v := by
+  sorry  -- NOT PROVED
+
+/-- `σ ∘ Φ v` is the chosen embedding at its own place. -/
+lemma apply_Phi_eq_Phi_placePerm_step6 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (v : P.Φ s) :
+    RingHom.comp σ (Φ v)
+      = Φ (NumberField.InfinitePlace.mk (RingHom.comp σ (Φ v)) : P.Φ s) := by
+  sorry  -- PROVED
+
+/-- The chosen embedding `Φ v` is an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step1 {P : Parameters} {s : ℕ} (v : P.Φ s) :
+    ∀ k : P.K, Φ v (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k := by
+  sorry  -- PROVED
+
+/-- The chosen embedding `Φ v` induces the place `v`. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step2 {P : Parameters} {s : ℕ} (v : P.Φ s) :
+    (NumberField.InfinitePlace.mk (Φ v) : P.Φ s) = v := by
+  sorry  -- PROVED
+
+/-- `K` is not fixed pointwise by complex conjugation (it is imaginary quadratic). -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step3 {P : Parameters} :
+    ∃ k : P.K, starRingEnd ℂ (algebraMap P.K ℂ k) ≠ algebraMap P.K ℂ k := by
+  sorry  -- PROVED
+
+/-- Two embeddings of `E` over `K` inducing the same place are equal. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step4 {P : Parameters} {s : ℕ} (ψ₁ ψ₂ : P.E s →+* ℂ)
+    (h₁ : ∀ k : P.K, ψ₁ (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k)
+    (h₂ : ∀ k : P.K, ψ₂ (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k)
+    (h : NumberField.InfinitePlace.mk ψ₁ = NumberField.InfinitePlace.mk ψ₂) :
+    ψ₁ = ψ₂ := by
+  sorry  -- PROVED
+
+/-- Composing `Φ v` with an automorphism of `ℂ` over `K` gives an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step5 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (v : P.Φ s) :
+    ∀ k : P.K, (RingHom.comp σ (Φ v)) (algebraMap P.K (P.E s) k) = algebraMap P.K ℂ k := by
+  sorry  -- PROVED
+
+/-- Since `E/K` is Galois, every chosen embedding factors through `Φ 1` by a `K`-endomorphism. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step6 {P : Parameters} {s : ℕ} (v : P.Φ s) :
+    ∃ τ : P.E s →ₐ[P.K] P.E s, ∀ x : P.E s, Φ v x = Φ 1 (τ x) := by
+  sorry  -- NOT PROVED
+
+/-- The group law on places, read through the factorisation `Φ v = Φ 1 ∘ τ`. -/
+lemma apply_Phi_eq_Phi_placePerm_p1_step7 {P : Parameters} {s : ℕ} (w v : P.Φ s)
+    (τ : P.E s →ₐ[P.K] P.E s) (hτ : ∀ x : P.E s, Φ v x = Φ 1 (τ x)) (x : P.E s) :
+    Φ (w * v) x = Φ w (τ x) := by
+  sorry  -- NOT PROVED
+
+/-- The chosen embedding `Φ w` restricts to the given embedding of `K` (equality of ring homs). -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step1 {P : Parameters} {s : ℕ}
+    (w : NumberField.InfinitePlace (P.E s)) :
+    (Φ w).comp (algebraMap P.K (P.E s)) = algebraMap P.K ℂ := by
+  sorry  -- PROVED
+
+/-- The chosen embedding `Φ w` induces the place `w`. -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step2 {P : Parameters} {s : ℕ}
+    (w : NumberField.InfinitePlace (P.E s)) :
+    NumberField.InfinitePlace.mk (Φ w) = w := by
+  sorry  -- PROVED
+
+/-- Post-composing with an automorphism of `ℂ` over `K` preserves being an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step3 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (φ : P.E s →+* ℂ) (hφ : φ.comp (algebraMap P.K (P.E s)) = algebraMap P.K ℂ) :
+    (RingHom.comp σ φ).comp (algebraMap P.K (P.E s)) = algebraMap P.K ℂ := by
+  sorry  -- PROVED
+
+/-- Complex conjugation does not fix the image of `K` (as `K` is imaginary quadratic). -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step4 {P : Parameters} :
+    (starRingEnd ℂ).comp (algebraMap P.K ℂ) ≠ algebraMap P.K ℂ := by
+  sorry  -- NOT PROVED
+
+/-- The complex conjugate of an embedding over `K` is never an embedding over `K`. -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step5 {P : Parameters} {s : ℕ}
+    (φ : P.E s →+* ℂ) (hφ : φ.comp (algebraMap P.K (P.E s)) = algebraMap P.K ℂ) :
+    (NumberField.ComplexEmbedding.conjugate φ).comp (algebraMap P.K (P.E s))
+      ≠ algebraMap P.K ℂ := by
+  sorry  -- PROVED
+
+/-- The place induced by `σ ∘ Φ v` is `placePerm s σ v`. -/
+lemma apply_Phi_eq_Phi_placePerm_p2_step6 {P : Parameters} {s : ℕ} (σ : Gal(ℂ/P.K))
+    (v : NumberField.InfinitePlace (P.E s)) :
+    NumberField.InfinitePlace.mk (RingHom.comp σ (Φ v)) = placePerm (P := P) s σ v := by
+  sorry  -- NOT PROVED
+
+/-- The place map `g ↦ place of Φ 1 ∘ g` is multiplicative on `K`-endomorphisms of `E`
+(the group law on places is transported from `Gal(E/K)`, which is abelian). -/
+lemma apply_Phi_eq_Phi_placePerm_route6_1 {P : Parameters} {s : ℕ}
+    (τ₁ τ₂ : P.E s →ₐ[P.K] P.E s) :
+    (NumberField.InfinitePlace.mk ((Φ (1 : P.Φ s)).comp
+        ((τ₁.comp τ₂ : P.E s →ₐ[P.K] P.E s) : P.E s →+* P.E s)) : P.Φ s)
+      = (NumberField.InfinitePlace.mk ((Φ (1 : P.Φ s)).comp (τ₁ : P.E s →+* P.E s)) : P.Φ s) *
+        (NumberField.InfinitePlace.mk ((Φ (1 : P.Φ s)).comp (τ₂ : P.E s →+* P.E s)) : P.Φ s) := by
+  sorry  -- NOT PROVED
+
+/-- The group law on places: the place of `Φ w ∘ τ` is `w * v` when `Φ v = Φ 1 ∘ τ`. -/
+lemma apply_Phi_eq_Phi_placePerm_route5_1 {P : Parameters} {s : ℕ} (w v : P.Φ s)
+    (τ : P.E s →ₐ[P.K] P.E s) (hτ : Φ v = (Φ (1 : P.Φ s)).comp (τ : P.E s →+* P.E s)) :
+    (NumberField.InfinitePlace.mk ((Φ w).comp (τ : P.E s →+* P.E s)) : P.Φ s) = w * v := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
+/-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
+`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
+The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the
+second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
+only the existence of admissible data (`New.eventually_exists_data`). -/
+@[local grind]
+structure New.Parameters where
+  /-- The modulus `q₀`. -/
+  q₀ : ℕ
+  /-- The prime `d` with `K = ℚ(√-d)`. -/
+  d : ℕ
+  /-- `q₀` is a multiple of `18480 = 16 · 3 · 5 · 7 · 11`. -/
+  dvd_q₀ : 18480 ∣ q₀
+  /-- `d` is prime. -/
+  d_prime : d.Prime
+  /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
+  q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
+
+-- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
+/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
+Gal(E/K) (`New.Parameters.galOfPlace`). -/
+protected abbrev Φ : Type := InfinitePlace (P.E s)
+
+-- New.Parameters.K: New/Reduction/Data/FieldsAndPlaces.lean, lines 170-171
+/-- The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. -/
+abbrev K : IntermediateField ℚ ℂ := QuadField P.d
+
+-- New.Parameters.E: New/Reduction/Data/FieldsAndPlaces.lean, lines 193-196
+/-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
+2^s q₀. -/
+def E : Type := CyclotomicField (P.q₁ s) P.K
+  deriving Field, Algebra P.K, NumberField
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.Parameters.instAlgebraSubtypeComplexMemIntermediateFieldRatKE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
+
+-- New.PlaceEmbedding: Lib/Adelic/Adeles/Basic.lean, lines 64-69
+/-- A choice, for each infinite place w of E, of a complex embedding Φ w of E that induces w. -/
+class PlaceEmbedding where
+  /-- For each infinite place w, a complex embedding of E. -/
+  Φ : InfinitePlace E → E →+* ℂ
+  /-- The embedding Φ w induces the place w. -/
+  mk_Φ (w : InfinitePlace E) : InfinitePlace.mk (Φ w) = w
+
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.Parameters.instCMTypeE: New/Reduction/Data/FieldsAndPlaces.lean, lines 298-302
+/-- The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with
+the automorphism `New.Parameters.galOfPlace` s v. -/
+instance : CMType (P.E s) where
+  Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).toRingHom
+  mk_Φ := (P.galOfPlace s).left_inv
+
+-- New.Parameters.instCommGroupΦ: New/Reduction/Data/FieldsAndPlaces.lean, lines 262-274
+/-- The infinite places of E form a commutative group. The law is transported from Gal(E/K) along
+the bijection that sends g to the place of a fixed embedding of E over K composed with g. -/
+instance : CommGroup (P.Φ s) :=
+  (Equiv.ofBijective (fun g : Gal(P.E s/P.K) ↦ InfinitePlace.mk (lift.comp g.toAlgHom).toRingHom)
+    (by
+      refine ⟨fun g g' h ↦ AlgEquiv.ext fun x ↦ ?_, fun w ↦ ?_⟩
+      · exact lift.injective (AlgHom.congr_fun (P.algHom_eq_of_mk_eq s h) x)
+      · -- All infinite places of `E` lie above the one infinite place of `K`, so they are
+        -- conjugate, and `g` sends the place of an embedding `φ` to that of `φ ∘ g⁻¹`.
+        obtain ⟨g, hg⟩ : ∃ g : Gal(P.E s/P.K),
+            g • InfinitePlace.mk (lift : P.E s →ₐ[P.K] ℂ).toRingHom = w :=
+          exists_smul_eq_of_comap_eq (k := P.K) (by subsingleton)
+        exact ⟨g⁻¹, hg⟩)).symm.commGroup
+```
+
+Progress report for `apply_Phi_eq_Phi_placePerm_route5_1`: 0/112 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h₁ : (NumberField.InfinitePlace.mk ((Φ w).comp (τ : P.E s →+* P.E s)) : P.Φ s) = w * v := by
+    sorry
+  sorry
+
+```
+Lean: banned/none
+A failed attempt:
+```lean4
+ by
+  have h_main : (NumberField.InfinitePlace.mk ((Φ w).comp (τ : P.E s →+* P.E s)) : P.Φ s) = w * v := by
+    have h1 : (NumberField.InfinitePlace.mk ((Φ w).comp (τ : P.E s →+* P.E s))) = (NumberField.InfinitePlace.mk ((Φ w).comp ((Φ (1 : P.Φ s)).comp (τ : P.E s →+* P.E s)))) := by
+      rw [hτ]
+      <;> simp [Function.comp]
+      <;> rfl
+    rw [h1]
+    have h2 : (NumberField.InfinitePlace.mk ((Φ w).comp ((Φ (1 : P.Φ s)).comp (τ : P.E s →+* P.E s)))) = (NumberField.InfinitePlace.mk (Φ w)) * (NumberField.InfinitePlace.mk ((Φ (1 : P.Φ s)))) * (NumberField.InfinitePlace.mk (τ : P.E s →+* P.E s)) := by
+      -- Use the multiplicative property of NumberField.InfinitePlace.mk
+      simp [NumberField.InfinitePlace.mk_comp, mul_assoc]
+    rw [h2]
+    have h3 : (NumberField.InfinitePlace.mk ((Φ (1 : P.Φ s)))) = 1 := by
+      -- Since Φ (1 : P.Φ s) is the identity, NumberField.InfinitePlace.mk (Φ (1 : P.Φ s)) = 1
+      simp [NumberField.InfinitePlace.mk_comp]
+    rw [h3]
+    simp [mul_one]
+ 
+```
+Lean: :118:124: error: Application type mismatch: The argument
+
+Prove the target lemma. Return the lemma with its complete proof in one Lean block.
+
+The target lemma is `apply_Phi_eq_Phi_placePerm_route5_1`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

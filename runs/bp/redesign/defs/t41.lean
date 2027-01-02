@@ -1,3 +1,29 @@
+-- New.FinPlace: Lib/Adelic/Adeles/Basic.lean, lines 90-91
+/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
+abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.FrobeniusDatum: Lib/GaloisRep/Main/Defs.lean, lines 189-204
+/-- A finite place w = `place` of E of prime norm, a valuation subring A = `valuationSubring` of Ω
+(a term of `ClosurePlace`) above w in the sense of `IsPlaceOver`, and a geometric Frobenius
+s = `frob` in Gal(Ω/E) at A. -/
+structure FrobeniusDatum where
+  /-- The finite place of `E`. -/
+  place : FinPlace E
+  /-- The valuation subring of `Ω`. -/
+  valuationSubring : ClosurePlace
+  /-- The element of the Galois group of `Ω` over `E`. -/
+  frob : Gal(Ω/E)
+  /-- The norm of the place is a prime number. -/
+  prime_q : place.q.Prime
+  /-- The valuation subring lies over the place. -/
+  isPlaceOver : IsPlaceOver valuationSubring place
+  /-- The inverse of the element is an arithmetic Frobenius at the valuation subring. -/
+  isFrob_inv : IsFrob valuationSubring place.q frob⁻¹
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -114,10 +140,6 @@ structure New.Data (P : Parameters) where
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
 
--- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
-/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
-@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
-
 -- New.Ω: Lib/ClassField/Places/GaloisDefs.lean, lines 38-41
 /-- The field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is algebraically
 closed and is algebraic over `ℚ`. -/
@@ -134,13 +156,3 @@ def Ω : Type := AlgebraicClosure ℚ
 /-- A number field K together with a chosen embedding into the fixed algebraic closure `New.Ω`
 of ℚ, given as an algebra structure. -/
 class EmbeddedNumberField (K : Type*) [Field K] extends NumberField K, Algebra K Ω
-
--- New.CMFieldWithRoot5040: Lib/GaloisRep/Main/SelmerModules.lean, lines 58-61
-/-- `E` is a CM number field with an embedding into the algebraic closure `Ω` of `ℚ`, and it
-contains a primitive root of unity of order `7! = 5040` (`New.HasPrimitiveRoot5040`). -/
-class CMFieldWithRoot5040 (E : Type*) [Field E] extends EmbeddedNumberField E,
-  NumberField.IsCMField E, HasPrimitiveRoot5040 E
-
--- New.FinPlace: Lib/Adelic/Adeles/Basic.lean, lines 90-91
-/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
-abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)

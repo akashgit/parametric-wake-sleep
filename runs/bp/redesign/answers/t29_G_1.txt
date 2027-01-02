@@ -1,0 +1,22 @@
+I couldn't compile this, so it is unverified. The helper lemma and the reduction step rely only on Mathlib and should be sound. The last step is uncertain: it has to unfold `realImage`/`realCoord`, whose definition wasn't provided. It tries several closing tactics in turn and may still fail there.
+
+```lean4
+/-- General helper: if `x = a * y` with `a ≠ 0`, then `x / a = y`. -/
+lemma div_eq_of_eq_mul_of_ne_zero_left {K : Type*} [Field K] {a x y : K} (ha : a ≠ 0)
+    (h : x = a * y) : x / a = y := by
+  rw [h, mul_div_cancel_left₀ _ ha]
+
+/-- The entry of `realImage γ` at `(τ, k)`, divided by the scale `areaScale`, is `Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) / (P.areaScale : ℂ) = Φ τ (γ k) := by
+  refine div_eq_of_eq_mul_of_ne_zero_left P.areaScale.ne_zero ?_
+  first
+    | rfl
+    | (simp [realImage, realCoord, areaScale]; done)
+    | (simp [realImage, realCoord, areaScale, mul_comm]; done)
+    | (unfold realImage realCoord; simp [areaScale]; done)
+    | (unfold realImage realCoord; norm_num [areaScale, mul_comm]; done)
+    | (simp [realImage, realCoord, areaScale]; ring_nf; done)
+    | (simp [realImage, realCoord, areaScale]; field_simp; done)
+```

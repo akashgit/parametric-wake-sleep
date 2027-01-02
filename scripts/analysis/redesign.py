@@ -77,9 +77,11 @@ def true_prefix(tid):
     head = orig.split(tk["stmt"])[0].rstrip() + "\n\n"; return head, tk
 
 
-def extend(th, rs, opts, seed):
-    """rs plus the pieces that become provable (by search-free options) once the gap `seed` is granted."""
+def extend(th, rs, opts, seed, extra=()):
+    """rs plus the pieces that become provable (by search-free options) once the gap `seed` (and the NOT PROVED pieces the answer itself
+    proves, `extra`) are granted."""
     r = dict(rs); r[seed] = ("hyp", None, []); old = -1
+    for n in extra: r[n] = ("answer", None, [])
     while old != len(r):
         old = len(r)
         for n in th.all_nodes():
@@ -253,11 +255,104 @@ def defs(tid, seed):
     return "\n".join(parts), meta
 
 
+# ---- definitions, version 2 (approved 2 Jan after the pilot; DEV-based; used from the prompt lock on): the non-instance constants
+# spelled in the gap's goal conclusion first (in order of appearance in the conclusion's text), then the outer types of its (non-instance)
+# hypotheses, then every other constant (implicit constants and instances); same module filter, same 8,000-character cap and fill rule.
+PROBE2 = r"""
+
+open Lean Elab Command Meta in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let n ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdent `@@GAP@@)
+  let some ci := env.find? n | throwError "DEFREF_MISSING"
+  let (tys, heads) ← liftTermElabM <| forallTelescope ci.type fun xs g => do
+    let mut ts : Array Expr := #[]
+    let mut hs : Array Expr := #[]
+    for x in xs do
+      let t ← instantiateMVars (← inferType x)
+      ts := ts.push t
+      if (← x.fvarId!.getDecl).binderInfo != .instImplicit then hs := hs.push t
+    return (ts.push (← instantiateMVars g), hs)
+  let canon : Name → Name := fun c0 => Id.run do
+    let mut c := c0
+    if let some info := env.getProjectionFnInfo? c then c := info.ctorName.getPrefix
+    if let some (.ctorInfo v) := env.find? c then c := v.induct
+    if isAuxRecursor env c || isNoConfusion env c then c := c.getPrefix
+    if let some (.recInfo _) := env.find? c then c := c.getPrefix
+    while c.isInternalDetail && !c.getPrefix.isAnonymous do c := c.getPrefix
+    return c
+  for t in heads do
+    if let some h := t.consumeMData.getAppFn.constName? then IO.println s!"DEFHEAD {canon h}"
+  let mut order : Array Name := #[]
+  for t in tys do
+    if let some h := t.consumeMData.getAppFn.constName? then order := order.push h
+  for t in tys do
+    order := order ++ t.getUsedConstants
+  let mut seen : NameSet := {}
+  for c0 in order do
+    let c := canon c0
+    if seen.contains c then continue
+    seen := seen.insert c
+    let inst := if (← liftTermElabM <| Lean.Meta.isInstance c) then 1 else 0
+    match env.getModuleIdxFor? c with
+    | none => if (env.find? c).isSome then IO.println s!"DEFC {c} - 0 0 {inst}"
+    | some idx =>
+      let m := env.header.moduleNames[idx.toNat]!
+      if m.getRoot == `Lib || m.getRoot == `New then
+        match ← findDeclarationRanges? c with
+        | some r => IO.println s!"DEFC {c} {m} {r.range.pos.line} {r.range.endPos.line} {inst}"
+        | none => IO.println s!"DEFC {c} {m} 0 0 {inst}"
+"""
+
+
+def conclusion(stmt):
+    """the text of a lemma statement after its binders (the first top-level `:` after the name), comments stripped."""
+    s = B.S.strip_comments(stmt); m = re.search(r"(?:theorem|lemma)\s+\S+", s); s = s[m.end():]; d = 0
+    for i, ch in enumerate(s):
+        if ch in "([{⟨⦃": d += 1
+        elif ch in ")]}⟩⦄": d -= 1
+        elif ch == ":" and d == 0 and s[i + 1:i + 2] != "=": return s[i + 1:]
+    return ""
+
+
+def defs2(tid, seed, out=None):
+    """-> (text, meta): version-2 order (see PROBE2). out: a saved probe output (re-use without Lean)."""
+    th, rs, opts = board(tid); head, tk = true_prefix(tid)
+    if out is None:
+        rc, out = lean(head + th.stmt(seed) + " := by\n  sorry\n" + PROBE2.replace("@@GAP@@", T.short(seed)))
+    else: rc = 0
+    C = [dict(name=a, mod=b, a=int(c), b=int(d), inst=e == "1") for a, b, c, d, e in re.findall(r"DEFC (\S+) (\S+) (\d+) (\d+) ([01])", out)]
+    heads = list(dict.fromkeys(re.findall(r"DEFHEAD (\S+)", out)))
+    concl = conclusion(th.stmt(seed)); errs = [m for m in messages(out) if m[2] == "error"]
+    def spelled(c):
+        last = c["name"].split(".")[-1]; m = re.search(r"(?<![\w'])" + re.escape(last) + r"(?![\w'])", concl)
+        return m.start() if m else None
+    g1 = sorted([c for c in C if not c["inst"] and spelled(c) is not None], key=spelled)
+    byname = {c["name"]: c for c in C}
+    g2 = [byname[h] for h in heads if h in byname and not byname[h]["inst"] and byname[h] not in g1]
+    g3 = [c for c in C if c not in g1 and c not in g2]
+    meta = dict(tid=tid, gap=seed, version=2, rc=rc, errors=[f"{l}: {t[:200]}" for l, c_, s_, t in errs][:5], conclusion=concl[:600],
+                local=[c["name"] for c in C if c["mod"] == "-"], norange=[c["name"] for c in C if c["mod"] != "-" and not c["a"]],
+                groups={c["name"]: (1 if c in g1 else 2 if c in g2 else 3) for c in C if c["mod"] != "-"}, refs=[], skipped=[])
+    parts = []; used = 0
+    for c in g1 + g2 + g3:
+        if c["mod"] == "-" or not c["a"]: continue
+        path = c["mod"].replace(".", "/") + ".lean"; L = open(os.path.join(B.GRH_LOCAL, path)).read().split("\n")
+        txt = f"-- {c['name']}: {path}, lines {c['a']}-{c['b']}\n" + "\n".join(L[c["a"] - 1:c["b"]]).rstrip() + "\n"
+        rec = [c["name"], path, c["a"], c["b"], len(txt), meta["groups"][c["name"]]]
+        if used + len(txt) + 1 <= DEFCAP: parts.append(txt); used += len(txt) + 1; meta["refs"].append(rec)
+        elif not parts: txt = txt[:DEFCAP]; parts.append(txt); used = DEFCAP; meta["refs"].append(rec + ["cut"])
+        else: meta["skipped"].append(rec)
+    meta["chars"] = used; meta["probe_ok"] = not errs and bool(C); meta["probe_out"] = "\n".join(l for l in out.split("\n") if "DEFC" in l or "DEFHEAD" in l)
+    return "\n".join(parts), meta
+
+
 # ---------------------------------------------------------------- prompts
 HEADER = """You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `{thm}`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target."""
 INSTR = {"D": "Prove the target lemma. Return the lemma with its complete proof in one Lean block.",
          "G": "First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block."}
-RULES = """The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block."""
+RULES_V1 = """The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block."""
+RULES = """The target lemma is `{n}`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block."""
 
 
 def prompt(tid, seed, defs_txt, arm):
@@ -306,19 +401,19 @@ def assemble(tid, seed, pid, blocks, connector=None):
     th, rs, opts = board(tid); head, tk = true_prefix(tid)
     root = F.decls_of(tk["stmt"] + " := by trivial")[0][0]
     order = th._closure(rs, [n for n in th.all_nodes() if n in rs])
-    r = extend(th, rs, opts, seed); p = th.P(pid); cl = th._closure(r, p["deps"]); assert seed in cl, (tid, seed, pid)
-    tail = [n for n in cl if n not in rs and n != seed]
+    pieces = [n for k, n, _ in blocks if k == "piece"]       # NOT PROVED board pieces the answer proves (version-2 rule)
+    r = extend(th, rs, opts, seed, pieces); p = th.P(pid); cl = th._closure(r, p["deps"]); assert seed in cl, (tid, seed, pid)
+    tail = [n for n in cl if n not in rs and n != seed and n not in pieces]
     blk = lambda rr, n: th.stmt(n) + " := " + rr[n][1].strip() + "\n\n"
     src = head + "".join(blk(rs, n) for n in order) + "section RedesignAnswer\n\n"
     ranges = []; known = set(th.all_nodes())
-    def add(kind, name, text):
+    def add(kind, name, text, stmt=None):
         nonlocal src
-        a = src.count("\n") + 1; src += text.rstrip() + "\n\n"; ranges.append(dict(kind=kind, name=name, a=a, b=src.count("\n") - 1))
-    tgt = None
+        a = src.count("\n") + 1; src += text.rstrip() + "\n\n"; ranges.append(dict(kind=kind, name=name, a=a, b=src.count("\n") - 1, stmt=stmt))
     for kind, name, text in blocks:
         if kind == "target":
-            tgt = text
-            if connector is None: add("target", seed, th.stmt(seed) + " :=" + text.rstrip())
+            if connector is None: add("target", seed, th.stmt(seed) + " :=" + text.rstrip(), th.stmt(seed))
+        elif kind == "piece": add("piece", name, th.stmt(name) + " :=" + text.rstrip(), th.stmt(name))
         else: add(kind, name, text)
     if connector is not None:
         add("target", seed, th.stmt(seed) + " := by\n  first\n" + "".join(f"  | exact {h}\n  | (apply {h} <;> (first | rfl | assumption))\n" for h in connector) +
@@ -328,7 +423,8 @@ def assemble(tid, seed, pid, blocks, connector=None):
     src += "".join(blk(r, n) for n in tail) + tk["stmt"] + " := " + p["asm"].strip() + "\n\n"
     helpers = [n for k, n, _ in blocks if k == "helper"]
     src += "".join(f"#print axioms {n}\n" for n in [root, seed] + helpers)
-    return src, dict(root=root, head=head, stmt=tk["stmt"], tstmt=th.stmt(seed), ranges=ranges, gap_start=gs, gap_end=ge, tail=tail, route=pid, helpers=helpers)
+    return src, dict(root=root, head=head, stmt=tk["stmt"], tstmt=th.stmt(seed), ranges=ranges, gap_start=gs, gap_end=ge, tail=tail, route=pid,
+                     helpers=helpers, pieces=pieces)
 
 
 def verdict(src, meta, rc, out):
@@ -389,8 +485,8 @@ def substitute(blocks, src, meta, out):
                 for c0, c1, rep in sorted(repl[l], reverse=True): s = s[:c0] + rep + s[c1:]
                 seg[l - g["a"]] = s
         t2 = "\n".join(seg)
-        if kind == "target":
-            assert t2.startswith(meta["tstmt"] + " :="); t2 = t2[len(meta["tstmt"]) + 3:]
+        if kind in ("target", "piece"):
+            assert t2.startswith(g["stmt"] + " :="); t2 = t2[len(g["stmt"]) + 3:]
         newb.append((kind, name, t2))
     return newb, notes
 
@@ -408,11 +504,19 @@ def score(tid, seed, routes, arm, text, tag=""):
                         label="helper present, no target proof parsed: post-study apprentice test only, never scored as a solve")
                    for n, t in info.get("orphan_helpers", [])]
         return dict(row, solved=False, gap_composable=False, why=info["err"], apprentice_only_helpers=len(orphans)), orphans
-    known = set(th.all_nodes()) | {T.short(n) for n in th.all_nodes()}
-    clash = [n for k, n, _ in blocks if k == "helper" and (n in known or T.short(n) in known)]
+    known = set(th.all_nodes()); short = {T.short(n): n for n in known}
     ans = "\n".join(t for _, _, t in blocks)
     if B.S.BANNED.search(B.S.strip_comments(ans)): return dict(row, solved=False, gap_composable=False, why="banned token in the answer"), []
-    if clash: return dict(row, solved=False, gap_composable=False, why=f"answer redeclares board pieces {clash[:3]}"), []
+    # a declaration named like a board piece (version-2 rule): a NOT PROVED piece the answer proves is kept under the board's unchanged
+    # statement with the answer's proof; a PROVED piece is dropped (its verified proof is already in the file)
+    b2 = []; row["pieces_proved"] = []; row["proved_pieces_dropped"] = []
+    for k, n, t in blocks:
+        if k == "helper" and T.short(n) in short:
+            m = short[T.short(n)]; sd = B.split_decl(t)
+            if m in rs or m == seed or not sd: row["proved_pieces_dropped"].append(m); continue
+            b2.append(("piece", m, sd[2])); row["pieces_proved"].append(dict(name=m, stmt_same=F.nz(sd[0] + sd[1]) == F.nz(th.stmt(m))))
+        else: b2.append((k, n, t))
+    blocks = b2
     runs = []; helper_rows = []; solved = False; composable = False; conn = None
     for pid in routes:
         src, meta = assemble(tid, seed, pid, blocks); rc, out = lean(src)
@@ -425,6 +529,10 @@ def score(tid, seed, routes, arm, text, tag=""):
         v = verdict(src, meta, rc, out); v["route"] = pid; v["search_substituted"] = notes
         if not helper_rows:
             for g in v["blocks"]:
+                if g["kind"] == "piece":
+                    helper_rows.append(dict(tid=tid, arm=arm, tag=tag, kind="board_piece", name=g["name"], statement=th.stmt(g["name"]),
+                                            proof=next(t for k, n, t in blocks if k == "piece" and n == g["name"]), lean_ok=g["ok"],
+                                            first_error=g["first_error"], route=pid))
                 if g["kind"] == "helper":
                     txt = next(t for k, n, t in blocks if k == "helper" and n == g["name"]); sd = B.split_decl(txt)
                     helper_rows.append(dict(tid=tid, arm=arm, tag=tag, name=g["name"], statement=(sd[0] + sd[1]).strip() if sd else txt[:2000],
@@ -619,13 +727,57 @@ def run(phase):
             open(af, "w").write(o)
             call = dict(tid=t, arm=arm, k=k, phase=phase, gap=r["gap"], prompt_sha256=sha(pr), defs_sha256=sha(open(os.path.join(OUT, f"defs/t{t}.lean")).read()),
                         cost=round(sum(u["cost"] for u in us), 4), ctx=sum(u["ctx"] for u in us), out=sum(u["out"] for u in us), billed_attempts=len(us),
-                        empty=not o.strip(), answer_file=os.path.relpath(af, OUT), wall_s=round(time.time() - t0, 1), t=time.strftime("%H:%M:%S"))
+                        empty=not o.strip(), answer_file=os.path.relpath(af, OUT), wall_s=round(time.time() - t0, 1), t=time.strftime("%H:%M:%S"),
+                        prompt_version=S.get("prompt_version", 1))
             W("calls.jsonl", call)
             print(f"  CALL t{t} {arm}{k}: ${call['cost']:.3f} out {call['out']} tok, tag total ${F.tag_spent():.2f}", flush=True)
         if (t, arm, k) not in scored: futs.append(sc.submit(score_one, t, arm, k, r, af, call))
     with cf.ThreadPoolExecutor(4) as ex: list(ex.map(call_one, J))
     for f in futs: f.result()
     sc.shutdown(); report()
+
+
+def apply_v2():
+    """the approved DEV-based prompt change (2 Jan 2027, after the pilot; identical for both arms; never tuned on confirmation outcomes):
+    (a) definitions version 2 (defs2: constants spelled in the goal conclusion first, then hypothesis types, then implicit constants and
+    instances; same cap), (b) RULES: a NOT PROVED piece may be used only if the answer also proves it (scorer: such a piece is kept under
+    the board's statement with the answer's proof). The pilot and the DEV first pairs keep their v1 prompts (prompts_v1/, defs_v1/)."""
+    import shutil
+    for d in ("defs", "prompts"):
+        if not os.path.exists(os.path.join(OUT, d + "_v1")): shutil.copytree(os.path.join(OUT, d), os.path.join(OUT, d + "_v1"))
+    P2 = json.load(open(os.path.join(OUT, "probe2_out.json"))); rows = json.load(open(os.path.join(OUT, "roots.json")))
+    S = spec(); P = {}; L = ["root  role         v1: kept/skipped chars | v2: kept/skipped chars | newly kept (group) | no longer kept"]
+    for r in rows:
+        t = r["tid"]; txt, meta = defs2(t, r["gap"], out=P2[str(t)]["out"]); assert meta["probe_ok"], t
+        m1 = json.load(open(os.path.join(OUT, f"defs_v1/t{t}.json")))
+        open(os.path.join(OUT, f"defs/t{t}.lean"), "w").write(txt); json.dump(meta, open(os.path.join(OUT, f"defs/t{t}.json"), "w"), indent=1)
+        for arm in "DG":
+            pr = prompt(t, r["gap"], txt, arm); open(os.path.join(OUT, f"prompts/t{t}_{arm}.txt"), "w").write(pr); P[f"t{t}_{arm}"] = dict(sha256=sha(pr), chars=len(pr))
+        k1 = {x[0] for x in m1["refs"]}; k2 = {x[0]: x[5] for x in meta["refs"]}
+        new = [f"{n.split('.')[-1]}({g})" for n, g in k2.items() if n not in k1]; gone = [n.split(".")[-1] for n in k1 if n not in k2]
+        L.append(f"t{t:<3d} {r['role']:11s}  {len(m1['refs']):3d}/{len(m1['skipped']):3d} {m1['chars']:5d} | {len(meta['refs']):3d}/{len(meta['skipped']):3d} "
+                 f"{meta['chars']:5d} | {', '.join(new) or '-'} | {', '.join(gone) or '-'}")
+    tot1 = sum(len(json.load(open(os.path.join(OUT, f"defs_v1/t{r['tid']}.json")))["skipped"]) for r in rows)
+    tot2 = sum(len(json.load(open(os.path.join(OUT, f"defs/t{r['tid']}.json")))["skipped"]) for r in rows)
+    chk = {}
+    for t, names in [(2, ["modKernel", "fourierDatum", "flipPoly"]), (43, ["IsRepOfType"])]:
+        for v in ("v1", "v2"):
+            m = json.load(open(os.path.join(OUT, f"defs{'_v1' if v == 'v1' else ''}/t{t}.json"))); kept = {x[0].split(".")[-1] for x in m["refs"]}
+            chk[f"t{t} {v}"] = {n: n in kept for n in names}
+    L.append(f"skipped declarations, all 29 roots: v1 {tot1}, v2 {tot2}; named checks: {json.dumps(chk)}")
+    open(os.path.join(OUT, "defs_v2_table.txt"), "w").write("\n".join(L) + "\n"); print("\n".join(L), flush=True)
+    S.setdefault("prompts_v1", S["prompts"]); S["prompts"] = P; S["prompts_locked"] = False; S["prompt_version"] = 2
+    S["prompt_change"] = dict(date=time.strftime("%Y-%m-%d %H:%M:%S"), approved="2 Jan 2027 by the user via the review, after the pilot",
+        reason="DEV/pilot answers: t43 D asked for the definition of IsRepOfType (left out by the v1 order, which let section-variable types fill "
+               "the cap); t2 D and G used a NOT PROVED piece; t10 D said its NOT PROVED pieces had to be proved first",
+        what="(a) definitions v2: non-instance constants spelled in the gap's goal conclusion first (order of appearance), then the outer types "
+             "of its non-instance hypotheses, then implicit constants and instances; same 8,000-character cap and fill rule (defs2, PROBE2). "
+             "(b) one line in both prompts and the scorer: a piece marked NOT PROVED may be used only if the answer also proves it in the same "
+             "block (statement unchanged); the whole root must still compile with verified facts plus the answer's own proofs",
+        scope="pilot and DEV first pairs keep v1 (development data, unchanged; prompts_v1/, defs_v1/); DEV second pairs, CONFIRMATION and the "
+              "exploratory roots use v2", table="defs_v2_table.txt", rules_v1=RULES_V1, rules=RULES)
+    S["files"]["redesign.py"] = sha(open(__file__).read())
+    json.dump(S, open(os.path.join(OUT, "spec.json"), "w"), indent=1, ensure_ascii=False); print("spec.json updated (prompt version 2, not yet locked)")
 
 
 gate_lock = threading.Lock()
@@ -641,7 +793,7 @@ def tag_total_max():
 
 def lock_prompts():
     S = spec(); S["prompts"] = {f"t{t}_{arm}": dict(sha256=sha(ptext(t, arm)), chars=len(ptext(t, arm))) for t in ROOTS for arm in "DG"}
-    S["prompts_locked"] = True; S["locked_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    S["prompts_locked"] = True; S["locked_at"] = time.strftime("%Y-%m-%d %H:%M:%S"); S["files"]["redesign.py"] = sha(open(__file__).read())
     json.dump(S, open(os.path.join(OUT, "spec.json"), "w"), indent=1, ensure_ascii=False); print("prompts locked")
 
 
@@ -694,4 +846,4 @@ def report():
 
 if __name__ == "__main__":
     m = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"freeze": freeze, "control": control, "lock": lock_prompts, "report": report}.get(m, lambda: run(sys.argv[2]))() if m != "run" else run(sys.argv[2])
+    {"freeze": freeze, "control": control, "lock": lock_prompts, "report": report, "v2": apply_v2}.get(m, lambda: run(sys.argv[2]))() if m != "run" else run(sys.argv[2])

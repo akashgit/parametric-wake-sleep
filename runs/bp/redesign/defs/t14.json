@@ -1,301 +1,388 @@
 {
  "tid": 14,
  "gap": "apply_eq_zero_of_areMatched_p1_step4",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2200 T : Matrix b b E, T\u1d34 = -T \u2192\n      IsPrimitiveMatrix O (((invDifferentIdele E)\u207b\u00b9.val \u2022 T.map toAdele).map (componentsAt \ud835\udd20)) \u2192\n      \u2200 g \u2208 Gf.trivialOn m \ud835\udd20.ramifiedPlaces,\n        D.centreCoeff T (\ud835\udc9f (stdColDatum \ud835\udd20.semilocalChar (adaptedFrame \ud835\udd20.readsAt D).dualL)) (1, g) =\n          0",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMType": 3,
+  "New.WeilData": 3,
+  "New.Exchange.SplitTameChar": 2,
+  "New.Space": 2,
+  "New.Exchange.IsEquivariantLift": 2,
+  "New.Space.Splitting": 2,
+  "New.Exchange.IsBaseAdapted": 3,
+  "New.Exchange.IsAutFunction": 2,
+  "New.IsPrimitiveMatrix": 1,
+  "New.Gf": 1,
+  "New.LocProd": 3,
+  "New.G": 3,
+  "New.FinPlace": 3,
+  "New.LocField": 3,
+  "New.stdColDatum": 1,
+  "New.instSemilocalFieldLocProd": 3,
+  "New.Exchange.SplitTameChar.semilocalChar": 1,
+  "New.Exchange.IntegralFrame": 3,
+  "New.Exchange.adaptedFrame": 1,
+  "New.evalPlaces": 3,
+  "New.Exchange.SplitTameChar.readsAt": 1,
+  "New.\ud835\udd38": 3,
+  "New.\ud835\udd38f": 3,
+  "New.intGL": 3,
+  "New.\u00d4": 3,
+  "New.U": 3,
+  "New.instStarRing\ud835\udd38f": 3,
+  "New.Space.Splitting.centreCoeff": 1,
+  "New.GInf": 3,
+  "New.USign": 3,
+  "New.instGroupGf": 3,
+  "New.Space.Splitting.radicalElement": 3,
+  "New.Space.Splitting.levi": 3,
+  "New.WeilData.scaleIdele": 3,
+  "New.Exchange.RepresentedBy": 3,
+  "New.toAdele": 1,
+  "New.isIntegral_rat": 3,
+  "New.SemilocalField": 3,
+  "New.Exchange.invDifferentIdele": 1,
+  "New.Exchange.componentsAt": 1,
+  "New.Gf.trivialOn": 1
+ },
  "refs": [
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.WeilData",
-   "Lib/Weil/Construction/WeilData.lean",
-   69,
-   89,
-   1319
-  ],
-  [
-   "New.Exchange.SplitTameChar",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   208,
-   228,
-   1314
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.Exchange.IsEquivariantLift",
-   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
-   189,
-   214,
-   2095
-  ],
-  [
-   "New.Space.Splitting",
-   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
-   287,
-   309,
-   1182
-  ],
-  [
-   "New.Exchange.IsBaseAdapted",
-   "Lib/Weil/MixedModel/AdaptedSplitting.lean",
-   88,
-   96,
-   809
-  ],
-  [
-   "New.Exchange.IsAutFunction",
-   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
-   63,
-   66,
-   329
-  ]
- ],
- "skipped": [
   [
    "New.IsPrimitiveMatrix",
    "Lib/Adelic/Witt/WittTheorem.lean",
    70,
    71,
-   257
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.LocProd",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   431,
-   432,
-   182
-  ],
-  [
-   "New.G",
-   "Lib/Adelic/Unitary/Defs.lean",
-   236,
-   238,
-   220
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
-  ],
-  [
-   "New.LocField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   114,
-   115,
-   162
-  ],
-  [
-   "New.stdColDatum",
-   "Lib/SiegelWeil/Tower/LineGaussSums.lean",
-   73,
-   75,
-   340
-  ],
-  [
-   "New.instSemilocalFieldLocProd",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   436,
-   462,
-   1883
-  ],
-  [
-   "New.Exchange.SplitTameChar.semilocalChar",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   348,
-   351,
-   384
-  ],
-  [
-   "New.Exchange.IntegralFrame",
-   "Lib/Weil/TameGaussSum.lean",
-   106,
-   127,
-   1310
-  ],
-  [
-   "New.Exchange.adaptedFrame",
-   "Lib/Weil/MixedModel/Slices.lean",
-   452,
-   480,
-   2214
-  ],
-  [
-   "New.evalPlaces",
-   "Lib/Adelic/Adeles/SemilocalProducts.lean",
-   97,
-   100,
-   274
-  ],
-  [
-   "New.Exchange.SplitTameChar.readsAt",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   282,
-   288,
-   601
-  ],
-  [
-   "New.\ud835\udd38",
-   "Lib/Adelic/Adeles/Basic.lean",
-   98,
-   100,
-   250
-  ],
-  [
-   "New.\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   93,
-   94,
-   155
-  ],
-  [
-   "New.intGL",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   205,
-   208,
-   335
-  ],
-  [
-   "New.\u00d4",
-   "Lib/Adelic/Adeles/Basic.lean",
-   178,
-   179,
-   220
-  ],
-  [
-   "New.U",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   300,
-   306,
-   374
-  ],
-  [
-   "New.instStarRing\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   800,
-   803,
-   264
-  ],
-  [
-   "New.Space.Splitting.centreCoeff",
-   "Lib/Adelic/Witt/IwasawaDecomposition.lean",
-   418,
-   422,
-   466
-  ],
-  [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
-  ],
-  [
-   "New.USign",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   308,
-   309,
-   208
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
-  ],
-  [
-   "New.Space.Splitting.radicalElement",
-   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
-   668,
-   684,
-   1227
-  ],
-  [
-   "New.Space.Splitting.levi",
-   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
-   609,
-   624,
-   1106
-  ],
-  [
-   "New.WeilData.scaleIdele",
-   "Lib/Weil/Construction/WeilData.lean",
-   97,
-   104,
-   413
-  ],
-  [
-   "New.Exchange.RepresentedBy",
-   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
-   223,
-   226,
-   404
-  ],
-  [
-   "New.toAdele",
-   "Lib/Adelic/Adeles/Basic.lean",
-   104,
-   107,
-   315
-  ],
-  [
-   "New.isIntegral_rat",
-   "Lib/Adelic/Adeles/Basic.lean",
-   86,
-   88,
-   273
-  ],
-  [
-   "New.SemilocalField",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   345,
-   368,
-   1315
+   257,
+   1
   ],
   [
    "New.Exchange.invDifferentIdele",
    "Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean",
    183,
    185,
-   367
+   367,
+   1
+  ],
+  [
+   "New.toAdele",
+   "Lib/Adelic/Adeles/Basic.lean",
+   104,
+   107,
+   315,
+   1
   ],
   [
    "New.Exchange.componentsAt",
    "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
    180,
    182,
-   373
+   373,
+   1
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   1
   ],
   [
    "New.Gf.trivialOn",
    "Lib/Adelic/Unitary/Defs.lean",
    355,
    357,
-   269
+   269,
+   1
+  ],
+  [
+   "New.Space.Splitting.centreCoeff",
+   "Lib/Adelic/Witt/IwasawaDecomposition.lean",
+   418,
+   422,
+   466,
+   1
+  ],
+  [
+   "New.stdColDatum",
+   "Lib/SiegelWeil/Tower/LineGaussSums.lean",
+   73,
+   75,
+   340,
+   1
+  ],
+  [
+   "New.Exchange.SplitTameChar.semilocalChar",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   348,
+   351,
+   384,
+   1
+  ],
+  [
+   "New.Exchange.adaptedFrame",
+   "Lib/Weil/MixedModel/Slices.lean",
+   452,
+   480,
+   2214,
+   1
+  ],
+  [
+   "New.Exchange.SplitTameChar.readsAt",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   282,
+   288,
+   601,
+   1
+  ],
+  [
+   "New.Exchange.SplitTameChar",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   208,
+   228,
+   1314,
+   2
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
   ]
  ],
- "chars": 7953,
- "probe_ok": true
+ "skipped": [
+  [
+   "New.Exchange.IsEquivariantLift",
+   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
+   189,
+   214,
+   2095,
+   2
+  ],
+  [
+   "New.Space.Splitting",
+   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
+   287,
+   309,
+   1182,
+   2
+  ],
+  [
+   "New.Exchange.IsAutFunction",
+   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
+   63,
+   66,
+   329,
+   2
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319,
+   3
+  ],
+  [
+   "New.Exchange.IsBaseAdapted",
+   "Lib/Weil/MixedModel/AdaptedSplitting.lean",
+   88,
+   96,
+   809,
+   3
+  ],
+  [
+   "New.LocProd",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   431,
+   432,
+   182,
+   3
+  ],
+  [
+   "New.G",
+   "Lib/Adelic/Unitary/Defs.lean",
+   236,
+   238,
+   220,
+   3
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   3
+  ],
+  [
+   "New.LocField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   114,
+   115,
+   162,
+   3
+  ],
+  [
+   "New.instSemilocalFieldLocProd",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   436,
+   462,
+   1883,
+   3
+  ],
+  [
+   "New.Exchange.IntegralFrame",
+   "Lib/Weil/TameGaussSum.lean",
+   106,
+   127,
+   1310,
+   3
+  ],
+  [
+   "New.evalPlaces",
+   "Lib/Adelic/Adeles/SemilocalProducts.lean",
+   97,
+   100,
+   274,
+   3
+  ],
+  [
+   "New.\ud835\udd38",
+   "Lib/Adelic/Adeles/Basic.lean",
+   98,
+   100,
+   250,
+   3
+  ],
+  [
+   "New.\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   93,
+   94,
+   155,
+   3
+  ],
+  [
+   "New.intGL",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   205,
+   208,
+   335,
+   3
+  ],
+  [
+   "New.\u00d4",
+   "Lib/Adelic/Adeles/Basic.lean",
+   178,
+   179,
+   220,
+   3
+  ],
+  [
+   "New.U",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   300,
+   306,
+   374,
+   3
+  ],
+  [
+   "New.instStarRing\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   800,
+   803,
+   264,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
+  ],
+  [
+   "New.Space.Splitting.radicalElement",
+   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
+   668,
+   684,
+   1227,
+   3
+  ],
+  [
+   "New.Space.Splitting.levi",
+   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
+   609,
+   624,
+   1106,
+   3
+  ],
+  [
+   "New.WeilData.scaleIdele",
+   "Lib/Weil/Construction/WeilData.lean",
+   97,
+   104,
+   413,
+   3
+  ],
+  [
+   "New.Exchange.RepresentedBy",
+   "Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
+   223,
+   226,
+   404,
+   3
+  ],
+  [
+   "New.isIntegral_rat",
+   "Lib/Adelic/Adeles/Basic.lean",
+   86,
+   88,
+   273,
+   3
+  ],
+  [
+   "New.SemilocalField",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   345,
+   368,
+   1315,
+   3
+  ]
+ ],
+ "chars": 7875,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Exchange.SplitTameChar\nDEFHEAD New.Space\nDEFHEAD New.Space\nDEFHEAD New.Space\nDEFHEAD Submodule\nDEFHEAD LinearMap\nDEFHEAD New.Exchange.IsEquivariantLift\nDEFHEAD New.Space.Splitting\nDEFHEAD New.Space.Splitting\nDEFHEAD New.Space\nDEFHEAD Membership\nDEFHEAD New.Exchange.IsAutFunction\nDEFHEAD Matrix\nDEFHEAD Eq\nDEFHEAD New.IsPrimitiveMatrix\nDEFHEAD New.Gf\nDEFHEAD Membership\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.WeilData Lib.Weil.Construction.WeilData 69 89 0\nDEFC New.Exchange.SplitTameChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 208 228 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.Exchange.IsEquivariantLift Lib.SiegelWeil.SingularForms.CentreCoefficients 189 214 0\nDEFC New.Space.Splitting Lib.Weil.MixedModel.IsotropicSplitting 287 309 0\nDEFC New.Exchange.IsBaseAdapted Lib.Weil.MixedModel.AdaptedSplitting 88 96 0\nDEFC New.Exchange.IsAutFunction Lib.SiegelWeil.SingularForms.CentreCoefficients 63 66 0\nDEFC New.IsPrimitiveMatrix Lib.Adelic.Witt.WittTheorem 70 71 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.LocProd Lib.Adelic.Adeles.LocalFactors 431 432 0\nDEFC New.G Lib.Adelic.Unitary.Defs 236 238 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.LocField Lib.Adelic.Adeles.Basic 114 115 0\nDEFC New.stdColDatum Lib.SiegelWeil.Tower.LineGaussSums 73 75 0\nDEFC New.instSemilocalFieldLocProd Lib.Adelic.Adeles.LocalFactors 436 462 1\nDEFC New.Exchange.SplitTameChar.semilocalChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 348 351 0\nDEFC New.Exchange.IntegralFrame Lib.Weil.TameGaussSum 106 127 0\nDEFC New.Exchange.adaptedFrame Lib.Weil.MixedModel.Slices 452 480 0\nDEFC New.evalPlaces Lib.Adelic.Adeles.SemilocalProducts 97 100 0\nDEFC New.Exchange.SplitTameChar.readsAt Lib.ClassField.HeckeCharacter.SplitTameCharacters 282 288 0\nDEFC New.\ud835\udd38 Lib.Adelic.Adeles.Basic 98 100 0\nDEFC New.\ud835\udd38f Lib.Adelic.Adeles.Basic 93 94 0\nDEFC New.intGL Lib.General.Groups.CongruenceSubgroups 205 208 0\nDEFC New.\u00d4 Lib.Adelic.Adeles.Basic 178 179 0\nDEFC New.U Lib.General.Groups.CongruenceSubgroups 300 306 0\nDEFC New.instStarRing\ud835\udd38f Lib.Adelic.Adeles.Basic 800 803 1\nDEFC New.Space.Splitting.centreCoeff Lib.Adelic.Witt.IwasawaDecomposition 418 422 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.USign Lib.General.Groups.CongruenceSubgroups 308 309 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.Space.Splitting.radicalElement Lib.Weil.MixedModel.IsotropicSplitting 668 684 0\nDEFC New.Space.Splitting.levi Lib.Weil.MixedModel.IsotropicSplitting 609 624 0\nDEFC New.WeilData.scaleIdele Lib.Weil.Construction.WeilData 97 104 0\nDEFC New.Exchange.RepresentedBy Lib.SiegelWeil.SingularForms.CentreCoefficients 223 226 0\nDEFC New.toAdele Lib.Adelic.Adeles.Basic 104 107 0\nDEFC New.isIntegral_rat Lib.Adelic.Adeles.Basic 86 88 1\nDEFC New.SemilocalField Lib.Adelic.Adeles.LocalFactors 345 368 0\nDEFC New.Exchange.invDifferentIdele Lib.SiegelWeil.SingularForms.UnimodularCoefficients 183 185 0\nDEFC New.Exchange.componentsAt Lib.SiegelWeil.SingularForms.CentreCoefficients 180 182 0\nDEFC New.Gf.trivialOn Lib.Adelic.Unitary.Defs 355 357 0"
 }

@@ -1,0 +1,65 @@
+I couldn't produce a complete, checkable proof of `exists_conj_modKernel_leftPair_eq_p2_step6`. The block below **does not meet your constraint that NOT PROVED pieces are unavailable.** I have not compiled it.
+
+**Why a full proof wasn't possible.** The real content is the reversal identity for the theta kernel with point data, which is what `…_step6_r2_3` states. Proving it needs the definitions of `modKernel`, `fourierDatum`, `flipPoly` and `reversalScalar`, and none of those are in what you gave me. The same goes for the two expansion-in-point-data facts (`…_r2_1` and `…_r2_2`). All three are marked NOT PROVED.
+
+**What the block does contain:**
+
+- **Helper `conj_eq_mul_of_pointData_expansions`.** This is a self-contained, general lemma that doesn't depend on the development. Suppose a kernel `K` is linear in its datum, a second kernel `K'` composed with a datum transform `F` is conjugate-linear, and the identity `conj (K δ_ξ) = c · K' (F δ_ξ)` holds on point data. Then it holds for every datum.
+- **The target, derived from the helper.** It uses `…_step6_r2_1`, `…_step6_r2_2` and `…_step6_r2_3`. So it will only check once those three are proved, or if your checker accepts them as earlier declarations.
+
+If you can send the definition of `modKernel`, I can try `…_r2_1` and `…_r2_2` directly. They probably reduce to unfolding and `Finset.sum` manipulation. `…_r2_3` is the genuinely hard piece.
+
+```lean4
+/-- A kernel that is linear in its datum, together with a second kernel composed with a datum
+transform that is conjugate-linear, satisfy `conj (K Ψ) = c * K' (F Ψ)` for every datum `Ψ`
+as soon as this holds for the point data `Pi.single ξ 1`. -/
+lemma conj_eq_mul_of_pointData_expansions {ι ι' : Type*} [Fintype ι] [DecidableEq ι]
+    (K : (ι → ℂ) → ℂ) (K' : (ι' → ℂ) → ℂ) (F : (ι → ℂ) → (ι' → ℂ)) (c : ℂ) (Ψ : ι → ℂ)
+    (hK : K Ψ = ∑ ξ, Ψ ξ * K (Pi.single ξ 1))
+    (hK' : K' (F Ψ) = ∑ ξ, conj (Ψ ξ) * K' (F (Pi.single ξ 1)))
+    (h_pt : ∀ ξ, conj (K (Pi.single ξ 1)) = c * K' (F (Pi.single ξ 1))) :
+    conj (K Ψ) = c * K' (F Ψ) := by
+  rw [hK, hK', map_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun ξ _ ↦ ?_
+  rw [map_mul, h_pt]
+  ring
+
+lemma exists_conj_modKernel_leftPair_eq_p2_step6 {P : Parameters} (D : Data P) (i n : ℕ) :
+    ∃ k : ℕ, ∀ ϑ : D.MFoldTwist, ∃ u : Circle,
+      ∀ (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
+          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (triangleModulus false ϑ) Ψ Φ g h) =
+          ((u : ℂ) * ((Real.sqrt (card (triangleModulus false ϑ).ResidueRing : ℝ) : ℂ) ^ k)⁻¹) *
+            modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+            (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+            (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
+              (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+                (g * (1, D.reversalScalar false ϑ n)) := by
+  obtain ⟨k, hk⟩ := exists_conj_modKernel_leftPair_eq_p2_step6_r2_3 D i n
+  refine ⟨k, fun ϑ ↦ ?_⟩
+  obtain ⟨u, hu⟩ := hk ϑ
+  refine ⟨u, fun Ψ Φ g h ↦ ?_⟩
+  exact conj_eq_mul_of_pointData_expansions
+    (fun Ψ' : D.EdgeDatum false ϑ n (n + 1) ↦
+      modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (triangleModulus false ϑ) Ψ' Φ g h)
+    (fun Ψ' ↦
+      modKernel (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
+        (D.leftPairChar false ϑ i (D.GridIndex false 0 n)) (triangleModulus false ϑ)
+        Ψ' (flipPoly (D.gridSigns false (i + 1) 0 n)
+          (D.gridSigns false i 0 (n + 1)) (Φ.map conj)) h
+            (g * (1, D.reversalScalar false ϑ n)))
+    (fun Ψ' : D.EdgeDatum false ϑ n (n + 1) ↦ D.fourierDatum false ϑ Ψ')
+    _ Ψ
+    (exists_conj_modKernel_leftPair_eq_p2_step6_r2_1 D i n ϑ Ψ Φ g h)
+    (exists_conj_modKernel_leftPair_eq_p2_step6_r2_2 D i n ϑ Ψ Φ h _)
+    (fun ξ ↦ hu ξ Φ g h)
+```

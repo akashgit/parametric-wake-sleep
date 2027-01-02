@@ -1137,6 +1137,48 @@ lemma lastPathKernel_omega_lastPathEdgeDatum_step3 {g : NodeFamily ϑ} {z : Bool
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.vacuumDatum: Lib/Weil/DualPair/KernelLaws.lean, lines 74-78
+/-- The datum on Hom(S, T) with the function Ψ on matrices modulo 𝔪 at the places dividing 𝔪 and the
+vacuum at the other finite places, as an element of the finite part of the space of data. -/
+def vacuumDatum (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) : (S.hom T).finitePart :=
+  ⟨(S.hom T).schrodingerOp 𝔪.places (𝔪.liftFn (Ψ ∘ vecToMatrix)) (vacElem (S.hom T)),
+    schrodingerOp_mem_finitePart ..⟩
+
+-- New.stdSpace: Lib/Adelic/Unitary/Defs.lean, lines 547-553
+/-- The definite space I_n with J = 1 and x = 1, the hermitian form given by the sum of the norms
+of the coordinates. -/
+@[simps]
+def stdSpace : Space E n 1 where
+  J := 1
+  x := 1
+  gram_point := by simp [stdForm, ← Pi.one_def, Prod.mk_one_one]
+
+-- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
+/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
+@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
+
+-- New.Data.gridModulus: New/Determinant/AuxiliaryForms/PathData.lean, lines 65-67
+/-- The modulus `ϖ^{natB} Q` of the twist `ϑ`: the product of the chosen places to the power
+`D.natB`, times the product of the places of `ϑ`. -/
+abbrev gridModulus : Modulus D.E := D.twistModulus ϑ D.natB
+
+-- New.Data.tupleAction: New/Determinant/AuxiliaryForms/PathData.lean, lines 519-522
+/-- The action of a family `g` of invertible matrices at the nodes on tuples: the matrix at the edge
+from `p` to `q` becomes `(g q)⁻¹ * S (p, q) * g p`. -/
+def tupleAction (g : NodeFamily ϑ) (S : EdgeTuple ϑ) : EdgeTuple ϑ :=
+  fun e : GridNode × GridNode ↦ ((g e.2)⁻¹).val * S e * (g e.1).val
+
+-- New.Data.rowEdge: New/Determinant/AuxiliaryForms/PathData.lean, lines 655-657
+/-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
+or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`. -/
+abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
+
+-- New.Data.edgeCharProd: New/Determinant/AuxiliaryForms/PathData.lean, lines 524-527
+/-- The factor in the action on functions of the matrices of the edges `w`: the product over the
+edges from `p` to `q` of the characters `New.Data.edgeChar` at `det (g q) / det (g p)`. -/
+def edgeCharProd (g : NodeFamily ϑ) (w : Finset (GridNode × GridNode)) : ℂ :=
+  ∏ e ∈ w, (edgeChar ϑ e).toUnitHom ((g e.2).det / (g e.1).det)
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -1252,52 +1294,6 @@ structure New.Data (P : Parameters) where
   piN : 𝓞 (P.E towerExp)
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
-
--- New.Data.MFoldTwist: New/Reduction/Data/LevelAndTwists.lean, lines 370-374
-/-- An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and
-1 ≤ n ≤ m. -/
-structure MFoldTwist extends D.Twist where
-  /-- For `1 ≤ n ≤ m` the `n`-th power of the tame part is non-trivial at every place of `Q`. -/
-  pow_ne_one : ∀ n ∈ D.LiftIndex, ∀ w ∈ Q, tamePart w ^ n ≠ 1
-
--- New.Data.NodeFamily: New/Determinant/AuxiliaryForms/PathData.lean, lines 480-481
-/-- An invertible matrix modulo `𝔪` for each node. -/
-abbrev NodeFamily : Type := ∀ p : GridNode, GL (D.NodeIndex p) (gridModulus ϑ).ResidueRing
-
--- New.Data.EdgeTuple: New/Determinant/AuxiliaryForms/PathData.lean, lines 475-478
-/-- A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist
-`ϑ`. -/
-abbrev EdgeTuple : Type :=
-  ∀ e : GridNode × GridNode, Matrix (D.NodeIndex e.2) (D.NodeIndex e.1) (gridModulus ϑ).ResidueRing
-
--- New.Gf: Lib/Adelic/Unitary/Defs.lean, lines 183-187
-/-- The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1. -/
-@[instance_reducible]
-def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
-  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
-  CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
-
--- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
-/-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/
-@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
-
--- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
-  deriving Field, Algebra P.K, NumberField
-
--- New.Data.instNumberFieldE: New/Reduction/Data/AdmissibleData.lean, lines 181-181
-@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
-
--- New.Data.instFintypeGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
-  deriving Fintype, DecidableEq
-
--- New.Data.instDecidableEqGridIndex: New/UpperBound/Objects/Parameters.lean, lines 55-55
-  deriving Fintype, DecidableEq
-
--- New.Data.instIsCMFieldE: New/Reduction/Data/AdmissibleData.lean, lines 181-181
-@[reducible] def E : Type := P.E D.towerExp deriving NumberField, CharZero, IsCMField
-
--- New.instGroupGf: Lib/Adelic/Unitary/Defs.lean, lines 186-186
-  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
 ```
 
 Progress report for `lastPathKernel_omega_lastPathEdgeDatum_step3`: 0/320 prover attempts passed so far.
@@ -1360,4 +1356,4 @@ by
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `lastPathKernel_omega_lastPathEdgeDatum_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `lastPathKernel_omega_lastPathEdgeDatum_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

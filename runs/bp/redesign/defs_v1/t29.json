@@ -1,0 +1,71 @@
+{
+ "tid": 29,
+ "gap": "resolutionLinearForm_realImage_p2_step2",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Parameters.areaScale"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Parameters.E",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   193,
+   196,
+   273
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128
+  ],
+  [
+   "New.realImage",
+   "Lib/Weil/Construction/ThetaJets.lean",
+   170,
+   172,
+   318
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364
+  ],
+  [
+   "New.Parameters.instWeilDataE",
+   "New/Derivatives/Field/WeilData.lean",
+   418,
+   429,
+   753
+  ],
+  [
+   "New.PlaceEmbedding",
+   "Lib/Adelic/Adeles/Basic.lean",
+   64,
+   69,
+   389
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319
+  ]
+ ],
+ "skipped": [],
+ "chars": 3479,
+ "probe_ok": true
+}

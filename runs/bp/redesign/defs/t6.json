@@ -1,90 +1,117 @@
 {
  "tid": 6,
  "gap": "neg_mem_flipSpace_Gamma_iff_step2",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    h \u2208 (flipSpace U).\u0393 \u2194 h \u2208 U.neg.\u0393",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMType": 3,
+  "New.WeilData": 3,
+  "New.Space": 2,
+  "New.G": 2,
+  "New.GInf": 3,
+  "New.Gf": 3,
+  "New.USign": 3,
+  "New.instGroupGf": 3,
+  "New.Space.\u0393": 1,
+  "New.Seesaw.flipSpace": 1,
+  "New.Space.neg": 1
+ },
  "refs": [
   [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.WeilData",
-   "Lib/Weil/Construction/WeilData.lean",
-   69,
-   89,
-   1319
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.G",
-   "Lib/Adelic/Unitary/Defs.lean",
-   236,
-   238,
-   220
-  ],
-  [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.USign",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   308,
-   309,
-   208
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
+   "New.Seesaw.flipSpace",
+   "Lib/Weil/DualPair/Flip.lean",
+   172,
+   184,
+   806,
+   1
   ],
   [
    "New.Space.\u0393",
    "Lib/Adelic/Unitary/Defs.lean",
    520,
    522,
-   206
-  ],
-  [
-   "New.Seesaw.flipSpace",
-   "Lib/Weil/DualPair/Flip.lean",
-   172,
-   184,
-   806
+   206,
+   1
   ],
   [
    "New.Space.neg",
    "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
    555,
    565,
-   690
+   690,
+   1
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
+  ],
+  [
+   "New.G",
+   "Lib/Adelic/Unitary/Defs.lean",
+   236,
+   238,
+   220,
+   2
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
   ]
  ],
  "skipped": [],
  "chars": 5200,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Space\nDEFHEAD New.G\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.WeilData Lib.Weil.Construction.WeilData 69 89 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.G Lib.Adelic.Unitary.Defs 236 238 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.USign Lib.General.Groups.CongruenceSubgroups 308 309 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.Space.\u0393 Lib.Adelic.Unitary.Defs 520 522 0\nDEFC New.Seesaw.flipSpace Lib.Weil.DualPair.Flip 172 184 0\nDEFC New.Space.neg Lib.Adelic.Unitary.ComponentsAndBlockSums 555 565 0"
 }

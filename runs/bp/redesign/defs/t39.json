@@ -1,85 +1,110 @@
 {
  "tid": 39,
  "gap": "tamePart_eq_one_of_isChosen_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u03d1.tamePart v = 1",
  "local": [
   "New.Selmer.placesAboveM"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.TameChar": 2,
+  "New.FinPlace": 2,
+  "New.Data.IsChosen": 2,
+  "New.Data.E": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.ResField": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.instFieldResField": 3
+ },
  "refs": [
   [
    "New.Parameters",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    58,
    74,
-   927
+   927,
+   2
   ],
   [
    "New.Data",
    "New/Reduction/Data/AdmissibleData.lean",
    71,
    165,
-   4616
+   4616,
+   2
   ],
   [
    "New.Data.TameChar",
    "New/Reduction/Data/LevelAndTwists.lean",
    257,
    274,
-   1051
+   1051,
+   2
   ],
   [
    "New.FinPlace",
    "Lib/Adelic/Adeles/Basic.lean",
    90,
    91,
-   204
+   204,
+   2
   ],
   [
    "New.Data.IsChosen",
    "New/Derivatives/Field/ChosenPlaces.lean",
    66,
    68,
-   256
+   256,
+   2
   ],
   [
    "New.Data.E",
    "New/Reduction/Data/AdmissibleData.lean",
    180,
    181,
-   234
+   234,
+   3
   ],
   [
    "New.Parameters.instFieldE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    196,
    196,
-   128
+   128,
+   3
   ],
   [
    "New.ResField",
    "Lib/Adelic/Adeles/Basic.lean",
    125,
    128,
-   251
+   251,
+   3
   ],
   [
    "New.Data.instNumberFieldE",
    "New/Reduction/Data/AdmissibleData.lean",
    181,
    181,
-   170
+   170,
+   3
   ],
   [
    "New.instFieldResField",
    "Lib/Adelic/Adeles/Basic.lean",
    128,
    128,
-   102
+   102,
+   3
   ]
  ],
  "skipped": [],
  "chars": 7949,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.Data.TameChar\nDEFHEAD New.FinPlace\nDEFHEAD New.Data.IsChosen\nDEFHEAD Membership\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.TameChar New.Reduction.Data.LevelAndTwists 257 274 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.Data.IsChosen New.Derivatives.Field.ChosenPlaces 66 68 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Selmer.placesAboveM - 0 0 0\nDEFC New.ResField Lib.Adelic.Adeles.Basic 125 128 0\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.instFieldResField Lib.Adelic.Adeles.Basic 128 128 1"
 }

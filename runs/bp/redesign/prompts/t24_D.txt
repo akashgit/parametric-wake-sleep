@@ -528,6 +528,14 @@ lemma pderiv_mem_multiSeriesRing_p1_step3 [PrimeSevenModEight d]
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.CMLattice.multiSeriesRing: Lib/CM/Integrality/LogTheta.lean, lines 501-506
+/-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
+linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
+`ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
+noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
+  ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
+    (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range
+
 -- New.CMLattice: Lib/CM/Sigma/Basic.lean, lines 690-713
 /-- A lattice `Λ` with a point `t` of order two modulo `Λ`, scaled so that `℘''(t) = 2`, and a
 square root `a₁` of `12 ℘(t)`. If `d ≠ 0`, then moreover `Λ` is stable under the ring of integers of
@@ -565,14 +573,6 @@ class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
 class PrimeSevenModEight extends Fact d.Prime where
   /-- `d ≡ 7` modulo `8`. -/
   mod_eight : d % 8 = 7
-
--- New.CMLattice.multiSeriesRing: Lib/CM/Integrality/LogTheta.lean, lines 501-506
-/-- The ring `𝒪[[y(μ_i z)]]` of integral power series in the series `y(μ_i z)`, for a family of
-linear forms `μ_i` and `y = translatedY`: the image of the series over `valRingCp p`, mapped into
-`ℂ_[p]` by `seriesToCp`, under the substitution of the `y(μ_i z)`. -/
-noncomputable def multiSeriesRing (μ : I → X → ℂ_[p]) : Subring (MvPowerSeries X ℂ_[p]) :=
-  ((substAlgHom (a := (taylorVia ιₚ C.translatedY).subst ∘ linearSeries ∘ μ)
-    (C.hasSubst_translatedY_subst μ)).toRingHom.comp (seriesToCp (p := p))).range
 ```
 
 Progress report for `pderiv_mem_multiSeriesRing_p1_step3`: 0/32 prover attempts passed so far.
@@ -621,4 +621,4 @@ by
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `pderiv_mem_multiSeriesRing_p1_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `pderiv_mem_multiSeriesRing_p1_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

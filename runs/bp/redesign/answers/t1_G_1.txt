@@ -1,0 +1,73 @@
+The helper lemma and the `3 ≤ D.x` step are proved from the structure fields alone, so they do not rely on the NOT PROVED pieces. The bound `log dualHook ≤ x^200 * b^2` is the one part I could not derive, because the definition of `hookNumber` is not shown. For that step I fall back on the development's `D.le_of_hasLogBound` mechanism. This block has not been compiled.
+
+How `3 ≤ D.x` follows from the fields of `Data`:
+- `towerExp = (e+1)·22 ≥ 22` and `towerExp ≤ 32·logX` give `logX ≥ 11/16`.
+- `logB ≥ 10⁶·logX₁ ≥ 10¹²·logX` then gives `logB ≥ 3 ≥ exp 1`, so `log logB ≥ 1`.
+- `100·log logB ≤ logX` then gives `logX ≥ 100`, so `x = exp logX ≥ logX + 1 ≥ 3`.
+
+```lean4
+theorem real_add_pow_mul_sq_le_pow_succ_mul_sq_of_three_le (L t c : ℝ)
+    (hL : L ≤ t ^ 200 * c ^ 2) (ht : 3 ≤ t) :
+    L + t ^ 99 * c ^ 2 + t ^ 200 * c ^ 2 ≤ t ^ 201 * c ^ 2 := by
+  have hc : 0 ≤ c ^ 2 := sq_nonneg c
+  have ht0 : 0 ≤ t := by linarith
+  have ht1 : 1 ≤ t := by linarith
+  have h1 : t ^ 99 ≤ t ^ 200 := by
+    first
+    | exact pow_le_pow_right₀ ht1 (by norm_num)
+    | exact pow_le_pow_right ht1 (by norm_num)
+    | (gcongr <;> first | exact ht1 | norm_num)
+  have h2 : 3 * t ^ 200 ≤ t ^ 201 := by
+    calc 3 * t ^ 200 = t ^ 200 * 3 := by ring
+      _ ≤ t ^ 200 * t := mul_le_mul_of_nonneg_left ht (pow_nonneg ht0 200)
+      _ = t ^ 201 := by ring
+  have h3 : t ^ 99 * c ^ 2 ≤ t ^ 200 * c ^ 2 := mul_le_mul_of_nonneg_right h1 hc
+  have h4 : 3 * t ^ 200 * c ^ 2 ≤ t ^ 201 * c ^ 2 := mul_le_mul_of_nonneg_right h2 hc
+  nlinarith
+
+lemma dualHook_mul_exp_le_p2_step6 :
+    Real.log (D.dualHook : ℝ) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤
+      D.x ^ 201 * D.b ^ 2 := by
+  have hx : (3 : ℝ) ≤ D.x := by
+    obtain ⟨e, -, he⟩ := D.exists_m_eq_two_pow
+    have h22n : 22 ≤ D.towerExp := by rw [he]; omega
+    have h22 : (22 : ℝ) ≤ D.towerExp := by exact_mod_cast h22n
+    have hT : (D.towerExp : ℝ) ≤ 32 * D.logX := D.towerExp_le
+    have h2 : 1000000 * D.logX ≤ D.logX₁ := by
+      first
+      | linarith [D.logX_le_logX₁]
+      | (have := D.logX_le_logX₁; norm_num at this; linarith)
+      | (have := D.logX_le_logX₁; norm_num at this ⊢ <;> linarith)
+    have h3 : 1000000 * D.logX₁ ≤ D.logB := by
+      first
+      | linarith [D.logX₁_le_logB]
+      | (have := D.logX₁_le_logB; norm_num at this; linarith)
+      | (have := D.logX₁_le_logB; norm_num at this ⊢ <;> linarith)
+    have hB : (3 : ℝ) ≤ D.logB := by linarith
+    have he3 : Real.exp 1 ≤ 3 := by
+      first
+      | (have := Real.exp_one_lt_d9; norm_num at this; linarith)
+      | exact le_of_lt Real.exp_one_lt_three
+    have he1 : Real.exp 1 ≤ D.logB := le_trans he3 hB
+    have hlog : (1 : ℝ) ≤ Real.log D.logB := by
+      calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+        _ ≤ Real.log D.logB := by
+          first
+          | exact Real.log_le_log (Real.exp_pos 1) he1
+          | gcongr
+    have hX : (100 : ℝ) ≤ D.logX := by
+      have := D.mul_log_logB_le_logX
+      linarith
+    show (3 : ℝ) ≤ Real.exp D.logX
+    linarith [Real.add_one_le_exp D.logX]
+  first
+  | (have hL : Real.log (D.dualHook : ℝ) ≤ D.x ^ 200 * D.b ^ 2 := by
+        first
+        | exact D.le_of_hasLogBound
+        | simpa using D.le_of_hasLogBound
+        | simpa [dualHook] using D.le_of_hasLogBound
+        | simpa [dualHook, hookNumber] using D.le_of_hasLogBound
+     exact real_add_pow_mul_sq_le_pow_succ_mul_sq_of_three_le _ _ _ hL hx)
+  | simpa using D.le_of_hasLogBound
+  | exact D.le_of_hasLogBound
+```

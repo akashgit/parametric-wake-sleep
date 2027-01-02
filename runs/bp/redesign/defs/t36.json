@@ -1,165 +1,212 @@
 {
  "tid": 36,
  "gap": "normalizingAvatar_eq_of_isFrob_inv_p1_step2",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    (normalizingAvatar (\u2113 := \u2113) O s\u207b\u00b9 : PadicAlgCl \u2113) =\n      (\u03b9\u2113 (O.charW.frobValue r w) ^ d : PadicAlgCl \u2113)",
  "local": [
   "New.Selmer.AbsGal",
   "New.Selmer.instCMFieldWithRoot5040E__stdin",
   "New.Selmer.normalizingAvatar"
  ],
  "norange": [],
+ "groups": {
+  "New.ThePrime": 3,
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.PadicIso": 3,
+  "New.DescentPair": 2,
+  "New.FinPlace": 2,
+  "New.ClosurePlace": 2,
+  "New.IsPlaceOver": 2,
+  "New.IsFrob": 2,
+  "New.Data.E": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.\u03a9": 3,
+  "New.instField\u03a9": 3,
+  "New.EmbeddedNumberField": 3,
+  "New.CMFieldWithRoot5040": 3,
+  "New.FinPlace.q": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.AutChar.frobValue": 1,
+  "New.Parameters.instWeilDataE": 3,
+  "New.DescentPair.charW": 1
+ },
  "refs": [
   [
-   "New.ThePrime",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   58,
-   59,
-   212
-  ],
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
-  [
-   "New.PadicIso",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   68,
-   71,
-   311
-  ],
-  [
-   "New.DescentPair",
+   "New.DescentPair.charW",
    "New/UpperBound/Objects/AuxiliaryPair.lean",
-   169,
-   199,
-   1844
-  ]
- ],
- "skipped": [
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
-  ],
-  [
-   "New.ClosurePlace",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   45,
-   46,
-   201
-  ],
-  [
-   "New.IsPlaceOver",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   116,
-   118,
-   344
-  ],
-  [
-   "New.IsFrob",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   110,
-   114,
-   454
-  ],
-  [
-   "New.Data.E",
-   "New/Reduction/Data/AdmissibleData.lean",
-   180,
-   181,
-   234
-  ],
-  [
-   "New.Parameters.instFieldE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   196,
-   196,
-   128
-  ],
-  [
-   "New.Parameters.instCMTypeE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   298,
-   302,
-   364
-  ],
-  [
-   "New.\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   38,
-   41,
-   268
-  ],
-  [
-   "New.instField\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   41,
-   41,
-   110
-  ],
-  [
-   "New.EmbeddedNumberField",
-   "Lib/ClassField/Places/DecompositionCompletion.lean",
-   290,
-   292,
-   312
-  ],
-  [
-   "New.CMFieldWithRoot5040",
-   "Lib/GaloisRep/Main/SelmerModules.lean",
-   58,
-   61,
-   390
-  ],
-  [
-   "New.FinPlace.q",
-   "Lib/Adelic/Adeles/Basic.lean",
-   130,
-   131,
-   194
-  ],
-  [
-   "New.Data.instNumberFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   170
+   329,
+   332,
+   376,
+   1
   ],
   [
    "New.AutChar.frobValue",
    "Lib/Weil/Unramified/HeckeTransfer.lean",
    53,
    58,
-   494
+   494,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   2
+  ],
+  [
+   "New.ClosurePlace",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   45,
+   46,
+   201,
+   2
+  ],
+  [
+   "New.IsPlaceOver",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   116,
+   118,
+   344,
+   2
+  ],
+  [
+   "New.IsFrob",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   110,
+   114,
+   454,
+   2
+  ],
+  [
+   "New.ThePrime",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   58,
+   59,
+   212,
+   3
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128,
+   3
+  ]
+ ],
+ "skipped": [
+  [
+   "New.DescentPair",
+   "New/UpperBound/Objects/AuxiliaryPair.lean",
+   169,
+   199,
+   1844,
+   2
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311,
+   3
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234,
+   3
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364,
+   3
+  ],
+  [
+   "New.\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   38,
+   41,
+   268,
+   3
+  ],
+  [
+   "New.instField\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   41,
+   41,
+   110,
+   3
+  ],
+  [
+   "New.EmbeddedNumberField",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   290,
+   292,
+   312,
+   3
+  ],
+  [
+   "New.CMFieldWithRoot5040",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   58,
+   61,
+   390,
+   3
+  ],
+  [
+   "New.FinPlace.q",
+   "Lib/Adelic/Adeles/Basic.lean",
+   130,
+   131,
+   194,
+   3
+  ],
+  [
+   "New.Data.instNumberFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   170,
+   3
   ],
   [
    "New.Parameters.instWeilDataE",
    "New/Derivatives/Field/WeilData.lean",
    418,
    429,
-   753
-  ],
-  [
-   "New.DescentPair.charW",
-   "New/UpperBound/Objects/AuxiliaryPair.lean",
-   329,
-   332,
-   376
+   753,
+   3
   ]
  ],
- "chars": 7915,
- "probe_ok": true
+ "chars": 7966,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.DescentPair\nDEFHEAD New.FinPlace\nDEFHEAD New.ClosurePlace\nDEFHEAD New.IsPlaceOver\nDEFHEAD Not\nDEFHEAD Nat\nDEFHEAD New.Selmer.AbsGal\nDEFHEAD New.IsFrob\nDEFC New.ThePrime Lib.General.Algebra.AdicCompletion 58 59 0\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.PadicIso Lib.General.Algebra.AdicCompletion 68 71 0\nDEFC New.DescentPair New.UpperBound.Objects.AuxiliaryPair 169 199 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.ClosurePlace Lib.ClassField.Places.GaloisDefs 45 46 0\nDEFC New.IsPlaceOver Lib.ClassField.Places.GaloisDefs 116 118 0\nDEFC New.Selmer.AbsGal - 0 0 0\nDEFC New.IsFrob Lib.ClassField.Places.GaloisDefs 110 114 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.\u03a9 Lib.ClassField.Places.GaloisDefs 38 41 0\nDEFC New.instField\u03a9 Lib.ClassField.Places.GaloisDefs 41 41 1\nDEFC New.EmbeddedNumberField Lib.ClassField.Places.DecompositionCompletion 290 292 0\nDEFC New.CMFieldWithRoot5040 Lib.GaloisRep.Main.SelmerModules 58 61 0\nDEFC New.Selmer.instCMFieldWithRoot5040E__stdin - 0 0 1\nDEFC New.FinPlace.q Lib.Adelic.Adeles.Basic 130 131 0\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.Selmer.normalizingAvatar - 0 0 0\nDEFC New.AutChar.frobValue Lib.Weil.Unramified.HeckeTransfer 53 58 0\nDEFC New.Parameters.instWeilDataE New.Derivatives.Field.WeilData 418 429 1\nDEFC New.DescentPair.charW New.UpperBound.Objects.AuxiliaryPair 329 332 0"
 }

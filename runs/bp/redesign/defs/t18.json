@@ -1,41 +1,54 @@
 {
  "tid": 18,
  "gap": "gridSpace_subdiag_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2203 \u03c4 : D.GridIndex true j (j + 1) \u2243 D.GridIndex false (j + 1) j,\n      D.gridSigns false 0 (j + 1) j \u2218 \u03c4.symm.symm = D.gridSigns true 0 j (j + 1)",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.GridIndex": 1,
+  "New.Data.gridSigns": 1
+ },
  "refs": [
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
   [
    "New.Data.GridIndex",
    "New/UpperBound/Objects/Parameters.lean",
    49,
    55,
-   517
+   517,
+   1
   ],
   [
    "New.Data.gridSigns",
    "New/UpperBound/Objects/Parameters.lean",
    85,
    90,
-   473
+   473,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
   ]
  ],
  "skipped": [],
  "chars": 6537,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD Nat\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.GridIndex New.UpperBound.Objects.Parameters 49 55 0\nDEFC New.Data.gridSigns New.UpperBound.Objects.Parameters 85 90 0"
 }

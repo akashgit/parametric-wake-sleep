@@ -1,3 +1,20 @@
+-- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
+/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
+and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
+blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
+protected def GridIndex (j : ℕ) : Type :=
+  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
+    (Fin (D.t - z.toNat)) j
+  deriving Fintype, DecidableEq
+
+-- New.Data.gridSigns: New/UpperBound/Objects/Parameters.lean, lines 85-90
+/-- The signs at the node `(i, j)` with offset `o`; the grids are the case `o = 0`, the triangles
+the case `i = 0`. The base index with number `n` has the sign `entrySign o j (n + 1 - k)`, and the
+added blocks have the sign `+1`. -/
+def gridSigns (j : ℕ) (x : D.GridIndex z i j) : ℤˣ :=
+  (D.gridBlockEquiv x).elim
+    (Sum.elim (fun n : Fin (D.r + z.toNat) ↦ entrySign o j (n.val + 1 - D.k)) 1) 1
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -113,20 +130,3 @@ structure New.Data (P : Parameters) where
   piN : 𝓞 (P.E towerExp)
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
-
--- New.Data.GridIndex: New/UpperBound/Objects/Parameters.lean, lines 49-55
-/-- The index set of the node `(i, j)`. For `z = false` (grid `Y`) it is `D.RowIndex` with `i`
-and then `j` blocks of length `t`. For `z = true` (grid `Ỹ`) it is `D.RowIndex ⊕ Unit` with `i`
-blocks of length `t + 1` and `j` blocks of length `t - 1`. -/
-protected def GridIndex (j : ℕ) : Type :=
-  BlockIndex (BlockIndex (BlockIndex D.RowIndex Unit z.toNat) (Fin (D.t + z.toNat)) i)
-    (Fin (D.t - z.toNat)) j
-  deriving Fintype, DecidableEq
-
--- New.Data.gridSigns: New/UpperBound/Objects/Parameters.lean, lines 85-90
-/-- The signs at the node `(i, j)` with offset `o`; the grids are the case `o = 0`, the triangles
-the case `i = 0`. The base index with number `n` has the sign `entrySign o j (n + 1 - k)`, and the
-added blocks have the sign `+1`. -/
-def gridSigns (j : ℕ) (x : D.GridIndex z i j) : ℤˣ :=
-  (D.gridBlockEquiv x).elim
-    (Sum.elim (fun n : Fin (D.r + z.toNat) ↦ entrySign o j (n.val + 1 - D.k)) 1) 1

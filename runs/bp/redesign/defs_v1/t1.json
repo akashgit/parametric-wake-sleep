@@ -1,0 +1,43 @@
+{
+ "tid": 1,
+ "gap": "dualHook_mul_exp_le_p2_step6",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Data.dualHook"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616
+  ],
+  [
+   "New.Data.x",
+   "New/Reduction/Data/AdmissibleData.lean",
+   171,
+   172,
+   154
+  ],
+  [
+   "New.Data.b",
+   "New/Reduction/Data/AdmissibleData.lean",
+   177,
+   178,
+   155
+  ]
+ ],
+ "skipped": [],
+ "chars": 5856,
+ "probe_ok": true
+}

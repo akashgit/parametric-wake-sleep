@@ -1,0 +1,90 @@
+{
+ "tid": 11,
+ "gap": "modTransposedLift_eq_sum_p1_step2",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578
+  ],
+  [
+   "New.Modulus",
+   "Lib/Weil/DualPair/Defs.lean",
+   205,
+   213,
+   496
+  ],
+  [
+   "New.Space.Form",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   228,
+   232,
+   262
+  ],
+  [
+   "New.AutChar",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   72,
+   74,
+   296
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298
+  ],
+  [
+   "New.Modulus.ResidueRing",
+   "Lib/Weil/DualPair/Defs.lean",
+   219,
+   220,
+   164
+  ],
+  [
+   "New.Space.instAddCommGroupForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   123
+  ],
+  [
+   "New.Space.instModuleComplexForm",
+   "Lib/Adelic/AutomorphicForms/Basic.lean",
+   232,
+   232,
+   124
+  ],
+  [
+   "New.Exchange.modTransposedLift",
+   "Lib/Weil/Seesaw.lean",
+   92,
+   96,
+   450
+  ]
+ ],
+ "skipped": [],
+ "chars": 4440,
+ "probe_ok": true
+}

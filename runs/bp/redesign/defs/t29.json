@@ -1,71 +1,92 @@
 {
  "tid": 29,
  "gap": "resolutionLinearForm_realImage_p2_step2",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    (realImage \u03b3 : InfinitePlace (P.E s) \u00d7 n \u2192 \u2102) (\u03c4, k) / (P.areaScale : \u2102) = \u03a6 \u03c4 (\u03b3 k)",
  "local": [
   "New.Parameters.areaScale"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Parameters.E": 1,
+  "New.Parameters.instFieldE": 3,
+  "New.realImage": 1,
+  "New.Parameters.instCMTypeE": 3,
+  "New.Parameters.instWeilDataE": 3,
+  "New.PlaceEmbedding": 3,
+  "New.CMType": 3
+ },
  "refs": [
   [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
+   "New.realImage",
+   "Lib/Weil/Construction/ThetaJets.lean",
+   170,
+   172,
+   318,
+   1
   ],
   [
    "New.Parameters.E",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    193,
    196,
-   273
+   273,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
   ],
   [
    "New.Parameters.instFieldE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    196,
    196,
-   128
-  ],
-  [
-   "New.realImage",
-   "Lib/Weil/Construction/ThetaJets.lean",
-   170,
-   172,
-   318
+   128,
+   3
   ],
   [
    "New.Parameters.instCMTypeE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    298,
    302,
-   364
+   364,
+   3
   ],
   [
    "New.Parameters.instWeilDataE",
    "New/Derivatives/Field/WeilData.lean",
    418,
    429,
-   753
+   753,
+   3
   ],
   [
    "New.PlaceEmbedding",
    "Lib/Adelic/Adeles/Basic.lean",
    64,
    69,
-   389
+   389,
+   3
   ],
   [
    "New.CMType",
    "Lib/Adelic/Adeles/Basic.lean",
    79,
    82,
-   319
+   319,
+   3
   ]
  ],
  "skipped": [],
  "chars": 3479,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD Nat\nDEFHEAD NumberField.InfinitePlace\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Parameters.E New.Reduction.Data.FieldsAndPlaces 193 196 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.realImage Lib.Weil.Construction.ThetaJets 170 172 0\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.Parameters.instWeilDataE New.Derivatives.Field.WeilData 418 429 1\nDEFC New.Parameters.areaScale - 0 0 0\nDEFC New.PlaceEmbedding Lib.Adelic.Adeles.Basic 64 69 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0"
 }

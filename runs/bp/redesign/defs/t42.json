@@ -1,210 +1,271 @@
 {
  "tid": 42,
  "gap": "exists_norm_apply_eq_smul_p1_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2203 \u03a8 : D.integralEnd Q.place, \u2200 y : D.formsOfLevel Q.place, y.val \u2208 D.formsOfLevel ![] \u2192\n      \u2211 g : (j : J) \u2192 GL (Fin (card n)) (ResField (Q.place j)),\n        (D.residueRep Q g).val (\u03a8.val y) = c \u2022 y",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.ThePrime": 3,
+  "New.PadicIso": 3,
+  "New.CMType": 3,
+  "New.Space": 2,
+  "New.Weight": 2,
+  "New.Patching.BaseLevel": 2,
+  "New.Patching.TaylorWilesPlaces": 2,
+  "New.\u03a9": 3,
+  "New.instField\u03a9": 3,
+  "New.Patching.BaseLevel.IsOffLevel": 3,
+  "New.FinPlace": 3,
+  "New.Patching.TaylorWilesPlaces.place": 1,
+  "New.Patching.BaseLevel.FormEnd": 3,
+  "New.Patching.EllAdicIntegers": 3,
+  "New.Patching.instCommRingEllAdicIntegers": 3,
+  "New.Patching.BaseLevel.instSemiringFormEnd": 3,
+  "New.Patching.BaseLevel.instAlgebraEllAdicIntegersFormEnd": 3,
+  "New.Patching.BaseLevel.integralEnd": 1,
+  "New.Gf": 3,
+  "New.WeylIndex": 3,
+  "New.Space.forms": 3,
+  "New.Patching.BaseLevel.formsOfLevel": 1,
+  "New.ResField": 1,
+  "New.instFieldResField": 3,
+  "New.EmbeddedNumberField": 3,
+  "New.instEmbeddedNumberFieldOfNumberFieldOfAlgebra\u03a9": 3,
+  "New.instFiniteResField": 3,
+  "New.Patching.BaseLevel.residueRep": 1
+ },
  "refs": [
   [
-   "New.ThePrime",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   58,
-   59,
-   212
-  ],
-  [
-   "New.PadicIso",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   68,
-   71,
-   311
-  ],
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.Weight",
-   "Lib/GaloisRep/Main/Defs.lean",
-   60,
-   62,
-   324
-  ],
-  [
-   "New.Patching.BaseLevel",
+   "New.Patching.BaseLevel.integralEnd",
    "Lib/GaloisRep/TaylorWiles.lean",
-   97,
-   117,
-   1322
-  ],
-  [
-   "New.Patching.TaylorWilesPlaces",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   73,
-   83,
-   762
-  ],
-  [
-   "New.\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   38,
-   41,
-   268
-  ],
-  [
-   "New.instField\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   41,
-   41,
-   110
-  ],
-  [
-   "New.Patching.BaseLevel.IsOffLevel",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   175,
-   186,
-   876
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
+   204,
+   207,
+   446,
+   1
   ],
   [
    "New.Patching.TaylorWilesPlaces.place",
    "Lib/GaloisRep/TaylorWiles.lean",
    87,
    91,
-   361
-  ],
-  [
-   "New.Patching.BaseLevel.FormEnd",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   197,
-   202,
-   417
-  ],
-  [
-   "New.Patching.EllAdicIntegers",
-   "Lib/GaloisRep/Main/AllRanks.lean",
-   551,
-   553,
-   220
-  ],
-  [
-   "New.Patching.instCommRingEllAdicIntegers",
-   "Lib/GaloisRep/Main/AllRanks.lean",
-   553,
-   553,
-   139
-  ],
-  [
-   "New.Patching.BaseLevel.instSemiringFormEnd",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   202,
-   202,
-   144
-  ],
-  [
-   "New.Patching.BaseLevel.instAlgebraEllAdicIntegersFormEnd",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   202,
-   202,
-   158
-  ],
-  [
-   "New.Patching.BaseLevel.integralEnd",
-   "Lib/GaloisRep/TaylorWiles.lean",
-   204,
-   207,
-   446
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.WeylIndex",
-   "Lib/GLn/SchurModule/Basic.lean",
-   193,
-   196,
-   330
-  ]
- ],
- "skipped": [
-  [
-   "New.Space.forms",
-   "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
-   200,
-   203,
-   377
+   361,
+   1
   ],
   [
    "New.Patching.BaseLevel.formsOfLevel",
    "Lib/GaloisRep/TaylorWiles.lean",
    165,
    168,
-   334
+   334,
+   1
   ],
   [
    "New.ResField",
    "Lib/Adelic/Adeles/Basic.lean",
    125,
    128,
-   251
-  ],
-  [
-   "New.instFieldResField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   128,
-   128,
-   102
-  ],
-  [
-   "New.EmbeddedNumberField",
-   "Lib/ClassField/Places/DecompositionCompletion.lean",
-   290,
-   292,
-   312
-  ],
-  [
-   "New.instEmbeddedNumberFieldOfNumberFieldOfAlgebra\u03a9",
-   "Lib/ClassField/Places/DecompositionCompletion.lean",
-   294,
-   295,
-   292
-  ],
-  [
-   "New.instFiniteResField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   569,
-   571,
-   229
+   251,
+   1
   ],
   [
    "New.Patching.BaseLevel.residueRep",
    "Lib/GaloisRep/TaylorWiles.lean",
    530,
    551,
-   1453
+   1453,
+   1
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
+  ],
+  [
+   "New.Weight",
+   "Lib/GaloisRep/Main/Defs.lean",
+   60,
+   62,
+   324,
+   2
+  ],
+  [
+   "New.Patching.BaseLevel",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   97,
+   117,
+   1322,
+   2
+  ],
+  [
+   "New.Patching.TaylorWilesPlaces",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   73,
+   83,
+   762,
+   2
+  ],
+  [
+   "New.ThePrime",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   58,
+   59,
+   212,
+   3
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311,
+   3
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   38,
+   41,
+   268,
+   3
+  ],
+  [
+   "New.instField\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   41,
+   41,
+   110,
+   3
+  ],
+  [
+   "New.Patching.BaseLevel.IsOffLevel",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   175,
+   186,
+   876,
+   3
   ]
  ],
- "chars": 7905,
- "probe_ok": true
+ "skipped": [
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   3
+  ],
+  [
+   "New.Patching.BaseLevel.FormEnd",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   197,
+   202,
+   417,
+   3
+  ],
+  [
+   "New.Patching.EllAdicIntegers",
+   "Lib/GaloisRep/Main/AllRanks.lean",
+   551,
+   553,
+   220,
+   3
+  ],
+  [
+   "New.Patching.instCommRingEllAdicIntegers",
+   "Lib/GaloisRep/Main/AllRanks.lean",
+   553,
+   553,
+   139,
+   3
+  ],
+  [
+   "New.Patching.BaseLevel.instSemiringFormEnd",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   202,
+   202,
+   144,
+   3
+  ],
+  [
+   "New.Patching.BaseLevel.instAlgebraEllAdicIntegersFormEnd",
+   "Lib/GaloisRep/TaylorWiles.lean",
+   202,
+   202,
+   158,
+   3
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.WeylIndex",
+   "Lib/GLn/SchurModule/Basic.lean",
+   193,
+   196,
+   330,
+   3
+  ],
+  [
+   "New.Space.forms",
+   "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+   200,
+   203,
+   377,
+   3
+  ],
+  [
+   "New.instFieldResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   128,
+   128,
+   102,
+   3
+  ],
+  [
+   "New.EmbeddedNumberField",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   290,
+   292,
+   312,
+   3
+  ],
+  [
+   "New.instEmbeddedNumberFieldOfNumberFieldOfAlgebra\u03a9",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   294,
+   295,
+   292,
+   3
+  ],
+  [
+   "New.instFiniteResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   569,
+   571,
+   229,
+   3
+  ]
+ ],
+ "chars": 7942,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD New.Space\nDEFHEAD New.Weight\nDEFHEAD Nat\nDEFHEAD Nat\nDEFHEAD New.Patching.BaseLevel\nDEFHEAD New.Patching.TaylorWilesPlaces\nDEFC New.ThePrime Lib.General.Algebra.AdicCompletion 58 59 0\nDEFC New.PadicIso Lib.General.Algebra.AdicCompletion 68 71 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.Weight Lib.GaloisRep.Main.Defs 60 62 0\nDEFC New.Patching.BaseLevel Lib.GaloisRep.TaylorWiles 97 117 0\nDEFC New.Patching.TaylorWilesPlaces Lib.GaloisRep.TaylorWiles 73 83 0\nDEFC New.\u03a9 Lib.ClassField.Places.GaloisDefs 38 41 0\nDEFC New.instField\u03a9 Lib.ClassField.Places.GaloisDefs 41 41 1\nDEFC New.Patching.BaseLevel.IsOffLevel Lib.GaloisRep.TaylorWiles 175 186 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.Patching.TaylorWilesPlaces.place Lib.GaloisRep.TaylorWiles 87 91 0\nDEFC New.Patching.BaseLevel.FormEnd Lib.GaloisRep.TaylorWiles 197 202 0\nDEFC New.Patching.EllAdicIntegers Lib.GaloisRep.Main.AllRanks 551 553 0\nDEFC New.Patching.instCommRingEllAdicIntegers Lib.GaloisRep.Main.AllRanks 553 553 1\nDEFC New.Patching.BaseLevel.instSemiringFormEnd Lib.GaloisRep.TaylorWiles 202 202 1\nDEFC New.Patching.BaseLevel.instAlgebraEllAdicIntegersFormEnd Lib.GaloisRep.TaylorWiles 202 202 1\nDEFC New.Patching.BaseLevel.integralEnd Lib.GaloisRep.TaylorWiles 204 207 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.WeylIndex Lib.GLn.SchurModule.Basic 193 196 0\nDEFC New.Space.forms Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 200 203 0\nDEFC New.Patching.BaseLevel.formsOfLevel Lib.GaloisRep.TaylorWiles 165 168 0\nDEFC New.ResField Lib.Adelic.Adeles.Basic 125 128 0\nDEFC New.instFieldResField Lib.Adelic.Adeles.Basic 128 128 1\nDEFC New.EmbeddedNumberField Lib.ClassField.Places.DecompositionCompletion 290 292 0\nDEFC New.instEmbeddedNumberFieldOfNumberFieldOfAlgebra\u03a9 Lib.ClassField.Places.DecompositionCompletion 294 295 1\nDEFC New.instFiniteResField Lib.Adelic.Adeles.Basic 569 571 1\nDEFC New.Patching.BaseLevel.residueRep Lib.GaloisRep.TaylorWiles 530 551 0"
 }

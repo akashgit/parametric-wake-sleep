@@ -1,3 +1,9 @@
+-- New.weylNormSq: Lib/GLn/SchurModule/GramMatrix.lean, lines 378-381
+/-- For a complex coordinate vector ξ, the real part of ξ* G ξ, where G is the integer Gram
+matrix. It is the squared norm of ξ for the Hermitian form of G, which is positive definite. -/
+noncomputable def weylNormSq : ℝ :=
+  re (star ξ ⬝ᵥ (weylGram n κ).map (Int.cast : ℤ → ℂ) *ᵥ ξ)
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -148,16 +154,6 @@ instance instFintypeBlockIndex : ∀ j : ℕ, Fintype (BlockIndex S T j)
   | 0 => ‹Fintype S›
   | j + 1 => @instFintypeSum (BlockIndex S T j) T (instFintypeBlockIndex j) ‹Fintype T›
 
--- New.Data.RowIndex: New/UpperBound/Objects/LabelsAndIndexTypes.lean, lines 263-267
-/-- The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, the middle vector z, and e*₁, …,
-e*_ϱ. -/
-@[reducible]
-def RowIndex : Type := D.shape.BesselIndex
-  deriving DecidableEq, Fintype
-
 -- New.Data.t: New/Reduction/Data/AdmissibleData.lean, lines 202-203
 /-- The number `t = 5 r`; consecutive ranks `n j` differ by `t + 1`. -/
 def t : ℕ := 5 * D.r
-
--- New.Data.instFintypeRowIndex: New/UpperBound/Objects/LabelsAndIndexTypes.lean, lines 267-267
-  deriving DecidableEq, Fintype

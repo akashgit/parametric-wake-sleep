@@ -1,8 +1,10 @@
 {
  "tid": 0,
  "gap": "lastPathKernel_omega_lastPathEdgeDatum_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    (lastPathKernel \u03d1 z j).\u03c9 (u.val, u'.val)\n        (vacuumDatum (stdSpace D.E (D.LastPathIndex z j))\n          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus \u03d1)\n          (Pi.single (tupleAction g S (rowEdge z j D.m)) 1)) =\n      edgeCharProd g {rowEdge z j D.m} \u2022\n        vacuumDatum (stdSpace D.E (D.LastPathIndex z j))\n          (stdSpace D.E (D.LastPathIndex z (j + 1))) (gridModulus \u03d1)\n          (Pi.single (S (rowEdge z j D.m)) 1)",
  "local": [
   "New.Data.LastPathIndex",
   "New.Data.LastPathFiniteDatum",
@@ -12,262 +14,337 @@
   "New.Data.lastPathKernel"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.MFoldTwist": 2,
+  "New.Data.NodeFamily": 2,
+  "New.Data.EdgeTuple": 2,
+  "New.Gf": 3,
+  "New.Data.E": 1,
+  "New.Parameters.instFieldE": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.Data.instFintypeGridIndex": 3,
+  "New.Data.instDecidableEqGridIndex": 3,
+  "New.Data.instIsCMFieldE": 3,
+  "New.instGroupGf": 3,
+  "New.stdLevel": 3,
+  "New.Data.NodeIndex": 3,
+  "New.Modulus.ResidueRing": 3,
+  "New.Data.gridModulus": 1,
+  "New.Modulus": 3,
+  "New.Modulus.reductionGL": 3,
+  "New.\ud835\udcae": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.Parameters.instWeilDataE": 3,
+  "New.homSigns": 3,
+  "New.Space.hom": 3,
+  "New.stdSpace": 1,
+  "New.instNormedAddCommGroup\ud835\udcae": 3,
+  "New.instNormedSpaceComplex\ud835\udcae": 3,
+  "New.Space.finitePart": 3,
+  "New.CMType": 3,
+  "New.Kernel": 3,
+  "New.vacuumDatum": 1,
+  "New.Modulus.instDecidableEqResidueRing": 3,
+  "New.Data.tupleAction": 1,
+  "New.Data.rowEdge": 1,
+  "New.Data.edgeCharProd": 1,
+  "New.Data.GridNode": 3
+ },
  "refs": [
   [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
-  [
-   "New.Data.MFoldTwist",
-   "New/Reduction/Data/LevelAndTwists.lean",
-   370,
-   374,
-   385
-  ],
-  [
-   "New.Data.NodeFamily",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   480,
-   481,
-   229
-  ],
-  [
-   "New.Data.EdgeTuple",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   475,
-   478,
-   315
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.Data.E",
-   "New/Reduction/Data/AdmissibleData.lean",
-   180,
-   181,
-   234
-  ],
-  [
-   "New.Parameters.instFieldE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   196,
-   196,
-   128
-  ],
-  [
-   "New.Data.instNumberFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   170
-  ],
-  [
-   "New.Data.instFintypeGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   118
-  ],
-  [
-   "New.Data.instDecidableEqGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   122
-  ],
-  [
-   "New.Data.instIsCMFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   168
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
-  ]
- ],
- "skipped": [
-  [
-   "New.stdLevel",
-   "Lib/Adelic/Unitary/Defs.lean",
-   226,
-   228,
-   250
-  ],
-  [
-   "New.Data.NodeIndex",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   201,
-   202,
-   185
-  ],
-  [
-   "New.Modulus.ResidueRing",
-   "Lib/Weil/DualPair/Defs.lean",
-   219,
-   220,
-   164
-  ],
-  [
-   "New.Data.gridModulus",
-   "New/Determinant/AuxiliaryForms/PathData.lean",
-   65,
-   67,
-   289
-  ],
-  [
-   "New.Modulus",
-   "Lib/Weil/DualPair/Defs.lean",
-   205,
-   213,
-   496
-  ],
-  [
-   "New.Modulus.reductionGL",
+   "New.vacuumDatum",
    "Lib/Weil/DualPair/KernelLaws.lean",
-   57,
-   60,
-   360
-  ],
-  [
-   "New.\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   242,
-   245,
-   349
-  ],
-  [
-   "New.Parameters.instCMTypeE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   298,
-   302,
-   364
-  ],
-  [
-   "New.Parameters.instWeilDataE",
-   "New/Derivatives/Field/WeilData.lean",
-   418,
-   429,
-   753
-  ],
-  [
-   "New.homSigns",
-   "Lib/Weil/DualPair/Defs.lean",
    74,
-   76,
-   239
-  ],
-  [
-   "New.Space.hom",
-   "Lib/Weil/DualPair/Defs.lean",
-   115,
-   131,
-   968
+   78,
+   462,
+   1
   ],
   [
    "New.stdSpace",
    "Lib/Adelic/Unitary/Defs.lean",
    547,
    553,
-   307
+   307,
+   1
   ],
   [
-   "New.instNormedAddCommGroup\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234,
+   1
   ],
   [
-   "New.instNormedSpaceComplex\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
-  ],
-  [
-   "New.Space.finitePart",
-   "Lib/Weil/Construction/VacuumProjections.lean",
-   802,
-   805,
-   366
-  ],
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.Kernel",
-   "Lib/Weil/CompactLift/ThetaKernelDefs.lean",
-   128,
-   144,
-   1416
-  ],
-  [
-   "New.vacuumDatum",
-   "Lib/Weil/DualPair/KernelLaws.lean",
-   74,
-   78,
-   462
-  ],
-  [
-   "New.Modulus.instDecidableEqResidueRing",
-   "Lib/Weil/DualPair/Defs.lean",
-   227,
-   227,
-   144
+   "New.Data.gridModulus",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   65,
+   67,
+   289,
+   1
   ],
   [
    "New.Data.tupleAction",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    519,
    522,
-   379
+   379,
+   1
   ],
   [
    "New.Data.rowEdge",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    655,
    657,
-   312
+   312,
+   1
   ],
   [
    "New.Data.edgeCharProd",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    524,
    527,
-   416
+   416,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
+  ]
+ ],
+ "skipped": [
+  [
+   "New.Data.MFoldTwist",
+   "New/Reduction/Data/LevelAndTwists.lean",
+   370,
+   374,
+   385,
+   2
+  ],
+  [
+   "New.Data.NodeFamily",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   480,
+   481,
+   229,
+   2
+  ],
+  [
+   "New.Data.EdgeTuple",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   475,
+   478,
+   315,
+   2
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128,
+   3
+  ],
+  [
+   "New.Data.instNumberFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   170,
+   3
+  ],
+  [
+   "New.Data.instFintypeGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   118,
+   3
+  ],
+  [
+   "New.Data.instDecidableEqGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   122,
+   3
+  ],
+  [
+   "New.Data.instIsCMFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   168,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
+  ],
+  [
+   "New.stdLevel",
+   "Lib/Adelic/Unitary/Defs.lean",
+   226,
+   228,
+   250,
+   3
+  ],
+  [
+   "New.Data.NodeIndex",
+   "New/Determinant/AuxiliaryForms/PathData.lean",
+   201,
+   202,
+   185,
+   3
+  ],
+  [
+   "New.Modulus.ResidueRing",
+   "Lib/Weil/DualPair/Defs.lean",
+   219,
+   220,
+   164,
+   3
+  ],
+  [
+   "New.Modulus",
+   "Lib/Weil/DualPair/Defs.lean",
+   205,
+   213,
+   496,
+   3
+  ],
+  [
+   "New.Modulus.reductionGL",
+   "Lib/Weil/DualPair/KernelLaws.lean",
+   57,
+   60,
+   360,
+   3
+  ],
+  [
+   "New.\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   242,
+   245,
+   349,
+   3
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364,
+   3
+  ],
+  [
+   "New.Parameters.instWeilDataE",
+   "New/Derivatives/Field/WeilData.lean",
+   418,
+   429,
+   753,
+   3
+  ],
+  [
+   "New.homSigns",
+   "Lib/Weil/DualPair/Defs.lean",
+   74,
+   76,
+   239,
+   3
+  ],
+  [
+   "New.Space.hom",
+   "Lib/Weil/DualPair/Defs.lean",
+   115,
+   131,
+   968,
+   3
+  ],
+  [
+   "New.instNormedAddCommGroup\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
+  ],
+  [
+   "New.instNormedSpaceComplex\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
+  ],
+  [
+   "New.Space.finitePart",
+   "Lib/Weil/Construction/VacuumProjections.lean",
+   802,
+   805,
+   366,
+   3
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.Kernel",
+   "Lib/Weil/CompactLift/ThetaKernelDefs.lean",
+   128,
+   144,
+   1416,
+   3
+  ],
+  [
+   "New.Modulus.instDecidableEqResidueRing",
+   "Lib/Weil/DualPair/Defs.lean",
+   227,
+   227,
+   144,
+   3
   ],
   [
    "New.Data.GridNode",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    197,
    199,
-   259
+   259,
+   3
   ]
  ],
- "chars": 7970,
- "probe_ok": true
+ "chars": 7951,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.Data.MFoldTwist\nDEFHEAD New.Data.NodeFamily\nDEFHEAD Bool\nDEFHEAD Nat\nDEFHEAD Subtype\nDEFHEAD Subtype\nDEFHEAD Eq\nDEFHEAD Eq\nDEFHEAD New.Data.EdgeTuple\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.MFoldTwist New.Reduction.Data.LevelAndTwists 370 374 0\nDEFC New.Data.NodeFamily New.Determinant.AuxiliaryForms.PathData 480 481 0\nDEFC New.Data.EdgeTuple New.Determinant.AuxiliaryForms.PathData 475 478 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.Data.LastPathIndex - 0 0 0\nDEFC New.Data.instFintypeGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.instDecidableEqGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.instIsCMFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.stdLevel Lib.Adelic.Unitary.Defs 226 228 0\nDEFC New.Data.NodeIndex New.Determinant.AuxiliaryForms.PathData 201 202 0\nDEFC New.Modulus.ResidueRing Lib.Weil.DualPair.Defs 219 220 0\nDEFC New.Data.gridModulus New.Determinant.AuxiliaryForms.PathData 65 67 0\nDEFC New.Modulus Lib.Weil.DualPair.Defs 205 213 0\nDEFC New.Modulus.reductionGL Lib.Weil.DualPair.KernelLaws 57 60 0\nDEFC New.Data.LastPathFiniteDatum - 0 0 0\nDEFC New.\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 242 245 0\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.Parameters.instWeilDataE New.Derivatives.Field.WeilData 418 429 1\nDEFC New.homSigns Lib.Weil.DualPair.Defs 74 76 0\nDEFC New.Space.hom Lib.Weil.DualPair.Defs 115 131 0\nDEFC New.stdSpace Lib.Adelic.Unitary.Defs 547 553 0\nDEFC New.instNormedAddCommGroup\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.instNormedSpaceComplex\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.Space.finitePart Lib.Weil.Construction.VacuumProjections 802 805 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.Kernel Lib.Weil.CompactLift.ThetaKernelDefs 128 144 0\nDEFC New.Data.lastPathColumns - 0 0 0\nDEFC New.Data.lastPathDetExp - 0 0 0\nDEFC New.Data.lastPathLevel - 0 0 0\nDEFC New.Data.lastPathKernel - 0 0 0\nDEFC New.vacuumDatum Lib.Weil.DualPair.KernelLaws 74 78 0\nDEFC New.Modulus.instDecidableEqResidueRing Lib.Weil.DualPair.Defs 227 227 1\nDEFC New.Data.tupleAction New.Determinant.AuxiliaryForms.PathData 519 522 0\nDEFC New.Data.rowEdge New.Determinant.AuxiliaryForms.PathData 655 657 0\nDEFC New.Data.edgeCharProd New.Determinant.AuxiliaryForms.PathData 524 527 0\nDEFC New.Data.GridNode New.Determinant.AuxiliaryForms.PathData 197 199 0"
 }

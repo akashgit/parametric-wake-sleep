@@ -1,85 +1,110 @@
 {
  "tid": 47,
  "gap": "eq_of_complexEmbeddingOf_localChart_eq_p2_step5_r4_1",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    v = w",
  "local": [
   "New.Selmer.localChart"
  ],
  "norange": [],
+ "groups": {
+  "New.ThePrime": 3,
+  "New.PadicIso": 3,
+  "New.CMFieldWithRoot5040": 3,
+  "New.FinPlace": 3,
+  "New.placesDividing": 3,
+  "New.\u03a9": 3,
+  "New.instField\u03a9": 3,
+  "New.GaloisRep.PadicPlaceEmbedding": 3,
+  "New.EmbeddedNumberField": 3,
+  "New.placeOver": 3
+ },
  "refs": [
   [
    "New.ThePrime",
    "Lib/General/Algebra/AdicCompletion.lean",
    58,
    59,
-   212
+   212,
+   3
   ],
   [
    "New.PadicIso",
    "Lib/General/Algebra/AdicCompletion.lean",
    68,
    71,
-   311
+   311,
+   3
   ],
   [
    "New.CMFieldWithRoot5040",
    "Lib/GaloisRep/Main/SelmerModules.lean",
    58,
    61,
-   390
+   390,
+   3
   ],
   [
    "New.FinPlace",
    "Lib/Adelic/Adeles/Basic.lean",
    90,
    91,
-   204
+   204,
+   3
   ],
   [
    "New.placesDividing",
    "Lib/GaloisRep/Main/SelmerModules.lean",
    77,
    78,
-   248
+   248,
+   3
   ],
   [
    "New.\u03a9",
    "Lib/ClassField/Places/GaloisDefs.lean",
    38,
    41,
-   268
+   268,
+   3
   ],
   [
    "New.instField\u03a9",
    "Lib/ClassField/Places/GaloisDefs.lean",
    41,
    41,
-   110
+   110,
+   3
   ],
   [
    "New.GaloisRep.PadicPlaceEmbedding",
    "Lib/GaloisRep/Main/LocalConditions.lean",
    62,
    71,
-   769
+   769,
+   3
   ],
   [
    "New.EmbeddedNumberField",
    "Lib/ClassField/Places/DecompositionCompletion.lean",
    290,
    292,
-   312
+   312,
+   3
   ],
   [
    "New.placeOver",
    "Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
    450,
    453,
-   382
+   382,
+   3
   ]
  ],
  "skipped": [],
  "chars": 3216,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD Set.Elem\nDEFHEAD Set.Elem\nDEFC New.ThePrime Lib.General.Algebra.AdicCompletion 58 59 0\nDEFC New.PadicIso Lib.General.Algebra.AdicCompletion 68 71 0\nDEFC New.CMFieldWithRoot5040 Lib.GaloisRep.Main.SelmerModules 58 61 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.placesDividing Lib.GaloisRep.Main.SelmerModules 77 78 0\nDEFC New.\u03a9 Lib.ClassField.Places.GaloisDefs 38 41 0\nDEFC New.instField\u03a9 Lib.ClassField.Places.GaloisDefs 41 41 1\nDEFC New.GaloisRep.PadicPlaceEmbedding Lib.GaloisRep.Main.LocalConditions 62 71 0\nDEFC New.EmbeddedNumberField Lib.ClassField.Places.DecompositionCompletion 290 292 0\nDEFC New.placeOver Lib.ClassField.GaloisCohomology.ContinuousCocycles 450 453 0\nDEFC New.Selmer.localChart - 0 0 1"
 }

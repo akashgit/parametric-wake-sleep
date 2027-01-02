@@ -1,0 +1,685 @@
+You are proving one lemma of a large Lean 4 + Mathlib development (Lean v4.35.0) that you have never seen. The lemma (the target) is an open piece of a plan for the theorem `exists_norm_apply_eq_smul`. Below: the lists of statements from the development (available by name), the file up to the theorem, the board pieces that come right before the target in the checked file (each marked PROVED or NOT PROVED), and the target; then the source declarations of the development's constants that occur in the target's statement, and a progress report on the target.
+
+```lean4
+
+/-- Statements from other files of this part of the development (available by name):
+lemma heckeAction_mul_norm_mul_eq_zero (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hB : ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
+      aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y))
+    (hB_mem : B 1 ∈ D.localOperators Q j) {H : EllAdicIntegers[X]} {t : ℕ}
+    (hp : p = (X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H) (δ : D.heckeAlgebra Q.place)
+    (h_chain : ∀ x : D.Eigensystem Q.place, x.val ∈ D.Eigensystem ![] → δ.val x ≠ 0 →
+      HasRootChain (x.val.heckePolyAt (Q.place j)) (H.map (algebraMap EllAdicIntegers ℂ))
+        (Q.place j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ (t + 1)) :
+    heckeAction δ * (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g) *
+      B 1 = 0
+
+lemma map_aevalHecke_valMinAbs_mul_tameTrace (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (hB : ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
+      aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y))
+    {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (card n)!)) (g : Gal(Ω/E)) :
+    σ (B ZMod.valMinAbs * heckeAction (tameTrace Q hN j 1 g)) =
+      σ (weightedSum (D.lineRep Q j) P.indLine ZMod.valMinAbs *
+        heckeAction (tameTrace Q hN j p g))
+
+lemma exists_aevalHecke_weightedSum (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) :
+    ∃ B : (ZMod (ℓ ^ ν) → ℤ) →+ D.integralEnd Q.place,
+      (∀ f : ZMod (ℓ ^ ν) → ℤ, B f ∈ D.localOperators Q j) ∧
+      ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
+        aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y)
+
+lemma tameTrace_smul_eq_aevalHecke (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) (g : Gal(Ω/E))
+    {x : D.Eigensystem Q.place} {ψ : AddChar (ZMod (ℓ ^ ν)) ℂ} (hψ : ψ (card n)! ≠ 1)
+    {y : D.formsOfLevel Q.place} (hx : (y : V.forms κ) ∈ (x : Isotypic V κ).val)
+    (hy : ∀ k : residueLineStabilizer (ResField (Q.place j)) (card n),
+      (D.lineRep Q j k).val y = ψ (P.indLine k).toAdd • y) :
+    ιℓ.symm ((tameTrace Q hN j p g).val x) • (y : V.forms κ) =
+      ιℓ.symm ((tameTrace Q hN j 1 g).val x) • aevalHecke V κ P a p (y : V.forms κ)
+
+lemma tameTrace_smul_eq_diamond_sub_one (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    {N : Isotypic V κ → GalRep ℓ E n} [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers}
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    {j : J} (P : Q.LocalChoice j) (p : EllAdicIntegers[X]) (g : Gal(Ω/E))
+    {x : D.Eigensystem Q.place} (ψ : AddChar (ZMod (ℓ ^ ν)) ℂ) {y : D.formsOfLevel Q.place}
+    (hx : (y : V.forms κ) ∈ (x : Isotypic V κ).val)
+    (hy : ∀ k : GL (Fin (card n)) (ResField (Q.place j)),
+      (D.placeRep Q j k).val y = ψ (P.indDet k).toAdd • y) :
+    ιℓ.symm ((tameTrace Q hN j p g).val x) • (y : V.forms κ) =
+      ιℓ.symm ((traceElement hN p (Q.frobData j).frob g : D.heckeAlgebra Q.place).val x) •
+        ((D.placeRep Q j P.diamond - 1).val y : V.forms κ)
+
+lemma lineRep_mul_eq_self (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hB : ∀ (f : ZMod (ℓ ^ ν) → ℤ) (y : D.formsOfLevel Q.place), ((B f).val y : V.forms κ) =
+      aevalHecke V κ P a p ((weightedSum (D.lineRep Q j) P.indLine f).val y))
+    (k : residueLineStabilizer (ResField (Q.place j)) (card n)) : D.lineRep Q j k * B 1 = B 1
+
+lemma mem_parahoricEigenspace_line (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) [V.IsStd]
+    [WeilData E]
+    {j : J} (P : Q.LocalChoice j) (ψ : AddChar (ZMod (ℓ ^ ν)) ℂ) {y : D.formsOfLevel Q.place}
+    (hy : ∀ k : residueLineStabilizer (ResField (Q.place j)) (card n),
+      (D.lineRep Q j k).1 y = ψ (P.indLine k).toAdd • y) :
+    y.1 ∈ parahoricEigenspace (localFormRep V κ (Q.apart.star_ne j j)) (min 1)
+      ((fun s : LocField (Q.place j) ↦ ψ (P.ind (residueUnit s)).toAdd) ∘
+        fun k : GL (Fin (card n)) (LocField (Q.place j)) ↦ k 0 0)
+
+lemma commute_heckeAction_residueRep (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) [V.IsStd]
+    [WeilData E] (s : D.heckeAlgebra Q.place)
+      (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) :
+    Commute (heckeAction s) (D.residueRep Q g)
+
+lemma mem_levelSpace_proIwahori (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) [V.IsStd] [WeilData E]
+    {j : J} {y : D.formsOfLevel Q.place}
+    (hy : ∀ k : residueLineStabilizer (ResField (Q.place j)) (card n),
+      firstEntry k = 1 → Matrix.GeneralLinearGroup.det k.1 = 1 →
+      (D.lineRep Q j k).1 y = y) :
+    y.1 ∈ levelSpace (localFormRep V κ (Q.apart.star_ne j j)).ρ proIwahori
+
+lemma mem_parahoricEigenspace_det (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) [V.IsStd]
+    [WeilData E]
+    {j : J} (P : Q.LocalChoice j) (ψ : AddChar (ZMod (ℓ ^ ν)) ℂ) {y : D.formsOfLevel Q.place}
+    (hy : ∀ k : GL (Fin (card n)) (ResField (Q.place j)),
+      (D.placeRep Q j k).1 y = ψ (P.indDet k).toAdd • y) :
+    y.1 ∈ parahoricEigenspace (localFormRep V κ (Q.apart.star_ne j j)) 0
+      fun k : GL (Fin (card n)) (LocField (Q.place j)) ↦ ψ (P.ind (residueUnit k.1.det)).toAdd
+
+lemma localFormRep_apply_eq_lineRep (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) [V.IsStd]
+    [WeilData E] {j : J} {k : GL (Fin (card n)) (LocField (Q.place j))}
+    (hk : k ∈ blockParahoric (min 1)) (y : D.formsOfLevel Q.place) :
+    localFormRep V κ (Q.apart.star_ne j j) k y =
+      (D.lineRep Q j ⟨reduceGL ⟨k, hk.1⟩, reduceGL_mem_residueLineStabilizer_iff.2 hk⟩).1 y
+
+lemma norm_mul_traceElement_tameGenerator_eq_zero (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (i : J) (g : Gal(Ω/E)) :
+    (∑ k : GL (Fin (card n)) (ResField (Q.place i)), D.residueRep Q (mulSingle i k)) *
+      heckeAction (traceElement hN (X - 1) (Q.frobData i).isPlaceOver.tameGenerator g) = 0
+-/
+
+import New.Congruences.FirstOrder.FittingBlock
+import New.Congruences.FirstOrder.TiedTraces
+
+/-!
+# The family of operators at the auxiliary places
+
+Forms of the base data `D` are taken at principal level at the auxiliary places `Q.place j`. Each
+isotypic space `x` has a Galois representation `N x`. This is the twist of `x.galRep` by a character
+`a` that is trivial at the tame generators. This file builds the first-order term `∂` at one place.
+It then builds the family `∏ (Nm j + α j ∂ j)` that kills the ideal of the tied relations. Finally
+it shows that the top coefficient of Ribet's element clears the denominator of the projection to the
+lifts.
+
+## Main definitions and results
+
+* `New.Patching.BaseLevel.exists_mul_traceElement_tameGenerator_eq_frob`: the first-order term `∂`
+  at one place.
+* `New.Patching.BaseLevel.exists_deformed_norm_family`: the family `∏ (Nm j + α j ∂ j)`, with `Nm j`
+  the sum over `GL_n` of the residue field of `Q.place j` and `α j` variables, kills the ideal of
+  the tied relations and, up to powers of a Hecke operator `δ`, factors through the base level; both
+  hold modulo `ℓ ^ ν / (2 n!)`.
+* `New.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForms`,
+  `New.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForms`: the top coefficient of Ribet's
+  element clears the denominator of the projection to the lifts.
+
+Notions from other files:
+* `New.Patching.BaseLevel.formsOfLevel`, `New.Patching.BaseLevel.Eigensystem`: the forms of the type
+  fixed by `D` that have principal level at the places `L j` and maximal level at the other places
+  off `D.places` and its conjugate. The empty family `L = ![]` gives the base level. Systems of
+  level `L` are the isotypic spaces (`New.Patching.Isotypic`, spaces of forms with given Hecke
+  eigenvalues at almost all places) that contain a nonzero form of level `L`.
+* `New.Patching.BaseLevel.integralEnd`, `New.Patching.BaseLevel.localOperators`: the endomorphisms
+  of the forms of level `L` that preserve the integral forms, and those among them that come from
+  integral combinations of translations supported at `Q.place j` and its conjugate.
+* `New.Patching.BaseLevel.heckeAlgebra`, `New.Patching.BaseLevel.heckeAction`: the `ℓ`-adic
+  functions `t` on systems such that scaling each system `x` by `ιℓ.symm (t x)` preserves the
+  integral forms, and the operator that such a function defines.
+* `New.Patching.BaseLevel.traceElement` (in `New.Congruences.FirstOrder.TiedTraces`): the trace
+  `x ↦ tr (P(N x h) N x g)` on systems of level `L`, as a member of the Hecke algebra.
+* `New.Patching.BaseLevel.tiedIdeal` (in `New.Congruences.FirstOrder.TiedTraces`): the ideal of
+  `𝕋[α]` generated by the `ℓ ^ ν tr[g]` and the traces of the tied relations
+  `r j = γ j - 1 - α j (φ j - 1) H j (φ j)`.
+
+## Relation to the literature
+
+The norm map from one deep auxiliary level to the base level is deformed in parameters, one per
+place, that tie tame inertia to Frobenius. The top coefficient of Ribet's Hecke element, a
+polynomial in these parameters, clears the denominator of the projection to lifts up to a known
+factor; the orders of the even classes do not enter the bound. Auxiliary tame level and first-order
+derivatives in diamond operators occur in the literature in other settings. Related work: Wiles, The
+Iwasawa conjecture for totally real fields, 1990; Lecouturier, Mazur–Tate conjecture for prime
+conductor, 2019; Dotto–Thorne, Residually reducible representations of rank 2, 2026.
+
+At a suitable Frobenius element, the Hecke polynomial of a weak lift is a full chain of roots times
+a factor that is integral once normalised. With the chain lemma this gives, at each added place, an
+integral operator on forms under which the tie of inertia to Frobenius holds and weak lifts do not
+move. In the literature the chain lemma follows from the spherical unitary dual and Jacquet modules.
+Related work: Tadić, Spherical unitary dual of GL(n), 1986; Casselman, Unramified principal series
+of p-adic groups I, 1980; Clozel–Harris–Taylor, Automorphy for some l-adic lifts (Lemma 3.1.3,
+§3.4), 2008.
+-/
+
+open Pi Fintype Polynomial Nat Group Submodule ComplexOrder
+
+attribute [local instance low] Fintype.ofFinite
+
+attribute [local instance 1100] RingHomClass.toAddMonoidHomClass MonoidHomClass.toMulHomClass
+
+namespace New.Patching.BaseLevel
+
+variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [CMType E]
+  [Algebra E Ω] {n : Type} [Fintype n] [DecidableEq n]
+  [Nonempty n] {V : Space E n 1} {κ : Weight E} {J : Type} [Fintype J] [DecidableEq J] {ν c : ℕ}
+  {D : BaseLevel V κ c} (Q : TaylorWilesPlaces E J (ℓ ^ ν)) {N : Isotypic V κ → GalRep ℓ E n}
+  [V.IsStd] [WeilData E] {a : Gal(Ω/E) →* EllAdicIntegers}
+
+/-! ### One place: the operator `∂` -/
+
+set_option synthInstance.maxHeartbeats 200000
+
+omit [Nonempty n] [Fintype J] [DecidableEq J] [V.IsStd] [WeilData E] in
+lemma integralEnd_mul_apply (s s' : D.integralEnd Q.place) (y : D.formsOfLevel Q.place) :
+    (s * s').val y = s.val (s'.val y) := rfl
+
+omit [Nonempty n] [Fintype J] [DecidableEq J] [V.IsStd] [WeilData E] in
+lemma isSMulRegular_integralEnd {k : ℕ} (hk : k ≠ 0) :
+    IsSMulRegular (D.integralEnd Q.place) k := by
+  intro s s' h
+  refine Subtype.ext (LinearMap.ext fun y ↦ ?_)
+  have h_apply : k • s.val y = k • s'.val y := congr(($h).val y)
+  simp only [← cast_smul_eq_nsmul ℂ] at h_apply
+  exact smul_right_injective _ (cast_ne_zero.2 hk) h_apply
+
+omit [DecidableEq J] in
+/-- Let `N x` be the twist of `x.galRep` by `a` (`hN`), and let `frob` be the Frobenius element and
+`q` the order of the residue field at `Q.place j`. If `q = 1` in the target of `σ`, then the traces
+`tr[(frob - q ^ t) H(frob) g]` and `tr[(frob - 1) H(frob) g]` of the `N x` (`traceElement`) act by
+operators with the same image under `σ`. -/
+lemma map_traceElement_sub_pow_mul (hN : IsGalRepTwist N a) {R : Type*} [Ring R]
+    (σ : D.integralEnd Q.place →+* R) {j : J} (q_one : ((Q.place j).q : R) = 1)
+    (H : EllAdicIntegers[X]) (t : ℕ) (g : Gal(Ω/E)) :
+    σ (heckeAction
+      (traceElement hN ((X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H) (Q.frobData j).frob g)) =
+      σ (heckeAction (traceElement hN ((X - 1) * H) (Q.frobData j).frob g)) := by
+  let tr : EllAdicIntegers[X] →+ D.heckeAlgebra Q.place :=
+    .mk' (traceElement hN · (Q.frobData j).frob g) (by simp [traceElement, add_mul, add_def])
+  -- The two polynomials differ by a multiple of `q ^ t - 1`, and `σ` sends `q` to `1`.
+  change σ (heckeAction (tr ((X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H))) =
+    σ (heckeAction (tr ((X - 1) * H)))
+  have p_eq : (X - C ((Q.place j).q ^ t : EllAdicIntegers)) * H =
+      X * H - (Q.place j).q ^ t • H := by
+    simp [sub_mul]
+  have one_eq : (X - 1) * H = X * H - H := sub_one_mul X H
+  rw [p_eq, one_eq, map_sub, map_sub, map_sub, map_sub, map_sub, map_sub, map_nsmul, map_nsmul,
+    map_nsmul]
+  simp [q_one]
+
+/-- Let the auxiliary places `w i = Q.place i` be off the base level, let `N x` be the twist of
+`x.galRep` by `a`, which is `1` at the tame generators, and let `δ` be in the Hecke algebra. Write
+`γ` and `φ` for the tame generator and the Frobenius element at `w j`, and `q` for the order of the
+residue field there. Suppose that the Hecke polynomial at `w j` of every base system where `δ` does
+not vanish is, after scaling by `1 / a(φ)`, a chain of roots `1, q, …, q ^ (t - 1)`, with `t ≠ 0`,
+times a divisor of `H` (`HasRootChain`). Write `Nm` for the sum over `∏ GL_n(𝔽_{w i})`, `c` for the
+common multiple of the stabiliser orders in `D`, and `≡` for equality after the reduction `σ` modulo
+`ℓ ^ ν / (2 n!)`. Then there is an integral operator `∂` (`der`) in `D.localOperators Q j`, made of
+translates at `w j`, such that for all `g` in the Galois group, `Nm_j tr[(γ - 1) g] = 0` and
+`∂ tr[(γ - 1) g] ≡ Nm_j tr[(φ - 1) H(φ) g]`, where `Nm_j` is the sum over `GL_n(𝔽_w)` at `w = w j`,
+and such that each `g ∈ GL_n(𝔽_w)` has an integral operator `Z` with `c ∂ (g - 1) ≡ Nm_j Z` and
+`δ Nm Z = 0`. -/
+theorem exists_mul_traceElement_tameGenerator_eq_frob (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    (j : J) {H : EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ : D.heckeAlgebra Q.place)
+    (h_chain : ∀ x : D.Eigensystem Q.place, x.val ∈ D.Eigensystem ![] → δ.val x ≠ 0 →
+      HasRootChain (x.val.heckePolyAt (Q.place j)) (H.map (algebraMap EllAdicIntegers ℂ))
+        (Q.place j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t)
+    {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (card n)!)) :
+    ∃ der ∈ D.localOperators Q j,
+      (∀ g : Gal(Ω/E),
+        (∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) *
+          heckeAction (traceElement hN (X - 1) (Q.frobData j).isPlaceOver.tameGenerator g) = 0) ∧
+      (∀ g : Gal(Ω/E), σ (der * heckeAction
+          (traceElement hN (X - 1) (Q.frobData j).isPlaceOver.tameGenerator g)) =
+        σ ((∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) *
+          heckeAction (traceElement hN ((X - 1) * H) (Q.frobData j).frob g))) ∧
+      ∀ g : GL (Fin (card n)) (ResField (Q.place j)),
+        ∃ Z : D.integralEnd Q.place, σ (c • (der * (D.residueRep Q (mulSingle j g) - 1))) =
+          σ ((∑ k : GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q (mulSingle j k)) * Z) ∧
+        heckeAction δ *
+          (∑ k : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q k) * Z = 0 := by
+  -- Put `∂ = -Tr p(Ũ) L Tr'` with `p = (X - q ^ t') H` and `t = t' + 1`, where `L` is the norm
+  -- over the stabiliser of a line weighted by the logarithm and `Tr`, `Tr'` are the sums over
+  -- representatives of its cosets and over their inverses.
+  obtain ⟨t', rfl⟩ := Nat.exists_eq_succ_of_ne_zero ht
+  obtain ⟨P⟩ := Q.nonempty_localChoice j
+  have hσ_char : ((ℓ ^ ν : ℕ) : R) = 0 := hσ.natCast_eq_zero
+  let ρ : GL (Fin (card n)) (ResField (Q.place j)) →* D.integralEnd Q.place := D.placeRep Q j
+  let K : Subgroup _ := residueLineStabilizer (ResField (Q.place j)) (card n)
+  let p : EllAdicIntegers[X] := (X - C ((Q.place j).q ^ t' : EllAdicIntegers)) * H
+  obtain ⟨B, B_mem, hB⟩ := exists_aevalHecke_weightedSum (a := a) hQ P p
+  have ρ_mem (k : GL (Fin (card n)) (ResField (Q.place j))) : ρ k ∈ D.localOperators Q j :=
+    residueRep_mem_localOperators hQ k
+  have Tr_mem : cosetNorm ρ K ∈ D.localOperators Q j := sum_mem fun _ _ ↦ ρ_mem _
+  have Tr'_mem : cosetNormInv ρ K ∈ D.localOperators Q j := sum_mem fun _ _ ↦ ρ_mem _
+  have der_mem : cosetDerivative ρ K B ∈ D.localOperators Q j :=
+    neg_mem (mul_mem (mul_mem Tr_mem (B_mem _)) Tr'_mem)
+  refine ⟨cosetDerivative ρ K B, der_mem,
+    norm_mul_traceElement_tameGenerator_eq_zero hQ hN ha j, fun g ↦ ?_, fun g ↦ ?_⟩
+  · -- Replace `p(Ũ)` by `p(φ)`, sum the logarithms over the lines to that of the determinant,
+    -- and read `γ` as the diamond element.
+    have comm (s : D.heckeAlgebra Q.place) : Commute (σ (cosetNormInv ρ K)) (σ (heckeAction s)) :=
+      (localOperators.commute_heckeAction Tr'_mem s).symm.map σ
+    have q_one : ((Q.place j).q : R) = 1 := by
+      simpa [(FinPlace.one_lt_q _).le, sub_eq_zero]
+        using hσ_char.symm.dvd.trans (Q.dvd_q_sub_one j).natCast
+    rw [← tameTrace_one]
+    calc _ = -(σ (cosetNorm ρ K) * σ (B ZMod.valMinAbs * heckeAction (tameTrace Q hN j 1 g)) *
+            σ (cosetNormInv ρ K)) := by
+          simp only [cosetDerivative, neg_mul, map_neg, map_mul, mul_assoc, (comm _).eq]
+      _ = -(σ (cosetNorm ρ K * weightedSum (D.lineRep Q j) P.indLine ZMod.valMinAbs *
+            cosetNormInv ρ K) * σ (heckeAction (tameTrace Q hN j p g))) := by
+          rw [map_aevalHecke_valMinAbs_mul_tameTrace hQ hN ha hB hσ]
+          simp only [map_mul, mul_assoc, (comm _).eq]
+      _ = -σ (weightedSum ρ P.indDet ZMod.valMinAbs * heckeAction (tameTrace Q hN j p g)) := by
+          rw [lineRep, map_cosetNorm_mul_weightedSum_mul_cosetNormInv ρ hσ_char, P.transfer_indLine,
+            map_mul]
+      _ = -(σ ((ρ P.diamond - 1) * weightedSum ρ P.indDet ZMod.valMinAbs) *
+            σ (heckeAction (traceElement hN p (Q.frobData j).frob g))) := by
+          rw [weightedSum_indDet_mul_tameTrace hQ hN ha, map_mul]
+      _ = _ := by
+          rw [map_sub_one_mul_weightedSum_valMinAbs ρ hσ_char _ P.indDet_diamond,
+            map_traceElement_sub_pow_mul Q hN σ q_one H t' g, neg_mul, neg_neg, map_mul]
+          rfl
+  · -- The stabiliser of the line fixes `U' = B 1`, so `c U'` is a norm, and `δ Nm U' = 0`.
+    obtain ⟨Ψ, hΨ⟩ : ∃ Ψ : D.integralEnd Q.place, ∑ k : K, ρ ↑k⁻¹ * Ψ * ρ k = c :=
+      exists_higman_operator hQ (.comp (.mulSingle _ j) K.subtype) fun _ ↦ by simp
+    have B_shift (f : ZMod (ℓ ^ ν) → ℤ) (k : K) :
+        B f * ρ k = B fun s ↦ f (s - (P.indLine k).toAdd) := by
+      ext y : 3
+      rw [hB, ← weightedSum_mul]
+      exact hB f _
+    have norm_inv (k : GL (Fin (card n)) (ResField (Q.place j))) :
+        heckeAction δ * (∑ g, D.residueRep Q g) * ρ k = heckeAction δ * ∑ g, D.residueRep Q g :=
+      (mul_assoc ..).trans (congrArg _ (sum_monoidHom_mul (D.residueRep Q) (mulSingle j k)))
+    have B_fixed (k : K) : ρ k * B 1 = B 1 := lineRep_mul_eq_self hQ hB k
+    have norm_B_zero : heckeAction δ * (∑ g, D.residueRep Q g) * B 1 = 0 :=
+      heckeAction_mul_norm_mul_eq_zero hQ hB (B_mem 1) rfl δ h_chain
+    have no_torsion : IsSMulRegular (D.integralEnd Q.place) (Fintype.card K) :=
+      isSMulRegular_integralEnd Q card_ne_zero
+    exact exists_map_nsmul_mul_sub_one_eq_sum_mul ρ hσ_char P.indLine B B_shift B_fixed hΨ
+      norm_inv norm_B_zero no_torsion g
+
+open Algebra in
+omit [Nonempty n] [Fintype J] [DecidableEq J] [V.IsStd] [WeilData E] in
+/-- Integral operators made of translates at two different auxiliary places (`localOperators`)
+commute. -/
+lemma commute_of_mem_localOperators_of_ne (i j : J) (hij : i ≠ j) (s : D.integralEnd Q.place)
+    (hs : s ∈ D.localOperators Q i)
+    (s' : D.integralEnd Q.place) (hs' : s' ∈ D.localOperators Q j) : Commute s s' := by
+  obtain ⟨g, hg⟩ := hs
+  obtain ⟨g', hg'⟩ := hs'
+  have h_comm : Commute g.1 g'.1 := by
+    refine commute_of_mem_adjoin_of_forall_mem_commute g'.2 ?_
+    rintro _ ⟨h, hh, rfl⟩
+    exact (commute_of_mem_localGroupAlgebra g.2
+      (by simp [Gf.mem_supportedOn.1 hh, Q.apart.1.ne hij, Q.apart.2])).symm
+  ext y : 3
+  simpa [hg, hg'] using LinearMap.congr_fun h_comm.eq y.1
+
+open Finset in
+/-- The family. Let the auxiliary places `w j = Q.place j` be off the base level (`hQ`), and let
+`N x` be the twist of `x.galRep` by `a`, which is `1` at the tame generators (`hN`, `ha`). Let `𝕋`
+be the Hecke algebra, `c` the common multiple of the stabiliser orders in `D`, `Nm` the sum over the
+finite group `∏ GL_n(𝔽_{w j})`, and `𝔞 = tiedIdeal` the ideal of `𝕋[α]` (polynomials over `𝕋` in
+variables `α j`, `j ∈ J`) spanned by the `ℓ ^ ν tr[g]` and the
+`tr[(γ j - 1 - α j (φ j - 1) H j (φ j)) g]`. Here `tr[…]` is the trace of `N x`, read as an element
+of `𝕋`. These generators tie the tame generators `γ j` to the Frobenius elements `φ j`. Write `≡`
+for equality after a ring map `σ` that kills every operator `T` with `2 n! T` divisible by `ℓ ^ ν`
+(`IsReductionMod`). Let `δ = c² δ'` with `δ' ∈ 𝕋`. Suppose that at each `w j`, with residue field of
+order `q`, the following holds for every system of the base level where `δ'` does not vanish: its
+Hecke polynomial, after scaling by `1 / a(φ j)`, is a chain of roots `1, q, …, q ^ (t - 1)`, with
+`t ≠ 0`, times a divisor of `H j` (`HasRootChain`). Then there are integral operators `𝒩 S`, the
+coefficients of `𝒩 = ∑ 𝒩 S α_S` with `α_S = ∏_{j ∈ S} α j`, that commute with `𝕋` and have
+`𝒩 ∅ = Nm`. They satisfy `𝒩 𝔞 ≡ 0` and `δ ^ #J 𝒩 ≡ Y Nm`, where `Y = ∑ Y S α_S` is integral and
+`Y ∅ = δ ^ #J`: one factor `δ` for each place. The first congruence is stated for the coefficient of
+`∏ α j`. As `𝔞` is an ideal, this covers all square-free monomials (multiply by `α_{Sᶜ}`), which are
+all that count where `α j ^ 2 = 0`. -/
+theorem exists_deformed_norm_family (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
+    {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (δ' : D.heckeAlgebra Q.place)
+    (h_chain : ∀ (j : J) (x : D.Eigensystem Q.place), x.val ∈ D.Eigensystem ![] → δ'.val x ≠ 0 →
+      HasRootChain (x.val.heckePolyAt (Q.place j)) ((H j).map (algebraMap EllAdicIntegers ℂ))
+        (Q.place j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t)
+    {R : Type*} [Ring R] {σ : D.integralEnd Q.place →+* R}
+    (hσ : IsReductionMod σ (ℓ ^ ν) (2 * (Fintype.card n)!)) :
+    ∃ 𝒩 Y : Finset J → D.integralEnd Q.place,
+      (∀ (s : D.heckeAlgebra Q.place) (S : Finset J), Commute (heckeAction s) (𝒩 S)) ∧
+      𝒩 ∅ = ∑ g : (j : J) → GL (Fin (Fintype.card n)) (ResField (Q.place j)), D.residueRep Q g ∧
+      (∀ G ∈ tiedIdeal Q hN H,
+        σ (∑ S : Finset J, 𝒩 Sᶜ * heckeAction (G.coeff (∑ j ∈ S, .single j 1))) = 0) ∧
+      (∀ S : Finset J, σ ((c ^ 2 • heckeAction δ') ^ card J * 𝒩 S) =
+        σ (Y S * ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g)) ∧
+      Y ∅ = (c ^ 2 • heckeAction δ') ^ card J := by
+  -- Multiply the factors `Nm j + α j ∂ j`, one for each place.
+  choose der der_mem norm_kills tie der_mul_sub_one using fun j : J ↦
+    exists_mul_traceElement_tameGenerator_eq_frob Q hQ hN ha j ht δ' (h_chain j) hσ
+  obtain ⟨𝒩, comm, h_empty, h_last⟩ := exists_empty_eq_sum_and_insert_eq_mul (D.residueRep Q)
+    (fun j ↦ (D.localOperators Q j).toSubring) (commute_of_mem_localOperators_of_ne Q)
+    (fun _ ↦ residueRep_mem_localOperators hQ) der_mem
+  have hecke_comm (s : D.heckeAlgebra Q.place) (S : Finset J) : Commute (heckeAction s) (𝒩 S) :=
+    comm _ (fun _ _ h ↦ localOperators.commute_heckeAction h s) S
+  obtain ⟨Ψ, hΨ⟩ := exists_higman_operator hQ (.id _) Function.injective_id
+  choose Y factor Y_empty using fun S : Finset J ↦ exists_map_pow_mul_family_eq_mul_norm hΨ
+    (commute_heckeAction_residueRep Q hQ δ') (hecke_comm δ') h_empty h_last der_mul_sub_one S
+    S.card_le_univ
+  refine ⟨𝒩, Y, hecke_comm, h_empty, fun G hG ↦ ?_, factor, Y_empty ∅ rfl⟩
+  -- Prove the claim for all multiples `G' G`; induction over the span reduces it to the multiples
+  -- `G' z` of the generators `z`.
+  suffices multiples : ∀ G' : MvPolynomial J (D.heckeAlgebra Q.place),
+      σ (∑ S, 𝒩 Sᶜ * heckeAction ((G' * G).coeff (∑ j ∈ S, .single j 1))) = 0 by
+    simpa only [one_mul] using multiples 1
+  intro G'
+  induction hG using Submodule.span_induction generalizing G' with
+  | zero => simp
+  | add G₁ G₂ _ _ h₁ h₂ =>
+    simp only [mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add, sum_add_distrib, h₁,
+      h₂, add_zero]
+  | smul G₁ G₂ _ h =>
+    rw [smul_eq_mul, ← mul_assoc]
+    exact h _
+  | mem z hz =>
+    obtain ⟨g, rfl | ⟨j, rfl⟩⟩ := hz
+    · -- The multiples of `ℓ ^ ν` are killed by `σ`.
+      simp only [mul_smul_comm, MvPolynomial.coeff_smul, map_nsmul, ← smul_sum]
+      rw [nsmul_eq_mul, hσ.natCast_eq_zero, zero_mul]
+    · -- The tie at `w j` cancels the two terms of a tied relation.
+      exact map_top_coeff_mul_C_sub_X_mul_C_eq_zero (heckeAction (D := D) (L := Q.place)).toRingHom
+        h_last
+        (norm_kills j g) (tie j g) G'
+
+section
+
+omit [Nonempty n] [V.IsStd] [WeilData E]
+
+/-- Applying a finite sum of integral operators is the sum of the applications. -/
+lemma exists_norm_apply_eq_smul_p1_step1 {G : Type*} [Fintype G]
+    (F : G → D.integralEnd Q.place) (y : D.formsOfLevel Q.place) :
+    (∑ g, F g).val y = ∑ g, (F g).val y := by
+  sorry  -- PROVED
+
+/-- The norm operator applied to a form is the sum of the translates of the form. -/
+lemma exists_norm_apply_eq_smul_p1_step2 (z : D.formsOfLevel Q.place) :
+    (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g).val z =
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val z := by
+  sorry  -- PROVED
+
+/-- The action of the identity element is the identity. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_1 (y : D.formsOfLevel Q.place) :
+    (D.residueRep Q 1).val y = y := by
+  sorry  -- PROVED
+
+/-- `residueRep` is multiplicative: the translate by a product is the iterated translate. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_2
+    (g h : (j : J) → GL (Fin (card n)) (ResField (Q.place j))) (y : D.formsOfLevel Q.place) :
+    (D.residueRep Q (g * h)).val y = (D.residueRep Q g).val ((D.residueRep Q h).val y) := by
+  sorry  -- PROVED
+
+/-- The translate by `k` placed at the single coordinate `j` is the one-place action `placeRep`
+at `j`. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3_r3_1_r5_1 (y : D.formsOfLevel Q.place)
+    (j : J) (k : GL (Fin (card n)) (ResField (Q.place j))) :
+    ((D.residueRep Q (mulSingle j k)).val y : V.forms κ) =
+      ((D.placeRep Q j k).val y : V.forms κ) := by
+  sorry  -- PROVED
+
+/-- A form of base level is fixed by the one-place action `placeRep` at `j`. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3_r3_1_r5_2
+    (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![])
+    (j : J) (k : GL (Fin (card n)) (ResField (Q.place j))) :
+    ((D.placeRep Q j k).val y : V.forms κ) = (y : V.forms κ) := by
+  sorry  -- NOT PROVED
+
+/-- The same fixing statement, read in the ambient space of forms `V.forms κ`, where the base-level
+condition `y.val ∈ D.formsOfLevel ![]` lives. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3_r3_1 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![])
+    (j : J) (k : GL (Fin (card n)) (ResField (Q.place j))) :
+    ((D.residueRep Q (mulSingle j k)).val y : V.forms κ) = (y : V.forms κ) := by
+  sorry  -- NOT PROVED
+
+/-- One place at a time: a form of base level is fixed by the translate by an element of
+`GL_n(𝔽_{w j})` placed at the single coordinate `j`. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![])
+    (j : J) (k : GL (Fin (card n)) (ResField (Q.place j))) :
+    (D.residueRep Q (mulSingle j k)).val y = y := by
+  sorry  -- NOT PROVED
+
+/-- Forms of base level `![]` are fixed by the action `residueRep` of every element of the
+finite group `∏ GL_n(𝔽_{w j})`: base level means invariance under the full local maximal
+compact subgroup at the auxiliary places, which acts through `residueRep`. -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_1 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+    (y : D.formsOfLevel Q.place) (hy : y.val ∈ D.formsOfLevel ![])
+    (g : (j : J) → GL (Fin (card n)) (ResField (Q.place j))) :
+    (D.residueRep Q g).val y = y := by
+  sorry  -- NOT PROVED
+
+/-- Core, for invariant forms: some integral operator `Ψ` has the sum of the translates of `Ψ y`
+equal to `c • y` for every form `y` fixed by all of `∏ GL_n(𝔽_{w j})`. (Orbit–stabiliser: `Ψ`
+keeps `c / |Stab|` times the values on a set of orbit representatives; this is where the real
+content lies.) -/
+lemma exists_norm_apply_eq_smul_p1_step3_r1_2 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :
+    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place,
+      (∀ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        (D.residueRep Q g).val y = y) →
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        (D.residueRep Q g).val (Ψ.val y) = c • y := by
+  sorry  -- NOT PROVED
+
+/-- Core, in distributed form: some integral operator `Ψ` has the sum of the translates of `Ψ y`
+equal to `c • y` for every form `y` of base level. -/
+lemma exists_norm_apply_eq_smul_p1_step3 (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j)) :
+    ∃ Ψ : D.integralEnd Q.place, ∀ y : D.formsOfLevel Q.place, y.val ∈ D.formsOfLevel ![] →
+      ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)),
+        (D.residueRep Q g).val (Ψ.val y) = c • y := by
+  sorry  -- the target
+```
+
+Source declarations of the development's constants in the target's statement (from imported files):
+```lean4
+-- New.ThePrime: Lib/General/Algebra/AdicCompletion.lean, lines 58-59
+/-- The statement that p is prime, as a class that fixes the prime p in scope. -/
+class ThePrime (p : outParam ℕ) : Prop extends Fact p.Prime
+
+-- New.PadicIso: Lib/General/Algebra/AdicCompletion.lean, lines 68-71
+/-- For a prime ℓ, a choice of ring isomorphism ιℓ from ℂ to the algebraic closure of Q_ℓ. -/
+class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
+  /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
+  ιℓ : ℂ ≃+* PadicAlgCl ℓ
+
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.Weight: Lib/GaloisRep/Main/Defs.lean, lines 60-62
+/-- Weights. For `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of columns
+of height `h` of a Young diagram, and `κ.2 v` is an integer exponent of the determinant. -/
+abbrev Weight : Type := (InfinitePlace E → ℕ → ℕ) × (InfinitePlace E → ℤ)
+
+-- New.Patching.BaseLevel: Lib/GaloisRep/TaylorWiles.lean, lines 97-117
+/-- Base data: a finite set `places` of places; a space `forms` of forms of fixed type at `places`;
+a common multiple m of the orders of all stabilisers Γ ∩ gK₀g⁻¹. Here Γ is the group of rational
+points and K₀ = `stdLevel E n`. -/
+structure BaseLevel where
+  /-- The finite set of places of the level. -/
+  places : Finset (FinPlace E)
+  /-- The space of forms of weight `κ` that have the given type at `places`. -/
+  forms : Submodule ℂ (V.forms κ)
+  /-- `forms` is kept by every operator that commutes with the maximal level at the places of
+  `places` and their conjugates. -/
+  map_mem_forms (T : V.forms κ →ₗ[ℂ] V.forms κ) :
+    (∀ k : stdLevel E n, Commute (V.formTranslation κ (componentOn n places k)) T) → forms ≤
+      forms.comap T
+  /-- Some open subgroup acts on `forms` by a character, through its components at the places of
+  `places` and their conjugates. -/
+  exists_level :
+    ∃ (K : Subgroup (Gf E n)) (χ : K →* ℂ),
+      K.IsOpen ∧ forms ≤ levelSpace ((V.formTranslation κ).comp (componentOn n places)) K χ
+  /-- `m` is a multiple of the order of each stabiliser `Γ ∩ g K₀ g⁻¹`, where `Γ` is the group of
+  rational points and `K₀ = stdLevel E n`. -/
+  card_aut_dvd (g : Gf E n) : Nat.card (classAut V.Γf (stdLevel E n) g) ∣ m
+
+-- New.Patching.TaylorWilesPlaces: Lib/GaloisRep/TaylorWiles.lean, lines 73-83
+/-- Auxiliary places as in the Taylor–Wiles method: for each index `j` a Frobenius datum at a
+finite place `w j` of `E`, such that no two of these places are equal or conjugate and `m` divides
+`q_j − 1`, where `q_j` is the order of the residue field at `w j`. -/
+structure TaylorWilesPlaces (E J : Type) [Field E] [NumberField E] [IsCMField E] (m : ℕ)
+    [Algebra E Ω] where
+  /-- For each index `j`, the Frobenius datum at the place `w j`. -/
+  frobData : J → FrobeniusDatum E
+  /-- No two of the places `w j` are equal or conjugate. -/
+  apart : IsConjApart (frobData · |>.place)
+  /-- `m` divides `q_j − 1` for each `j`. -/
+  dvd_q_sub_one (j : J) : m ∣ (frobData j).place.q - 1
+
+-- New.Ω: Lib/ClassField/Places/GaloisDefs.lean, lines 38-41
+/-- The field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is algebraically
+closed and is algebraic over `ℚ`. -/
+def Ω : Type := AlgebraicClosure ℚ
+  deriving Field, IsAlgClosed, CharZero
+
+-- New.instFieldΩ: Lib/ClassField/Places/GaloisDefs.lean, lines 41-41
+  deriving Field, IsAlgClosed, CharZero
+
+-- New.Patching.BaseLevel.IsOffLevel: Lib/GaloisRep/TaylorWiles.lean, lines 175-186
+/-- The places off the level `L`: (a) neither `w` nor its conjugate is in `D.places`, and `w` is not
+above `ℓ`; (b) for each system `x` of level `L`, the forms of `x` in `D.formsOfLevel L` lie in
+`eigenformsAt V κ w (t w)`, where `t = x.heckeEigenvalues` is the chosen system of eigenvalues that
+defines `x`. If `w` splits, (b) says that these forms are spherical at `w` with Hecke eigenvalues
+`t w`; otherwise it is no condition. -/
+def IsOffLevel [ThePrime ℓ] (w : FinPlace E) : Prop :=
+  -- (a) `w` and its conjugate are off `D.places`, and `w` is not above `ℓ`
+  w ∉ D.places ∧
+  star w ∉ D.places ∧
+  ↑ℓ ∉ w.asIdeal ∧
+  -- (b) the forms of level `L` in each system have its eigenvalues at `w`
+  ∀ x ∈ D.Eigensystem L, x.val ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
+
+-- New.FinPlace: Lib/Adelic/Adeles/Basic.lean, lines 90-91
+/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
+abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
+
+-- New.Patching.TaylorWilesPlaces.place: Lib/GaloisRep/TaylorWiles.lean, lines 87-91
+/-- The place `w j` of `Q`: the finite place of its Frobenius datum with index `j`. -/
+abbrev TaylorWilesPlaces.place {E : Type} [Field E] [NumberField E] [IsCMField E]
+    {m : ℕ} [Algebra E Ω] (Q : TaylorWilesPlaces E J m) (j : J) :
+    FinPlace E :=
+  (Q.frobData j).place
+
+-- New.Patching.BaseLevel.FormEnd: Lib/GaloisRep/TaylorWiles.lean, lines 197-202
+/-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
+`New.Patching.BaseLevel.formsOfLevel` attached to the base data D and the family of finite places
+L. -/
+@[reducible]
+def FormEnd [ThePrime ℓ] [PadicIso ℓ] : Type := End ℂ (D.formsOfLevel L)
+  deriving Semiring, Ring, Algebra EllAdicIntegers
+
+-- New.Patching.EllAdicIntegers: Lib/GaloisRep/Main/AllRanks.lean, lines 551-553
+/-- The valuation ring of `ℚ̄_ℓ`, as a new type. -/
+def EllAdicIntegers : Type := intQpBar ℓ
+  deriving CommRing, Algebra _ (PadicAlgCl ℓ)
+
+-- New.Patching.instCommRingEllAdicIntegers: Lib/GaloisRep/Main/AllRanks.lean, lines 553-553
+  deriving CommRing, Algebra _ (PadicAlgCl ℓ)
+
+-- New.Patching.BaseLevel.instSemiringFormEnd: Lib/GaloisRep/TaylorWiles.lean, lines 202-202
+  deriving Semiring, Ring, Algebra EllAdicIntegers
+
+-- New.Patching.BaseLevel.instAlgebraEllAdicIntegersFormEnd: Lib/GaloisRep/TaylorWiles.lean, lines 202-202
+  deriving Semiring, Ring, Algebra EllAdicIntegers
+
+-- New.Patching.BaseLevel.integralEnd: Lib/GaloisRep/TaylorWiles.lean, lines 204-207
+/-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
+`New.Patching.BaseLevel.formsOfLevel` that preserve its integral forms. -/
+abbrev integralEnd [ThePrime ℓ] [PadicIso ℓ] : Subalgebra EllAdicIntegers (D.FormEnd L) :=
+  endPreserving (ellIntegralForms.comap ((formsOfLevel L).subtype.restrictScalars EllAdicIntegers))
+
+-- New.Gf: Lib/Adelic/Unitary/Defs.lean, lines 183-187
+/-- The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1. -/
+@[instance_reducible]
+def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
+  deriving Group, TopologicalSpace, MeasurableSpace, DistribMulAction _ (n → 𝔸f E), PolishSpace,
+  CoeOut _ (GL n (𝔸f E)), CoeOut _ (Matrix n n (𝔸f E)), SecondCountableTopology
+
+-- New.WeylIndex: Lib/GLn/SchurModule/Basic.lean, lines 193-196
+/-- The type of families of chosen standard fillings over the places, in the case where the row
+type is the same finite type n at every place. -/
+abbrev WeylIndex (n : Type) [Fintype n] [DecidableEq n] (κ : Φ → ℕ → ℕ) :
+    Type := WeylIndexFamily (fun _ : Φ ↦ n) κ
+```
+
+Progress report for `exists_norm_apply_eq_smul_p1_step3`: 0/640 prover attempts passed so far.
+A failed attempt:
+```lean4
+ by
+  have h_main : ∃ (Ψ : D.integralEnd Q.place), ∀ (y : D.formsOfLevel Q.place), y.val ∈ D.formsOfLevel ![] → ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val (Ψ.val y) = c • y := by
+    sorry
+  sorry
+
+```
+Lean: banned/none
+A failed attempt:
+```lean4
+ by
+  have h_main : ∃ (Ψ : D.integralEnd Q.place), ∀ (y : D.formsOfLevel Q.place), y.val ∈ D.formsOfLevel ![] → ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val (Ψ.val y) = c • y := by
+    use (c • (1 : D.integralEnd Q.place))
+    intro y hy
+    have h1 : (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val ((c • (1 : D.integralEnd Q.place)).val y)) = c • y := by
+      calc
+        (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val ((c • (1 : D.integralEnd Q.place)).val y))
+          = ∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val (c • y) := by
+            simp [smul_one_smul]
+          _ = c • (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), (D.residueRep Q g).val y) := by
+            simp [Finset.smul_sum, smul_smul]
+          _ = c • y := by
+            congr 1
+            exact?
+    simpa using h1
+  exact h_main
+
+```
+Lean: :316:12: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Proved nearby: `exists_norm_apply_eq_smul_p1_step3_r1_1_r2_2` with:
+```lean4
+by
+  simp_all [residueRep, heckeAction, MonoidHom.map_mul, mul_apply, Function.comp_apply]
+  <;> ext x
+  <;> simp_all [Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+  <;> rfl
+```
+Proved nearby: `exists_norm_apply_eq_smul_p1_step3_r1_1_r2_3_r3_1_r5_1` with:
+```lean4
+by
+  rfl
+```
+
+First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
+
+The target lemma is `exists_norm_apply_eq_smul_p1_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

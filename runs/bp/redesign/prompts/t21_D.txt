@@ -536,72 +536,96 @@ lemma thetaOnRealData_boxProd_eq_mul_p2_step4 {E n b : Type} {s : n → ℤˣ} {
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.Space.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 538-544
+/-- For spaces V, W with signs s, t, the space with concatenated signs whose matrix and point
+are the block diagonal sums of those of V and W. -/
+def sum (W : Space E m t) : Space E (n ⊕ m) (s ⊕ᵥ t) where
+  J := V.J.fromBlocks 0 0 W.J
+  x := blockGL (V.x, W.x)
+  gram_point := by
+    simp [fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, gram_point, stdForm]
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.G.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 428-433
+/-- The block diagonal embedding of the product of the adelic unitary groups for signs s and t
+into the one for the concatenated signs. -/
+def G.sum : G E s × G E t →* G E (s ⊕ᵥ t) :=
+  .prod (.mk' (fun g w ↦ U.sum (signMatrix_sum s t) (g.1.1 w, g.2.1 w))
+      (by simp [← map_mul, funext_iff]))
+    ((U.sum (by simp)).comp (.prodMap (.snd (GInf E s) (Gf E n)) (.snd (GInf E t) (Gf E m))))
 
--- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
-/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
-diag(s) at the infinite places and 1 at the finite places. -/
-structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
-  /-- The matrix over `E` of the hermitian form. -/
-  J : Matrix n n E
-  /-- The point, an invertible adelic matrix. -/
-  x : GL n (𝔸 E)
-  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
-  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+-- New.Space.boxProd: Lib/Weil/Construction/ProductsAndTransport.lean, lines 123-148
+/-- For a sign-compatible splitting of the coordinates, the bounded bilinear map 𝒮(V₁) × 𝒮(V₂) →
+𝒮(V), c₁ ⊠ c₂ = ∬ c₁(y₁)c₂(y₂) ϱ(y₁,0)ϱ(0,y₂)vac dy₁dy₂, where ϱ(y)c(x) = β(y,x)c(x−y). It is the
+product of the underlying functions, see `New.Space.boxProd_val`. -/
+def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
+  tmul
+    { -- Join two vectors into one on `n₁ ⊕ n₂`, then relabel the coordinates along `e`.
+      equiv :=
+        ContinuousAddEquiv.trans
+          (ContinuousAddEquiv.symm
+            (ContinuousAddEquiv.mk' Homeomorph.sumArrowHomeomorphProdArrow (by simp [funext_iff])))
+          { toFun x := x ∘ e.symm
+            invFun x := x ∘ e
+            left_inv := by cat_disch
+            right_inv := by cat_disch
+            map_add' := by cat_disch }
+      -- Both `β` and the vacuum are products over the coordinates.
+      beta_equiv := by
+        simp +singlePass [adelicHeisenberg_beta_eq_prod]
+        simp_all [funext_iff, reindex_equiv e]
+        -- What is left differs only by unfolding the joining of two vectors.
+        exact fun _ _ _ _ ↦ rfl
+      vac_equiv := by
+        simp +singlePass [vacuumFn_eq_prod]
+        simp_all [funext_iff, reindex_equiv e]
+        -- As for `beta_equiv`.
+        exact fun _ _ ↦ rfl }
 
--- New.AutChar: Lib/ClassField/HeckeCharacter/Basic.lean, lines 72-74
-/-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
-field E, trivial on elements coming from E. -/
-abbrev AutChar : Type _ := ↥(charsTrivialOnPrincipal E (unitary (𝔸 E)) Subtype.val)
+-- New.homSigns_sum_target: Lib/Weil/DualPair/FiniteAction.lean, lines 298-306
+/-- Let the bijection `e : n₁ ⊕ n₂ ≃ n` split the signs `s` into `s₁` and `s₂`. Then the induced
+bijection `n₁ × n' ⊕ n₂ × n' ≃ n × n'` splits the signs `homSigns s' s` into `homSigns s' s₁` and
+`homSigns s' s₂`. -/
+lemma homSigns_sum_target (hs : s ∘ e = s₁ ⊕ᵥ s₂) :
+    homSigns s' s ∘ (sumProdDistrib n₁ n₂ n').symm.trans (e.prodCongr (Equiv.refl n')) =
+      homSigns s' s₁ ⊕ᵥ homSigns s' s₂ := by
+  ext (⟨i, j⟩ | ⟨i, j⟩) : 1
+  · simpa [pairSign] using congrFun hs (Sum.inl i)
+  · simpa [pairSign] using congrFun hs (Sum.inr i)
 
--- New.𝒮: Lib/Weil/Construction/AdelicRepresentation.lean, lines 242-245
-/-- The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-under the L¹ norm; it depends only on the signs of V. -/
-def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
-  deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
+-- New.signs_comp_refl: Lib/Weil/MixedModel/IsotropicSplitting.lean, lines 107-107
+lemma signs_comp_refl {m : Sort*} {t : m → ℤˣ} : t ∘ Equiv.refl m = t := rfl
+
+-- New.𝔸: Lib/Adelic/Adeles/Basic.lean, lines 98-100
+/-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
+adele ring of E when E is totally complex. -/
+abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
 
 -- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
 /-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
 matrix at the finite places. -/
 abbrev G : Type _ := GInf E s × Gf E n
 
--- New.PairFock: Lib/Weil/DualPair/WeilAction.lean, lines 317-320
-/-- The Fock space for the signs s′_i s_j of Hom(S,T), repeated at every infinite place. -/
-abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [DecidableEq n]
-    [Fintype n'] [DecidableEq n'] (s : n → ℤˣ) (s' : n' → ℤˣ) : Type :=
-  fockSpace (realSigns E (homSigns s s'))
+-- New.Fock.realBoxProd: Lib/Weil/Fock/Basic.lean, lines 807-811
+/-- For signs ε : ι → ℤˣ and coordinates split by a bijection e : ι₁ ⊕ ι₂ ≃ ι under which ε becomes
+the signs ε₁ : ι₁ → ℤˣ on ι₁ and ε₂ : ι₂ → ℤˣ on ι₂ (`he`), the bounded bilinear map sending two
+Fock vectors c₁, c₂ to their external product x ↦ c₁(x ∘ e ∘ inl) c₂(x ∘ e ∘ inr) in the Fock
+space of ε. -/
+def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
 
--- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
-/-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
-s′(i)s(j). -/
-abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
+-- New.realSigns_comp_split: Lib/Weil/Construction/ProductsAndTransport.lean, lines 113-119
+/-- The splitting of the coordinates induces a sign-compatible splitting of the real coordinates,
+which are indexed by pairs (infinite place, coordinate). -/
+lemma realSigns_comp_split :
+    realSigns E s ∘
+        (Equiv.prodSumDistrib (InfinitePlace E) n₁ n₂).symm.trans
+          (Equiv.prodCongr (Equiv.refl (InfinitePlace E)) e) =
+      realSigns E s₁ ⊕ᵥ realSigns E s₂ := by simp_all [funext_iff]
+
+-- New.Space.θ: Lib/Weil/Construction/AdelicRepresentation.lean, lines 928-931
+/-- The theta functional of `V`. It equals `New.Space.rawTheta` (`New.Space.theta_eq_rawTheta`),
+since `ϱ 0` is the identity. The factor `ϱ 0` makes `V.θ f = f 0` hold by definition, where
+`f x = V.rawTheta (ϱ x f)` is the theta function of `f`. -/
+def θ : 𝒮 V →L[ℂ] ℂ := V.rawTheta ∘L V.ϱ 0
 
 -- New.Space.hom: Lib/Weil/DualPair/Defs.lean, lines 115-131
 /-- The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column): its Gram matrix is
@@ -622,72 +646,46 @@ def Space.hom : Space E (n' × n) (homSigns s s') where
       conjTranspose_transpose_eq_transpose_conjTranspose, transpose_map, ← mul_kronecker_mul,
       ← transpose_mul]
 
--- New.𝔸: Lib/Adelic/Adeles/Basic.lean, lines 98-100
-/-- The product of one copy of ℂ for each infinite place of E with the finite adeles of E. It is the
-adele ring of E when E is totally complex. -/
-abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
+-- New.Space.ϱ: Lib/Weil/Construction/AdelicRepresentation.lean, lines 252-253
+/-- The Heisenberg operator of an adelic vector `y` on `𝒮 V`. -/
+abbrev ϱ : 𝒮 V →L[ℂ] 𝒮 V := V.heisenbergRep.ρ y
 
--- New.Heisenberg.IsVacuum.Model: Lib/Weil/Construction/HeisenbergModel.lean, lines 296-298
-/-- The space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y), as a type; it carries the
-L¹ norm. -/
-def IsVacuum.Model : Type _ := ↥he.modelSubmodule
+-- New.matrixToVec: Lib/Weil/DualPair/Defs.lean, lines 78-79
+/-- A matrix x read as the function (i, j) ↦ x_{ij} on pairs (row, column). -/
+def matrixToVec (x : Matrix m' m R) (p : m' × m) : R := x p.1 p.2
 
--- New.Fock.realHeisenberg: Lib/Weil/Fock/Basic.lean, lines 68-83
-/-- For signs ε, the Heisenberg datum on ℂ^ι given by the continuous unit-modulus bicharacter
-β(x,y) = exp((y*εx − x*εy)/2) = exp(i Im y*εx). -/
-def realHeisenberg : Heisenberg (ι → ℂ) where
-  β x y := Complex.exp ((star y ⬝ᵥ signMatrix ε *ᵥ x - star x ⬝ᵥ signMatrix ε *ᵥ y) / 2)
-  add_left x x' y := by
-    simp [← exp_add, mulVec_add]
-    grind
-  add_right x y y' := by
-    simp [← exp_add, mulVec_add]
-    grind
-  self_eq_one x := by simp
-  norm_eq_one x y := by
-    -- The exponent is purely imaginary.
-    simp [signMatrix, dotProduct, mulVec_diagonal, norm_exp, Finset.sum_add_distrib, sub_eq_zero]
-    grind
-  cont := by fun_prop
+-- New.pairWeil: Lib/Weil/DualPair/Defs.lean, lines 178-183
+/-- The representation (g, h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) of the product of the two adelic
+unitary groups on the data space of Hom(S, T). -/
+def pairWeil : G E s × G E s' →* 𝒮 (S.hom T) →L[ℂ] 𝒮 (S.hom T) where
+  toFun p := pairChar a b p • (S.hom T).ω (G.onHom p)
+  map_one' := by simp
+  map_mul' := by simp [← smul_mul_smul]
+
+-- New.Space.integrated: Lib/Weil/Construction/AdelicRepresentation.lean, lines 960-963
+/-- The bounded bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy, for v in the Fock space, f in
+𝒮(V), y over real vectors in Fock coordinates. -/
+def integrated : Model (realHeisenberg (realSigns E s)) →L[ℂ] 𝒮 V →L[ℂ] 𝒮 V :=
+  (V.heisenbergRep.left (adelicSum E s)).integrated
+
+-- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
+/-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+diag(s) at the infinite places and 1 at the finite places. -/
+structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ) where
+  /-- The matrix over `E` of the hermitian form. -/
+  J : Matrix n n E
+  /-- The point, an invertible adelic matrix. -/
+  x : GL n (𝔸 E)
+  /-- In the basis `x` the form is `diag s` at the infinite places and `1` at the finite places. -/
+  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+
+-- New.AutChar: Lib/ClassField/HeckeCharacter/Basic.lean, lines 72-74
+/-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
+field E, trivial on elements coming from E. -/
+abbrev AutChar : Type _ := ↥(charsTrivialOnPrincipal E (unitary (𝔸 E)) Subtype.val)
 
 -- New.instDecidableEqInfinitePlace_lib: Lib/Adelic/Adeles/Basic.lean, lines 96-96
 instance : DecidableEq (InfinitePlace E) := Classical.decEq _
-
--- New.realSigns: Lib/Weil/Construction/AdelicRepresentation.lean, lines 78-80
-/-- The sign function on pairs (infinite place, coordinate) that returns the sign of the
-coordinate, ignoring the place. -/
-abbrev realSigns : InfinitePlace E × n → ℤˣ := fun p ↦ s p.2
-
--- New.Fock.normalizedVolume: Lib/General/Analysis/GaussianIntegral.lean, lines 118-120
-/-- Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`. -/
-noncomputable def normalizedVolume (ι : Type*) [Fintype ι] : Measure (ι → ℂ) :=
-  NNReal.pi⁻¹ ^ Fintype.card ι • volume
-
--- New.Fock.realVac: Lib/Weil/Fock/Basic.lean, lines 85-86
-/-- The function on ℂ^ι sending x to exp(−|x|²/2). -/
-def realVac : ℂ := Complex.exp (-(star x ⬝ᵥ x) / 2)
-
--- New.Heisenberg.instNormedAddCommGroupModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 311-315
-instance : NormedAddCommGroup he.Model :=
-  .induced _ _ he.toL1 fun v w h ↦ Subtype.ext <| funext fun x ↦ by
-    -- functions that agree almost everywhere have the same reproducing integrals
-    rw [← v.prop.2 x, ← w.prop.2 x]
-    exact integral_congr_ae (.mul_right (by simp_all [IsVacuum.toL1, coe]))
-
--- New.Heisenberg.instAddCommGroupModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 300-300
-deriving instance AddCommGroup, Module ℂ for (he.Model)
-
--- New.Heisenberg.instModuleComplexModel: Lib/Weil/Construction/HeisenbergModel.lean, lines 300-300
-deriving instance AddCommGroup, Module ℂ for (he.Model)
-
--- New.Space.sum: Lib/Adelic/Unitary/ComponentsAndBlockSums.lean, lines 538-544
-/-- For spaces V, W with signs s, t, the space with concatenated signs whose matrix and point
-are the block diagonal sums of those of V and W. -/
-def sum (W : Space E m t) : Space E (n ⊕ m) (s ⊕ᵥ t) where
-  J := V.J.fromBlocks 0 0 W.J
-  x := blockGL (V.x, W.x)
-  gram_point := by
-    simp [fromBlocks_conjTranspose, fromBlocks_map, fromBlocks_multiply, gram_point, stdForm]
 ```
 
 Progress report for `thetaOnRealData_boxProd_eq_mul_p2_step4`: 1/160 prover attempts passed so far.
@@ -719,4 +717,4 @@ Lean: :352:4: error: Tactic `rfl` failed: The left-hand side
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `thetaOnRealData_boxProd_eq_mul_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `thetaOnRealData_boxProd_eq_mul_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

@@ -1,12 +1,24 @@
--- New.ThePrime: Lib/General/Algebra/AdicCompletion.lean, lines 58-59
-/-- The statement that p is prime, as a class that fixes the prime p in scope. -/
-class ThePrime (p : outParam ℕ) : Prop extends Fact p.Prime
+-- New.Selmer.IsRepOfType: New/Congruences/GaloisRepresentations/SelmerHypotheses.lean, lines 630-638
+/-- A representation of a type: `R` is conjugate self-dual of twist `1 - k`, jumps `J` and level `S`
+(`New.Selmer.IsConjSelfDualOfLevel`), and inertia at the place `O.chosenPlace i` acts through the
+roots of the label `c i`, a polynomial over the residue field. -/
+structure IsRepOfType extends IsConjSelfDualOfLevel (n := m) D k J S R where
+  /-- At each place `A`, an element of inertia over `O.chosenPlace i` is killed by the polynomial
+  that `IsLabelledAt` makes from the label `c i` and the tame exponent at level `(card r)!`. -/
+  labelled ⦃i : O.ChosenIndex⦄ ⦃A : ClosurePlace⦄ :
+      IsLabelledAt A (faithfulChar (ResField (O.chosenPlace i))) (card r).factorial
+        (PolyKillsAt R A) (c i)
 
--- New.PadicIso: Lib/General/Algebra/AdicCompletion.lean, lines 68-71
-/-- For a prime ℓ, a choice of ring isomorphism ιℓ from ℂ to the algebraic closure of Q_ℓ. -/
-class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
-  /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
-  ιℓ : ℂ ≃+* PadicAlgCl ℓ
+-- New.jumps: Lib/GaloisRep/Main/Defs.lean, lines 107-115
+/-- The multiset {j − 1 − λ_j} if σ is in the CM type `Φ`, that is if σ equals `Φ v`, the embedding
+that `Φ` picks at the place v of σ, else {λ_j + N − j}, 1 ≤ j ≤ N, with λ the highest weight of κ at
+the place v of σ: λ_j = `κ.2 v` + Σ_{j ≤ h < N} `κ.1 v h`. The index in the code is j − 1, and `u`
+is λ_j + N − j. -/
+def jumps {E : Type} [Field E] [CMType E] (κ : Weight E) (N : ℕ) (σ : E →+* ℂ) : Multiset ℤ :=
+  (Multiset.range N).map fun j ↦
+    let u : ℤ :=
+      κ.2 (InfinitePlace.mk σ) + ∑ h ∈ Finset.Ioo j N, κ.1 (InfinitePlace.mk σ) h + (N - 1 - j)
+    (if σ = Φ (InfinitePlace.mk σ) then N - 1 - u else u)
 
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
@@ -124,35 +136,19 @@ structure New.Data (P : Parameters) where
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
 
--- New.DescentPair: New/UpperBound/Objects/AuxiliaryPair.lean, lines 169-199
-/-- A descent pair: places M and Q, a space W of rank r with an index `numbering` on its basis
-vectors, an embedding of indices into n > r, column multiplicities k⁺ and k⁻, and a character
-μ = `u1Char` whose tame part is trivial off M and Q. -/
-structure DescentPair extends LevelPlaces E where
-  /-- The signs of the basis vectors of `W` at the infinite places. -/
-  signs : r → ℤˣ
-  /-- The hermitian space `W` of rank `r` with the given signs, as a `New.Space`. -/
-  W : Space E r signs
-  /-- The embedding of the index set of the basis of `W` in that of `V = I_n`. -/
-  incl : r ↪ n
-  /-- An index for each basis vector of `W`; under `New.DescentPair.FitsParams` it numbers the
-  vectors within each sign. -/
-  numbering : r → ℕ
-  /-- k⁺: the number of columns of height `i` of the partition at `τ` for the sign `1`, as a
-  function of `τ` and `i`. -/
-  colsPlus : InfinitePlace E → ℕ → ℕ
-  /-- k⁻: the number of columns of height `i` of the partition at `τ` for the sign `-1`, as a
-  function of `τ` and `i`. -/
-  colsMinus : InfinitePlace E → ℕ → ℕ
-  /-- The character μ of `U(1)(𝔸)`, trivial on rational points. -/
-  u1Char : AutChar E
-  /-- The weight of `u1Char`, an integer for each infinite place. -/
-  weight : InfinitePlace E → ℤ
-  /-- The tame part of `u1Char`, a character ψ_w of the residue field for each finite place w. -/
-  tamePart : ∀ w : FinPlace E, MulChar (ResField w) ℂ
-  /-- The character `u1Char` has weight `weight` and tame part `tamePart`. -/
-  hasWeight : u1Char.HasWeight weight tamePart
-  /-- The tame part is trivial at every place other than the chosen places of `M` and `Q`. -/
-  tame_eq_one : ∀ w : FinPlace E, w ∉ toLevelPlaces.places → tamePart w = 1
-  /-- `W` has smaller rank than `V`: `r < n`. -/
-  rank_lt : card r < card n
+-- New.Data.Twist: New/Reduction/Data/LevelAndTwists.lean, lines 279-283
+/-- A twist: a tame character (`New.Data.TameChar`) whose tame part is non-trivial at every place of
+its set Q. -/
+structure Twist extends D.TameChar where
+  /-- The tame part is non-trivial at every place of `Q`. -/
+  tamePart_ne_one : ∀ w ∈ Q, tamePart w ≠ 1
+
+-- New.GalRep: Lib/GaloisRep/Main/LocalConditions.lean, lines 58-60
+/-- A homomorphism from Gal(Ω/E) to the invertible matrices over ℚ̄_ℓ with rows and columns
+indexed by m; continuity is not part of the definition. -/
+abbrev _root_.New.GalRep : Type := Gal(Ω/E) →* GL m (PadicAlgCl ℓ)
+
+-- New.Weight: Lib/GaloisRep/Main/Defs.lean, lines 60-62
+/-- Weights. For `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of columns
+of height `h` of a Young diagram, and `κ.2 v` is an integer exponent of the determinant. -/
+abbrev Weight : Type := (InfinitePlace E → ℕ → ℕ) × (InfinitePlace E → ℤ)

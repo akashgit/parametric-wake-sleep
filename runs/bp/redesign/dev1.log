@@ -1,0 +1,72 @@
+dev1: 16 calls planned, 2 already made; tag total $1.30 of $35.0
+  CALL t29 D1: $0.216 out 3011 tok, tag total $1.52
+  CALL t29 G1: $0.226 out 3525 tok, tag total $1.75
+  CALL t12 D1: $0.218 out 3809 tok, tag total $1.96
+  CALL t12 G1: $0.225 out 4160 tok, tag total $2.19
+  VERDICT t29 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t12 D1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  VERDICT t29 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t12 G1: solved=False composable=False connector=False [('p1', 'GAP_ERROR')] 
+  CALL t1 D1: $0.261 out 5193 tok, tag total $2.45
+  CALL t10 G1: $0.303 out 4147 tok, tag total $2.75
+  CALL t10 D1: $0.333 out 5118 tok, tag total $3.09
+  VERDICT t10 D1: solved=False composable=False connector=None [] banned token in the answer
+  VERDICT t1 D1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  CALL t43 D1: $0.256 out 3472 tok, tag total $3.34
+  VERDICT t43 D1: solved=False composable=False connector=None [] banned token in the answer
+  CALL t43 G1: $0.288 out 5052 tok, tag total $3.63
+  VERDICT t10 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t43 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t1 G1: $0.473 out 15807 tok, tag total $4.10
+  CALL t37 D1: $0.296 out 10011 tok, tag total $4.40
+  CALL t37 G1: $0.242 out 7341 tok, tag total $4.64
+  VERDICT t37 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t18 D1: $0.284 out 8719 tok, tag total $4.93
+  VERDICT t1 G1: solved=False composable=False connector=False [('p2', 'GAP_ERROR')] 
+  VERDICT t18 D1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  VERDICT t37 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+  CALL t18 G1: $0.358 out 12925 tok, tag total $5.28
+  VERDICT t18 G1: solved=False composable=False connector=False [('p0', 'GAP_ERROR')] 
+obligation-redesign test (rt_redesign), 2027-01-02 13:02: 18 calls, $5.28 (D $2.49, G $2.79); tag total $5.28 of $35.0
+
+CALIBRATION
+  t 6 D1:SOLVED G1:SOLVED
+
+DEV
+  t 2 D1:no D2:- G1:no G2:-
+  t29 D1:no D2:- G1:no G2:-
+  t12 D1:no D2:- G1:no G2:-
+  t 1 D1:no D2:- G1:no G2:-
+  t10 D1:no D2:- G1:no G2:-
+  t43 D1:no D2:- G1:no G2:-
+  t37 D1:no D2:- G1:no G2:-
+  t18 D1:no D2:- G1:no G2:-
+
+CONFIRMATION
+  t14 D1:- D2:- G1:- G2:-
+  t 5 D1:- D2:- G1:- G2:-
+  t 4 D1:- D2:- G1:- G2:-
+  t 7 D1:- D2:- G1:- G2:-
+  t 8 D1:- D2:- G1:- G2:-
+  t42 D1:- D2:- G1:- G2:-
+  t24 D1:- D2:- G1:- G2:-
+  t15 D1:- D2:- G1:- G2:-
+  t21 D1:- D2:- G1:- G2:-
+  t22 D1:- D2:- G1:- G2:-
+  t 0 D1:- D2:- G1:- G2:-
+  t26 D1:- D2:- G1:- G2:-
+  t30 D1:- D2:- G1:- G2:-
+  t17 D1:- D2:- G1:- G2:-
+  t36 D1:- D2:- G1:- G2:-
+  t39 D1:- D2:- G1:- G2:-
+  t41 D1:- D2:- G1:- G2:-
+
+EXPLORATORY
+  t11 D1:- G1:-
+  t31 D1:- G1:-
+  t47 D1:- G1:-
+
+PRIMARY (CONFIRMATION novel roots with complete pairs, calls [1]): 0 of 17 roots; solved D 0, G 0; G-only 0, D-only 0; exact McNemar two-sided p = 1.000
+SECONDARY gap composable: D 0, G 0 (G-only 0, D-only 0, p = 1.000); G without the connector 0
+helpers extracted: 10 (10 check in the assembled file); by arm {('G', True): 10}
+

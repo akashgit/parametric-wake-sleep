@@ -977,34 +977,28 @@ lemma thetaOnRealData_mul_real_p2_step3 (γ : AutChar E) (F : 𝒮 (W₁.hom V))
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.rankTwist: Lib/Weil/DualPair/Defs.lean, lines 151-153
+/-- For a character a of [U(1)] and a finite index set of size n, the character a·υ^⌊n/2⌋ of [U(1)],
+where υ is restricted to the norm-one ideles (`upsilonU1`). -/
+def rankTwist (n : Type*) [Fintype n] : AutChar E := a * upsilonU1 ^ (Fintype.card n / 2)
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
+/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
+matrix at the finite places. -/
+abbrev G : Type _ := GInf E s × Gf E n
+
+-- New.realPairWeil: Lib/Weil/DualPair/WeilAction.lean, lines 333-343
+/-- The real Weil representation of the pair with weights γ, γ′: (x, y) acts by
+∏_w (det y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. -/
+@[simps! -isSimp apply_apply]
+def realPairWeil : GInf E s × GInf E s' →* PairFock E s s' →L[ℂ] PairFock E s s' where
+  toFun p :=
+    (∏ w : NumberField.InfinitePlace E, (p.2 w).1.1.det ^ γ w * (p.1 w).1.1.det ^ (-γ' w)) •
+      realWeil (pairHomInf p)
+  map_one' := by simp
+  map_mul' p q := by
+    simp [mul_zpow, prod_mul_distrib]
+    module
 
 -- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
 /-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
@@ -1051,11 +1045,6 @@ under the L¹ norm; it depends only on the signs of V. -/
 def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
   deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
 
--- New.G: Lib/Adelic/Unitary/Defs.lean, lines 236-238
-/-- The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the identity
-matrix at the finite places. -/
-abbrev G : Type _ := GInf E s × Gf E n
-
 -- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
 /-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
 s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
@@ -1073,6 +1062,35 @@ def Gf : Type _ := ↥(U (1 : Matrix n n (𝔸f E)))
 abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [DecidableEq n]
     [Fintype n'] [DecidableEq n'] (s : n → ℤˣ) (s' : n' → ℤˣ) : Type :=
   fockSpace (realSigns E (homSigns s s'))
+
+-- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
+/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
+embedding of E that induces w.
+So `[CMType E]` includes the hypothesis that E is a CM number field. -/
+class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+
+-- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
+/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
+then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
+a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
+splitting character υ equal to −1 at uniformisers of places w = w̄. -/
+class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
+  /-- The element ȷ of E. -/
+  j : E
+  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
+  star_j : star j = -j
+  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
+  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
+  /-- The finite idele α of E. -/
+  α : (𝔸f E)ˣ
+  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
+  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
+      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
+        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
+  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
+  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
+  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
+  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
 
 -- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
 /-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
@@ -1103,28 +1121,8 @@ def Space.hom : Space E (n' × n) (homSigns s s') where
 adele ring of E when E is totally complex. -/
 abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
 
--- New.Heisenberg.IsVacuum.Model: Lib/Weil/Construction/HeisenbergModel.lean, lines 296-298
-/-- The space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y), as a type; it carries the
-L¹ norm. -/
-def IsVacuum.Model : Type _ := ↥he.modelSubmodule
-
--- New.Fock.realHeisenberg: Lib/Weil/Fock/Basic.lean, lines 68-83
-/-- For signs ε, the Heisenberg datum on ℂ^ι given by the continuous unit-modulus bicharacter
-β(x,y) = exp((y*εx − x*εy)/2) = exp(i Im y*εx). -/
-def realHeisenberg : Heisenberg (ι → ℂ) where
-  β x y := Complex.exp ((star y ⬝ᵥ signMatrix ε *ᵥ x - star x ⬝ᵥ signMatrix ε *ᵥ y) / 2)
-  add_left x x' y := by
-    simp [← exp_add, mulVec_add]
-    grind
-  add_right x y y' := by
-    simp [← exp_add, mulVec_add]
-    grind
-  self_eq_one x := by simp
-  norm_eq_one x y := by
-    -- The exponent is purely imaginary.
-    simp [signMatrix, dotProduct, mulVec_diagonal, norm_exp, Finset.sum_add_distrib, sub_eq_zero]
-    grind
-  cont := by fun_prop
+-- New.instDecidableEqInfinitePlace_lib: Lib/Adelic/Adeles/Basic.lean, lines 96-96
+instance : DecidableEq (InfinitePlace E) := Classical.decEq _
 ```
 
 Progress report for `thetaOnRealData_mul_real_p2_step3`: 0/752 prover attempts passed so far.
@@ -1185,4 +1183,4 @@ Lean: :640:2: error: simp_all made no progress
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `thetaOnRealData_mul_real_p2_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `thetaOnRealData_mul_real_p2_step3`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

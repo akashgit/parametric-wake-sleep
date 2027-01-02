@@ -1,0 +1,63 @@
+I couldn't produce a proof I can stand behind. The lean block below is an unchecked, partial draft, not a finished proof: it still contains `sorry` in two places, which the task forbids, and I had no way to run Lean here.
+
+**Why I'm stuck**
+
+- **The goal's definitions aren't shown.** The target is an `IsRepOfType` structure. Its definition is not in the supplied excerpt, and neither are `HasProductLabel` and the local‑global compatibility results for `Attached`.
+- **What I could recover.** From `IsRepOfType.twist_avatar` I can infer the structure's fields:
+  - `toIsConjSelfDual`;
+  - `local_conditions v hv A hA`, which is `IsFiniteTypeAt R A ∧ HasJumpsAt R A J ∧ (v ∉ placesAboveM D → IsGoodAt R A)`;
+  - `labelled i A`, which is `PolyKillsAt R A s (((c i).aroots K).map …).prod` for `s` of tame exponent `y` at `A`.
+- **Why the hypotheses don't suffice.** `h_dual`, `h_fin`, `h_jumps` and `h_kill` only move information from `conjPlace A` to `A`. Something in the development has to supply that information in the first place: an `Attached`/eigenform compatibility lemma, and a lemma turning `HasProductLabel` into `PolyKillsAt`. Their names and exact statements are not in what I was given.
+- **Guessing names won't work.** It would almost certainly fail, as the 464 earlier attempts did.
+
+**What the draft does**
+
+It fills in everything determined by the visible structure: the conjugate self‑dual field, and the split into `A` versus `conjPlace A`. The two remaining holes are marked. Each needs one specific library fact, which I've described in the comments.
+
+```lean4
+lemma isRepOfType_of_hasProductLabel_step6 {O : DescentPair D.E r n} {ϑ : D.Twist}
+    {c : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]} {R : GalRep ℓ D.E m}
+    {S : Set (FinPlace D.E)} {d : (i : O.ChosenIndex) → (ResField (O.chosenPlace i))[X]}
+    (h_setting : IsLiftSetting O d ϑ) {κ : Weight D.E}
+    {f : Gf D.E m → WeylIndex m κ.1 → ℂ} {s : ℕ} {H : FinPlace D.E → ℂ[X]}
+    (hf : f ∈ (stdSpace D.E m).forms κ) (h_eigen : IsEigenform f H) (hR : Attached H R)
+    (h_spherical : ∀ v ∉ S \ (placesDividing D.E ℓ ∪ placesAboveM D),
+      v ∉ (Set.range O.chosenPlace).conjClosure →
+        f ∈ sphericalAt (rightRegular ℂ (Gf D.E m) (WeylIndex m κ.1 → ℂ)) v)
+    {t : Fin s → ℕ}
+    (h_prod : ∀ i : O.ChosenIndex,
+      HasProductLabel f (O.isConjApart_chosenPlace.star_ne i i)
+        (faithfulChar (ResField (O.chosenPlace i))) (card r) (c i) 1 t)
+    [Nonempty m]
+    (h_dual : IsConjSelfDual (card m) R)
+    (h_card : card m = (card m - 1) + 1)
+    (h_fin : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) → IsFiniteTypeAt R A)
+    (h_jumps : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ κ' : Weight D.E, HasJumpsAt R (conjPlace A) (jumps κ' (card m)) →
+        HasJumpsAt R A (jumps κ' (card m)))
+    (h_kill : ∀ A : ClosurePlace, IsFiniteTypeAt R (conjPlace A) →
+      ∀ s' ∈ inertiaGroup Gal(Ω/D.E) (conjPlace A), ∀ Q : (PadicAlgCl ℓ)[X],
+        PolyKillsAt R (conjPlace A) s' Q → PolyKillsAt R A (conjGal s'⁻¹) Q) :
+    IsRepOfType O (card m) (jumps κ (card m))
+      (fun i : O.ChosenIndex ↦ c i * (X - 1) ^ (card m - card r)) S R := by
+  -- UNVERIFIED SKETCH: field names taken from `IsRepOfType.twist_avatar`.
+  refine { toIsConjSelfDual := h_dual, local_conditions v hv A hA := ?_, labelled i A := ?_ }
+  · -- Needs the local–global compatibility of `Attached H R` for the eigenform `f`
+    -- (finite type, Hodge–Tate jumps `jumps κ (card m)`, good reduction where `f` is spherical,
+    -- via `h_spherical`), at `A` or at `conjPlace A`; then transport with
+    -- `h_fin`, `h_jumps`. The name of that compatibility lemma is not visible to me.
+    sorry
+  · -- Needs the lemma turning `HasProductLabel f … (c i) 1 t` into
+    -- `PolyKillsAt R A s (aroots of c i * (X - 1) ^ (card m - card r))` for `A` over
+    -- `O.chosenPlace i` (the `(X - 1)` factor coming from the trivial part of rank
+    -- `card m - card r`); again not visible in the supplied context.
+    sorry
+```
+
+**What would let me finish**
+
+Any one of these would do:
+
+- the definition of `IsRepOfType`;
+- the statements used to prove the original `isRepOfType_of_hasProductLabel`, in particular the `Attached`/`IsEigenform` local‑global lemma and the `HasProductLabel` → `PolyKillsAt` lemma;
+- the ability to run Lean on the file, so I can search with `exact?` against the real environment.

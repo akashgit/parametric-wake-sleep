@@ -1,31 +1,60 @@
--- New.CMType: Lib/Adelic/Adeles/Basic.lean, lines 79-82
-/-- A CM number field E together with a choice, for each infinite place w of E, of a complex
-embedding of E that induces w.
-So `[CMType E]` includes the hypothesis that E is a CM number field. -/
-class CMType extends NumberField E, IsCMField E, PlaceEmbedding E
+-- New.Exchange.IsPeriodIdentity: New/Determinant/Exchange/LargeTriple.lean, lines 762-790
+/-- The identity of periods over `[U W₁]` for a tame character `𝔠` of weight `μ` (an integer for
+each infinite place) and real data `v` of `(X, V' ⊕ W₁)` and `v'` of `(X, V')`, with weight function
+`ρ` and period `I₀`. For each real point `h` there is `p` in `U V' × U W₁` with the following
+property for all invertible `B`, characters `β`, vectors `f`, matrices `x` and points `g`, `y`. Take
+the slice of `v` at `(p h)⁻¹ (B, 0)`, where `p` is read at the infinite places, and move it by `p h`
+in the real Weil representation `realPairWeil`, in which `p h` acts by its Fock operator times
+`∏_w det ^ (⌊n / 2⌋ - μ w)`. Integrate over `u ∈ [U W₁]` its theta functional for the vector
+`f ⊠ (χ⁻¹ ∘ det)` at `(x, 0)` and `(g, y ⊕ u)`, with characters `γ` and `γ β`. The result is
+`ρ h * I₀ / (ν(z / z̄) |z|^(n/2))` times the theta functional for `f` at `x` and `(g, y)`, with
+characters `γ` and `β`, of the slice of `v'` at `B`. Here `z` is the idele equal to `det B` at the
+infinite places and to `1` at the finite places, `ν` is `𝔠.character`, `n` is the rank of `W₁`, and
+`γ = rankTwist ν⁻¹ n` is `ν⁻¹ υ ^ ⌊n / 2⌋` with `υ` the splitting character of the Weil data. -/
+def IsPeriodIdentity (v : PairFock E r (t' ⊕ᵥ s)) (v' : PairFock E r t')
+    (ρ : GInf E (t' ⊕ᵥ s) → ℝ) (I₀ : ℂ) : Prop :=
+  let γ : AutChar E := rankTwist 𝔠.character⁻¹ n
+  ∀ h : GInf E (t' ⊕ᵥ s), ∃ p : G E t' × G E s,
+    ∀ (B : GL b (𝔸 E)) (β : AutChar E) (f : 𝒮 (W₁.hom V')) (x : Matrix b n (𝔸 E)) (g : G E s)
+      (y : G E t'),
+      ∫ u : G E s, thetaOnRealData W₁ (V'.sum W₁) γ (γ * β)
+          (Space.boxProd (homSigns_sum_target signs_comp_refl) f
+            (namedVector W₁ W₁ (stdColDatum 𝔠.semilocalChar 1) 𝔠.readsAt))
+          (fromRows x 0) (g, G.sum (y, u))
+          (realPairWeil (fun w : NumberField.InfinitePlace E ↦ card n / 2 - μ w) 0
+            (1, (G.sum p).1 * h) (realSlice D (V'.sum W₁)
+              (G.adeleMatrix ((G.sum p).1 * h, 1)⁻¹ * fromRows B.val (0 : Matrix n b (𝔸 E))) v))
+          ∂W₁.quotMeasure =
+        ρ h * I₀ / (𝔠.character.baseChange.val (realIdele (infiniteDet B)) *
+            √(ideleAbs (realIdele (infiniteDet B))) ^ card n) *
+          thetaOnRealData W₁ V' γ β f x (g, y) (realSlice D V' B v')
 
--- New.WeilData: Lib/Weil/Construction/WeilData.lean, lines 69-89
-/-- Weil data on E, which contains a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`;
-then E/E⁺ is unramified at the finite places): ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral,
-a finite idele α making Ô self-dual for the pairing (z, u) ↦ ψ_f(ȷαᾱzu) of finite adeles z, u, and a
-splitting character υ equal to −1 at uniformisers of places w = w̄. -/
-class WeilData extends HasPrimitiveRoot5040 E, SplittingChar E where
-  /-- The element ȷ of E. -/
-  j : E
-  /-- ȷ is purely imaginary: its conjugate is −ȷ. -/
-  star_j : star j = -j
-  /-- ȷ has positive imaginary part under each embedding of the CM type. -/
-  im_pos (w : InfinitePlace E) : 0 < (Φ w j).im
-  /-- The finite idele α of E. -/
-  α : (𝔸f E)ˣ
-  /-- At every finite place w, the order of ȷαᾱ is minus the order of the different of E. -/
-  self_dual (w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)) :
-      v ((algebraMap E (𝔸f E) j * α.1 * star α.1) w) =
-        .exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)))
-  /-- c₀ = (1 − ȷ⁻¹) / 2 is an algebraic integer. -/
-  isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
-  /-- At a finite place w fixed by conjugation, υ is −1 on the chosen uniformiser. -/
-  υ_inert (w : FinPlace E) : star w = w → υ.atUniformizer w = -1
+-- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
+/-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
+s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
+abbrev GInf : Type _ := InfinitePlace E → USign s
+
+-- New.Exchange.thetaLarge: Lib/Weil/DualPair/ThetaIntegrals.lean, lines 391-399
+/-- The theta integral over [U(T)] of the datum `localDatum` with real part `v`, the function `Φ`
+at the ramified places `𝔠.ramifiedPlaces` of the split tame character `𝔠`, and the vacuum elsewhere;
+both characters are `rankTwist 𝔠.character⁻¹ n`, that is ν⁻¹υ^⌊n/2⌋ with n = rk S and υ restricted
+to the norm-one ideles. -/
+noncomputable abbrev thetaLarge
+    (v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns s s'))))
+    (Φ : Matrix n' n (LocProd 𝔠.ramifiedPlaces) → ℂ) : G E s → ℂ :=
+  thetaIntegral S T (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+    (localDatum S T v Φ 𝔠.readsAt)
+
+-- New.stdColDatum: Lib/SiegelWeil/Tower/LineGaussSums.lean, lines 73-75
+/-- For a matrix `s` with rows indexed by `b`, the function sending an integral `y` with `det (s y)`
+a unit of `O` to `χ⁻¹ (det (s y))`, and every other `y` to zero. -/
+def stdColDatum (y : Matrix n b F) : ℂ := if IsIntMatrix O y then invOnUnits χ (s * y).det else 0
+
+-- New.Exchange.SplitTameChar.semilocalChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 348-351
+/-- The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an idele supported on S, extended by 0
+to non-invertible elements. -/
+abbrev semilocalChar : MulChar ((i : 𝔠.ramifiedPlaces) → LocField (i : FinPlace E)) ℂ :=
+  localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange 0
 
 -- New.Space: Lib/Adelic/Unitary/Defs.lean, lines 496-504
 /-- A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
@@ -63,17 +92,6 @@ structure Space.Splitting (p : Type*) [Fintype p] [DecidableEq p] where
   /-- The rank of V is the rank of V₀ plus twice the number of columns of k. -/
   protected card_eq : card n = card n₀ + 2 * card p
 
--- New.Exchange.IsBaseAdapted: Lib/Weil/MixedModel/AdaptedSplitting.lean, lines 88-96
-/-- The splitting `D` of `V'` over `V` (with `card p` hyperbolic planes) is adapted: the adelic
-matrix with column blocks `lAdelic`, `kAdelic`, `iAdelic` has orthonormal columns at every infinite
-place and integral entries at every finite place. -/
-class IsBaseAdapted {E : Type} [Field E] [CMType E] {n m p : Type} [Fintype n]
-    [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p] {s : n → ℤˣ}
-    {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V p) : Prop where
-  /-- The block matrix of the three adelic frames is orthonormal at the infinite places and integral
-  at the finite places. -/
-  isOrthoIntegral : IsOrthoIntegral ((D.lAdelic.fromCols D.kAdelic).fromCols D.iAdelic)
-
 -- New.Exchange.SplitTameChar: Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean, lines 208-228
 /-- A character ν (`character`) of [U(1)] of weight e, with e(v) > 0 for every v, and with tame part
 ψ (`tamePart`) non-trivial exactly on a non-empty finite set S (`ramifiedPlaces`) of places disjoint
@@ -107,37 +125,6 @@ abbrev PairFock (E : Type) [Field E] [NumberField E] {n n' : Type} [Fintype n] [
 /-- The Fock vector v is a Schwartz vector: all its moments `fockMoment N v` are finite. -/
 def _root_.New.Exchange.IsSchwartzVector : Prop := ∀ N : ℕ, fockMoment N v ≠ ⊤
 
--- New.U: Lib/General/Groups/CongruenceSubgroups.lean, lines 300-306
-/-- The unitary group U(J) of a matrix J over a commutative ring with involution: the g in
-GL_n(R) with gᴴJg = J. -/
-def U (J : Matrix n n R) : Subgroup (GL n R) where
-  carrier := {g : GL n R | g.1ᴴ * J * g.1 = J}
-  mul_mem' := gram_mul_of_gram_eq
-  one_mem' := by simp
-  inv_mem' := gram_inv_of_gram_eq
-
 -- New.signMatrix: Lib/General/Groups/CongruenceSubgroups.lean, lines 158-159
 /-- The diagonal complex matrix whose entries are the signs s_i = ±1. -/
 def signMatrix (s : n → ℤˣ) : Matrix n n ℂ := Matrix.diagonal fun i : n ↦ (s i : ℂ)
-
--- New.instDecidableEqInfinitePlace_lib: Lib/Adelic/Adeles/Basic.lean, lines 96-96
-instance : DecidableEq (InfinitePlace E) := Classical.decEq _
-
--- New.realSigns: Lib/Weil/Construction/AdelicRepresentation.lean, lines 78-80
-/-- The sign function on pairs (infinite place, coordinate) that returns the sign of the
-coordinate, ignoring the place. -/
-abbrev realSigns : InfinitePlace E × n → ℤˣ := fun p ↦ s p.2
-
--- New.homSigns: Lib/Weil/DualPair/Defs.lean, lines 74-76
-/-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
-s′(i)s(j). -/
-abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
-
--- New.GInf: Lib/Adelic/Unitary/Defs.lean, lines 232-234
-/-- The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group U(diag
-s) = `USign s`, the g in GL_n(ℂ) with gᴴ diag(s) g = diag(s), for each infinite place of E. -/
-abbrev GInf : Type _ := InfinitePlace E → USign s
-
--- New.USign: Lib/General/Groups/CongruenceSubgroups.lean, lines 308-309
-/-- For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε). -/
-abbrev USign (ε : n → ℤˣ) := U (signMatrix ε)

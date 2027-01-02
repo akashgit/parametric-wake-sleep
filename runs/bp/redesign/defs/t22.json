@@ -1,252 +1,325 @@
 {
  "tid": 22,
  "gap": "thetaTerm_stdRowDatum_mul_of_mem_stdLevel_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    pairWeil X V (rankTwist \ud835\udd20.character\u207b\u00b9 m) \u03b3 (1, (1, u))\n        (localDatum X V v (stdRowDatum \u03c3 \ud835\udd20.semilocalChar z\u2080) \ud835\udd20.readsAt) =\n      localDatum X V v (stdRowDatum \u03c3 \ud835\udd20.semilocalChar z\u2080) \ud835\udd20.readsAt",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMType": 3,
+  "New.WeilData": 3,
+  "New.Space": 2,
+  "New.Exchange.SplitTameChar": 2,
+  "New.PairFock": 2,
+  "New.AutChar": 2,
+  "New.IsIntMatrix": 2,
+  "New.Gf": 2,
+  "New.LocProd": 3,
+  "New.SemilocalField": 3,
+  "New.instSemilocalFieldLocProd": 3,
+  "New.instGroupGf": 3,
+  "New.stdLevel": 3,
+  "New.\ud835\udcae": 3,
+  "New.homSigns": 3,
+  "New.Space.hom": 3,
+  "New.instNormedAddCommGroup\ud835\udcae": 3,
+  "New.instNormedSpaceComplex\ud835\udcae": 3,
+  "New.G": 3,
+  "New.GInf": 3,
+  "New.USign": 3,
+  "New.pairWeil": 1,
+  "New.rankTwist": 1,
+  "New.\ud835\udd38": 3,
+  "New.\ud835\udd38f": 3,
+  "New.charsTrivialOnPrincipal": 3,
+  "New.instStarRing\ud835\udd38f": 3,
+  "New.Exchange.localDatum": 1,
+  "New.FinPlace": 3,
+  "New.LocField": 3,
+  "New.evalPlaces": 3,
+  "New.stdRowDatum": 1,
+  "New.Exchange.SplitTameChar.semilocalChar": 1,
+  "New.Exchange.SplitTameChar.readsAt": 1
+ },
  "refs": [
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.WeilData",
-   "Lib/Weil/Construction/WeilData.lean",
-   69,
-   89,
-   1319
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.Exchange.SplitTameChar",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   208,
-   228,
-   1314
-  ],
-  [
-   "New.PairFock",
-   "Lib/Weil/DualPair/WeilAction.lean",
-   317,
-   320,
-   367
-  ],
-  [
-   "New.AutChar",
-   "Lib/ClassField/HeckeCharacter/Basic.lean",
-   72,
-   74,
-   296
-  ],
-  [
-   "New.IsIntMatrix",
-   "Lib/General/LinearAlgebra/IntegralLattices.lean",
-   461,
-   462,
-   183
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.LocProd",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   431,
-   432,
-   182
-  ],
-  [
-   "New.SemilocalField",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   345,
-   368,
-   1315
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
-  ],
-  [
-   "New.stdLevel",
-   "Lib/Adelic/Unitary/Defs.lean",
-   226,
-   228,
-   250
-  ],
-  [
-   "New.\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   242,
-   245,
-   349
-  ],
-  [
-   "New.homSigns",
-   "Lib/Weil/DualPair/Defs.lean",
-   74,
-   76,
-   239
-  ],
-  [
-   "New.instNormedAddCommGroup\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
-  ],
-  [
-   "New.instNormedSpaceComplex\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
-  ],
-  [
-   "New.G",
-   "Lib/Adelic/Unitary/Defs.lean",
-   236,
-   238,
-   220
-  ],
-  [
-   "New.\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   93,
-   94,
-   155
-  ]
- ],
- "skipped": [
-  [
-   "New.instSemilocalFieldLocProd",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   436,
-   462,
-   1883
-  ],
-  [
-   "New.Space.hom",
-   "Lib/Weil/DualPair/Defs.lean",
-   115,
-   131,
-   968
-  ],
-  [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
-  ],
-  [
-   "New.USign",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   308,
-   309,
-   208
-  ],
   [
    "New.pairWeil",
    "Lib/Weil/DualPair/Defs.lean",
    178,
    183,
-   393
+   393,
+   1
   ],
   [
    "New.rankTwist",
    "Lib/Weil/DualPair/Defs.lean",
    151,
    153,
-   315
-  ],
-  [
-   "New.\ud835\udd38",
-   "Lib/Adelic/Adeles/Basic.lean",
-   98,
-   100,
-   250
-  ],
-  [
-   "New.charsTrivialOnPrincipal",
-   "Lib/ClassField/HeckeCharacter/Basic.lean",
-   60,
-   66,
-   533
-  ],
-  [
-   "New.instStarRing\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   800,
-   803,
-   264
+   315,
+   1
   ],
   [
    "New.Exchange.localDatum",
    "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
    304,
    307,
-   370
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
-  ],
-  [
-   "New.LocField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   114,
-   115,
-   162
-  ],
-  [
-   "New.evalPlaces",
-   "Lib/Adelic/Adeles/SemilocalProducts.lean",
-   97,
-   100,
-   274
+   370,
+   1
   ],
   [
    "New.stdRowDatum",
    "Lib/SiegelWeil/Tower/LineGaussSums.lean",
    77,
    79,
-   354
+   354,
+   1
   ],
   [
    "New.Exchange.SplitTameChar.semilocalChar",
    "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
    348,
    351,
-   384
+   384,
+   1
   ],
   [
    "New.Exchange.SplitTameChar.readsAt",
    "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
    282,
    288,
-   601
+   601,
+   1
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
+  ],
+  [
+   "New.Exchange.SplitTameChar",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   208,
+   228,
+   1314,
+   2
+  ],
+  [
+   "New.PairFock",
+   "Lib/Weil/DualPair/WeilAction.lean",
+   317,
+   320,
+   367,
+   2
+  ],
+  [
+   "New.AutChar",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   72,
+   74,
+   296,
+   2
+  ],
+  [
+   "New.IsIntMatrix",
+   "Lib/General/LinearAlgebra/IntegralLattices.lean",
+   461,
+   462,
+   183,
+   2
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   2
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319,
+   3
+  ],
+  [
+   "New.LocProd",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   431,
+   432,
+   182,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
+  ],
+  [
+   "New.stdLevel",
+   "Lib/Adelic/Unitary/Defs.lean",
+   226,
+   228,
+   250,
+   3
+  ],
+  [
+   "New.instNormedAddCommGroup\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
   ]
  ],
- "chars": 7959,
- "probe_ok": true
+ "skipped": [
+  [
+   "New.SemilocalField",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   345,
+   368,
+   1315,
+   3
+  ],
+  [
+   "New.instSemilocalFieldLocProd",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   436,
+   462,
+   1883,
+   3
+  ],
+  [
+   "New.\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   242,
+   245,
+   349,
+   3
+  ],
+  [
+   "New.homSigns",
+   "Lib/Weil/DualPair/Defs.lean",
+   74,
+   76,
+   239,
+   3
+  ],
+  [
+   "New.Space.hom",
+   "Lib/Weil/DualPair/Defs.lean",
+   115,
+   131,
+   968,
+   3
+  ],
+  [
+   "New.instNormedSpaceComplex\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
+  ],
+  [
+   "New.G",
+   "Lib/Adelic/Unitary/Defs.lean",
+   236,
+   238,
+   220,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208,
+   3
+  ],
+  [
+   "New.\ud835\udd38",
+   "Lib/Adelic/Adeles/Basic.lean",
+   98,
+   100,
+   250,
+   3
+  ],
+  [
+   "New.\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   93,
+   94,
+   155,
+   3
+  ],
+  [
+   "New.charsTrivialOnPrincipal",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   60,
+   66,
+   533,
+   3
+  ],
+  [
+   "New.instStarRing\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   800,
+   803,
+   264,
+   3
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   3
+  ],
+  [
+   "New.LocField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   114,
+   115,
+   162,
+   3
+  ],
+  [
+   "New.evalPlaces",
+   "Lib/Adelic/Adeles/SemilocalProducts.lean",
+   97,
+   100,
+   274,
+   3
+  ]
+ ],
+ "chars": 7943,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Space\nDEFHEAD New.Space\nDEFHEAD New.Exchange.SplitTameChar\nDEFHEAD Equiv\nDEFHEAD New.PairFock\nDEFHEAD New.AutChar\nDEFHEAD Matrix\nDEFHEAD New.IsIntMatrix\nDEFHEAD New.Gf\nDEFHEAD Membership\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.WeilData Lib.Weil.Construction.WeilData 69 89 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.Exchange.SplitTameChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 208 228 0\nDEFC New.PairFock Lib.Weil.DualPair.WeilAction 317 320 0\nDEFC New.AutChar Lib.ClassField.HeckeCharacter.Basic 72 74 0\nDEFC New.IsIntMatrix Lib.General.LinearAlgebra.IntegralLattices 461 462 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.LocProd Lib.Adelic.Adeles.LocalFactors 431 432 0\nDEFC New.SemilocalField Lib.Adelic.Adeles.LocalFactors 345 368 0\nDEFC New.instSemilocalFieldLocProd Lib.Adelic.Adeles.LocalFactors 436 462 1\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.stdLevel Lib.Adelic.Unitary.Defs 226 228 0\nDEFC New.\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 242 245 0\nDEFC New.homSigns Lib.Weil.DualPair.Defs 74 76 0\nDEFC New.Space.hom Lib.Weil.DualPair.Defs 115 131 0\nDEFC New.instNormedAddCommGroup\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.instNormedSpaceComplex\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.G Lib.Adelic.Unitary.Defs 236 238 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.USign Lib.General.Groups.CongruenceSubgroups 308 309 0\nDEFC New.pairWeil Lib.Weil.DualPair.Defs 178 183 0\nDEFC New.rankTwist Lib.Weil.DualPair.Defs 151 153 0\nDEFC New.\ud835\udd38 Lib.Adelic.Adeles.Basic 98 100 0\nDEFC New.\ud835\udd38f Lib.Adelic.Adeles.Basic 93 94 0\nDEFC New.charsTrivialOnPrincipal Lib.ClassField.HeckeCharacter.Basic 60 66 0\nDEFC New.instStarRing\ud835\udd38f Lib.Adelic.Adeles.Basic 800 803 1\nDEFC New.Exchange.localDatum Lib.ClassField.HeckeCharacter.SplitTameCharacters 304 307 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.LocField Lib.Adelic.Adeles.Basic 114 115 0\nDEFC New.evalPlaces Lib.Adelic.Adeles.SemilocalProducts 97 100 0\nDEFC New.stdRowDatum Lib.SiegelWeil.Tower.LineGaussSums 77 79 0\nDEFC New.Exchange.SplitTameChar.semilocalChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 348 351 0\nDEFC New.Exchange.SplitTameChar.readsAt Lib.ClassField.HeckeCharacter.SplitTameCharacters 282 288 0"
 }

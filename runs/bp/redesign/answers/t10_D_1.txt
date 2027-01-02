@@ -1,0 +1,48 @@
+**I could not produce a complete proof.** The block below compiles only up to two explicitly marked `sorry`s, so it breaks your "no `sorry`" rule. I'm giving it as a faithful partial result rather than a proof that looks complete but fails. I had no way to run Lean here, so even the parts without `sorry` are unchecked.
+
+**Why the target can't be closed from what's available:**
+
+1. **Neatness.** The value of `deltaForm` at a point of the class of `x` is a sum over `classAut stdEmbFin.range (levelY ϑ m) x` of rational translates of `v`. `Rows.weylNormSq_deltaForm_le` only gives a bound involving `Nat.card (classAut …) ^ 2`. Equality with `weylNormSq (σ ∘ v)` holds only when that group is trivial. That is exactly the board piece `…_step4_r1_1`, which is NOT PROVED, along with every neatness piece under it.
+   - The real argument: a rational point of finite order in a principal congruence subgroup at an odd place of the modulus is trivial.
+   - That argument needs the definitions of `levelY`, `levelPlaces` and `Modulus` and a p-adic torsion-freeness result, none of which are given here.
+2. **The nonzero case once the group is trivial.** This is `…_step4_r1_2_r2_1`, also NOT PROVED. It needs:
+   - the definition of `deltaForm`, to get value = `weightRep γ v` on the class;
+   - invariance of `weylNormSq ∘ σ` under rational unitary points. Mathematically this holds because `E` is CM, so `σ(γ)` is unitary for the standard form.
+
+   None of these appear among the available statements.
+
+The 416 failed attempts on this target are consistent with this: it really depends on the unproved pieces.
+
+```lean4
+lemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E (D.Y D.m)) :
+    (lastPathDelta ϑ x v).val.val g = 0 ∨
+      weylNormSq (σ ∘ (lastPathDelta ϑ x v).val.val g) = weylNormSq (σ ∘ v) := by
+  -- Step 1 (neatness of `levelY ϑ m`): the stabiliser of the class of `x` is trivial.
+  -- Available facts: its elements have finite order, are rational points, and their
+  -- conjugates by `x` lie in the level. What is missing is torsion-freeness of the
+  -- principal congruence subgroup at an odd place dividing `gridModulus ϑ`
+  -- (board piece `…_step4_r1_1`, NOT PROVED).
+  have hbot : classAut stdEmbFin.range (D.levelY ϑ D.m) x = ⊥ := by
+    refine (Subgroup.eq_bot_iff_forall _).2 fun γ hγ ↦ ?_
+    have h_fin := weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_1 ϑ x γ hγ
+    have h_conj := weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_1_r5_1 ϑ x γ hγ
+    have h_rat := weylNormSq_lastPathConjDelta_le_p2_step4_r1_1_r2_2_r3_1_r4_1_r5_3 ϑ x hγ
+    sorry -- GAP: torsion-freeness of the level at a place of the modulus
+  by_cases h : (lastPathDelta ϑ x v).val.val g = 0
+  · exact Or.inl h
+  · right
+    -- Step 2: with trivial stabiliser, a nonzero value is `weightRep γ v` for one rational
+    -- `γ` (g = γ x k), and `weylNormSq ∘ σ` is invariant under rational unitary points
+    -- (board piece `…_step4_r1_2_r2_1`, NOT PROVED; needs the definition of `deltaForm`).
+    sorry -- GAP: value of `deltaForm` on the class, and invariance of the Weyl norm
+```
+
+To finish the target, the two NOT PROVED pieces `…_step4_r1_1` (the stabiliser is trivial) and `…_step4_r1_2_r2_1` (norm of a nonzero value) have to be proved first. After that the target follows in three lines:
+
+```lean
+by_cases h : _ = 0
+· exact .inl h
+· exact .inr (r1_2_r2_1 ϑ x v r1_1 σ g h)
+```
+
+For those, the prover needs the source of `deltaForm`, `classAut`, `levelY` and `weylNormSq`.

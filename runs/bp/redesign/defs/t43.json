@@ -1,378 +1,487 @@
 {
  "tid": 43,
  "gap": "isRepOfType_of_hasProductLabel_step6",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    IsRepOfType O (card m) (jumps \u03ba (card m))\n      (fun i : O.ChosenIndex \u21a6 c i * (X - 1) ^ (card m - card r)) S R",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.ThePrime": 3,
+  "New.PadicIso": 3,
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.DescentPair": 2,
+  "New.Data.Twist": 2,
+  "New.GalRep": 2,
+  "New.Selmer.IsLiftSetting": 2,
+  "New.Weight": 2,
+  "New.IsEigenform": 2,
+  "New.GaloisRep.Attached": 2,
+  "New.Selmer.IsConjSelfDual": 2,
+  "New.Selmer.IsRepOfType": 1,
+  "New.Data.E": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.Parameters.instCMTypeE": 3,
+  "New.LevelPlaces": 3,
+  "New.CMType": 3,
+  "New.ResField": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.instFieldResField": 3,
+  "New.EmbeddedNumberField": 3,
+  "New.CMFieldWithRoot5040": 3,
+  "New.Selmer.instCMFieldWithRoot5040E": 3,
+  "New.FinPlace": 3,
+  "New.Gf": 3,
+  "New.Data.instIsCMFieldE": 3,
+  "New.WeylIndex": 3,
+  "New.Space.forms": 3,
+  "New.stdSpace": 3,
+  "New.\u03a9": 3,
+  "New.instField\u03a9": 3,
+  "New.placesDividing": 3,
+  "New.Selmer.placesAboveM": 3,
+  "Set.conjClosure": 3,
+  "New.sphericalAt": 3,
+  "New.rightRegular": 3,
+  "New.instGroupGf": 3,
+  "New.HasProductLabel": 3,
+  "New.IsConjApart": 3,
+  "New.LevelPlaces.isConjApart_chosenPlace": 3,
+  "New.faithfulChar": 3,
+  "New.faithfulChar_injective": 3,
+  "New.instFiniteResField": 3,
+  "New.ClosurePlace": 3,
+  "New.GaloisRep.IsFiniteTypeAt": 3,
+  "New.conjPlace": 3,
+  "New.GaloisRep.HasJumpsAt": 3,
+  "New.jumps": 1,
+  "New.inertiaGroup": 3,
+  "New.GaloisRep.PolyKillsAt": 3,
+  "New.conjGal": 3
+ },
  "refs": [
-  [
-   "New.ThePrime",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   58,
-   59,
-   212
-  ],
-  [
-   "New.PadicIso",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   68,
-   71,
-   311
-  ],
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
-  [
-   "New.DescentPair",
-   "New/UpperBound/Objects/AuxiliaryPair.lean",
-   169,
-   199,
-   1844
-  ]
- ],
- "skipped": [
-  [
-   "New.Data.Twist",
-   "New/Reduction/Data/LevelAndTwists.lean",
-   279,
-   283,
-   334
-  ],
-  [
-   "New.GalRep",
-   "Lib/GaloisRep/Main/LocalConditions.lean",
-   58,
-   60,
-   286
-  ],
-  [
-   "New.Selmer.IsLiftSetting",
-   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
-   576,
-   602,
-   1936
-  ],
-  [
-   "New.Weight",
-   "Lib/GaloisRep/Main/Defs.lean",
-   60,
-   62,
-   324
-  ],
-  [
-   "New.IsEigenform",
-   "Lib/GaloisRep/Main/Defs.lean",
-   79,
-   84,
-   511
-  ],
-  [
-   "New.GaloisRep.Attached",
-   "Lib/GaloisRep/Main/AttachedRepresentations.lean",
-   57,
-   74,
-   1363
-  ],
-  [
-   "New.Selmer.IsConjSelfDual",
-   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
-   289,
-   300,
-   850
-  ],
   [
    "New.Selmer.IsRepOfType",
    "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
    630,
    638,
-   806
-  ],
-  [
-   "New.Data.E",
-   "New/Reduction/Data/AdmissibleData.lean",
-   180,
-   181,
-   234
-  ],
-  [
-   "New.Parameters.instFieldE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   196,
-   196,
-   128
-  ],
-  [
-   "New.Parameters.instCMTypeE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   298,
-   302,
-   364
-  ],
-  [
-   "New.LevelPlaces",
-   "Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
-   344,
-   360,
-   863
-  ],
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.ResField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   125,
-   128,
-   251
-  ],
-  [
-   "New.Data.instNumberFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   170
-  ],
-  [
-   "New.instFieldResField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   128,
-   128,
-   102
-  ],
-  [
-   "New.EmbeddedNumberField",
-   "Lib/ClassField/Places/DecompositionCompletion.lean",
-   290,
-   292,
-   312
-  ],
-  [
-   "New.CMFieldWithRoot5040",
-   "Lib/GaloisRep/Main/SelmerModules.lean",
-   58,
-   61,
-   390
-  ],
-  [
-   "New.Selmer.instCMFieldWithRoot5040E",
-   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
-   59,
-   62,
-   366
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.Data.instIsCMFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   168
-  ],
-  [
-   "New.WeylIndex",
-   "Lib/GLn/SchurModule/Basic.lean",
-   193,
-   196,
-   330
-  ],
-  [
-   "New.Space.forms",
-   "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
-   200,
-   203,
-   377
-  ],
-  [
-   "New.stdSpace",
-   "Lib/Adelic/Unitary/Defs.lean",
-   547,
-   553,
-   307
-  ],
-  [
-   "New.\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   38,
-   41,
-   268
-  ],
-  [
-   "New.instField\u03a9",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   41,
-   41,
-   110
-  ],
-  [
-   "New.placesDividing",
-   "Lib/GaloisRep/Main/SelmerModules.lean",
-   77,
-   78,
-   248
-  ],
-  [
-   "New.Selmer.placesAboveM",
-   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
-   74,
-   76,
-   293
-  ],
-  [
-   "Set.conjClosure",
-   "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
-   77,
-   78,
-   225
-  ],
-  [
-   "New.sphericalAt",
-   "Lib/Weil/Unramified/SplitHecke.lean",
-   75,
-   77,
-   313
-  ],
-  [
-   "New.rightRegular",
-   "Lib/Adelic/Hecke/Basic.lean",
-   52,
-   57,
-   402
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
-  ],
-  [
-   "New.HasProductLabel",
-   "Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean",
-   235,
-   248,
-   1121
-  ],
-  [
-   "New.IsConjApart",
-   "Lib/Adelic/Unitary/CongruenceLevels.lean",
-   244,
-   250,
-   481
-  ],
-  [
-   "New.LevelPlaces.isConjApart_chosenPlace",
-   "Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
-   445,
-   448,
-   376
-  ],
-  [
-   "New.faithfulChar",
-   "Lib/LocalGL/Green/TauFunctions.lean",
-   80,
-   84,
-   460
-  ],
-  [
-   "New.faithfulChar_injective",
-   "Lib/General/Geometry/GaloisCovers.lean",
-   179,
-   184,
-   491
-  ],
-  [
-   "New.instFiniteResField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   569,
-   571,
-   229
-  ],
-  [
-   "New.ClosurePlace",
-   "Lib/ClassField/Places/GaloisDefs.lean",
-   45,
-   46,
-   201
-  ],
-  [
-   "New.GaloisRep.IsFiniteTypeAt",
-   "Lib/GaloisRep/Main/LocalConditions.lean",
-   91,
-   100,
-   744
-  ],
-  [
-   "New.conjPlace",
-   "Lib/ClassField/Global/CMSplittingCharacters.lean",
-   796,
-   798,
-   289
-  ],
-  [
-   "New.GaloisRep.HasJumpsAt",
-   "Lib/GaloisRep/Main/LocalConditions.lean",
-   132,
-   134,
-   331
+   806,
+   1
   ],
   [
    "New.jumps",
    "Lib/GaloisRep/Main/Defs.lean",
    107,
    115,
-   676
+   676,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
+  ],
+  [
+   "New.Data.Twist",
+   "New/Reduction/Data/LevelAndTwists.lean",
+   279,
+   283,
+   334,
+   2
+  ],
+  [
+   "New.GalRep",
+   "Lib/GaloisRep/Main/LocalConditions.lean",
+   58,
+   60,
+   286,
+   2
+  ],
+  [
+   "New.Weight",
+   "Lib/GaloisRep/Main/Defs.lean",
+   60,
+   62,
+   324,
+   2
+  ]
+ ],
+ "skipped": [
+  [
+   "New.DescentPair",
+   "New/UpperBound/Objects/AuxiliaryPair.lean",
+   169,
+   199,
+   1844,
+   2
+  ],
+  [
+   "New.Selmer.IsLiftSetting",
+   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   576,
+   602,
+   1936,
+   2
+  ],
+  [
+   "New.IsEigenform",
+   "Lib/GaloisRep/Main/Defs.lean",
+   79,
+   84,
+   511,
+   2
+  ],
+  [
+   "New.GaloisRep.Attached",
+   "Lib/GaloisRep/Main/AttachedRepresentations.lean",
+   57,
+   74,
+   1363,
+   2
+  ],
+  [
+   "New.Selmer.IsConjSelfDual",
+   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   289,
+   300,
+   850,
+   2
+  ],
+  [
+   "New.ThePrime",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   58,
+   59,
+   212,
+   3
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311,
+   3
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234,
+   3
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128,
+   3
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364,
+   3
+  ],
+  [
+   "New.LevelPlaces",
+   "Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
+   344,
+   360,
+   863,
+   3
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.ResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   125,
+   128,
+   251,
+   3
+  ],
+  [
+   "New.Data.instNumberFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   170,
+   3
+  ],
+  [
+   "New.instFieldResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   128,
+   128,
+   102,
+   3
+  ],
+  [
+   "New.EmbeddedNumberField",
+   "Lib/ClassField/Places/DecompositionCompletion.lean",
+   290,
+   292,
+   312,
+   3
+  ],
+  [
+   "New.CMFieldWithRoot5040",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   58,
+   61,
+   390,
+   3
+  ],
+  [
+   "New.Selmer.instCMFieldWithRoot5040E",
+   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   59,
+   62,
+   366,
+   3
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   3
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.Data.instIsCMFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   168,
+   3
+  ],
+  [
+   "New.WeylIndex",
+   "Lib/GLn/SchurModule/Basic.lean",
+   193,
+   196,
+   330,
+   3
+  ],
+  [
+   "New.Space.forms",
+   "Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+   200,
+   203,
+   377,
+   3
+  ],
+  [
+   "New.stdSpace",
+   "Lib/Adelic/Unitary/Defs.lean",
+   547,
+   553,
+   307,
+   3
+  ],
+  [
+   "New.\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   38,
+   41,
+   268,
+   3
+  ],
+  [
+   "New.instField\u03a9",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   41,
+   41,
+   110,
+   3
+  ],
+  [
+   "New.placesDividing",
+   "Lib/GaloisRep/Main/SelmerModules.lean",
+   77,
+   78,
+   248,
+   3
+  ],
+  [
+   "New.Selmer.placesAboveM",
+   "New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+   74,
+   76,
+   293,
+   3
+  ],
+  [
+   "Set.conjClosure",
+   "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
+   77,
+   78,
+   225,
+   3
+  ],
+  [
+   "New.sphericalAt",
+   "Lib/Weil/Unramified/SplitHecke.lean",
+   75,
+   77,
+   313,
+   3
+  ],
+  [
+   "New.rightRegular",
+   "Lib/Adelic/Hecke/Basic.lean",
+   52,
+   57,
+   402,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
+  ],
+  [
+   "New.HasProductLabel",
+   "Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean",
+   235,
+   248,
+   1121,
+   3
+  ],
+  [
+   "New.IsConjApart",
+   "Lib/Adelic/Unitary/CongruenceLevels.lean",
+   244,
+   250,
+   481,
+   3
+  ],
+  [
+   "New.LevelPlaces.isConjApart_chosenPlace",
+   "Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
+   445,
+   448,
+   376,
+   3
+  ],
+  [
+   "New.faithfulChar",
+   "Lib/LocalGL/Green/TauFunctions.lean",
+   80,
+   84,
+   460,
+   3
+  ],
+  [
+   "New.faithfulChar_injective",
+   "Lib/General/Geometry/GaloisCovers.lean",
+   179,
+   184,
+   491,
+   3
+  ],
+  [
+   "New.instFiniteResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   569,
+   571,
+   229,
+   3
+  ],
+  [
+   "New.ClosurePlace",
+   "Lib/ClassField/Places/GaloisDefs.lean",
+   45,
+   46,
+   201,
+   3
+  ],
+  [
+   "New.GaloisRep.IsFiniteTypeAt",
+   "Lib/GaloisRep/Main/LocalConditions.lean",
+   91,
+   100,
+   744,
+   3
+  ],
+  [
+   "New.conjPlace",
+   "Lib/ClassField/Global/CMSplittingCharacters.lean",
+   796,
+   798,
+   289,
+   3
+  ],
+  [
+   "New.GaloisRep.HasJumpsAt",
+   "Lib/GaloisRep/Main/LocalConditions.lean",
+   132,
+   134,
+   331,
+   3
   ],
   [
    "New.inertiaGroup",
    "Lib/ClassField/Places/GaloisDefs.lean",
    226,
    232,
-   395
+   395,
+   3
   ],
   [
    "New.GaloisRep.PolyKillsAt",
    "Lib/GaloisRep/Main/LocalConditions.lean",
    102,
    112,
-   918
+   918,
+   3
   ],
   [
    "New.conjGal",
    "Lib/GaloisRep/Main/SelmerModules.lean",
    100,
    104,
-   325
+   325,
+   3
   ]
  ],
- "chars": 7915,
- "probe_ok": true
+ "chars": 7976,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD New.DescentPair\nDEFHEAD New.Data.Twist\nDEFHEAD New.GalRep\nDEFHEAD Set\nDEFHEAD New.Selmer.IsLiftSetting\nDEFHEAD New.Weight\nDEFHEAD Nat\nDEFHEAD Membership\nDEFHEAD New.IsEigenform\nDEFHEAD New.GaloisRep.Attached\nDEFHEAD New.Selmer.IsConjSelfDual\nDEFHEAD Eq\nDEFC New.ThePrime Lib.General.Algebra.AdicCompletion 58 59 0\nDEFC New.PadicIso Lib.General.Algebra.AdicCompletion 68 71 0\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.DescentPair New.UpperBound.Objects.AuxiliaryPair 169 199 0\nDEFC New.Data.Twist New.Reduction.Data.LevelAndTwists 279 283 0\nDEFC New.GalRep Lib.GaloisRep.Main.LocalConditions 58 60 0\nDEFC New.Selmer.IsLiftSetting New.Congruences.GaloisRepresentations.SelmerHypotheses 576 602 0\nDEFC New.Weight Lib.GaloisRep.Main.Defs 60 62 0\nDEFC New.IsEigenform Lib.GaloisRep.Main.Defs 79 84 0\nDEFC New.GaloisRep.Attached Lib.GaloisRep.Main.AttachedRepresentations 57 74 0\nDEFC New.Selmer.IsConjSelfDual New.Congruences.GaloisRepresentations.SelmerHypotheses 289 300 0\nDEFC New.Selmer.IsRepOfType New.Congruences.GaloisRepresentations.SelmerHypotheses 630 638 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.LevelPlaces Lib.Adelic.AutomorphicForms.PAdicGauge 344 360 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.ResField Lib.Adelic.Adeles.Basic 125 128 0\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.instFieldResField Lib.Adelic.Adeles.Basic 128 128 1\nDEFC New.EmbeddedNumberField Lib.ClassField.Places.DecompositionCompletion 290 292 0\nDEFC New.CMFieldWithRoot5040 Lib.GaloisRep.Main.SelmerModules 58 61 0\nDEFC New.Selmer.instCMFieldWithRoot5040E New.Congruences.GaloisRepresentations.SelmerHypotheses 59 62 1\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.Data.instIsCMFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.WeylIndex Lib.GLn.SchurModule.Basic 193 196 0\nDEFC New.Space.forms Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms 200 203 0\nDEFC New.stdSpace Lib.Adelic.Unitary.Defs 547 553 0\nDEFC New.\u03a9 Lib.ClassField.Places.GaloisDefs 38 41 0\nDEFC New.instField\u03a9 Lib.ClassField.Places.GaloisDefs 41 41 1\nDEFC New.placesDividing Lib.GaloisRep.Main.SelmerModules 77 78 0\nDEFC New.Selmer.placesAboveM New.Congruences.GaloisRepresentations.SelmerHypotheses 74 76 0\nDEFC Set.conjClosure Lib.Adelic.Unitary.ComponentsAndBlockSums 77 78 0\nDEFC New.sphericalAt Lib.Weil.Unramified.SplitHecke 75 77 0\nDEFC New.rightRegular Lib.Adelic.Hecke.Basic 52 57 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.HasProductLabel Lib.GaloisRep.LocalGlobal.LocalFormTypes 235 248 0\nDEFC New.IsConjApart Lib.Adelic.Unitary.CongruenceLevels 244 250 0\nDEFC New.LevelPlaces.isConjApart_chosenPlace Lib.Adelic.AutomorphicForms.PAdicGauge 445 448 1\nDEFC New.faithfulChar Lib.LocalGL.Green.TauFunctions 80 84 0\nDEFC New.faithfulChar_injective Lib.General.Geometry.GaloisCovers 179 184 1\nDEFC New.instFiniteResField Lib.Adelic.Adeles.Basic 569 571 1\nDEFC New.ClosurePlace Lib.ClassField.Places.GaloisDefs 45 46 0\nDEFC New.GaloisRep.IsFiniteTypeAt Lib.GaloisRep.Main.LocalConditions 91 100 0\nDEFC New.conjPlace Lib.ClassField.Global.CMSplittingCharacters 796 798 0\nDEFC New.GaloisRep.HasJumpsAt Lib.GaloisRep.Main.LocalConditions 132 134 0\nDEFC New.jumps Lib.GaloisRep.Main.Defs 107 115 0\nDEFC New.inertiaGroup Lib.ClassField.Places.GaloisDefs 226 232 0\nDEFC New.GaloisRep.PolyKillsAt Lib.GaloisRep.Main.LocalConditions 102 112 0\nDEFC New.conjGal Lib.GaloisRep.Main.SelmerModules 100 104 0"
 }

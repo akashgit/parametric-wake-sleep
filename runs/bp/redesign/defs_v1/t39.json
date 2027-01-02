@@ -1,0 +1,85 @@
+{
+ "tid": 39,
+ "gap": "tamePart_eq_one_of_isChosen_step3",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Selmer.placesAboveM"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616
+  ],
+  [
+   "New.Data.TameChar",
+   "New/Reduction/Data/LevelAndTwists.lean",
+   257,
+   274,
+   1051
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204
+  ],
+  [
+   "New.Data.IsChosen",
+   "New/Derivatives/Field/ChosenPlaces.lean",
+   66,
+   68,
+   256
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128
+  ],
+  [
+   "New.ResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   125,
+   128,
+   251
+  ],
+  [
+   "New.Data.instNumberFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   170
+  ],
+  [
+   "New.instFieldResField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   128,
+   128,
+   102
+  ]
+ ],
+ "skipped": [],
+ "chars": 7949,
+ "probe_ok": true
+}

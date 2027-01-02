@@ -1,0 +1,38 @@
+I could not check this against Lean, so the proof below is a best guess. It relies on guessed unfoldings of `realImage`, `realCoord`, the Weil datum `j` and `sqrtNegDInE`, none of which I could see. The underlying math:
+
+- `realImage γ (τ, k) = √(2π · Im Φ τ(ȷ)) · Φ τ (γ k)`, with `ȷ = -(√-d)⁻¹`.
+- `Φ τ (√-d) = i√d`, so `Φ τ ȷ = i/√d` and `Im Φ τ(ȷ) = 1/√d`.
+- The scale is therefore `√(2π/√d)`, which is `areaScale`. Dividing by it, which is nonzero, leaves `Φ τ (γ k)`.
+
+The proof first reduces to the multiplied form. It then tries several unfolding routes in turn, inside `first` blocks.
+
+```lean4
+/-- The entry of `realImage γ` at `(τ, k)`, divided by the scale `areaScale`, is `Φ τ (γ k)`. -/
+lemma resolutionLinearForm_realImage_p2_step2 {P : Parameters} {s : ℕ} {n : Type}
+    (γ : n → P.E s) (τ : InfinitePlace (P.E s)) (k : n) :
+    (realImage γ : InfinitePlace (P.E s) × n → ℂ) (τ, k) / (P.areaScale : ℂ) = Φ τ (γ k) := by
+  have h_ne : (P.areaScale : ℂ) ≠ 0 := P.areaScale.ne_zero
+  rw [div_eq_iff h_ne]
+  -- The imaginary part of `Φ τ ȷ`, `ȷ = -(√-d)⁻¹`, is `1 / √d`.
+  have h_sq : (Φ τ (P.sqrtNegDInE s).val) = (√(P.d : ℝ) : ℂ) * Complex.I := by
+    first
+      | simp [sqrtNegDInE, P.phi_algebraMap s τ]
+      | simp [sqrtNegDInE, map_ofNat, Complex.ext_iff]
+      | (simp [sqrtNegDInE]; ring)
+  have h_dpos : (0 : ℝ) < √(P.d : ℝ) :=
+    Real.sqrt_pos.2 (by exact_mod_cast P.d_prime.pos)
+  have h_j : Φ τ (-(P.sqrtNegDInE s).val⁻¹) = Complex.I / (√(P.d : ℝ) : ℂ) := by
+    have h0 : ((√(P.d : ℝ) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast h_dpos.ne'
+    rw [map_neg, map_inv₀, h_sq]
+    field_simp
+    simp [Complex.I_sq]
+  first
+    | (simp only [realImage, realCoord, areaScale, Units.val_mk0, Function.comp_apply]
+       simp [WeilData.j, instWeilDataE, h_j, div_eq_mul_inv, mul_comm, mul_left_comm,
+         mul_assoc])
+    | (simp [realImage, realCoord, areaScale, h_j, div_eq_mul_inv, mul_comm, mul_left_comm,
+         mul_assoc])
+    | (unfold realImage realCoord areaScale
+       simp [h_j, div_eq_mul_inv]
+       ring_nf)
+```

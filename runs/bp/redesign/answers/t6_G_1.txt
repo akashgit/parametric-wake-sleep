@@ -1,0 +1,57 @@
+The proof goes in two steps:
+
+1. A general helper shows that conjugating by `Y` and by `X` gives the same matrix when `Y = a • X` for a unit scalar `a`, over any commutative ring.
+2. For the target, both base matrices are scalar-unit multiples of `U.x`:
+   - `U.neg.x = normNegOneIdele E • U.x`, which is the PROVED piece `..._r1_3_r3_1`.
+   - `(flipSpace U).x = star (flipIdele normNegOne 1) • U.x`, which comes from unfolding `flipSpace_x`.
+
+Applying the helper once to each side, after the PROVED unfoldings `..._r1_1` and `..._r1_2`, turns both sides into the same statement about `U.x`.
+
+I have not compiled this. The least certain step is the `flipSpace` base-matrix equation, where the scalar-matrix coercion is handled by `simp`. That step has several fallback tactics.
+
+```lean4
+/-- Conjugation by an invertible matrix is unchanged when the matrix is rescaled by a unit
+scalar: if `Y = a • X` with `a` a unit, then `Y * M * Y⁻¹ = X * M * X⁻¹`. -/
+lemma GL_conj_eq_of_coe_eq_unit_smul {R : Type*} [CommRing R] {m : Type*} [Fintype m]
+    [DecidableEq m] (X Y : GL m R) (a : Rˣ)
+    (h : (Y : Matrix m m R) = (a : R) • (X : Matrix m m R)) (M : Matrix m m R) :
+    (Y : Matrix m m R) * M * ((Y⁻¹ : GL m R) : Matrix m m R) =
+      (X : Matrix m m R) * M * ((X⁻¹ : GL m R) : Matrix m m R) := by
+  have hX : (X : Matrix m m R) = ((a⁻¹ : Rˣ) : R) • (Y : Matrix m m R) := by
+    rw [h, smul_smul, Units.inv_mul, one_smul]
+  have hinv : ((Y⁻¹ : GL m R) : Matrix m m R) =
+      ((a⁻¹ : Rˣ) : R) • ((X⁻¹ : GL m R) : Matrix m m R) := by
+    calc ((Y⁻¹ : GL m R) : Matrix m m R)
+        = ((Y⁻¹ : GL m R) : Matrix m m R) *
+            ((X : Matrix m m R) * ((X⁻¹ : GL m R) : Matrix m m R)) := by
+          rw [Units.mul_inv, Matrix.mul_one]
+      _ = ((a⁻¹ : Rˣ) : R) • (((Y⁻¹ : GL m R) : Matrix m m R) * (Y : Matrix m m R) *
+            ((X⁻¹ : GL m R) : Matrix m m R)) := by
+          rw [hX]
+          simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc]
+      _ = _ := by rw [Units.inv_mul, Matrix.one_mul]
+  rw [hinv, h]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Units.mul_inv, Units.inv_mul,
+    one_smul]
+
+/-- Membership in the rational points of `flipSpace U` is the same as membership in those of
+`U.neg`. -/
+lemma neg_mem_flipSpace_Gamma_iff_step2 (U : Space E b u) (h : G E (-u)) :
+    h ∈ (flipSpace U).Γ ↔ h ∈ U.neg.Γ := by
+  have hflip : ((flipSpace U).x : Matrix b b (𝔸 E)) =
+      ((star (flipIdele normNegOne 1) : (𝔸 E)ˣ) : 𝔸 E) • (U.x : Matrix b b (𝔸 E)) := by
+    first
+    | rw [flipSpace_x]
+    | rw [Seesaw.flipSpace_x]
+    | simp only [Seesaw.flipSpace]
+    first
+    | (simp [Matrix.smul_eq_diagonal_mul]; done)
+    | (simp; done)
+    | (ext i j; simp [Matrix.mul_apply, Matrix.diagonal_apply, Matrix.smul_apply,
+        Matrix.scalar_apply])
+    | rfl
+  obtain ⟨d₂, hd₂⟩ := neg_mem_flipSpace_Gamma_iff_step2_r1_3_r3_1 U
+  rw [neg_mem_flipSpace_Gamma_iff_step2_r1_1, neg_mem_flipSpace_Gamma_iff_step2_r1_2,
+    GL_conj_eq_of_coe_eq_unit_smul U.x (flipSpace U).x _ hflip,
+    GL_conj_eq_of_coe_eq_unit_smul U.x U.neg.x d₂ hd₂]
+```

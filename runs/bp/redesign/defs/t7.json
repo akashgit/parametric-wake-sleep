@@ -1,392 +1,505 @@
 {
  "tid": 7,
  "gap": "integral_thetaOnRealData_eq_zero_step4",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u222b l : G E s, thetaOnRealData W (V.sum W) (rankTwist \ud835\udd20.character\u207b\u00b9 n)\n        (rankTwist \ud835\udd20.character\u207b\u00b9 n * \u03b2)\n        (boxProd (homSigns_sum_target signs_comp_refl) f\n          (namedVector W W (stdColDatum \ud835\udd20.semilocalChar 1) \ud835\udd20.readsAt))\n        (Matrix.fromRows x 0) (g, G.sum (y, l)) w \u2202W.quotMeasure = 0",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.CMType": 3,
+  "New.WeilData": 3,
+  "New.Space": 2,
+  "New.Exchange.SplitTameChar": 2,
+  "New.AutChar": 2,
+  "New.\ud835\udcae": 2,
+  "New.G": 1,
+  "New.PairFock": 2,
+  "New.Exchange.IsSchwartzVector": 2,
+  "New.homSigns": 3,
+  "New.Space.hom": 3,
+  "New.\ud835\udd38": 3,
+  "New.instDecidableEqInfinitePlace_lib": 3,
+  "New.realSigns": 3,
+  "New.GInf": 3,
+  "New.Gf": 3,
+  "New.USign": 3,
+  "New.instMeasurableSpaceMatrix_lib": 3,
+  "New.instMeasurableSpaceGf": 3,
+  "New.Space.quotMeasure": 1,
+  "New.Heisenberg.IsVacuum.Model": 3,
+  "New.Fock.realHeisenberg": 3,
+  "New.Fock.normalizedVolume": 3,
+  "New.Fock.realVac": 3,
+  "New.Fock.isVacuum_realVac": 3,
+  "New.Heisenberg.instNormedAddCommGroupModel": 3,
+  "New.Heisenberg.instAddCommGroupModel": 3,
+  "New.Heisenberg.instModuleComplexModel": 3,
+  "New.Exchange.thetaOnRealData": 1,
+  "New.Space.sum": 1,
+  "New.rankTwist": 1,
+  "New.\ud835\udd38f": 3,
+  "New.charsTrivialOnPrincipal": 3,
+  "New.instStarRing\ud835\udd38f": 3,
+  "New.instNormedAddCommGroup\ud835\udcae": 3,
+  "New.instNormedSpaceComplex\ud835\udcae": 3,
+  "New.Space.boxProd": 1,
+  "New.homSigns_sum_target": 1,
+  "New.signs_comp_refl": 1,
+  "New.Exchange.namedVector": 1,
+  "New.FinPlace": 3,
+  "New.LocField": 3,
+  "New.instSemilocalFieldLocProd": 3,
+  "New.evalPlaces": 3,
+  "New.stdColDatum": 1,
+  "New.Exchange.SplitTameChar.semilocalChar": 1,
+  "New.Exchange.SplitTameChar.readsAt": 1,
+  "New.instGroupGf": 3,
+  "New.G.sum": 1,
+  "New.Fock.fockSpace": 3,
+  "New.Fock.holomorphicCoord": 3,
+  "New.Heisenberg.instNormedSpaceComplexModel": 3,
+  "New.Fock.realBoxProd": 3,
+  "New.realSigns_comp_split": 3
+ },
  "refs": [
-  [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
-  ],
-  [
-   "New.WeilData",
-   "Lib/Weil/Construction/WeilData.lean",
-   69,
-   89,
-   1319
-  ],
-  [
-   "New.Space",
-   "Lib/Adelic/Unitary/Defs.lean",
-   496,
-   504,
-   578
-  ],
-  [
-   "New.Exchange.SplitTameChar",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   208,
-   228,
-   1314
-  ],
-  [
-   "New.AutChar",
-   "Lib/ClassField/HeckeCharacter/Basic.lean",
-   72,
-   74,
-   296
-  ],
-  [
-   "New.\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   242,
-   245,
-   349
-  ],
   [
    "New.G",
    "Lib/Adelic/Unitary/Defs.lean",
    236,
    238,
-   220
-  ],
-  [
-   "New.PairFock",
-   "Lib/Weil/DualPair/WeilAction.lean",
-   317,
-   320,
-   367
-  ],
-  [
-   "New.Exchange.IsSchwartzVector",
-   "Lib/Weil/Fock/WeightedNorms.lean",
-   106,
-   107,
-   253
-  ],
-  [
-   "New.homSigns",
-   "Lib/Weil/DualPair/Defs.lean",
-   74,
-   76,
-   239
-  ],
-  [
-   "New.Space.hom",
-   "Lib/Weil/DualPair/Defs.lean",
-   115,
-   131,
-   968
-  ],
-  [
-   "New.\ud835\udd38",
-   "Lib/Adelic/Adeles/Basic.lean",
-   98,
-   100,
-   250
-  ],
-  [
-   "New.instDecidableEqInfinitePlace_lib",
-   "Lib/Adelic/Adeles/Basic.lean",
-   96,
-   96,
-   145
-  ],
-  [
-   "New.realSigns",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   78,
-   80,
-   264
-  ],
-  [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
-  ],
-  [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
-  ],
-  [
-   "New.USign",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   308,
-   309,
-   208
-  ],
-  [
-   "New.instMeasurableSpaceMatrix_lib",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   132,
-   132,
-   146
-  ]
- ],
- "skipped": [
-  [
-   "New.instMeasurableSpaceGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   171
-  ],
-  [
-   "New.Space.quotMeasure",
-   "Lib/Adelic/Reduction/FiniteVolume.lean",
-   371,
-   376,
-   492
-  ],
-  [
-   "New.Heisenberg.IsVacuum.Model",
-   "Lib/Weil/Construction/HeisenbergModel.lean",
-   296,
-   298,
-   250
-  ],
-  [
-   "New.Fock.realHeisenberg",
-   "Lib/Weil/Fock/Basic.lean",
-   68,
-   83,
-   703
-  ],
-  [
-   "New.Fock.normalizedVolume",
-   "Lib/General/Analysis/GaussianIntegral.lean",
-   118,
-   120,
-   268
-  ],
-  [
-   "New.Fock.realVac",
-   "Lib/Weil/Fock/Basic.lean",
-   85,
-   86,
-   165
-  ],
-  [
-   "New.Fock.isVacuum_realVac",
-   "Lib/Weil/Fock/Basic.lean",
-   300,
-   340,
-   2515
-  ],
-  [
-   "New.Heisenberg.instNormedAddCommGroupModel",
-   "Lib/Weil/Construction/HeisenbergModel.lean",
-   311,
-   315,
-   409
-  ],
-  [
-   "New.Heisenberg.instAddCommGroupModel",
-   "Lib/Weil/Construction/HeisenbergModel.lean",
-   300,
-   300,
-   155
-  ],
-  [
-   "New.Heisenberg.instModuleComplexModel",
-   "Lib/Weil/Construction/HeisenbergModel.lean",
-   300,
-   300,
-   156
+   220,
+   1
   ],
   [
    "New.Exchange.thetaOnRealData",
    "New/Determinant/Exchange/LargeTriple.lean",
    70,
    79,
-   786
+   786,
+   1
   ],
   [
    "New.Space.sum",
    "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
    538,
    544,
-   454
-  ],
-  [
-   "New.rankTwist",
-   "Lib/Weil/DualPair/Defs.lean",
-   151,
-   153,
-   315
-  ],
-  [
-   "New.\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   93,
-   94,
-   155
-  ],
-  [
-   "New.charsTrivialOnPrincipal",
-   "Lib/ClassField/HeckeCharacter/Basic.lean",
-   60,
-   66,
-   533
-  ],
-  [
-   "New.instStarRing\ud835\udd38f",
-   "Lib/Adelic/Adeles/Basic.lean",
-   800,
-   803,
-   264
-  ],
-  [
-   "New.instNormedAddCommGroup\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
-  ],
-  [
-   "New.instNormedSpaceComplex\ud835\udcae",
-   "Lib/Weil/Construction/AdelicRepresentation.lean",
-   245,
-   245,
-   155
-  ],
-  [
-   "New.Space.boxProd",
-   "Lib/Weil/Construction/ProductsAndTransport.lean",
-   123,
-   148,
-   1329
-  ],
-  [
-   "New.homSigns_sum_target",
-   "Lib/Weil/DualPair/FiniteAction.lean",
-   298,
-   306,
-   611
-  ],
-  [
-   "New.signs_comp_refl",
-   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
-   107,
-   107,
-   160
-  ],
-  [
-   "New.Exchange.namedVector",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   297,
-   302,
-   553
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
-  ],
-  [
-   "New.LocField",
-   "Lib/Adelic/Adeles/Basic.lean",
-   114,
-   115,
-   162
-  ],
-  [
-   "New.instSemilocalFieldLocProd",
-   "Lib/Adelic/Adeles/LocalFactors.lean",
-   436,
-   462,
-   1883
-  ],
-  [
-   "New.evalPlaces",
-   "Lib/Adelic/Adeles/SemilocalProducts.lean",
-   97,
-   100,
-   274
-  ],
-  [
-   "New.stdColDatum",
-   "Lib/SiegelWeil/Tower/LineGaussSums.lean",
-   73,
-   75,
-   340
-  ],
-  [
-   "New.Exchange.SplitTameChar.semilocalChar",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   348,
-   351,
-   384
-  ],
-  [
-   "New.Exchange.SplitTameChar.readsAt",
-   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
-   282,
-   288,
-   601
-  ],
-  [
-   "New.instGroupGf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   186,
-   186,
-   161
+   454,
+   1
   ],
   [
    "New.G.sum",
    "Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
    428,
    433,
-   467
+   467,
+   1
+  ],
+  [
+   "New.rankTwist",
+   "Lib/Weil/DualPair/Defs.lean",
+   151,
+   153,
+   315,
+   1
+  ],
+  [
+   "New.Space.boxProd",
+   "Lib/Weil/Construction/ProductsAndTransport.lean",
+   123,
+   148,
+   1329,
+   1
+  ],
+  [
+   "New.homSigns_sum_target",
+   "Lib/Weil/DualPair/FiniteAction.lean",
+   298,
+   306,
+   611,
+   1
+  ],
+  [
+   "New.signs_comp_refl",
+   "Lib/Weil/MixedModel/IsotropicSplitting.lean",
+   107,
+   107,
+   160,
+   1
+  ],
+  [
+   "New.Exchange.namedVector",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   297,
+   302,
+   553,
+   1
+  ],
+  [
+   "New.stdColDatum",
+   "Lib/SiegelWeil/Tower/LineGaussSums.lean",
+   73,
+   75,
+   340,
+   1
+  ],
+  [
+   "New.Exchange.SplitTameChar.semilocalChar",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   348,
+   351,
+   384,
+   1
+  ],
+  [
+   "New.Exchange.SplitTameChar.readsAt",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   282,
+   288,
+   601,
+   1
+  ],
+  [
+   "New.Space.quotMeasure",
+   "Lib/Adelic/Reduction/FiniteVolume.lean",
+   371,
+   376,
+   492,
+   1
+  ],
+  [
+   "New.Space",
+   "Lib/Adelic/Unitary/Defs.lean",
+   496,
+   504,
+   578,
+   2
+  ],
+  [
+   "New.AutChar",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   72,
+   74,
+   296,
+   2
+  ],
+  [
+   "New.\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   242,
+   245,
+   349,
+   2
+  ]
+ ],
+ "skipped": [
+  [
+   "New.Exchange.SplitTameChar",
+   "Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+   208,
+   228,
+   1314,
+   2
+  ],
+  [
+   "New.PairFock",
+   "Lib/Weil/DualPair/WeilAction.lean",
+   317,
+   320,
+   367,
+   2
+  ],
+  [
+   "New.Exchange.IsSchwartzVector",
+   "Lib/Weil/Fock/WeightedNorms.lean",
+   106,
+   107,
+   253,
+   2
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.WeilData",
+   "Lib/Weil/Construction/WeilData.lean",
+   69,
+   89,
+   1319,
+   3
+  ],
+  [
+   "New.homSigns",
+   "Lib/Weil/DualPair/Defs.lean",
+   74,
+   76,
+   239,
+   3
+  ],
+  [
+   "New.Space.hom",
+   "Lib/Weil/DualPair/Defs.lean",
+   115,
+   131,
+   968,
+   3
+  ],
+  [
+   "New.\ud835\udd38",
+   "Lib/Adelic/Adeles/Basic.lean",
+   98,
+   100,
+   250,
+   3
+  ],
+  [
+   "New.instDecidableEqInfinitePlace_lib",
+   "Lib/Adelic/Adeles/Basic.lean",
+   96,
+   96,
+   145,
+   3
+  ],
+  [
+   "New.realSigns",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   78,
+   80,
+   264,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208,
+   3
+  ],
+  [
+   "New.instMeasurableSpaceMatrix_lib",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   132,
+   132,
+   146,
+   3
+  ],
+  [
+   "New.instMeasurableSpaceGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   171,
+   3
+  ],
+  [
+   "New.Heisenberg.IsVacuum.Model",
+   "Lib/Weil/Construction/HeisenbergModel.lean",
+   296,
+   298,
+   250,
+   3
+  ],
+  [
+   "New.Fock.realHeisenberg",
+   "Lib/Weil/Fock/Basic.lean",
+   68,
+   83,
+   703,
+   3
+  ],
+  [
+   "New.Fock.normalizedVolume",
+   "Lib/General/Analysis/GaussianIntegral.lean",
+   118,
+   120,
+   268,
+   3
+  ],
+  [
+   "New.Fock.realVac",
+   "Lib/Weil/Fock/Basic.lean",
+   85,
+   86,
+   165,
+   3
+  ],
+  [
+   "New.Fock.isVacuum_realVac",
+   "Lib/Weil/Fock/Basic.lean",
+   300,
+   340,
+   2515,
+   3
+  ],
+  [
+   "New.Heisenberg.instNormedAddCommGroupModel",
+   "Lib/Weil/Construction/HeisenbergModel.lean",
+   311,
+   315,
+   409,
+   3
+  ],
+  [
+   "New.Heisenberg.instAddCommGroupModel",
+   "Lib/Weil/Construction/HeisenbergModel.lean",
+   300,
+   300,
+   155,
+   3
+  ],
+  [
+   "New.Heisenberg.instModuleComplexModel",
+   "Lib/Weil/Construction/HeisenbergModel.lean",
+   300,
+   300,
+   156,
+   3
+  ],
+  [
+   "New.\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   93,
+   94,
+   155,
+   3
+  ],
+  [
+   "New.charsTrivialOnPrincipal",
+   "Lib/ClassField/HeckeCharacter/Basic.lean",
+   60,
+   66,
+   533,
+   3
+  ],
+  [
+   "New.instStarRing\ud835\udd38f",
+   "Lib/Adelic/Adeles/Basic.lean",
+   800,
+   803,
+   264,
+   3
+  ],
+  [
+   "New.instNormedAddCommGroup\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
+  ],
+  [
+   "New.instNormedSpaceComplex\ud835\udcae",
+   "Lib/Weil/Construction/AdelicRepresentation.lean",
+   245,
+   245,
+   155,
+   3
+  ],
+  [
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   3
+  ],
+  [
+   "New.LocField",
+   "Lib/Adelic/Adeles/Basic.lean",
+   114,
+   115,
+   162,
+   3
+  ],
+  [
+   "New.instSemilocalFieldLocProd",
+   "Lib/Adelic/Adeles/LocalFactors.lean",
+   436,
+   462,
+   1883,
+   3
+  ],
+  [
+   "New.evalPlaces",
+   "Lib/Adelic/Adeles/SemilocalProducts.lean",
+   97,
+   100,
+   274,
+   3
+  ],
+  [
+   "New.instGroupGf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   186,
+   186,
+   161,
+   3
   ],
   [
    "New.Fock.fockSpace",
    "Lib/Weil/Fock/Basic.lean",
    542,
    545,
-   339
+   339,
+   3
   ],
   [
    "New.Fock.holomorphicCoord",
    "Lib/Weil/Fock/Basic.lean",
    92,
    96,
-   338
+   338,
+   3
   ],
   [
    "New.Heisenberg.instNormedSpaceComplexModel",
    "Lib/Weil/Construction/HeisenbergModel.lean",
    317,
    317,
-   154
+   154,
+   3
   ],
   [
    "New.Fock.realBoxProd",
    "Lib/Weil/Fock/Basic.lean",
    807,
    811,
-   465
+   465,
+   3
   ],
   [
    "New.realSigns_comp_split",
    "Lib/Weil/Construction/ProductsAndTransport.lean",
    113,
    119,
-   495
+   495,
+   3
   ]
  ],
- "chars": 7935,
- "probe_ok": true
+ "chars": 7951,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Space\nDEFHEAD New.Exchange.SplitTameChar\nDEFHEAD New.Space\nDEFHEAD New.AutChar\nDEFHEAD New.\ud835\udcae\nDEFHEAD Matrix\nDEFHEAD New.G\nDEFHEAD New.G\nDEFHEAD New.PairFock\nDEFHEAD New.Exchange.IsSchwartzVector\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.WeilData Lib.Weil.Construction.WeilData 69 89 0\nDEFC New.Space Lib.Adelic.Unitary.Defs 496 504 0\nDEFC New.Exchange.SplitTameChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 208 228 0\nDEFC New.AutChar Lib.ClassField.HeckeCharacter.Basic 72 74 0\nDEFC New.\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 242 245 0\nDEFC New.G Lib.Adelic.Unitary.Defs 236 238 0\nDEFC New.PairFock Lib.Weil.DualPair.WeilAction 317 320 0\nDEFC New.Exchange.IsSchwartzVector Lib.Weil.Fock.WeightedNorms 106 107 0\nDEFC New.homSigns Lib.Weil.DualPair.Defs 74 76 0\nDEFC New.Space.hom Lib.Weil.DualPair.Defs 115 131 0\nDEFC New.\ud835\udd38 Lib.Adelic.Adeles.Basic 98 100 0\nDEFC New.instDecidableEqInfinitePlace_lib Lib.Adelic.Adeles.Basic 96 96 1\nDEFC New.realSigns Lib.Weil.Construction.AdelicRepresentation 78 80 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.USign Lib.General.Groups.CongruenceSubgroups 308 309 0\nDEFC New.instMeasurableSpaceMatrix_lib Lib.General.Groups.CongruenceSubgroups 132 132 1\nDEFC New.instMeasurableSpaceGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.Space.quotMeasure Lib.Adelic.Reduction.FiniteVolume 371 376 0\nDEFC New.Heisenberg.IsVacuum.Model Lib.Weil.Construction.HeisenbergModel 296 298 0\nDEFC New.Fock.realHeisenberg Lib.Weil.Fock.Basic 68 83 0\nDEFC New.Fock.normalizedVolume Lib.General.Analysis.GaussianIntegral 118 120 0\nDEFC New.Fock.realVac Lib.Weil.Fock.Basic 85 86 0\nDEFC New.Fock.isVacuum_realVac Lib.Weil.Fock.Basic 300 340 1\nDEFC New.Heisenberg.instNormedAddCommGroupModel Lib.Weil.Construction.HeisenbergModel 311 315 1\nDEFC New.Heisenberg.instAddCommGroupModel Lib.Weil.Construction.HeisenbergModel 300 300 1\nDEFC New.Heisenberg.instModuleComplexModel Lib.Weil.Construction.HeisenbergModel 300 300 1\nDEFC New.Exchange.thetaOnRealData New.Determinant.Exchange.LargeTriple 70 79 0\nDEFC New.Space.sum Lib.Adelic.Unitary.ComponentsAndBlockSums 538 544 0\nDEFC New.rankTwist Lib.Weil.DualPair.Defs 151 153 0\nDEFC New.\ud835\udd38f Lib.Adelic.Adeles.Basic 93 94 0\nDEFC New.charsTrivialOnPrincipal Lib.ClassField.HeckeCharacter.Basic 60 66 0\nDEFC New.instStarRing\ud835\udd38f Lib.Adelic.Adeles.Basic 800 803 1\nDEFC New.instNormedAddCommGroup\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.instNormedSpaceComplex\ud835\udcae Lib.Weil.Construction.AdelicRepresentation 245 245 1\nDEFC New.Space.boxProd Lib.Weil.Construction.ProductsAndTransport 123 148 0\nDEFC New.homSigns_sum_target Lib.Weil.DualPair.FiniteAction 298 306 0\nDEFC New.signs_comp_refl Lib.Weil.MixedModel.IsotropicSplitting 107 107 0\nDEFC New.Exchange.namedVector Lib.ClassField.HeckeCharacter.SplitTameCharacters 297 302 0\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.LocField Lib.Adelic.Adeles.Basic 114 115 0\nDEFC New.instSemilocalFieldLocProd Lib.Adelic.Adeles.LocalFactors 436 462 1\nDEFC New.evalPlaces Lib.Adelic.Adeles.SemilocalProducts 97 100 0\nDEFC New.stdColDatum Lib.SiegelWeil.Tower.LineGaussSums 73 75 0\nDEFC New.Exchange.SplitTameChar.semilocalChar Lib.ClassField.HeckeCharacter.SplitTameCharacters 348 351 0\nDEFC New.Exchange.SplitTameChar.readsAt Lib.ClassField.HeckeCharacter.SplitTameCharacters 282 288 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.G.sum Lib.Adelic.Unitary.ComponentsAndBlockSums 428 433 0\nDEFC New.Fock.fockSpace Lib.Weil.Fock.Basic 542 545 0\nDEFC New.Fock.holomorphicCoord Lib.Weil.Fock.Basic 92 96 0\nDEFC New.Heisenberg.instNormedSpaceComplexModel Lib.Weil.Construction.HeisenbergModel 317 317 1\nDEFC New.Fock.realBoxProd Lib.Weil.Fock.Basic 807 811 0\nDEFC New.realSigns_comp_split Lib.Weil.Construction.ProductsAndTransport 113 119 0"
 }

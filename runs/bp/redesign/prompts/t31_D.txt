@@ -260,6 +260,17 @@ lemma apply_Phi_eq_Phi_placePerm_route5_1 {P : Parameters} {s : ℕ} (w v : P.Φ
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
+/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
+Gal(E/K) (`New.Parameters.galOfPlace`). -/
+protected abbrev Φ : Type := InfinitePlace (P.E s)
+
+-- New.Parameters.E: New/Reduction/Data/FieldsAndPlaces.lean, lines 193-196
+/-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
+2^s q₀. -/
+def E : Type := CyclotomicField (P.q₁ s) P.K
+  deriving Field, Algebra P.K, NumberField
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -279,20 +290,9 @@ structure New.Parameters where
   /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
   q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
 
--- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
-/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
-Gal(E/K) (`New.Parameters.galOfPlace`). -/
-protected abbrev Φ : Type := InfinitePlace (P.E s)
-
 -- New.Parameters.K: New/Reduction/Data/FieldsAndPlaces.lean, lines 170-171
 /-- The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. -/
 abbrev K : IntermediateField ℚ ℂ := QuadField P.d
-
--- New.Parameters.E: New/Reduction/Data/FieldsAndPlaces.lean, lines 193-196
-/-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
-2^s q₀. -/
-def E : Type := CyclotomicField (P.q₁ s) P.K
-  deriving Field, Algebra P.K, NumberField
 
 -- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
   deriving Field, Algebra P.K, NumberField
@@ -371,4 +371,4 @@ Lean: :118:124: error: Application type mismatch: The argument
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `apply_Phi_eq_Phi_placePerm_route5_1`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `apply_Phi_eq_Phi_placePerm_route5_1`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

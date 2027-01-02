@@ -745,9 +745,19 @@ lemma normalizingAvatar_eq_of_isFrob_inv_p1_step2 {O : DescentPair D.E r n} {w :
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
--- New.ThePrime: Lib/General/Algebra/AdicCompletion.lean, lines 58-59
-/-- The statement that p is prime, as a class that fixes the prime p in scope. -/
-class ThePrime (p : outParam ℕ) : Prop extends Fact p.Prime
+-- New.DescentPair.charW: New/UpperBound/Objects/AuxiliaryPair.lean, lines 329-332
+/-- The character ν_W of U(1)(𝔸) attached to W: `upsilonU1` raised to the number r₋ of basis
+vectors of W with sign −1. It belongs to the standard splitting character υ^{2r₋ − r} of W, with υ
+the character of the Weil data. -/
+abbrev charW : AutChar E := upsilonU1 ^ Exchange.negCount O.signs
+
+-- New.AutChar.frobValue: Lib/Weil/Unramified/HeckeTransfer.lean, lines 53-58
+/-- The complex number χ(ϖ_w)·q_w^{N/2}, where N is the cardinality of n,
+χ = `New.AutChar.spaceChar` a N is the Hecke character x ↦ a(x/x̄)υ(x)^{−N} and ϖ_w the chosen
+uniformiser at w. -/
+noncomputable def New.AutChar.frobValue {E : Type} [Field E] [CMType E] [WeilData E] (a : AutChar E)
+    (n : Type*) [Fintype n] (w : FinPlace E) : ℂ :=
+  (a.spaceChar (Fintype.card n)).atUniformizer w * √w.q ^ Fintype.card n
 
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
@@ -865,44 +875,32 @@ structure New.Data (P : Parameters) where
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
 
--- New.PadicIso: Lib/General/Algebra/AdicCompletion.lean, lines 68-71
-/-- For a prime ℓ, a choice of ring isomorphism ιℓ from ℂ to the algebraic closure of Q_ℓ. -/
-class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
-  /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
-  ιℓ : ℂ ≃+* PadicAlgCl ℓ
+-- New.FinPlace: Lib/Adelic/Adeles/Basic.lean, lines 90-91
+/-- The set of finite places of E, that is, nonzero prime ideals of its ring of integers. -/
+abbrev FinPlace : Type _ := HeightOneSpectrum (𝓞 E)
 
--- New.DescentPair: New/UpperBound/Objects/AuxiliaryPair.lean, lines 169-199
-/-- A descent pair: places M and Q, a space W of rank r with an index `numbering` on its basis
-vectors, an embedding of indices into n > r, column multiplicities k⁺ and k⁻, and a character
-μ = `u1Char` whose tame part is trivial off M and Q. -/
-structure DescentPair extends LevelPlaces E where
-  /-- The signs of the basis vectors of `W` at the infinite places. -/
-  signs : r → ℤˣ
-  /-- The hermitian space `W` of rank `r` with the given signs, as a `New.Space`. -/
-  W : Space E r signs
-  /-- The embedding of the index set of the basis of `W` in that of `V = I_n`. -/
-  incl : r ↪ n
-  /-- An index for each basis vector of `W`; under `New.DescentPair.FitsParams` it numbers the
-  vectors within each sign. -/
-  numbering : r → ℕ
-  /-- k⁺: the number of columns of height `i` of the partition at `τ` for the sign `1`, as a
-  function of `τ` and `i`. -/
-  colsPlus : InfinitePlace E → ℕ → ℕ
-  /-- k⁻: the number of columns of height `i` of the partition at `τ` for the sign `-1`, as a
-  function of `τ` and `i`. -/
-  colsMinus : InfinitePlace E → ℕ → ℕ
-  /-- The character μ of `U(1)(𝔸)`, trivial on rational points. -/
-  u1Char : AutChar E
-  /-- The weight of `u1Char`, an integer for each infinite place. -/
-  weight : InfinitePlace E → ℤ
-  /-- The tame part of `u1Char`, a character ψ_w of the residue field for each finite place w. -/
-  tamePart : ∀ w : FinPlace E, MulChar (ResField w) ℂ
-  /-- The character `u1Char` has weight `weight` and tame part `tamePart`. -/
-  hasWeight : u1Char.HasWeight weight tamePart
-  /-- The tame part is trivial at every place other than the chosen places of `M` and `Q`. -/
-  tame_eq_one : ∀ w : FinPlace E, w ∉ toLevelPlaces.places → tamePart w = 1
-  /-- `W` has smaller rank than `V`: `r < n`. -/
-  rank_lt : card r < card n
+-- New.ClosurePlace: Lib/ClassField/Places/GaloisDefs.lean, lines 45-46
+/-- The type of valuation subrings of `New.Ω`, the algebraic closure of `ℚ`. -/
+abbrev ClosurePlace : Type := ValuationSubring Ω
+
+-- New.IsPlaceOver: Lib/ClassField/Places/GaloisDefs.lean, lines 116-118
+/-- The valuation subring `A` of `Ω` lies over the nonzero prime `v` of the ring of integers `𝓞 K`:
+an element of `𝓞 K` is in the maximal ideal of `A` exactly when it lies in `v`. -/
+def IsPlaceOver : Prop := ∀ x : 𝓞 K, A.valuation (algebraMap K Ω x) < 1 ↔ x ∈ v.asIdeal
+
+-- New.IsFrob: Lib/ClassField/Places/GaloisDefs.lean, lines 110-114
+/-- `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal ideal for all
+`x ∈ A`. For `q` the order of the residue field of the base this is an arithmetic Frobenius;
+for `q = 1` it is membership in the inertia group `New.inertiaGroup`. -/
+def IsFrob (q : ℕ) (σ : Γ) : Prop :=
+  σ ∈ decompGroup Γ A ∧ ∀ x : Ω, A.valuation x ≤ 1 → A.valuation (σ • x - x ^ q) < 1
+
+-- New.ThePrime: Lib/General/Algebra/AdicCompletion.lean, lines 58-59
+/-- The statement that p is prime, as a class that fixes the prime p in scope. -/
+class ThePrime (p : outParam ℕ) : Prop extends Fact p.Prime
+
+-- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
+  deriving Field, Algebra P.K, NumberField
 ```
 
 Progress report for `normalizingAvatar_eq_of_isFrob_inv_p1_step2`: 0/192 prover attempts passed so far.
@@ -962,4 +960,4 @@ by
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `normalizingAvatar_eq_of_isFrob_inv_p1_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `normalizingAvatar_eq_of_isFrob_inv_p1_step2`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

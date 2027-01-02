@@ -1,0 +1,83 @@
+{
+ "tid": 31,
+ "gap": "apply_Phi_eq_Phi_placePerm_route5_1",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Parameters.\u03a6",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   198,
+   200,
+   262
+  ],
+  [
+   "New.Parameters.K",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   170,
+   171,
+   195
+  ],
+  [
+   "New.Parameters.E",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   193,
+   196,
+   273
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128
+  ],
+  [
+   "New.Parameters.instAlgebraSubtypeComplexMemIntermediateFieldRatKE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   168
+  ],
+  [
+   "New.PlaceEmbedding",
+   "Lib/Adelic/Adeles/Basic.lean",
+   64,
+   69,
+   389
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364
+  ],
+  [
+   "New.Parameters.instCommGroup\u03a6",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   262,
+   274,
+   967
+  ]
+ ],
+ "skipped": [],
+ "chars": 4002,
+ "probe_ok": true
+}

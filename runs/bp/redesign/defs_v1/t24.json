@@ -1,0 +1,41 @@
+{
+ "tid": 24,
+ "gap": "pderiv_mem_multiSeriesRing_p1_step3",
+ "rc": 0,
+ "errors": [],
+ "local": [],
+ "norange": [],
+ "refs": [
+  [
+   "New.CMLattice",
+   "Lib/CM/Sigma/Basic.lean",
+   690,
+   713,
+   1387
+  ],
+  [
+   "New.PadicPlace",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   75,
+   78,
+   266
+  ],
+  [
+   "New.PrimeSevenModEight",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   91,
+   94,
+   263
+  ],
+  [
+   "New.CMLattice.multiSeriesRing",
+   "Lib/CM/Integrality/LogTheta.lean",
+   501,
+   506,
+   596
+  ]
+ ],
+ "skipped": [],
+ "chars": 2516,
+ "probe_ok": true
+}

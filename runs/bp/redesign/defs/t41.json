@@ -1,86 +1,111 @@
 {
  "tid": 41,
  "gap": "avatar_conjGal_mul_avatar_step4_r1_1_r2_1_r3_2",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    {v : FinPlace D.E | \u2203 x : FrobeniusDatum D.E, x.place = v \u2227\n      g\u207b\u00b9 * x.frob \u2208 M.fixingSubgroup}.Infinite",
  "local": [
   "New.Selmer.instCMFieldWithRoot5040E__stdin"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.E": 1,
+  "New.\u03a9": 3,
+  "New.Parameters.instFieldE": 3,
+  "New.instField\u03a9": 3,
+  "New.EmbeddedNumberField": 3,
+  "New.CMFieldWithRoot5040": 3,
+  "New.FinPlace": 1,
+  "New.FrobeniusDatum": 1
+ },
  "refs": [
   [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
+   "New.FinPlace",
+   "Lib/Adelic/Adeles/Basic.lean",
+   90,
+   91,
+   204,
+   1
   ],
   [
    "New.Data.E",
    "New/Reduction/Data/AdmissibleData.lean",
    180,
    181,
-   234
+   234,
+   1
+  ],
+  [
+   "New.FrobeniusDatum",
+   "Lib/GaloisRep/Main/Defs.lean",
+   189,
+   204,
+   847,
+   1
+  ],
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
   ],
   [
    "New.\u03a9",
    "Lib/ClassField/Places/GaloisDefs.lean",
    38,
    41,
-   268
+   268,
+   3
   ],
   [
    "New.Parameters.instFieldE",
    "New/Reduction/Data/FieldsAndPlaces.lean",
    196,
    196,
-   128
+   128,
+   3
   ],
   [
    "New.instField\u03a9",
    "Lib/ClassField/Places/GaloisDefs.lean",
    41,
    41,
-   110
+   110,
+   3
   ],
   [
    "New.EmbeddedNumberField",
    "Lib/ClassField/Places/DecompositionCompletion.lean",
    290,
    292,
-   312
-  ],
+   312,
+   3
+  ]
+ ],
+ "skipped": [
   [
    "New.CMFieldWithRoot5040",
    "Lib/GaloisRep/Main/SelmerModules.lean",
    58,
    61,
-   390
-  ],
-  [
-   "New.FinPlace",
-   "Lib/Adelic/Adeles/Basic.lean",
-   90,
-   91,
-   204
+   390,
+   3
   ]
  ],
- "skipped": [
-  [
-   "New.FrobeniusDatum",
-   "Lib/GaloisRep/Main/Defs.lean",
-   189,
-   204,
-   847
-  ]
- ],
- "chars": 7198,
- "probe_ok": true
+ "chars": 7655,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD IntermediateField\nDEFHEAD FiniteDimensional\nDEFHEAD IsGalois\nDEFHEAD AlgEquiv\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.\u03a9 Lib.ClassField.Places.GaloisDefs 38 41 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.instField\u03a9 Lib.ClassField.Places.GaloisDefs 41 41 1\nDEFC New.EmbeddedNumberField Lib.ClassField.Places.DecompositionCompletion 290 292 0\nDEFC New.CMFieldWithRoot5040 Lib.GaloisRep.Main.SelmerModules 58 61 0\nDEFC New.Selmer.instCMFieldWithRoot5040E__stdin - 0 0 1\nDEFC New.FinPlace Lib.Adelic.Adeles.Basic 90 91 0\nDEFC New.FrobeniusDatum Lib.GaloisRep.Main.Defs 189 204 0"
 }

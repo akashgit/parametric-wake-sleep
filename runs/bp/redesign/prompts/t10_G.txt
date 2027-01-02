@@ -978,6 +978,12 @@ lemma weylNormSq_lastPathConjDelta_le_p2_step4 (σ : ℂ ≃+* ℂ) (g : Gf D.E 
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.weylNormSq: Lib/GLn/SchurModule/GramMatrix.lean, lines 378-381
+/-- For a complex coordinate vector ξ, the real part of ξ* G ξ, where G is the integer Gram
+matrix. It is the squared norm of ξ for the Hermitian form of G, which is positive definite. -/
+noncomputable def weylNormSq : ℝ :=
+  re (star ξ ⬝ᵥ (weylGram n κ).map (Int.cast : ℤ → ℂ) *ᵥ ξ)
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -1128,19 +1134,9 @@ instance instFintypeBlockIndex : ∀ j : ℕ, Fintype (BlockIndex S T j)
   | 0 => ‹Fintype S›
   | j + 1 => @instFintypeSum (BlockIndex S T j) T (instFintypeBlockIndex j) ‹Fintype T›
 
--- New.Data.RowIndex: New/UpperBound/Objects/LabelsAndIndexTypes.lean, lines 263-267
-/-- The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, the middle vector z, and e*₁, …,
-e*_ϱ. -/
-@[reducible]
-def RowIndex : Type := D.shape.BesselIndex
-  deriving DecidableEq, Fintype
-
 -- New.Data.t: New/Reduction/Data/AdmissibleData.lean, lines 202-203
 /-- The number `t = 5 r`; consecutive ranks `n j` differ by `t + 1`. -/
 def t : ℕ := 5 * D.r
-
--- New.Data.instFintypeRowIndex: New/UpperBound/Objects/LabelsAndIndexTypes.lean, lines 267-267
-  deriving DecidableEq, Fintype
 ```
 
 Progress report for `weylNormSq_lastPathConjDelta_le_p2_step4`: 0/416 prover attempts passed so far.
@@ -1236,4 +1232,4 @@ by
 
 First state and prove a general, reusable helper lemma under a new name from which the target follows, then prove the target by applying the helper by name. Return both in one Lean block.
 
-The target lemma is `weylNormSq_lastPathConjDelta_le_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `weylNormSq_lastPathConjDelta_le_p2_step4`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.

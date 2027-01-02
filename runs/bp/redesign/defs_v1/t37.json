@@ -1,0 +1,114 @@
+{
+ "tid": 37,
+ "gap": "notMem_bPlaces_of_short_arc_step3",
+ "rc": 0,
+ "errors": [],
+ "local": [
+  "New.Selmer.cmSign"
+ ],
+ "norange": [],
+ "refs": [
+  [
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927
+  ],
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616
+  ],
+  [
+   "New.PadicIso",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   68,
+   71,
+   311
+  ],
+  [
+   "New.Parameters.\u03a6",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   198,
+   200,
+   262
+  ],
+  [
+   "New.Data.E",
+   "New/Reduction/Data/AdmissibleData.lean",
+   180,
+   181,
+   234
+  ],
+  [
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128
+  ],
+  [
+   "New.Parameters.instCommGroup\u03a6",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   262,
+   274,
+   967
+  ],
+  [
+   "New.Parameters.q\u2081",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   109,
+   110,
+   206
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319
+  ]
+ ],
+ "skipped": [
+  [
+   "New.Parameters.placeClass",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   290,
+   293,
+   361
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364
+  ],
+  [
+   "New.Data.k",
+   "New/Reduction/Data/AdmissibleData.lean",
+   199,
+   200,
+   193
+  ],
+  [
+   "New.Data.t",
+   "New/Reduction/Data/AdmissibleData.lean",
+   202,
+   203,
+   162
+  ],
+  [
+   "New.l\u2080",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   89,
+   90,
+   193
+  ]
+ ],
+ "chars": 7979,
+ "probe_ok": true
+}

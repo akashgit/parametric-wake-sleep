@@ -1,55 +1,72 @@
 {
  "tid": 30,
  "gap": "norm_piPrime_mul_coeff_negLogTheta_le_one_p1_step3",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2016coeff k (derivativeFun (derivativeFun C.negLogTheta))\u2016 \u2264 1",
  "local": [],
  "norange": [],
+ "groups": {
+  "New.PrimeSevenModEight": 3,
+  "New.PadicPlace": 3,
+  "New.CMLattice": 2,
+  "New.chiK": 3,
+  "New.primeNorm": 3,
+  "New.CMLattice.negLogTheta": 1
+ },
  "refs": [
   [
-   "New.PrimeSevenModEight",
-   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
-   91,
-   94,
-   263
-  ],
-  [
-   "New.PadicPlace",
-   "Lib/General/Algebra/AdicCompletion.lean",
-   75,
-   78,
-   266
+   "New.CMLattice.negLogTheta",
+   "Lib/CM/Integrality/LogTheta.lean",
+   150,
+   152,
+   269,
+   1
   ],
   [
    "New.CMLattice",
    "Lib/CM/Sigma/Basic.lean",
    690,
    713,
-   1387
+   1387,
+   2
+  ],
+  [
+   "New.PrimeSevenModEight",
+   "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+   91,
+   94,
+   263,
+   3
+  ],
+  [
+   "New.PadicPlace",
+   "Lib/General/Algebra/AdicCompletion.lean",
+   75,
+   78,
+   266,
+   3
   ],
   [
    "New.chiK",
    "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
    56,
    58,
-   294
+   294,
+   3
   ],
   [
    "New.primeNorm",
    "Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
    423,
    425,
-   276
-  ],
-  [
-   "New.CMLattice.negLogTheta",
-   "Lib/CM/Integrality/LogTheta.lean",
-   150,
-   152,
-   269
+   276,
+   3
   ]
  ],
  "skipped": [],
  "chars": 2761,
- "probe_ok": true
+ "probe_ok": true,
+ "probe_out": "DEFHEAD Nat\nDEFHEAD Nat\nDEFHEAD New.CMLattice\nDEFHEAD Ne\nDEFHEAD Nat\nDEFHEAD LT\nDEFC New.PrimeSevenModEight Lib.General.NumberTheory.ImaginaryQuadraticField 91 94 0\nDEFC New.PadicPlace Lib.General.Algebra.AdicCompletion 75 78 0\nDEFC New.CMLattice Lib.CM.Sigma.Basic 690 713 0\nDEFC New.chiK Lib.General.NumberTheory.ImaginaryQuadraticField 56 58 0\nDEFC New.primeNorm Lib.General.NumberTheory.ImaginaryQuadraticField 423 425 0\nDEFC New.CMLattice.negLogTheta Lib.CM.Integrality.LogTheta 150 152 0"
 }

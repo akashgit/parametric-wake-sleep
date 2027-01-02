@@ -1,219 +1,282 @@
 {
  "tid": 2,
  "gap": "exists_conj_modKernel_leftPair_eq_p2_step6",
+ "version": 2,
  "rc": 0,
  "errors": [],
+ "conclusion": "\n    \u2203 k : \u2115, \u2200 \u03d1 : D.MFoldTwist, \u2203 u : Circle,\n      \u2200 (\u03a8 : D.EdgeDatum false \u03d1 n (n + 1)) (\u03a6 : D.EdgePoly false n (n + 1))\n          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))\n          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),\n        conj (modKernel (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))\n            (D.leftPairChar false \u03d1 i (D.GridIndex false 0 n))\n            (D.leftPairChar false \u03d1 i (D.GridIndex false 0 (n + 1)))\n            (triangleModulus false \u03d1) \u03a8 \u03a6 g h) =\n          ((u : \u2102) * ((Real.sqrt (card (triangleModulus false \u03d1).ResidueRing : \u211d) : \u2102) ^ ",
  "local": [
   "New.Data.reversalScalar"
  ],
  "norange": [],
+ "groups": {
+  "New.Parameters": 2,
+  "New.Data": 2,
+  "New.Data.MFoldTwist": 1,
+  "New.Data.EdgeDatum": 1,
+  "New.Data.EdgePoly": 1,
+  "New.G": 1,
+  "New.Data.E": 1,
+  "New.Parameters.instFieldE": 3,
+  "New.Data.instNumberFieldE": 3,
+  "New.Data.GridIndex": 1,
+  "New.Data.instFintypeGridIndex": 3,
+  "New.Data.instDecidableEqGridIndex": 3,
+  "New.Data.instIsCMFieldE": 3,
+  "New.Data.gridSigns": 1,
+  "New.modKernel": 1,
+  "New.Parameters.instCMTypeE": 3,
+  "New.Parameters.instWeilDataE": 3,
+  "New.Data.gridSpace": 1,
+  "New.Data.leftPairChar": 1,
+  "New.Data.triangleModulus": 1,
+  "New.Modulus.ResidueRing": 1,
+  "New.Modulus.instFintypeResidueRing": 3,
+  "New.Data.fourierDatum": 1,
+  "New.flipPoly": 1,
+  "New.GInf": 3,
+  "New.Gf": 3,
+  "New.CMType": 3,
+  "New.USign": 3,
+  "New.instGroupGf": 3
+ },
  "refs": [
-  [
-   "New.Parameters",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   58,
-   74,
-   927
-  ],
-  [
-   "New.Data",
-   "New/Reduction/Data/AdmissibleData.lean",
-   71,
-   165,
-   4616
-  ],
   [
    "New.Data.MFoldTwist",
    "New/Reduction/Data/LevelAndTwists.lean",
    370,
    374,
-   385
+   385,
+   1
   ],
   [
    "New.Data.EdgeDatum",
    "New/Determinant/Chain/TriangleLifts.lean",
    556,
    558,
-   286
+   286,
+   1
   ],
   [
    "New.Data.EdgePoly",
    "New/Determinant/Chain/TriangleLifts.lean",
    552,
    554,
-   302
+   302,
+   1
   ],
   [
    "New.G",
    "Lib/Adelic/Unitary/Defs.lean",
    236,
    238,
-   220
+   220,
+   1
   ],
   [
    "New.Data.E",
    "New/Reduction/Data/AdmissibleData.lean",
    180,
    181,
-   234
-  ],
-  [
-   "New.Parameters.instFieldE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   196,
-   196,
-   128
-  ],
-  [
-   "New.Data.instNumberFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   170
-  ],
-  [
-   "New.Data.GridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   49,
-   55,
-   517
-  ],
-  [
-   "New.Data.instFintypeGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   118
-  ]
- ],
- "skipped": [
-  [
-   "New.Data.instDecidableEqGridIndex",
-   "New/UpperBound/Objects/Parameters.lean",
-   55,
-   55,
-   122
-  ],
-  [
-   "New.Data.instIsCMFieldE",
-   "New/Reduction/Data/AdmissibleData.lean",
-   181,
-   181,
-   168
+   234,
+   1
   ],
   [
    "New.Data.gridSigns",
    "New/UpperBound/Objects/Parameters.lean",
    85,
    90,
-   473
+   473,
+   1
   ],
   [
    "New.modKernel",
    "Lib/Weil/DualPair/Defs.lean",
    270,
    277,
-   634
-  ],
-  [
-   "New.Parameters.instCMTypeE",
-   "New/Reduction/Data/FieldsAndPlaces.lean",
-   298,
-   302,
-   364
-  ],
-  [
-   "New.Parameters.instWeilDataE",
-   "New/Derivatives/Field/WeilData.lean",
-   418,
-   429,
-   753
+   634,
+   1
   ],
   [
    "New.Data.gridSpace",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    148,
    158,
-   816
+   816,
+   1
   ],
   [
    "New.Data.leftPairChar",
    "New/Determinant/Chain/TriangleLifts.lean",
    546,
    550,
-   497
+   497,
+   1
+  ],
+  [
+   "New.Data.GridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   49,
+   55,
+   517,
+   1
   ],
   [
    "New.Data.triangleModulus",
    "New/Determinant/AuxiliaryForms/PathData.lean",
    91,
    95,
-   501
+   501,
+   1
   ],
   [
    "New.Modulus.ResidueRing",
    "Lib/Weil/DualPair/Defs.lean",
    219,
    220,
-   164
-  ],
-  [
-   "New.Modulus.instFintypeResidueRing",
-   "Lib/Weil/DualPair/Defs.lean",
-   222,
-   225,
-   268
+   164,
+   1
   ],
   [
    "New.Data.fourierDatum",
    "New/Determinant/Chain/TriangleLifts.lean",
    624,
    627,
-   333
+   333,
+   1
   ],
   [
    "New.flipPoly",
    "Lib/Weil/DualPair/Flip.lean",
    288,
    292,
-   413
+   413,
+   1
   ],
   [
-   "New.GInf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   232,
-   234,
-   298
+   "New.Parameters",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   58,
+   74,
+   927,
+   2
   ],
   [
-   "New.Gf",
-   "Lib/Adelic/Unitary/Defs.lean",
-   183,
-   187,
-   384
+   "New.Parameters.instFieldE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   196,
+   196,
+   128,
+   3
   ],
   [
-   "New.CMType",
-   "Lib/Adelic/Adeles/Basic.lean",
-   79,
-   82,
-   319
+   "New.Data.instNumberFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   170,
+   3
   ],
   [
-   "New.USign",
-   "Lib/General/Groups/CongruenceSubgroups.lean",
-   308,
-   309,
-   208
+   "New.Data.instFintypeGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   118,
+   3
+  ],
+  [
+   "New.Data.instDecidableEqGridIndex",
+   "New/UpperBound/Objects/Parameters.lean",
+   55,
+   55,
+   122,
+   3
+  ],
+  [
+   "New.Data.instIsCMFieldE",
+   "New/Reduction/Data/AdmissibleData.lean",
+   181,
+   181,
+   168,
+   3
+  ],
+  [
+   "New.Parameters.instCMTypeE",
+   "New/Reduction/Data/FieldsAndPlaces.lean",
+   298,
+   302,
+   364,
+   3
   ],
   [
    "New.instGroupGf",
    "Lib/Adelic/Unitary/Defs.lean",
    186,
    186,
-   161
+   161,
+   3
   ]
  ],
- "chars": 7914,
- "probe_ok": true
+ "skipped": [
+  [
+   "New.Data",
+   "New/Reduction/Data/AdmissibleData.lean",
+   71,
+   165,
+   4616,
+   2
+  ],
+  [
+   "New.Parameters.instWeilDataE",
+   "New/Derivatives/Field/WeilData.lean",
+   418,
+   429,
+   753,
+   3
+  ],
+  [
+   "New.Modulus.instFintypeResidueRing",
+   "Lib/Weil/DualPair/Defs.lean",
+   222,
+   225,
+   268,
+   3
+  ],
+  [
+   "New.GInf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   232,
+   234,
+   298,
+   3
+  ],
+  [
+   "New.Gf",
+   "Lib/Adelic/Unitary/Defs.lean",
+   183,
+   187,
+   384,
+   3
+  ],
+  [
+   "New.CMType",
+   "Lib/Adelic/Adeles/Basic.lean",
+   79,
+   82,
+   319,
+   3
+  ],
+  [
+   "New.USign",
+   "Lib/General/Groups/CongruenceSubgroups.lean",
+   308,
+   309,
+   208,
+   3
+  ]
+ ],
+ "chars": 7955,
+ "probe_ok": true,
+ "probe_out": "DEFHEAD New.Parameters\nDEFHEAD New.Data\nDEFHEAD Nat\nDEFHEAD Nat\nDEFC New.Parameters New.Reduction.Data.FieldsAndPlaces 58 74 0\nDEFC New.Data New.Reduction.Data.AdmissibleData 71 165 0\nDEFC New.Data.MFoldTwist New.Reduction.Data.LevelAndTwists 370 374 0\nDEFC New.Data.EdgeDatum New.Determinant.Chain.TriangleLifts 556 558 0\nDEFC New.Data.EdgePoly New.Determinant.Chain.TriangleLifts 552 554 0\nDEFC New.G Lib.Adelic.Unitary.Defs 236 238 0\nDEFC New.Data.E New.Reduction.Data.AdmissibleData 180 181 0\nDEFC New.Parameters.instFieldE New.Reduction.Data.FieldsAndPlaces 196 196 1\nDEFC New.Data.instNumberFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.Data.GridIndex New.UpperBound.Objects.Parameters 49 55 0\nDEFC New.Data.instFintypeGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.instDecidableEqGridIndex New.UpperBound.Objects.Parameters 55 55 1\nDEFC New.Data.instIsCMFieldE New.Reduction.Data.AdmissibleData 181 181 1\nDEFC New.Data.gridSigns New.UpperBound.Objects.Parameters 85 90 0\nDEFC New.modKernel Lib.Weil.DualPair.Defs 270 277 0\nDEFC New.Parameters.instCMTypeE New.Reduction.Data.FieldsAndPlaces 298 302 1\nDEFC New.Parameters.instWeilDataE New.Derivatives.Field.WeilData 418 429 1\nDEFC New.Data.gridSpace New.Determinant.AuxiliaryForms.PathData 148 158 0\nDEFC New.Data.leftPairChar New.Determinant.Chain.TriangleLifts 546 550 0\nDEFC New.Data.triangleModulus New.Determinant.AuxiliaryForms.PathData 91 95 0\nDEFC New.Modulus.ResidueRing Lib.Weil.DualPair.Defs 219 220 0\nDEFC New.Modulus.instFintypeResidueRing Lib.Weil.DualPair.Defs 222 225 1\nDEFC New.Data.fourierDatum New.Determinant.Chain.TriangleLifts 624 627 0\nDEFC New.flipPoly Lib.Weil.DualPair.Flip 288 292 0\nDEFC New.GInf Lib.Adelic.Unitary.Defs 232 234 0\nDEFC New.Gf Lib.Adelic.Unitary.Defs 183 187 0\nDEFC New.CMType Lib.Adelic.Adeles.Basic 79 82 0\nDEFC New.USign Lib.General.Groups.CongruenceSubgroups 308 309 0\nDEFC New.instGroupGf Lib.Adelic.Unitary.Defs 186 186 1\nDEFC New.Data.reversalScalar - 0 0 0"
 }

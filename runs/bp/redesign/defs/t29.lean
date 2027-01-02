@@ -1,3 +1,14 @@
+-- New.realImage: Lib/Weil/Construction/ThetaJets.lean, lines 170-172
+/-- The archimedean image of γ in E^n in Fock's coordinates: the complex vector with the entry √(2π
+Im τ(ȷ))·τ(γ_i) at (τ, i), where τ(c) is written `Φ τ c`. -/
+noncomputable def realImage (p : InfinitePlace E × n) : ℂ := realCoord (toAdele ∘ γ) p
+
+-- New.Parameters.E: New/Reduction/Data/FieldsAndPlaces.lean, lines 193-196
+/-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
+2^s q₀. -/
+def E : Type := CyclotomicField (P.q₁ s) P.K
+  deriving Field, Algebra P.K, NumberField
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -17,19 +28,8 @@ structure New.Parameters where
   /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
   q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
 
--- New.Parameters.E: New/Reduction/Data/FieldsAndPlaces.lean, lines 193-196
-/-- The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c
-2^s q₀. -/
-def E : Type := CyclotomicField (P.q₁ s) P.K
-  deriving Field, Algebra P.K, NumberField
-
 -- New.Parameters.instFieldE: New/Reduction/Data/FieldsAndPlaces.lean, lines 196-196
   deriving Field, Algebra P.K, NumberField
-
--- New.realImage: Lib/Weil/Construction/ThetaJets.lean, lines 170-172
-/-- The archimedean image of γ in E^n in Fock's coordinates: the complex vector with the entry √(2π
-Im τ(ȷ))·τ(γ_i) at (τ, i), where τ(c) is written `Φ τ c`. -/
-noncomputable def realImage (p : InfinitePlace E × n) : ℂ := realCoord (toAdele ∘ γ) p
 
 -- New.Parameters.instCMTypeE: New/Reduction/Data/FieldsAndPlaces.lean, lines 298-302
 /-- The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with

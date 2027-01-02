@@ -1,0 +1,31 @@
+root  role         v1: kept/skipped chars | v2: kept/skipped chars | newly kept (group) | no longer kept
+t0   novel         13/ 23  7970 |   9/ 27  7951 | vacuumDatum(1), stdSpace(1), gridModulus(1), tupleAction(1), rowEdge(1), edgeCharProd(1) | instGroupGf, Gf, MFoldTwist, EdgeTuple, instFintypeGridIndex, instFieldE, instDecidableEqGridIndex, instNumberFieldE, instIsCMFieldE, NodeFamily
+t1   novel          4/  0  5856 |   4/  0  5856 | - | -
+t2   novel         11/ 18  7914 |  22/  7  7955 | gridSigns(1), modKernel(1), gridSpace(1), leftPairChar(1), triangleModulus(1), ResidueRing(1), fourierDatum(1), flipPoly(1), instDecidableEqGridIndex(3), instIsCMFieldE(3), instCMTypeE(3), instGroupGf(3) | Data
+t4   novel         13/ 11  7847 |  12/ 12  7961 | semilocalChar(1), lValueProdInt(1) | instDecidableEqInfinitePlace_lib, homSigns, realSigns
+t5   novel         11/  7  7928 |   9/  9  7953 | transposedChain(1), gridLevelForms(1) | instCMTypeE, instFintypeGridIndex, instDecidableEqGridIndex, GridIndex
+t6   calibration   11/  0  5200 |  11/  0  5200 | - | -
+t7   novel         18/ 36  7935 |  16/ 38  7951 | thetaOnRealData(1), sum(1), sum(1), rankTwist(1), boxProd(1), homSigns_sum_target(1), signs_comp_refl(1), namedVector(1), stdColDatum(1), semilocalChar(1), readsAt(1), quotMeasure(1) | SplitTameChar, IsSchwartzVector, PairFock, 𝔸, Gf, WeilData, instMeasurableSpaceMatrix_lib, instDecidableEqInfinitePlace_lib, GInf, hom, CMType, USign, homSigns, realSigns
+t8   novel         19/  6  7963 |  16/  9  7857 | readsAt(1), det(1), thetaLarge(1) | charsTrivialOnPrincipal, GInf, instStarRing𝔸f, FinPlace, USign, evalPlaces
+t10  novel         12/ 26  7972 |  11/ 27  7920 | weylNormSq(1) | instFintypeRowIndex, RowIndex
+t11  exploratory   11/  0  4440 |  11/  0  4440 | - | -
+t12  novel         19/ 16  7900 |  16/ 19  7893 | realPairWeil(1), targetWeight(1), readsAt(1) | charsTrivialOnPrincipal, instDecidableEqInfinitePlace_lib, instStarRing𝔸f, FinPlace, evalPlaces, 𝔸f
+t14  novel          8/ 33  7953 |  13/ 28  7875 | IsPrimitiveMatrix(1), invDifferentIdele(1), toAdele(1), componentsAt(1), Gf(1), trivialOn(1), centreCoeff(1), stdColDatum(1), semilocalChar(1), adaptedFrame(1), readsAt(1) | IsEquivariantLift, WeilData, Splitting, CMType, IsAutFunction, IsBaseAdapted
+t15  novel         15/ 16  7869 |  16/ 15  7953 | rankTwist(1), realPairWeil(1), instDecidableEqInfinitePlace_lib(3) | realHeisenberg, Model
+t17  novel         15/ 24  7919 |  11/ 28  7978 | IsPeriodIdentity(1), thetaLarge(1), stdColDatum(1), semilocalChar(1) | WeilData, instDecidableEqInfinitePlace_lib, U, CMType, USign, IsBaseAdapted, homSigns, realSigns
+t18  novel          4/  0  6537 |   4/  0  6537 | - | -
+t21  novel         20/ 24  7894 |  18/ 26  7980 | sum(1), boxProd(1), homSigns_sum_target(1), signs_comp_refl(1), realBoxProd(1), realSigns_comp_split(1), θ(1), ϱ(1), matrixToVec(1), pairWeil(1), integrated(1) | PairFock, instAddCommGroupModel, realVac, normalizedVolume, instNormedAddCommGroupModel, instModuleComplexModel, realSigns, Model, homSigns, WeilData, realHeisenberg, CMType, 𝒮
+t22  novel         18/ 16  7959 |  18/ 16  7943 | pairWeil(1), rankTwist(1), localDatum(1), stdRowDatum(1), semilocalChar(1), readsAt(1) | instNormedSpaceComplex𝒮, G, homSigns, SemilocalField, 𝔸f, 𝒮
+t24  novel          4/  0  2516 |   4/  0  2516 | - | -
+t26  novel         10/  0  4020 |  10/  0  4020 | - | -
+t29  novel          8/  0  3479 |   8/  0  3479 | - | -
+t30  novel          6/  0  2761 |   6/  0  2761 | - | -
+t31  exploratory   10/  0  4002 |  10/  0  4002 | - | -
+t36  novel          5/ 16  7915 |  10/ 11  7966 | charW(1), frobValue(1), FinPlace(2), ClosurePlace(2), IsPlaceOver(2), IsFrob(2), instFieldE(3) | DescentPair, PadicIso
+t37  novel          9/  5  7979 |   9/  5  7979 | - | -
+t39  novel         10/  0  7949 |  10/  0  7949 | - | -
+t41  novel          9/  1  7198 |   9/  1  7655 | FrobeniusDatum(1) | CMFieldWithRoot5040
+t42  novel         20/  8  7905 |  15/ 13  7942 | formsOfLevel(1), ResField(1), residueRep(1) | instCommRingEllAdicIntegers, WeylIndex, instSemiringFormEnd, FormEnd, instAlgebraEllAdicIntegersFormEnd, FinPlace, EllAdicIntegers, Gf
+t43  novel          5/ 47  7915 |   7/ 45  7976 | IsRepOfType(1), jumps(1), Twist(2), GalRep(2), Weight(2) | DescentPair, ThePrime, PadicIso
+t47  exploratory   10/  0  3216 |  10/  0  3216 | - | -
+skipped declarations, all 29 roots: v1 333, v2 336; named checks: {"t2 v1": {"modKernel": false, "fourierDatum": false, "flipPoly": false}, "t2 v2": {"modKernel": true, "fourierDatum": true, "flipPoly": true}, "t43 v1": {"IsRepOfType": false}, "t43 v2": {"IsRepOfType": true}}

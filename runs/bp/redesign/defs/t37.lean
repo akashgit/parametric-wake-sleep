@@ -114,16 +114,16 @@ structure New.Data (P : Parameters) where
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
 
+-- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
+/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
+Gal(E/K) (`New.Parameters.galOfPlace`). -/
+protected abbrev Φ : Type := InfinitePlace (P.E s)
+
 -- New.PadicIso: Lib/General/Algebra/AdicCompletion.lean, lines 68-71
 /-- For a prime ℓ, a choice of ring isomorphism ιℓ from ℂ to the algebraic closure of Q_ℓ. -/
 class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
   /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
   ιℓ : ℂ ≃+* PadicAlgCl ℓ
-
--- New.Parameters.Φ: New/Reduction/Data/FieldsAndPlaces.lean, lines 198-200
-/-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
-Gal(E/K) (`New.Parameters.galOfPlace`). -/
-protected abbrev Φ : Type := InfinitePlace (P.E s)
 
 -- New.Data.E: New/Reduction/Data/AdmissibleData.lean, lines 180-181
 /-- The field `E = K(ζ)`, with `ζ` a primitive root of unity of order `q₁`. -/

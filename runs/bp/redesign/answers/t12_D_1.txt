@@ -1,0 +1,37 @@
+I couldn't run Lean here, so the proof below has not been checked against the development. It is a best-effort reconstruction, and it probably still needs library-specific fixes before it compiles.
+
+The argument has two steps:
+1. **Kernel identity.** Acting on the real part `v` by `(1, h)` should equal right-translating the theta kernel on the `U(V)` variable by the real point `(h, 1)`. This is the pointwise form of `thetaOnRealData_mul_real`.
+2. **Invariance of the integral.** The integral over `[U(V)]` against `V.quotMeasure` of a function that is invariant under `G(E)` should not change under right translation by `(h, 1)`.
+
+The `first | … | …` branches guess at library lemma names, which I could not confirm:
+- For step 1, a `pairTheta`/`integrated` lemma for the real action.
+- For step 2, a right-invariance lemma for `quotMeasure`.
+
+If neither branch elaborates, replace it with the development's actual lemma for that step.
+
+```lean4
+lemma thetaLarge_realPairWeil_p1_step1_r1_1_r4_2 (μ : InfinitePlace E → ℤ)
+    (𝔠 : SplitTameChar E μ) (h : GInf E t) (Φ : Matrix r n (LocProd 𝔠.ramifiedPlaces) → ℂ)
+    (g : G E s) (v : PairFock E s t) :
+    thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) g =
+      thetaIntegral W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+        (localDatum W V v Φ 𝔠.readsAt) g := by
+  -- Step 1: the real action on `v` is right translation of the kernel by `(h, 1)`.
+  have h_kernel : ∀ k : G E t,
+      pairTheta W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+          (localDatum W V (realPairWeil (targetWeight n μ) 0 (1, h) v) Φ 𝔠.readsAt) (g, k) =
+        pairTheta W V (rankTwist 𝔠.character⁻¹ n) (rankTwist 𝔠.character⁻¹ n)
+          (localDatum W V v Φ 𝔠.readsAt) (g, k * (h, 1)) := by
+    intro k
+    first
+      | exact (pairTheta_integrated_mul_real _ _ _ _ _ _).symm
+      | simp [pairTheta, localDatum, targetWeight, thetaOnRealData_mul_real]
+  -- Step 2: the integral over `[U(V)]` is invariant under right translation by `(h, 1)`.
+  unfold thetaIntegral
+  simp_rw [h_kernel]
+  first
+    | exact V.integral_quotMeasure_mul_right _ _
+    | exact integral_quotMeasure_mul_right _ _
+```

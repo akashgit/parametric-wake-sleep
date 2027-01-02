@@ -668,6 +668,14 @@ lemma dualHook_mul_exp_le_p2_step6 :
 
 Source declarations of the development's constants in the target's statement (from imported files):
 ```lean4
+-- New.Data.x: New/Reduction/Data/AdmissibleData.lean, lines 171-172
+/-- The length `x` of the prime sum, as a real number. -/
+abbrev x : ℝ := exp D.logX
+
+-- New.Data.b: New/Reduction/Data/AdmissibleData.lean, lines 177-178
+/-- The weight `b` at the `b`-places, as a real number. -/
+abbrev b : ℝ := exp D.logB
+
 -- New.Parameters: New/Reduction/Data/FieldsAndPlaces.lean, lines 58-74
 /-- The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with
 `d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.
@@ -783,14 +791,6 @@ structure New.Data (P : Parameters) where
   piN : 𝓞 (P.E towerExp)
   /-- `π_N` times its conjugate is `N`. -/
   piN_mul_star : piN * star piN = N
-
--- New.Data.x: New/Reduction/Data/AdmissibleData.lean, lines 171-172
-/-- The length `x` of the prime sum, as a real number. -/
-abbrev x : ℝ := exp D.logX
-
--- New.Data.b: New/Reduction/Data/AdmissibleData.lean, lines 177-178
-/-- The weight `b` at the `b`-places, as a real number. -/
-abbrev b : ℝ := exp D.logB
 ```
 
 Progress report for `dualHook_mul_exp_le_p2_step6`: 3/112 prover attempts passed so far.
@@ -850,4 +850,4 @@ Lean: :366:10: error(lean.unknownIdentifier): Unknown identifier `pow_le_pow_rig
 
 Prove the target lemma. Return the lemma with its complete proof in one Lean block.
 
-The target lemma is `dualHook_mul_exp_le_p2_step6`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). NOT PROVED pieces are not available. Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
+The target lemma is `dualHook_mul_exp_le_p2_step6`. In your proofs you may use Mathlib, the file's earlier declarations, the listed statements, and the board pieces marked PROVED (they come before your code in the checked file). A piece marked NOT PROVED may be used only if your block also proves it (statement unchanged). Keep the target's name and statement unchanged. No `sorry`, `admit`, `native_decide` or new axioms. Output exactly one ```lean4 code block.
