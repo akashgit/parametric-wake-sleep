@@ -237,9 +237,31 @@ def check(t, prefix, proofs):
 _puse = threading.local()     # token usage of this thread's last prover call: generated tokens (all n samples) and prompt tokens
 
 
+# PROVER_TOP1_SHARE (1 Jan 2027, for runs started after it; default 0 = unchanged): this share of every prover call's n samples is drawn at
+# top_p 1.0, the rest at 0.95, for every arm and server alike (same share, same sample budget for base and trained provers). The
+# independent review found the rare first move of the t40 proof cut by nucleus sampling at 0.95; an unconfirmed lead, not a fix.
+TOP1_SHARE = float(os.environ.get("PROVER_TOP1_SHARE", "0"))
+
+
+def top1_split(n):
+    """-> [(count, top_p), ...] summing to n."""
+    k = min(n, round(TOP1_SHARE * n))
+    return [(c, p) for c, p in ((k, 1.0), (n - k, 0.95)) if c]
+
+
 def prover(arm, prompt, n):
+    if TOP1_SHARE > 0:
+        outs, gen, pt = [], 0, 0
+        for c, p in top1_split(n):
+            outs += _prover(arm, prompt, c, p); u = getattr(_puse, "last", None) or {}; gen += u.get("gen", 0); pt = max(pt, u.get("prompt", 0))
+        _puse.last = dict(gen=gen, prompt=pt)
+        return outs
+    return _prover(arm, prompt, n, 0.95)
+
+
+def _prover(arm, prompt, n, top_p):
     url, model = ARMS[arm]["url"], ARMS[arm]["model"]
-    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=ARMS[arm].get("max_tokens", 6000))).encode()
+    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=top_p, max_tokens=ARMS[arm].get("max_tokens", 6000))).encode()
     for attempt in range(20):
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(url + "/chat/completions", body, {"Content-Type": "application/json"}), timeout=1800))

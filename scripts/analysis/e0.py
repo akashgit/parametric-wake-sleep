@@ -424,7 +424,18 @@ def arm_prompt(arm, x):
 
 
 def sample(url, model, prompt, n, max_tokens=6000):
-    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=0.95, max_tokens=max_tokens)).encode()
+    """n samples at temperature 1; with PROVER_TOP1_SHARE > 0 (bpwake.top1_split; runs started after 1 Jan 2027) that share at top_p 1.0
+    and the rest at 0.95, for every arm alike."""
+    if B.TOP1_SHARE > 0:
+        outs, gen = [], 0
+        for c, p in B.top1_split(n):
+            o, g = _sample(url, model, prompt, c, max_tokens, p); outs += o; gen += g
+        return outs, gen
+    return _sample(url, model, prompt, n, max_tokens, 0.95)
+
+
+def _sample(url, model, prompt, n, max_tokens, top_p):
+    body = json.dumps(dict(model=model, messages=[{"role": "user", "content": prompt}], n=n, temperature=1.0, top_p=top_p, max_tokens=max_tokens)).encode()
     import urllib.request
     for a in range(10):
         try:
