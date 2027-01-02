@@ -456,16 +456,17 @@ FATE-X ($n=89$) & 35 & 8 & 46 & 1.06 / 2.39 / 0.71 \\
 \begin{itemize}
 \item \textbf{Shown:}
   \begin{itemize}
-  \item the weight edge moves the prover: it doubles success on lemmas like its training data without losing target coverage (self-distillation does concentrate on fewer distinct proofs; GRPO does not);
+  \item the weight edge moves the prover: it doubles success on lemmas like its training data, also with verified facts only and on the lemmas a fixed search portfolio cannot close, and raises held-out coverage (48 against 45); self-distillation concentrates on fewer distinct proofs, GRPO does not;
   \item at the level of lemmas, the trained prover reaches proofs the frontier model does not: one lemma inside a very hard theorem failed all 32 frontier attempts in four fresh sessions, and the untrained prover failed 512 times, but the trained prover proved it 24 times in 128, because practice had raised one proof strategy from 0\% to 20\% of its samples (Section~\ref{sec:evidence}). Both models had the same context. The proof needs a development lemma that no prompt shows; the trained prover finds it by library search. Eight of the frontier attempts also had both lemma lists, uncut, but the lists as built do not contain that lemma, so this tests the lists we give, not access to the lemma;
   \item RL is the objective that reaches the rarest lemmas;
+  \item asked directly, the two nodes prove different open lemmas: in the finish move, of 203 open lemmas on 12 unsolved theorems, the prover mixture (256 tries) proved 18 that the frontier model missed in 2 calls (15 with a trained adapter), the frontier model 25 that the prover missed, and both 9; together 52, against 34 and 27. With 4 calls the frontier model proves most lemmas only the prover had, so this is a difference in cost, not in reach;
   \item the context edge back can finish a theorem from prover-verified lemmas, once;
   \item on both loop solves the prover mattered: the frontier model coaching itself needed $3\times$ the tokens on one and failed the other.
   \end{itemize}
 \item \textbf{Not yet shown:}
   \begin{itemize}
-  \item that the whole graph solves more hard theorems than retries at equal cost. On the 38, the loop and look-again solved 3 (t25, t28, t31) and retries 4 (t11, t28, t31, t47); only t25 is solved by the graph alone;
-  \item a solve in which the trained prover closes the last lemma (path (a)): two near misses so far;
+  \item that the whole graph solves more hard theorems than retries at equal cost. On the 38, the graph solved 4 (t25, t28, t31 with the loop and look-again; t47 in the round trip) and retries 4 (t11, t28, t31, t47); only t25 is solved by the graph alone;
+  \item a solve in which the trained prover closes the last lemma (path (a)): none in the round trip or the finish move. The lemmas the provers reach are not the ones that would complete a plan (118 such lemmas, no hit in 278{,}784 tries), and the last lemma of each near-complete route resisted both nodes;
   \item anything on FATE. This is E2's job.
   \end{itemize}
 \end{itemize}
