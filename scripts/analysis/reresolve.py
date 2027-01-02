@@ -49,7 +49,7 @@ def main():
     for lab, tid, th in boards():
         if TIDS and tid not in TIDS: continue
         if (lab, tid) in done: continue
-        old = th.resolve_ordered(); new = th.resolve()
+        old = th.resolve_ordered(); new = th.resolve(search=False)       # the ordering question alone (the search re-check: search_recheck.py)
         rec = dict(family=lab, tid=tid, pieces=len(th.all_nodes()), verified_ordered=len([n for n in old if n != F.THM]),
                    verified_free=len([n for n in new if n != F.THM]), newly=[n for n in new if n not in old and n != F.THM],
                    resolves_ordered=F.THM in old, resolves_free=F.THM in new, via=new[F.THM][0] if F.THM in new else None)

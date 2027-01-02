@@ -30,7 +30,7 @@ Usage: python3 scripts/analysis/fps.py MODE NAME --items PATH --budget B [--roun
 Parallel Opus calls on one item (self arm) start only if spent + (in flight + 1) x the mean call fits in B, else wait; so an item
 overshoots B by at most one call. Practice stops sampling as soon as some plan resolves (the solve check follows).
 Env: LEAN_REMOTE, LEAN_THREADS=2, LEAN_MEM=16000, BP_SLOTS, OPUS_TAG."""
-import collections, concurrent.futures as cf, itertools, json, os, re, sys, threading, time
+import collections, concurrent.futures as cf, hashlib, itertools, json, os, re, sys, threading, time
 sys.path.insert(0, os.path.expanduser("~/frontier-math/wake-sleep/proofcomp/rh"))
 import bpteach as T, bpwake as B
 
@@ -41,6 +41,14 @@ BUDGET = B.arg("--budget", 500000); ROUNDS = B.arg("--rounds", 6); N = B.arg("--
 NPLANS = B.arg("--plans", 3); CAP_USD = B.arg("--cap-usd", 0.0)
 MAXIT = {"loop": 15, "self": 10}; MAXW, NATT = 3, 2
 THM = "@thm"; lock = threading.Lock(); RUNS = {}
+# 1 Jan 2027 (ledger #50): a proof that uses exact?/apply? counts as verified only after it compiles in its assembled file (file prefix +
+# its dependency closure with proofs, dependencies first + the piece). The piece check compiles it after sorry'd facts, and the search
+# could close the goal with one of them (e.g. an unproved earlier step of the plan) without naming it, so no dependency was recorded.
+SEARCH_TAC = re.compile(r"(?<![\w'.])(exact\?|apply\?)"); SEARCH_RECHECK = os.environ.get("FPS_SEARCH_RECHECK", "1") == "1"
+# 1 Jan ~21:10: first, each search call is replaced by the tactic Lean reports for it ("Try this") in the piece's full check context, with
+# the board pieces that tactic names recorded as dependencies; only a proof where that fails goes to the assembled-file re-check.
+TRY_MSG = re.compile(r"Try th(?:is|ese):\s*\n?((?:[ \t]*\[apply\][^\n]*\n?|[ \t]+[^\n]*\n?)+)")
+def _sh(*a): return hashlib.sha1("\0".join(a).encode()).hexdigest()
 LADDER_EST = dict(ctx=20862, out=13735, cost=0.328)      # adaptive3's TEACH: mean Opus usage per clean-round ladder call (ledger, 389 calls)
 FAMILY = {"base": ("bpbase2w@8301", "bpbase5g2@8322", "bpbase5g3@8323", "bpb3g0@8307", "bpb6g4@8332", "bpb6g6@8336", "bpb6g3@8343"),
           "bpc3": ("bpc3@8320", "bpc3@8321", "bpc3@8325", "bpc3@8327"), "bpc3s1": ("bpc3s1@8324",)}
@@ -95,13 +103,13 @@ def load_spent():
         s = SPENT[(u["arm"], u["tid"])]; s["tot"] += u["ctx"] + u["out"]; s["out"] += u["out"]; s["cost"] += u["cost"]
 
 
-def tag_spent():
-    tag = os.environ.get("OPUS_TAG", ""); tot = 0.0
+def tag_spent(count=False):
+    tag = os.environ.get("OPUS_TAG", ""); tot = 0.0; n = 0
     for l in open(B.OPUS_LEDGER):
         try: r = json.loads(l)
         except ValueError: continue
-        if r.get("tag") == tag: tot += r.get("cost", 0)
-    return tot
+        if r.get("tag") == tag: tot += r.get("cost", 0); n += 1
+    return (tot, n) if count else tot
 
 
 def charge(arm, tid, kind, u):
@@ -120,10 +128,13 @@ def est(arm): c, tk = CALLS[arm]; return tk / c if c else 30000
 def ocall(arm, tid, kind, prompt):
     """One budgeted Opus call: refused if the item's budget (or the pilot cap) is spent; every billed attempt is charged to the item."""
     if over(arm, tid): raise BudgetStop(f"t{tid} budget {BUDGET} reached")
-    if CAP_USD:
-        with lock:
-            if TAGSPENT[0] is None: TAGSPENT[0] = tag_spent()
-            if TAGSPENT[0] >= CAP_USD: raise BudgetStop(f"pilot cap ${CAP_USD} reached")
+    if CAP_USD:     # 1 Jan ~22:20: the tag cap is a dollar gate on the TRUE tag total (re-read from the ledger before every call, so calls
+        while True:  # by other processes under the same tag count), plus this process's in-flight calls at the tag's mean cost per call
+            with lock:
+                tot, ncall = tag_spent(count=True); TAGSPENT[0] = tot; infl = sum(INFLIGHT.values())
+                if tot >= CAP_USD: raise BudgetStop(f"tag cap ${CAP_USD} reached (true total ${tot:.2f})")
+                if not infl or tot + (infl + 1) * (tot / ncall if ncall else 0.3) <= CAP_USD: break
+            time.sleep(5)
     while True:     # parallel calls on one item (self arm): a new call starts only if spent + (in flight + 1) x mean call fits in B;
         with lock:  # otherwise wait for the in-flight calls, then re-check. Alone, a call starts whenever spent < B (finish it, then stop).
             if over(arm, tid): raise BudgetStop(f"t{tid} budget {BUDGET} reached")
@@ -228,7 +239,12 @@ class Theorem:
                 self.REC[y["item"]].append(y)
                 for p in y.get("proofs", []):
                     if p not in self.PP[y["item"]]: self.PP[y["item"]].append(p)
-        self.pend = {}
+        self.pend = {}; self.srch = {}; self.srch_todo = {}       # search-proof re-checks: key -> ok (persisted), key -> (n, p, deps) pending
+        self.subst = {}; self.sub_todo = {}                          # search substitution: sha1(n, p) -> replaced proof or "" (failed); pending
+        for y in jl(f"{self.A}/search_recheck.jsonl"):
+            if y["tid"] == self.tid: self.srch[y["key"]] = y["ok"]
+        for y in jl(f"{self.A}/search_subst.jsonl"):
+            if y["tid"] == self.tid: self.subst[y["key"]] = y["proof"]
 
     def save(self):
         json.dump(self.tt, open(self.f + ".tmp", "w")); os.replace(self.f + ".tmp", self.f)
@@ -253,15 +269,104 @@ class Theorem:
                                      round=R, last_move=R))
 
     # -- resolution
-    def resolve(self, bad=frozenset()):
+    def _closure(self, RS, deps):
+        order, vis = [], set()
+        def topo(m):
+            if m in vis: return
+            vis.add(m)
+            for d in RS[m][2]: topo(d)
+            order.append(m)
+        for d in deps: topo(d)
+        return order
+
+    def _skey(self, RS, n, p, deps):
+        return hashlib.sha1("\0".join([n, p] + [f"{m}\1{RS[m][1]}" for m in self._closure(RS, deps)]).encode()).hexdigest()
+
+    def _search_ok(self, RS, n, p, deps):
+        """the rule (ledger #50): an exact?/apply? proof counts only if its assembled-file re-check passed; unknown -> queued, not counted."""
+        if not SEARCH_TAC.search(B.S.strip_comments(p or "")): return True
+        k = self._skey(RS, n, p, deps)
+        if k in self.srch: return self.srch[k]
+        self.srch_todo[k] = (n, p, list(deps)); return False
+
+    def _option(self, n, src, p, deps, nodes, chk):
+        """with the rule on: a search proof is replaced by its substituted form if that exists; None = substitution not tried yet."""
+        if not chk or not SEARCH_TAC.search(B.S.strip_comments(p or "")): return (src, p, deps)
+        h = _sh(n, p)
+        if h not in self.subst: self.sub_todo[h] = (n, p); return None
+        p2 = self.subst[h]
+        if not p2: return (src, p, deps)                      # substitution failed: the assembled-file re-check decides
+        return (src, p2, sorted(set(deps) | {m for m in nodes if m != n and uses(m, p2)}))
+
+    def _substitute(self, n, p):
+        """-> (replaced proof or "", note), or None on infra. The piece's full check context (every fact any check could have shown)."""
+        lib, c = self.ctx(n); pc = B.S.strip_comments(p)
+        rc, o = B.lean(c + "\n\n" + self.stmt(n) + " :=" + pc.rstrip() + "\n")
+        if o == "error: timeout" or o.startswith("error:"): return None
+        sug = []
+        for m in TRY_MSG.finditer(o):
+            ls = [l.strip() for l in m.group(1).split("\n") if l.strip()]
+            s_ = re.sub(r"^\[apply\]\s*", "", ls[0]) if ls else ""; k = 1
+            while k < len(ls) and not ls[k].startswith("[apply]"): s_ += " " + ls[k]; k += 1
+            sug.append(s_)
+        ncall = len(SEARCH_TAC.findall(pc))
+        if len(sug) != ncall or any("?_" in s_ or "Remaining subgoals" in s_ for s_ in sug): return "", f"{len(sug)} closing suggestions for {ncall} calls"
+        it = iter(sug); p2 = SEARCH_TAC.sub(lambda m: next(it), pc)
+        rc, o = B.lean(c + "\n\n" + self.stmt(n) + " :=" + p2.rstrip() + "\n")
+        if o == "error: timeout" or o.startswith("error:"): return None
+        first = c.count("\n") + 3; errs = T.errors_after(o, first)
+        sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", o) if int(m.group(1)) >= first]
+        if rc != 0 or errs or sor: return "", "replaced proof does not compile: " + "; ".join(e[:120] for _, e in errs[:1])
+        return p2, "; ".join(sug)[:300]
+
+    def recheck_search(self):
+        """substitute the queued search proofs, then run the queued assembled-file re-checks (in parallel), re-resolve, repeat until nothing
+        new is queued. Called by try_solve, so at every solve check (after every phase of fps/e2 runs)."""
+        for it in range(20):
+            self.srch_todo = {}; self.sub_todo = {}; RS = self.resolve()
+            if self.sub_todo:
+                sub = dict(self.sub_todo)
+                with cf.ThreadPoolExecutor(min(8, len(sub))) as ex: res = list(ex.map(lambda kv: (kv[0], kv[1][0], self._substitute(*kv[1])), sub.items()))
+                for h, n, r_ in res:
+                    if r_ is None: continue
+                    self.subst[h] = r_[0]
+                    W(f"{self.A}/search_subst.jsonl", dict(tid=self.tid, item=n, key=h, proof=r_[0], note=r_[1], t=time.strftime("%H:%M:%S")))
+                    log(f"{self.arm} t{self.tid} search substitution: {n[-40:]}: " + (f"replaced ({r_[1][:100]})" if r_[0] else f"failed ({r_[1][:100]})"))
+                continue
+            todo = dict(self.srch_todo)
+            if not todo: return RS
+            lib, tp, t, r = tinfo(self.x)
+            def one(kv):
+                k, (n, p, deps) = kv; head = tp + "\n\n"; src = head
+                for m in self._closure(RS, deps): src += self.stmt(m) + " :=" + RS[m][1].rstrip() + "\n\n"
+                a = src.count("\n") + 1; src += self.stmt(n) + " :=" + p.rstrip() + "\n"
+                rc, o = B.lean(src)
+                if o == "error: timeout" or o.startswith("error:"): return k, n, None, o[:120]
+                errs = T.errors_after(o, head.count("\n") + 1)
+                sor = [m for m in re.finditer(r":(\d+):\d+: warning: declaration uses [`']sorry[`']", o) if int(m.group(1)) >= head.count("\n") + 1]
+                return k, n, (rc == 0 and not errs and not sor), ("; ".join(e[:160] for _, e in errs[:2]) + (" [sorry]" if sor else ""))
+            with cf.ThreadPoolExecutor(min(8, len(todo))) as ex: res = list(ex.map(one, todo.items()))
+            new = 0
+            for k, n, ok, why in res:
+                if ok is None: continue                          # infra: stays unverified, re-queued at the next call
+                self.srch[k] = ok; new += 1
+                W(f"{self.A}/search_recheck.jsonl", dict(tid=self.tid, item=n, key=k, ok=ok, why=why[:300], t=time.strftime("%H:%M:%S")))
+                if not ok: log(f"{self.arm} t{self.tid} search re-check: {n[-40:]} does not compile in its assembled file: {why[:120]}")
+            if not new: return RS
+        return self.resolve()
+
+    def resolve(self, bad=frozenset(), search=None):
         """name -> (source, proof, deps) for every proved piece; THM -> (plan id, None, deps) when some plan's pieces are all proved.
         Order-free (1 Jan 2027): a fixed point, so a piece may depend on pieces of plans created after its own; a prover proof depends on
         every board piece it names. The old single pass in plan order (resolve_ordered) could never verify a piece whose proof uses a
-        LATER plan's lemma (ledger #49)."""
+        LATER plan's lemma (ledger #49). With SEARCH_RECHECK (default; search=False turns it off), an exact?/apply? proof counts only after
+        its assembled-file re-check passed (ledger #50; recheck_search runs the queued checks)."""
+        chk = SEARCH_RECHECK if search is None else search
         nodes = self.all_nodes(); RS = {}; self.pend = {}; opts = {}
         for n in nodes:
             o = [("prover", p, [m for m in nodes if m != n and uses(m, p)]) for p in self.PP.get(n, [])]
             o += [("opus" if not a["deps"] else "asm", a["proof"], a["deps"]) for a in reversed(self.tt["asm"].get(n, []))]
+            o = [z for z in (self._option(n, *z_, nodes, chk) for z_ in o) if z is not None]
             opts[n] = [z for z in o if (n, z[1]) not in bad]
         changed = True
         while changed:
@@ -269,10 +374,11 @@ class Theorem:
             for n in nodes:
                 if n in RS: continue
                 for src, p, deps in opts[n]:
-                    if all(d in RS for d in deps): RS[n] = (src, p, deps); changed = True; break
+                    if all(d in RS for d in deps) and (not chk or self._search_ok(RS, n, p, deps)): RS[n] = (src, p, deps); changed = True; break
         for n in nodes:
             if n not in RS:
                 miss = [[d for d in deps if d not in RS] for src, p, deps in opts[n] if src == "prover"]
+                miss = [m for m in miss if m]             # an option whose dependencies are all verified waits on nothing: its search re-check failed or is queued, so the piece stays open
                 if miss: self.pend[n] = min(miss, key=len)
         for p in self.plans():
             if (THM, p["id"]) not in bad and all(d in RS for d in p["deps"]): RS[THM] = (p["id"], None, list(p["deps"])); break
@@ -359,6 +465,7 @@ class Theorem:
         return head, src, ranges
 
     def try_solve(self):
+        if SEARCH_RECHECK: self.recheck_search()
         bad = set()
         for it in range(8):
             RS = self.resolve(bad=frozenset(bad))
